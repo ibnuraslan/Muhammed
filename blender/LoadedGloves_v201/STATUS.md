@@ -63,3 +63,10 @@
 - Full-res (1080x1920) hand crops checked: the grab (fingers wrap under the glove, arm to the frame edge), the squeeze, the
   father's hands on his knees in S10: clean.
 - 86/1413 preview frames valid on the current file; ~12-15 s/frame overall -> ETA ~20:30 UTC.
+
+## 16:22 UTC (T+3:52)
+- Watching found and fixed two more lens faults: S10 orbit swept the white corner post across the frame (~f1676-1692; arc
+  limited), and S02's slow-mo hook (f181-237) passed SECOND's glove right by the lens as a giant blur (camera moved wide of the
+  punch path; the son's head snap now tilts more and turns less so his face stays readable). Frames cleared and re-rendering.
+- Everything else watched so far is clean: S01 hook, S01 medium + SECOND close-up, S03 father through the ropes, S09 table,
+  S10 corner. 220/1413 frames valid; ~15 s/frame overall -> ETA ~21:15 UTC.

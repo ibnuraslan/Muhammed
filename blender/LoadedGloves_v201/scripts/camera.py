@@ -25,9 +25,9 @@ ck(1, 117, (-0.55, -1.35, 2.35), MID(130) + V((0, 0, -0.32)), 28, 5.6)
 ck(1, 150, (-0.05, -1.45, 2.40), MID(150) + V((0, 0, -0.32)), 28, 5.6)
 ck(1, 180, (0.45, -1.30, 2.38), MID(180) + V((0, 0, -0.32)), 29, 5.6)
 # ---- S02: push along the glove's path into the son's face (slow-mo hook f196), then a slow orbit on his face (bruise blooms)
-ck(2, 181, FR('S', 181, -0.40, -0.36, 0.06), FACE('Y', 196), 38, 5.6)
-ck(2, 196, FR('S', 196, 0.10, -0.58, 0.08), FACE('Y', 196), 44, 5.6)
-ck(2, 236, FR('S', 236, 0.20, -0.62, 0.08), FACE('Y', 236), 48, 5.6)
+ck(2, 181, FR('S', 181, -0.10, -0.95, 0.12), FACE('Y', 196), 40, 5.6)     # wide of the punch path: the glove never passes the lens
+ck(2, 196, FR('S', 196, 0.25, -0.98, 0.10), FACE('Y', 196), 46, 5.6)
+ck(2, 236, FR('S', 236, 0.35, -0.95, 0.10), FACE('Y', 236), 50, 5.6)
 ck(2, 238, FR('Y', 262, 0.62, 0.52, 0.05), FACE('Y', 262), 46, 5.6)
 ck(2, 300, FR('Y', 300, 0.55, 0.64, 0.06), FACE('Y', 300), 48, 5.6)
 ck(2, 342, FR('Y', 342, 0.46, 0.75, 0.07), FACE('Y', 342), 50, 5.6)
@@ -80,9 +80,9 @@ ck(9, 1490, V((TABLE_C.x + 0.10, TABLE_C.y - 0.70, TT + 0.20)), GTC + V((0, 0.30
 ck(9, 1594, V((TABLE_C.x + 0.02, TABLE_C.y - 0.62, TT + 0.22)), GTC + V((0, 0.30, 0.44)), 32, 5.6)
 # ---- S10: orbit round the corner stool, push in to the son's bruised eye
 for i, f in enumerate(range(1595, 1692, 16)):
-    a = math.radians(15 + i * 7)
+    a = math.radians(12 + i * 4.5)          # arc kept clear of the corner post
     ck(10, f, Wc('Y', f, (1.65 * math.cos(a), 1.65 * math.sin(a), 1.30)), Wc('Y', f, (0.18, -0.25, 0.85)), 30, 4)
-ck(10, 1692, Wc('Y', 1692, (1.65 * math.cos(math.radians(57)), 1.65 * math.sin(math.radians(57)), 1.30)), Wc('Y', 1692, (0.18, -0.25, 0.85)), 30, 4)
+ck(10, 1692, Wc('Y', 1692, (1.65 * math.cos(math.radians(40)), 1.65 * math.sin(math.radians(40)), 1.30)), Wc('Y', 1692, (0.18, -0.25, 0.85)), 30, 4)
 ck(10, 1694, FR('Y', 1694, 0.44, 0.16, -0.30), FR('Y', 1694, 0.02, 0.05, -0.05), 46, 5.6)
 ck(10, 1815, FR('Y', 1815, 0.32, 0.12, -0.26), FR('Y', 1815, 0.02, 0.05, -0.05), 52, 5.6)
 # ---- S11: eye macro, his blurred POV of his father, pull back from the gloves lying beside the stool

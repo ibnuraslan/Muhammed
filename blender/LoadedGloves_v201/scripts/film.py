@@ -227,7 +227,7 @@ key_arm_w('S', 'R', 236, w196 + V((-0.05, -0.06, -0.02)), Wc('S', 236, (-0.05, -
 spine('S', 236, 14, 26)
 guard('S', 270); spine('S', 270, 12)
 pose('Y', 196, Neck=(2, 0, 0), Head=(3, 0, 0)); spine('Y', 196, 10)
-pose('Y', 236, Neck=(-8, -22, -10), Head=(-10, -28, -14)); spine('Y', 236, -6, -16, -8)
+pose('Y', 236, Neck=(-8, -10, -12), Head=(-10, -12, -16)); spine('Y', 236, -6, -10, -10)   # snap: tilt more, turn less (face stays readable)
 guard('Y', 236, cover=False)
 key_arm('Y', 'L', 262, (0.24, 0.18, 0.64 * H('Y'))); key_arm('Y', 'R', 262, (0.24, -0.18, 0.64 * H('Y')))
 pose('Y', 262, Neck=(3, -10, -4), Head=(4, -12, -6)); spine('Y', 262, 12, -8, -2)       # hurt, hunched
