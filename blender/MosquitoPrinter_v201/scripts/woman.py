@@ -67,8 +67,8 @@ if WRIG_BLEND and os.path.exists(WRIG_BLEND):
     wfb(1136, 'curious', 4); wfb(1150, 'wonder', 6); wfb(1172, 'grin', 6); wfb(1200, 'proud', 8)
     wstance(1231, *PARK)
     # 11b (1661-1740): left of MAIN at the monitor: leans in, nods, smiles at him
-    wstance(1661, -1.48, 0.12, 72)
-    wbody(1661, 6, 8, 8, 0); wbody(1668, 12, 10, 10, 0); wbody(1690, 10, 16, 30, 0); wbody(1698, 10, 4, 32, 0); wbody(1712, 10, 8, 14, 3); wbody(1740, 8, 6, 20, 2)
+    wstance(1661, -0.58, 0.08, 116)
+    wbody(1661, 6, 8, -4, 0); wbody(1668, 12, 10, -6, 0); wbody(1690, 10, 16, -4, 0); wbody(1700, 10, 4, -30, 0); wbody(1712, 10, 8, -34, 3); wbody(1740, 8, 6, -30, 2)
     wdown(1661); wdown(1740)
     wfb(1661, 'curious', 4); wfb(1668, 'wonder', 6); wfb(1690, 'grin', 6); wfb(1712, 'proud', 8)
     wstance(1741, *PARK)

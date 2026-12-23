@@ -95,3 +95,9 @@
 ## 20:08 UTC (T+7:38)
 - EXR preview pass: 503/1095. Fixed during the pass (re-rendered, checked): f215 head motion-blur at the 3a→3b cut (pose now held
   through the cut), 11a/13a print-head zig-zag smear (smooth raster sweeps). Rate ~4.3 frames/min → **ETA ≈ 22:30 UTC**.
+
+## 21:05 UTC (T+8:35)
+- EXR preview pass: 718/1095. Fixed during the pass: 11b (WOMAN hidden behind MAIN's head, monitor never in frame) → split into an
+  over-the-shoulder shot of the lattice on the monitor (f1661–1699) and a face shot of MAIN with WOMAN beside him (f1700–1740); both
+  checked on test frames and in the pass. Watched so far in the final grade: f1–647, 745–1185, 1467–1695.
+- ~4.5 frames/min → **ETA ≈ 22:30 UTC**, then the full watch (watch_pages), captions/SFX assembly, style_check, packing, 2K.
