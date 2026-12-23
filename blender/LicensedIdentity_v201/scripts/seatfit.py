@@ -66,7 +66,19 @@ def fit(act, f, seat_objs, stance_frames, buttock=0.10, back_off=0.03, turn=True
         if o.parent in seat_objs: continue
         o.location += d
     bpy.context.view_layer.update(); seat, cen, bdir = measure(root, seat_objs)
-    low = lowest_body(act.rig, f, cen, 0.22)          # measured skin/cloth under the pelvis, not a fixed bone offset
+    # knee rule: the seat's front edge stays >= 7 cm behind the knees, so the shins hang in front of the seat, never through it
+    bpy.context.scene.frame_set(f)
+    kd = min(fwd.dot(act.rig.matrix_world @ act.rig.pose.bones[P + s_ + 'Leg'].head - pv) for s_ in ('Left', 'Right'))
+    vs_ = []
+    for ob in seat_objs: vs_ += _mesh_world(ob)[0]
+    front = max([fwd.dot(v - pv) for v in vs_ if seat - 0.15 < v.z < seat + 0.04] or [0])
+    knee_shift = max(0.0, front - (kd - 0.07))
+    if knee_shift > 0:
+        for o in seat_objs:
+            if o.parent in seat_objs: continue
+            o.location -= fwd * knee_shift
+        bpy.context.view_layer.update(); seat, cen, bdir = measure(root, seat_objs)
+    low = lowest_body(act.rig, f, Vector((pv.x, pv.y, seat)), 0.20)          # measured skin/cloth under the pelvis, not a fixed bone offset
     dz = (seat + 0.006 - low) if low is not None else (seat + buttock) - pv.z
     # shift the actor's root z at its stance keys for this seated shot
     newST = []
@@ -74,4 +86,4 @@ def fit(act, f, seat_objs, stance_frames, buttock=0.10, back_off=0.03, turn=True
         if sf in stance_frames: z += dz
         newST.append((sf, x, y, z, yaw))
     act.ST = newST
-    return f'SEATFIT {act.name} f{f} seat {seat:.3f} pelvis {pv.z:.3f} dz {dz:+.3f} turned {turn and bdir.length > 0} moved {d.length:.3f}'
+    return f'SEATFIT {act.name} f{f} seat {seat:.3f} pelvis {pv.z:.3f} dz {dz:+.3f} turned {turn and bdir.length > 0} moved {d.length:.3f} knee {kd:.2f} front {front:.2f} kshift {knee_shift:.3f}'

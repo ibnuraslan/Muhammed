@@ -77,7 +77,7 @@ class Actor:
             s = math.sin(phase); d = 0.03 + 0.012 * abs(math.cos(phase))
             ul = (-12 * s + 6, 12 * s + 6); lg = (-14 - 22 * max(0, -math.cos(phase)), -14 - 22 * max(0, math.cos(phase))); ft = (2, 2)
         self.LG[f] = {'LeftUpLeg': (ul[0], 0, 0), 'RightUpLeg': (ul[1], 0, 0), 'LeftLeg': (lg[0], 0, 0), 'RightLeg': (lg[1], 0, 0),
-                      'LeftFoot': (ft[0], 0, 0), 'RightFoot': (ft[1], 0, 0), '_d': d}
+                      'LeftFoot': (ft[0], 0, 0), 'RightFoot': (ft[1], 0, 0), '_d': d, '_k': kind}
     def walk_cycle(self, f0, f1, kind='walk', steps_per_s=1.9):
         n = max(2, int((f1 - f0) / 6))
         for i in range(n + 1):
@@ -121,6 +121,12 @@ class Actor:
                 pz = {k: (v[0] + (br if k in ('Spine1', 'Spine2') else 0) + rngi.uniform(-0.6, 0.6), v[1] + rngi.uniform(-1.5, 1.5), v[2] + rngi.uniform(-0.8, 0.8)) for k, v in self.BP[prev[-1]].items()}
                 CH.key_pose(rig, f, pz)
         hips = rig.pose.bones[P + 'Hips']
+        # a static leg pose (stand/sit/stool) HOLDS until the next leg key: no slow hip slide across a long shot
+        # (the stool->sit interpolation sank the booth sitter 10 cm into the stool). Keys < 40 frames apart = a real move.
+        lk = sorted(self.LG)
+        for a_, b_ in zip(lk, lk[1:]):
+            if self.LG[a_].get('_k') in ('stand', 'sit', 'stool') and b_ - a_ > 40 and (b_ - 1) not in self.LG:
+                self.LG[b_ - 1] = dict(self.LG[a_])
         for f in sorted(self.LG):
             d = self.LG[f]; CH.key_pose(rig, f, {k: v for k, v in d.items() if not k.startswith('_')})
             hips.location = (0, -d['_d'], 0); hips.keyframe_insert('location', frame=f)

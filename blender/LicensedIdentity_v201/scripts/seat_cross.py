@@ -17,12 +17,22 @@ def wm(o, dg):
     vs = [mw @ v.co for v in me.vertices]; ps = [tuple(p.vertices) for p in me.polygons]; es = [tuple(x.vertices) for x in me.edges]
     e.to_mesh_clear(); return vs, ps, es
 res = {}
+import os
+DUMP = os.environ.get('SC_DUMP'); DUMP_L = []
 for job in JOBS:
     body, seats, rng = job.split(':'); f0, f1 = map(int, rng.split('-'))
     if body in bpy.data.objects and bpy.data.objects[body].type == 'ARMATURE':
         B = [c for c in bpy.data.objects[body].children_recursive if c.type == 'MESH']
     else:
         B = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(body)]
+    LAB = {}
+    for b in B:
+        gi = {g.index: g.name for g in b.vertex_groups}
+        bn_ = {bb.name for o_ in bpy.data.objects if o_.type == 'ARMATURE' for bb in o_.data.bones}
+        def lab_(v):
+            gs = [g for g in v.groups if gi.get(g.group) in bn_]
+            return gi[max(gs, key=lambda g: g.weight).group].replace('mixamorig:', '') if gs else b.name
+        LAB[b.name] = [lab_(v) for v in b.data.vertices]
     S = []
     for sn in seats.split('+'):
         S += [m for o in bpy.data.objects if o.name == sn or (sn.endswith('*') and o.name.startswith(sn[:-1])) for m in meshes(o)]
@@ -43,10 +53,12 @@ for job in JOBS:
                     if L < 1e-6: continue
                     loc = t.ray_cast(p, d / L, L)[0]
                     if loc is not None:
-                        hits += 1; cv = world_to_camera_view(sc, sc.camera, loc)
+                        hits += 1
+                        if DUMP and len(DUMP_L) < 4000: DUMP_L.append((f, LAB[b.name][i] if i < len(LAB[b.name]) else b.name, sn, tuple(round(x, 3) for x in loc)))
+                        cv = world_to_camera_view(sc, sc.camera, loc)
                         if 0 <= cv.x <= 1 and 0 <= cv.y <= 1 and cv.z > 0: vh += 1
-                        k = b.name + '|' + sn; worst[k] = worst.get(k, 0) + 1
+                        lb = LAB[b.name]; k = (lb[i] if i < len(lb) else b.name) + '|' + sn; worst[k] = worst.get(k, 0) + 1
         tot += hits; vtot += vh
         if hits: res.setdefault(job, {})[f] = [hits, vh]
-    print('SC', job, 'crossings', tot, 'visible', vtot, sorted(worst.items(), key=lambda x: -x[1])[:6], flush=True)
-json.dump(res, open(OUT, 'w'), indent=0); print('SC_DONE')
+    print('SC', job, 'crossings', tot, 'visible', vtot, sorted(worst.items(), key=lambda x: -x[1])[:10], flush=True)
+json.dump({'res': res, 'dump': DUMP_L}, open(OUT, 'w'), indent=0); print('SC_DONE')
