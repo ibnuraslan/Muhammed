@@ -51,3 +51,14 @@
   cards-up framing: all re-framed. Arms kept below head height in her close shots (README limit 1).
 - Batch 2 rendering now: the 59 frames that show only MAIN/WOMAN, plus the re-framed ranges. SECOND, OLDER and YOUNG are still
   being rigged by the cast session (SECOND rigged but not READY yet); ~870 frames wait for them.
+
+## 16:05 UTC (T+3:40)
+- Rig limb check (multi-actor, Mixamo groups, every 6th frame, all actors incl. placeholders) found 4 issues, all fixed:
+  cop's arms touching at the pocket (f241: the note now goes to his right trouser pocket, outside the hip), MAIN's arms
+  touching mid-somersault (f1147, hands wider), **MAIN's right arm through his torso while pressing the bar (f2551-2575)**
+  (re-staged: he stands behind the bar, both palms on its top, face to camera; bars max 1.5 m so his head clears them),
+  a graze at the hat tip (f2647). Ticket pad on the cop's belt removed (read as a white blob).
+- Hand crops at 1080x1920 (MAIN: invisible box, ta-da, stop palm, mirror, chart, bow): defined glove fingers. The S12
+  thumbs-down read as a flat palm at line distance -> replaced by a palm-down "slow down" pat (plan deviation, simplify rule).
+- 125 restaged MAIN frames re-rendered (flip, chart press, bow). Preview frames on disk: 541 of 1350.
+- Still waiting for SECOND / OLDER / YOUNG on `claude/cast-nl-rigs` (READY.md lists only WOMAN at 16:03).

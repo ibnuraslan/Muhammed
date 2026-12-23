@@ -82,8 +82,8 @@ SECOND.hand('R', 30, V((TX0 + 0.36, -0.98, 1.06)), (0.15, -1, 0.1), (0, 0, 1), p
 SECOND.hand('R', 120, V((TX0 + 0.36, -1.00, 1.10)), (0.15, -1, 0.1), (0, 0, 1), pk='low')
 SECOND.hand('R', 138, V((TX0 + 0.36, -1.02, 1.13)), (0.15, -1, 0.1), (0, 0, 1), pk='low'); SECOND.grip(138, 'R', 'cup'); SECOND.grip(146, 'R', 'fist')
 SECOND.hand('R', 165, V((TX0 + 0.30, -0.80, 1.18)), (0.2, -1, 0.3), (0.3, 0, 1), pk='low')
-SECOND.hand('R', 205, SECOND.W(205, 0.36, -0.16, 1.28), SECOND.WD(205, (0.1, 0, 1)), SECOND.WD(205, (-1, 0, 0)), pk='low')
-SECOND.hand('R', 232, SECOND.W(232, 0.19, -0.11, 1.33), SECOND.WD(232, (0, 0, -1)), SECOND.WD(232, (-1, 0, 0)), pk='low')    # at his right chest pocket
+SECOND.hand('R', 205, SECOND.W(205, 0.30, -0.26, 1.12), SECOND.WD(205, (0.2, -0.1, -1)), SECOND.WD(205, (0, 1, 0)), pk='low')
+SECOND.hand('R', 232, SECOND.W(232, 0.06, -0.25, 0.96), SECOND.WD(232, (0.1, -0.1, -1)), SECOND.WD(232, (0, 1, 0)), pk='low')    # into his right trouser pocket (outside the hip)
 SECOND.rest('R', 252)
 SECOND.body(120, 20, 6, 0); SECOND.body(165, 8, -4, 10, 4); SECOND.body(185, 8, -2, -18); SECOND.body(195, 8, -2, 18); SECOND.body(215, 6, 4, 0)
 SECOND.fb(1, 'sly', 6); SECOND.fb(90, 'sly', 8); SECOND.fb(150, 'smile', 8); SECOND.fb(160, 'greedy_peak', 8); SECOND.fb(190, 'sly', 6); SECOND.fb(220, 'smirk', 8)
@@ -201,7 +201,7 @@ MAIN.legs(1129, 'lunge'); MAIN.legs(1135, 'tuck'); MAIN.legs(1150, 'tuck'); MAIN
 for f, a in ((1129, 0), (1133, 40), (1139, 140), (1145, 230), (1151, 320), (1156, 360)):
     MAIN.hips(f, a, 0, 0)
 MAIN.hips(1157, 0, 0, 0)
-MAIN.hand_local('R', 1135, (0.30, -0.15, 0.55), (1, 0, -0.3), (0, 1, 0), pk='front'); MAIN.hand_local('L', 1135, (0.30, 0.15, 0.55), (1, 0, -0.3), (0, -1, 0), pk='front')
+MAIN.hand_local('R', 1135, (0.30, -0.27, 0.60), (1, 0, -0.3), (0, 1, 0), pk='front'); MAIN.hand_local('L', 1135, (0.30, 0.27, 0.60), (1, 0, -0.3), (0, -1, 0), pk='front')
 MAIN.rest('R', 1153); MAIN.rest('L', 1153)
 # ta-da: both arms up and wide, palms open, wink
 for s, sg in (('R', -1), ('L', 1)):
@@ -266,8 +266,9 @@ MAIN.fb(1960, 'warm', 6); MAIN.fb(1995, 'smile', 8)
 MAIN.stance(2016, 1.4, 4.75, -90, z=0.15); MAIN.legs(2016, 'stand'); MAIN.body(2016, 0, 0, 0)
 MAIN.fb(2140, 'determined', 8); MAIN.fb(2290, 'stern', 6); MAIN.fb(2330, 'smile', 8); MAIN.blink(2170, 2320)
 MAIN.body(2200, 0, 0, 30); MAIN.body(2280, 0, 0, 10)
-MAIN.hand_local('L', 2299, (0.48, 0.18, 1.42), (0.2, 0, -1), (0, -1, 0), pk='low'); MAIN.grip(2297, 'L', 'thumb')
-MAIN.hand_local('L', 2376, (0.50, 0.16, 1.40), (0.2, 0, -1), (0, -1, 0), pk='low'); MAIN.rest('L', 2290)
+for k, f in enumerate(range(2299, 2377, 13)):      # "slow down": palm-down pats toward the taxi
+    MAIN.hand_local('L', f, (0.46, 0.20, 1.18 if k % 2 == 0 else 1.06), (1, 0.15, 0), (0, 0, -1), pk='low'); MAIN.grip(f, 'L', 'flat')
+MAIN.rest('L', 2290)
 # S13: directing traffic with big mime arms, then the chart: presses the last bar down (gloves above the bar), bow
 MAIN.stance(2377, 2.6, -3.85, 160, z=0.0); MAIN.legs(2377, 'standwide')
 for f, ang in ((2390, 0), (2410, 1), (2430, 0), (2450, 1)):
@@ -275,19 +276,19 @@ for f, ang in ((2390, 0), (2410, 1), (2430, 0), (2450, 1)):
     MAIN.hand_local('L', f, (0.40, 0.30, 1.25 if ang else 1.55), (1, 0.2, 0.1), (0, -1, 0), pk='out'); MAIN.grip(f, 'L', 'flat')
 MAIN.body(2390, 2, -2, 14); MAIN.body(2430, 2, -2, -10); MAIN.fb(2390, 'stern', 6); MAIN.fb(2440, 'proud', 8); MAIN.blink(2420)
 MAIN.rest('R', 2470); MAIN.rest('L', 2470)
-MAIN.stance(2471, 0.45, -3.64, 90, z=0.0); MAIN.legs(2471, 'stand'); MAIN.body(2471, 0, -6, 0)
+MAIN.stance(2471, -0.78, -3.15, 0, z=0.0); MAIN.legs(2471, 'stand'); MAIN.body(2471, 0, -6, 0)
 MAIN.fb(2480, 'eyeswide', 6); MAIN.fb(2520, 'smile', 8); MAIN.blink(2530)
 # the last bar (y=-3.15) sits just left of him (local +Y): palms flat 5 cm above its falling top
-LASTBAR_H = lambda f: 1.8 - 1.0 * max(0.0, min(1.0, (f - 2560) / 59.0))
+LASTBAR_H = lambda f: 1.5 - 0.82 * max(0.0, min(1.0, (f - 2560) / 59.0))
 for f in (2548, 2560, 2575, 2590, 2605, 2619, 2635):
     h = LASTBAR_H(f)
-    for s, dx in (('R', 0.10), ('L', -0.10)):
-        MAIN.hand(s, f, V((0.0 + dx, -3.15, h + 0.06)), (1 if s == 'R' else -1, 0, 0) if False else (0.0, 1.0, 0.0), (0, 0, -1), pk='out'); MAIN.grip(f, s, 'flat')
-MAIN.body(2560, 14, 8, 30, 0); MAIN.body(2600, 22, 12, 30, 0); MAIN.fb(2560, 'effort', 6); MAIN.fb(2590, 'effort', 6); MAIN.fb(2619, 'triumph_peak', 6)
+    for s, dy in (('R', -0.13), ('L', 0.13)):
+        MAIN.hand(s, f, V((-0.10, -3.15 + dy, h + 0.06)), (1.0, 0.0, 0.0), (0, 0, -1), pk='low'); MAIN.grip(f, s, 'flat')
+MAIN.body(2560, 14, 8, 0, 0); MAIN.body(2600, 22, 10, 0, 0); MAIN.fb(2560, 'effort', 6); MAIN.fb(2590, 'effort', 6); MAIN.fb(2619, 'triumph_peak', 6)
 MAIN.rest('R', 2640); MAIN.rest('L', 2640)
 # bow to the lens with an invisible-hat tip, palm sweep right->left (loop), wink
 MAIN.stance(2640, 0.9, -3.9, 0, z=0.0); MAIN.legs(2640, 'stand'); MAIN.body(2640, 0, 0, 0)
-MAIN.hand_local('R', 2648, (0.20, -0.08, 1.88), (0, 0, 1), (1, 0, 0), pk='high'); MAIN.grip(2648, 'R', 'pinch')
+MAIN.hand_local('R', 2648, (0.27, -0.10, 1.86), (0, 0, 1), (1, 0, 0), pk='high'); MAIN.grip(2648, 'R', 'pinch')
 MAIN.hand_local('R', 2662, (0.55, -0.28, 1.25), (0.6, -0.4, -0.3), (0, 0, 1), pk='out'); MAIN.grip(2662, 'R', 'flat')
 MAIN.body(2650, 0, 0, 0); MAIN.body(2668, 42, 14, 0); MAIN.body(2680, 40, 12, 0); MAIN.body(2692, 6, -4, 0)
 MAIN.hand_local('R', 2684, (0.55, -0.35, 1.10), (0.6, -0.6, 0), (0, 0, 1), pk='out')
@@ -466,11 +467,11 @@ PAD_PILE.location = (0.9, -1.0, 0.035); PAD_PILE.rotation_euler = (0, 0, math.ra
 show_ranges(PAD_BONNET, [(374, 692)]); NOTE_TUCK.location = PAD_BONNET.location + V((0.0, 0.02, 0.012)); NOTE_TUCK.rotation_euler = (0, 0, math.radians(35)); show_ranges(NOTE_TUCK, [(374, 692)])
 # belt pad visible while SECOND is (S1-S5)
 PAD_BELT.matrix_parent_inverse = Matrix(); PAD_BELT.location = (0.14, 0.0, 0.10); PAD_BELT.rotation_euler = (math.radians(90), 0, math.radians(90))
-show_ranges(PAD_BELT, [(1, 918)])
+show_ranges(PAD_BELT, [(FEND + 5, FEND + 6)])
 
 # ================================================================== the chart: the 6 zebra bars rise into bars (S13)
 ZEBRA = [OB[f'Zebra{i}'] for i in range(6)]
-BAR_FINAL = [1.8, 1.62, 1.44, 1.22, 1.0, 0.8]      # index 0 = y +3.15 (screen left from +X), ..., 5 = y -3.15 (under half)
+BAR_FINAL = [1.5, 1.36, 1.2, 1.03, 0.86, 0.68]      # index 0 = y +3.15 (screen left from +X), ..., 5 = y -3.15 (under half)
 order = list(range(6))[::-1]
 for i, zb in enumerate(ZEBRA[::-1]):
     pass
@@ -483,11 +484,11 @@ for i, zb in enumerate(ZEBRA):           # ZEBRA[0] is y=-3.15 ... ZEBRA[5] y=+3
     def key(f, h, sx):
         zb.scale = (sx, 1.0, h); zb.location = (base.x, base.y, h / 2.0)
         zb.keyframe_insert('scale', frame=f); zb.keyframe_insert('location', frame=f)
-    key(1, 0.012, 1.0); key(2476 + i * 4, 0.012, 1.0); key(2476 + i * 4 + 26, 1.8, 0.16)
+    key(1, 0.012, 1.0); key(2476 + i * 4, 0.012, 1.0); key(2476 + i * 4 + 26, 1.5, 0.16)
     if i < 5:
-        key(2546 + (4 - i) * 12, 1.8, 0.16); key(2546 + (4 - i) * 12 + 22, h_final, 0.16)
+        key(2546 + (4 - i) * 12, 1.5, 0.16); key(2546 + (4 - i) * 12 + 22, h_final, 0.16)
     else:
-        key(2560, 1.8, 0.16); key(2619, 0.8, 0.16)
+        key(2560, 1.5, 0.16); key(2619, 0.68, 0.16)
     key(FEND, h_final, 0.16)
     zb.pass_index = 20 + i
 print('SHOTS_DONE')

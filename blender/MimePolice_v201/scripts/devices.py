@@ -110,14 +110,14 @@ show_ranges(cnt, [(768, 870)])
 M_FRAME = emit_mat('ChartFrame', CYAN, 5.0)
 cu = bpy.data.curves.new('ChartFrame', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.025
 sp = cu.splines.new('POLY'); sp.points.add(3); sp.use_cyclic_u = True
-for i, (y, z) in enumerate(((-3.7, 0.02), (3.7, 0.02), (3.7, 2.55), (-3.7, 2.55))): sp.points[i].co = (-0.45, y, z, 1)
+for i, (y, z) in enumerate(((-3.7, 0.02), (3.7, 0.02), (3.7, 2.25), (-3.7, 2.25))): sp.points[i].co = (-0.45, y, z, 1)
 fr = OB.new('ChartFrame', cu); C_DEV.objects.link(fr); cu.materials.append(M_FRAME); fr.visible_shadow = False
 key_hide(fr, 1, True); key_hide(fr, 2481, False)
 M_TITLE = img_mat('ChartTitle', os.path.join(TEX, 'chart_title.png'), alpha=True, emit=3.0)
-ti = plane('ChartTitle', 4.6, 0.75, M_TITLE, c=C_DEV); ti.location = (-0.42, 0.0, 2.25); ti.rotation_euler = (math.radians(90), 0, math.radians(90)); ti.visible_shadow = False
+ti = plane('ChartTitle', 4.6, 0.75, M_TITLE, c=C_DEV); ti.location = (-0.42, 0.0, 1.95); ti.rotation_euler = (math.radians(90), 0, math.radians(90)); ti.visible_shadow = False
 pop(ti, 2484, 8)
 M_REP = img_mat('ChartRep', os.path.join(TEX, 'chart_reportedly.png'), alpha=True, emit=2.0)
-rp = plane('ChartReportedly', 1.2, 0.21, M_REP, c=C_DEV); rp.location = (-0.42, 2.7, 1.98); rp.rotation_euler = (math.radians(90), 0, math.radians(90)); rp.visible_shadow = False
+rp = plane('ChartReportedly', 1.2, 0.21, M_REP, c=C_DEV); rp.location = (-0.42, 2.7, 1.68); rp.rotation_euler = (math.radians(90), 0, math.radians(90)); rp.visible_shadow = False
 pop(rp, 2517, 8)
 cnt2, cmd2, cids2 = gn_counter('HalfReadout', '-', '%+', LIME, 0.5)
 for f in range(2590, FEND + 1, 2):
@@ -126,7 +126,7 @@ for f in range(2590, FEND + 1, 2):
     cnt2.keyframe_insert(f'modifiers["GN"].properties.inputs.{cids2["Count"]}.value', frame=f)
 for fcu in iter_fcurves(cnt2.animation_data.action):
     for k in fcu.keyframe_points: k.interpolation = 'CONSTANT'
-cnt2.location = (0.30, -3.15, 2.0); cnt2.rotation_euler = (math.radians(90), 0, math.radians(90))
+cnt2.location = (0.30, -4.0, 1.3); cnt2.rotation_euler = (math.radians(90), 0, math.radians(90))
 show_ranges(cnt2, [(2598, FEND)])
 # the last bar glows lime once it is under half (f2600+): its own material with keyed emission
 M_BAR = mat_basic('BarLime', '#F4F4EE', 0.45)
@@ -147,7 +147,6 @@ def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f
 dev('note_rim', 3, LIME, 'outline', on(1, 30, r=4))
 dev('cap_rim', 4, CYAN, 'outline', on(158, 10))
 dev('note_glow', 3, LIME, 'fill', on(205, 22))
-dev('pad_rim', 5, RED, 'outline', on(290, 22))
 dev('mayor_rim', 6, LIME, 'outline', on(506, 12))
 dev('bonnetpad_rim', 7, RED, 'outline', on(560, 28))
 dev('caps_glow', 8, LIME, 'fill', on(843, 18, 0.7))

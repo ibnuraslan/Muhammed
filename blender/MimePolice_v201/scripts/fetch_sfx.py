@@ -14,9 +14,13 @@ Q = {  # key: (query, min_dur, max_dur)
  'stomp': ('stomp footstep', 0.1, 1.5), 'tiptoe': ('tiptoe footsteps', 0.5, 8), 'pocket': ('clothes rustle', 0.2, 3),
  'knuckle': ('knuckles cracking', 0.1, 3), 'doorslap': ('hit metal car', 0.1, 2), 'clap': ('single clap', 0.05, 1),
 }
-cred = []
+import time
+cj = os.path.join(OUT, 'credits.json')
+cred_d = json.load(open(cj)) if os.path.exists(cj) else {}
 for k, (q, a, b) in Q.items():
     p = os.path.join(OUT, k + '.mp3')
+    if k in cred_d: continue
+    time.sleep(3)
     url = 'https://freesound.org/apiv2/search/text/?' + urllib.parse.urlencode({'query': q, 'filter': f'license:"Creative Commons 0" duration:[{a} TO {b}]',
           'fields': 'id,name,username,duration,previews,url', 'page_size': 5, 'sort': 'rating_desc'})
     try:
@@ -27,6 +31,7 @@ for k, (q, a, b) in Q.items():
     r = d['results'][0]
     if not os.path.exists(p):
         open(p, 'wb').write(urllib.request.urlopen(r['previews']['preview-hq-mp3'], timeout=60).read())
-    cred.append(f"- {r['name']} — {r['username']} — CC0 — https://freesound.org/people/{r['username']}/sounds/{r['id']}/  ({k})")
+    cred_d[k] = f"- {r['name']} — {r['username']} — CC0 — https://freesound.org/people/{r['username']}/sounds/{r['id']}/  ({k})"
+    json.dump(cred_d, open(cj, 'w'), indent=0)
     print('GOT', k, r['name'], round(r['duration'], 1))
-open(os.path.join(OUT, 'credits.txt'), 'w').write('\n'.join(cred) + '\n')
+open(os.path.join(OUT, 'credits.txt'), 'w').write('\n'.join(v for k, v in sorted(cred_d.items()) if os.path.exists(os.path.join(OUT, k + '.mp3'))) + '\n')
