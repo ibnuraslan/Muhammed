@@ -121,8 +121,7 @@ anchor = bpy.data.objects.new('CounterAnchor', None); C_DEV.objects.link(anchor)
 vals1 = list(range(0, 61, 2))
 for k, v in enumerate(vals1):
     t_ = text_obj('Mi_a%02d' % k, '%d mi' % v, LIME, 0.32, anchor)
-    f0 = 1602 + k * 3; f1 = f0 + 3 if k < len(vals1) - 1 else 1690
-    f1 = max(f1, f0 + 3)
+    f0 = 1602 + k * 2; f1 = f0 + 2 if k < len(vals1) - 1 else 1689
     ramp_vis([t_], f0, f1); CNT.append(t_)
 vals2 = list(range(60, 251, 5))
 anchor2 = bpy.data.objects.new('CounterAnchor2', None); C_DEV.objects.link(anchor2); anchor2.parent = root; anchor2.location = (0.7, -1.0, 2.3)
