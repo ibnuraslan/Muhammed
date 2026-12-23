@@ -77,3 +77,8 @@ Nothing has been sent to the client.
   top of the range; documented in README, not changed so the package equals the watched preview).
 - Limb check on the package: 0 arm-in-body hits (remaining flags explained in README).
 - `Raft133Days_v201_2K.mp4` 1440×2560 upscale, 75.6 MB.
+
+## 20:15 UTC: seating rule (CAST_AND_BRIEF.md, commit 23e87173)
+- C23 has no chairs, sofas, stools or benches. Seated poses = sitting on the raft deck (heels S36–S38/S42–S43, knocked back S28).
+- Body vs raft on the package: 0 crossings in every seated range. Front/side/3-4 stills at f1270, f1700, f2100 checked by eye
+  (`checks/seating_front_side_34.jpg`). No re-render needed.
