@@ -295,7 +295,6 @@ DEV = []
 def dev(name, c, w, h, rot, f0, f1, col='#3FE0FF'):
     o = PR.outline(name, c, w, h, C_FX, rot=rot, col=col); PR.pop(o, f0, f1, FEND); DEV.append(o); return o
 dev('HL_Phone', H['phone'].location + V((0.02, 0, 0)), 0.12, 0.22, (90, 0, 90), 336, 420)
-dev('HL_News', H['news'].location + V((0, -0.06, 0.12)), 0.5, 0.16, (55, 0, 0), 470, 620)
 dev('HL_Plaque', OB['TrophyPlaque'].matrix_world.translation + V((0, -0.01, 0)), 0.2, 0.11, (90, 0, 0), 760, 846)
 dev('HL_Patch', TEE_C + V((0.06, -0.05, 0.03)), 0.12, 0.1, (0, 0, 90), 1560, 1630, col='#FF3B3B')
 dev('HL_Stitch', TEE_C + V((-0.05, 0.05, 0.03)), 0.12, 0.07, (0, 0, 90), 1640, 1700)

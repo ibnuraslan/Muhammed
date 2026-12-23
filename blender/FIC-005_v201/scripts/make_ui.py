@@ -44,7 +44,7 @@ random.seed(4)
 im = Image.new('RGB', (1400, 1900), (238, 232, 216)); d = ImageDraw.Draw(im)
 ctext(d, 1400, 50, 'THE WORLD HERALD', fnt(120), (25, 25, 25)); d.rectangle([60, 210, 1340, 218], fill=(25, 25, 25))
 ctext(d, 1400, 232, 'MONDAY, MARCH 3, 2037', fnt(48), (60, 60, 60)); d.rectangle([60, 300, 1340, 304], fill=(25, 25, 25))
-ctext(d, 1400, 350, 'WAR DECLARED', fnt(200), (150, 18, 22))
+ctext(d, 1400, 370, 'WAR DECLARED', fnt(150), (150, 18, 22))
 d.rectangle([80, 640, 760, 1120], fill=(150, 150, 150)); d.rectangle([100, 660, 740, 1100], fill=(110, 115, 120))
 for k in range(6):
     x0 = 100 + random.randint(0, 500); d.polygon([(x0, 1100), (x0 + 80, 900 - k * 20), (x0 + 160, 1100)], fill=(80, 82, 86))

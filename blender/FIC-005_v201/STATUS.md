@@ -42,3 +42,12 @@ Plan: blender/director/plans/FIC005_MuseumFuture_PLAN.md (audited, pass 2 PASS).
   with no warnings.
 - **Split rendering:** `render_range.sh` + `RENDER_READY.md` pushed. Range 1 (1–785) is rendering here: 153/785 done at 5.7–9 s/frame.
   This session's renderer continues through all ranges as a fallback.
+
+## 00:15 UTC, Dec 24
+- Range 1 preview (VO timing) watched f1–470 on contact pages, every frame. Hook, pull-back, logo banner (sharp from about f60) and
+  the phone "2041" beat are clean.
+- Fault fixed: the newspaper headline was cropped ("VAR DECLARE") because the text overflowed the texture, and the highlight outline
+  showed as stray cyan lines across the page. The texture is regenerated, the outline removed and the framing re-centred
+  (`build_vo2`). f403–577 are re-rendering from the fixed build. The pushed .blend gets re-packaged with this fix (it is in range 1
+  only, so the helper ranges 2–4 are unaffected).
+- Render: 323/785 range-1 frames, 5.7–9 s/frame.
