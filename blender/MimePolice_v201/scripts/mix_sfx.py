@@ -55,7 +55,7 @@ C += [(1505, 'tiptoe', -22, 0.0, 2.6), (1505, 'steps', -26, 0.0, 2.6)]
 C += [(1570, 'skid', -16), (1566, 'steps', -27, 0.0, 1.0), (1624, 'whoosh', -19), (1672, 'clap', -26)]
 # S11 stomping strut, her steps, whoosh, laughter from the bystanders, door slap
 C += [(f, 'stomp', -21) for f in (1698, 1730, 1762)] + [(1688, 'steps', -27, 0.0, 1.9), (1753, 'whoosh', -21), (1803, 'whoosh', -19), (1855, 'whoosh', -22)]
-C += [(1897, 'whoosh', -21), (1910, 'laugh', -19), (1945, 'laugh', -21), (1926, 'slap', -21), (1925, 'steps', -27, 0.0, 1.5)]
+C += [(1897, 'whoosh', -21), (1910, 'laugh', -25), (1945, 'laugh', -27), (1926, 'slap', -21), (1925, 'steps', -27, 0.0, 1.5)]
 # S12 whoosh, card slides out of the crate, line rustle, taxi roars in, cards snap up, braking, whooshes
 C += [(2066, 'whoosh', -21), (2084, 'cardslide', -17), (2131, 'whoosh', -21), (2199, 'whoosh', -20), (2205, 'roar', -12)]
 C += [(2259, 'whoosh', -20), (2299, 'cloth', -19), (2301, 'cloth', -21), (2303, 'cloth', -21), (2329, 'whoosh', -20), (2335, 'skid', -21)]

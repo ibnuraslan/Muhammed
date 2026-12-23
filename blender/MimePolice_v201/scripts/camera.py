@@ -74,8 +74,8 @@ ckf(4, 550, OLDER, 1.25, 50, az=-8, el=-0.08, fs=4)
 PADB = PAD_BONNET.location
 ck(4, 552, PADB + V((0.55, 0.60, 0.42)), PADB, 60, 9)
 ck(4, 607, PADB + V((0.40, 0.48, 0.36)), PADB, 66, 9)
-ckf(4, 609, OLDER, 1.05, 50, az=12, el=-0.06, fs=2.8)
-ckf(4, 692, OLDER, 0.82, 55, az=4, el=-0.05, fs=2.8)
+ckf(4, 609, OLDER, 1.05, 50, az=-14, el=-0.06, fs=2.8)
+ckf(4, 692, OLDER, 0.82, 55, az=-6, el=-0.05, fs=2.8)
 # ---------------- S5 mayor points ("fired"); whip to SECOND's shock + cap fling; caps rain (counter); MAIN looks up
 ckf(5, 693, OLDER, 1.45, 45, az=-28, el=-0.25, fs=4)
 ckf(5, 725, OLDER, 1.30, 48, az=-22, el=-0.22, fs=4)
@@ -92,9 +92,9 @@ cnt.location = (0.2, 1.0, 5.6); _z = (V((0.9, -6.6, 1.1)) - V(cnt.location)).nor
 cnt.rotation_euler = (V((0, 0, 0)) - _z).to_track_quat('-Z', 'Y').to_euler(); cnt.rotation_euler = (_z).to_track_quat('Z', 'Y').to_euler()
 # ---------------- S6 mayor arc, idea macro, whip down to MAIN's invisible box
 ckf(6, 919, OLDER, 1.30, 45, az=-20, el=-0.08, fs=4)
-ckf(6, 966, OLDER, 1.15, 48, az=10, el=-0.06, fs=4)
-ckf(6, 969, OLDER, 0.70, 55, az=24, el=0.0, fs=2.8, tdz=0.02)
-ckf(6, 1019, OLDER, 0.62, 58, az=16, el=0.0, fs=2.8, tdz=0.04)
+ckf(6, 966, OLDER, 1.15, 48, az=-10, el=-0.06, fs=4)
+ckf(6, 969, OLDER, 0.75, 52, az=-18, el=0.0, fs=2.8, tdz=0.02)
+ckf(6, 1019, OLDER, 0.68, 55, az=-12, el=0.0, fs=2.8, tdz=0.04)
 mb = HP(MAIN, 1050)
 ck(6, 1021, mb + V((0.6, -2.6, 0.2)), mb + V((0, 0, -0.35)), 35, 4)
 ck(6, 1060, mb + V((-0.4, -2.4, 0.1)), mb + V((0, 0, -0.35)), 35, 4)

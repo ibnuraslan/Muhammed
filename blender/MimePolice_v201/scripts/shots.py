@@ -140,10 +140,11 @@ OLDER.rest('R', 790); rail_hands(919)
 # S6: frown -> eyes dart -> idea peak (index up f985) -> points down at the street f1021
 OLDER.body(919, 4, 6, 0); OLDER.body(940, 4, 6, 12); OLDER.body(952, 4, 6, -10); OLDER.body(968, 0, -6, 0, 4); OLDER.body(1000, -2, -10, 0, -3)
 OLDER.fb(919, 'frown_s', 8); OLDER.fb(940, 'focus', 6); OLDER.fb(962, 'neutral', 6); OLDER.fb(975, 'idea_peak', 6); OLDER.fb(1004, 'smile', 8); OLDER.blink(960, 1050)
-OLDER.rest('R', 970)
-OLDER.hand('R', 985, OLDER.W(985, 0.30, -0.18, 1.62), OLDER.WD(985, (0, 0, 1)), OLDER.WD(985, (1, 0, 0)), pk='low'); OLDER.grip(980, 'R', 'point')
-OLDER.hand('R', 1005, OLDER.W(1005, 0.32, -0.18, 1.64), OLDER.WD(1005, (0, 0.05, 1)), OLDER.WD(1005, (1, 0, 0)), pk='low')
-OLDER.hand('R', 1021, OLDER.W(1021, 0.52, -0.24, 1.28), OLDER.WD(1021, (0.8, -0.5, -0.6)), OLDER.WD(1021, (0, 0, -1)), pk='out')
+OLDER.rest('L', 970)
+OLDER.hand('L', 985, OLDER.W(985, 0.30, 0.20, 1.58), OLDER.WD(985, (0, 0, 1)), OLDER.WD(985, (1, 0, 0)), pk='low'); OLDER.grip(980, 'L', 'point')
+OLDER.hand('L', 1005, OLDER.W(1005, 0.32, 0.20, 1.60), OLDER.WD(1005, (0, -0.05, 1)), OLDER.WD(1005, (1, 0, 0)), pk='low')
+OLDER.hand('L', 1021, OLDER.W(1021, 0.50, 0.10, 1.28), OLDER.WD(1021, (0.8, -0.3, -0.6)), OLDER.WD(1021, (0, 0, -1)), pk='out')
+OLDER.rest('L', 1060)
 OLDER.body(1021, 12, 14, -16)
 # S7: points at MAIN below (f1093-1101), then delighted
 OLDER.hand('R', 1093, OLDER.W(1093, 0.50, -0.30, 1.30), OLDER.WD(1093, (0.7, -0.6, -0.5)), OLDER.WD(1093, (0, 0, -1)), pk='out')
@@ -337,12 +338,13 @@ WOMAN.stance(2469, 0.3, -4.9, -90, z=0.15); WOMAN.legs(2469, 'stand'); WOMAN.sta
 hide_ranges(WOMAN, [(1500, 2559)])
 
 # ================================================================== extras: residents / bystanders (S11 laugh, S12 cards)
-for a, (x, y, yw) in ((EX1, (-1.6, 6.7, -120)), (EX2, (-0.6, 6.9, -110))):
+for a, (x, y, yw) in ((EX2, (-1.0, 6.8, -115)),):
     a.stance(1896, x, y, yw, z=0.15); a.legs(1896, 'stand')
     a.fb(1910, 'laugh', 8); a.fb(1945, 'laugh', 6); a.fb(1985, 'smile', 8); a.blink(1930, 1990)
     a.body(1910, 8, -4, 0, 4); a.body(1940, 4, 6, 0, -4); a.body(1970, 6, -2, 0, 2)
-EX1.stance(2016, -0.6, 4.75, -90, z=0.15); EX2.stance(2016, 0.4, 4.75, -90, z=0.15)
-for a in (EX1, EX2):
+EX2.stance(2016, 0.0, 4.75, -90, z=0.15)
+hide_ranges(EX1, [(FEND + 5, FEND + 6)])
+for a in (EX2,):
     a.legs(2016, 'stand'); a.fb(2150, 'determined', 8); a.fb(2300, 'stern', 6); a.fb(2340, 'smile', 8)
     a.hand_local('R', 2140, (0.22, -0.20, 0.95), (0, 0, 1), (1, 0, 0), pk='low'); a.grip(2140, 'R', 'fist')
     a.hand_local('R', 2298, (0.25, -0.22, 0.98), (0, 0, 1), (1, 0, 0), pk='low')
@@ -350,7 +352,7 @@ for a in (EX1, EX2):
     a.hand_local('R', 2376, (0.44, -0.22, 1.64), (0, 0, 1), (1, 0, 0), pk='low')
     a.blink(2200, 2350); a.rest('R', 2130); a.rest('R', 2377)
     park(a, 2377)
-    hide_ranges(a, [(1896, 2376)])
+    hide_ranges(a, [(FEND + 5, FEND + 6)])      # no extras: every extra would be a clone of a cast face
 
 # ================================================================== write all performances
 for a in ACT.values(): a.finalize(FEND)
@@ -398,7 +400,7 @@ c0_home = (CARDS[0].location.copy(), CARDS[0].rotation_euler.copy())
 CARDS[0].keyframe_insert('location', frame=2016); CARDS[0].keyframe_insert('rotation_euler', frame=2016)
 CARDS[0].keyframe_insert('location', frame=2083); CARDS[0].keyframe_insert('rotation_euler', frame=2083)
 bake_follow(CARDS[0], WOMAN, 'R', 2084, 2376, 'fist', step=2)
-for k, a in ((1, EX1), (2, EX2)):
+for k, a in ():
     ROT_OFF[CARDS[k].name] = ROT_OFF[CARDS[0].name]; bake_follow(CARDS[k], a, 'R', 2016, 2376, 'fist', step=2)
 # crate + table at the mayor's spot (S12 only)
 TABLE.location = (TBL.x, TBL.y, 0.15); CRATE.location = (TBL.x, TBL.y, 0.15 + 0.84)

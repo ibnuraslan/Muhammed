@@ -125,7 +125,7 @@ ACT['MAIN'] = MAIN
 
 COSTUME = {   # placeholder / overlay costume per role (texture recolours only)
     'SECOND': {'Shirt': '#1E2F55', 'Trousers': '#1B2233', 'Footwear': '#15161A'},
-    'OLDER': {'Shirt': '#3A3F4B', 'Trousers': '#2C2F38'},
+    'OLDER': {'Shirt': '#2F3542', 'Trousers': '#2A2D36'},
     'YOUNG': {'Shirt': '#EFE6D0', 'Trousers': '#B8322E'},
     'WOMAN': {'Shirt': '#C8343A', 'Trousers': '#EDE3CC'},
     'EX1': {'Shirt': '#2E8B57', 'Trousers': '#3B3B44'},
@@ -135,16 +135,25 @@ for role in ('SECOND', 'OLDER', 'YOUNG', 'WOMAN', 'EX1', 'EX2'):
     src_role = {'EX1': 'YOUNG', 'EX2': 'SECOND'}.get(role, role)
     path, cname, real = rig_for(src_role)
     a = AC.Actor(role, path, C_CH, src_coll=cname); a.real = real
-    if not real or role.startswith('EX') or role == 'SECOND':
+    if not real or role.startswith('EX') or role in ('SECOND', 'OLDER'):
         for part, hexc in COSTUME[role].items():
             for m in mats_like(a, part): tint_mat(m, hexc, 1.0)
     ACT[role] = a
 SECOND, OLDER, YOUNG, WOMAN, EX1, EX2 = (ACT[k] for k in ('SECOND', 'OLDER', 'YOUNG', 'WOMAN', 'EX1', 'EX2'))
+# OLDER skin reads orange under the warm key: pull the skin texture saturation down a little
+for o in [o for a_ in (OLDER, SECOND, YOUNG) if getattr(a_, 'real', False) for o in a_.meshes]:
+    for m in o.data.materials:
+        if m and 'Skin' in m.name and m.use_nodes:
+            N = m.node_tree.nodes; L = m.node_tree.links; P = N.get('Principled BSDF'); t = N.get('TEX_color')
+            if P and t and P.inputs['Base Color'].links:
+                src = P.inputs['Base Color'].links[0].from_socket
+                hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.78; hs.inputs['Value'].default_value = 1.04
+                L.new(src, hs.inputs['Color']); L.new(hs.outputs['Color'], P.inputs['Base Color'])
 
 # police cap for SECOND (and the library cap for the rain)
 LIB_CAP, cap_dim = bake_glb('policehat.glb', 'Lib_Cap')
 cap_hero = OB.new('CopCap', LIB_CAP.data.copy()); C_CH.objects.link(cap_hero)
-place_on_head(SECOND, cap_hero, 0.27, lift=0.015, tilt=(0, -4, 0))
+place_on_head(SECOND, cap_hero, 0.27, lift=-0.035, tilt=(0, -4, 0))
 # mayor: sash (red-yellow-blue band across the chest) as a thin curved strip parented to Spine2
 M_SASH = bpy.data.materials.new('Sash'); M_SASH.use_nodes = True
 _n = M_SASH.node_tree.nodes; _l = M_SASH.node_tree.links

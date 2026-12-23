@@ -367,6 +367,8 @@ box('MayorParapet', (3.4, 0.16, 0.92), (-9.0, 6.18, BALC_Z + 0.46), M_TRIM, bev=
 box('MayorParapetCap', (3.55, 0.26, 0.08), (-9.0, 6.18, BALC_Z + 0.96), M_TRIM, bev=0.02)
 for sx in (-1, 1): box(f'MayorParapetSide{sx}', (0.16, 1.2, 0.92), (-9.0 + sx * 1.62, 6.75, BALC_Z + 0.46), M_TRIM, bev=0.02)
 box('MayorFrenchWin', (1.5, 0.06, 2.4), (-9.0, 7.47, BALC_Z + 1.2), M_GLASS, bev=0.01)
+for _k, _x in enumerate((-11.6, -6.4)):
+    _b = awning(f'CHBannerUp{_k}', 1.0, depth=3.2, drop=0.0, mat=M_FLAG if _k == 0 else M_AWN[3]); _b.location = (_x, 7.38, BALC_Z + 3.4); _b.rotation_euler = (math.radians(90), 0, math.pi)
 for _sx in (-1, 1): box(f'MayorShutter{_sx}', (0.75, 0.05, 2.4), (-9.0 + _sx * 1.2, 7.44, BALC_Z + 1.2), M_WFRAME if False else louvre_mat(f'MayorShut{_sx}', '#2F7D4F'), bev=0.01)
 box('MayorFrenchFrame', (1.8, 0.05, 2.7), (-9.0, 7.49, BALC_Z + 1.3), M_TRIM, bev=0.01)
 # flag pole + flag

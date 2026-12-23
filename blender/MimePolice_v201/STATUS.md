@@ -62,3 +62,13 @@
   thumbs-down read as a flat palm at line distance -> replaced by a palm-down "slow down" pat (plan deviation, simplify rule).
 - 125 restaged MAIN frames re-rendered (flip, chart press, bow). Preview frames on disk: 541 of 1350.
 - Still waiting for SECOND / OLDER / YOUNG on `claude/cast-nl-rigs` (READY.md lists only WOMAN at 16:03).
+
+## 16:50 UTC (T+4:25)
+- OLDER (mayor) and SECOND (corrupt cop) rigs landed and are in the film: mayor = dark suit recolour of the cardigan (flat cap
+  and glasses kept: they are part of his hair/face meshes), close-ups favour his right side (README limit 1), "idea" finger
+  moved to his far hand (the near hand filled the lens), warm skin pulled to neutral (saturation 0.78); cop = navy recolour of
+  the hoodie + joggers, black shoes, police cap on the head bone (lowered onto the hair).
+- Extras dropped: every extra would have been a copy of a cast face (clone). S11 laughter comes from YOUNG in the taxi; the S12
+  line is WOMAN (card) + MAIN (palm-pat). Plan deviation logged.
+- Preview frames on disk: 641 / 1350 (all frames with MAIN/WOMAN/OLDER only). Next: the SECOND frames (S1-S5) as soon as the
+  current batch ends, then YOUNG (~430 frames) when his rig lands (still not on the branch at 16:30).
