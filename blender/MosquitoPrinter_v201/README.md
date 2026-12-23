@@ -36,6 +36,7 @@ ASSETS_DIR holds the downloaded free assets (Sketchfab CC-BY via Objaverse, Poly
 | clip_scan / limb_check / body_prop_cross (pipeline) | not applicable: they look for MPFB bone names; replaced by the cast-rig check above (as in C27/C32) |
 | Packed file vs preview (factory-startup render of 4 frames) | match (mean abs diff 0.2–4.7 levels; noise + 1K prop textures) |
 | Natural posture rule (Dec 24) | no kneeling or squatting; the only low pose is bending at the hips over the microscope/printer |
+| Seating rule (commit 23e87173) | not applicable: nobody sits in this film (MAIN and WOMAN stand in every human shot; the two lab stools are untouched props) |
 
 ## Known limits (honest list for the director)
 1. Faces: the 22-key Tripo face kit; expressions change on every beat, but the faces stay slightly toy-like next to the sets.
