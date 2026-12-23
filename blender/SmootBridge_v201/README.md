@@ -43,6 +43,13 @@ the pavement beside a chalk "0" (loops to frame 1).
 | Package vs preview | frames re-rendered from the packed file at preview settings: RMSE 0.5–3.4 % (`checks/package_vs_preview_rmse.txt`) |
 | Logo | DA KRAS FILMS paint-can label: S10 close-up f1100–1130 (dip) + beside MAIN at the stack base f2290–2402 and f2730–2820 |
 
+## Render check: PASS
+- Packed file opens with `--factory-startup`: 1080×1920 @ 100 %, 60 fps, frames 1–2820, camera FilmCam, PNG → `//render/`,
+  0 libraries, 0 unpacked images/fonts, VO packed + in the sequencer.
+- 3 full-resolution test frames from the packed file at the final settings (96 spp adaptive, OIDN, motion blur): f41 **270 s**,
+  f1421 **275 s**, f2797 **416 s** on a 4-core cloud CPU; none black, empty or pink (`checks/fullres_test_frames.jpg`).
+- Package vs preview (same preview settings): RMSE 0.5–3.4 % (`checks/package_vs_preview_rmse.txt`).
+
 ## Known limits (honest list for the director)
 1. YOUNG is a fallback rig (no face keys, Tripo face); the cast session's rig never landed. Students act through body and hands.
 2. MAIN's expressions are subtle by nature of this rig (heavy brows, big moustache hide the smile keys); laughs and grins read,

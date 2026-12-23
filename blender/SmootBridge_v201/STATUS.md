@@ -105,3 +105,11 @@
   texture-space mask (assets/young_b_recolour_mask.png, large cloth islands only), checked at 1080 crop: navy jacket, green
   sweater/jeans, clean skin. Re-rendering B's ranges (f1–121, 317–437, 559–686, 1374–1522) now, then reassemble, repackage,
   3 full-res test frames, push.
+
+## 20:39 UTC (T+7:20): delivered to the branch (director review pending)
+- YOUNG B ranges re-rendered with the texture-space recolour and watched (every frame); spliced; preview + 2K reassembled.
+- Final package from film_r25: 90.4 MB, factory-startup clean, all packed; package vs preview RMSE 0.5–3.4 %.
+- Full-res test frames from the package: f41 270 s, f1421 275 s, f2797 416 s (4 cores); clean (checks/fullres_test_frames.jpg).
+- Files: SmootBridge_v201_60fps.blend, SmootBridge_v201_preview.mp4 (540×960 30 fps, VO + SFX + captions, 47.0 s),
+  SmootBridge_v201_2K.mp4 (1440×2560, 79 MB), VO, README (checks + known limits), SETTINGS, CREDITS, scripts, checks.
+- Status: **ON HOLD until the director reviews**. Nothing has been sent to the client. No paid renders, no Tripo credits spent.
