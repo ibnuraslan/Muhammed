@@ -142,8 +142,7 @@ mr = ring('MineRing', 0.36, 0.008, RED, 3.0); mr.location = MINE + Vector((0, 0,
 pop_scale(mr, 2140, 2209)
 # D2 lime outline on the plane (b31 "a plane"): the biggest parts
 pl_parts = sorted([o for o in pobjs if o.type == 'MESH'], key=lambda o: -len(o.data.polygons))[:5]
-OL_P = [props.outline(o, LIME, 0.018, C_DEV, 6.0) for o in pl_parts]
-ramp_vis(OL_P, 2661, 2701)
+OL_P = []    # outline dropped: on the thin plane it filled the whole silhouette (read as a toy)
 
 # ======================= SKY: day -> dusk -> moonlit night -> dawn -> day (b23-b24) =======================
 W = sc.world.node_tree; WN = W.nodes
