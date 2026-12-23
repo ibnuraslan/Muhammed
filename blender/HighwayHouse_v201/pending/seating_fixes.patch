@@ -1,0 +1,153 @@
+diff --git a/blender/HighwayHouse_v201/scripts/camera.py b/blender/HighwayHouse_v201/scripts/camera.py
+index 20c23e8..c8299c2 100644
+--- a/blender/HighwayHouse_v201/scripts/camera.py
++++ b/blender/HighwayHouse_v201/scripts/camera.py
+@@ -97,7 +97,7 @@ ck(8, 1437, (-2.0, 6.8, 8.4), (8.0, 9.0, 5.0), 30, 8)
+ ck(8, 1440, (0.75, -5.25, 2.10), FC8, 46, 2.8)
+ ck(8, 1484, (0.55, -5.1, 2.12), FC8, 52, 2.8)
+ # ---- S9 wheels on the deck -> his face on the terrace edge -> 120 deg orbit as day turns to blue hour
+-def FS9(f): return W(f, 0.14, 0, 1.66 - 0.30 - 0.5 + 0.02)
++def FS9(f): return W(f, 0.14, 0, 1.66 - 0.285)
+ ck(9, 1485, (6.5, -10.6, 7.25), (10.0, -15.0, 6.6), 30, 8)
+ ck(9, 1518, (4.5, -10.6, 7.2), (8.0, -15.5, 6.6), 30, 8)
+ ck(9, 1522, (5.8, -6.1, 1.35), FS9(1530), 42, 2.8)
+@@ -106,7 +106,7 @@ ck(9, 1600, (6.3, -5.6, 1.40), FS9(1600), 40, 2.8)
+ ck(9, 1625, (5.8, -5.85, 1.32), FS9(1620), 46, 2.8)
+ ck(9, 1646, (5.35, -5.75, 1.28), FS9(1640), 52, 2.8)
+ # ---- S10 kitchen at night
+-FK = lambda f: W(f, 0.12, 0, 1.66 - 0.38)
++FK = lambda f: W(f, 0.12, 0, 1.66 - 0.295)
+ ck(10, 1647, K + V((-1.6, -1.4, 1.75)), K + V((0.0, 0.8, 1.2)), 24, 4)
+ ck(10, 1672, K + V((-1.1, -0.9, 1.6)), K + V((0.0, 0.85, 1.25)), 28, 4)
+ ck(10, 1689, K + V((-0.8, -0.6, 1.5)), FK(1689), 32, 4)
+diff --git a/blender/HighwayHouse_v201/scripts/props_fx.py b/blender/HighwayHouse_v201/scripts/props_fx.py
+index 0cfa343..2758928 100644
+--- a/blender/HighwayHouse_v201/scripts/props_fx.py
++++ b/blender/HighwayHouse_v201/scripts/props_fx.py
+@@ -151,7 +151,7 @@ CAR_Y = -36.5
+ # glass on the hero car's driver side fully open (camera at the window)
+ for f, x in ((1, -6.0), (2366, -6.0), (2380, -5.6), (2440, -1.0), (2543, 6.5)):
+     CAR.location = (x, CAR_Y, 0.03); CAR.keyframe_insert('location', frame=f)
+-CAR.rotation_euler = (0, 0, 0)
++CAR.rotation_euler = (0, 0, 0); CAR.scale = (1.12, 1.12, 1.12)   # roomier cabin for this 1.77 m rig (head clears the roof)
+ set_interp(CAR, 'BEZIER')
+ show_ranges(CAR, [(1, 121), (2070, FEND)])
+ for ch in CAR.children: show_ranges(ch, [(1, 121), (2070, FEND)])
+diff --git a/blender/HighwayHouse_v201/scripts/set.py b/blender/HighwayHouse_v201/scripts/set.py
+index c392df0..2c22bc9 100644
+--- a/blender/HighwayHouse_v201/scripts/set.py
++++ b/blender/HighwayHouse_v201/scripts/set.py
+@@ -370,7 +370,7 @@ def ph(asset, loc, rz=0.0, scale=1.0):
+     return append_ph(asset, C_INT, K + Vector(loc), rz, scale)
+ TABLE = ph('painted_wooden_table', (0.0, 0.15, 0.0), 0.0, 0.8)
+ TABLE_TOP = 0.96 * 0.8
+-ph('painted_wooden_chair_02', (0.0, 0.95, 0.0), 0.0)
++ph('painted_wooden_chair_02', (0.0, 0.95, 0.0), 0.0, 0.8)     # seat 0.47 m (the asset's 0.585 m seat is too tall)
+ ph('painted_wooden_chair_02', (-0.75, -0.6, 0.0), math.radians(180) + 0.2)
+ ph('painted_wooden_stool', (1.3, -1.4, 0.0), 0.5)
+ ph('painted_wooden_cabinet', (2.2, 0.3, 0.0), math.radians(-90))
+diff --git a/blender/HighwayHouse_v201/scripts/shots.py b/blender/HighwayHouse_v201/scripts/shots.py
+index 57d1471..f41d38a 100644
+--- a/blender/HighwayHouse_v201/scripts/shots.py
++++ b/blender/HighwayHouse_v201/scripts/shots.py
+@@ -29,7 +29,7 @@ stance(937, -0.1, -34.15, 0.03, 90)              # S6 at the outer pipe mouth
+ stance(1010, 0.0, -26.2, 0.25, 90)  # in the pipe (walks +Y)
+ stance(1101, 0.0, -13.2, 0.25, 90)              # near the island exit
+ stance(1215, 0.15, -4.02, TERR_Z, -90)          # S7 by the porch post
+-stance(1485, 5.0, -4.40, TERR_Z, -90)           # S9 sitting on the terrace edge
++stance(1485, 5.0, -4.05, 0.0, -90)              # S9 sitting on the terrace edge (pelvis over the brick top, feet on the ground)
+ stance(1647, K.x, K.y + 0.95, 0.0, -90)         # S10 kitchen chair (faces -Y, window behind him)
+ stance(1890, K.x + 1.25, K.y + 1.30, 0.0, 90)   # S11 crouched at the fallen frame (faces the wall)
+ stance(1990, K.x + 0.45, K.y - 0.45, 0.0, 90)   # S11 end / S12 at the table (faces +Y over the table)
+@@ -61,7 +61,9 @@ def legs(f, kind, phase=0.0):
+     """stand / sit / crouch / crouchwalk(phase) / walk(phase) / kneel"""
+     if kind == 'stand': d = 0.0; ul = (2, 2); lg = (-3, -3); ft = (1, 1)
+     elif kind == 'sit': d = 0.40; ul = (86, 86); lg = (-88, -88); ft = (2, 2)
+-    elif kind == 'carsit': d = 0.42; ul = (80, 80); lg = (-62, -62); ft = (-12, -12)
++    elif kind == 'chair': d = 0.295; ul = (78, 78); lg = (-78, -78); ft = (0, 0)     # kitchen chair: seat top 0.47 m
++    elif kind == 'edge': d = 0.285; ul = (80, 80); lg = (-80, -80); ft = (0, 0)        # terrace edge: top 0.50 m, feet on the ground
++    elif kind == 'carsit': d = 0.36; ul = (95, 95); lg = (-51, -51); ft = (-44, -44)   # car: knees over the cushion, feet on the floor (0.22 m)
+     elif kind == 'crouch': d = 0.40; ul = (78, 78); lg = (-118, -118); ft = (40, 40)
+     elif kind == 'crouchwalk':
+         s = math.sin(phase); d = 0.33 + 0.02 * abs(math.cos(phase))
+@@ -245,19 +247,19 @@ body(1371, 0, -14, 4, 0); body(1440, 0, -18, -10, 0); body(1455, 0, -20, 10, -2)
+ fb(1440, 'frown_s', 6); fb(1450, 'surprise_peak', 6); fb(1468, 'eyeswide', 8)
+ 
+ # ================================================================== S9 (1485-1646): sits on the terrace edge with the mug; day -> night
+-legs(1485, 'sit'); body(1485, 8, -6, 10, 0); body(1520, 8, -8, 24, 0); body(1545, 8, -6, -18, 2); body(1565, 8, -8, 20, -2)
++legs(1485, 'edge'); body(1485, 8, -6, 10, 0); body(1520, 8, -8, 24, 0); body(1545, 8, -6, -18, 2); body(1565, 8, -8, 20, -2)
+ body(1585, 10, 0, -10, 0); body(1608, 10, -4, 18, 2); body(1630, 10, -2, -12, 0); body(1646, 10, 0, 0, 0)
+-MUG2 = lambda f: W(f, 0.36, -0.08, 0.98)
++MUG2 = lambda f: W(f, 0.36, -0.08, 1.06)
+ hand('R', 1485, MUG2(1485), WD(1485, (0.15, 0.25, -0.3)), WD(1485, (0, 1, 0.1)), 1.0)
+ hand('R', 1646, MUG2(1646), WD(1646, (0.15, 0.25, -0.3)), WD(1646, (0, 1, 0.1)), 1.0)
+ grip(RIGO, 1485, 'R', 'cup'); grip(RIGO, 1646, 'R', 'cup')
+-hand('L', 1485, W(1485, 0.42, 0.20, 0.70), WD(1485, (0.8, 0, -0.5)), WD(1485, (0, 0, -1)), 1.0)    # left hand on the knee
+-hand('L', 1646, W(1646, 0.42, 0.20, 0.70), WD(1646, (0.8, 0, -0.5)), WD(1646, (0, 0, -1)), 1.0)
++hand('L', 1485, W(1485, 0.40, 0.17, 0.60), WD(1485, (0.8, 0, -0.5)), WD(1485, (0, 0, -1)), 1.0)    # left hand on the knee
++hand('L', 1646, W(1646, 0.40, 0.17, 0.60), WD(1646, (0.8, 0, -0.5)), WD(1646, (0, 0, -1)), 1.0)
+ grip(RIGO, 1485, 'L', 'relaxed')
+ fb(1485, 'annoyed_s', 8); fb(1510, 'frown_s', 6); fb(1530, 'annoyed_s', 6); fb(1556, 'angry_s', 6); fb(1578, 'tired', 8); fb(1600, 'annoyed_s', 6); fb(1625, 'angry_s', 8)
+ 
+ # ================================================================== S10 (1647-1889): kitchen, the truck, dishes, the photo falls
+-legs(1647, 'sit'); body(1647, 6, 8, 0); body(1664, 6, 4, 40, 0); body(1676, 6, 2, 60, 2); body(1700, 6, 6, 20, 0); body(1736, 8, 10, -6, 0)
++legs(1647, 'chair'); body(1647, 6, 8, 0); body(1664, 6, 4, 40, 0); body(1676, 6, 2, 60, 2); body(1700, 6, 6, 20, 0); body(1736, 8, 10, -6, 0)
+ body(1790, 6, 4, 30, 0); body(1830, 2, -4, 45, -4); body(1845, 4, 0, 30, 0); body(1889, 6, 6, 10, 0)
+ TT = K.z + 0.96 * 0.8
+ for side, sg in (('R', -1), ('L', 1)):
+@@ -326,31 +328,37 @@ BOXP.location = BOX_T; BOXP.keyframe_insert('location', frame=2069)
+ show_ranges(BOXP, [(2070, FEND)])
+ for ch_ in BOXP.children: show_ranges(ch_, [(2070, FEND)])
+ for side, sg in (('R', -1), ('L', 1)):
+-    hand(side, 2070, FR_TABLE + V((-sg * 0.235, -0.02, 0.06)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
+-    hand(side, 2080, BOX_T + V((-sg * 0.235, 0, 0.42)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
+-    hand(side, 2094, BOX_T + V((-sg * 0.235, 0, 0.36)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
++    # S12 opens (cut at 2070) with the frame already lifted clear of the box rim: no frame or hand through the cardboard
++    hand(side, 2070, V((FR_TABLE.x - sg * (0.25 if sg > 0 else 0.265), FR_TABLE.y - 0.02, BOX_T.z + 0.50)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
++    hand(side, 2080, BOX_T + V((-sg * (0.25 if sg > 0 else 0.265), 0, 0.42)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
++    hand(side, 2094, BOX_T + V((-sg * 0.25, 0, 0.40)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
+     grip(RIGO, 2070, side, 'cup')
+ body(2070, 22, 34, 0); body(2097, 24, 36, 0)
+-for f, loc, rot in ((2070, FR_TABLE + V((0, 0, 0.02)), (math.radians(-60), 0, math.radians(-90))), (2080, BOX_T + V((0, 0, 0.45)), (math.radians(-10), 0, 0)),
++for f, loc, rot in ((2070, V((FR_TABLE.x, FR_TABLE.y, BOX_T.z + 0.53)), (math.radians(-30), 0, 0)), (2080, BOX_T + V((0, 0, 0.45)), (math.radians(-10), 0, 0)),
+                     (2094, BOX_T + V((0, 0, 0.36)), (math.radians(-12), 0, 0)), (2097, BOX_T + V((0, 0, 0.36)), (math.radians(-12), 0, 0))):
+     PHOTO_PIV.location = loc; PHOTO_PIV.rotation_euler = rot
+     PHOTO_PIV.keyframe_insert('location', frame=f); PHOTO_PIV.keyframe_insert('rotation_euler', frame=f)
++for fc in iter_fcurves(PHOTO_PIV.animation_data.action):
++    for k in fc.keyframe_points:
++        if int(k.co.x) == 2069: k.interpolation = 'CONSTANT'   # hard cut 2069|2070: no blur streak across it
+ # 2099 (whip): outside, carrying the box at the waist with both hands under it, walking to the car
+ BOX_HOLD = lambda f: W(f, 0.38, 0.0, 0.92)
+ legs(2099, 'stand'); body(2099, 6, 16, 0); body(2162, 4, 10, 6, 0)
+ WALK['s12'] = (2099, 2162, (0.0, -34.0), (-1.6, -35.6))
+ walk_cycle(2099, 2162)
+-for f in (2099, 2130, 2162):
++CARRY_F = list(range(2099, 2162, 3)) + [2162]    # hands, box and photo keyed on the same frames: no drift between keys
++for f in CARRY_F:
+     for side, sg in (('R', -1), ('L', 1)):
+-        hand(side, f, BOX_HOLD(f) + WD(f, (0.0, sg * 0.21, -0.02)), WD(f, (0.9, -sg * 0.25, 0.1)), V((0, 0, 1)), 1.0, 'out')
+-        grip(RIGO, f, side, 'cup')
++        # palms flat on the box side walls (box 0.44 wide across his body -> walls at +-0.22), fingers forward-down, never inside
++        hand(side, f, BOX_HOLD(f) + WD(f, (0.0, sg * 0.25, -0.17)), WD(f, (0.85, 0.0, -0.5)), WD(f, (0.0, -sg, 0.0)), 1.0, 'out')
++        grip(RIGO, f, side, 'flat')
+ fb(2070, 'regret_s', 8); fb(2105, 'tired', 8); fb(2130, 'sad_s', 8)
+ # the box: on the table, then carried (keyed to his hands' midpoint), then on the passenger seat
+ BOXP.location = BOX_T; BOXP.keyframe_insert('location', frame=2097)
+-for f in (2099, 2115, 2130, 2146, 2162):
++for f in CARRY_F:
+     BOXP.location = BOX_HOLD(f) + V((0, 0, -0.17)); BOXP.rotation_euler = (0, 0, math.radians(stance_at(f)[3])); BOXP.keyframe_insert('location', frame=f); BOXP.keyframe_insert('rotation_euler', frame=f)
+ # photo rides in the box
+-for f in (2099, 2115, 2130, 2146, 2162):
++for f in CARRY_F:
+     PHOTO_PIV.location = BOX_HOLD(f) + V((0, 0, 0.12)); PHOTO_PIV.rotation_euler = (math.radians(-12), 0, math.radians(stance_at(f)[3] + 90))
+     PHOTO_PIV.keyframe_insert('location', frame=f); PHOTO_PIV.keyframe_insert('rotation_euler', frame=f)
+ 
+@@ -358,7 +366,7 @@ for f in (2099, 2115, 2130, 2146, 2162):
+ # root parented to the car via keyed world positions every 2 frames
+ def car_xy(f):
+     sc.frame_set(f); return CAR.matrix_world.copy()
+-CAR_SEAT_Z = -0.06
++CAR_SEAT_Z = 0.005
+ seatM = {}
+ for f in range(2163, FEND + 1, 2):
+     Mw = car_xy(f); p = Mw @ V((CAR_SEAT.x, CAR_SEAT.y, CAR_SEAT_Z)); seatM[f] = p
