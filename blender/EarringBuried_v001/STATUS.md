@@ -85,3 +85,12 @@
 - Minor notes for the fix pass: a very faint cut line on the skin during the wipe (f221-225) and for ~0.1 s after the peel closes
   (f321-325); the S3 section framing is a slow push for ~2.8 s (camera_check passes, but it is close to the 2 s framing rule).
 - Measured 32 s/frame over the last hour; 518 frames left => ETA ~07:25 UTC.
+
+## 03:50 UTC: status 8
+- Watched frames 413-623 (up to 10.4 s): S4 press rings + post outline clean. Two faults found, render stopped:
+  (1) a hard tone seam across the ear above the lobe in every side shot (the hair mask behind the ear reached into the ear) ->
+  hair zone now starts 6 cm behind the lobe and 5 cm away from it; (2) the S5 wide side read as a ~4.8 s near-static hold ->
+  re-keyed: pull-back, push-in, swing under the lobe toward the back, push to the stud; S3 section also gets a push/orbit.
+- camera_check PASS (longest near-static 0.05 s), clearance_check 0 frames under 1.1 cm (2 721 hair strands hidden near the path).
+- Because the hidden-hair set changed, every frame is re-rendered: full preview restarted 03:50 UTC from package md5 77be6361...
+  At ~32 s/frame x 724 frames => ETA ~10:40 UTC.

@@ -313,7 +313,7 @@ def head_material():
     lum = X(g, bw.outputs[0], False)
     lobe = geoattr(g, 'lobe')
     tcq = g.node('ShaderNodeTexCoord'); qh = X(g, tcq.outputs['Object'], True) - tuple(Lm)
-    zone = smooth(g, 0.03, 0.045, vf(g, 'DOT_PRODUCT', qh, tuple(Np)))
+    zone = smooth(g, 0.06, 0.08, vf(g, 'DOT_PRODUCT', qh, tuple(Np))) * smooth(g, 0.05, 0.07, vf(g, 'LENGTH', qh))
     hairy = smooth(g, 0.20, 0.12, lum) * (1.0 - lobe) * zone
     hc = g.node('ShaderNodeHueSaturation'); g.link(tex.outputs[0], hc.inputs['Color'])
     hc.inputs['Saturation'].default_value = 1.2; hc.inputs['Value'].default_value = 0.75
