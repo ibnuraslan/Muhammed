@@ -72,3 +72,15 @@
   line is WOMAN (card) + MAIN (palm-pat). Plan deviation logged.
 - Preview frames on disk: 641 / 1350 (all frames with MAIN/WOMAN/OLDER only). Next: the SECOND frames (S1-S5) as soon as the
   current batch ends, then YOUNG (~430 frames) when his rig lands (still not on the branch at 16:30).
+
+## 17:30 UTC (T+5:05) — BLOCKED ON YOUNG
+- 795 / 1350 preview frames rendered and watched as they landed: every frame that does not show YOUNG. S4a "second bribe"
+  re-framed (190-210 mm, lime outline on the fanned notes) and re-rendered.
+- **Blocker:** the remaining 555 frames all show YOUNG (the taxi driver: S1 bribe hook, S3 wink, S8-S9 brake + horn, S11
+  laugh, S12 speeding + mortified, S13 waiting at the light). `cast_nl/young/README.md` says **NOT READY — do not use in a
+  film** (`wip/Young_rig_WIP.blend`: jacket fragments float by the hips, strings from sleeves to hips). The cast session is
+  idle waiting for the director's answer to "Should I do another pass on YOUNG now?" (16:24). A direct message to the
+  director session was refused by the platform from this session, so it is logged here.
+- When `Young_rig.blend` is READY: plug it into `rigs.json` (collection `Young`), check his shots (seated in the taxi:
+  he sits with hips flexed ~84°, his README limit 2 is about deep squats, to be checked), render the ~555 frames (~2 h),
+  then watch the full preview, run the checks, package and push.

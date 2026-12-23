@@ -7,7 +7,7 @@ def set_index(objs, idx):
 set_index(MAIN.meshes + [BERET], 1); set_index([NOTE], 3); set_index([cap_hero], 4); set_index([PAD_BELT], 5)
 set_index(OLDER.meshes, 6); set_index([PAD_BONNET], 7); set_index(CAPS, 8); set_index([OB['TrafficLight']], 9)
 set_index(WOMAN.meshes, 11); set_index(CARDS, 12); set_index([TAXI] + list(TAXI.children), 13); set_index(ZEBRA, 20)
-set_index(YOUNG.meshes, 14); set_index([PAD_PILE], 15)
+set_index(YOUNG.meshes, 14); set_index([PAD_PILE], 15); set_index(NOTE2, 16)
 
 def pop(o, f_in, dur=7, f_out=None, s1=1.0, over=1.18):
     key_hide(o, max(1, f_in - 1), True); key_hide(o, f_in, False)
@@ -147,6 +147,7 @@ def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f
 dev('note_rim', 3, LIME, 'outline', on(1, 30, r=4))
 dev('cap_rim', 4, CYAN, 'outline', on(158, 10))
 dev('note_glow', 3, LIME, 'fill', on(205, 22))
+dev('notes_rim', 16, LIME, 'outline', on(384, 34))
 dev('mayor_rim', 6, LIME, 'outline', on(506, 12))
 dev('bonnetpad_rim', 7, RED, 'outline', on(560, 28))
 dev('caps_glow', 8, LIME, 'fill', on(843, 18, 0.7))
