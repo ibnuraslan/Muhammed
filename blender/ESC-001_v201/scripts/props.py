@@ -73,7 +73,6 @@ keyv(FLAP_P, 'rotation_euler', [(1, (0, 0, 0)), (246, (0, 0, 0)), (256, (0, math
 show_ranges(flap, [(246, 256)])
 # lamp + notebook moved onto the desk corner (set.py put them roughly): fix their pivots
 for o in OB:
-    if o.name == 'desk_lamp_arm_01_PIV': o.location = V((-18.82, 0.56, DT)); o.rotation_euler = (0, 0, math.radians(-120))
     if o.name == 'binder_notebook_PIV': o.location = V((-18.43, 0.50, DT)); o.rotation_euler = (0, 0, math.radians(-8))
 # mug + pens + sticky notes (procedural, small)
 M_MUG = mat_basic('Mug', '#E8B33A', 0.3)
@@ -110,9 +109,9 @@ for fc in iter_fcurves(HERO_REAM.animation_data.action):
 M_ENV = mat_basic('Envelope', '#FFFFFF', 0.45, emit=0.25)
 M_ENVF = mat_basic('EnvFlap', '#7FD3E8', 0.45, emit=0.4)
 env_me = None
-bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=(0.12, 0.002, 0.08), verts=bm.verts)
+bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=(0.26, 0.004, 0.175), verts=bm.verts)
 env_body = mesh_obj('EnvLib', bm, M_ENV, C_LIB)
-bm = bmesh.new(); v1 = bm.verts.new((-0.058, -0.0015, 0.039)); v2 = bm.verts.new((0.058, -0.0015, 0.039)); v3 = bm.verts.new((0.0, -0.0015, -0.005))
+bm = bmesh.new(); v1 = bm.verts.new((-0.128, -0.0025, 0.086)); v2 = bm.verts.new((0.128, -0.0025, 0.086)); v3 = bm.verts.new((0.0, -0.0025, -0.011))
 bm.faces.new((v1, v3, v2)); flap_o = mesh_obj('EnvFlapLib', bm, M_ENVF, C_LIB)
 bpy.ops.object.select_all(action='DESELECT'); env_body.select_set(True); flap_o.select_set(True); vl.objects.active = env_body; bpy.ops.object.join()
 ENV = env_body
@@ -370,7 +369,7 @@ w6 = Nw.new('ShaderNodeMath'); w6.operation = 'MULTIPLY'; Lw.new(w5.outputs[0], 
 Pw.inputs['Base Color'].default_value = (0.92, 0.92, 0.9, 1); Lw.new(w6.outputs[0], Pw.inputs['Alpha'])
 for f, v in ((1, 0.0), (2470, 0.0), (2630, 0.85), (2660, 0.85), (2700, 0.0)):
     WEBV.outputs[0].default_value = v; WEBV.outputs[0].keyframe_insert('default_value', frame=f)
-for nm, lc, rot, s_ in (('WebLamp', (-18.70, 0.62, DT + 0.18), (math.pi / 2, 0, math.pi / 2), 0.32),
+for nm, lc, rot, s_ in (('WebLamp', (-18.62, 0.67, DT + 0.17), (math.pi / 2, 0, 0), 0.30),
                         ('WebPrinter', (PRINTER_P.x + 0.34, PRINTER_P.y + 0.36, 1.12), (math.pi / 2, 0, math.radians(45)), 0.36),
                         ('WebCab', (-16.62, 0.0, ROUTER_Z + 0.16), (math.pi / 2, 0, math.pi / 2), 0.34)):
     w_ = plane(nm, s_, s_, lc, M_WEB, coll_=C_DUST, rot=rot); w_.visible_shadow = False

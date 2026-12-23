@@ -212,7 +212,6 @@ ROUTER_Z = cab_top
 append_ph('potted_plant_02', C_SET, (-16.3, -0.45, cab_top), 0.6, 0.9)
 append_ph('potted_plant_04', C_SET, (-19.55, 3.2, 0.0), 1.2, 1.3)
 append_ph('potted_plant_04', C_SET, (-19.5, -6.4, 0.0), 0.3, 1.2)
-append_ph('desk_lamp_arm_01', C_SET, (-18.85, -0.95, DESK_TOP), math.radians(60), 1.0)
 append_ph('binder_notebook', C_SET, (-18.85, 0.82, DESK_TOP), math.radians(-12), 1.0)
 append_ph('decorative_book_set_01', C_SET, (-16.35, 0.95, cab_top), math.radians(90), 0.9)
 append_ph('plastic_crate_01', C_SET, (-19.45, 1.95, 0.0), 0.2, 1.0)

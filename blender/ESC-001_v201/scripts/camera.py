@@ -30,7 +30,7 @@ ck(1, 112, V((-17.50, -0.30, 1.50)), LAP_P + V((-0.13, 0, 0.14)), 42, 8)
 ck(1, 118, V((-17.30, -0.05, 1.95)), V((-19.4, 0.0, 1.8)), 30, 8)                         # up and over his head (clear by 0.5 m)
 ck(1, 128, V((-17.15, 0.62, 1.85)), V((-19.4, 0.1, 1.75)), 26, 8)          # pull back over his shoulder to the wall map
 ck(1, 160, V((-16.75, 0.95, 1.85)), V((-19.6, 0.1, 1.9)), 22, 8)          # map + envelope streams + him
-ck(1, 196, V((-17.0, 1.05, 1.55)), V((-18.75, 0.95, 1.30)), 26, 8)          # streams into the printer
+ck(1, 196, V((-16.90, 1.60, 1.60)), V((-18.40, 0.70, 1.15)), 26, 8)          # streams into the printer, MAIN in frame
 ck(1, 228, V((-18.32, 0.60, 0.95)), FC_P + V((0.05, 0, 0.066)), 48, 11)      # flip clock macro ("1 DAY" at 252)
 ck(1, 262, V((-18.36, 0.55, 0.93)), FC_P + V((0.05, 0, 0.066)), 52, 11)
 ck(1, 300, V((-17.55, 0.95, 1.30)), FACE_P(300), 34, 5.6)                   # he leans toward the printer
