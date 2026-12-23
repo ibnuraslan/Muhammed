@@ -65,3 +65,11 @@
 - A worker was killed by the kernel (out of memory) while I built/tested SECOND next to two render workers; no frames lost.
 - film_r4 (all fixes + SECOND) is now the render file: 563 frames in the fixed ranges deleted and re-rendering, worker 2 starts at f1411.
   138 frames kept, ~1272 to render at ~15 s/frame overall (4 spp) → **ETA ≈ 22:00 UTC**. Then: watch the re-rendered ranges, checks, package.
+
+## 20:10 UTC
+- Director's new SEATING RULE (CAST_AND_BRIEF.md @23e87173) checked against C30: the film has **no seated frames on furniture** (no chair, sofa,
+  stool or bench anywhere; MAIN stands at the crate, skis, lies in the snow and half-sits up on the snow; the rescuer crouches). Rule N/A;
+  noted in README. Body-vs-prop checks still run on the skis/poles/tin/crate.
+- Since 16:55: film_r5 (ground z-fight fix), r6 (night readable: luma 67–92), r7 (60→250 counter visible in the night CU). Watched every frame
+  through f2039 on the current build; fixed the 0→60 counter timing, the crate's printed letters (back/side plates), b19 framing, night
+  brightness, counter placement. 893/1410 frames on r7-consistent ranges; ~517 left → ETA ≈ 21:15 UTC, then checks + package.
