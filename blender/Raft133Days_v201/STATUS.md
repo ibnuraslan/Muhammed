@@ -82,3 +82,8 @@ Nothing has been sent to the client.
 - C23 has no chairs, sofas, stools or benches. Seated poses = sitting on the raft deck (heels S36–S38/S42–S43, knocked back S28).
 - Body vs raft on the package: 0 crossings in every seated range. Front/side/3-4 stills at f1270, f1700, f2100 checked by eye
   (`checks/seating_front_side_34.jpg`). No re-render needed.
+
+## FINAL (Dec 23 2026)
+- The director session relayed that the client approved C23 as FINAL. No further changes. Package = commit 87155e6 content:
+  `Raft133Days_v201_60fps.blend`, `Raft133Days_v201_preview.mp4`, `Raft133Days_v201_2K.mp4`.
+- Client note for future films only: kneeling posture.
