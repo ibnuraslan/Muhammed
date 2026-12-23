@@ -104,3 +104,8 @@
 - 201/724 frames rendered; watched frames 1-379 (0-6.3 s): clean (iris seal to the post tip, reset under the lobe, S3 section
   with the new push/orbit, back + hole outlines, peel close, S4 rear 3/4).
 - Measured 30 s/frame over the last hour; 523 frames left => ETA ~10:05 UTC.
+
+## 06:39 UTC: status 11
+- 299/724 frames rendered; watched frames 1-597 (0-9.9 s): clean. S4 press rings + post outline, then the re-keyed S5:
+  pull-back to a wide side with the aqua backdrop in frame, push-in with the earlobe rim glow, swing toward the back.
+- Measured 34 s/frame over the last hour; 425 frames left => ETA ~10:40 UTC.
