@@ -290,3 +290,10 @@ When in doubt, leave it out; the bed and the VO carry the film.
 - Never use the Tripo gallery for assets: it mixes free and paid creators and you can't tell them apart.
 - If a model's style doesn't match, restyle it ourselves (materials, shading, colour) to STYLE_ANIMATED.md. No primitive boxes.
 - Keep a CREDITS.md in each film folder: asset, creator, licence, URL.
+
+## MAIN CHARACTER IN EVERY FILM (client rule, Dec 23 2026, never break)
+Our main man (Tripo 01a29ec3: short dark hair, thick moustache, mustard heavyweight tee, off-white chinos, grey slides; rig from
+branch claude/c27-fortyfruit-v201 with the hair/skin fix from claude/c32-highway-v201) must appear in EVERY film, clearly and
+meaningfully. He plays the lead wherever the story allows. When the story's lead must be someone else (e.g. a woman), he is
+written in as a visible on-screen role (neighbour, doctor, witness, scientist, official, narrator-on-screen), never a background
+extra. Every director plan must state his role and his screen share. A film without him fails review.
