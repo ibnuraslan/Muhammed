@@ -182,7 +182,7 @@ def scatter(coll_, G, n, xr, yr, keep, near_ok, s_rng=(0.75, 1.2), lib=None, min
 scatter(C_A, GA, 40, (-40, 40), (-40, 40), lambda x, y: 13 < math.hypot(x, y) < 40,
         True, lib=lambda x, y: FIR_NEAR if math.hypot(x, y) < 22 else FIR_FAR, min_d=4.0)
 scatter(C_A, GA, 10, (-13, 13), (-13, 13), lambda x, y: 6.5 < math.hypot(x, y) < 13 and x < -1.5, True, (0.4, 0.7), SAPS, 3.5)
-scatter(C_A, GA, 10, (-14, 14), (-14, 14), lambda x, y: 3.0 < math.hypot(x, y) < 14, True, (0.5, 1.2), ROCKS, 2.0, 0.15)
+scatter(C_A, GA, 10, (-14, 14), (-14, 14), lambda x, y: 3.0 < math.hypot(x, y) < 14 and not (x > 0 and abs(y) < 4.5), True, (0.5, 1.2), ROCKS, 2.0, 0.15)
 # B: corridor firs, 3 depth layers
 scatter(C_B, GB, 520, (10, 560), (-55, 55), lambda x, y: 6.5 < abs(y) < 55, True,
         lib=lambda x, y: FIR_NEAR if abs(y) < 28 else FIR_FAR, min_d=3.6)
