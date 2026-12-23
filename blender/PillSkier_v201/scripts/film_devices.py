@@ -73,7 +73,7 @@ def bone_attach(o, bone, rest_loc, R=Matrix.Identity(4)):
     b_ = rig.data.bones['mixamorig:' + bone]
     o.matrix_basis = (b_.matrix_local @ Matrix.Translation((0, b_.length, 0))).inverted() @ (Matrix.Translation(rest_loc) @ R)
 RY90 = Matrix.Rotation(math.radians(90), 4, 'Y'); RZ90 = Matrix.Rotation(math.radians(90), 4, 'Z')
-bone_attach(er, 'Head', Vector((0.0995, -0.027, 1.6365)), RY90)
+bone_attach(er, "Head", Vector((0.1045, -0.0325, 1.6365)), RY90)
 pop_scale(er, 870, 902)
 # D2 red outline on the enemy silhouettes (b14)
 OL_E = []
