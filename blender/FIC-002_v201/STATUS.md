@@ -67,3 +67,11 @@
   1080×1920, nothing unpacked, VO strip packed; a frame rendered from the package matches the build (mean diff 1.45/255).
 - **Deviation to flag:** the package exceeds the 95 MB plain-git rule (multi-character film); split parts used instead of LFS.
 - This session renders range 1 (1–695) locally (2 workers); ranges 2–4 are for the helper sessions. Range-1 ETA ≈ 00:40 UTC.
+
+## 23:50 UTC
+- Watched range-1 preview frames as they rendered (VO-timed, 540, f1–153 + f349–509). Fault found: the cake's pink rose poked
+  through MAIN's closed cloche (chef carry + set-down, ≈ f160–741 VO-timed). Also B1: the right fist rose to ear height while
+  lifting the menu cover (f51–77). Fixed (cloche 0.205 m tall, rose moved inward/lower; the hand releases the cover at 62°).
+- Both faults are inside f1–741 only, so the helpers' ranges 2–4 from the pushed package stay valid except 697–741, which this
+  session re-renders. Build 8 → retime → film9 running; then this session renders 1–741 (≈ 370 preview frames, ETA ≈ 01:50 UTC).
+- The packed .blend will be re-pushed from build 9 (same split-part scheme) before the client package is final.
