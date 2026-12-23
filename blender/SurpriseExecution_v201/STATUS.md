@@ -114,9 +114,9 @@
   wall (empty frame) → it stays on the window. Ranges re-rendering on build p15.
 - Pass at film frame ~2400 of 3270 (≈10.5 s/frame). **ETA ≈ 22:45 UTC**.
 
-## 22:05 UTC (T+9:35)
+## 21:57 UTC (T+9:27)
 - Watched 2419–2760. Fixed: in the corridor march one guard's arm crept across the other (his IK influence ramped toward the
   door push over 2,400 frames; the guards' IK on/off states are now held), 4g cropped the guards' heads (now a wider front shot:
   both guards whole, hands on MAIN's arms), and in 5a the 30 mm lens cut the guards' heads at the frame edges so they read as
   headless (5a/5g now 21–24 mm, all three whole).
-- Pass on build p17; 1347/1635 frames valid. **ETA ≈ 23:00 UTC** (incl. re-renders), then assembly + final watch + checks + package.
+- Pass on build p17; 1369/1635 frames valid. **ETA ≈ 23:00 UTC** (incl. re-renders), then assembly + final watch + checks + package.
