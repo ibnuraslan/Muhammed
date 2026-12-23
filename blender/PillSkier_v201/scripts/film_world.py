@@ -261,7 +261,7 @@ puff(MINE + Vector((0, 0, 0.02)), 2209, 80, 1.6, 0.8, 50, 0.03, 97)
 # a short warm flash (PG: no fire), 3 frames
 fl_l = bpy.data.objects.new('BlastFlash', bpy.data.lights.new('BlastFlash', 'POINT')); C_FX.objects.link(fl_l); fl_l.location = MINE + Vector((0, 0, 0.6))
 fl_l.data.color = (1.0, 0.8, 0.55)
-for f, e in ((1, 0), (2208, 0), (2209, 30000), (2212, 4000), (2215, 0)):
+for f, e in ((1, 0), (2208, 0), (2209, 2500), (2211, 500), (2213, 0)):
     fl_l.data.energy = e; fl_l.data.keyframe_insert('energy', frame=f)
 
 # ======================= PLANE =======================
