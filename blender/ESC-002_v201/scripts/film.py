@@ -91,21 +91,21 @@ def WD(f, d): return yawM(stance_at(f)[3]) @ V(d)
 M1 = V((-0.70, 0.05, 0)); Y1 = -18          # mill: at the pour lever
 M2 = V((6.15, -0.25, 0)); Y2 = -8           # mill: by the die, palm on the rail
 # stadium: beside the cart rack near the SW corner flag
-CART_P = LAP[0] - V((0, 0, LAP[0].z)); CART_YAW = 0.0   # cart faces +X (along the south touchline)
+CART_P = LAP[0] - V((0, 0, LAP[0].z)); CART_YAW = 180.0  # the cart model's front (wheel, footwell) is its local -X: yaw 180 so it faces +X along the touchline
 # ------------------------------------------------------------------ the cart, rack, spool, cutter (placed first: MAIN's stadium marks derive from them)
 CARTR = OB['CartRoot']; CARTR.location = CART_P; CARTR.rotation_euler = (0, 0, math.radians(CART_YAW))
 SPOOL = OB['SpoolRoot']; RACK = OB['RackRoot']; CUT = OB['CutterRoot']
 cart_mesh = OB['Cart']
-cart_mesh.rotation_euler = (0, 0, math.pi)   # the model's front is -X (hood slopes down that way, measured by ray casts): turn it to +X
+cart_mesh.rotation_euler = (0, 0, math.pi)   # (measured: after this turn the wheel/footwell sit at local -X, driver cushion x -0.25..+0.40, backrest +0.45, rear deck +0.8..+1.2 at z 0.82)
 sc.frame_set(1); vl.update()
 DECK_Z = 0.84                                 # top of the cart's rear bag deck (measured 0.82) + plate
 deck = OB.new('RackDeck', bpy.data.meshes.new('RackDeck')); C_FX.objects.link(deck)
 bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(0.62, 1.05, 0.05), verts=bm.verts); bm.to_mesh(deck.data); bm.free()
 deck.data.materials.append(bpy.data.materials['DarkSteel']); deck.parent = CARTR
-REAR = V((-1.0, 0, 0))     # cart-local, centre of the rear bag deck
+REAR = V((1.0, 0, 0))      # cart-local, centre of the rear bag deck (z 0.82)
 deck.location = REAR + V((0, 0, DECK_Z - 0.025))
-RACK.parent = CARTR; RACK.location = REAR + V((0, -0.08, DECK_Z))
-CUT.parent = CARTR; CUT.location = REAR + V((-0.02, 0.36, DECK_Z)); CUT.rotation_euler = (0, 0, math.radians(180))
+RACK.parent = CARTR; RACK.location = REAR + V((0, 0.08, DECK_Z)); RACK.rotation_euler = (0, 0, math.pi)
+CUT.parent = CARTR; CUT.location = REAR + V((0.02, -0.36, DECK_Z)); CUT.rotation_euler = (0, 0, 0)
 SP_REST = V((0, 0, 0.36))       # rack-local
 SPOOL.parent = RACK
 vl.update()
@@ -113,13 +113,14 @@ SPW = RACK.matrix_world @ SP_REST                 # spool centre, world, at rest
 CUTW = CUT.matrix_world.translation.copy()
 M3 = SPW + V((-0.70, -0.48, -SPW.z)); Y3 = 8     # beside the spool, camera side, the logo flange stays clear
 M8 = CUTW + V((-0.78, -0.16, -CUTW.z)); Y8 = 2    # at the bench cutter
+SEAT_L = V((0.27, 0.27, 0.38))      # cart-local: pelvis over the back of the driver cushion (top 0.76, backrest at +0.45), facing the wheel (-X)
 M_FLAG = CORNER + V((-0.85, -0.55, 0)); Y_FLAG = 35     # at the corner flag (ring)
 stance(1, M1.x, M1.y, 0, Y1)
 stance(280, M2.x, M2.y, 0, Y2)                  # jump hidden in the pool close-up (he is off frame 270-330)
 stance(640, 30, 30, -30, 0)                     # parked under the floor while in space
 stance(J_STAD1, M3.x, M3.y, 0, Y3)
 stance(1700, M_FLAG.x, M_FLAG.y, 0, Y_FLAG)     # jump hidden while the camera is high over the town (1640-1700)
-stance(1805, 0, 0, 0, 0)                        # seated in the cart (root follows the cart, set below)
+stance(1805, SEAT_L.x, SEAT_L.y, SEAT_L.z, 180)  # seated in the cart: cart-local (GROOT is Child Of the cart in this range)
 stance(2058, M8.x, M8.y, 0, Y8)   # back at the rack/cutter (hidden in the whip down 2050-2066)
 stance(J_SPACE2, 30, 30, -30, 0)
 stance(J_STAD2, M3.x, M3.y, 0, Y3)
@@ -129,7 +130,7 @@ def body(f, lean=0.0, pitch=0.0, yaw=0.0, tilt=0.0, twist=0.0):
                'Neck': (pitch * 0.4, yaw * 0.4, tilt * 0.4), 'Head': (pitch * 0.6, yaw * 0.6, tilt * 0.6)}
 def legs(f, kind):
     if kind == 'stand': d = 0.0; ul = (2, 2); lg = (-3, -3); ft = (1, 1)
-    elif kind == 'carsit': d = 0.42; ul = (82, 82); lg = (-70, -70); ft = (-8, -8)
+    elif kind == 'carsit': d = 0.45; ul = (84, 84); lg = (-96, -96); ft = (8, 8)   # thighs on the cushion, shins down toward the pedals
     LEGS[f] = {'LeftUpLeg': (ul[0], 0, 0), 'RightUpLeg': (ul[1], 0, 0), 'LeftLeg': (lg[0], 0, 0), 'RightLeg': (lg[1], 0, 0),
                'LeftFoot': (ft[0], 0, 0), 'RightFoot': (ft[1], 0, 0), '_d': d}
 def handM(side, fingers, palm):
@@ -283,8 +284,7 @@ body(1700, 6, 14, 12, 0, 6); body(1740, 8, 18, 16, 0, 6); body(1770, 4, 6, -14, 
 fb(1700, 'focus_s', 6); fb(1745, 'determined_grin', 8); fb(1780, 'grin', 6)
 # seated in the cart: root follows the cart along the lap (1840-1985); legs 'carsit', hands on the wheel
 legs(1805, 'carsit'); legs(2058, 'stand')
-SEAT_L = V((-0.24, 0.27, 0.36))     # cart-local: driver seat cushion top 0.76 (measured), driver on the left; root z so the hips sit on it
-WHEEL_L = V((0.42, 0.27, 1.02))
+WHEEL_L = V((-0.42, 0.27, 1.02))
 body(1805, 4, 0, 0, 0, 0); body(1990, -6, -4, 0, 0, 0); body(2010, -8, -10, -10, 0, 0); body(2040, -4, -4, 0, 0, 0)
 fb(1805, 'determined_grin', 8); fb(1900, 'focus_s', 8); fb(1988, 'happy_peak', 6); fb(2020, 'grin', 8)
 # ------------------------------------------------------------------ S8 (2070-2429): presses the cutter lever (flat palm), looks up, points up
@@ -336,13 +336,13 @@ def lap_pos(u):
     p = LAP[i % n].lerp(LAP[(i + 1) % n], t); d = (LAP[(i + 1) % n] - LAP[i % n]).normalized(); return p, math.atan2(d.y, d.x)
 # cart path: the corner-flag start is LAP[0] region; cart parked at CART_P before/after; laps once, stylised speed with ease
 LAP_A, LAP_B = 1840, 1985
-CART_KEYS = [(1, CART_P, 0.0), (LAP_A - 1, CART_P, 0.0)]
+CART_KEYS = [(1, CART_P, CART_YAW), (LAP_A - 1, CART_P, CART_YAW)]
 def ease(t): return t * t * (3 - 2 * t)
 for f in range(LAP_A, LAP_B + 1, 2):
     u = ease((f - LAP_A) / (LAP_B - LAP_A))
     p, yaw = lap_pos(u)
-    CART_KEYS.append((f, p - V((0, 0, 0.03)), math.degrees(yaw)))
-CART_KEYS.append((LAP_B + 2, CART_P, 0.0)); CART_KEYS.append((FEND, CART_P, 0.0))
+    CART_KEYS.append((f, p - V((0, 0, 0.03)), math.degrees(yaw) + 180.0))
+CART_KEYS.append((LAP_B + 2, CART_P, CART_YAW + 360.0)); CART_KEYS.append((FEND, CART_P, CART_YAW + 360.0))
 prev_yaw = None
 for f, p, yaw in CART_KEYS:
     if prev_yaw is not None:
@@ -365,9 +365,7 @@ show_ranges(TRAIL, [(LAP_A - 4, J_SPACE2 - 1), (J_STAD2, FEND)])
 # MAIN root while seated: follow the cart (keys every 2 frames)
 def cart_world(f, local):
     sc.frame_set(f); vl.update(); return CARTR.matrix_world @ V(local), math.degrees(CARTR.matrix_world.to_euler().z)
-SEAT_KEYS = []
-for f in list(range(1805, 2057, 2)):
-    p, yaw = cart_world(f, SEAT_L); SEAT_KEYS.append((f, p, yaw))
+SEAT_KEYS = []   # seated: GROOT is Child Of the cart 1805-2057 (local = SEAT_L, facing the wheel) - no interpolation drift
 
 # ================================================================== root anim (stances + seated follow)
 def root_anim():
@@ -384,24 +382,25 @@ def root_anim():
         GROOT.location = loc; GROOT.rotation_euler = (0, 0, math.radians(yaw))
         GROOT.keyframe_insert('location', frame=f); GROOT.keyframe_insert('rotation_euler', frame=f)
     lin = {f for f, k in keys.items() if k[2] == 'L'}
-    last_seat = max(lin)
+    last_seat = max(lin) if lin else -1
     for fc in iter_fcurves(GROOT.animation_data.action):
         for k in fc.keyframe_points:
             k.interpolation = 'LINEAR' if (int(k.co.x) in lin and int(k.co.x) != last_seat) else 'CONSTANT'
 # seated hands on the wheel (cart-local targets -> world, keyed every 4 frames)
-for f in range(1806, 2050, 4):
-    if 1988 <= f <= 2044: continue
-    pr, _ = cart_world(f, WHEEL_L + V((0, -0.11, 0))); pl, _ = cart_world(f, WHEEL_L + V((0, 0.11, 0)))
-    fwd = CARTR.matrix_world.to_3x3() @ V((1, 0, 0.25))
-    key_ik(IKT, 'R', f, pr, [0, 0, 0], pr + V((0, 0, -0.6)), 0.0)
-    key_ik(IKT, 'L', f, pl, [0, 0, 0], pl + V((0, 0, -0.6)), 0.0)
+for f in list(range(1806, 1836, 4)) + list(range(1836, 1990)) + [2046, 2050, 2054]:   # every frame while the cart moves   # seated: both palms rest on the thighs (cart-relative), never hanging into the seat
+    cm = CARTR.matrix_world.to_3x3() if sc.frame_set(f) is None else None
+    for side, dy in (('R', 0.11), ('L', -0.11)):
+        p, _ = cart_world(f, SEAT_L + V((-0.30, dy, 0.60)))
+        Mh = handM(side, cm @ V((-1, 0, -0.15)), cm @ V((0, 0, -1)))
+        pw, _ = cart_world(f, SEAT_L + V((0.15, dy * 6.0, 0.75)))       # elbow pole: behind and outside, in cart space
+        key_ik(IKT, side, f, wrist_for(p, Mh, side), eul(Mh), pw, 1.0)
+grip(RIGO, 1806, 'L', 'relaxed'); grip(RIGO, 1806, 'R', 'relaxed')
 # (hands-on-wheel IK is refined after the seated test render; until then the arms rest - influence 0)
 # fist pump 1990-2040 (right arm up, seated)
-hand('R', 1992, Wl(1992, 0.25, -0.22, 1.35) if False else cart_world(1992, SEAT_L + V((0.30, -0.30, 1.00)))[0], V((0.2, 0, 1)), V((0, 1, 0)), 1.0, 'high')
-hand('R', 2004, cart_world(2004, SEAT_L + V((0.32, -0.30, 1.12)))[0], V((0.1, 0, 1)), V((0, 1, 0)), 1.0, 'high')
-hand('R', 2016, cart_world(2016, SEAT_L + V((0.32, -0.30, 1.02)))[0], V((0.1, 0, 1)), V((0, 1, 0)), 1.0, 'high')
-hand('R', 2028, cart_world(2028, SEAT_L + V((0.32, -0.30, 1.12)))[0], V((0.1, 0, 1)), V((0, 1, 0)), 1.0, 'high')
-hand('R', 2046, cart_world(2046, SEAT_L + V((0.30, -0.22, 0.85)))[0], V((0.6, 0, -0.2)), V((0, 1, 0)), 0.0)
+hand('R', 1992, Wl(1992, 0.25, -0.22, 1.35) if False else cart_world(1992, SEAT_L + V((-0.30, 0.30, 1.00)))[0], V((0.2, 0, 1)), V((0, 1, 0)), 1.0, 'high')
+key_ik(IKT, 'R', 2004, wrist_for(cart_world(2004, SEAT_L + V((-0.32, 0.30, 1.12)))[0], handM('R', V((0.1, 0, 1)), V((0, 1, 0))), 'R'), eul(handM('R', V((0.1, 0, 1)), V((0, 1, 0)))), cart_world(2004, SEAT_L + V((0.1, 0.7, 1.0)))[0], 1.0)
+key_ik(IKT, 'R', 2016, wrist_for(cart_world(2016, SEAT_L + V((-0.32, 0.30, 1.02)))[0], handM('R', V((0.1, 0, 1)), V((0, 1, 0))), 'R'), eul(handM('R', V((0.1, 0, 1)), V((0, 1, 0)))), cart_world(2016, SEAT_L + V((0.1, 0.7, 1.0)))[0], 1.0)
+key_ik(IKT, 'R', 2028, wrist_for(cart_world(2028, SEAT_L + V((-0.32, 0.30, 1.12)))[0], handM('R', V((0.1, 0, 1)), V((0, 1, 0))), 'R'), eul(handM('R', V((0.1, 0, 1)), V((0, 1, 0)))), cart_world(2028, SEAT_L + V((0.1, 0.7, 1.0)))[0], 1.0)
 grip(RIGO, 1990, 'R', 'fist'); grip(RIGO, 2040, 'R', 'fist'); grip(RIGO, 2050, 'R', 'relaxed')
 
 # ================================================================== key body / legs / face / blinks
@@ -421,6 +420,12 @@ for f in sorted(LEGS):
     d = LEGS[f]; key_pose(RIGO, f, {k: v for k, v in d.items() if not k.startswith('_')})
     hips.location = (0, -d['_d'], 0); hips.keyframe_insert('location', frame=f)
 root_anim()
+co_ = GROOT.constraints.new('CHILD_OF'); co_.target = CARTR; co_.inverse_matrix = Matrix.Identity(4)
+for f, v in ((1, 0.0), (1804, 0.0), (1805, 1.0), (2057, 1.0), (2058, 0.0)):
+    co_.influence = v; co_.keyframe_insert('influence', frame=f)
+for fc in iter_fcurves(GROOT.animation_data.action):
+    if 'influence' in fc.data_path:
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 def hold_gaps(idb, gap=40, path_filter=None):
     ad = idb.animation_data
     if not ad or not ad.action: return

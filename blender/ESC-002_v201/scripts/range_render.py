@@ -2,6 +2,7 @@
 import bpy, sys, os, time
 a = sys.argv[sys.argv.index('--') + 1:]; out, spp = a[0], int(a[1])
 fr = [f for r in a[2].split(',') for f in range(int(r.split('-')[0]), int(r.split('-')[1]) + 1) if f % 2 == 1]
+sc.cycles.transparent_max_bounces = 8
 os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
@@ -12,7 +13,7 @@ for n in sc.compositing_node_group.nodes:
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 3
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (2, 2)
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (2, 2)
-r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93
+r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 95
 for f in fr:
     p = f'{out}/f_{f:04d}.jpg'
     if os.path.exists(p): continue
