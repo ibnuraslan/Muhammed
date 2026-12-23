@@ -312,7 +312,7 @@ def hsheet(name, prox, x0, x1, y0, y1, nx, ny, offset, hang_z, mat, dil=2, blur=
     me.materials.append(mat); return o
 drape_m = bpy.data.materials['Drape']
 PX = proxy([MBODY, OB['Main_Shirt'], OB['Main_Trousers'], OB['Main_Footwear'], OB['Table_PadLeg'], OB['Table_PadBack']], OR_PREP, 'ProxyOR')
-DR = hsheet('BodyDrape', PX, -0.44, 0.44, -1.12, 0.48, 48, 80, 0.010, TOP - 0.16, drape_m, dil=1, blur=7)
+DR = hsheet('BodyDrape', PX, -0.44, 0.44, -1.12, 0.57, 48, 84, 0.030, TOP - 0.16, drape_m, dil=1, blur=7)
 OB.remove(PX)
 hide_ranges(DR, [(OR_PREP, 3521)])
 for nm in ('DrapeArch',):

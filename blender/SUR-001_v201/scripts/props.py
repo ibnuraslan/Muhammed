@@ -37,7 +37,7 @@ def make_knife(glb, coll_):
         if m and m.use_nodes:
             Pn = m.node_tree.nodes.get('Principled BSDF')
             if Pn:
-                Pn.inputs['Coat Weight'].default_value = 0.3
+                Pn.inputs['Coat Weight'].default_value = 0.0
     pv = bpy.data.objects.new('KnifePivot', None); coll_.objects.link(pv); pv.empty_display_size = 0.05
     k.parent = pv
     return pv, k

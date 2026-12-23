@@ -267,7 +267,7 @@ BOOM_S = OB['BoomMon_Screen']; WARD_S = OB['WardMon_Screen']; VIT_S = OB['Vitals
 for nm in ('portal_in', 'portal_out'):
     im_ = bpy.data.images.new(nm, 64, 64, float_buffer=True); im_.generated_color = (0.3, 0.6, 0.8, 1)
 img('vitals_portrait.png') if os.path.exists(os.path.join(TX, 'vitals_portrait.png')) else None
-screen_switch(BOOM_S, [(1, 'vitals_portrait.png'), (1110, 'ct_portrait.png'), (1593, '@portal_in'), (P_OUT - 2, '@portal_out'),
+screen_switch(BOOM_S, [(1, 'vitals_portrait.png'), (1288, 'ct_portrait.png'), (1593, '@portal_in'), (P_OUT - 2, '@portal_out'),
                        (3470, 'brain_grey.png')])
 screen_switch(WARD_S, [(1, 'brain_grey.png'), (3835, 'brain_q.png'), (3902, 'brain_grey.png'), (4400, 'brain_q.png'),
                        (5113, 'brain_l1.png'), (5137, 'brain_l2.png'), (5161, 'brain_l3.png')])

@@ -25,3 +25,15 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   a persistent-data render glitch (persistent data is OFF in the preview and the package).
 - **Preview render started 21:24 UTC**: 540×960, every 2nd frame (2651 frames, 30 fps), 6 spp + OIDN, motion blur, 4 workers × 1 thread.
   Measured ~63 s/frame per worker → ~15.8 s/frame overall → **ETA ≈ 09:00 UTC Dec 24**. Watching frames as they land.
+
+## 22:35 UTC (T+2:30)
+- Watched the first 172 preview frames (S1 hook, S6 monitor, S11 withdrawal, S15 ward). Fixed and restarted the render on the fixed file
+  (affected frames deleted, the rest kept):
+  - the yellow knife outline painted over the whole handle (the Solidify shell kept a copy of the surface) → displaced shell, back faces
+    only: a clean rim; the knife's clear coat removed (it mirrored the ceiling light as a cream handle);
+  - S6–S7 held ~5 s on a finished CT image → the slice-by-slice CT reveal (scan bar + cyan frame + rotor hum) now runs on camera, f1290–1400;
+  - S11–S13 the tee showed above the drape and fingertips poked through it → drape extended to below the chin, 3 cm clearance.
+- Cast-rig limb check (arm/hand vs torso/head/legs, left vs right arm, every 6th frame, in-frustum): **MAIN 0, OLDER 0, SECOND 0 hits**
+  (`checks/limb_*.json`).
+- Package trial: 94.6 MB packed (scan meshes welded + decimated, never-used shape keys removed, textures capped/JPEG), under 95 MB.
+- Render restarted 22:31 UTC: 52/2651 frames valid, 4 workers × 1 thread, ~63 s/frame per worker (≈15.8 s/frame overall) → **ETA ≈ 10:00 UTC Dec 24**.

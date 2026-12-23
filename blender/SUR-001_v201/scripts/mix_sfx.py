@@ -37,7 +37,7 @@ C += [(f, 'cloth', -26) for f in (40, 540, 660, 690, 1610, 1700, 3700, 4200, 456
 C += [(247, 'pop', -21), (366, 'pop', -24), (148, 'pop', -26), (5113, 'pop', -22), (5137, 'pop', -22), (5161, 'pop', -21)]
 # table back lowers (motor), gantry start button, gantry roll + rotor hum, camera whips and portal push-throughs
 C += [(1000, 'motor', -28, 0.5, 1.6), (1110, 'click', -18), (1125, 'roll', -22, 1.0, 1.8), (1140, 'hum', -27, 0.0, 2.2)]
-C += [(1278, 'whoosh', -17), (1588, 'whoosh', -18), (1796, 'whoosh2', -18), (2506, 'whoosh2', -18), (3536, 'whoosh2', -18)]
+C += [(1278, 'whoosh', -17), (1292, 'hum', -29, 0.5, 1.8), (1588, 'whoosh', -18), (1796, 'whoosh2', -18), (2506, 'whoosh2', -18), (3536, 'whoosh2', -18)]
 # the knife: glove creak on the grip, faint steel slide as it moves, clear of the eye, glove release
 C += [(2600, 'glove', -27, 0.0, 0.8), (2650, 'metal', -32, 0.0, 1.2), (2905, 'metal', -30, 0.2, 1.0), (3455, 'metal', -24, 0.0, 1.2), (3505, 'glove', -27, 0.3, 0.6)]
 for c in C: cue(*c)

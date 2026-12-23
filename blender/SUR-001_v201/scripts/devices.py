@@ -8,7 +8,8 @@ def glow_mat(name, hexc, strength=8.0, alpha_key=None, outline=False):
     tr = N.new('ShaderNodeBsdfTransparent'); amt = N.new('ShaderNodeValue'); amt.name = 'AMT'; amt.outputs[0].default_value = 1.0
     fac = amt.outputs[0]
     if outline:
-        g = N.new('ShaderNodeNewGeometry'); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'
+        g = N.new('ShaderNodeNewGeometry')                      # displaced shell: only its far (back-facing) side emits -> a rim
+        mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'
         L.new(g.outputs['Backfacing'], mu.inputs[0]); L.new(amt.outputs[0], mu.inputs[1]); fac = mu.outputs[0]
     mx = N.new('ShaderNodeMixShader'); L.new(fac, mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2])
     L.new(mx.outputs[0], N['Material Output'].inputs[0]); return m
@@ -21,8 +22,7 @@ def hull(src, name, thick, mat, parent=None):
     o = OB.new(name, src.data); C_DEV.objects.link(o); o.parent = src.parent; o.matrix_parent_inverse = src.matrix_parent_inverse.copy()
     o.matrix_basis = src.matrix_basis.copy()
     if src.parent_type == 'BONE': o.parent_type = 'BONE'; o.parent_bone = src.parent_bone
-    sol = o.modifiers.new('Hull', 'SOLIDIFY'); sol.thickness = thick; sol.offset = 1.0; sol.use_flip_normals = True
-    sol.material_offset = 0
+    dp = o.modifiers.new('Hull', 'DISPLACE'); dp.direction = 'NORMAL'; dp.mid_level = 0.0; dp.strength = thick
     o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = mat
     return o
 
@@ -63,8 +63,8 @@ def screen_frame(mon_root, w, h, name, mat, depth=0.05):
         o.data.materials.append(mat); link_to(o, C_DEV); o.parent = mon_root; o.location = lc; parts.append(o)
     return parts
 MONR = OB['BoomMon']
-m_cf = glow_mat('Dev_MonFrameCyan', CYAN, 10.0); key_amt(m_cf, on_off(1123, 1200) + [(1505, 0.0), (1515, 1.0), (1585, 1.0), (1592, 0.0)])
-for o in screen_frame(MONR, 0.48, 0.853, 'Dev_MonCyan', m_cf): hide_ranges(o, [(1121, 1202), (1503, 1594)])
+m_cf = glow_mat('Dev_MonFrameCyan', CYAN, 10.0); key_amt(m_cf, on_off(1290, 1400) + [(1505, 0.0), (1515, 1.0), (1585, 1.0), (1592, 0.0)])
+for o in screen_frame(MONR, 0.48, 0.853, 'Dev_MonCyan', m_cf): hide_ranges(o, [(1288, 1402), (1503, 1594)])
 m_rf = glow_mat('Dev_MonFrameRed', RED, 10.0); key_amt(m_rf, [(1, 0.0), (3301, 0.0), (3305, 1.0), (3312, 0.2), (3318, 1.0), (3326, 0.2), (3332, 1.0), (3341, 0.0)])
 for o in screen_frame(MONR, 0.48, 0.853, 'Dev_MonRed', m_rf): hide_ranges(o, [(3299, 3342)])
 m_gf = glow_mat('Dev_MonFrameGreen', GREEN, 10.0); key_amt(m_gf, on_off(3470, 3521, r=6))
@@ -72,9 +72,9 @@ for o in screen_frame(MONR, 0.48, 0.853, 'Dev_MonGreen', m_gf): hide_ranges(o, [
 bpy.ops.mesh.primitive_plane_add(size=1); bar = bpy.context.active_object; bar.name = 'Dev_ScanBar'
 bar.scale = (0.48, 0.012, 1); bar.rotation_euler = (math.radians(90), 0, 0); bpy.ops.object.transform_apply(scale=True, rotation=True)
 bar.data.materials.append(glow_mat('Dev_ScanBarMat', CYAN, 12.0)); link_to(bar, C_DEV); bar.parent = MONR
-for f, z in ((1110, 0.42), (1250, -0.42)):
+for f, z in ((1290, 0.42), (1400, -0.42)):
     bar.location = (0, -0.031, z); bar.keyframe_insert('location', frame=f)
-hide_ranges(bar, [(1110, 1250)])
+hide_ranges(bar, [(1290, 1400)])
 # the CT image reveals under the bar: the boom screen mixes vitals -> CT by the bar height (keyed mask on the UV)
 bm_ = BOOM_S.data.materials[0]; Nn = bm_.node_tree.nodes; Ll = bm_.node_tree.links
 sel = Nn.get('SEL_ct_portrait.png')
@@ -90,7 +90,7 @@ if sel:
             for k in fc.keyframe_points:
                 fsw.outputs[0].default_value = k.co.y; fsw.outputs[0].keyframe_insert('default_value', frame=int(k.co.x))
     Ll.new(fsw.outputs[0], mu.inputs[0]); Ll.new(gt.outputs[0], mu.inputs[1]); Ll.new(mu.outputs[0], sel.inputs['Factor'])
-    for f, v in ((1, 1.01), (1110, 1.01), (1250, -0.01)):
+    for f, v in ((1, 1.01), (1290, 1.01), (1400, -0.01)):
         thr.outputs[0].default_value = v; thr.outputs[0].keyframe_insert('default_value', frame=f)
     for fc in iter_fcurves(bm_.node_tree.animation_data.action):
         if 'CTSW' in fc.data_path:
