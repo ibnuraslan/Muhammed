@@ -67,3 +67,16 @@
   S13 pull-up swung the lens through A (now a hard reframe at f1650). Final film = film_r9 (r8 + that camera split).
 - 392/1410 preview frames valid. Rate ≈ 8 frames/min → **ETA ≈ 17:55 UTC**, then re-render f1645–1660 from r9, assemble with
   VO + SFX + captions, watch the whole preview, checks, package + 3 full-res test frames, 2K mp4, push.
+
+## 16:55 UTC (T+4:25)
+- 860/1410 preview frames valid; ≈ 7–8 frames/min → main pass **ETA ≈ 18:15 UTC**.
+- Watched every new frame (S05–S08, S12–S16). Fixed in the final file (film_r16), to be re-rendered and spliced after the main pass
+  (f440–560, 590–686, 741–752, 1860–1974, 2015–2199 ≈ 264 preview frames, ~35 min):
+  - S05 head left the frame top while he lowered himself; the "1 SMOOT = 1.70 m" chip sat over his face (now f488–548).
+  - S06 the chalk close-up looked through A's torso (blurred body for 1.5 s) → camera beyond the chalk line, looking back.
+  - S07 the camera dropped past his body (blur) → hard reframe at f746.
+  - S14 the "wow" close-up showed the top of his head in shadow → he looks up at the camera; a 4 W camera-side fill only in the
+    three river-side face shots (45 W and 12 W bleached the skin/tee; checked).
+  - S15 near-static 2 s → steady push onto the phone screen. S16 the push into the screen went dark (vertical camera roll) and the
+    map flight framed the route sideways (off the portrait frame) → the camera rides behind the route head: a chain of tiny lying
+    Smoots runs into the distance with the counter.

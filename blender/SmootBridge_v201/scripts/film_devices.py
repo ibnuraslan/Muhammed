@@ -110,7 +110,7 @@ def hud_text(name, body, size, y, col, x=0.0, f_in=1, f_out=None, gn_count=None,
     pop(o, f_in, 6, f_out=f_out); pop(sh, f_in, 6, f_out=f_out)
     return o
 TOPY = 0.70
-hud_text('ChipSmoot', '1 SMOOT = 1.70 m', 0.14, TOPY, CYAN, f_in=452, f_out=530)
+hud_text('ChipSmoot', '1 SMOOT = 1.70 m', 0.14, TOPY, CYAN, f_in=488, f_out=548)
 hud_text('ChipOne', '1 SMOOT', 0.17, TOPY, CYAN, f_in=847, f_out=898)
 cnt = [(901, 2)]
 for f in range(904, 1025, 2):

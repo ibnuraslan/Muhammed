@@ -231,9 +231,9 @@ lean_hips = V((2.78, RY, 0.95))
 rail_hands = lambda wR=1.0: {'R': (V((3.18, RY - 0.30, 1.235)), V((2.9, RY - 0.7, 0.9)), hand_rot('R', (1, 0, -0.1), (0, 0, -1)), wR, wR),
                              'L': (V((3.18, RY + 0.30, 1.235)), V((2.9, RY + 0.7, 0.9)), hand_rot('L', (1, 0, -0.1), (0, 0, -1)), 1.0, 1.0)}
 M.key(1530, PS.stand(h(10, 0, 0)), ST(0), lean_hips)
-for f, hh, wR in ((1705, h(30, 0, 0), 1.0), (1760, h(36, 4, 0), 1.0), (1790, h(28, 0, 4), 1.0), (1805, h(10, -20, 0), 1.0), (1825, h(4, -24, -3), 1.0),
-                  (1840, h(20, -10, 0), 1.0), (1858, h(34, 0, 0), 1.0)):
-    M.key(f, PS.stand(hh, lean=18), ST(0), lean_hips, rail_hands(wR))
+for f, hh, wR, ln in ((1705, h(30, 0, 0), 1.0, 18), (1760, h(36, 4, 0), 1.0, 18), (1790, h(28, 0, 4), 1.0, 18), (1806, h(-14, -10, 0), 1.0, 10),
+                      (1825, h(-18, -14, -3), 1.0, 9), (1840, h(-6, -8, 0), 1.0, 10), (1858, h(30, 0, 0), 1.0, 18)):
+    M.key(f, PS.stand(hh, lean=ln), ST(0), lean_hips, rail_hands(wR))   # S14: he looks up from the phone at the camera on "famous" 
 PHONE_TAP = V((3.30, RY + 0.035, 1.232))
 tap = lambda z, w: {'R': (PHONE_TAP + V((-0.075, -0.05, z + 0.06)), V((2.9, RY - 0.7, 1.0)), hand_rot('R', (0.85, 0.35, -0.4), (0.3, 0, -1)), w, w),
                     'L': rail_hands()['L']}
@@ -243,9 +243,9 @@ M.key(1880, PS.stand(h(36, 0, 0), lean=18), ST(0), lean_hips, tap(0.05, 1.0))
 M.key(1900, PS.stand(h(38, 4, 0), lean=18), ST(0), lean_hips, tap(0.05, 1.0))
 M.key(1906, PS.stand(h(38, 4, 0), lean=18), ST(0), lean_hips, tap(0.0, 1.0))
 M.key(1916, PS.stand(h(32, 0, 0), lean=18), ST(0), lean_hips, tap(0.06, 1.0))
-M.key(1960, PS.stand(h(6, -26, -4), lean=14), ST(0), lean_hips, tap(0.10, 1.0))
-M.key(1975, PS.stand(h(14, -10, 0), lean=14), ST(0), lean_hips, tap(0.09, 1.0))
-M.key(1990, PS.stand(h(0, -24, 0), lean=12), ST(0), lean_hips, rail_hands())
+M.key(1960, PS.stand(h(-10, -16, -4), lean=10), ST(0), lean_hips, tap(0.10, 1.0))
+M.key(1975, PS.stand(h(-4, -8, 0), lean=10), ST(0), lean_hips, tap(0.09, 1.0))
+M.key(1990, PS.stand(h(-10, -16, 0), lean=9), ST(0), lean_hips, rail_hands())
 M.key(2005, PS.stand(h(-10, -28, 3), lean=10), ST(0), lean_hips, rail_hands())
 for f, hh in ((2200, h(-4, -28, 0)), (2215, h(-8, -24, 3)), (2240, h(-30, -10, 0)), (2255, h(-34, -6, 0))):
     M.key(f, PS.stand(hh, lean=10), ST(0), lean_hips, rail_hands())
