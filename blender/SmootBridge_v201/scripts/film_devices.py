@@ -19,6 +19,7 @@ def ring(name, loc, normal, radius, col, f_in, f_out, minor=0.006):
         a = 2 * math.pi * i / 48; sp.points[i].co = (radius * math.cos(a), radius * math.sin(a), 0, 1)
     o = bpy.data.objects.new(name, cu); C_DEV.objects.link(o); cu.materials.append(emit_mat(name + '_M', col, 8.0))
     o.location = loc; o.rotation_euler = V(normal).to_track_quat('Z', 'Y').to_euler()
+    o.visible_shadow = False   # devices never cast shadows (a ring's shadow on his cheek read as a ghost face)
     pop(o, f_in, 7, f_out=f_out, over=1.2); return o
 
 def line3d(name, pts, col, width, f0, f1, f_out=None, strength=6.0):
@@ -26,7 +27,7 @@ def line3d(name, pts, col, width, f0, f1, f_out=None, strength=6.0):
     sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
     for i, p in enumerate(pts): sp.points[i].co = (*p, 1)
     o = bpy.data.objects.new(name, cu); C_DEV.objects.link(o); cu.materials.append(emit_mat(name + '_M', col, strength))
-    cu.bevel_factor_mapping_end = 'SPLINE'
+    cu.bevel_factor_mapping_end = 'SPLINE'; o.visible_shadow = False
     cu.bevel_factor_end = 0.0; cu.keyframe_insert('bevel_factor_end', frame=f0)
     cu.bevel_factor_end = 1.0; cu.keyframe_insert('bevel_factor_end', frame=f1)
     vis(o, [(f0, f_out or FEND)]); return o
@@ -35,7 +36,7 @@ def line3d(name, pts, col, width, f0, f1, f_out=None, strength=6.0):
 line3d('MeasureLine', [(0.35, 0.0, 0.03), (0.35, END, 0.03)], LIME, 0.05, 128, 172, 193, 8.0)
 qm = bpy.data.curves.new('QFlag', 'FONT'); qm.body = '?'; qm.font = FONT; qm.size = 22; qm.align_x = 'CENTER'; qm.extrude = 0.6
 qo = bpy.data.objects.new('QFlag', qm); C_DEV.objects.link(qo); qm.materials.append(emit_mat('QFlag_M', LIME, 6.0))
-qo.location = (0.35, END, 4.0); qo.rotation_euler = (math.radians(90), 0, 0)   # faces -Y: reads from the start of the bridge
+qo.visible_shadow = False; qo.location = (0.35, END, 4.0); qo.rotation_euler = (math.radians(90), 0, 0)   # faces -Y: reads from the start of the bridge
 pop(qo, 168, 8, f_out=193)
 # S05: cyan bracket head-to-toe beside him; S07: lime ring at the heels on line 1; S09: ring on his ear
 line3d('Bracket1', [(LX + 0.5, 0.0, 0.02), (LX + 0.5, chalk_line_y(0), 0.02)], CYAN, 0.012, 452, 470, 558)
@@ -106,7 +107,7 @@ def hud_text(name, body, size, y, col, x=0.0, f_in=1, f_out=None, gn_count=None,
         sh.modifiers['GN'].node_group = ng.copy(); sng = sh.modifiers['GN'].node_group
         [n for n in sng.nodes if n.type == 'SET_MATERIAL'][0].inputs['Material'].default_value = emit_mat(name + '_shM', '#06222A', 0.0)
     for ob, dz, dx, dy in ((o, 0.0, 0.0, 0.0), (sh, -0.002, 0.006, -0.009)):
-        C_DEV.objects.link(ob); ob.parent = HUD; ob.location = (x + dx, y + dy, dz)
+        C_DEV.objects.link(ob); ob.parent = HUD; ob.location = (x + dx, y + dy, dz); ob.visible_shadow = False
     pop(o, f_in, 6, f_out=f_out); pop(sh, f_in, 6, f_out=f_out)
     return o
 TOPY = 0.70

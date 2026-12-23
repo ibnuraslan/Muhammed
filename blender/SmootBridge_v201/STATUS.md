@@ -80,3 +80,13 @@
   - S15 near-static 2 s → steady push onto the phone screen. S16 the push into the screen went dark (vertical camera roll) and the
     map flight framed the route sideways (off the portrait frame) → the camera rides behind the route head: a chain of tiny lying
     Smoots runs into the distance with the counter.
+
+## 17:53 UTC (T+4:50)
+- 1031/1410 preview frames valid (both workers moved at 17:07 to film_r17, with the earlier fix ranges folded into the queue).
+  ≈ 7–8 frames/min → main pass **ETA ≈ 18:45 UTC**, then re-render f452–558, f782–812, f1003–1063 from the final file (film_r20).
+- Full limb/arm/prop check on the final animation (every 6th frame, 470 frames, 3 characters + 9 props): MAIN 0 self hits, 0 prop
+  hits; no cross-character overlap except a 6-vertex graze on the f901 whip frame; YOUNG only below its rest-pose baseline.
+  .
+- Watched S05–S17 frames since the last entry. Fixed: the ear-ring close-up (f1043–1059) showed a "ghost face": the emissive ring's
+  shadow on his cheek → devices and HUD never cast shadows; the S09 crane passed a lamp post (moved off the lamp line); S16
+  pull-back through his torso → hard reframe to his face.
