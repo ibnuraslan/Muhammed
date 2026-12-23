@@ -22,3 +22,15 @@ Nothing has been sent to the client.
   the ship keyed off its flashback position, a mirrored counter, a too-strong flashback tint, pale fire.
 - Packed test package 41 MB. **Preview render started 13:38**: 540×960, every 2nd frame (30 fps), 8 spp + OIDN, motion blur, 2 workers × 2 threads.
   Measured 21–29 s/frame per worker ≈ 12 s/frame overall → 1165 frames, **ETA ≈ 17:35 UTC**. Watching frames as they land.
+
+## 14:08 UTC (T+1:36)
+- First preview attempt stopped after 16 frames: the package step's JPEG recompression turned the textures packed in from v101 black
+  (raft, shark, tin rendered as silhouettes). Recompression removed; the package (74.7 MB) now renders identically to the work file.
+- Limb check (cast-rig, every 6th frame) round 1 found feet/shins sinking into the uneven logs at several stances, the overhead tin
+  grazing his head, the shield forearm touching his chest in the flashback, his shins inside the deck tin at S44. Fixed: every raft stance
+  now rests its lowest leg points on the log surface ray-cast under them; tin swing moved out to his right; shield forearm forward;
+  tin moved. Round 2: 0 arm-in-body hits, 0 raft hits except one kneel→stand frame (fixed with an intermediate stance),
+  remaining "body>ring" hits are torus false positives (checked in a side render: fists on the rim, arms clear).
+- Captions (client's fixed style, 46 chunks) + CC-BY credit line (end−10 s → end−5 s) done; SFX mix: 90 cues on visible actions + sea bed.
+- **Preview render restarted 14:06** from the exact package: 540×960, 30 fps, 6 spp + OIDN, motion blur, 4 workers × 1 thread.
+  Measured ~38 s/frame per worker ≈ 9.5 s/frame overall → **ETA ≈ 17:10 UTC**.

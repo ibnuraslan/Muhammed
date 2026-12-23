@@ -37,29 +37,7 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
     n0 = len(me.polygons); me.clear_geometry(); 
     import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
     bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.polygons))
-# ---- textures
-seen = {}
-for im in list(bpy.data.images):
-    if im.source != 'FILE' or im.users == 0: continue
-    key = os.path.basename(im.filepath).replace('.001', '')
-    if key in seen and seen[key].size[:] == im.size[:]:
-        im.user_remap(seen[key]); continue
-    seen[key] = im
-    name = os.path.basename(im.filepath) or im.name
-    is_hdr = name.lower().endswith('.hdr')
-    has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
-                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
-    big = im.size[0] * im.size[1] >= 1024 * 1024
-    if is_hdr or has_alpha or not big:
-        continue
-    w, h = im.size
-    if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
-    p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg')
-    cs = im.colorspace_settings.name
-    im.file_format = 'JPEG'
-    im.save(filepath=p, quality=90)
-    new = bpy.data.images.load(p); new.colorspace_settings.name = cs; new.alpha_mode = 'NONE'
-    im.user_remap(new); new.name = im.name + '_j'
+# ---- textures: kept as they are (JPEG recompression of the packed v101 textures turned them black in test 1)
 for im in list(bpy.data.images):
     if im.users == 0: bpy.data.images.remove(im)
 bpy.ops.outliner.orphans_purge(do_recursive=True)

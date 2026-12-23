@@ -26,30 +26,37 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
-# S01 knife strokes in the bark, S02 leaves as the camera passes
-C += [(f, 'knife', -14) for f in (3, 14, 25, 36)] + [(f, 'knife', -15) for f in (45, 52, 59, 65)] + [(100, 'rustle', -24)]
-# S03 the bud slides in, whip to the peach tree; S04 whip, pointing gesture
-C += [(186, 'knife', -22), (210, 'knife', -23), (228, 'pat', -24), (252, 'whoosh', -17), (333, 'whoosh', -17), (402, 'cloth', -22)]
-# S05 tape stretched round the branch, the bud flushes green; S06 veins fuse
-C += [(463, 'tape', -17, 0.3, 1.9), (521, 'pop', -16), (596, 'shimmer', -21, 0.0, 2.6), (626, 'pop2', -18)]
-# S07 the bud cracks, leaves unfurl, blossoms pop
-C += [(746, 'pop', -18), (770, 'rustle', -26), (830, 'pop2', -22), (838, 'pop2', -23), (846, 'pop2', -22)]
-# S08 whips + two more cuts; S09 whip, insert, growth, cherries
-C += [(884, 'whoosh', -17), (938, 'whoosh', -17), (944, 'knife', -14), (952, 'knife', -15), (963, 'whoosh', -17), (969, 'knife', -14), (977, 'knife', -15)]
-C += [(1004, 'whoosh', -17), (1015, 'knife', -23), (1050, 'rustle', -25), (1066, 'pop2', -22), (1072, 'pop2', -22), (1086, 'pop', -19), (1093, 'pop', -19)]
-# S10 three whip-lands; S11 staggered blossom bursts in the canopy
-C += [(1144, 'whoosh', -17), (1185, 'whoosh', -17), (1224, 'whoosh', -17), (1232, 'rustle', -26)]
-C += [(f, 'pop2', -22) for f in (1276, 1286, 1296, 1306, 1316)] + [(1300, 'rustle', -25)]
-# S12 sap pulses glow down the trunk; S13 soil edge + roots light up; S14 leaf wipe
-C += [(1372, 'shimmer', -22, 0.0, 3.0), (1400, 'creak', -26, 0.5, 1.6), (1530, 'crumble', -19), (1545, 'shimmer', -20, 0.0, 3.5), (1600, 'shimmer', -24, 1.0, 2.0)]
-C += [(182, 'whoosh', -17), (459, 'whoosh', -17), (1256, 'whoosh', -17)]
-# S15 lateral fruit track with whips; S16 whip, cupping the peach rustles the branch
-C += [(1786, 'whoosh', -17), (1816, 'whoosh', -18), (1846, 'whoosh', -18), (1876, 'whoosh', -18), (1908, 'whoosh', -17), (1958, 'rustle', -24), (1985, 'creak', -27, 2.0, 1.2)]
-# S17 tape band, leaves falling; S18 whip, present gesture, counter glow, palm on the trunk
-C += [(2010, 'whoosh', -17), (2026, 'tape', -18, 0.3, 1.8), (2055, 'rustle', -27), (2158, 'whoosh', -17), (2232, 'cloth', -20), (2236, 'shimmer', -24, 0.0, 1.6)]
+SW, SW2, SPL, SPA, SPH = 'swish_swosh_001', 'swish_qubodup-megaswosh_001', 'splash_big_001', 'splash_arm_001', 'splash_armhit_001'
+KN1, KN2, TH1, TH2 = 'kitchen_knife_001', 'kitchen_knife_002', 'thud_hits-hit-mp_003', 'thud_hits-hit-mp_005'
+ROPE1, ROPE2, CLOTH, WING1, WING2 = 'rope_clip_005', 'rope_clip_006', 'cloth_rustle-rustle_009', 'wings_flight-bird_001', 'wings_flight-bird_003'
+# S01-S05 the spring drawn out of the torch (metal scrape), pops free, the bend, the hook presented, the torch set down
+C += [(2, 'accent_squeakyclick_001', -20), (20, 'accent_squeakyclick_001', -22), (47, 'spring', -18, 0.0, 0.7), (86, SW, -19), (127, SW, -20),
+      (150, 'accent_squeakyclick_001', -21), (170, 'clunk', -27), (190, 'clunk', -28), (222, 'clunk', -24)]
+# S06-S12 cast, plop, the bite, the yank, the bait drop, the strike, the haul, the landing + flop
+C += [(236, SW, -20), (250, SW2, -19), (268, SPA, -20), (296, SPA, -24), (309, SPH, -16), (340, 'flop', -22, 0.0, 1.0),
+      (442, SPA, -21), (492, SPL, -16), (510, SPL, -15), (518, ROPE1, -20), (530, 'flop', -16, 0.0, 1.6), (530, TH1, -19)]
+# S13-S17 three knife strokes, strips slap on the plank, whip, the drape on the line, the time-lapse whooshes, creak
+C += [(545, KN1, -16), (562, KN2, -16), (577, KN1, -16), (558, TH2, -27), (590, TH2, -27), (643, SW, -20), (660, ROPE2, -22),
+      (670, SW, -24), (682, SW, -24), (694, SW, -24), (705, SW, -21), (751, 'creak', -27, 0.0, 1.5)]
+# S18-S21 the gull glides in (wings + one call when in frame), lands, the grab (wings flap), held
+C += [(814, WING1, -18), (840, 'gullcall', -20), (856, WING2, -20), (880, CLOTH, -24), (905, SW, -20), (912, WING2, -15), (916, CLOTH, -20), (940, CLOTH, -26)]
+# S22-S28 bait drop, the fin, the strike, the haul (rope + thrash), the slide, thrash, snap, he falls back
+C += [(980, SW, -20), (1010, SPA, -21), (1060, SPA, -26), (1078, 'bigsplash', -14), (1112, SPL, -18), (1120, ROPE1, -20), (1138, SPL, -19),
+      (1150, ROPE2, -21), (1160, SPL, -18), (1186, 'bigsplash', -16), (1200, TH1, -17), (1222, 'flop', -17, 0.0, 1.0), (1232, 'snap', -16, 0.0, 0.6),
+      (1244, 'flop', -19, 1.0, 1.0), (1250, TH2, -15)]
+# S29-S32 grabbing the tin, slosh, overhead swing, two blows (thud + clunk + spray), chewing
+C += [(1332, 'metal_tin-can_001', -18), (1362, SW2, -18), (1385, 'metal_tin-can_001', -24), (1400, SW2, -16), (1405, TH1, -12), (1405, 'clunk', -18),
+      (1405, SPA, -22), (1425, SW2, -16), (1430, TH1, -12), (1430, 'clunk', -18), (1430, SPA, -22), (1460, 'chew', -22, 0.3, 2.5)]
+# S33-S38 flashback: the whip to the past, the wake hiss, the explosion + splash, the ship going down, raft creak
+C += [(1503, SW2, -17), (1565, SPA, -24), (1599, 'explosion_far-away_001', -9), (1600, 'bigsplash', -13), (1646, SW, -20), (1665, 'bigsplash', -20),
+      (1720, 'creak', -24, 0.0, 1.8), (1753, SW, -22)]
+# S39-S43 the chain (rope), the time-lapse whooshes, the counter lock (no sting: the tick is the GN digits, silent)
+C += [(1914, ROPE2, -26), (1990, ROPE1, -27)] + [(f, SW, -25) for f in range(2025, 2079, 13)] + [(2078, SW, -20)]
+# S44-S47 the boat engine once the bow is in frame, the whip, the grab, the rope tightening, raft creak
+C += [(2172, 'engine_steamboat_001', -18, 0.0, 4.0), (2189, SW2, -18), (2256, CLOTH, -20), (2262, ROPE2, -17), (2285, ROPE1, -19), (2290, 'creak', -22, 0.0, 2.0)]
 for c in C: cue(*c)
-bed = norm(dec(f'{SFX}/bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-mix += fade(bed, 1.0, 1.5) * 10 ** (-31 / 20)
+bed = norm(dec(f'{SFX}/water_small-waves-facing-the_001.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
+mix += fade(bed, 1.0, 1.5) * 10 ** (-27 / 20)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
 mix = mix[:len(vo) + SR // 2]

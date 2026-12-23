@@ -38,7 +38,7 @@ stance(2019, 0.05, 0.0, 30, 'heels')                 # S42 time-lapse (poses jum
 stance(2031, 0.1, -0.3, 0, 'kneel'); stance(2043, -0.2, 0.3, 180, 'stand'); stance(2055, 0.0, 0.0, 90, 'heels'); stance(2067, 0.15, 0.1, -40, 'kneel')
 stance(2078, 0.05, 0.0, 20, 'heels')                 # S43 counter
 stance(2126, 0.1, -0.05, 170, 'kneel')               # S44 squinting at the far horizon (-X); the bow comes up behind him (+X)
-stance(2189, 0.12, -0.05, 10, 'kneel'); stance(2232, 0.12, -0.05, 0, 'kneel', interp='BEZIER')
+stance(2189, 0.12, -0.05, 10, 'kneel'); stance(2230, 0.12, -0.05, 0, 'kneel', interp='BEZIER'); stance(2237, 0.17, -0.05, 0, 'kneel1', interp='BEZIER')
 stance(2244, 0.22, -0.05, 0, 'stand')                # S46-S47 standing, grabbing the ring
 stance(410, 0.12, -0.05, 0, 'kneel', interp='BEZIER'); stance(426, 0.12, -0.05, 0, 'kneel_lean', interp='BEZIER'); stance(452, 0.12, -0.05, 0, 'kneel_lean')
 stance(499, 0.08, -0.05, 0, 'kneel_lean', interp='BEZIER'); stance(512, 0.0, -0.05, 0, 'kneel')
@@ -334,7 +334,7 @@ for k, f in enumerate((1112, 1138, 1160)):
     splash('SplashThrash%d' % k, V3((1.6 - 0.3 * k, -0.5 + 0.1 * k, -0.1)), f, n=18, spread=0.35, up=1.1, size=0.014, seed=k)
 face(1106, 'strain', 4); face(1118, 'fear'); face(1130, 'strain'); face(1144, 'puff'); face(1156, 'fear'); face(1168, 'strain')
 # S26 slides up over the edge onto the planks; S27 thrash + snap (jaws stop short of his shin); S28 he falls back
-SK_DECK = V3((0.36, -0.10, DECK + 0.12))
+SK_DECK = V3((0.46, -0.10, DECK + 0.12))
 for f, p, r in ((1188, (0.62, -0.15, DECK + 0.10), (-14, 0, 120)), (1200, SK_DECK, (0, 0, 100)), (1215, SK_DECK, (0, 0, 96))):
     key_loc(SK, f, p, r)
 splash('SplashSlide', V3((0.74, -0.15, 0.1)), 1186, n=26, spread=0.3, up=0.9, size=0.013)
@@ -380,13 +380,13 @@ tin.location = (0, 0, -50)
 face(1292, 'fury'); face(1306, 'determined'); face(1320, 'focus'); face(1334, 'fury', 5)
 # overhead (S30) and two blows (1405, 1430) landing on the shark's head
 SK_HEAD = SK_DECK + V3((-0.02, -0.62, 0.20))
-for f, p, sw in ((1347, local_pt(1347, 0.25, -0.20, 1.10), 80), (1362, local_pt(1362, 0.12, -0.18, 1.70), 150), (1385, local_pt(1385, 0.05, -0.16, 1.92), 165),
-                 (1399, local_pt(1399, 0.05, -0.16, 1.95), 168)):
+for f, p, sw in ((1347, local_pt(1347, 0.25, -0.20, 1.10), 80), (1362, local_pt(1362, 0.22, -0.32, 1.70), 140), (1385, local_pt(1385, 0.20, -0.36, 1.90), 150),
+                 (1399, local_pt(1399, 0.20, -0.36, 1.92), 152)):
     hand('R', f, p, swing=sw, twist=-80)
 hand('L', 1347, local_pt(1347, 0.12, 0.25, 0.95), swing=20, preset='relaxed')
 hand('L', 1399, local_pt(1399, 0.20, 0.30, 1.05), swing=40, preset='relaxed')
 for k, fi in enumerate((1405, 1430)):
-    hand('R', fi - 6, local_pt(fi - 6, 0.12, -0.16, 1.90), swing=160, twist=-80)
+    hand('R', fi - 6, local_pt(fi - 6, 0.22, -0.34, 1.88), swing=150, twist=-80)
     hand('R', fi, SK_HEAD + V3((0, 0, 0.36)), swing=80, twist=-80)
     hand('R', fi + 8, SK_HEAD + V3((0, 0, 0.50)), swing=90, twist=-80)
     splash('SplashBlow%d' % k, SK_HEAD + V3((0, 0, 0.02)), fi, n=22, spread=0.3, up=1.0, size=0.012, seed=30 + k)

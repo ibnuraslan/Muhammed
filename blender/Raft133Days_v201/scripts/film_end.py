@@ -86,8 +86,16 @@ for c in [boat] + list(boat.children_recursive):
             w = mw @ me.vertices[vi].co
             if abs(w.y + 0.25) < 0.6 and w.x < bowx: bowx = w.x; bowz = w.z
         ce.to_mesh_clear()
-print('BOW tip', bowx, bowz)
-RAIL = V3((bowx + 0.35, -0.25, bowz - 0.10))
+railz = 0
+for c in [boat] + list(boat.children_recursive):
+    if c.type == 'MESH':
+        ce = c.evaluated_get(dg); me = ce.to_mesh(); mw = ce.matrix_world
+        for vi in range(0, len(me.vertices), 3):
+            w = mw @ me.vertices[vi].co
+            if w.x < bowx + 0.9 and abs(w.y + 0.25) < 0.9: railz = max(railz, w.z)
+        ce.to_mesh_clear()
+print('BOW tip', bowx, bowz, 'rail', railz)
+RAIL = V3((bowx + 0.45, -0.25, railz - 0.05))
 RING_HANG = V3((0.78, -0.05, 1.70))
 # raft is drawn toward the boat as the rope tightens (2280 -> 2330)
 for f in range(2271, 2331, 3):
@@ -103,10 +111,10 @@ for f, dx, dz in ((2189, 0.25, 0.25), (2205, 0.10, 0.08), (2222, -0.04, 0.0), (2
     RING.rotation_euler = (math.radians(90 + dx * 30), 0, math.radians(90)); RING.keyframe_insert('rotation_euler', frame=f)
 show_between(RING, 2189)
 set_index(RING, 31)
-ROPE_TOP = bpy.data.objects.new('RingRopeTop', None); C_FX.objects.link(ROPE_TOP); ROPE_TOP.location = RAIL
+ROPE_TOP = bpy.data.objects.new('RingRopeTop', None); C_FX.objects.link(ROPE_TOP)
 ROPE_BOT = bpy.data.objects.new('RingRopeBot', None); C_FX.objects.link(ROPE_BOT)
 ROPE_BOT.parent = RING; ROPE_BOT.location = (0, 0.33, 0)
-ROPE_TOP.parent = boat; ROPE_TOP.matrix_parent_inverse = boat.matrix_world.inverted()
+sc.frame_set(2215); bpy.context.view_layer.update(); ROPE_TOP.parent = boat; ROPE_TOP.matrix_world = Matrix.Translation(RAIL)
 RROPE = poly_curve('RingRope', [(0, 0, 0)] * 2, 0.008, bpy.data.materials['Rope'])
 for i, e in enumerate((ROPE_TOP, ROPE_BOT)):
     hk = RROPE.modifiers.new('H%d' % i, 'HOOK'); hk.object = e; hk.vertex_indices_set([i])
@@ -157,7 +165,9 @@ _hit, _loc, _n, _i, _o, _m = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), 
 print('BOARD hull hit', _hit, _loc)
 NB.location = (_loc + V3((0, -0.04, 0))) if _hit else V3((bowx + 2.4, -1.6, bowz - 0.7)); NB.rotation_euler = (math.radians(90), 0, 0)
 TX.location = NB.location + V3((0, -0.035, 0)); TX.rotation_euler = (math.radians(90), 0, 0)
+sc.frame_set(2215); bpy.context.view_layer.update()
 for o in (TX, NB):
-    o.matrix_parent_inverse = boat.matrix_world.inverted(); show_between(o, 2160)
+    W_ = Matrix.Translation(o.location) @ Euler(o.rotation_euler).to_matrix().to_4x4()
+    o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_world = W_; show_between(o, 2160)
 TX.pass_index = 32
 print('END_DONE')

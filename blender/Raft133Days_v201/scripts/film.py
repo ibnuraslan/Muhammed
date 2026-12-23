@@ -141,10 +141,52 @@ LEGBONES = ['LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg', 'LeftFoot', 'Right
 STANCES = []   # (frame, x, y, yaw, legs, deck_z, interp)
 def stance(f, x, y, yaw, legs='kneel', z=0.16, interp='CONSTANT'):
     STANCES.append((f, x, y, yaw, legs, z, interp))
+def _contacts(legs):
+    """lowest body points (root-local, yaw 0) for a leg pose, measured on the evaluated mesh at a scratch frame"""
+    FS = FEND + 80; hz, pose = LEGS[legs]
+    root.location = (0, 0, 0); root.rotation_euler = (0, 0, 0)
+    root.keyframe_insert('location', frame=FS); root.keyframe_insert('rotation_euler', frame=FS)
+    full = {b: (0, 0, 0) for b in LEGBONES}; full.update(pose); key_pose(rig, FS, full)
+    sc.frame_set(FS); dg = bpy.context.evaluated_depsgraph_get()
+    pts = []
+    for ob in (BODYM, bpy.data.objects['Main_Trousers'], bpy.data.objects['Main_Footwear']):
+        ev_ = ob.evaluated_get(dg); me = ev_.to_mesh()
+        M = root.matrix_world.inverted() @ ob.matrix_world
+        pts += [M @ v.co for v in me.vertices]
+        ev_.to_mesh_clear()
+    mz = min(p.z for p in pts)
+    low = [p for p in pts if p.z < mz + 0.035]
+    for idb in (root, rig):
+        for fc in iter_fcurves(idb.animation_data.action):
+            for kp in list(fc.keyframe_points):
+                if abs(kp.co.x - FS) < 0.5: fc.keyframe_points.remove(kp)
+    return low[::max(1, len(low) // 60)]
+_raft = bpy.data.objects['Raft']
+def _raft_bvh():
+    from mathutils.bvhtree import BVHTree
+    sc.frame_set(1); dg = bpy.context.evaluated_depsgraph_get(); vs = []; fs = []
+    for ob in [_raft] + list(_raft.children_recursive):
+        if ob.type != 'MESH': continue
+        ev_ = ob.evaluated_get(dg); me = ev_.to_mesh(); M = RR.matrix_world.inverted() @ ob.matrix_world; o_ = len(vs)
+        vs += [M @ v.co for v in me.vertices]; fs += [tuple(i + o_ for i in p.vertices) for p in me.polygons]; ev_.to_mesh_clear()
+    return BVHTree.FromPolygons(vs, fs)
 def build_stances():
+    CT = {}; BV = _raft_bvh()
     for f, x, y, yaw, legs, z, interp in sorted(STANCES):
         hz, pose = LEGS[legs]
-        root.location = (x, y, z + hz); root.rotation_euler = (0, 0, math.radians(yaw))
+        if abs(z - 0.16) < 1e-6:     # on the raft: rest the lowest points on the actual log surface under them
+            if legs not in CT: CT[legs] = _contacts(legs)
+            R_ = Matrix.Rotation(math.radians(yaw), 3, 'Z'); need = None
+            for p in CT[legs]:
+                q = V3((x, y, 0)) + R_ @ V3((p.x, p.y, 0))
+                hit = BV.ray_cast(V3((q.x, q.y, 1.0)), V3((0, 0, -1)), 2.0)
+                if hit[0] is not None:
+                    v_ = hit[0].z - p.z + 0.006; need = v_ if need is None else max(need, v_)
+            zr = need if need is not None else z + hz
+            if need is None: print('STANCE off raft?', f, x, y, legs)
+        else:
+            zr = z + hz
+        root.location = (x, y, zr); root.rotation_euler = (0, 0, math.radians(yaw))
         root.keyframe_insert('location', frame=f); root.keyframe_insert('rotation_euler', frame=f)
         full = {b: (0, 0, 0) for b in LEGBONES}; full.update(pose)
         key_pose(rig, f, full)

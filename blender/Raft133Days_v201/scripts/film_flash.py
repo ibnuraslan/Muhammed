@@ -31,11 +31,11 @@ bodies([(FB0, 4, 6, 10), (1530, 4, 4, -6, 2), (1561, 10, 24, -30), (1585, 12, 30
 face(FB0, 'content'); face(1518, 'neutral'); face(1534, 'wonder'); face(1556, 'surprise', 5); face(1570, 'fear', 5); face(1586, 'jawdrop', 5)
 blink(1525)
 # ducking: right forearm up as a shield in front of the face (no crossed arms), knees bend, turns away from the blast
-hand('R', 1604, local_pt(1604, 0.25, -0.05, SHIP_DECK_Z + 1.45), swing=120, twist=70, preset='fist')
+hand('R', 1604, local_pt(1604, 0.40, -0.12, SHIP_DECK_Z + 1.45), swing=120, twist=70, preset='fist')
 hand('L', 1604, local_pt(1604, 0.10, 0.25, SHIP_DECK_Z + 0.95), swing=30, preset='relaxed')
 grip(rig, 1604, 'R', 'fist')
 for f in (1625, 1646):
-    hand('R', f, local_pt(f, 0.27, -0.04, SHIP_DECK_Z + 1.42), swing=120, twist=70, preset='fist')
+    hand('R', f, local_pt(f, 0.42, -0.10, SHIP_DECK_Z + 1.42), swing=120, twist=70, preset='fist')
     hand('L', f, local_pt(f, 0.10, 0.25, SHIP_DECK_Z + 0.95), swing=30, preset='relaxed')
 bodies([(1601, 16, 20, 30, -6), (1625, 18, 22, 34, -6), (1646, 16, 20, 30)])
 face(1598, 'fear', 3); face(1612, 'jawdrop', 6); face(1630, 'fear')
@@ -115,7 +115,7 @@ bodies([(1646, 8, 14, 0), (1675, 6, 4, 30, 4), (1706, 6, 0, -30, -4), (1730, 8, 
 face(1646, 'despair'); face(1668, 'lost'); face(1690, 'sad'); face(1710, 'lost'); face(1724, 'wonder'); face(1738, 'lost')
 blink(1700, 1745)
 # ---- S38: the four things he has, on the planks; ends on his face (despair -> swallow -> jaw set)
-TIN_D2 = dup_tree(tin, 'Deck2'); TIN_D2.parent = RR; TIN_D2.location = local_pt(1646, 0.25, -0.42, DECK); TIN_D2.rotation_euler = (0, 0, math.radians(-15))
+TIN_D2 = dup_tree(tin, 'Deck2'); TIN_D2.parent = RR; TIN_D2.location = V3((0.42, -0.85, DECK)); TIN_D2.rotation_euler = (0, 0, math.radians(-15))
 show_between(TIN_D2, FB1, 2244); set_index(TIN_D2, 8)
 for o_, f_ in ((TORCH_DECK, 222), (KN_DECK, 640)):
     o_.keyframe_insert('location', frame=f_); o_.keyframe_insert('rotation_euler', frame=f_)

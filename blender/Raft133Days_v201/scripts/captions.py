@@ -16,12 +16,12 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """he cut a small|opening into|the branch of|a plum tree|and inserted a bud|taken from|a peach tree|because the trees|
-were closely related|the peach bud|didn't die|instead it fused|with the plum tree|and began growing|as one of|its own branches|
-so he repeated|the process|he added buds|and branches from|cherries almonds|peaches plums|and other|related fruits|
-every new branch|continued using|the same trunk|and the same|root system|underneath the ground|eventually one tree|
-was growing dozens|of completely|different varieties|at the same time|and after years|of grafting|a single tree|was able to|
-produce around|40 different fruits"""
+CHUNKS = """he pulled the spring|out of his flashlight|bent it into|a fishing hook|and used it|to catch a|small fish|then he used|
+that fish as bait|to catch|a larger one|cut the bigger fish|into strips|and dried the meat|in the sun|the smell attracted|a bird|
+which gave him|another source|of food|he even used|bait to catch|a shark|but when he dragged|it onto the raft|the shark|attacked him|
+so he grabbed|his water container|beat it to death|and ate that too|his ship had|been torpedoed|leaving him alone|on a raft|
+with almost nothing|but by repeatedly|turning one catch|into bait|for the next|he managed|to survive|133 days|at sea|before he was|
+finally rescued"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
@@ -37,12 +37,12 @@ for k, c in enumerate(chunks):
 os.makedirs(OUT, exist_ok=True)
 json.dump(caps, open(os.path.join(OUT, "captions.json"), "w"), indent=0)
 
-def draw(W, H, txt, path):
+def draw(W, H, txt, path, size=0.034, top=0.765):
     k = H / 960.0
-    font = ImageFont.truetype(FP, round(H * 0.034))
+    font = ImageFont.truetype(FP, round(H * size))
     tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
     x0, y0, x1, y1 = tmp.textbbox((0, 0), txt, font=font)
-    x = (W - (x1 - x0)) / 2 - x0; y = H * 0.765 - y0          # text top at H*0.765, centred
+    x = (W - (x1 - x0)) / 2 - x0; y = H * top - y0          # text top at H*0.765, centred
     sw = max(1, round(1 * k))
     mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).text((x, y), txt, font=font, fill=255, stroke_width=sw, stroke_fill=255)
     sh = Image.new("L", (W, H), 0); sh.paste(mask, (round(1 * k), round(3 * k)))
@@ -56,10 +56,17 @@ for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
     ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
-    assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
+    assert max(ws) <= 0.86 * W, max(ws)
+    # CC-BY credit line (client rule): small, centred under the captions, shown from end-10 s to end-5 s only
+    CR1 = "3D models (CC BY 4.0): donnichols, Sibience, GoldenZtuff, Dayvable, Bwinji Shamutete,"
+    CR2 = "AndrejKrebs, hungry_drifter, masterjack20, Every 3D, Finley Searle (Sketchfab)"
+    w1 = draw(W, H, CR1, os.path.join(d, f"c_{len(caps) + 1:02d}.png"), size=0.0102, top=0.876)
+    w2 = draw(W, H, CR2, os.path.join(d, f"c_{len(caps) + 2:02d}.png"), size=0.0102, top=0.890)
+    assert max(w1, w2) <= 0.92 * W, (w1, w2)                        # one line, never touching the edges
     pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
     g = [f"[0:v]{pre}[v0]"]
-    for n, (a, b, _) in enumerate(caps, 1):
+    END = 2330 / 60
+    for n, (a, b, _) in enumerate(caps + [[END - 10, END - 5, 'credit1'], [END - 10, END - 5, 'credit2']], 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
