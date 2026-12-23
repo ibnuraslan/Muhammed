@@ -18,15 +18,21 @@ def img_mat(name, path, emit=0.0, rough=0.4, alpha=False, coat=0.0):
     return m
 
 def glass_mat(name, frosted=False, tint='#EAF6FA'):
-    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; P = N['Principled BSDF']
-    P.inputs['Base Color'].default_value = (*srgb(tint), 1); P.inputs['Transmission Weight'].default_value = 1.0
-    P.inputs['Roughness'].default_value = 0.32 if frosted else 0.0; P.inputs['IOR'].default_value = 1.05
-    if frosted:   # milky frosted glass: mostly diffuse white with a little transmission
-        P.inputs['Transmission Weight'].default_value = 0.35; P.inputs['Base Color'].default_value = (*srgb('#E6EEF0'), 1)
-        P.inputs['Subsurface Weight'].default_value = 0.0
-    lp = N.new('ShaderNodeLightPath'); tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
-    L.new(lp.outputs['Is Shadow Ray'], mx.inputs[0]); L.new(P.outputs[0], mx.inputs[1]); L.new(tr.outputs[0], mx.inputs[2])
-    L.new(mx.outputs[0], N['Material Output'].inputs[0])
+    """clean thin glass: transparent + a faint gloss sheen (no refraction, no dark shadows); frosted = milky translucent"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    for n in list(N):
+        if n.type == 'BSDF_PRINCIPLED': N.remove(n)
+    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (*srgb(tint), 1)
+    gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.25 if frosted else 0.03
+    fr = N.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value = 0.12
+    mx = N.new('ShaderNodeMixShader'); L.new(fr.outputs['Fresnel'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2])
+    out = mx
+    if frosted:
+        df = N.new('ShaderNodeBsdfDiffuse'); df.inputs['Color'].default_value = (*srgb('#EEF3F4'), 1)
+        m2 = N.new('ShaderNodeMixShader'); m2.inputs[0].default_value = 0.82; L.new(mx.outputs[0], m2.inputs[1]); L.new(df.outputs[0], m2.inputs[2]); out = m2
+    lp = N.new('ShaderNodeLightPath'); tr2 = N.new('ShaderNodeBsdfTransparent'); m3 = N.new('ShaderNodeMixShader')
+    L.new(lp.outputs['Is Shadow Ray'], m3.inputs[0]); L.new(out.outputs[0], m3.inputs[1]); L.new(tr2.outputs[0], m3.inputs[2])
+    L.new(m3.outputs[0], N['Material Output'].inputs[0])
     return m
 
 def box(name, c, size, mat, coll_, bevel=0.0, seg=3):
@@ -148,12 +154,12 @@ def build(UI, BRAND, ROOT='MUSEUM'):
     vp = vitrine('Phone', (-7.0, 0.0, 0), C, plinth=(0.7, 0.7, 1.05), glass=(0.6, 0.6, 0.5), label='lab_phone', yaw=0)
     bpy.ops.mesh.primitive_cube_add(size=1); ph = bpy.context.active_object; ph.name = 'Phone2041'
     ph.scale = (0.075, 0.0085, 0.16); bpy.ops.object.transform_apply(scale=True)
-    b = ph.modifiers.new('B', 'BEVEL'); b.width = 0.006; b.segments = 6
+    b = ph.modifiers.new('B', 'BEVEL'); b.width = 0.003; b.segments = 4
     ph.data.materials.append(mat_basic('PhoneTi', '#D7DCE2', rough=0.18, metal=1.0)); link_to(ph, C)
-    scr = plane('PhoneScreen', (0, 0, 0), (0.068, 0.152), M['phone_screen'], C, rot=(90, 0, 0)); scr.parent = ph; scr.location = (0, -0.0047, 0)
+    scr = plane('PhoneScreen', (0, 0, 0), (0.068, 0.152), M['phone_screen'], C, rot=(90, 0, 0)); scr.parent = ph; scr.location = (0, -0.0064, 0)
     stand = lathe('PhoneStand', [(0.0, 0.0), (0.09, 0.0), (0.09, 0.012), (0.03, 0.02), (0.012, 0.05), (0.0, 0.05)], M['steel'], C, loc=vp['c'] + V((0, 0, vp['top_z'])))
     ph.location = vp['c'] + V((0, 0, vp['top_z'] + 0.05 + 0.08)); ph.rotation_euler = (math.radians(-8), 0, math.radians(90))
-    holo = plane('PhoneHolo', vp['c'] + V((0, 0, vp['top_z'] + 0.36)), (0.22, 0.22), emit_mat('Holo', '#3FD8FF', 3.0), C, rot=(90, 0, 90))
+    holo = plane('PhoneHolo', vp['c'] + V((0, 0, vp['top_z'] + 0.36)), (0.22, 0.22), img_mat('HoloM', os.path.join(UI, 'holo.png'), emit=4.0, alpha=True), C, rot=(90, 0, 90))
     H['phone'] = ph; H['phone_v'] = vp; H['holo'] = holo
     # newspaper on an angled stand
     vn = vitrine('News', (-3.0, 3.2, 0), C, plinth=(0.8, 0.8, 1.0), glass=(0.72, 0.72, 0.42), label='lab_news', yaw=-90)
@@ -169,7 +175,7 @@ def build(UI, BRAND, ROOT='MUSEUM'):
     vt = vitrine('Trophy', (-3.0, -3.2, 0), C, plinth=(0.8, 0.8, 0.95), glass=(0.66, 0.66, 0.75), label='lab_trophy', yaw=90)
     tz = vt['top_z']
     base = box('TrophyBase', vt['c'] + V((0, 0, tz + 0.06)), (0.22, 0.22, 0.12), M['black'], C, bevel=0.01)
-    pl = plane('TrophyPlaque', vt['c'] + V((0, -0.1115, tz + 0.06)), (0.16, 0.08), M['plaque'], C, rot=(90, 0, 0)); pl.rotation_euler = (math.radians(90), 0, math.radians(180))
+    pl = plane('TrophyPlaque', vt['c'] + V((0, 0.1115, tz + 0.06)), (0.16, 0.08), M['plaque'], C, rot=(90, 0, 180))
     cup = lathe('TrophyCup', [(0.0, 0.0), (0.075, 0.0), (0.07, 0.015), (0.022, 0.03), (0.018, 0.12), (0.03, 0.15), (0.03, 0.16), (0.06, 0.19),
                               (0.10, 0.26), (0.115, 0.34), (0.118, 0.40), (0.112, 0.402), (0.105, 0.34), (0.09, 0.27), (0.0, 0.24)], M['gold'], C,
                 loc=vt['c'] + V((0, 0, tz + 0.12)))
@@ -197,7 +203,7 @@ def build(UI, BRAND, ROOT='MUSEUM'):
             A.place(A.ph('pachira_aquatica_01', size=1.9), C, (x, y, 0), rot=(0, 0, random.uniform(0, 360)))
     except Exception as e: print('ASSET MISSING', e)
     # posters in gold frames on the walls
-    for k, (x, y, r) in enumerate(((-6.0, 5.96, 180), (-1.0, -5.96, 0), (2.0, -5.96, 0), (-1.0, 5.96, 180))):
+    for k, (x, y, r) in enumerate(((-6.0, 5.94, 0), (-1.0, -5.94, 180), (2.0, -5.94, 180), (-1.0, 5.94, 0))):
         pz = 2.6
         pp = plane('Poster', (x, y, pz), (1.1, 1.5), M['poster_%d' % (k % 3)], C, rot=(90, 0, r))
         box('PosterFrame', (x, y + (0.012 if y < 0 else -0.012), pz), (1.24, 0.03, 1.64), M['trim'], C, bevel=0.01)
@@ -229,7 +235,7 @@ def build(UI, BRAND, ROOT='MUSEUM'):
     ve = vitrine('Empty', (10.4, 4.7, 0), C, plinth=(0.8, 0.8, 0.95), glass=(0.68, 0.68, 0.62), label='lab_blank', yaw=-90)
     H['empty_v'] = ve
     # day screen on the wall between the cases
-    ds = plane('DayScreen', (6.9, 5.95, 2.1), (1.2, 0.675), M['day_tuesday'], C, rot=(90, 0, 180))
+    ds = plane('DayScreen', (6.9, 5.95, 2.1), (1.2, 0.675), M['day_tuesday'], C, rot=(90, 0, 0))
     box('DayBezel', (6.9, 5.975, 2.1), (1.28, 0.03, 0.75), M['black'], C, bevel=0.01)
     H['dayscreen'] = ds
     # alarms (Poly Haven fire alarm) with red strobes

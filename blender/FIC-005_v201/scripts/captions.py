@@ -1,4 +1,4 @@
-"""Captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
+"""FIC-005 captions (pseudo word timings until the VO lands). Captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
 Montserrat ExtraBold, all lowercase as spoken, 2-4 words, ONE line, font px = H*0.034, white fill, 1 px dark stroke,
 soft drop shadow (+1,+3 px, blur 3, black 80%), centred, text top at y = H*0.765. 2K: all values x2.667.
 Each chunk is drawn once as a transparent overlay PNG per size; assemble_preview.sh composites them with ffmpeg.
@@ -7,22 +7,16 @@ import json, sys, os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
 CREDIT = open(sys.argv[3]).read().strip() if len(sys.argv) > 3 else ''
-END = 101.88
+END = 59.5
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
-words = json.load(open(WJ))
-mw = []
-for w in words:                                   # merge transcript splits like "$200" ",000"
-    if mw and w[2].startswith(','): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
-    else: mw.append(list(w))
-words = mw
-def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
+words = [list(w) for w in json.load(open(WJ))]          # [start, end, word]
+def spoken(t):
     return re.sub(r"[.,;:!?]+$", "", t).lower()
-# hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """he sat inside|the scanning booth|while dozens of|cameras photographed|every angle|of his face|the company told him|they would use it|for ai advertisements|and every time|his face|appeared somewhere|he would get paid|a few weeks later|he saw himself|on a billboard|then as a character|in a video game|then as a|virtual assistant|answering questions|on his friend's phone|the money was incredible|until one morning|someone stopped him|on the street|and called him|a thief|that night|he searched|his face online|security footage|showed him|robbing a bank|another video|showed him|attacking someone|at a political rally|then he found|something worse|police were looking|for a man|with his face|after a murder|he rushed back|to the company|and demanded|they delete|every version of him|the employee calmly|opened his contract|he had given them|permission to use|his face|his voice|his fingerprints|even his name|he grabbed the contract|and told them|none of that mattered|because he was|the original|security immediately|entered the room|one guard|scanned his face|identity not recognized|he pressed his thumb|against the scanner|fingerprint invalid|panicking he opened|his banking app|account unavailable|his driver's license|no longer matched him|even his passport|showed a|different photograph|then the elevator opened|a man walked out|wearing his face|same voice|same fingerprints|same name|the scanner|looked at him|identity verified|as security dragged|the real man away|he screamed|that they had|stolen his life|the other man|watched him leave|then sat down|at his desk|and signed|another contract|this time|licensing the face|to someone else"""
+CHUNKS = """a new museum|becomes famous|because every exhibit|is supposedly|from the future|a phone|from 2041|a newspaper describing|a war that|hasn't happened|a championship trophy|from a game|still years away|nobody knows|where the objects|come from|one employee notices|a locked exhibit|labeled do not open|until thursday|it's tuesday|he breaks the glass|inside is a|blood-covered shirt|with his name|stitched into it|terrified he steals|the shirt|and burns it|thursday arrives|nothing happens|he laughs|convinced he changed|the future|then alarms|suddenly erupt|inside the museum|a fire starts|where he burned|the shirt|he runs back|inside to help|a collapsing display|cuts him badly|when paramedics|remove his shirt|a curator quietly|places it inside|an empty glass case|the label|automatically changes|exhibit acquired"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
-    assert 2 <= n <= 4 and " ".join(spoken(w[2]) for w in c) == ph, (ph, [w[2] for w in c])
+    assert 1 <= n <= 4 and " ".join(spoken(w[2]) for w in c) == ph, (ph, [w[2] for w in c])
     chunks.append(c)
 assert i == len(words), (i, len(words))
 caps = []

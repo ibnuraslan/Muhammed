@@ -95,3 +95,36 @@ for k, (c1, c2) in enumerate([((20, 40, 110), (255, 120, 60)), ((60, 10, 80), (0
             d.rectangle([x + 10, wy, x + w - 10, wy + 10], fill=tuple(min(255, c + 60) for c in c2))
     im.save(os.path.join(OUT, f'poster_{k}.png'))
 print('UI_DONE')
+# folded tee (top view): mustard, collar band, folded sleeves, LEO stitch, one clean red patch lower left
+def tee_top(name, stain=True):
+    W, H = 1000, 800; im = Image.new('RGBA', (W, H), (201, 150, 30, 255)); d = ImageDraw.Draw(im)
+    for x in range(0, W, 6): d.line([(x, 0), (x, H)], fill=(192, 142, 27, 255))      # knit
+    d.rectangle([0, 0, 120, H], fill=(186, 136, 24, 255)); d.rectangle([W - 120, 0, W, H], fill=(186, 136, 24, 255))   # folded sleeve edges
+    d.line([(120, 0), (120, H)], fill=(160, 115, 18, 255), width=6); d.line([(W - 120, 0), (W - 120, H)], fill=(160, 115, 18, 255), width=6)
+    d.chord([340, -170, 660, 170], 0, 180, fill=(176, 128, 22, 255)); d.chord([372, -130, 628, 120], 0, 180, fill=(150, 108, 16, 255))
+    st = Image.open(os.path.join(OUT, 'stitch_leo.png')).resize((300, 126)); im.alpha_composite(st, (560, 220))
+    if stain:
+        bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(bl)
+        random.seed(11)
+        db.ellipse([220, 470, 470, 690], fill=(168, 14, 22, 255))
+        for k in range(9):
+            cx, cy, r = random.randint(230, 470), random.randint(470, 690), random.randint(25, 70); db.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(168, 14, 22, 255))
+        bl = bl.filter(ImageFilter.GaussianBlur(3)); im.alpha_composite(bl)
+    im.convert('RGB').save(os.path.join(OUT, name))
+tee_top('tee_fold.png'); tee_top('tee_fold_clean.png', stain=False)
+# chest decal for the worn tee: stitch at the top, blood patch (separate image, faded in by the film) at the bottom; UV u = his-left offset, v = height
+W, H = 400, 1060
+dec = Image.new('RGBA', (W, H), (0, 0, 0, 0)); st = Image.open(os.path.join(OUT, 'stitch_leo.png')).resize((240, 101))
+dec.alpha_composite(st, (110, 190)); dec.save(os.path.join(OUT, 'decal_stitch.png'))
+bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(bl); random.seed(11)
+db.ellipse([90, 720, 330, 960], fill=(168, 14, 22, 255))
+for k in range(9):
+    cx, cy, r = random.randint(110, 310), random.randint(740, 950), random.randint(25, 60); db.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(168, 14, 22, 255))
+bl.filter(ImageFilter.GaussianBlur(3)).save(os.path.join(OUT, 'decal_blood.png'))
+# holo ring for the phone
+im = Image.new('RGBA', (600, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+for r, w in ((280, 10), (230, 4), (180, 14), (120, 3)): d.ellipse([300 - r, 300 - r, 300 + r, 300 + r], outline=(80, 230, 255, 255), width=w)
+for a in range(0, 360, 30):
+    import math as _m; d.line([(300 + 190 * _m.cos(_m.radians(a)), 300 + 190 * _m.sin(_m.radians(a))), (300 + 270 * _m.cos(_m.radians(a)), 300 + 270 * _m.sin(_m.radians(a)))], fill=(80, 230, 255, 200), width=3)
+im.save(os.path.join(OUT, 'holo.png'))
+print('UI2_DONE')
