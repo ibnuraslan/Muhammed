@@ -154,35 +154,33 @@ ck(14, 2515, CARW(2515, (2.2, 2.4, 1.7)), CARW(2515, (0.2, 0.36, 1.25)), 30, 4)
 ck(14, FEND, CARW(FEND, (4.2, 3.2, 2.6)), CARW(FEND, (0.0, 0.3, 1.5)), 26, 5.6)
 
 def key_camera():
-    """Per shot, keys closer than 5 frames mark a hard reframe: the shot is split there into segments, each PCHIP'd on
-    its own; frames between two segments hold the previous segment's last value (CONSTANT), so the camera never travels
-    through geometry between two set-ups and motion blur never mixes them."""
+    """Per shot, PCHIP through all keys. Keys closer than 5 frames mark a hard reframe: the frames between them hold the
+    earlier key (CONSTANT), so the camera never travels through geometry between two set-ups and motion blur never mixes
+    them. The last frame of every shot is held too."""
     prev = None; cuts = set()
     for s, (a, b) in SH.items():
         ks = sorted(CK[s], key=lambda k: k[0])
         if not ks: continue
-        segs = [[ks[0]]]
-        for k in ks[1:]:
-            if k[0] - segs[-1][-1][0] <= 4: segs.append([k])
-            else: segs[-1].append(k)
-        for si, seg in enumerate(segs):
-            f0 = a if si == 0 else seg[0][0]
-            f1 = (segs[si + 1][0][0] - 1) if si + 1 < len(segs) else b
-            if si + 1 < len(segs): cuts.add(f1)
-            fr = [k[0] for k in seg]
-            if len(fr) == 1: fr, seg = [fr[0], fr[0] + 1], [seg[0], seg[0]]
-            ch = [pchip(fr, [k[1][i] for k in seg]) for i in range(3)]
-            ct = [pchip(fr, [k[2][i] for k in seg]) for i in range(3)]
-            cl = pchip(fr, [k[3] for k in seg]); cf = pchip(fr, [k[4] for k in seg])
-            for f in range(f0, f1 + 1):
-                loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
-                e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
-                if prev is not None: e.make_compatible(prev)
-                prev = e
-                cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
-                camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(1.8, cf(f))
-                cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
-                camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
+        fr = [k[0] for k in ks]
+        if len(fr) == 1: fr, ks = [a, b], [ks[0], ks[0]]
+        ch = [pchip(fr, [k[1][i] for k in ks]) for i in range(3)]
+        ct = [pchip(fr, [k[2][i] for k in ks]) for i in range(3)]
+        cl = pchip(fr, [k[3] for k in ks]); cf = pchip(fr, [k[4] for k in ks])
+        hold = {}
+        for i in range(len(fr) - 1):
+            if 1 <= fr[i + 1] - fr[i] <= 4:
+                for f in range(fr[i] + 1, fr[i + 1]): hold[f] = fr[i]
+                cuts.add(fr[i + 1] - 1)
+        for f in range(a, b + 1):
+            g = hold.get(f, f)
+            loc = V([c(g) for c in ch]); tgt = V([c(g) for c in ct])
+            e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+            if prev is not None: e.make_compatible(prev)
+            prev = e
+            cam.location = loc; cam.rotation_euler = e; camd.lens = cl(g)
+            camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(1.8, cf(g))
+            cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+            camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
         cuts.add(b)
     for idb in (cam, camd):
         for fc in iter_fcurves(idb.animation_data.action):

@@ -222,6 +222,7 @@ def car_instance(kind, name):
     src, dims = CARS[kind]
     o = OB.new(name, src.data); C_TRAF.objects.link(o)
     Lx, Ly, Lz = dims
+    if kind == 'LORRY': return o          # this model's bounds include mirrors/steps: no generic lamp spheres
     for sx, me, z in ((Lx / 2 - 0.05, ME_HEAD, Lz * 0.42), (-Lx / 2 + 0.05, ME_TAIL, Lz * 0.48)):
         for sy in (Ly * 0.33, -Ly * 0.33):
             l = OB.new(name + '_L', me); C_TRAF.objects.link(l); l.parent = o; l.location = (sx, sy, z)

@@ -42,3 +42,14 @@
   hands into the head (hands-on-head, f2005–2065), hands overlapping under the box (f2101–2131), frame-holding hands too close
   (f1891–1981, f2065–2089), toes under the pipe walkway (f1015–1141). Re-check runs on the final file.
 - Captions (fixed style), SFX mix (99 cues) and CREDITS.md are ready.
+
+## 13:15 UTC (T+4:25)
+- Preview: 624/1272 frames valid. Workers were switched to the fixed file twice (12:09, 13:14); frames whose camera, pose or
+  props changed were found by diffing per-frame camera/bone/prop states between the old and new file (322 frames) and cleared,
+  plus the night-lit ranges (f1–121, f1581–1645) and the kitchen (f1647–2162, faces were bleached by the night key light).
+- New faults found while watching and fixed: a red tail-lamp sphere floating beside the truck model (its bounds include
+  mirrors) → no generic lamps on the truck; 11 affected frames cleared.
+- Watched so far (every rendered frame, contact pages): hook dive, offer (hand slides the cheque, $1,000→$200,000+ counter),
+  refusal (no palm, tear with both halves in his fists), time-lapse (outline on the house, embankment rising, roller laying
+  asphalt), porch pat + thumbs-up, traffic flooding in with the red ring, wheels macro, mug on the terrace edge.
+- Rate ≈ 24 s/frame per worker (≈12 s/frame overall). 648 left → **ETA ≈ 15:30 UTC**, then the gap fill, checks and package.
