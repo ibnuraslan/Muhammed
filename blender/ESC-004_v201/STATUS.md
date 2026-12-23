@@ -68,3 +68,13 @@ written (brief instruction). The client should confirm the title, or send the in
 - The previous preview (script timing) is void. **VO preview started 23:08 UTC**: every 4th frame first (15 fps,
   1510 frames, 4 workers, ~5 s/frame → ≈01:15 UTC), then the in-between frames for 30 fps.
 - Could not message the director session (cross-session messaging is not permitted from this session).
+
+## 23:45 UTC (T+3:40): split render
+- Director's SPLIT RENDERING protocol (CAST_AND_BRIEF @d05f9ff1): packed VO-timed `ESC-004_v201_60fps.blend` (38.9 MB,
+  frames 1–6037), `render_range.sh`, `RENDER_READY.md` pushed. Helpers: R3 (3021–4530) running; R2/R4 could not start, so
+  this session renders R1, then R2, then R4 unless a helper has pushed that segment first (checked on the branch).
+- Watched the VO-timed frames rendered so far (f1–415 and samples of all four quarters). Fixed and re-packed: the B01
+  crane-up was ~3 s of near-static empty wide (now a moving rise with the line racing out and the diggers in frame), and
+  the 4 m boundary ribbon flooded the frame at low angles (now 1.5 m, dimmer). The new package renders identically outside
+  B01 (frame 3069 new vs old: RMSE 2.7 = JPEG noise), so R3's segment stays valid.
+- R1 restarted 23:40 (~5 s/frame → ≈00:45 UTC), then R2 (≈01:50).
