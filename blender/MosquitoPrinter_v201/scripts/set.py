@@ -533,7 +533,6 @@ SEC_TUBE.parent = SECG; SEC_COAT.parent = SECG
 INKF = cyl('InkFront', 0.0052, 1.0, Vector((0, 0, -0.5)), M_INK, C_CY, 24); INKF.parent = SECG
 INKF.data.transform(Matrix.Translation((0, 0, -0.5)))   # origin at the top, grows down
 INKF.location = (0, 0, 0.12); INKF.scale = (1, 1, 0.0)
-INKF.modifiers.new('Shrink', 'SIMPLE_DEFORM').deform_method = 'TAPER'
 # ink line (10a): a growing bevelled curve on the slide; sand grain; lattice (woodpile) ; brass nozzle
 cu = bpy.data.curves.new('InkLine', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0011; cu.bevel_resolution = 4
 spl = cu.splines.new('POLY'); spl.points.add(1); spl.points[0].co = (-1.2, 0, 0, 1); spl.points[1].co = (1.2, 0, 0, 1)

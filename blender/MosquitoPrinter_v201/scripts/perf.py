@@ -147,7 +147,7 @@ hand('R', 2096, W(2096, 0.12, -0.24, 0.90), WD(2096, (0.2, -0.1, -1)), WD(2096, 
 hand('R', 2102, W(2102, 0.22, -0.30, 1.14), WD(2102, (0.4, -0.3, -0.8)), WD(2102, (0, 1, 0)), 1.0, 'out')
 present('R', 2108); present('R', 2160); present('R', 2190)
 grip(RIGO, 1990, 'R', 'relaxed'); grip(RIGO, 2102, 'R', 'flat')
-fb(1990, 'focus', 4); fb(2070, 'peer', 6); fb(2078, 'curious', 6); fb(2088, 'wonder', 6); fb(2100, 'grin', 6); fb(2112, 'proud_peak', 6)
+fb(1990, 'focus', 4); fb(2070, 'curious', 6); fb(2078, 'wonder', 6); fb(2088, 'wonder', 6); fb(2100, 'grin', 6); fb(2112, 'proud_peak', 6)
 fb(2130, 'proud', 8); fb(2150, 'grin_peak', 6); fb(2170, 'warm', 8)
 
 # ================================================================== key everything

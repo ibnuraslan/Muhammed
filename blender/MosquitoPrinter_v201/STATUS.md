@@ -101,3 +101,8 @@
   over-the-shoulder shot of the lattice on the monitor (f1661–1699) and a face shot of MAIN with WOMAN beside him (f1700–1740); both
   checked on test frames and in the pass. Watched so far in the final grade: f1–647, 745–1185, 1467–1695.
 - ~4.5 frames/min → **ETA ≈ 22:30 UTC**, then the full watch (watch_pages), captions/SFX assembly, style_check, packing, 2K.
+
+## 22:08 UTC (T+9:38)
+- EXR pass 983/1095. Fixed during the pass: 9b ink column skewed by a taper deform (removed; clean front now), S9b tube rim
+  shimmered on the transparent cut walls (dropped), 13b opening expression read angry (now curious → wonder). SFX mix updated for
+  the new cuts (64 cues). ETA ≈ 22:35 UTC, then the full watch, assembly, style gate, packing, push.

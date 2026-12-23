@@ -30,7 +30,7 @@ W = lambda *fs: [(f, 'whoosh', -21) for f in fs]
 # every cue has its source on screen at that frame (client rule): no decorative sounds
 C += [(4, 'buzz', -22, 1.0, 0.25), (12, 'buzz', -24, 2.0, 0.2)] + W(41)                                # wings twitch / pull-back
 C += [(98, 'glass_clink', -24), (99, 'tick', -24), (118, 'snick', -20)] + W(111)                       # tweezers touch the slide, close, lift
-C += [(162, 'cloth', -27), (238, 'cloth', -27)] + W(216, 291)                                          # lifts off the eyepieces, points
+C += [(162, 'cloth', -27), (238, 'cloth', -27)] + W(216, 248, 291)                                          # lifts off the eyepieces, points
 C += W(341, 497) + [(413, 'whoosh_air', -20, 0.0, 1.5), (522, 'pop', -24), (528, 'pop', -24)]            # bore fly-through, labels pop
 C += [(640, 'creak_flex', -30, 0.0, 0.6), (690, 'creak_flex', -30, 0.4, 0.5), (703, 'snick', -15)] + W(701) + [(772, 'cloth', -26)]
 C += [(845, 'plip', -20), (850, 'flow', -32, 0.0, 1.0), (910, 'tick', -21)] + W(823, 891)                 # resin bead, coat, probe tap
@@ -39,7 +39,7 @@ C += [(f, 'rail_click', -24, 0.0, 0.35) for f in (1076, 1090, 1100, 1114, 1122, 
 C += [(1136, 'stepper_whir', -25, 0.0, 1.55), (1144, 'cloth', -27)]                                    # gantry moves, he presents
 C += [(1262, 'motor_tick', -22, 0.0, 0.6), (1301, 'flow', -30, 0.0, 1.2)] + W(1231, 1301)                # plunger pushed, ink runs
 C += [(1385, 'glass_scratch', -30, 0.0, 1.4), (1471, 'glass_scratch', -32, 0.0, 1.4)] + W(1381, 1471)    # tip on glass
-C += [(1575, 'motor_tick', -27, 0.5, 1.4), (1708, 'cloth', -27), (1745, 'servo', -26), (1770, 'squish', -24)] + W(1571, 1661, 1741)
+C += [(1575, 'motor_tick', -27, 0.5, 1.4), (1745, 'servo', -26), (1770, 'squish', -24)] + W(1571, 1661, 1700, 1741)
 C += [(1880, 'buzz', -25, 3.0, 0.2), (1885, 'leaf', -30)] + W(1871, 1941)                               # wings twitch, leaf
 C += [(1995, 'stepper_whir', -27, 2.0, 1.3), (2104, 'cloth', -27), (2100, 'stepper_whir', -29, 4.0, 1.5)] + W(2076, 2100)
 for c in C: cue(*c)
