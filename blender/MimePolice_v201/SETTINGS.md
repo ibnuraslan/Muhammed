@@ -27,3 +27,13 @@ The VO is in the sequencer for sync reference. The finished mix (VO + 132 visibl
 built by `scripts/mix_sfx.py`; captions (client's fixed style) + the 5 s CC-BY credit line by `scripts/captions.py`,
 composited by `scripts/assemble_preview.sh`. For the final: render the PNG frames, then run `assemble_preview.sh` with the
 1440 (2K) captions and the same mix.
+
+## Measured render time
+- Final settings, 1080×1920, 96 spp adaptive + OIDN, frame 841 (busy street, 5 actors): **410.7 s/frame on 4 CPU threads**
+  (no GPU in the build container). 2700 frames ≈ 308 CPU-hours on 4 threads; a render farm GPU node is far faster.
+- Preview (540×960, 6 spp): 13–23 s/frame per 2-thread worker.
+
+## Notes for the render farm
+- Open with factory startup; everything is packed (textures, HDRI, fonts for the in-scene signs, the VO in the sequencer).
+- No simulation caches, no drivers needing Python except the face-shape drivers (they evaluate without auto-run scripts).
+- Camera `FilmCam` holds its key before every cut (CONSTANT segments): motion blur never smears across a reframe.

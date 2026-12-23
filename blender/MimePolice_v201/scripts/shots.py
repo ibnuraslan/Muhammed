@@ -34,9 +34,12 @@ BMW.location = (-17.5, -3.05, 0.0); BMW.rotation_euler = (0, 0, 0)
 YOUNG.root.parent = TAXI
 for s in ('R', 'L'):
     YOUNG.T[s][0].parent = TAXI; YOUNG.T[s][1].parent = TAXI
-SEAT = (0.02, 0.33)
-YOUNG.STANCES = []; YOUNG.stance(1, SEAT[0], SEAT[1], 0, z=0.06)
+SEAT = (0.20, 0.33)
+YOUNG.STANCES = []; YOUNG.stance(1, SEAT[0], SEAT[1], 0, z=0.15)
 YOUNG.legs(1, 'sit'); YOUNG.body(1, 4, 0, 0)
+# car seat: thighs on the cushion, shins slanted forward to the pedals (feet stay on the cab floor, never under the car)
+YOUNG.LEGS[1].update({'LeftUpLeg': (95, 0, 0), 'RightUpLeg': (95, 0, 0), 'LeftLeg': (-55, 0, 0), 'RightLeg': (-55, 0, 0),
+                      'LeftFoot': (-25, 0, 0), 'RightFoot': (-25, 0, 0)})
 WHEEL_C = V((0.56, 0.33, 0.98))
 def y_wheel(side, f):
     sg = 1 if side == 'L' else -1
