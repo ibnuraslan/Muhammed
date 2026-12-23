@@ -116,7 +116,7 @@ def hud(name, img, f0, f1):
     # keep it filling the frame for the keyed lens: distance 0.1 m, size from the vertical FOV
     for f in range(f0, f1 + 1, 2):
         sc.frame_set(f); lens = camd.lens; h = 2 * 0.1 * (36.0 / 2) / lens; w = h * 9 / 16
-        p.location = (0, 0, -0.1); p.rotation_euler = (math.radians(90), 0, 0); p.scale = (w, 1, h)
+        p.location = (0, 0, -0.1); p.rotation_euler = (math.radians(-90), 0, 0); p.scale = (w, 1, h)
         p.keyframe_insert('location', frame=f); p.keyframe_insert('rotation_euler', frame=f); p.keyframe_insert('scale', frame=f)
     return p
 hud('HUD_CCTV', 'hud_cctv.png', 1816, 1955); hud('HUD_Phone', 'hud_phone.png', 1956, 2090)

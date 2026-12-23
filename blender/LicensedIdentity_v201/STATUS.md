@@ -29,3 +29,21 @@
 - UI/ad/document textures generated (61 files: ads with his portrait, tablet contract + permission rows, phone pay counter, bank app, licence, passport, FINDFACE grid, police bulletin, verdict panels, CCTV/phone HUDs).
 - Film script written (`film.py` → f_setup, f_perf (21 shots), f_extras, f_cam (112 framings), f_dev, f_final). The first full build is running.
 - No render timing yet. Next: the build → test sheets of every framing → fixes → preview render (540×960, 30 fps).
+
+## 14:16 UTC (T+2:30) (correction: the previous entry was labelled 13:50, but it was actually pushed at about 13:00 UTC)
+- The full film builds end to end: `film.py` with stages f_setup, f_perf, f_extras, f_cam, f_dev, f_final, about 15 min per build.
+  - 21 shots, 112 camera framings with blurred whip joins.
+  - 76 baked extras: rally crowd with placards, street people, office workers, booth technicians, teller, the arcade kid.
+  - Devices: holo copies, rings, verdict panels, scan grids, floor pulse, lime screen-wall fill, ghost reflection, compositor outlines.
+  - HUD overlays for the CCTV and phone-video clips.
+- First test sheet found and fixed two problems:
+  - The S1 booth hook rendered 50 m under the world: a parking stance won the frame-1 key.
+  - Rendering ran out of memory (>14 GB). Each Poly Haven tree is 1.56 M faces, and 678 images (839 MPix) were held as float EXRs.
+- Fixes:
+  - Per-shot set visibility (`vis.py`): only the set in view is synced.
+  - A slim pass (`slim.py`): textures to 1024 px (2048 for the character), EXR to 8-bit, heavy meshes decimated.
+  - The render queue runs one set range per process.
+- **Measured render speed (540×960, 6 spp + OIDN, motion blur, persistent data, 4 threads):** street 11.2–11.4 s/frame after the first frame.
+  - Preview ≈ 3057 frames × ~12 s ≈ **10 h**. That ETA is not committed yet: the test sheet of all 112 framings is rendering now.
+- SFX: 42 CC0 clips (BigSoundBank and OpenGameArt; Freesound's API is blocked by the proxy) and a 202-cue mix script, tied to visible actions only.
+- Captions: 101 chunks, all 2–4 words, in the fixed client style.

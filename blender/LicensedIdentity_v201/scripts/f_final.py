@@ -1,5 +1,6 @@
 # ---- stage 5: render settings (final), VO strip, purge, save
 A.hide_lib()
+import vis; vis.apply()
 r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
 r.fps = 60; sc.frame_start = 1; sc.frame_end = FEND
@@ -10,7 +11,11 @@ sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounc
 sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 r.use_persistent_data = True
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5; r.motion_blur_position = 'START'
-r.use_simplify = True; r.simplify_subdivision_render = 2; r.simplify_child_particles_render = 0.5
+for o in bpy.data.objects:
+    if o.type == 'MESH':
+        try: o.cycles.use_deform_motion = False
+        except Exception: pass
+r.use_simplify = True; r.simplify_subdivision_render = 2; r.simplify_child_particles_render = 0.5; sc.cycles.texture_limit_render = '2048'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'
 r.filepath = '//render/LicensedIdentity_####.png'
 if not sc.sequence_editor: sc.sequence_editor_create()

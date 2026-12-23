@@ -73,7 +73,6 @@ def head_drift(act, f0, f1, base=(0, 0, 0, 0), amp=(3, 6, 3), step=20, seed=1, l
     r = random.Random(seed + f0); f = f0
     while f <= f1:
         act.body(f, lean + base[0], base[1] + r.uniform(-amp[0], amp[0]), base[2] + r.uniform(-amp[1], amp[1]), base[3] + r.uniform(-amp[2], amp[2])); f += step + r.randint(-4, 4)
-for a in ACT.values(): a.stance(1, a.root.location.x + 0, 0 + 9000 * 0, -50, 0)   # parked under the world until used
 OFFSTAGE = lambda a, f: a.stance(f, 0, 0, -60, 0)
 # =====================================================================================================================
 # S1 · f1–316 · BOOTH HOOK

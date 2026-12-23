@@ -8,7 +8,7 @@ Q = sorted(CAMQ, key=lambda k: k[0])
 # group into framings: a framing = run of keys where each next key is > 1 frame later
 FR = []; cur = [Q[0]]
 for k in Q[1:]:
-    if k[0] - cur[-1][0] <= 1: FR.append(cur); cur = [k]
+    if k[0] - cur[-1][0] <= 4: FR.append(cur); cur = [k]
     else: cur.append(k)
 FR.append(cur)
 print('FRAMINGS', len(FR))

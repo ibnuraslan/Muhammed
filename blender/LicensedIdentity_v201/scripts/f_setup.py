@@ -5,7 +5,7 @@ import set_booth, set_office, set_street, set_apartment, set_bank, set_rally
 V = Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; vl = bpy.context.view_layer; OB = bpy.data.objects
-FEND = 6113; sc.frame_start, sc.frame_end = 1, FEND; sc.render.fps = 60
+FEND = 6113; sc.frame_start, sc.frame_end = 1, FEND; sc.render.fps = 60; sc.render.engine = 'CYCLES'
 FONT = os.path.join(HERE, '..', '..', 'assets', 'fonts', 'Montserrat-ExtraBold.ttf')
 BRAND = os.path.join(HERE, '..', '..', 'assets', 'brand')
 def U(n): return os.path.join(UI, n)
