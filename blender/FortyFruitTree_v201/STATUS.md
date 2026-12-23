@@ -107,3 +107,14 @@
   S13 roots, S14, S15 fruit landings). Fixed: S14 crane still grazed branches and the awe close-up sat under his chin (eyes hidden)
   → crane moved to his left clear of the plum branch, face camera raised (eyes + awe now read). S14 (f1673–1789) re-rendering.
 - Workers restarted 01:01 on the fixed file. 702/1173 valid, 471 left × 11.7 s → **ETA ≈ 02:35 UTC**.
+
+## 01:57 UTC (T+8:30)
+- 867 frames had rendered by 01:52 (rate in this stretch 37.2 s/frame per worker → 18.6 s/frame overall; S08–S09 and S15–S16
+  are the heaviest shots).
+- Watched the 165 new frames (S07 shoot + outline, S08 face CU + cuts, S14 crane + awe face, S15 fruit landings). Fixed:
+  - S08 f941–1006: the macro cameras sat in his forearm's path (giant blurred arm for several frames) and the lime cut-rings
+    blew up to frame size → re-staged as a side medium (his hand, knife and branch read clearly), rings made smaller.
+  - S14: the climb still grazed a branch at the start, and the f1722 vertical whip read as a ghost → climb routed up his left,
+    f1722 is now a continuous move; camera checked ≥ 0.40 m from every bone through f1722–1750.
+  - S14 awe face now reads (eyes visible, mouth open, then a smile).
+- Workers restarted 01:56; f939–1007 and f1673–1789 cleared. 787/1173 valid, 386 left → **ETA ≈ 03:45 UTC**.

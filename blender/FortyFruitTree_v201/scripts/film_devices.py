@@ -18,8 +18,8 @@ def ring(name, loc, normal, radius, col, f_in, f_out, minor=0.0025):
     o.location = loc; o.rotation_euler = Vector(normal).to_track_quat('Z', 'Y').to_euler()
     pop(o, f_in, 7, f_out=f_out, over=1.2)
     return o
-ring('Ring_Cut2', G2 + N2 * (R2 + 0.004), N2, 0.03, LIME, 944, 962)
-ring('Ring_Cut3', G3 + N3 * (R3 + 0.004), N3, 0.03, LIME, 969, 990)
+ring('Ring_Cut2', G2 + N2 * (R2 + 0.004), N2, 0.024, LIME, 944, 962, 0.0018)
+ring('Ring_Cut3', G3 + N3 * (R3 + 0.004), N3, 0.024, LIME, 969, 990, 0.0018)
 FORK_C = (SH1['fruits'][0].location + PLUMS[3].location + SH2['fruits'][0].location + SH3['fruits'][0].location) / 4
 ring('Ring_Peach', SH1['fruits'][1].location, Vector((0.1, -1, -0.3)), 0.05, LIME, 1191, 1220)
 _pk = max(PEACHES, key=lambda o: -(o.location - Vector((0.6, -1.4, 1.5))).length)
