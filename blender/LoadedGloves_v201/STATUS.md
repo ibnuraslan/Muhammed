@@ -26,7 +26,7 @@
   gloves / head (one black frame f680), mirrored BANNED, stool visible outside its shots, cell shots blocked by bars, floating cuffs.
 - Still to do: crowd in the stands, 3rd test sheet, then the preview render. No preview s/frame measured yet.
 
-## 14:06 UTC (T+1:36)
+## 13:55 UTC (T+1:25)
 - Test sheets 3-6 fixed: SECOND's face hidden by his own guard / tucked chin (f67-116), son's close-ups blocked by his gloves and
   bowed head, the grab (hand now wraps the lower glove body from the father's side), magnifier lens through the glove, the hole
   macro too close, father's hands on the son's knee, refractive sweat drops rendering black, the cuff macro (cuffs never closed
@@ -36,6 +36,6 @@
 - Freesound is refused by the network policy; SFX come from the project CC0 library (branch claude/sfx-library): 44 cues on
   visible actions (impacts, whooshes on whips, leather grab/squeeze, rope, crowd cheer + bed only where the crowd is in frame,
   lamp click, stool creak, BANNED stamp, plaster crackle). Captions (49 chunks, fixed style) + CC-BY credit line 37.07-42.07 s ready.
-- **Preview render started 13:58**: 540x960, every 2nd frame (1413 frames), 6 spp + OIDN, motion blur, 2 workers x 2 threads.
+- **Preview render started 13:49**: 540x960, every 2nd frame (1413 frames), 6 spp + OIDN, motion blur, 2 workers x 2 threads.
   Measured 26-35 s/frame per worker (a glove-vs-body check runs alongside at low priority) -> ~15 s/frame overall ->
   **ETA ~19:50 UTC**. Watching frames as they land; fixes are re-rendered by range and spliced.
