@@ -54,8 +54,8 @@ TIPW_ = SC + V((0.20 - 0.36, 0.0, 0.004))
 LABELS.append(label('LblHair', 'human hair', TIPW_ + V((0.012, 0.034, 0.024)), 0.0034, WHITE, 522, 584))
 LABELS.append(label('LblTube', 'mosquito tube', TIPW_ + V((0.016, -0.004, 0.011)), 0.0034, '#C8FF6A', 528, 584))
 LX_, LY_ = OB['Lattice'].location.x, OB['Lattice'].location.y
-LABELS.append(label('LblNormal', 'normal nozzle', V((LX_ + 0.02, LY_ + 0.20, SC.z + 0.46)), 0.028, '#E8E8E8', 1745, 1800))
-LABELS.append(label('LblMosq', 'mosquito tube', V((LX_ - 0.02, LY_ - 0.12, SC.z + 0.14)), 0.028, '#C8FF6A', 1752, 1800))
+LABELS.append(label('LblNormal', 'normal nozzle', V((LX_ + 0.05, LY_ + 0.24, SC.z + 0.20)), 0.016, '#E8E8E8', 1745, 1800))
+LABELS.append(label('LblMosq', 'mosquito tube', V((LX_ + 0.055, LY_ - 0.06, SC.z + 0.055)), 0.009, '#C8FF6A', 1752, 1800))
 # D7 cyan dashes racing down the bore (S4b "straight" 437)
 SB = ST['BORE']; M_DASHC = emit_mat('BoreDash', CYAN, 12)
 for k in range(26):

@@ -78,8 +78,8 @@ fb(1, 'curious', 4); fb(44, 'peer', 6); fb(52, 'curious', 6); fb(58, 'squint', 6
 rest('L', 70); rest('R', 70)
 # ================================================================== S3 (156-340) at the microscope
 body(150, 30, 34, 0); body(156, 30, 34, 0); body(160, 26, 20, 0, 2)       # head comes up off the eyepieces
-body(173, 12, 2, -4, 3); body(182, 9, -2, 18, 0); body(188, 8, 0, 30, -2)   # leans back, eyes then head to the monitor
-body(205, 8, 4, 34, -3); body(216, 10, 6, 34, -2); body(230, 16, 6, 36, 0); body(244, 18, 4, 38, 2)
+body(173, 12, 2, -4, 3); body(182, 9, -2, -10, 0); body(188, 8, 0, -14, -2)   # leans back, head turns slightly toward camera
+body(205, 8, 4, -12, -3); body(215, 8, 4, -12, -2); body(216, 10, 6, 34, -2); body(230, 16, 6, 36, 0); body(244, 18, 4, 38, 2)
 body(262, 16, 6, 34, 0); body(290, 12, 2, 20, 0); body(300, 8, -2, -28, -3); body(318, 8, 6, -30, 2); body(325, 8, -4, -30, 0); body(340, 8, 2, -28, 0)
 grip(RIGO, 150, 'R', 'relaxed'); grip(RIGO, 150, 'L', 'relaxed')
 # hands rest on the bench edge while at the microscope (palms down)

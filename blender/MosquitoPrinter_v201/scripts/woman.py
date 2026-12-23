@@ -50,9 +50,9 @@ if WRIG_BLEND and os.path.exists(WRIG_BLEND):
     wstance(216, -0.72, 0.13, 116)
     wbody(216, 4, 6, -6, 0); wbody(230, 12, 8, -4, 2); wbody(236, 16, 10, -2, 3); wbody(262, 14, 6, 0, 0); wbody(290, 8, 2, 20, 0)
     wbody(300, 6, 0, 40, -3); wbody(318, 6, 10, 38, 0); wbody(326, 6, -2, 40, 2); wbody(340, 6, 4, 36, 0)
-    wdown(216); wpoint('L', 244, SCR_C + V((0, 0, 0.02))); wpoint('L', 268, SCR_C + V((0, 0, 0.03))); wdown(284)
-    grip(WRIG, 240, 'L', 'point'); grip(WRIG, 270, 'L', 'point'); grip(WRIG, 284, 'L', 'relaxed')
-    wfb(216, 'curious', 4); wfb(236, 'wonder', 6); wfb(250, 'idea', 6); wfb(300, 'halfsmile', 8); wfb(318, 'grin', 6); wfb(332, 'knowing', 8)
+    wdown(216); wdown(230); wpoint('L', 238, SCR_C + V((0, 0, 0.02))); wpoint('L', 246, SCR_C + V((0, 0, 0.03))); wdown(254)
+    grip(WRIG, 234, 'L', 'point'); grip(WRIG, 246, 'L', 'point'); grip(WRIG, 254, 'L', 'relaxed')
+    wfb(216, 'curious', 4); wfb(236, 'wonder', 6); wfb(250, 'idea', 6); wfb(262, 'grin', 6); wfb(278, 'wonder_peak', 6); wfb(300, 'halfsmile', 8); wfb(318, 'grin', 6); wfb(332, 'knowing', 8)
     wstance(341, *PARK)
     # 5c (761-822): beside MAIN at the bench (both face the room): glances at the monitor then at him, head tilt
     wstance(761, -0.68, -0.06, -112)

@@ -66,3 +66,12 @@
   - S2b: second cyan rim on the lifted tube (rendered, reads).
 - Queue switched to each fixed file (frames of the changed ranges deleted, the rest kept). 3 workers (one with 2 threads, all 4 cores;
   3.8 GB each). 349/1095 at 16:42, ~4.2 frames/min → **ETA ≈ 19:45 UTC**.
+
+## 17:48 UTC (T+5:18)
+- Watching continues. More fixes (each re-rendered and re-checked on its contact page):
+  - 3a: MAIN's head turned away from the over-bench camera (back of head) → head kept toward camera in 3a, face 3/4 in frame (ok).
+  - 3b: WOMAN's pointing arm came at the lens in the reverse angle → her point is now f238–246 (in the OTS insert, ring 236–247),
+    and f248–290 is a face single of WOMAN (smile, wonder) from her front-right (ok).
+  - 7a: needle and tube tiny at the frame edges → pulled back so both read from the first frame (ok).
+  - 11c: "mosquito tube" / "normal nozzle" labels too large for the framing (cut at the edge) → resized and re-placed.
+- 528/1095 frames at 17:47, ~4.8 frames/min (3 workers, all 4 cores) → **ETA ≈ 19:45 UTC**.
