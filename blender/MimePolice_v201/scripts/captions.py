@@ -61,6 +61,22 @@ for W, H in ((540, 960), (1440, 2560)):
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
+    # CC-BY credit line (client rule): small, centred under the captions, from (end - 10 s) to (end - 5 s) only
+    CREDIT = "3D models CC BY 4.0: Daniel Zhabotinsky, aleksey.matveenko, ROH3D, JalenJacobson, AFX/CGMotion, mateochoque, Kisielev Mikhail, dudecon"
+    END_S = 2700 / 60.0
+    fsz = max(9, round(H * 0.0115)); font2 = ImageFont.truetype(FP, fsz)
+    words2 = CREDIT.split(); lines = [""]
+    for w_ in words2:
+        t_ = (lines[-1] + " " + w_).strip()
+        if ImageDraw.Draw(Image.new("L", (1, 1))).textlength(t_, font=font2) > 0.86 * W: lines.append(w_)
+        else: lines[-1] = t_
+    imc = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(imc)
+    for li, t_ in enumerate(lines):
+        tw = dc.textlength(t_, font=font2); y = H * 0.875 + li * fsz * 1.3
+        dc.text(((W - tw) / 2, y), t_, font=font2, fill=(255, 255, 255, 235), stroke_width=1, stroke_fill=(20, 20, 20, 200))
+    imc.save(os.path.join(d, "c_credit.png"))
+    n = len(caps) + 1
+    g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END_S - 10:.3f},{END_S - 5:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")

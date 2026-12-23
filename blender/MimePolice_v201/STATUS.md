@@ -84,3 +84,16 @@
 - When `Young_rig.blend` is READY: plug it into `rigs.json` (collection `Young`), check his shots (seated in the taxi:
   he sits with hips flexed ~84°, his README limit 2 is about deep squats, to be checked), render the ~555 frames (~2 h),
   then watch the full preview, run the checks, package and push.
+
+## 18:00 UTC (T+5:35) — still blocked on YOUNG
+- YOUNG is still only `wip/Young_rig_WIP.blend` ("do not use in a film"). I tried two film-local repairs for his seated taxi
+  poses and **rejected both** on renders: deleting over-stretched jacket faces left black holes in the jacket in his close-ups,
+  and re-skinning the jacket from the body tore the sleeves off the arms. Not used; waiting for the official rig.
+- **Package size problem (needs a director decision):** a trial package is 263 MB; with the extras removed and a size pass
+  (`scripts/slim.py`: 2K textures for supporting cast, decimated hair/jeans/shoes, unused shape keys and build attributes
+  dropped, lighter set meshes) it is ~172 MB. Each rigged cast member costs ~17-25 MB even then (≈225 k verts, 22 face keys),
+  so five hero characters cannot fit one packed .blend under the 95 MB plain-git limit without visible loss. Plan unless told
+  otherwise: keep ONE packed .blend for RenderStreet and store it in git as two <95 MB parts (`split -b 90M`) with a one-line
+  reassembly command and a SHA-256 in README/SETTINGS.
+- Done meanwhile: CREDITS.md, the on-screen CC-BY credit line (35-40 s, small, under the captions), packaging script wired
+  to the size pass.

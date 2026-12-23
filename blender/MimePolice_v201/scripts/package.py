@@ -29,6 +29,13 @@ try:
     se = sc.sequence_editor
     se.strips.new_sound('VO', VO, 1, 1)
 except Exception as e: print('VO strip', e)
+# ---- unused extras (hidden all film) out of the file, then the size pass
+for k in ('EX1', 'EX2'):
+    c = bpy.data.collections.get(k)
+    if c:
+        for o in list(c.all_objects): bpy.data.objects.remove(o)
+        bpy.data.collections.remove(c)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'slim.py')).read())
 # ---- textures
 seen = {}
 import re
