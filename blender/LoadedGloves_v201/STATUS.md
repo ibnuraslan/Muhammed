@@ -84,3 +84,9 @@
   into his son's eyes); the S11 pull-back clipped the son's forehead (re-aimed); the laid-down gloves macro moved back.
 - Watched since the last entry: S02 (clean after the restage), S03 apron 3/4, S04 push-in (suspicion builds), S11 eye macro and POV: clean.
 - 603/1413 preview frames valid; measured 13-16 s/frame overall (2 workers x 2 threads, 6 spp) -> ETA ~21:45 UTC.
+
+## 19:24 UTC (hourly)
+- Fixed: 5 black frames at the start of the S11 pull-back (f2005-2013; the camera start was inside the son's legs/stool).
+  An automatic blank/black-frame scan now runs on every review (0 flagged on the current frames).
+- Watched since the last entry: S04 bruise macro + pointing, S05 celebration start, S11 pull-back, S12 cell wide: clean.
+- 778/1413 preview frames valid; ~13-15 s/frame overall -> ETA ~21:45 UTC.

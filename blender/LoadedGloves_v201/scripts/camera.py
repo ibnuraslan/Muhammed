@@ -94,7 +94,7 @@ ck(11, 1888, FR('Y', 1888, 0.27, 0.11, -0.15), FR('Y', 1888, 0.03, 0.035, -0.03)
 ck(11, 1890, FR('Y', 1890, 0.17, 0.0, 0.02), FACE('M', 1890), 32, 4)
 ck(11, 2003, FR('Y', 2003, 0.17, 0.0, 0.02), FACE('M', 2003), 34, 4)
 G0 = (GY_OFF[0].location + GY_OFF[1].location) / 2
-ck(11, 2005, G0 + V((0.32, -0.48, 0.40)), G0, 40, 8)
+ck(11, 2005, Wc('Y', 2005, (0.78, 1.00, 0.55)), G0, 40, 8)        # open front-left of the son (the start was inside his legs: black frames)
 ck(11, 2060, Wc('Y', 2060, (1.15, 1.05, 1.00)), Wc('Y', 2060, (0.20, 0.20, 0.78)), 28, 5.6)
 ck(11, 2114, Wc('Y', 2114, (1.60, 1.30, 1.30)), Wc('Y', 2114, (0.15, 0.05, 0.85)), 26, 5.6)
 # ---- S12: the cell: truck past the bars, rack to the trainer, handcuff macro, the gloves on the hook + BANNED
