@@ -59,7 +59,7 @@ for k, t_ in enumerate(PT):
     t_['lime'] = 1.0; t_.keyframe_insert('["lime"]', frame=642 + 2 * k + 2); t_.keyframe_insert('["lime"]', frame=716)
 CNT30 = []
 hand_anchor = bpy.data.objects.new('PalmAnchor', None); C_DEV.objects.link(hand_anchor)
-hand_anchor.location = PALM + Vector((0.02, -0.11, 0.08))
+hand_anchor.location = PALM + Vector((0.0, 0.0, 0.12))
 for k in range(1, 31):
     t_ = text_obj('Cnt30_%02d' % k, str(k), LIME, 0.05, hand_anchor)
     f0 = 642 + 2 * (k - 1); f1 = f0 + 2 if k < 30 else 722
