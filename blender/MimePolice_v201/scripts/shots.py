@@ -264,7 +264,7 @@ MAIN.hand_local('R', 1990, (0.45, -0.45, 1.15), (0.5, -0.8, 0.1), (0, 0, 1), pk=
 MAIN.body(1995, 32, 8, 0); MAIN.body(2012, 0, 0, 0); MAIN.rest('R', 2005)
 MAIN.fb(1960, 'warm', 6); MAIN.fb(1995, 'smile', 8)
 # S12: end of the resident line on the north kerb, thumbs-down at the taxi with his bare glove
-MAIN.stance(2016, 1.4, 4.75, -90, z=0.15); MAIN.legs(2016, 'stand'); MAIN.body(2016, 0, 0, 0)
+MAIN.stance(2016, 0.45, 4.75, -90, z=0.15); MAIN.legs(2016, 'stand'); MAIN.body(2016, 0, 0, 0)
 MAIN.fb(2140, 'determined', 8); MAIN.fb(2290, 'stern', 6); MAIN.fb(2330, 'smile', 8); MAIN.blink(2170, 2320)
 MAIN.body(2200, 0, 0, 30); MAIN.body(2280, 0, 0, 10)
 for k, f in enumerate(range(2299, 2377, 13)):      # "slow down": palm-down pats toward the taxi
@@ -322,8 +322,8 @@ WOMAN.hand('R', 2070, CRATE_P + V((0.20, -0.05, 0.46)), (0, 0, -1), (0, -1, 0), 
 WOMAN.hand('R', 2082, CRATE_P + V((0.20, -0.05, 0.31)), (0, 0, -1), (0, -1, 0), pk='low'); WOMAN.grip(2084, 'R', 'fist')
 WOMAN.hand('R', 2110, CRATE_P + V((0.42, -0.20, 0.70)), (0.3, 0, -1), (0, -1, 0), pk='low')
 WOMAN.rest('R', 2060)
-WOMAN.walk(2131, 2190, (-2.55, 5.1), (-1.6, 4.75), steps_per_s=1.7)
-WOMAN.stance(2191, -1.6, 4.75, -90, z=0.15); WOMAN.legs(2191, 'stand')
+WOMAN.walk(2131, 2190, (-2.55, 5.1), (-0.6, 4.75), steps_per_s=1.7)
+WOMAN.stance(2191, -0.6, 4.75, -90, z=0.15); WOMAN.legs(2191, 'stand')
 WOMAN.hand_local('R', 2140, (0.22, -0.20, 0.95), (0, 0, 1), (1, 0, 0), pk='low')
 WOMAN.hand_local('R', 2296, (0.25, -0.22, 0.98), (0, 0, 1), (1, 0, 0), pk='low')
 WOMAN.hand_local('R', 2304, (0.42, -0.22, 1.45), (0, 0, 1), (1, 0, 0), pk='low')

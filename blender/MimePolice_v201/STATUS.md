@@ -107,3 +107,9 @@
 - Package trial with the size pass verified frame-identical to the source on 7 close-ups (the trim keeps every driver-read
   shape key: a first try had lost WOMAN's jaw opening). 164 MB -> two git parts (see 18:00 note).
 - Frames on disk 898 / 1350. YOUNG: still WIP only.
+
+## 19:20 UTC (T+6:55)
+- S12 restaged after watching: the line shot had become an empty storefront for >1 s once the extras were removed -> WOMAN
+  walks with her card to MAIN (camera pans with her), the crate macro now frames her hand lifting the card, the cards-up shot
+  is a 45-52 mm medium from the far lane (the speeding taxi crosses in front).
+- 1016 / 1350 preview frames rendered (all non-YOUNG frames finish ≈19:40). 219 frames wait for YOUNG (still WIP at 19:18).
