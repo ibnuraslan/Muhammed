@@ -26,8 +26,8 @@ stance(122, TX, TY, TERR_Z, -90)                # S2-S3 offer + refusal
 stance(521, 30, 30, -20, 0)                     # S4: off camera (parked far away under the ground)
 stance(789, 1.5, -36.0, 0.03, 90)               # S5 outside by the service lane, faces the embankment
 stance(937, -0.1, -34.15, 0.03, 90)              # S6 at the outer pipe mouth
-stance(1010, 0.0, -26.2, 0.22, 90)  # in the pipe (walks +Y)
-stance(1101, 0.0, -13.2, 0.22, 90)              # near the island exit
+stance(1010, 0.0, -26.2, 0.25, 90)  # in the pipe (walks +Y)
+stance(1101, 0.0, -13.2, 0.25, 90)              # near the island exit
 stance(1215, 0.15, -4.02, TERR_Z, -90)          # S7 by the porch post
 stance(1485, 5.0, -4.40, TERR_Z, -90)           # S9 sitting on the terrace edge
 stance(1647, K.x, K.y + 0.95, 0.0, -90)         # S10 kitchen chair (faces -Y, window behind him)
@@ -288,13 +288,13 @@ legs(1890, 'crouch'); body(1890, 28, 22, 0); body(1915, 26, 26, 0)
 FR_FLOOR = V((PIV0.x, K.y + 1.85, K.z + 0.012))
 for side, sg in (('R', -1), ('L', 1)):
     hand(side, 1890, FR_FLOOR + V((sg * 0.25, -0.18, 0.15)), V((0, 0.4, -1)), V((-sg, 0, 0)), 1.0, 'out')
-    hand(side, 1905, FR_FLOOR + V((sg * 0.21, -0.05, 0.03)), V((0, 0.6, -0.8)), V((-sg, 0, 0)), 1.0, 'out')
+    hand(side, 1905, FR_FLOOR + V((sg * 0.24, -0.05, 0.03)), V((0, 0.6, -0.8)), V((-sg, 0, 0)), 1.0, 'out')
     grip(RIGO, 1890, side, 'relaxed'); grip(RIGO, 1905, side, 'cup')
 # lift: frame turned face up toward him (1915-1985)
 FR_HELD = lambda f: W(f, 0.42, 0.0, 0.62)
 for f, h in ((1925, 0.0), (1950, 0.08), (1985, 0.1)):
     for side, sg in (('R', -1), ('L', 1)):
-        hand(side, f, FR_HELD(f) + V((sg * 0.2, 0, h)), V((0, 0.2, 1)), V((-sg, 0, 0)), 1.0, 'out')
+        hand(side, f, FR_HELD(f) + V((sg * 0.235, 0, h)), V((0, 0.2, 1)), V((-sg, 0, 0)), 1.0, 'out')
 for f, loc, rot in ((1905, FR_FLOOR, (math.radians(-90), 0, math.radians(14))), (1925, FR_HELD(1925) + V((0, 0.02, 0.02)), (math.radians(-35), 0, 0)),
                     (1950, FR_HELD(1950) + V((0, 0.02, 0.10)), (math.radians(-30), 0, 0)), (1985, FR_HELD(1985) + V((0, 0.02, 0.12)), (math.radians(-30), 0, 0))):
     PHOTO_PIV.location = loc; PHOTO_PIV.rotation_euler = rot
@@ -312,24 +312,26 @@ for fc in iter_fcurves(PHOTO_PIV.animation_data.action):
         if int(k.co.x) == 1989: k.interpolation = 'CONSTANT'
 for side, sg in (('R', -1), ('L', 1)):
     hand(side, 1990, W(1990, 0.25, sg * 0.25, 0.95), WD(1990, (0.2, 0, -1)), WD(1990, (0, -sg, 0)), 0.0)
-    hand(side, 2003, W(2003, 0.03, sg * 0.098, 1.665), WD(2003, (-0.3, -sg * 0.35, 0.9)), WD(2003, (0, -sg, -0.1)), 1.0, 'high')
-    hand(side, 2060, W(2060, 0.02, sg * 0.098, 1.67), WD(2060, (-0.3, -sg * 0.35, 0.9)), WD(2060, (0, -sg, -0.1)), 1.0, 'high')
+    hand(side, 2003, W(2003, 0.03, sg * 0.13, 1.665), WD(2003, (-0.3, -sg * 0.35, 0.9)), WD(2003, (0, -sg, -0.1)), 1.0, 'high')
+    hand(side, 2060, W(2060, 0.02, sg * 0.13, 1.67), WD(2060, (-0.3, -sg * 0.35, 0.9)), WD(2060, (0, -sg, -0.1)), 1.0, 'high')
     grip(RIGO, 2000, side, 'flat'); grip(RIGO, 2062, side, 'relaxed')
 fb(1990, 'sad_s', 6); fb(2008, 'sad_peak', 6); fb(2040, 'sad_s', 8); fb(2056, 'sigh', 8)
 
+for o_ in OB['cardboard_box_01_PIV'].children_recursive if 'cardboard_box_01_PIV' in OB else []:
+    key_hide(o_, 1889, True)
 # ================================================================== S12 (2070-2162): photo into the box; out of the pipe with the box
 BOX_T = V((K.x + 0.40, K.y + 0.15, TT))
 BOXP.location = BOX_T; BOXP.keyframe_insert('location', frame=2069)
 show_ranges(BOXP, [(2070, FEND)])
 for ch_ in BOXP.children: show_ranges(ch_, [(2070, FEND)])
 for side, sg in (('R', -1), ('L', 1)):
-    hand(side, 2070, FR_TABLE + V((sg * 0.18, -0.02, 0.06)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
-    hand(side, 2080, BOX_T + V((sg * 0.16, 0, 0.42)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
-    hand(side, 2094, BOX_T + V((sg * 0.16, 0, 0.30)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
+    hand(side, 2070, FR_TABLE + V((sg * 0.235, -0.02, 0.06)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
+    hand(side, 2080, BOX_T + V((sg * 0.235, 0, 0.42)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
+    hand(side, 2094, BOX_T + V((sg * 0.235, 0, 0.36)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
     grip(RIGO, 2070, side, 'cup')
 body(2070, 22, 34, 0); body(2097, 24, 36, 0)
 for f, loc, rot in ((2070, FR_TABLE + V((0, 0, 0.02)), (math.radians(-60), 0, math.radians(-90))), (2080, BOX_T + V((0, 0, 0.45)), (math.radians(-10), 0, 0)),
-                    (2094, BOX_T + V((0, 0, 0.30)), (math.radians(-12), 0, 0)), (2097, BOX_T + V((0, 0, 0.30)), (math.radians(-12), 0, 0))):
+                    (2094, BOX_T + V((0, 0, 0.36)), (math.radians(-12), 0, 0)), (2097, BOX_T + V((0, 0, 0.36)), (math.radians(-12), 0, 0))):
     PHOTO_PIV.location = loc; PHOTO_PIV.rotation_euler = rot
     PHOTO_PIV.keyframe_insert('location', frame=f); PHOTO_PIV.keyframe_insert('rotation_euler', frame=f)
 # 2099 (whip): outside, carrying the box at the waist with both hands under it, walking to the car
@@ -339,7 +341,7 @@ WALK['s12'] = (2099, 2162, (0.0, -34.0), (-1.6, -35.6))
 walk_cycle(2099, 2162)
 for f in (2099, 2130, 2162):
     for side, sg in (('R', -1), ('L', 1)):
-        hand(side, f, BOX_HOLD(f) + WD(f, (0.0, sg * 0.20, -0.02)), WD(f, (0.6, -sg * 0.6, 0.2)), V((0, 0, 1)), 1.0, 'out')
+        hand(side, f, BOX_HOLD(f) + WD(f, (0.0, sg * 0.21, -0.02)), WD(f, (0.9, -sg * 0.25, 0.1)), V((0, 0, 1)), 1.0, 'out')
         grip(RIGO, f, side, 'cup')
 fb(2070, 'regret_s', 8); fb(2105, 'tired', 8); fb(2130, 'sad_s', 8)
 # the box: on the table, then carried (keyed to his hands' midpoint), then on the passenger seat

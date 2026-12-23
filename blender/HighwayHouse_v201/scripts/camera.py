@@ -17,8 +17,8 @@ ck(1, 50, (1.2, -12.0, 11.5), (1.9, -3.4, 1.8), 26, 6)
 ck(1, 66, (2.4, -6.6, 3.4), FC1 + V((0, 0, -0.08)), 36, 4)
 ck(1, 76, FC1 + V((0.30, -1.25, 0.02)), FC1, 50, 2.8)
 ck(1, 104, FC1 + V((0.10, -0.98, 0.03)), FC1, 56, 2.8)
-ck(1, 113, FC1 + V((0.05, -1.0, 0.12)), FC1 + V((-1.5, -1.0, 0.3)), 40, 4)
-ck(1, 121, FC1 + V((0.3, -1.1, 0.2)), V((-3.0, -2.5, 1.6)), 30, 8)
+ck(1, 112, FC1 + V((0.05, -0.95, 0.05)), MUG_C(112) + V((0, 0, 0.05)), 46, 5.6)
+ck(1, 121, FC1 + V((0.1, -0.75, -0.25)), MUG_C(121) + V((0, 0, 0.04)), 50, 8)
 # ---- S2 the offer
 FC2 = FCS(240)
 ck(2, 122, (3.6, -9.8, 3.0), (2.0, -18.0, 1.2), 28, 8)
@@ -76,7 +76,7 @@ ck(6, 1060, V((0.12, -23.0, 1.18)), PF(1060), 34, 2.8)
 ck(6, 1099, V((0.12, -22.2, 1.18)), PF(1099), 36, 2.8)
 ck(6, 1101, V((0.3, -14.4, 1.30)), V((0.0, -9.0, 1.1)), 24, 4)           # behind his shoulder toward the exit + yard
 ck(6, 1150, V((0.25, -11.6, 1.32)), V((0.0, -6.0, 1.2)), 24, 4)
-ck(6, 1158, V((1.2, -8.8, 1.6)), FCS(1186), 30, 2.8)
+ck(6, 1153, V((1.2, -8.8, 1.6)), FCS(1186), 30, 2.8)
 ck(6, 1214, V((-1.3, -8.4, 1.7)), FCS(1214), 32, 2.8)
 # ---- S7 porch post pat, proud, thumbs-up, pull back to the empty road above the roof
 FC7 = FCS(1300)
@@ -88,11 +88,12 @@ ck(7, 1315, (1.2, -7.4, 2.4), (0.3, -3.5, 2.4), 28, 4)
 ck(7, 1370, (1.8, -9.4, 3.0), (0.3, -2.0, 4.6), 26, 4)
 # ---- S8 traffic starts (north deck queue + barrier), rack down to his face
 FC8 = FCS(1450)
-ck(8, 1371, (1.8, -9.4, 3.2), (0.5, 4.0, 8.0), 26, 8)
-ck(8, 1381, (-4.0, 6.5, 8.6), (22.0, 15.0, 6.6), 30, 8)
+ck(8, 1371, (1.8, -9.4, 3.0), (0.5, -2.0, 4.6), 26, 8)
+ck(8, 1376, (1.8, -9.4, 3.0), (1.0, 10.0, 7.6), 26, 8)
+ck(8, 1379, (-4.0, 6.5, 8.6), (22.0, 15.0, 6.6), 30, 8)
 ck(8, 1430, (-2.0, 6.8, 8.4), (16.0, 14.5, 6.6), 32, 8)
-ck(8, 1438, (-1.0, 6.0, 7.0), (2.0, -2.0, 3.0), 30, 8)
-ck(8, 1442, (0.75, -5.25, 2.10), FC8, 46, 2.8)
+ck(8, 1437, (-2.0, 6.8, 8.4), (8.0, 9.0, 5.0), 30, 8)
+ck(8, 1440, (0.75, -5.25, 2.10), FC8, 46, 2.8)
 ck(8, 1484, (0.55, -5.1, 2.12), FC8, 52, 2.8)
 # ---- S9 wheels on the deck -> his face on the terrace edge -> 120 deg orbit as day turns to blue hour
 def FS9(f): return W(f, 0.14, 0, 1.66 - 0.30 - 0.5 + 0.02)
@@ -153,39 +154,40 @@ ck(14, 2515, CARW(2515, (2.2, 2.4, 1.7)), CARW(2515, (0.2, 0.36, 1.25)), 30, 4)
 ck(14, FEND, CARW(FEND, (4.2, 3.2, 2.6)), CARW(FEND, (0.0, 0.3, 1.5)), 26, 5.6)
 
 def key_camera():
-    prev = None
+    """Per shot, keys closer than 5 frames mark a hard reframe: the shot is split there into segments, each PCHIP'd on
+    its own; frames between two segments hold the previous segment's last value (CONSTANT), so the camera never travels
+    through geometry between two set-ups and motion blur never mixes them."""
+    prev = None; cuts = set()
     for s, (a, b) in SH.items():
         ks = sorted(CK[s], key=lambda k: k[0])
         if not ks: continue
-        fr = [k[0] for k in ks]
-        if len(fr) == 1: fr, ks = [a, b], [ks[0], ks[0]]
-        ch = [pchip(fr, [k[1][i] for k in ks]) for i in range(3)]
-        ct = [pchip(fr, [k[2][i] for k in ks]) for i in range(3)]
-        cl = pchip(fr, [k[3] for k in ks]); cf = pchip(fr, [k[4] for k in ks])
-        # internal jumps: consecutive keys 1-2 frames apart inside a shot are hard reframes (hidden in whips)
-        for f in range(a, b + 1):
-            seg = [k for k in ks if k[0] <= f]
-            loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
-            e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
-            if prev is not None: e.make_compatible(prev)
-            prev = e
-            cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
-            camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(1.8, cf(f))
-            cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
-            camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
-    for idb in (cam, camd):
-        for fc in iter_fcurves(idb.animation_data.action):
-            for k in fc.keyframe_points: k.interpolation = 'LINEAR'
-    # hold on every cut frame (end of shot, and inside-shot hard reframes where two keys are <=2 frames apart)
-    cuts = {b for (a, b) in SH.values()}
-    for s in SH:
-        ks = sorted(k[0] for k in CK[s])
-        for i in range(len(ks) - 1):
-            if ks[i + 1] - ks[i] <= 2: cuts.add(ks[i])
+        segs = [[ks[0]]]
+        for k in ks[1:]:
+            if k[0] - segs[-1][-1][0] <= 4: segs.append([k])
+            else: segs[-1].append(k)
+        for si, seg in enumerate(segs):
+            f0 = a if si == 0 else seg[0][0]
+            f1 = (segs[si + 1][0][0] - 1) if si + 1 < len(segs) else b
+            if si + 1 < len(segs): cuts.add(f1)
+            fr = [k[0] for k in seg]
+            if len(fr) == 1: fr, seg = [fr[0], fr[0] + 1], [seg[0], seg[0]]
+            ch = [pchip(fr, [k[1][i] for k in seg]) for i in range(3)]
+            ct = [pchip(fr, [k[2][i] for k in seg]) for i in range(3)]
+            cl = pchip(fr, [k[3] for k in seg]); cf = pchip(fr, [k[4] for k in seg])
+            for f in range(f0, f1 + 1):
+                loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
+                e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+                if prev is not None: e.make_compatible(prev)
+                prev = e
+                cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
+                camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(1.8, cf(f))
+                cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+                camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
+        cuts.add(b)
     for idb in (cam, camd):
         for fc in iter_fcurves(idb.animation_data.action):
             for k in fc.keyframe_points:
-                if int(round(k.co.x)) in cuts: k.interpolation = 'CONSTANT'
+                k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
     return cuts
 CUTS = key_camera()
 sc['cuts'] = sorted(CUTS)

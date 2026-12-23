@@ -29,3 +29,16 @@
 - **Preview render started 10:10**: 540×960, every 2nd frame (30 fps), 6 spp + OIDN, motion blur, 2 workers × 2 threads.
   Measured 29 s/frame per worker → 14.5 s/frame overall; 1272 frames → **ETA ≈ 15:20 UTC**. Captions (fixed style, 40 chunks)
   and the SFX mix (99 CC0 Freesound cues on visible actions + traffic bed) are ready.
+
+## 11:20 UTC (T+2:30)
+- Preview pass 1: 326/1272 frames (film f1–~330 and f1273–~1590). Rate 24 s/frame per worker → ~12 s/frame overall
+  (2 workers × 2 threads) → **ETA ≈ 14:40 UTC** for the full pass.
+- Watched every rendered frame so far (contact pages). Faults found, fixed in the scripts, to be re-rendered and spliced after pass 1:
+  - f107–121: the whip after the face close-up landed on the over-bright glazed porch (near-blank beige frames) → now a
+    push-down onto the trembling mug; porch/house night glow reduced (also f1580–1646).
+  - f1371–1380, f1431–1441, f1519–1521: camera interpolated through the roof / parapet between two set-ups (grey blur frames) →
+    the camera solver now splits a shot at every hard reframe and holds, so it never travels through geometry.
+- Rig limb check (new `scripts/rig_limb_check.py`, Mixamo bone groups, every 6th frame): hits found and fixed —
+  hands into the head (hands-on-head, f2005–2065), hands overlapping under the box (f2101–2131), frame-holding hands too close
+  (f1891–1981, f2065–2089), toes under the pipe walkway (f1015–1141). Re-check runs on the final file.
+- Captions (fixed style), SFX mix (99 cues) and CREDITS.md are ready.

@@ -9,12 +9,12 @@ if mw_ and mw_.use_nodes:
     if Pw is not None:
         Pw.inputs['Emission Color'].default_value = (*srgb('#FFB866'), 1)
         st_ = Nw.new('ShaderNodeValue'); st_.name = 'WinGlow'
-        drive(st_.outputs[0], 'default_value', '2.2*night')
+        drive(st_.outputs[0], 'default_value', '0.8*night')
         Lw.new(st_.outputs[0], Pw.inputs['Emission Strength'])
 for k_, (x_, y_) in enumerate(((2.5, 1.0), (-3.5, -2.5), (4.5, 2.5))):    # interior lights behind the glass
     l_ = OB.new('HouseIn%d' % k_, bpy.data.lights.new('HouseIn%d' % k_, 'POINT')); C_FX.objects.link(l_)
     l_.location = (x_, y_, 2.0); l_.data.color = srgb('#FFB060'); l_.data.shadow_soft_size = 0.5
-    drive(l_.data, 'energy', '300*night')
+    drive(l_.data, 'energy', '120*night')
 # porch lamp by the door (on at night)
 M_PL = emit_mat('PorchLamp', '#FFD08A', 0.0); drive(M_PL.node_tree.nodes['E'].inputs['Strength'], 'default_value', '12*night')
 bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.09)
@@ -22,7 +22,7 @@ me = bpy.data.meshes.new('PorchBulb'); bm.to_mesh(me); bm.free(); me.materials.a
 pb_ = OB.new('PorchBulb', me); C_FX.objects.link(pb_); pb_.location = (-1.2, -2.6, 2.55)
 pl_ = OB.new('PorchLight', bpy.data.lights.new('PorchLight', 'POINT')); C_FX.objects.link(pl_)
 pl_.location = (-0.9, -2.8, 2.45); pl_.data.color = srgb('#FFC27A'); pl_.data.shadow_soft_size = 0.25
-drive(pl_.data, 'energy', '35*night')
+drive(pl_.data, 'energy', '15*night')
 
 # ---------------- terrace front rail (a wooden ledge the cheque slides on)
 M_RAILW = pbr('RailWood', f'{PH}/wood_floor_worn', scale=1.5)
