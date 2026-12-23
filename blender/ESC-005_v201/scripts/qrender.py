@@ -14,11 +14,13 @@ sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
 r.use_persistent_data = True; r.use_motion_blur = False
 r.use_simplify = True; sc.cycles.texture_limit_render = '1024' if resx <= 600 else '2048'
-r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 92
+FMT = os.environ.get('QR_FMT', 'JPEG')
+r.image_settings.file_format = FMT; r.image_settings.quality = 92
+if FMT == 'PNG': r.image_settings.color_mode = 'RGB'
 frames = LIST or list(range(f0, f1 + 1, step)); k = int(len(frames) * off); frames = frames[k:] + frames[:k]
 T = time.time(); n = 0
 for f in frames:
-    p = f'{out}/f_{f:04d}.jpg'; lock = p + '.lock'
+    p = f'{out}/f_{f:04d}.' + ('png' if FMT == 'PNG' else 'jpg'); lock = p + '.lock'
     if os.path.exists(p): continue
     try: fd = os.open(lock, os.O_CREAT | os.O_EXCL); os.close(fd)
     except FileExistsError: continue

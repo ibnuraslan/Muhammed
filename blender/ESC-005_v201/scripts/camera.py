@@ -81,6 +81,12 @@ for seg in SEG:
         prevq = q; prevd = d
     # the first frame of the next segment is a hidden jump
 set_interp(CAM, 'LINEAR'); set_interp(CAM.data, 'LINEAR')
+# segment joins stay hidden cuts after a VO retime: the last key of each segment holds (CONSTANT) until the next segment's first key
+SEG_ENDS = {seg[-1][0] for seg in SEG[:-1]}
+for idb in (CAM, CAM.data):
+    for fc in iter_fcurves(idb.animation_data.action):
+        for k in fc.keyframe_points:
+            if round(k.co.x) in SEG_ENDS: k.interpolation = 'CONSTANT'
 print('CAMERA max pan deg/frame', round(maxang, 1), 'at', maxang_f)
 # globe state follows the camera segments exactly
 key_globe([(949, 1069), (3165, 3948)])
