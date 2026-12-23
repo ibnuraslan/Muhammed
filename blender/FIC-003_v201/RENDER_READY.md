@@ -1,0 +1,19 @@
+# FIC-003_v201: RENDER READY (preview, split rendering)
+
+- Packed file: `FIC-003_v201_60fps.blend` (92.4 MB, factory-startup checked, all assets + VO packed). Built to the client VO
+  (`blender/director/vo/FIC-003_VO.mp3`, 49.55 s; cut-aware retime, `scripts/retime_fic.py` + `scripts/timemap.py`).
+- **Film frame range: 1-3144** (60 fps, 52.4 s). The preview renders every 2nd film frame (odd frames) -> 1572 frames at 30 fps.
+- Script: `./render_range.sh START END` (START odd), run from `blender/FIC-003_v201/`. Output `segments/seg_START_END.mkv`
+  (ffv1 lossless, 30 fps). Blender 5.2.2 at `/opt/blender/blender-5.2.2-linux-x64/blender` (or set `BLENDER=`).
+- **Split into 4 equal ranges (393 preview frames each):**
+
+| Range | START | END | Content |
+|---|---|---|---|
+| 1 (build session renders it) | 1 | 785 | hook, houses, suburb glide (EVA, heaviest) |
+| 2 | 787 | 1571 | mint porch, door, dinner, TV, photos |
+| 3 | 1573 | 2357 | family photo, JUL 15, the rush, window, station dissolve |
+| 4 | 2359 | 3143 | home build-up, porch, door, the mother, pull-out |
+
+- Expected cost (measured here, 4 CPU cores, 2 workers x 2 threads): ~23-28 s per frame per worker on EVA frames, interior
+  ~15-20 s -> about 5-7 preview frames/min per session -> **~60-80 min per range**.
+- Helpers: push only `blender/FIC-003_v201/segments/seg_START_END.mkv` to `claude/fic-003-v201` (not the frame JPEGs).
