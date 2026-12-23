@@ -1,8 +1,14 @@
-"""SFX for every visible action (LESSONS Dec 16), CC0 Freesound clips, mixed under the client's VO.
+"""python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav [SFX_STEM.wav] [audiofix]
+   audiofix (client, Dec 24): the repeated Glitch-Whoosh swish (heard as a scissors-like loop start to end) is removed
+   and every other SFX is lowered 6 dB; the VO is untouched.
+SFX for every visible action (LESSONS Dec 16), CC0 Freesound clips, mixed under the client's VO.
 python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav     (cue frames are film frames at 60 fps)"""
 import sys, subprocess, numpy as np, wave
 SR = 48000
 SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+STEM = sys.argv[4] if len(sys.argv) > 4 else None
+AUDIOFIX = 'audiofix' in sys.argv[5:]
+SFX_GAIN = 10 ** (-6 / 20) if AUDIOFIX else 1.0
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
@@ -10,8 +16,7 @@ def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
 vo = dec(VO)
 N = len(vo) + SR
-mix = np.zeros((N, 2))
-mix[:len(vo)] += vo
+mix = np.zeros((N, 2))   # SFX bus; the VO is added after the SFX gain
 def fade(x, fi=0.004, fo=0.05):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     a[:i] = np.linspace(0, 1, i) if i else 1; a[n - o:] = np.linspace(1, 0, o) if o else 1; return x * a[:, None]
@@ -50,6 +55,7 @@ C += W(1647, 1690, 1736, 1790, 1847) + [(1680, 'truckpass', -11, 1.0, 6.0), (173
 C += W(1890, 1940, 1990, 2070, 2099) + [(1900, 'cloth', -23, 8.0, 0.6), (1906, 'pat', -25), (2003, 'cloth', -24, 10.0, 0.5), (2078, 'box', -19, 2.0, 1.5), (2102, 'steps_gravel', -22, 8.0, 1.0)]
 # S13 car: engine start, crane over the traffic; S14 drive away, ghost cheque
 C += W(2163, 2200, 2262, 2334, 2367, 2441, 2492) + [(2205, 'car_start', -17), (2370, 'car_drive', -18), (2423, 'shimmer', -15), (2462, 'shimmer', -18), (2480, 'shimmer', -20), (2505, 'truckpass', -22, 2.0, 3.0)]
+if AUDIOFIX: C = [c for c in C if c[1] != 'whoosh']
 for c in C: cue(*c)
 bed = norm(dec(f'{SFX}/traffic_bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
 env = np.zeros(N)
@@ -57,6 +63,12 @@ for (fa, fb, db) in ((1, 121, -24), (1381, 1646, -26), (1647, 1889, -36), (2163,
     i0 = int((fa - 1) / 60 * SR); i1 = min(N, int((fb - 1) / 60 * SR)); r_ = int(0.25 * SR)
     seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = np.maximum(env[i0:i1], seg)
 mix += bed * env[:, None]
+mix *= SFX_GAIN
+print('SFX_BUS_PEAK_DBFS', round(20 * np.log10(np.abs(mix).max() + 1e-12), 2), 'RMS_DBFS', round(20 * np.log10(np.sqrt((mix ** 2).mean()) + 1e-12), 2))
+if STEM:
+    with wave.open(STEM, 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).round().astype(np.int16).tobytes())
+mix[:len(vo)] += vo
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
 mix = mix[:len(vo) + SR // 2]

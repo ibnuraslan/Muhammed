@@ -114,3 +114,17 @@
 - Grade (424 frames): luma 102, p2 21, p98 211, SD 48.7, colourfulness 47, S 0.32 → all NL-K targets met. style_check PASS 5/5.
 - Packed file 94 MB; 6 frames rendered from it match the preview (RMSE 0.7–2.0 %). Known limits are listed in README.md.
 - Nothing was sent to the client.
+
+## Dec 24 00:00 UTC — audio fix (client order, no re-render)
+- Removed the repeated "Glitch Whoosh" swish (47 cues from f2 to f2492, a bright 7.8 kHz snip: the scissors-like loop).
+  All remaining SFX −6 dB. VO untouched (VO component identical to 1 LSB; limiter never engaged).
+- Measured: SFX bus peak −8.56 → −14.56 dBFS (−6.0 dB), RMS −30.5 → −37.0 dBFS; at the whoosh times the 6–12 kHz band
+  drops a median 22.5 dB. Delivered audio −21.7 → −22.6 LUFS, peak −5.3 → −6.0 dBFS. Spectrogram: `checks/audiofix_spectrogram.png`.
+- Remuxed onto the existing preview and 2K with `-c:v copy` (video bitstreams byte-identical): `*_audiofix.mp4`.
+  The .blend has the matching packed SFX stem on channel 2.
+- The S9–S14 seating/carry re-render was stopped on the director's order; those fixes are not in these files (see the note below).
+- Nothing was sent to the client.
+- Note: seating/posture fixes were prepared and checked but are not built into the delivered .blend or MP4s:
+  chair at 0.8 scale, car at 1.12, pelvis on the seat surfaces, box-carry and frame grips. body_prop_cross on the fixed
+  build: 0 visible crossings on plinth, chair, table, box and frame, and car leg crossings all hidden by the bodywork.
+  They are held back so the scripts match the shipped file. Ready to apply on request (needs re-render of f1485–2543).

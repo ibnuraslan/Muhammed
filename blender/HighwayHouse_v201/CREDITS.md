@@ -63,7 +63,7 @@
 - Cars Driving On The Road Ambience [Far Distance] — SoundDesignForYou — CC0 — https://freesound.org/people/SoundDesignForYou/sounds/646670/
 - One car passing by — JPBILLINGSLEYJR — CC0 — https://freesound.org/people/JPBILLINGSLEYJR/sounds/465397/
 - Truck passing by. — Tom_Kaszuba — CC0 — https://freesound.org/people/Tom_Kaszuba/sounds/671908/
-- Glitch Whoosh — Qvantor — CC0 — https://freesound.org/people/Qvantor/sounds/881743/
+- Glitch Whoosh — Qvantor — CC0 — https://freesound.org/people/Qvantor/sounds/881743/ (used only in the original preview/2K; removed in the _audiofix files)
 - bulldozer.wav — jasonlee3071 — CC0 — https://freesound.org/people/jasonlee3071/sounds/688611/
 - Truck Engine Idle Loops.flac — qubodup — CC0 — https://freesound.org/people/qubodup/sounds/187564/
 - PaperSlide.wav — eyesonlegs — CC0 — https://freesound.org/people/eyesonlegs/sounds/464302/

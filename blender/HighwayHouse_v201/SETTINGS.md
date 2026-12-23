@@ -22,8 +22,9 @@
   expect roughly 5–8 CPU-minutes per frame on this CPU; a GPU farm node is typically 10–30× faster.
 
 ## Audio and captions (not inside the render)
-- The VO is in the sequencer for sync reference. The finished mix (VO + 99 CC0 SFX cues on visible actions + a traffic bed
-  under the traffic shots) is built by `scripts/mix_sfx.py`; captions (client's fixed style) and the 5 s CC-BY credit line by
+- Sequencer: channel 1 = the VO (unchanged), channel 2 = `SFX_audiofix` (packed FLAC SFX stem, already at its final level).
+  VO + SFX = the delivered audio. The mix (VO + 52 CC0 SFX cues on visible actions + a traffic bed under the traffic shots;
+  audiofix Dec 24: whoosh swishes removed, all SFX −6 dB) is built by `scripts/mix_sfx.py SFX VO OUT.wav STEM.wav audiofix`; captions (client's fixed style) and the 5 s CC-BY credit line by
   `scripts/captions.py`; composited by `scripts/assemble_preview.sh`. For the final: render the PNG frames, then run
   `assemble_preview.sh` at 1440 or 1080 width with the same captions and mix.
 
