@@ -1,0 +1,1853 @@
+{
+"visible_frames": [
+7,
+385,
+391,
+397,
+403,
+409,
+415,
+421,
+427,
+433,
+439,
+445,
+451,
+457,
+463,
+469,
+475,
+481,
+487,
+493,
+499,
+913,
+919,
+925,
+931,
+937,
+943,
+949,
+955,
+961,
+967,
+973,
+979,
+985,
+1045,
+1051,
+1057,
+1063,
+1069,
+1075,
+1081,
+1087,
+1093,
+1099,
+1105,
+1111,
+1117,
+1123,
+1129,
+1135,
+1141,
+1147,
+1153,
+1159,
+1165,
+1171,
+1177,
+1183,
+1189,
+1195,
+1357,
+1363,
+1369,
+1375,
+1381,
+1387,
+1393,
+1399,
+1405,
+1411,
+1417,
+1423,
+1429,
+1435,
+1441,
+1447,
+1453,
+1459,
+1465,
+1471,
+1477,
+1483,
+1489,
+1495,
+1501,
+1507,
+1513,
+1519,
+1525,
+1531,
+1537,
+1543,
+1549,
+1555,
+1561,
+1567,
+1573,
+1579,
+1585,
+1591,
+1597,
+1603,
+1609,
+1615,
+1621,
+1627,
+1633,
+1639,
+1645,
+1651,
+1657,
+1663,
+1669,
+1675,
+1681,
+1687,
+1693,
+1699,
+1705,
+1711,
+1717,
+1723,
+1729,
+1735,
+1741,
+1747,
+1753,
+1759,
+1765,
+1771,
+1777,
+1783,
+1789,
+1795,
+1801,
+1807,
+1813,
+1993,
+1999,
+2005,
+2011,
+2017,
+2023,
+2029,
+2035,
+2041,
+2047,
+2053,
+2059,
+2065,
+2071,
+2077,
+2083,
+2089,
+2095,
+2101,
+2107,
+2113,
+2119,
+2125,
+2131,
+2137,
+2143,
+2149,
+2155,
+2179,
+2185,
+2191,
+2197,
+2203,
+2209
+],
+"frames": {
+"7": {
+"mixamorig:RightHandRing3|PillTin|VIS": 86
+},
+"385": {
+"mixamorig:RightHandPinky3|PillTin|VIS": 85,
+"mixamorig:RightHandRing3|PillTin|VIS": 163,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 146
+},
+"391": {
+"mixamorig:RightHandPinky3|PillTin|VIS": 202,
+"mixamorig:RightHandRing3|PillTin|VIS": 207,
+"mixamorig:RightHandRing2|PillTin|VIS": 43,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 103,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 104
+},
+"397": {
+"mixamorig:RightHandRing1|PillTin|VIS": 47,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 94,
+"mixamorig:RightHandPinky3|PillTin|VIS": 300,
+"mixamorig:RightHandRing3|PillTin|VIS": 129,
+"mixamorig:RightHandRing2|PillTin|VIS": 21,
+"mixamorig:RightHandIndex1|PillTin|VIS": 53,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 96,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 62
+},
+"403": {
+"mixamorig:RightHandRing1|PillTin|VIS": 109,
+"mixamorig:RightHandPinky3|PillTin|VIS": 246,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 95,
+"mixamorig:RightHandRing3|PillTin|VIS": 243,
+"mixamorig:RightHandRing2|PillTin|VIS": 14,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 134,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 126,
+"mixamorig:RightHandIndex1|PillTin|VIS": 39,
+"mixamorig:RightHand|PillTin|VIS": 4
+},
+"409": {
+"mixamorig:RightHandRing1|PillTin|VIS": 105,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 105,
+"mixamorig:RightHandPinky3|PillTin|VIS": 213,
+"mixamorig:RightHand|PillTin|VIS": 16,
+"mixamorig:RightHandRing3|PillTin|VIS": 232,
+"mixamorig:RightHandIndex1|PillTin|VIS": 74,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 129,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 132
+},
+"415": {
+"mixamorig:RightHand|PillTin|VIS": 39,
+"mixamorig:RightHandRing1|PillTin|VIS": 110,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 122,
+"mixamorig:RightHandPinky3|PillTin|VIS": 73,
+"mixamorig:RightHandRing3|PillTin|VIS": 214,
+"mixamorig:RightHandIndex1|PillTin|VIS": 86,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 102,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 126
+},
+"421": {
+"mixamorig:RightHand|PillTin|VIS": 49,
+"mixamorig:RightHandRing1|PillTin|VIS": 107,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 152,
+"mixamorig:RightHandPinky3|PillTin|VIS": 61,
+"mixamorig:RightHandRing3|PillTin|VIS": 180,
+"mixamorig:RightHandIndex1|PillTin|VIS": 107,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 119,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 150
+},
+"427": {
+"mixamorig:RightHand|PillTin|VIS": 71,
+"mixamorig:RightHandRing1|PillTin|VIS": 108,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 137,
+"mixamorig:RightHandPinky3|PillTin|VIS": 51,
+"mixamorig:RightHandRing3|PillTin|VIS": 145,
+"mixamorig:RightHandIndex1|PillTin|VIS": 121,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 168,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 70
+},
+"433": {
+"mixamorig:RightHand|PillTin|VIS": 77,
+"mixamorig:RightHandRing1|PillTin|VIS": 106,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 126,
+"mixamorig:RightHandPinky3|PillTin|VIS": 43,
+"mixamorig:RightHandRing3|PillTin|VIS": 156,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 180,
+"mixamorig:RightHandIndex1|PillTin|VIS": 134,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 34
+},
+"439": {
+"mixamorig:RightHand|PillTin|VIS": 81,
+"mixamorig:RightHandRing1|PillTin|VIS": 102,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 126,
+"mixamorig:RightHandPinky3|PillTin|VIS": 32,
+"mixamorig:RightHandRing3|PillTin|VIS": 156,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 187,
+"mixamorig:RightHandIndex1|PillTin|VIS": 141,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 15
+},
+"445": {
+"mixamorig:RightHand|PillTin|VIS": 81,
+"mixamorig:RightHandRing1|PillTin|VIS": 102,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 132,
+"mixamorig:RightHandPinky3|PillTin|VIS": 35,
+"mixamorig:RightHandRing3|PillTin|VIS": 154,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 188,
+"mixamorig:RightHandIndex1|PillTin|VIS": 144,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 14
+},
+"451": {
+"mixamorig:RightHand|PillTin|VIS": 81,
+"mixamorig:RightHandRing1|PillTin|VIS": 102,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 132,
+"mixamorig:RightHandPinky3|PillTin|VIS": 33,
+"mixamorig:RightHandRing3|PillTin|VIS": 152,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 188,
+"mixamorig:RightHandIndex1|PillTin|VIS": 145,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 13
+},
+"457": {
+"mixamorig:RightHand|PillTin|VIS": 77,
+"mixamorig:RightHandRing1|PillTin|VIS": 107,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 129,
+"mixamorig:RightHandPinky3|PillTin|VIS": 44,
+"mixamorig:RightHandRing3|PillTin|VIS": 160,
+"mixamorig:RightHandIndex1|PillTin|VIS": 136,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 192,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 32
+},
+"463": {
+"mixamorig:RightHand|PillTin|VIS": 53,
+"mixamorig:RightHandRing1|PillTin|VIS": 110,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 146,
+"mixamorig:RightHandPinky3|PillTin|VIS": 66,
+"mixamorig:RightHandRing3|PillTin|VIS": 178,
+"mixamorig:RightHandIndex1|PillTin|VIS": 119,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 98,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 154
+},
+"469": {
+"mixamorig:RightHandRing1|PillTin|VIS": 122,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 108,
+"mixamorig:RightHandPinky3|PillTin|VIS": 88,
+"mixamorig:RightHand|PillTin|VIS": 29,
+"mixamorig:RightHandRing3|PillTin|VIS": 233,
+"mixamorig:RightHandIndex1|PillTin|VIS": 86,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 97,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 132
+},
+"475": {
+"mixamorig:RightHandRing1|PillTin|VIS": 106,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 108,
+"mixamorig:RightHandPinky3|PillTin|VIS": 209,
+"mixamorig:RightHand|PillTin|VIS": 14,
+"mixamorig:RightHandRing3|PillTin|VIS": 218,
+"mixamorig:RightHandRing2|PillTin|VIS": 3,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 121,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 141,
+"mixamorig:RightHandIndex1|PillTin|VIS": 58
+},
+"481": {
+"mixamorig:RightHandRing1|PillTin|VIS": 107,
+"mixamorig:RightHandPinky3|PillTin|VIS": 214,
+"mixamorig:RightHandMiddle1|PillTin|VIS": 68,
+"mixamorig:RightHandRing3|PillTin|VIS": 173,
+"mixamorig:RightHandRing2|PillTin|VIS": 16,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 100,
+"mixamorig:RightHandMiddle2|PillTin|VIS": 127,
+"mixamorig:RightHandIndex1|PillTin|VIS": 8,
+"mixamorig:RightHand|PillTin|VIS": 1
+},
+"487": {
+"mixamorig:RightHandRing1|PillTin|VIS": 59,
+"mixamorig:RightHandPinky3|PillTin|VIS": 177,
+"mixamorig:RightHandRing3|PillTin|VIS": 94,
+"mixamorig:RightHandMiddle3|PillTin|VIS": 28
+},
+"493": {
+"mixamorig:RightHandRing1|PillTin|VIS": 42,
+"mixamorig:RightHandPinky3|PillTin|VIS": 115,
+"mixamorig:RightHandRing3|PillTin|VIS": 27
+},
+"499": {
+"mixamorig:RightHandRing1|PillTin|VIS": 23,
+"mixamorig:RightHandPinky3|PillTin|VIS": 47
+},
+"913": {
+"mixamorig:RightFoot|Ski_R|VIS": 8,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 25,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 173
+},
+"919": {
+"mixamorig:RightToeBase|Ski_R|VIS": 47,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"925": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 183
+},
+"931": {
+"mixamorig:RightFoot|Ski_R|VIS": 16,
+"mixamorig:LeftToeBase|Ski_L|VIS": 109,
+"mixamorig:LeftFoot|Ski_L|VIS": 40,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"937": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 155,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"943": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"949": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"955": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 42,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"961": {
+"mixamorig:RightToeBase|Ski_R|VIS": 50,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 106,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"967": {
+"mixamorig:RightToeBase|Ski_R|VIS": 12,
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 142,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 131,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"973": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 139,
+"mixamorig:LeftFoot|Ski_L|VIS": 24,
+"Main_Boot_Left|Ski_L|VIS": 137,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"979": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"985": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"991": {
+"mixamorig:LeftToeBase|Ski_L|off": 122,
+"mixamorig:LeftFoot|Ski_L|off": 14,
+"Main_Boot_Left|Ski_L|off": 152,
+"Main_Boot_Right|Ski_R|off": 175
+},
+"997": {
+"mixamorig:RightToeBase|Ski_R|off": 27,
+"mixamorig:RightFoot|Ski_R|off": 20,
+"mixamorig:LeftToeBase|Ski_L|off": 128,
+"mixamorig:LeftFoot|Ski_L|off": 33,
+"Main_Boot_Left|Ski_L|off": 138,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1003": {
+"mixamorig:RightToeBase|Ski_R|off": 40,
+"mixamorig:RightFoot|Ski_R|off": 22,
+"mixamorig:LeftToeBase|Ski_L|off": 116,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 129,
+"Main_Boot_Right|Ski_R|off": 181
+},
+"1009": {
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 41,
+"Main_Boot_Left|Ski_L|off": 136,
+"Main_Boot_Right|Ski_R|off": 177
+},
+"1015": {
+"mixamorig:LeftToeBase|Ski_L|off": 128,
+"mixamorig:LeftFoot|Ski_L|off": 18,
+"Main_Boot_Left|Ski_L|off": 143,
+"Main_Boot_Right|Ski_R|off": 174
+},
+"1021": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1027": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1033": {
+"mixamorig:RightFoot|Ski_R|off": 8,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 25,
+"Main_Boot_Left|Ski_L|off": 135,
+"Main_Boot_Right|Ski_R|off": 173
+},
+"1039": {
+"mixamorig:RightToeBase|Ski_R|off": 47,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 110,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 128,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1045": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"1051": {
+"mixamorig:RightFoot|Ski_R|VIS": 16,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 40,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1057": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 155,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"1063": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 174,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1069": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1075": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 42,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1081": {
+"mixamorig:RightToeBase|Ski_R|VIS": 50,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 106,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1087": {
+"mixamorig:RightToeBase|Ski_R|VIS": 12,
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 142,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 131,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1093": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 139,
+"mixamorig:LeftFoot|Ski_L|VIS": 24,
+"Main_Boot_Left|Ski_L|VIS": 137,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1099": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1105": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 174,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1111": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 122,
+"mixamorig:LeftFoot|Ski_L|VIS": 14,
+"Main_Boot_Left|Ski_L|VIS": 152,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1117": {
+"mixamorig:RightToeBase|Ski_R|VIS": 27,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 33,
+"Main_Boot_Left|Ski_L|VIS": 138,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1123": {
+"mixamorig:RightToeBase|Ski_R|VIS": 40,
+"mixamorig:RightFoot|Ski_R|VIS": 22,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"1129": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 41,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1135": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 143,
+"Main_Boot_Right|Ski_R|VIS": 174
+},
+"1141": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1147": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1153": {
+"mixamorig:RightFoot|Ski_R|VIS": 8,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 25,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 173
+},
+"1159": {
+"mixamorig:RightToeBase|Ski_R|VIS": 47,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1165": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"1171": {
+"mixamorig:RightFoot|Ski_R|VIS": 16,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 40,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 138,
+"Main_Boot_Right|Ski_R|off": 37
+},
+"1177": {
+"mixamorig:LeftToeBase|Ski_L|off": 83,
+"mixamorig:LeftToeBase|Ski_L|VIS": 41,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 107,
+"Main_Boot_Left|Ski_L|off": 48,
+"Main_Boot_Right|Ski_R|VIS": 113,
+"Main_Boot_Right|Ski_R|off": 57
+},
+"1183": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 97,
+"Main_Boot_Left|Ski_L|off": 78,
+"Main_Boot_Right|Ski_R|VIS": 85,
+"Main_Boot_Right|Ski_R|off": 83
+},
+"1189": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 76,
+"Main_Boot_Left|Ski_L|off": 99,
+"Main_Boot_Right|Ski_R|VIS": 27,
+"Main_Boot_Right|Ski_R|off": 141
+},
+"1195": {
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 42,
+"Main_Boot_Left|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|off": 104,
+"Main_Boot_Right|Ski_R|off": 177
+},
+"1201": {
+"mixamorig:RightToeBase|Ski_R|off": 50,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 106,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 129,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1207": {
+"mixamorig:RightToeBase|Ski_R|off": 12,
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 142,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 131,
+"Main_Boot_Right|Ski_R|off": 179
+},
+"1213": {
+"mixamorig:LeftToeBase|Ski_L|off": 139,
+"mixamorig:LeftFoot|Ski_L|off": 24,
+"Main_Boot_Left|Ski_L|off": 137,
+"Main_Boot_Right|Ski_R|off": 179
+},
+"1219": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 174,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1225": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 174,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1231": {
+"mixamorig:LeftToeBase|Ski_L|off": 122,
+"mixamorig:LeftFoot|Ski_L|off": 14,
+"Main_Boot_Left|Ski_L|off": 152,
+"Main_Boot_Right|Ski_R|off": 175
+},
+"1237": {
+"mixamorig:RightToeBase|Ski_R|off": 27,
+"mixamorig:RightFoot|Ski_R|off": 20,
+"mixamorig:LeftToeBase|Ski_L|off": 128,
+"mixamorig:LeftFoot|Ski_L|off": 33,
+"Main_Boot_Left|Ski_L|off": 138,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1243": {
+"mixamorig:RightToeBase|Ski_R|off": 40,
+"mixamorig:RightFoot|Ski_R|off": 22,
+"mixamorig:LeftToeBase|Ski_L|off": 116,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 129,
+"Main_Boot_Right|Ski_R|off": 181
+},
+"1249": {
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 41,
+"Main_Boot_Left|Ski_L|off": 136,
+"Main_Boot_Right|Ski_R|off": 177
+},
+"1255": {
+"mixamorig:LeftToeBase|Ski_L|off": 128,
+"mixamorig:LeftFoot|Ski_L|off": 18,
+"Main_Boot_Left|Ski_L|off": 143,
+"Main_Boot_Right|Ski_R|off": 174
+},
+"1261": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1267": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 174,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1273": {
+"mixamorig:RightFoot|Ski_R|off": 8,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 25,
+"Main_Boot_Left|Ski_L|off": 135,
+"Main_Boot_Right|Ski_R|off": 173
+},
+"1279": {
+"mixamorig:RightToeBase|Ski_R|off": 47,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 110,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 128,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1285": {
+"mixamorig:RightToeBase|Ski_R|off": 39,
+"mixamorig:RightFoot|Ski_R|off": 20,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 136,
+"Main_Boot_Right|Ski_R|off": 182
+},
+"1291": {
+"mixamorig:RightFoot|Ski_R|off": 16,
+"mixamorig:LeftToeBase|Ski_L|off": 110,
+"mixamorig:LeftFoot|Ski_L|off": 40,
+"Main_Boot_Left|Ski_L|off": 135,
+"Main_Boot_Right|Ski_R|off": 175
+},
+"1297": {
+"mixamorig:LeftToeBase|Ski_L|off": 124,
+"mixamorig:LeftFoot|Ski_L|off": 12,
+"Main_Boot_Left|Ski_L|off": 155,
+"Main_Boot_Right|Ski_R|off": 170
+},
+"1303": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1309": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1315": {
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 42,
+"Main_Boot_Left|Ski_L|off": 135,
+"Main_Boot_Right|Ski_R|off": 177
+},
+"1321": {
+"mixamorig:RightToeBase|Ski_R|off": 50,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 106,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 129,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1327": {
+"mixamorig:RightToeBase|Ski_R|off": 12,
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 142,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 131,
+"Main_Boot_Right|Ski_R|off": 179
+},
+"1333": {
+"mixamorig:LeftToeBase|Ski_L|off": 139,
+"mixamorig:LeftFoot|Ski_L|off": 24,
+"Main_Boot_Left|Ski_L|off": 137,
+"Main_Boot_Right|Ski_R|off": 179
+},
+"1339": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1345": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1351": {
+"mixamorig:LeftToeBase|Ski_L|off": 122,
+"mixamorig:LeftFoot|Ski_L|off": 14,
+"Main_Boot_Left|Ski_L|off": 152,
+"Main_Boot_Right|Ski_R|off": 175
+},
+"1357": {
+"mixamorig:RightToeBase|Ski_R|VIS": 27,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 33,
+"Main_Boot_Left|Ski_L|VIS": 138,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1363": {
+"mixamorig:RightToeBase|Ski_R|VIS": 40,
+"mixamorig:RightFoot|Ski_R|VIS": 22,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"1369": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 41,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1375": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 143,
+"Main_Boot_Right|Ski_R|VIS": 174
+},
+"1381": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 174,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1387": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 174,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1393": {
+"mixamorig:RightFoot|Ski_R|VIS": 8,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 25,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 173
+},
+"1399": {
+"mixamorig:RightToeBase|Ski_R|VIS": 47,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1405": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"1411": {
+"mixamorig:RightFoot|Ski_R|VIS": 16,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 40,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1417": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 155,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"1423": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 174,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1429": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1435": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 42,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1441": {
+"mixamorig:RightToeBase|Ski_R|VIS": 50,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 106,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1447": {
+"mixamorig:RightToeBase|Ski_R|VIS": 12,
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 142,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 131,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1453": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 139,
+"mixamorig:LeftFoot|Ski_L|VIS": 24,
+"Main_Boot_Left|Ski_L|VIS": 137,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1459": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1465": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1471": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 122,
+"mixamorig:LeftFoot|Ski_L|VIS": 14,
+"Main_Boot_Left|Ski_L|VIS": 152,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1477": {
+"mixamorig:RightToeBase|Ski_R|VIS": 27,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 33,
+"Main_Boot_Left|Ski_L|VIS": 138,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1483": {
+"mixamorig:RightToeBase|Ski_R|VIS": 40,
+"mixamorig:RightFoot|Ski_R|VIS": 22,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"1489": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 41,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1495": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 143,
+"Main_Boot_Right|Ski_R|VIS": 174
+},
+"1501": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1507": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1513": {
+"mixamorig:RightFoot|Ski_R|VIS": 8,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 25,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 173
+},
+"1519": {
+"mixamorig:RightToeBase|Ski_R|VIS": 47,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1525": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"1531": {
+"mixamorig:RightFoot|Ski_R|VIS": 16,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 40,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1537": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 155,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"1543": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 174,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1549": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 174,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1555": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 42,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1561": {
+"mixamorig:RightToeBase|Ski_R|VIS": 50,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 106,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1567": {
+"mixamorig:RightToeBase|Ski_R|VIS": 12,
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 142,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 131,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1573": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 139,
+"mixamorig:LeftFoot|Ski_L|VIS": 24,
+"Main_Boot_Left|Ski_L|VIS": 137,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1579": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 169
+},
+"1585": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 169
+},
+"1591": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 122,
+"mixamorig:LeftFoot|Ski_L|VIS": 14,
+"Main_Boot_Left|Ski_L|VIS": 152,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1597": {
+"mixamorig:RightToeBase|Ski_R|VIS": 27,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 33,
+"Main_Boot_Left|Ski_L|VIS": 138,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1603": {
+"mixamorig:RightToeBase|Ski_R|VIS": 40,
+"mixamorig:RightFoot|Ski_R|VIS": 22,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"1609": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 41,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1615": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 143,
+"Main_Boot_Right|Ski_R|VIS": 174
+},
+"1621": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1627": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1633": {
+"mixamorig:RightFoot|Ski_R|VIS": 8,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 25,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 173
+},
+"1639": {
+"mixamorig:RightToeBase|Ski_R|VIS": 47,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1645": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"1651": {
+"mixamorig:RightFoot|Ski_R|VIS": 16,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 40,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1657": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 155,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"1663": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1669": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1675": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 42,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1681": {
+"mixamorig:RightToeBase|Ski_R|VIS": 50,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 106,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1687": {
+"mixamorig:RightToeBase|Ski_R|VIS": 12,
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 142,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 131,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1693": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 139,
+"mixamorig:LeftFoot|Ski_L|VIS": 24,
+"Main_Boot_Left|Ski_L|VIS": 137,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"1699": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1705": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1711": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 122,
+"mixamorig:LeftFoot|Ski_L|VIS": 14,
+"Main_Boot_Left|Ski_L|VIS": 152,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1717": {
+"mixamorig:RightToeBase|Ski_R|VIS": 27,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 33,
+"Main_Boot_Left|Ski_L|VIS": 138,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1723": {
+"mixamorig:RightToeBase|Ski_R|VIS": 40,
+"mixamorig:RightFoot|Ski_R|VIS": 22,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"1729": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 41,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1735": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 143,
+"Main_Boot_Right|Ski_R|VIS": 174
+},
+"1741": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1747": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1753": {
+"mixamorig:RightFoot|Ski_R|VIS": 8,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 25,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 173
+},
+"1759": {
+"mixamorig:RightToeBase|Ski_R|VIS": 47,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1765": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"1771": {
+"mixamorig:RightFoot|Ski_R|VIS": 16,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 40,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1777": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 155,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"1783": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1789": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"1795": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 132,
+"mixamorig:LeftFoot|Ski_L|VIS": 42,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"1801": {
+"mixamorig:RightToeBase|Ski_R|VIS": 50,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 109,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1807": {
+"mixamorig:RightToeBase|Ski_R|VIS": 22,
+"mixamorig:RightFoot|Ski_R|VIS": 17,
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 33,
+"Main_Boot_Left|Ski_L|VIS": 134,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"1813": {
+"mixamorig:LeftToeBase|Ski_L|off": 112,
+"mixamorig:LeftFoot|Ski_L|off": 10,
+"mixamorig:LeftToeBase|Ski_L|VIS": 8,
+"Main_Boot_Left|Ski_L|off": 149,
+"Main_Boot_Left|Ski_L|VIS": 13,
+"Main_Boot_Right|Ski_R|off": 170
+},
+"1819": {
+"mixamorig:RightFoot|Ski_R|off": 13,
+"mixamorig:LeftToeBase|Ski_L|off": 140,
+"mixamorig:LeftFoot|Ski_L|off": 37,
+"mixamorig:RightToeBase|Ski_R|off": 3,
+"Main_Boot_Left|Ski_L|off": 134,
+"Main_Boot_Right|Ski_R|off": 177
+},
+"1825": {
+"mixamorig:RightToeBase|Ski_R|off": 50,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 106,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 129,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1831": {
+"mixamorig:RightToeBase|Ski_R|off": 18,
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 136,
+"mixamorig:LeftFoot|Ski_L|off": 34,
+"Main_Boot_Left|Ski_L|off": 131,
+"Main_Boot_Right|Ski_R|off": 181
+},
+"1837": {
+"mixamorig:RightFoot|Ski_R|off": 14,
+"mixamorig:LeftToeBase|Ski_L|off": 116,
+"mixamorig:LeftFoot|Ski_L|off": 35,
+"Main_Boot_Left|Ski_L|off": 139,
+"Main_Boot_Right|Ski_R|off": 172
+},
+"1843": {
+"mixamorig:LeftToeBase|Ski_L|off": 123,
+"mixamorig:LeftFoot|Ski_L|off": 12,
+"Main_Boot_Left|Ski_L|off": 156,
+"Main_Boot_Right|Ski_R|off": 170
+},
+"1849": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1855": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1861": {
+"mixamorig:RightFoot|Ski_R|off": 17,
+"mixamorig:LeftToeBase|Ski_L|off": 118,
+"mixamorig:LeftFoot|Ski_L|off": 41,
+"Main_Boot_Left|Ski_L|off": 133,
+"Main_Boot_Right|Ski_R|off": 175
+},
+"1867": {
+"mixamorig:RightToeBase|Ski_R|off": 46,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 110,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 128,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1873": {
+"mixamorig:RightToeBase|Ski_R|off": 38,
+"mixamorig:RightFoot|Ski_R|off": 20,
+"mixamorig:LeftToeBase|Ski_L|off": 128,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 129,
+"Main_Boot_Right|Ski_R|off": 184
+},
+"1879": {
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 116,
+"mixamorig:LeftFoot|Ski_L|off": 35,
+"Main_Boot_Left|Ski_L|off": 135,
+"Main_Boot_Right|Ski_R|off": 181
+},
+"1885": {
+"mixamorig:LeftToeBase|Ski_L|off": 124,
+"mixamorig:LeftFoot|Ski_L|off": 17,
+"Main_Boot_Left|Ski_L|off": 145,
+"Main_Boot_Right|Ski_R|off": 172
+},
+"1891": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1897": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1903": {
+"mixamorig:LeftToeBase|Ski_L|off": 124,
+"mixamorig:LeftFoot|Ski_L|off": 20,
+"Main_Boot_Left|Ski_L|off": 145,
+"Main_Boot_Right|Ski_R|off": 174
+},
+"1909": {
+"mixamorig:RightToeBase|Ski_R|off": 35,
+"mixamorig:RightFoot|Ski_R|off": 20,
+"mixamorig:LeftToeBase|Ski_L|off": 134,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 135,
+"Main_Boot_Right|Ski_R|off": 182
+},
+"1915": {
+"mixamorig:RightToeBase|Ski_R|off": 39,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 116,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 128,
+"Main_Boot_Right|Ski_R|off": 181
+},
+"1921": {
+"mixamorig:RightToeBase|Ski_R|off": 6,
+"mixamorig:RightFoot|Ski_R|off": 12,
+"mixamorig:LeftToeBase|Ski_L|off": 143,
+"mixamorig:LeftFoot|Ski_L|off": 39,
+"Main_Boot_Left|Ski_L|off": 132,
+"Main_Boot_Right|Ski_R|off": 178
+},
+"1927": {
+"mixamorig:LeftToeBase|Ski_L|off": 146,
+"mixamorig:LeftFoot|Ski_L|off": 19,
+"Main_Boot_Left|Ski_L|off": 139,
+"Main_Boot_Right|Ski_R|off": 179
+},
+"1933": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1939": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1945": {
+"mixamorig:LeftToeBase|Ski_L|off": 120,
+"mixamorig:LeftFoot|Ski_L|off": 10,
+"Main_Boot_Left|Ski_L|off": 162,
+"Main_Boot_Right|Ski_R|off": 170
+},
+"1951": {
+"mixamorig:RightFoot|Ski_R|off": 13,
+"mixamorig:LeftToeBase|Ski_L|off": 140,
+"mixamorig:LeftFoot|Ski_L|off": 37,
+"mixamorig:RightToeBase|Ski_R|off": 3,
+"Main_Boot_Left|Ski_L|off": 134,
+"Main_Boot_Right|Ski_R|off": 177
+},
+"1957": {
+"mixamorig:RightToeBase|Ski_R|off": 50,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 106,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 129,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"1963": {
+"mixamorig:RightToeBase|Ski_R|off": 18,
+"mixamorig:RightFoot|Ski_R|off": 15,
+"mixamorig:LeftToeBase|Ski_L|off": 136,
+"mixamorig:LeftFoot|Ski_L|off": 34,
+"Main_Boot_Left|Ski_L|off": 131,
+"Main_Boot_Right|Ski_R|off": 181
+},
+"1969": {
+"mixamorig:RightFoot|Ski_R|off": 14,
+"mixamorig:LeftToeBase|Ski_L|off": 116,
+"mixamorig:LeftFoot|Ski_L|off": 35,
+"Main_Boot_Left|Ski_L|off": 139,
+"Main_Boot_Right|Ski_R|off": 172
+},
+"1975": {
+"mixamorig:LeftToeBase|Ski_L|off": 123,
+"mixamorig:LeftFoot|Ski_L|off": 12,
+"Main_Boot_Left|Ski_L|off": 156,
+"Main_Boot_Right|Ski_R|off": 170
+},
+"1981": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1987": {
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 9,
+"Main_Boot_Left|Ski_L|off": 175,
+"Main_Boot_Right|Ski_R|off": 168
+},
+"1993": {
+"mixamorig:RightFoot|Ski_R|VIS": 17,
+"mixamorig:LeftToeBase|Ski_L|VIS": 118,
+"mixamorig:LeftFoot|Ski_L|VIS": 41,
+"Main_Boot_Left|Ski_L|VIS": 133,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"1999": {
+"mixamorig:RightToeBase|Ski_R|VIS": 46,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"2005": {
+"mixamorig:RightToeBase|Ski_R|VIS": 38,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 128,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 131,
+"Main_Boot_Right|Ski_R|VIS": 184
+},
+"2011": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 35,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"2017": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 145,
+"Main_Boot_Right|Ski_R|VIS": 172
+},
+"2023": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"2029": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"2035": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 19,
+"Main_Boot_Left|Ski_L|VIS": 145,
+"Main_Boot_Right|Ski_R|VIS": 174
+},
+"2041": {
+"mixamorig:RightToeBase|Ski_R|VIS": 35,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 134,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"2047": {
+"mixamorig:RightToeBase|Ski_R|VIS": 39,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"2053": {
+"mixamorig:RightToeBase|Ski_R|VIS": 6,
+"mixamorig:RightFoot|Ski_R|VIS": 12,
+"mixamorig:LeftToeBase|Ski_L|VIS": 144,
+"mixamorig:LeftFoot|Ski_L|VIS": 39,
+"Main_Boot_Left|Ski_L|VIS": 132,
+"Main_Boot_Right|Ski_R|VIS": 178
+},
+"2059": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 146,
+"mixamorig:LeftFoot|Ski_L|VIS": 19,
+"Main_Boot_Left|Ski_L|VIS": 139,
+"Main_Boot_Right|Ski_R|VIS": 179
+},
+"2065": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"2071": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"2077": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 120,
+"mixamorig:LeftFoot|Ski_L|VIS": 10,
+"Main_Boot_Left|Ski_L|VIS": 162,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"2083": {
+"mixamorig:RightFoot|Ski_R|VIS": 13,
+"mixamorig:LeftToeBase|Ski_L|VIS": 140,
+"mixamorig:LeftFoot|Ski_L|VIS": 37,
+"mixamorig:RightToeBase|Ski_R|VIS": 3,
+"Main_Boot_Left|Ski_L|VIS": 134,
+"Main_Boot_Right|Ski_R|VIS": 177
+},
+"2089": {
+"mixamorig:RightToeBase|Ski_R|VIS": 50,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 106,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 129,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"2095": {
+"mixamorig:RightToeBase|Ski_R|VIS": 18,
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 136,
+"mixamorig:LeftFoot|Ski_L|VIS": 34,
+"Main_Boot_Left|Ski_L|VIS": 131,
+"Main_Boot_Right|Ski_R|VIS": 181
+},
+"2101": {
+"mixamorig:RightFoot|Ski_R|VIS": 14,
+"mixamorig:LeftToeBase|Ski_L|VIS": 116,
+"mixamorig:LeftFoot|Ski_L|VIS": 35,
+"Main_Boot_Left|Ski_L|VIS": 139,
+"Main_Boot_Right|Ski_R|VIS": 172
+},
+"2107": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 123,
+"mixamorig:LeftFoot|Ski_L|VIS": 12,
+"Main_Boot_Left|Ski_L|VIS": 156,
+"Main_Boot_Right|Ski_R|VIS": 170
+},
+"2113": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"2119": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 115,
+"mixamorig:LeftFoot|Ski_L|VIS": 9,
+"Main_Boot_Left|Ski_L|VIS": 175,
+"Main_Boot_Right|Ski_R|VIS": 168
+},
+"2125": {
+"mixamorig:RightFoot|Ski_R|VIS": 17,
+"mixamorig:LeftToeBase|Ski_L|VIS": 118,
+"mixamorig:LeftFoot|Ski_L|VIS": 41,
+"Main_Boot_Left|Ski_L|VIS": 133,
+"Main_Boot_Right|Ski_R|VIS": 175
+},
+"2131": {
+"mixamorig:RightToeBase|Ski_R|VIS": 47,
+"mixamorig:RightFoot|Ski_R|VIS": 24,
+"mixamorig:LeftToeBase|Ski_L|VIS": 110,
+"mixamorig:LeftFoot|Ski_L|VIS": 31,
+"Main_Boot_Left|Ski_L|VIS": 128,
+"Main_Boot_Right|Ski_R|VIS": 180
+},
+"2137": {
+"mixamorig:RightToeBase|Ski_R|VIS": 37,
+"mixamorig:RightFoot|Ski_R|VIS": 20,
+"mixamorig:LeftToeBase|Ski_L|VIS": 126,
+"mixamorig:LeftFoot|Ski_L|VIS": 32,
+"Main_Boot_Left|Ski_L|VIS": 135,
+"Main_Boot_Right|Ski_R|VIS": 184
+},
+"2143": {
+"mixamorig:RightFoot|Ski_R|VIS": 15,
+"mixamorig:LeftToeBase|Ski_L|VIS": 124,
+"mixamorig:LeftFoot|Ski_L|VIS": 35,
+"Main_Boot_Left|Ski_L|VIS": 136,
+"Main_Boot_Right|Ski_R|VIS": 182
+},
+"2149": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 133,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 141,
+"Main_Boot_Right|Ski_R|VIS": 156,
+"Main_Boot_Right|Ski_R|off": 21
+},
+"2155": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 119,
+"mixamorig:LeftFoot|Ski_L|VIS": 10,
+"Main_Boot_Left|Ski_L|VIS": 167,
+"Main_Boot_Right|Ski_R|off": 70,
+"Main_Boot_Right|Ski_R|VIS": 100
+},
+"2161": {
+"mixamorig:RightFoot|Ski_R|off": 8,
+"mixamorig:LeftToeBase|Ski_L|off": 131,
+"mixamorig:LeftFoot|Ski_L|off": 25,
+"Main_Boot_Left|Ski_L|off": 136,
+"Main_Boot_Right|Ski_R|off": 173
+},
+"2167": {
+"mixamorig:RightToeBase|Ski_R|off": 47,
+"mixamorig:RightFoot|Ski_R|off": 24,
+"mixamorig:LeftToeBase|Ski_L|off": 110,
+"mixamorig:LeftFoot|Ski_L|off": 31,
+"Main_Boot_Left|Ski_L|off": 127,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"2173": {
+"mixamorig:RightToeBase|Ski_R|off": 28,
+"mixamorig:RightFoot|Ski_R|off": 20,
+"mixamorig:LeftToeBase|Ski_L|off": 132,
+"mixamorig:LeftFoot|Ski_L|off": 32,
+"Main_Boot_Left|Ski_L|off": 136,
+"Main_Boot_Right|Ski_R|off": 180
+},
+"2179": {
+"mixamorig:RightFoot|Ski_R|off": 16,
+"mixamorig:LeftToeBase|Ski_L|off": 115,
+"mixamorig:LeftFoot|Ski_L|off": 36,
+"Main_Boot_Left|Ski_L|off": 122,
+"Main_Boot_Left|Ski_L|VIS": 7,
+"Main_Boot_Right|Ski_R|off": 176
+},
+"2185": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 130,
+"mixamorig:LeftFoot|Ski_L|VIS": 18,
+"Main_Boot_Left|Ski_L|VIS": 142,
+"Main_Boot_Right|Ski_R|off": 174
+},
+"2191": {
+"mixamorig:LeftToeBase|Ski_L|VIS": 35,
+"Main_Boot_Left|Ski_L|VIS": 170,
+"Main_Boot_Right|Ski_R|VIS": 163
+},
+"2197": {
+"mixamorig:RightFoot|lowpoly_Material.003_0|VIS": 85,
+"Main_Boot_Left|Ski_L|VIS": 159,
+"Main_Boot_Right|Ski_R|VIS": 155,
+"Main_Boot_Right|lowpoly_Material.003_0|VIS": 85
+},
+"2203": {
+"mixamorig:RightFoot|lowpoly_Material.003_0|VIS": 57,
+"Main_Boot_Left|Ski_L|VIS": 167,
+"Main_Boot_Right|Ski_R|VIS": 95,
+"Main_Boot_Right|lowpoly_Material.003_0|VIS": 86
+},
+"2209": {
+"mixamorig:RightFoot|lowpoly_Material.003_0|VIS": 16,
+"Main_Boot_Right|lowpoly_Material.003_0|VIS": 86
+}
+}
+}
