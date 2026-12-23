@@ -73,3 +73,13 @@
 - Since 16:55: film_r5 (ground z-fight fix), r6 (night readable: luma 67–92), r7 (60→250 counter visible in the night CU). Watched every frame
   through f2039 on the current build; fixed the 0→60 counter timing, the crate's printed letters (back/side plates), b19 framing, night
   brightness, counter placement. 893/1410 frames on r7-consistent ranges; ~517 left → ETA ≈ 21:15 UTC, then checks + package.
+
+## 23:40 UTC: delivered to the branch (director review pending; nothing sent to the client)
+- Final file r12. Watched the assembled preview end to end (12 contact pages of all 1410 frames with captions) and fixed the last faults
+  found there and by the checks: the 1→30 count now reaches 30 before the cut, the "wilderness" rear track keeps MAIN in frame, the
+  rescuer no longer pops in (visible from the cut), no blank whip before the rescue, rescue reach shown from the side, and the reach into the
+  tin re-staged (body_prop_cross found the fingers through the tin wall: now 0 crossings).
+- Checks: style_check PASS 4/5; limb check 0 hits; body_prop_cross: hand/tin 0, boot soles ~1.5 cm into the planks (hidden, listed);
+  package render check PASS (factory startup, all packed, 3 full-res frames clean). Seating rule N/A, natural-posture rule met.
+- Pushed: PillSkier_v201_60fps.blend (94.8 MB), PillSkier_v201_preview.mp4 (540×960, VO+SFX+captions), PillSkier_v201_2K.mp4 (80 MB),
+  VO, README/SETTINGS/CREDITS, checks, scripts.

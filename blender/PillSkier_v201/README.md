@@ -32,12 +32,19 @@ delivered MP4). NOT client-approved: director review first. Nothing has been sen
 | style_check.py | **PASS 4/5** (mean saturation 0.25 < 0.30 is the one low metric; snow film) |
 | NL-K grade (every 3rd frame, above the caption band) | luma median 123 (90–120), p2 14.8 (8–25), p98 193 (195–220), SD 56 (≥48), clipping 0.00 %, colourfulness 37.9 (38–70), S 0.28 (0.30–0.48) |
 | Night beat luma (f1861–1931) | 67–92 (floor 70; dusk f1861 at 67) |
-| Arm vs torso / L vs R arm (cast-rig limb check, every 6th frame) | **0 hits** (470 frames) on film_r1; final run on film_r11: see checks/limb_check_final.json |
-| body_prop_cross (pipeline) on skis, poles, tin, crate, mine | see checks/body_prop_cross.json |
+| Arm vs torso / L vs R arm (cast-rig limb check, every 6th frame) | **0 hits** (470 frames) on the final build (`checks/limb_check_final.json`) |
+| body_prop_cross (pipeline) on skis, tin + lid, crate, mine (every 6th frame) | hand vs tin: found in f385–499 and fixed (re-staged reach, **0 crossings** f366–572 every 2nd frame, `checks/body_prop_cross_tin_f366-572.json`). Boot soles vs ski planks: 145 frames report the sole ~1.5 cm into the plank (hidden under the boot and the leather straps; see known limits). Boot vs mine: 3 frames, the intended step onto the mine. Crate: 0. (`checks/body_prop_cross_r11.json`) |
 | SEATING RULE (CAST_AND_BRIEF @23e87173) | N/A: no seated frames on furniture anywhere |
 | NATURAL POSTURE RULE (@2369d772) | met: nobody kneels; the rescuer crouches on his feet bending at the hips; MAIN lies injured (script) |
 | Logo | DA KRAS FILMS stencil on the supply crate, fully readable f57–149 (1.53 s); on the ski-plane fuselage f2745–2820 |
 | Package | factory-startup open, all images packed, no libraries, VO strip in the sequencer; 3 full-res test frames: see "Render check" below |
+
+## Render check (packed file)
+PASS. `blender --factory-startup -b PillSkier_v201_60fps.blend`: frames 1–2820, 60 fps, 1080×1920 at 100 %, camera FilmCam, Cycles,
+output `//render/PillSkier_`, 0 unpacked images, 0 libraries, VO strip in the sequencer. Test frames 100 / 1450 / 2780 at 1080×1920
+(24 spp): 366 s / 418 s / 209 s on 2 CPU threads, none black (≤0.4 % near-black pixels) or pink (0 %), content as in the preview
+(`checks/package_test_frames_f0100_f1450_f2780.jpg`). (Test frames were rendered from the r11 package; r12 changes only the hand keys
+in f368–567.)
 
 ## Known limits (honest list for the director)
 1. The squad/enemy/rescuer extras are masked MAIN-rig clones (SECOND is the only other real cast member in this film).
@@ -47,3 +54,5 @@ delivered MP4). NOT client-approved: director review first. Nothing has been sen
 4. The plane has no highlight outline (an outline on its thin wings filled the whole silhouette); it is tracked large instead.
 5. The single-pill pinch (b8) reads as a careful lift from the tin; the pill itself is small in frame.
 6. "Keep moving" (b5) is the boots stamping beside the crate: literal but a quiet shot.
+7. The boot soles sit ~1.5 cm into the ski planks (body_prop_cross); it does not read in any frame (the boot covers the plank and the
+   straps cover the joint), but a v202 would lift the skis by 1.5 cm (all ski shots re-render).
