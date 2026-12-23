@@ -101,3 +101,8 @@
 - Watched 891–1646 on build p10: clean except the 2v "shrug" (1551–1603), which read as his near arm crossing his body with a
   clawed hand at the lens → re-staged as a face beat (smug head tilt, hands at his sides); range re-rendering on build p11.
 - Pass at film frame ~1693 of 3270 (≈ 10–12 s/frame). **ETA ≈ 22:30 UTC** for the last frame, then the full watch + delivery steps.
+
+## 20:47 UTC (T+8:17)
+- Watched 1545–2010 on builds p11–p13. Fixed: 2y raised fist at the frame edge (dropped; a nod), 3b camera behind his head (the back of
+  his head filled the lower half) → moved off his eye-line. Burns, embers, the "five empty slots" wide and the face beats read.
+- Pass at film frame ~2225 of 3270. ~520 frames left (incl. the re-rendered ranges) × ~10.5 s → **ETA ≈ 22:20 UTC**.
