@@ -18,6 +18,10 @@ sc.frame_start, sc.frame_end = 1, FEND
 rnd = random.Random(30)
 C_CH = coll('CHAR'); C_FX = coll('FX'); C_DEV = coll('DEVICES'); C_PR = coll('PROPS')
 crate = bpy.data.objects['Crate']
+# the forest ground overlaps the camp ground (both flat at z=0 in front of the crate): drop it 4 mm there, so the two never z-fight
+_gb = bpy.data.objects['Ground_B']
+for _v in _gb.data.vertices:
+    if _v.co.x + _gb.location.x < 40: _v.co.z -= 0.004
 TOP = crate['top_z']
 
 # ======================= MAIN =======================
