@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- ESC-003 Pour One Year of Urine Over Manhattan (Dec 23 2026): no DCU appearances (client rule: narrated story only). MAIN = presenter/doer.
