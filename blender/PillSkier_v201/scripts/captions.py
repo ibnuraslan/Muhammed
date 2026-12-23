@@ -16,12 +16,13 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """he cut a small|opening into|the branch of|a plum tree|and inserted a bud|taken from|a peach tree|because the trees|
-were closely related|the peach bud|didn't die|instead it fused|with the plum tree|and began growing|as one of|its own branches|
-so he repeated|the process|he added buds|and branches from|cherries almonds|peaches plums|and other|related fruits|
-every new branch|continued using|the same trunk|and the same|root system|underneath the ground|eventually one tree|
-was growing dozens|of completely|different varieties|at the same time|and after years|of grafting|a single tree|was able to|
-produce around|40 different fruits"""
+CHUNKS = """during world war ii|soldiers were|sometimes given|stimulant pills|to help them|stay awake|and keep moving|
+one soldier reached|into the container|trying to take|a single pill|but around 30 pills|stuck to his hand|and he swallowed|
+the entire dose|he then started skiing|away from|enemy soldiers|while leading his unit|through the wilderness|but the amount|
+of meth|in his system|was so extreme|that he eventually|lost the rest|of his men|and continued alone|he skied more than|60 miles while|
+completely isolated|then kept moving|day and night|until he had|traveled roughly|250 miles|eventually he stepped|
+on a land mine|and was badly injured|but the drugs|were still keeping|him awake|so he remained conscious|while waiting|
+for rescue|finally a plane|spotted him|and carried him|back to safety"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n

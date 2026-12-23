@@ -12,3 +12,24 @@
   + Sketchfab CC-BY via Objaverse (Piper PA-18 by helijah, skis by sara3dbear, landmine by AdamKozakGrafika, old backpack by TwilightFox).
 - SECOND (squad mate) rig: `claude/cast-nl-rigs` does not exist yet, so the plan's fallback is used for now (hooded far figures, hidden-face rescuer).
 - Next: MAIN winter costume (overlays/recolours), sets A/B/C, film script. No render timing measured yet.
+
+## 13:35 UTC (T+1:05)
+- MAIN in WWII winter gear, all overlays/recolours (no cloth sim): olive-mustard wool tunic (ShirtSwap, folds kept), dark olive undershirt sleeves
+  and leather gloves by attribute masks on the skin material (clean cuff line along the forearm; R glove off for the pills), field-grey wool
+  trousers, convex-hull leather boots (bone-parented, slides hidden), smooth knitted cap shell (ray-tested 6–8 mm clear of the hair, Head bone),
+  CC-BY rucksack on Spine2. Turnaround/close checks done (fixed: brain-like cap, neck-pillow scarf removed, latex-looking gloves, broken boots).
+- Ski rig: arm + leg IK targets parented to the root (root-local keys, clones reuse them), procedural period wooden skis on the foot targets,
+  cane poles bone-parented in the pole fist; double-pole cycle checked from 2 angles (fixed: pole flip when parallel to the forearm).
+- Sets (`scripts/set.py`): camp A (crate + DA KRAS FILMS stencil panel, ammo box, rifle, lantern, stove, snow berm with logs, firs), forest run B
+  (480 m corridor, ~720 snow-dusted firs/saplings in 3 depth layers, rocks, stumps, logs), snowfield C; procedural snow (no tiling), camera-ray
+  sky #2CD3D9 → #B8D8E0, camera + distance culling.
+- Film (`scripts/film.py` + `film_world.py` + `film_devices.py` + `film_camera.py`, rebuilds in ~30 s): 34 beats on the VO, 29 camera runs,
+  squad (3 white-smock clones, ghost-dissolve D1), enemy (3 dark clones, red outline, muzzle flashes, snow puffs), X-ray heart, 30 palm tablets
+  (raycast onto the palm, lime fill + 1→30 readout), pupil dilation + cyan iris ring, dotted track, 0→60→250 mi counter, isolation ring,
+  day→dusk→moonlit night→dawn sky, mine + red ring, keyed snow-geyser (PG), lying in snow, ski-plane (CC-BY Piper, plain paint, ski gear, logo),
+  rescuer (flight-suit clone), grade (AgX MHC, S-curve, vignette, glare on emissives), camera-mounted soft fill.
+- Test sheets: 3 rounds (87 + 68 + 38 frames at 216–270 px). Fixed so far: macro cameras inside his arm path, crate shadow on him, cropped logo,
+  Cycles outlines rendering as solid shells (now backfacing-masked), counter last-value overlap, overhead "pinned to a wall" lying shots,
+  motion-blur straddling camera jumps (run ends now CONSTANT), snowman-like blast mist, camera inside a fir, face crops on push-ins.
+- Captions (49 chunks, fixed style) and SFX (153 CC0 Freesound cues, every one on a visible source; wind bed) are built.
+- Next: last test round, then the 540×960 preview render (2 workers). Render speed at 216×384 6 spp: ~6 s/frame/worker; preview rate TBD.
