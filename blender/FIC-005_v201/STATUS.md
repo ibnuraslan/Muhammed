@@ -28,3 +28,17 @@ Plan: blender/director/plans/FIC005_MuseumFuture_PLAN.md (audited, pass 2 PASS).
 - **Preview render started 22:50 UTC** (540×960, odd frames = 30 fps, 4 spp + OIDN). Measured **9–10 s/frame** with the checks
   sharing the CPU → 1785 frames ≈ **4.7 h, ETA ≈ 03:40 UTC**.
 - Checks running: rig_limb_check (Main/Older/Second), body_prop_cross.
+
+## 23:20 UTC, Dec 23 (clock check: the entry labelled 23:05 was pushed earlier, at about 22:30)
+- **VO received** (blender/director/vo/FIC-005_VO.mp3, 51.49 s). Transcribed with faster-whisper: it matches the script word for
+  word. The old preview pass (script timing, 59.5 s) was stopped.
+- **Retimed** with retime_to_vo.py through 20 sentence anchors (`anchors_vo.json`; script frame 19 → VO frame 1). Film is now
+  **f1–3138** (52.3 s). Speed ratios per sentence: mostly 0.85–1.07. The fire/run stretch plays at ~1.6× (ratio 0.59–0.68) because
+  the VO is fast there, and the Thursday time-lapse (camera only) stretches to 1.5×. A test sheet on the retimed file is clean.
+- Captions re-cut to the VO word timings (52 chunks, 2–4 words). SFX cues warped through the same anchors and mixed under the VO.
+- Packed `FIC-005_v201_60fps.blend`: **195.7 MB → pushed with Git LFS** (over the 95 MB plain-git size). Three HD cast rigs with face
+  keys plus 12 visitors. Lossless slimming done (unused shape keys pruned, 4K → 2048 textures, JPEG, runner meshes shared and
+  decimated). Getting under 95 MB would need decimating the hero characters, which I did not do. It opens with factory startup
+  with no warnings.
+- **Split rendering:** `render_range.sh` + `RENDER_READY.md` pushed. Range 1 (1–785) is rendering here: 153/785 done at 5.7–9 s/frame.
+  This session's renderer continues through all ranges as a fallback.
