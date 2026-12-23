@@ -41,3 +41,13 @@
   workers in practice -> full 1350-frame preview ≈ 4.5 h of CPU.**
 - Preview render started 14:13 on the 416 frames that show no placeholder character (frustum test `who_in_frame.py`):
   ETA ≈ 15:40 UTC. The remaining ~930 frames wait for the cast rigs (cast session still rigging WOMAN at 13:05).
+
+## 15:08 UTC (T+2:43)
+- Preview batch 1 finished: 416 placeholder-free frames (S3b-S4, S5d, S6c-S8, S9b, S10b, S13 chart + bow), 14:13-14:58,
+  measured **12.9 s/frame overall** (2 workers x 2 threads, 540x960, 6 spp + OIDN + motion blur). Watched as they landed:
+  crane start re-routed (traffic light + bunting in the lens), S10 start re-aimed, red X toned down (read pink).
+- **WOMAN rig landed** on `claude/cast-nl-rigs` (READY.md, 14:56) and is in the film (`rigs.json`): jaywalker, the shamed
+  walker and the card resident. Her shots exposed a lamp post at f1501-1530, a cropped crown in the blush macro and a too-tight
+  cards-up framing: all re-framed. Arms kept below head height in her close shots (README limit 1).
+- Batch 2 rendering now: the 59 frames that show only MAIN/WOMAN, plus the re-framed ranges. SECOND, OLDER and YOUNG are still
+  being rigged by the cast session (SECOND rigged but not READY yet); ~870 frames wait for them.
