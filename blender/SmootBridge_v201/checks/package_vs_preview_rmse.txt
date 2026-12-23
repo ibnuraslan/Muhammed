@@ -1,6 +1,6 @@
-package re-render (540x960, 5 spp) vs preview frames:
-RMSE f41 0.92 %
-RMSE f621 0.8 %
+final package re-render (540x960, 5 spp, same settings as the preview) vs preview frames:
+RMSE f41 0.9 %
+RMSE f621 1.03 %
 RMSE f1151 1.13 %
 RMSE f1421 3.35 %
 RMSE f2451 0.46 %
