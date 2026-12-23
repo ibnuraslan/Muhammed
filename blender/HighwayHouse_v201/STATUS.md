@@ -96,3 +96,7 @@
 - Final clean re-render: 270/1272 frames since 18:31. Measured ≈ 23–25 s/frame per worker (2 workers × 2 threads) ≈ 12 s/frame
   overall → **ETA ≈ 22:45 UTC**. Watched the new frames as they land (hook, offer, porch, traffic, terrace): faces now modelled
   (skin V 0.55–0.69), no staging regressions. Packed file rebuilt from the final scene: 94.2 MB.
+
+## 20:13 UTC
+- Final re-render: 519/1272 frames (≈24 s/frame per worker, ≈12 s overall) → **ETA ≈ 22:45 UTC**. New frames watched
+  (refusal, tear, dusk terrace, kitchen opening): clean.
