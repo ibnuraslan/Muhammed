@@ -97,3 +97,9 @@
   a push-in.
 - Watched since the last entry: S05 celebration + the father's run, S06 grab start, S12 cell: clean. Blank-frame scan: 0.
 - 927/1413 preview frames valid -> ETA ~22:00 UTC.
+
+## 21:11 UTC (hourly)
+- The grab (S06) reframed a last time: wider, SECOND's whole face looks down at the father's hand gripping his glove (earlier
+  framings cropped either the glove or his chin). f947-1056 re-rendered.
+- Watched since the last entry: grab, squeeze, "it felt wrong" face, BANNED pull-back, SECOND's admission, S13 cutaway start: clean.
+- 1168/1413 preview frames valid -> ETA ~22:15 UTC. Then: assembly, final checks, packaging.
