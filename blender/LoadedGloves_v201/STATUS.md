@@ -116,3 +116,12 @@
   Front/side/3-4 check found his right toes 12 cm into the canvas -> knee/hip fixed, both feet on the canvas (verified f1600-2050).
   f1595-1693 + f1889-2114 re-rendering (ETA 23:35 UTC), then final assembly, 2K, packed .blend, push (~00:15 UTC).
   (A direct reply to the director session was refused by the platform, so it is logged here.)
+
+## 23:58 UTC (T+11:28): preview complete, package pushed (director review pending)
+- All 1413 preview frames rendered on the final film file; the last fixes (posture: the father's squat feet; f1595-1693,
+  f1889-2114) re-rendered and watched. Blank-frame scan 0. style_check PASS 5/5. Grade: luma 96 median, p2 13.5, p98 215,
+  SD 55.5, colourfulness 59, S 0.50 (target 0.30-0.48).
+- `LoadedGloves_v201_preview.mp4` (540x960 30 fps, VO + 44 SFX cues + crowd bed + fixed-style captions + CC-BY credit line
+  37.07-42.07 s), `LoadedGloves_v201_2K.mp4` (1440x2560, 77 MB), `LoadedGloves_v201_60fps.blend` (91.7 MB packed, factory
+  startup OK, frames 1-2825, VO packed); package re-render vs preview RMSE 1.2-3.2 % on 10 frames.
+- Status: ON HOLD until the director reviews. Nothing sent to the client.

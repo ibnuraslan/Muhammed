@@ -1,12 +1,12 @@
 # LoadedGloves_v201: C33 "They Removed The Padding From His Boxing Gloves"
 
-**Status: built, preview being watched by the build session. NOT client-approved. Director review first.**
+**Status: built; the delivered preview was watched start to finish (every frame) by the build session. NOT client-approved. Director review first.**
 Nothing has been sent to the client.
 
 ## Files
 - `LoadedGloves_v201_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2825). See `SETTINGS.md`.
 - `LoadedGloves_v201_preview.mp4`: 540×960 30 fps preview with VO, SFX and the fixed-style captions (every 2nd frame rendered).
-- `LoadedGloves_v201_2K.mp4`: 1440×2560 upscale of that preview (≤95 MB).
+- `LoadedGloves_v201_2K.mp4`: 1440×2560 upscale of that preview (77 MB).
 - `LoadedGloves_v201_VO.mp3`: the client's VO. `CREDITS.md`: assets. `STATUS.md`: build log. `checks/`: check outputs.
 - `scripts/`: everything that rebuilds the film: `autorig.py` (supporting cast) → `set.py` → `crowd.py` → `film.py` (+ `chars.py`,
   `devices.py`, `camera.py`); renderers (`queue_render.py`, `range_render.py`), `captions.py`, `credit_line.py`, `mix_sfx.py`,
@@ -50,6 +50,11 @@ flies at the lens.
 - 91.7 MB packed. To fit under 95 MB the package step (`scripts/package.py`) decimates: supporting-cast bodies to 47 % (weights kept),
   crowd meshes to 25 %, glove meshes (welded, 40 %; the two with shape keys untouched); textures: supporting cast 4K → 2K, crowd 1K,
   walls/floor/steps 1K, HDRI 1K, JPEG q86. MAIN keeps his full mesh and 4K textures. Verified against the preview (table above).
+
+## Posture / seating rules
+- NATURAL POSTURE (commit 2369d772): the only low pose is the father's crouch beside his son (S10–S11), a heels-up squat on his
+  feet (no kneeling). Checked front/side/3-4; his right toes were 12 cm in the canvas and were fixed (both feet on the canvas).
+- Seating: the son on the corner stool and SECOND/trainer on the cot sit on the seat surface (hips 0.10 m above it, thighs on top, feet down).
 
 ## Known limits (honest list for the director)
 1. Supporting cast (son, SECOND, trainer) have no face shape keys: their acting is head/posture/camera; the son's close-ups in
