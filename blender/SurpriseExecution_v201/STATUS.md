@@ -90,3 +90,9 @@
 - Packaging (`scripts/package.py`) fixed and trial-run on the build: **91.4 MB** packed (was 180 MB). A real bug was caught here:
   GLB textures have empty file paths, so the old name-based dedupe would have merged the judge's and guards' normal/roughness maps
   into one basecolor; now hash-based. Two guards share one mesh (object-level colours), supporting meshes halved, book covers 512 px.
+
+## 19:00 UTC (T+6:30)
+- Pass on build p10 (4 spp): film frames 1–1147 done (≈ 10.5–12 s/frame). Watched 1–890 again with the new skin: faces read as
+  natural tanned skin, modelled by the key; the "surprise" caricature peak lands; no new faults.
+- README drafted. ~1060 frames left × ~10.5 s → **ETA ≈ 22:05 UTC**; then splice check, captions + SFX mix, full watch of the
+  assembled preview, final checks on the packed file, 2K upscale, push.
