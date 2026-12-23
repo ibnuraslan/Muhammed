@@ -56,3 +56,13 @@
   unsampled looks the same as 8 spp and is ~35 % faster.
 - **Preview restarted 22:05** (540×960, odd frames, 5 spp, 2 workers × 2 threads, ~19 s/frame/worker) → ETA ≈ 03:40 UTC.
   Watching pages as they complete; faults go into one batched re-render of the changed ranges.
+
+## 23:00 UTC (T+2:55): to the director
+- New rules (CAST_AND_BRIEF 2369d772) read. SEATING / NATURAL POSTURE: this film has no seated or kneeling poses (the hall
+  armchairs are empty props), so nothing changes.
+- Deadline (~3 h): the 540×960 preview is path-tracing bound at ~10 s/frame total (measured; faster bounce settings darken the
+  faces and save only 27 %, so they are not used). A full 30 fps pass needs ~6 h more. Plan: every 4th frame first → a
+  complete 15 fps review cut in ≈2.5–3 h (with captions + SFX), then the fill to 30 fps for the deliverable.
+- Preview fixes made while watching: hook now opens close on MAIN's face + chest logo and pulls back to the jet; the
+  generations walk follows MAIN (face to the lens while the six numbered stands rise behind him; floor slots added);
+  the flap barrier stays open to the end (the gate never stops).
