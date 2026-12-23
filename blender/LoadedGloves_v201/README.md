@@ -20,3 +20,41 @@ Nothing has been sent to the client.
 | SECOND | the winner who cheated (maroon hoodie, maroon "loaded" gloves = the hero prop) | S01–S07, S12–S13 |
 | OLDER | SECOND's trainer (cheers in S05, in the cell in S12) | S05, S12 |
 Costumes are the cast's own clothes + overlay boxing gloves (Child Of the hand bones), no cloth sim.
+
+## Shots (frames = VO timing, 60 fps)
+S01 1–180 hook: SECOND's glove on the son's cheek (slow motion), medium, SECOND's face, jab-jab-hook · S02 181–342 slow-mo hook +
+red damage ring, bruise blooms · S03 343–526 father at the apron (logo on the skirt) · S04 527–784 suspicion push-in, over his
+shoulder to the son, bruise macro + pink ring, he points · S05 785–947 the winner celebrates, the father runs along the ringside ·
+S06 948–1056 he grabs the winner's glove (one real grip) · S07 1057–1145 the squeeze dents the glove, "it felt wrong" ·
+S08 1146–1315 aqua stage: cyan ghost of a normal glove inflates round the thin one · S09 1316–1594 officials' table: lamp,
+magnifier, three holes with red rings · S10 1595–1815 corner: son on the stool, father crouched · S11 1816–2114 eye macro,
+blurred double POV of his father, gloves laid on the canvas · S12 2115–2374 cell: SECOND + trainer, BANNED stamp on the hung
+gloves · S13 2375–2825 SECOND's head drops (admits), cutaway: padding slides out, plaster wrap hardens (lime outline), the glove
+flies at the lens.
+
+## Checks (on the delivered preview / film file)
+| Check | Result |
+|---|---|
+| Watched every frame | yes: 15 contact pages of all 1413 frames of the assembled preview (with captions), plus per-batch reviews while rendering; every fault found was fixed and re-rendered (see STATUS.md) |
+| Blank / black / flat frame scan | 0 |
+| style_check.py | PASS 5/5 (`checks/style_check.txt`) |
+| NL-K grade | luma 96 median (90–120), p2 14 (8–25), p98 215 (195–220), SD 55 (≥48), colourfulness 59 (38–70), S 0.50 (0.30–0.48, slightly high) |
+| glove_check (gloves vs other bodies and gloves, f1–1145, every 3rd) | 0 punches into a head or a glove. Only the grab: 8–20 sampled glove verts up to ~2 cm into the father's fingertips (f973–1099), the fingers pressing a padded glove; checked by eye in full-res crops (clean wrap) |
+| rig_limb_check MAIN (every 6th) | 0 hits on screen (hits only while he is parked off-set) |
+| rig_limb_check YOUNG / SECOND / OLDER | 26–40 probe hits per frame = the Tripo clothing baseline (the unposed rest mesh scores 37–95, `checks/rest_*.json`); arms checked by eye |
+| Full-res hand crops (1080×1920) | grab, squeeze, father's hands in S10: clean |
+| Package re-render vs preview (8 frames at 540×960) | RMSE 1.2–3.2 % (sampling noise + texture recompression) |
+| clip_scan / limb_check / body_prop_cross (pipeline) | not applicable: they select MPFB rigs; replaced by the cast-rig checks above (as C27) |
+
+## Package notes
+- 91.7 MB packed. To fit under 95 MB the package step (`scripts/package.py`) decimates: supporting-cast bodies to 47 % (weights kept),
+  crowd meshes to 25 %, glove meshes (welded, 40 %; the two with shape keys untouched); textures: supporting cast 4K → 2K, crowd 1K,
+  walls/floor/steps 1K, HDRI 1K, JPEG q86. MAIN keeps his full mesh and 4K textures. Verified against the preview (table above).
+
+## Known limits (honest list for the director)
+1. Supporting cast (son, SECOND, trainer) have no face shape keys: their acting is head/posture/camera; the son's close-ups in
+   S10–S11 hold ~3 s on a slow push-in.
+2. The boxers wear their own clothes (varsity jacket / hoodie) with overlay gloves, per the cast rule (no cloth sim, no trunks).
+3. The S08 ghost glove shows fine mesh lines (reads as a hologram); the officials appear only through their table and tag.
+4. Grade saturation 0.50, a touch over the 0.48 target.
+5. Crowd = our earlier cast (Adam, Benny, Frank, Cole), baked into four poses each; Mia's auto-rig failed and is not used.

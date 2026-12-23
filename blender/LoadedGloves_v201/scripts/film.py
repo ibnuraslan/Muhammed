@@ -133,8 +133,8 @@ def sit(k, f, seat_h, fwd=18.0):
     spine(k, f, fwd)
 def crouch(k, f):
     rig = CH[k][1]
-    pose(k, f, LeftUpLeg=(105, 0, -10), RightUpLeg=(70, 0, 8), LeftLeg=(-125, 0, 0), RightLeg=(-120, 0, 0), LeftFoot=(-18, 0, 0), RightFoot=(25, 0, 0))
-    hips(k, f, -0.50, -0.06)
+    pose(k, f, LeftUpLeg=(105, 0, -10), RightUpLeg=(70, 0, 8), LeftLeg=(-125, 0, 0), RightLeg=(-142, 0, 0), LeftFoot=(-12, 0, 0), RightFoot=(8, 0, 0))
+    hips(k, f, -0.42, -0.06)          # squat on his feet (no kneeling): both feet on the canvas
 
 # face shorthand (MAIN only has face keys)
 FB = []
@@ -230,9 +230,9 @@ pose('Y', 196, Neck=(2, 0, 0), Head=(3, 0, 0)); spine('Y', 196, 10)
 pose('Y', 236, Neck=(-8, -10, -12), Head=(-10, -12, -16)); spine('Y', 236, -6, -10, -10)   # snap: tilt more, turn less (face stays readable)
 guard('Y', 236, cover=False)
 key_arm('Y', 'L', 262, (0.24, 0.18, 0.64 * H('Y'))); key_arm('Y', 'R', 262, (0.24, -0.18, 0.64 * H('Y')))
-pose('Y', 262, Neck=(3, -10, -4), Head=(4, -12, -6)); spine('Y', 262, 12, -8, -2)       # hurt, hunched
-pose('Y', 300, Neck=(4, -6, -2), Head=(5, -4, -2)); spine('Y', 300, 12, -4, 0)
-pose('Y', 342, Neck=(3, -2, 0), Head=(4, 0, 0))
+pose('Y', 262, Neck=(3, 8, -4), Head=(4, 12, -6)); spine('Y', 262, 12, 4, -2)       # hurt, hunched, face turned to the camera side
+pose('Y', 300, Neck=(4, 10, -2), Head=(5, 14, -2)); spine('Y', 300, 12, 5, 0)
+pose('Y', 342, Neck=(3, 6, 0), Head=(4, 8, 0))
 # S03-S04: the fight continues behind the father (son covering up, SECOND punching), 343-784
 for f in range(343, 785, 12):
     for k, ph in (('Y', 0.0), ('S', 1.7)):
@@ -538,12 +538,13 @@ for i in range(7):
     for f, p in ((2520 + i * 6, p0), (2640 + i * 4, p1)):
         pd.location = p; pd.keyframe_insert('location', frame=f)
     show_ranges(pd, [(2520 + i * 6, 2700)]); PAD.append(pd)
-show_ranges(GC_, [(2447, 2732)]); show_ranges(WR, [(2447, 2732)])
-show_ranges(GN, [(1146, 1315), (2733, FEND)])
+show_ranges(GC_, [(2447, 2733)]); show_ranges(WR, [(2447, 2733)])
+show_ranges(GN, [(1146, 1315), (2734, FEND)])          # appears with the camera cut (no 1-frame flash at 2733)
 # the glove flies at the lens (2733-2825): GN travels toward the camera path (set in camera.py), spinning
 FLY0 = V((NW.x, NW.y, TZ)); sc['FLY0'] = list(FLY0)
-for f, p, r in ((2733, FLY0, 0), (2790, FLY0 + V((0.0, -0.40, 0.18)), 25), (2825, FLY0 + V((0.0, -0.62, 0.26)), 40)):
+for f, p, r in ((2734, FLY0, 0), (2770, FLY0 + V((0.0, -0.30, 0.12)), 120), (2805, FLY0 + V((0.0, -0.66, 0.27)), 250), (2825, FLY0 + V((0.0, -0.80, 0.32)), 300)):
     GN.location = p; GN.keyframe_insert('location', frame=f)
+    GN.rotation_euler = (math.radians(-25 * (f > 2734)), 0, math.radians(r)); GN.keyframe_insert('rotation_euler', frame=f)   # spins as it flies at the lens
 # S12/S13: the maroon gloves hanging on the corridor hook (laces knotted)
 GH = []
 for i, (gname, dx) in enumerate((('gloveL', -0.07), ('gloveR', 0.07))):
@@ -586,6 +587,13 @@ for f, ts in ((2150, 0), (2175, -10), (2230, -14), (2280, -4), (2374, 0)):
 for f, dx in ((2160, 0.0), (2185, 0.06), (2210, 0.0), (2235, 0.06), (2260, 0.0)):
     key_arm('O', 'L', f, (0.34 + dx, 0.15, 0.40), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34 + dx, -0.15, 0.40), (0.1, -0.7, 0.5))
 
+# neutral face fill for SECOND's admission close-up (the warm cell lamp + hoodie bounce read orange), 2375-2446 only
+ff = OB.new('AdmitFill', bpy.data.lights.new('AdmitFill', 'AREA')); C_FX.objects.link(ff); ff.data.size = 0.8; ff.data.color = srgb('#EEF4FF')
+ff.location = CL + V((-0.30, 2.05, 1.45)); ff.rotation_euler = (V((CL.x - 0.35, CL.y + 2.85, 1.25)) - ff.location).to_track_quat('-Z', 'Y').to_euler()
+for f, e in ((1, 0.0), (2374, 0.0), (2375, 55.0), (2446, 55.0), (2447, 0.0)):
+    ff.data.energy = e; ff.data.keyframe_insert('energy', frame=f)
+for fc in iter_fcurves(ff.data.animation_data.action):
+    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 # ================================================================== FX: sweat spray at the impacts (f1, f196), bruise bloom on the son
 M_SWEAT = bpy.data.materials.new('Sweat'); M_SWEAT.use_nodes = True; ps = M_SWEAT.node_tree.nodes['Principled BSDF']
 ps.inputs['Base Color'].default_value = (0.9, 0.95, 1.0, 1); ps.inputs['Roughness'].default_value = 0.02

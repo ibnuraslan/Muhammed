@@ -2,7 +2,7 @@
 
 | Setting | Value |
 |---|---|
-| File | `LoadedGloves_v201_60fps.blend` (everything packed incl. the VO; opens with factory startup, no external libraries) |
+| File | `LoadedGloves_v201_60fps.blend` (91.7 MB, everything packed incl. the VO; opens with factory startup, no external libraries) |
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
 | **Frame range** | **1 – 2825** (47.07 s; VO speech ends at 46.62 s ≈ f2798) |
@@ -20,3 +20,8 @@
   is built by `scripts/mix_sfx.py`; captions (client's fixed style) by `scripts/captions.py`; the CC-BY credit line
   (37.07–42.07 s) by `scripts/credit_line.py`; composited by `scripts/assemble_preview.sh`.
   For the final: render the PNG frames, then run `assemble_preview.sh` at 1440 or 1080 width with the same captions and mix.
+
+## Measured render time
+- Preview (540×960, 6 spp + OIDN, motion blur): 25–38 s per frame per 2-thread worker on a 4-core cloud CPU (2 workers ≈ 13–15 s/frame overall).
+- Final settings (1080×1920, 96 spp adaptive) were not timed on this CPU; from C27's measured ratio expect roughly 6–8 min/frame on 4 CPU cores
+  (2825 frames ≈ 300 CPU-hours); a GPU farm node is typically 10–30× faster.

@@ -58,7 +58,7 @@ for me in VAR:
         mr = N.new('ShaderNodeMapRange'); L.new(oi.outputs['Random'], mr.inputs['Value']); mr.inputs['To Min'].default_value = 0.30; mr.inputs['To Max'].default_value = 0.70
         L.new(mr.outputs['Result'], hs.inputs['Hue'])
         sep = N.new('ShaderNodeSeparateColor'); sep.mode = 'HSV'; L.new(src, sep.inputs[0])
-        sm = N.new('ShaderNodeMapRange'); L.new(sep.outputs[1], sm.inputs['Value']); sm.inputs['From Min'].default_value = 0.25; sm.inputs['From Max'].default_value = 0.45
+        sm = N.new('ShaderNodeMapRange'); L.new(sep.outputs[1], sm.inputs['Value']); sm.inputs['From Min'].default_value = 0.80; sm.inputs['From Max'].default_value = 0.90   # clothes only: skin (sat 0.4-0.6) keeps its colour
         mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(sm.outputs['Result'], mx.inputs['Factor']); L.new(src, mx.inputs[6]); L.new(hs.outputs['Color'], mx.inputs[7])
         L.new(mx.outputs[2], p.inputs['Base Color'])
         for l in list(L):

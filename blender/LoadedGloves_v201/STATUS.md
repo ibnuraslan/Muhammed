@@ -103,3 +103,16 @@
   framings cropped either the glove or his chin). f947-1056 re-rendered.
 - Watched since the last entry: grab, squeeze, "it felt wrong" face, BANNED pull-back, SECOND's admission, S13 cutaway start: clean.
 - 1168/1413 preview frames valid -> ETA ~22:15 UTC. Then: assembly, final checks, packaging.
+
+## 23:00 UTC: final watch + fixes; NATURAL POSTURE rule (director message, commit 2369d772)
+- Assembled preview watched end to end: 15 contact pages, every one of the 1413 frames, with captions + credit line.
+  Fixed from that watch and re-rendered: the son's head turned away at f262-342 (now towards the camera, bruise readable); crowd
+  skin tinted green/yellow by the per-fan clothing hue variation (mask now clothes-only; f343-430); SECOND's face too orange in
+  the cell close-up (neutral face fill, f2375-2446).
+- Packaging bug found by the package-vs-preview check: texture de-duplication keyed on file names merged every Tripo
+  `model_basecolor` / glove `Image_0` onto one image (garbled characters). Fixed (only identical real file paths merge);
+  package 91.7 MB, re-render vs preview RMSE 1.2-3.2 % on 8 frames.
+- NATURAL POSTURE: the only low pose is the father's crouch beside his son (S10-S11), a heels-up squat on his feet (no kneel).
+  Front/side/3-4 check found his right toes 12 cm into the canvas -> knee/hip fixed, both feet on the canvas (verified f1600-2050).
+  f1595-1693 + f1889-2114 re-rendering (ETA 23:35 UTC), then final assembly, 2K, packed .blend, push (~00:15 UTC).
+  (A direct reply to the director session was refused by the platform, so it is logged here.)

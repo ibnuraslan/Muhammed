@@ -114,8 +114,8 @@ for f in list(range(2448, 2733, 20)) + [2732]:      # 90 deg orbit round the ope
     ck(13, f, Cg + V((r_ * math.cos(a), r_ * math.sin(a), 0.20 - 0.06 * t)), Cg + V((0, 0, -0.02)), 48 + 6 * t, 8)
 CAMF = V((NW.x, NW.y - 1.25, TZ + 0.42))
 ck(13, 2734, CAMF, V(sc['FLY0']) + V((0, 0, 0.1)), 40, 5.6)
-ck(13, 2790, CAMF + V((0, -0.03, 0)), V(sc['FLY0']) + V((0.0, -0.40, 0.33)), 40, 5.6)
-ck(13, FEND, CAMF + V((0, -0.05, 0)), V(sc['FLY0']) + V((0.0, -0.62, 0.41)), 40, 5.6)
+ck(13, 2790, CAMF + V((0, -0.03, 0)), V(sc['FLY0']) + V((0.0, -0.40, 0.30)), 38, 5.6)
+ck(13, FEND, CAMF + V((0, -0.06, 0)), V(sc['FLY0']) + V((0.0, -0.80, 0.42)), 36, 5.6)
 
 def key_camera():
     prev = None; cuts = set()
