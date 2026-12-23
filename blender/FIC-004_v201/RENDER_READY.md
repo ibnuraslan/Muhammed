@@ -1,6 +1,6 @@
 # FIC-004 v201: RENDER READY (split preview rendering)
 
-- **File:** `FIC-004_v201_60fps.blend` (94.6 MB, everything packed, opens with `--factory-startup`). It is retimed to the client VO
+- **File:** `FIC-004_v201_60fps.blend` (**use the 01:35 UTC version or later**: it hides the teeth and darkens the mouth interior, which fixes a lip-slit glitch on the hook frame; 94.6 MB, everything packed, opens with `--factory-startup`). It is retimed to the client VO
   (`FIC-004_v201_VO.mp3`, 52.35 s). Scene range f1–3216 at 60 fps.
 - **Preview:** odd film frames only (30 fps), 540×960, 6 spp + OIDN, motion blur, compositor grade.
 - **Script:** `./render_range.sh START END`, run from `blender/FIC-004_v201/`. It renders PNG frames and encodes a lossless FFV1 segment to
@@ -9,7 +9,7 @@
 
 | Range | Film frames | Preview frames | Who |
 |---|---|---|---|
-| 1 | 1–803 | 402 | this session (started 00:55 UTC) |
+| 1 | 1–803 | 402 | this session (restarted 01:35 UTC on the fixed file) |
 | 2 | 805–1607 | 402 | helper |
 | 3 | 1609–2411 | 402 | helper |
 | 4 | 2413–3215 | 402 | helper |

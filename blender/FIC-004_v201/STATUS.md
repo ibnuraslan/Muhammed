@@ -70,3 +70,16 @@
 - **Preview render (540×960, 30 fps, 6 spp, motion blur) started 23:25 UTC.** Measured about 14 s/frame effective (2 processes × 2 threads; one 4-thread process measured the same).
   1,608 frames → **ETA ≈ 05:45 UTC** for the full pass, then the watched assembly with VO, SFX and captions, the 2K upscale and the package.
   This misses the 4 h deadline. I won't lower samples, drop motion blur or skip watching to hit it.
+
+## 01:35 UTC Dec 24: split rendering
+- The director's SPLIT RENDERING protocol is followed (brief commit d05f9ff1). Packed preview-ready blend, `render_range.sh` and `RENDER_READY.md` are pushed.
+- Packed file is 94.6 MB, under the 95 MB rule. To get there:
+  - prop textures went to 256–512 px (character, UI and panel textures keep full size);
+  - background tree and heavy set meshes were decimated or thinned;
+  - the HDRI went from 2K to 1K.
+  It renders and checks clean with `--factory-startup`.
+- Fixes applied to the packed file before the split:
+  - ghost silhouettes re-baked with arms hanging (they had an A/T-pose);
+  - teeth and tongue hidden, mouth interior darkened, and the frown held on f1–45, which fixes a red lip-slit mark under the moustache on the hook frame;
+  - camera raised 5 cm on the opening framing.
+- My range 1 (f1–803) is rendering: about 12 s/frame, ETA about 02:55 UTC. Ranges 2–4 are for the helper sessions.
