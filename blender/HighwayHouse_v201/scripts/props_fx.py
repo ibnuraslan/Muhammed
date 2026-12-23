@@ -57,7 +57,7 @@ def cheque_mat(name, ghost=False):
         if n.type == 'BSDF_PRINCIPLED': Nn.remove(n)
     em = Nn.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb('#5FF4FF'), 1)
     bw = Nn.new('ShaderNodeRGBToBW'); Ln.new(t.outputs['Color'], bw.inputs[0])
-    inv = Nn.new('ShaderNodeMapRange'); Ln.new(bw.outputs[0], inv.inputs['Value']); inv.inputs['To Min'].default_value = 3.0; inv.inputs['To Max'].default_value = 0.6
+    inv = Nn.new('ShaderNodeMapRange'); Ln.new(bw.outputs[0], inv.inputs['Value']); inv.inputs['To Min'].default_value = 1.8; inv.inputs['To Max'].default_value = 0.18
     ms = Nn.new('ShaderNodeMath'); ms.operation = 'MULTIPLY'; ms.name = 'GhostStr'; Ln.new(inv.outputs['Result'], ms.inputs[0]); Ln.new(ms.outputs[0], em.inputs['Strength'])
     # dissolve: noise mask moving upward (Ghost value 0 -> 1 hides)
     tcn = Nn.new('ShaderNodeTexCoord'); nz = Nn.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 18; Ln.new(tcn.outputs['UV'], nz.inputs['Vector'])
@@ -65,7 +65,7 @@ def cheque_mat(name, ghost=False):
     add = Nn.new('ShaderNodeMath'); add.operation = 'ADD'; Ln.new(sep.outputs['Y'], add.inputs[0]); Ln.new(nz.outputs['Fac'], add.inputs[1])
     thr = Nn.new('ShaderNodeValue'); thr.name = 'Dissolve'
     gt = Nn.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; Ln.new(add.outputs[0], gt.inputs[0]); Ln.new(thr.outputs[0], gt.inputs[1])
-    alpha = Nn.new('ShaderNodeMath'); alpha.operation = 'MULTIPLY'; alpha.inputs[1].default_value = 0.85; Ln.new(gt.outputs[0], alpha.inputs[0]); alpha.name = 'Alpha'
+    alpha = Nn.new('ShaderNodeMath'); alpha.operation = 'MULTIPLY'; alpha.inputs[1].default_value = 0.7; Ln.new(gt.outputs[0], alpha.inputs[0]); alpha.name = 'Alpha'
     tr = Nn.new('ShaderNodeBsdfTransparent'); mx = Nn.new('ShaderNodeMixShader'); Ln.new(alpha.outputs[0], mx.inputs[0])
     Ln.new(tr.outputs[0], mx.inputs[1]); Ln.new(em.outputs[0], mx.inputs[2]); Ln.new(mx.outputs[0], Nn['Material Output'].inputs[0])
     return m

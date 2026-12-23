@@ -61,3 +61,17 @@
   "hands on head" → night face key, kitchen bulb (160→70 W), window fill (120→60 W) reduced, hands placed on the hair;
   checked on test frames 1703/2021; the 169 kitchen frames already rendered were cleared and are rendering from the fixed file.
 - Rate ≈ 24 s/frame per worker (≈12 s overall). 528 left → **ETA ≈ 16:15 UTC**, then gap fill, checks, captions/SFX, package.
+
+## 16:40 UTC (T+7:50)
+- Preview pass complete (1272/1272) at 16:20 and assembled (VO + 99 SFX cues + captions); watching it found more faults, now
+  being re-rendered (215 frames, ETA ≈ 17:25 UTC):
+  - S14 driving close-up blurred: the camera was keyed every 12 frames while the car accelerated, so it drifted against the
+    car → keyed every 2 frames (face sharp; checked at f2401).
+  - Ghost cheque read as a blank cyan card: Euler flips in its matrix keys smeared it inside motion blur → placed in the
+    focus plane above the window, facing the lens, no object motion blur on matrix-keyed props; "$200,000" reads (f2465).
+  - Euler flips in the camera itself (f125, f2045, f2053 = full-frame smear) → the camera is keyed as quaternions.
+  - The box/photo smeared away on the frame before the kitchen→outside jump (f2097) → held there.
+  - **Crossed forearms** in the kitchen pickup/packing beats (f1891–2089): those hand targets were in world X while he faced +Y,
+    so each hand went to the opposite side → mirrored; top views at f1915/2067/2080 show the hands on their own sides.
+    Also a key added so the hands come down from his head on their own sides (f2064).
+- Final rig limb check and the pipeline checks (clip_scan, limb_check, body_prop_cross) are running on the fixed file.

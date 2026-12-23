@@ -51,6 +51,8 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
+END = 2543 / 60.0
+CREDIT = ["3D models CC BY 4.0: SpatialNeglect, Lassi Kaukonen, RobbyHollister,", "chwashere123, ROH3D, assg709, Anserkon (Sketchfab)"]
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
@@ -60,6 +62,16 @@ for W, H in ((540, 960), (1440, 2560)):
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
+    # CC-BY credit line (client rule): small, centred under the captions, shown 5 s from (end-10 s) to (end-5 s)
+    nc = len(caps) + 1
+    k = H / 960.0; cf = ImageFont.truetype(FP, round(H * 0.0135))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    for li, line in enumerate(CREDIT):
+        x0, y0, x1, y1 = dr.textbbox((0, 0), line, font=cf)
+        x = (W - (x1 - x0)) / 2 - x0; y = H * 0.862 + li * H * 0.019 - y0
+        dr.text((x + k, y + k), line, font=cf, fill=(0, 0, 0, 170)); dr.text((x, y), line, font=cf, fill=(255, 255, 255, 230))
+    im.save(os.path.join(d, f"c_{nc:02d}.png"))
+    g.append(f"[v{nc - 1}][{nc}:v]overlay=0:0:enable='between(t,{END - 10:.3f},{END - 5:.3f})'[v{nc}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")

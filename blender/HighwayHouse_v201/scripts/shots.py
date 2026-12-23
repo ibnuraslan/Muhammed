@@ -287,14 +287,14 @@ for f, loc, rot in ((1, PIV0, (0, 0, 0)), (1790, PIV0, (0, 0, 0)), (1800, PIV0, 
 legs(1890, 'crouch'); body(1890, 28, 22, 0); body(1915, 26, 26, 0)
 FR_FLOOR = V((PIV0.x, K.y + 1.85, K.z + 0.012))
 for side, sg in (('R', -1), ('L', 1)):
-    hand(side, 1890, FR_FLOOR + V((sg * 0.25, -0.18, 0.15)), V((0, 0.4, -1)), V((-sg, 0, 0)), 1.0, 'out')
-    hand(side, 1905, FR_FLOOR + V((sg * 0.24, -0.05, 0.03)), V((0, 0.6, -0.8)), V((-sg, 0, 0)), 1.0, 'out')
+    hand(side, 1890, FR_FLOOR + V((-sg * 0.25, -0.18, 0.15)), V((0, 0.4, -1)), V((sg, 0, 0)), 1.0, 'out')
+    hand(side, 1905, FR_FLOOR + V((-sg * 0.24, -0.05, 0.03)), V((0, 0.6, -0.8)), V((sg, 0, 0)), 1.0, 'out')
     grip(RIGO, 1890, side, 'relaxed'); grip(RIGO, 1905, side, 'cup')
 # lift: frame turned face up toward him (1915-1985)
 FR_HELD = lambda f: W(f, 0.42, 0.0, 0.62)
 for f, h in ((1925, 0.0), (1950, 0.08), (1985, 0.1)):
     for side, sg in (('R', -1), ('L', 1)):
-        hand(side, f, FR_HELD(f) + V((sg * 0.235, 0, h)), V((0, 0.2, 1)), V((-sg, 0, 0)), 1.0, 'out')
+        hand(side, f, FR_HELD(f) + V((-sg * 0.235, 0, h)), V((0, 0.2, 1)), V((sg, 0, 0)), 1.0, 'out')
 for f, loc, rot in ((1905, FR_FLOOR, (math.radians(-90), 0, math.radians(14))), (1925, FR_HELD(1925) + V((0, 0.02, 0.02)), (math.radians(-35), 0, 0)),
                     (1950, FR_HELD(1950) + V((0, 0.02, 0.10)), (math.radians(-30), 0, 0)), (1985, FR_HELD(1985) + V((0, 0.02, 0.12)), (math.radians(-30), 0, 0))):
     PHOTO_PIV.location = loc; PHOTO_PIV.rotation_euler = rot
@@ -314,6 +314,7 @@ for side, sg in (('R', -1), ('L', 1)):
     hand(side, 1990, W(1990, 0.25, sg * 0.25, 0.95), WD(1990, (0.2, 0, -1)), WD(1990, (0, -sg, 0)), 0.0)
     hand(side, 2003, W(2003, 0.03, sg * 0.112, 1.685 - 0.025 * (sg > 0)), WD(2003, (-0.3, -sg * 0.35, 0.9)), WD(2003, (0, -sg, -0.1)), 1.0, 'high')
     hand(side, 2060, W(2060, 0.02, sg * 0.112, 1.69 - 0.025 * (sg > 0)), WD(2060, (-0.3, -sg * 0.35, 0.9)), WD(2060, (0, -sg, -0.1)), 1.0, 'high')
+    hand(side, 2064, W(2064, 0.32, sg * 0.27, 1.22), WD(2064, (0.6, 0, -0.8)), WD(2064, (0, -sg, 0)), 1.0, 'low')   # down on his own side first (no crossing)
     grip(RIGO, 2000, side, 'flat'); grip(RIGO, 2062, side, 'relaxed')
 fb(1990, 'sad_s', 6); fb(2008, 'sad_peak', 6); fb(2040, 'sad_s', 8); fb(2056, 'sigh', 8)
 
@@ -325,9 +326,9 @@ BOXP.location = BOX_T; BOXP.keyframe_insert('location', frame=2069)
 show_ranges(BOXP, [(2070, FEND)])
 for ch_ in BOXP.children: show_ranges(ch_, [(2070, FEND)])
 for side, sg in (('R', -1), ('L', 1)):
-    hand(side, 2070, FR_TABLE + V((sg * 0.235, -0.02, 0.06)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
-    hand(side, 2080, BOX_T + V((sg * 0.235, 0, 0.42)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
-    hand(side, 2094, BOX_T + V((sg * 0.235, 0, 0.36)), V((0, 0.3, -1)), V((-sg, 0, 0)), 1.0, 'out')
+    hand(side, 2070, FR_TABLE + V((-sg * 0.235, -0.02, 0.06)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
+    hand(side, 2080, BOX_T + V((-sg * 0.235, 0, 0.42)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
+    hand(side, 2094, BOX_T + V((-sg * 0.235, 0, 0.36)), V((0, 0.3, -1)), V((sg, 0, 0)), 1.0, 'out')
     grip(RIGO, 2070, side, 'cup')
 body(2070, 22, 34, 0); body(2097, 24, 36, 0)
 for f, loc, rot in ((2070, FR_TABLE + V((0, 0, 0.02)), (math.radians(-60), 0, math.radians(-90))), (2080, BOX_T + V((0, 0, 0.45)), (math.radians(-10), 0, 0)),
@@ -513,13 +514,20 @@ for half, sx in ((GH_L, -1), (GH_R, 1)):
     for f in range(2420, 2502, 2):
         sc.frame_set(f); vl.update(); cm = CAR.matrix_world
         t = max(0.0, min(1.0, (f - 2423) / 32.0)); gap = 0.09 * (1 - t) ** 2
-        p = cm @ V((0.62 + sx * gap, 1.05, 1.52)) + V((0, 0, 0.02 * math.sin(f / 9)))
-        half.location = p; half.rotation_euler = (math.radians(90), math.radians(sx * 8 * (1 - t)), math.radians(180))
+        gl_ = V((0.42 + sx * gap * 1.5, 0.80, 1.86)); camL = V((-0.15, 1.95, 1.5))
+        z_ = (camL - gl_).normalized(); x_ = (-z_).cross(V((0, 0, 1))).normalized(); y_ = z_.cross(x_)
+        Rl = Matrix((x_, y_, z_)).transposed().to_4x4() @ Matrix.Rotation(math.radians(sx * 8 * (1 - t)), 4, 'Y')
+        Mw_ = cm @ Matrix.Translation(gl_ + V((0, 0, 0.015 * math.sin(f / 9)))) @ Rl
+        half.matrix_world = Mw_ @ Matrix.Scale(1.4, 4)
         half.keyframe_insert('location', frame=f); half.keyframe_insert('rotation_euler', frame=f)
 gn_ = M_GHOST.node_tree.nodes
-for f, v in ((1, 0.0), (2423, 0.0), (2440, 1.0), (2455, 1.0), (2462, 2.2), (2470, 1.2), (2500, 1.2)):
+for f, v in ((1, 0.0), (2423, 0.0), (2440, 0.8), (2455, 0.8), (2462, 1.4), (2470, 0.9), (2500, 0.9)):
     gn_['GhostStr'].inputs[1].default_value = v; gn_['GhostStr'].inputs[1].keyframe_insert('default_value', frame=f)
 for f, v in ((1, -1.0), (2480, -1.0), (2498, 1.6)):
     gn_['Dissolve'].outputs[0].default_value = v; gn_['Dissolve'].outputs[0].keyframe_insert('default_value', frame=f)
 
+# props keyed from matrices can carry Euler flips between keys: no object motion blur on them (camera blur still applies)
+for o_ in (CHQ, CHQ_L, CHQ_R, GH_L, GH_R, MUG):
+    try: o_.cycles.use_motion_blur = False
+    except Exception: o_['no_mblur'] = 1
 exec(open(os.path.join(HERE, 'devices.py')).read())

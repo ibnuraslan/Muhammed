@@ -4,6 +4,7 @@
 camd = bpy.data.cameras.new('FilmCam'); cam = OB.new('FilmCam', camd); sc.collection.objects.link(cam); sc.camera = cam
 camd.sensor_fit = 'AUTO'; camd.sensor_width = 36; camd.clip_start = 0.03; camd.clip_end = 2000
 camd.dof.use_dof = True
+cam.rotation_mode = 'QUATERNION'
 def FCS(f, up=1.66, fwd=0.10):
     return W(f, fwd, 0, up)
 CK = {s: [] for s in SH}
@@ -145,9 +146,9 @@ ck(13, 2330, CARW(2330, (-2.0, -1.0, 12.0)), V((0.0, -8.0, 3.0)), 24, 8)
 ck(13, 2334, CARW(2334, (0.6, 1.55, 1.35)), FCC(2340), 40, 2.8)
 ck(13, 2366, CARW(2366, (0.3, 1.5, 1.33)), FCC(2366), 44, 2.8)
 # ---- S14 driving: tracking at the open driver window, ghost cheque, pull back + rise to the frame-1 geometry by day
-for f in range(2367, 2441, 12):
+for f in range(2367, 2441, 2):      # keyed every 2 frames: the camera rides with the car (no relative drift = no face blur)
     ck(14, f, CARW(f, (0.15, 1.45, 1.36)), FCC(f), 42, 2.8)
-for f in range(2441, 2490, 12):
+for f in range(2441, 2490, 2):
     ck(14, f, CARW(f, (-0.15, 1.95, 1.50)), CARW(f, (0.45, 0.62, 1.30)), 32, 4)
 ck(14, 2492, CARW(2492, (0.6, 2.2, 1.7)), FCC(2492), 32, 2.8)
 ck(14, 2515, CARW(2515, (2.2, 2.4, 1.7)), CARW(2515, (0.2, 0.36, 1.25)), 30, 4)
@@ -174,12 +175,12 @@ def key_camera():
         for f in range(a, b + 1):
             g = hold.get(f, f)
             loc = V([c(g) for c in ch]); tgt = V([c(g) for c in ct])
-            e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
-            if prev is not None: e.make_compatible(prev)
-            prev = e
-            cam.location = loc; cam.rotation_euler = e; camd.lens = cl(g)
+            q = (tgt - loc).to_track_quat('-Z', 'Y')        # quaternion keys: no Euler flips inside motion blur
+            if prev is not None and q.dot(prev) < 0: q.negate()
+            prev = q
+            cam.location = loc; cam.rotation_quaternion = q; camd.lens = cl(g)
             camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(1.8, cf(g))
-            cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+            cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
             camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
         cuts.add(b)
     for idb in (cam, camd):
@@ -188,6 +189,16 @@ def key_camera():
                 k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
     return cuts
 CUTS = key_camera()
+# props that jump between sets (box, photo): hold on the frame before a jump so motion blur never smears them away
+for o_ in (BOXP, PHOTO_PIV):
+    locs = {}
+    for fc in iter_fcurves(o_.animation_data.action):
+        if fc.data_path == 'location':
+            for k in fc.keyframe_points: locs.setdefault(int(round(k.co.x)), [0, 0, 0])[fc.array_index] = k.co.y
+    fr_ = sorted(locs); jump = {fr_[i] for i in range(len(fr_) - 1) if (V(locs[fr_[i + 1]]) - V(locs[fr_[i]])).length > 1.0}
+    for fc in iter_fcurves(o_.animation_data.action):
+        for k in fc.keyframe_points:
+            if int(round(k.co.x)) in jump: k.interpolation = 'CONSTANT'
 sc['cuts'] = sorted(CUTS)
 # face key light that travels with him (warm soft key, front-left, above) + a cool rim; keeps faces modelled day and night
 key_l = OB.new('FaceKey', bpy.data.lights.new('FaceKey', 'AREA')); C_CH.objects.link(key_l); key_l.data.size = 0.9
