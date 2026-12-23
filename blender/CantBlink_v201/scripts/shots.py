@@ -49,10 +49,10 @@ def seat_hands(ch, f, side='both', z=None, fwd=0.30, out=0.12, grip='rest'):
 # ---- S03 (133-280) standing by the wall monitor: points at the lid on screen (left hand), turns to her (eyes lead)
 M.body(1, 0, 0, -10); M.body(133, 1, -2, -18, 2); M.body(160, 1, -6, -42, 3); M.body(185, 2, -8, -46, 2); M.body(208, 1, -4, -38, 0)
 M.body(222, 2, 2, 10, -2); M.body(240, 3, 4, 26, -3); M.body(262, 3, 2, 30, -2); M.body(280, 3, 4, 24, 0)
-M.rest('R', 1); M.rest('L', 1); M.rest('L', 150)
-for f, dz in ((166, 0.0), (190, 0.015), (214, 0.0)):
+M.rest('R', 1); M.rest('L', 1); M.rest('L', 170)
+for f, dz in ((182, 0.0), (198, 0.015), (214, 0.0)):
     M.hand_local('L', f, (0.42, 0.40, 1.42 + dz), (0.62, 0.58, 0.38), (0, 0, -1), 1.0, 'out')
-M.grip(150, 'L', 'relaxed'); M.grip(164, 'L', 'point'); M.grip(214, 'L', 'point'); M.grip(226, 'L', 'relaxed')
+M.grip(170, 'L', 'relaxed'); M.grip(180, 'L', 'point'); M.grip(214, 'L', 'point'); M.grip(226, 'L', 'relaxed')
 M.rest('L', 230)
 M.hand_local('R', 236, (0.30, -0.22, 1.02), (0.6, -0.3, 0.2), (-0.2, 0.4, 0.8), 1.0, 'low'); M.grip(236, 'R', 'flat')   # open palm toward her
 M.hand_local('R', 262, (0.32, -0.24, 1.05), (0.6, -0.3, 0.25), (-0.2, 0.4, 0.8), 1.0, 'low'); M.rest('R', 282)

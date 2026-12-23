@@ -38,3 +38,11 @@
   now ray-cast conformed over her body; remaining flags are WOMAN sleeve folds at the armpit (<=8 pts) -> to confirm by eye.
   `checks/limb_check_r2.json`.
 - Preview render (3rd start) 15:01: 2 workers x 2 threads, measured ~25 s/frame per worker (4.8 frames/min) -> **ETA ~19:00 UTC**.
+
+## 16:10 UTC (T+3:35)
+- Preview render: 351/1145 frames; measured 25-33 s/frame per worker (eye macro faster, rooms slower) -> **ETA ~18:30 UTC**.
+- Watched every rendered frame so far (S01-S05, S13-S16 + insert): eye story reads (droop -> slot + ghost -> sling -> brow lifts
+  lid -> relaxes -> closes -> brow blink). Faults queued for a range re-render after pass 1:
+  - f150-232: MAIN's pointing arm swept huge across the left edge during the monitor pull-back -> point now starts at f180.
+  - f1341-1396: her "opens her eyes and smiles" beat was in profile -> camera moved in front of her.
+- Captions, credit overlay (end-10 s..end-5 s), SFX mix, package script ready.
