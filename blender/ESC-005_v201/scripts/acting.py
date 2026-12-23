@@ -41,8 +41,11 @@ def body(f, lean=0.0, pitch=0.0, yaw=0.0, tilt=0.0, twist=0.0):
 LG.stand(-40, -7.4, 0.5, 0)
 fe = walk_arms(LG, RIG, -30, (-7.4, 0.5), (-2.6, 0.5), 0)          # ends ~f262
 LG.stand(fe + 4, -2.6, 0.5, 0)
+B03_T = MC.turn(LG, fe + 6, -2.6, 0.5, 0, -45, 26)
+LG.stand(B03_T + 2, -2.6, 0.5, -45)
 # B05: walks to the line for the side view (B06): (-2.6, 0.5) -> (-3.0, 3.45), faces +Y, then turns to face -Y (the lens)
-fe2 = walk_arms(LG, RIG, 540, (-2.6, 0.5), (-3.0, 3.45), 98)
+fe2 = MC.turn(LG, 528, -2.6, 0.5, -45, 98, 30)
+fe2 = walk_arms(LG, RIG, 562, (-2.6, 0.5), (-3.0, 3.45), 98)
 fe2 = MC.turn(LG, fe2 + 6, -3.0, 3.45, 98, 10, 26)
 fe2 = MC.turn(LG, fe2 + 2, -3.0, 3.45, 10, -80, 26)
 LG.stand(fe2 + 2, -3.0, 3.45, -80)
@@ -89,8 +92,8 @@ MC.turn(LG, 4150, -1.55, -1.45, 15, 30, 20)
 LG.stand(FEND, -1.55, -1.45, 30)
 
 # globe rotation matching the treadmill speed (top surface moves -X under his feet): parent empty at the globe centre
-GSPIN = OB.new('GlobeSpin', None); bpy.data.collections['GLOBE'].objects.link(GSPIN); GSPIN.location = GLOBE_C
-for o in [OB['Earth'], OB['QueueRibbon'], OB['TrailWalk0']]:
+GSPIN = OB.new('GlobeSpin', None); bpy.data.collections['GLOBE'].objects.link(GSPIN); GSPIN.location = GLOBE_C; vl.update()
+for o in [OB[sc['EARTH']], OB['QueueRibbon'], OB['TrailWalk0']]:
     mw = o.matrix_world.copy(); o.parent = GSPIN; o.matrix_parent_inverse = GSPIN.matrix_world.inverted()
 w_rad_per_frame = (GROUND_V / 60.0) / GLOBE_R
 GSPIN.rotation_euler = (0, 0, 0); GSPIN.keyframe_insert('rotation_euler', frame=1)
@@ -170,12 +173,12 @@ look_at(126, TOWER + V((0, 0, 4.1))); look_at(170, TOWER + V((0, 0, 4.1))); fb(1
 look_at(200, W(200, 3.0, 0, 1.6))
 # B03: stops, points at the arch with the right hand (open space in front of him, no contact)
 ARCH_TOP = V((0, 0, 2.3))
-look_at(250, ARCH_TOP); look_at(300, ARCH_TOP); look_at(340, W(340, 3, -0.6, 1.6))
-for f in (262, 280, 330, 352):
+look_at(262, W(262, 3, 0, 1.6)); look_at(300, ARCH_TOP); look_at(326, ARCH_TOP); look_at(346, W(346, 2.5, -1.2, 1.6))
+for f in (296, 312, 344, 358):
     d = (ARCH_TOP - W(f, 0, 0, 1.45)).normalized()
-    hand('R', f, W(f, 0, -0.18, 1.42) + d * 0.52, d, V((0, 0, -1)) if f < 300 else V((0.0, 0.0, -1)), 1.0 if f < 352 else 0.0, 'out')
-rest('R', 362); CH.grip(RIG, 262, 'R', 'point'); CH.grip(RIG, 352, 'R', 'point'); CH.grip(RIG, 366, 'R', 'relaxed')
-fb(262, 'talk_A', 6); fb(300, 'focus', 8); fb(330, 'talk_O', 6)
+    hand('L', f, W(f, 0, 0.18, 1.42) + d * 0.52, d, V((0, 0, -1)), 1.0 if f < 358 else 0.0, 'out')
+rest('L', 368); CH.grip(RIG, 296, 'L', 'point'); CH.grip(RIG, 358, 'L', 'point'); CH.grip(RIG, 372, 'L', 'relaxed')
+fb(266, 'talk_A', 6); fb(300, 'focus', 8); fb(336, 'talk_O', 6)
 # B04-B05: turns his head to the queue behind (follows the whip), then walks to the line
 look_at(372, V((0, 6, 1.6))); look_at(420, V((4, 7, 1.4))); look_at(470, V((-3, 9, 1.4))); fb(372, 'wow', 6); fb(440, 'awe_smile', 10)
 look_at(520, V((-3, 6, 1.4)))
@@ -233,7 +236,7 @@ fb(1800, 'talk_A', 6); fb(1840, 'halfsmile', 8); fb(1930, 'talk_O', 6); fb(1990,
 fb(2120, 'eyeswide', 6); fb(2200, 'talk_A', 6); fb(2260, 'wow', 8)
 look_at(2330, W(2330, 3, 0, 1.6)); look_at(2380, V((-4, 3.85, 1.9))); look_at(2420, W(2420, 3, 0, 1.6))
 for f, up in ((2336, 0.0), (2350, 1.0), (2410, 1.0), (2426, 0.0)):
-    hand('L', f, W(f, 0.32, 0.42, 1.18), WD(f, (0.5, 0.8, 0.1)), V((0, 0, 1)), up, 'out')
+    hand('L', f, W(f, 0.42, 0.36, 1.30), WD(f, (0.7, 0.6, 0.15)), V((0, 0, 1)), up, 'out')
 CH.grip(RIG, 2350, 'L', 'flat'); CH.grip(RIG, 2426, 'L', 'relaxed')
 fb(2340, 'talk_E', 6); fb(2380, 'knowing', 8)
 # B19: concourse button (same staging as B09, facing -Y: the button is straight ahead)
@@ -327,9 +330,9 @@ for k, wk in enumerate(WALK):
 G = WALK[0]; lgG, rigG = G['lg'], G['rig']
 lgG.stand(2850, -6.0, TAIL_Y - 0.9, -90); lgG.stand(3164, -6.0, TAIL_Y - 0.9, -90)
 lgG.stand(3949, 0.0, 3.1, -90)
-fe = walk_arms(lgG, rigG, 4000, (0.0, 3.1), (0.0, -2.4), -90, cadence=1.8)
-lgG.stand(fe + 3, 0.0, -2.4, -90); lgG.stand(FEND, 0.0, -2.4, -90)
-G_CROSS = 4000 + round((fe - 4000) * 3.1 / 5.5)
+fe = walk_arms(lgG, rigG, 4000, (0.0, 3.1), (0.0, -1.6), -90, cadence=1.8)
+lgG.stand(fe + 3, 0.0, -1.6, -90); lgG.stand(FEND, 0.0, -1.6, -90)
+G_CROSS = 4000 + round((fe - 4000) * 3.1 / 4.7)
 arch_flash(G_CROSS, 60)
 flaps(4030, True) if False else None
 # flaps: open at B09 (1138), closed again during B12 off-screen? keep them open through B11, close at 1460, reopen at 4030
@@ -351,4 +354,7 @@ for k, wk in enumerate(WALK):
             for kk in ('blink_L', 'blink_R'):
                 for ff, v in ((f - 1, 0.0), (f + 3, 1.0), (f + 5, 1.0), (f + 10, 0.0)):
                     kb[kk].value = v; kb[kk].keyframe_insert('value', frame=ff)
+sc['STEPS_MAIN'] = sorted(LG.contacts)
+for wk in WALK: sc['STEPS_' + wk['tag']] = sorted(wk['lg'].contacts)
+sc['CROSS'] = [CROSS[k] for k in range(5)]; sc['G_CROSS'] = G_CROSS
 print('ACTING OK', 'cross', CROSS, 'G', G_CROSS, 'groundv', GROUND_V)

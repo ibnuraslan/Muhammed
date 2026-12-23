@@ -25,3 +25,23 @@
 - Film (`scripts/film.py` → `acting.py` → `camera.py`, rebuilds in ~1 min): 31 beats from the plan, one camera in
   8 PCHIP segments, joins hidden in fast pans to sky (max pan 30°/frame), counters as flap-spin text states.
 - Blocking pass rendering now (216 px wide, every 10th frame, ~5 s/frame/worker, 2 workers): ETA ≈ 21:10 UTC.
+
+## 21:30 UTC (T+1:25)
+- Blocking pass (216 px, every 10th frame) watched as contact sheets; faults found and fixed in the scripts:
+  - every rotated stanchion belt was misplaced (box() applied its location into the mesh, so rotations pivoted on the world
+    origin) → orange belts crossing the hall near the lens; fixed in set.py.
+  - globe stage rendered black: the glTF importer's own "Earth" node was re-parented instead of my root, so the planet stayed
+    8.5 km wide around the camera; the Earth material was also fully metallic → fixed (root by stored name, metallic 0).
+  - B07 fly-out skimmed past MAIN's head → camera rises above him first.
+  - B02/B03: tower pole filled half the frame, MAIN on the edge; B03 seen from behind with the point reading as a fist →
+    re-staged: MAIN turns to present and points at the arch with his left hand, camera in front.
+  - B04 tower beat was a near-empty wall frame → closer, the 5,000,000,000+ panel now reads.
+  - concourse dolly passed through a gate queue → camera kept outside the queues (x ≥ CX+5).
+  - roadside trees were primitive cones → CC-BY oak (Sketchfab, massive-graphisme) + crop-field patches; coplanar fields
+    rendered black → each field on its own height.
+  - globe clutter: fewer trail rings, smaller badges, the plane leaves before the close push (it filled the lens at f3841).
+  - final shot: closer, MAIN and the arch both in frame.
+- Spot checks at 540 px OK (hook tower + full DA KRAS FILMS plaque, point at the arch, fly-back fields, last passenger).
+- Captions (64 chunks, fixed style, script-timed) and the SFX library (21 CC0 Freesound clips) are ready.
+- **Full preview render started 21:30**: 540×960, odd frames (30 fps), 8 spp + OIDN, 2 workers × 2 threads.
+  Measured ~16 s/frame per process at 4 threads (interiors), ~4 s on the fly-back → ETA ≈ 03:30–04:30 UTC.

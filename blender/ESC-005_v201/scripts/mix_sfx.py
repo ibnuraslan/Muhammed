@@ -1,20 +1,25 @@
-"""SFX for every visible action (LESSONS Dec 16), CC0 Freesound clips, mixed under the client's VO.
-python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav     (cue frames are film frames at 60 fps)"""
-import sys, subprocess, numpy as np, wave
-SR = 48000
-SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+"""ESC-005 SFX mix: one clean synced SFX per VISIBLE action (client rules: visible source only, no decorative sounds),
+CC0 Freesound clips under the VO. Until the VO lands, VO = silence (or a guide track if given).
+python3 mix_sfx.py SFX_DIR CUES.json OUT.wav [VO.mp3]       (cue frames are film frames at 60 fps; CUES.json from dump_cues.py)"""
+import sys, json, subprocess, numpy as np, wave
+SR = 48000; FPS = 60; FEND = 4270
+SFX, CJ, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+VO = sys.argv[4] if len(sys.argv) > 4 else None
+cj = json.load(open(CJ))
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
-vo = dec(VO)
-N = len(vo) + SR
+N = int((FEND / FPS + 1.0) * SR)
 mix = np.zeros((N, 2))
-mix[:len(vo)] += vo
-def fade(x, fi=0.004, fo=0.05):
+if VO:
+    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
+def fade(x, fi=0.004, fo=0.06):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
-    a[:i] = np.linspace(0, 1, i) if i else 1; a[n - o:] = np.linspace(1, 0, o) if o else 1; return x * a[:, None]
+    if i: a[:i] = np.linspace(0, 1, i)
+    if o: a[n - o:] = np.linspace(1, 0, o)
+    return x * a[:, None]
 CLIP = {}
 def clip(name, start=0.0, dur=None):
     k = (name, start, dur)
@@ -23,43 +28,57 @@ def clip(name, start=0.0, dur=None):
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     x = clip(name, start, dur) * 10 ** (db / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
-    i = int((frame - 1) / 60 * SR)
-    j = min(N, i + len(x)); mix[i:j] += x[:j - i]
-C = []
-W = lambda *fs: [(f, 'whoosh', -19) for f in fs]
-# S1 hook: drone dive, the logo truck roars past, cars, the mug trembles
-C += W(2, 108) + [(18, 'truckpass', -15, 2.0, 5.0), (40, 'carpass', -22, 3.0, 2.5), (70, 'carpass', -23, 3.0, 2.5), (86, 'mug', -24)]
-# S2 offer: survey dashes, the cheque slides, counter ticks, pickup
-C += W(122, 176, 232, 262) + [(182, 'paper_slide', -15), (276, 'paper_slide', -20)] + [(f, 'tick', -33) for f in range(262, 301, 6)]
-# S3 refusal: no-palm swish, the tear, pieces flutter
-C += W(343, 395, 430, 470, 510) + [(432, 'cloth', -24, 2.0, 0.6), (480, 'paper_tear', -11, 0.0, 1.2), (498, 'paper_tear', -13, 2.0, 1.0), (515, 'paper_flutter', -24, 0.0, 1.0)]
-# S4 construction: loader pushes dirt, excavator, roller laying the road
-C += W(560, 600, 640, 690, 745) + [(521, 'loader', -17, 0.0, 2.6), (545, 'dirt', -17, 0.0, 1.0), (620, 'hydraulic', -21, 0.0, 1.5), (690, 'roller', -19, 0.0, 2.0)]
-# S5 the empty road, the walk to the pipe
-C += W(789, 830) + [(790, 'wind', -26, 0.0, 2.0), (880, 'steps_gravel', -20, 4.0, 1.0)]
-# S6 the pipe: palm on the rim, steps inside, out into the yard
-C += W(937, 965, 1010, 1101, 1158) + [(975, 'pat', -18), (1012, 'steps_concrete', -20, 2.0, 1.5), (1103, 'steps_concrete', -21, 6.0, 0.9), (1172, 'cloth', -24, 4.0, 0.6)]
-# S7 pats the rail, thumbs-up
-C += W(1260, 1315) + [(1230, 'pat', -18), (1270, 'pat', -19), (1297, 'pat', -16), (1318, 'cloth', -24, 6.0, 0.5)]
-# S8 traffic starts; S9 wheels at the parapet
-C += W(1371, 1381, 1438, 1485, 1520) + [(1395, 'carpass', -18, 3.0, 2.5), (1415, 'carpass', -19, 3.0, 2.5), (1432, 'carpass', -20, 3.0, 2.5),
-      (1488, 'carpass', -15, 3.0, 2.5), (1500, 'truckpass', -17, 4.0, 3.0), (1560, 'carpass', -24, 3.0, 2.5)]
-# S10 kitchen: the truck outside, dishes rattle, the frame falls
-C += W(1647, 1690, 1736, 1790, 1847) + [(1680, 'truckpass', -11, 1.0, 6.0), (1738, 'dishes', -12, 0.0, 2.2), (1806, 'pat', -24), (1838, 'frame_fall', -10)]
-# S11 picks up the frame, hands on head; S12 box, carry
-C += W(1890, 1940, 1990, 2070, 2099) + [(1900, 'cloth', -23, 8.0, 0.6), (1906, 'pat', -25), (2003, 'cloth', -24, 10.0, 0.5), (2078, 'box', -19, 2.0, 1.5), (2102, 'steps_gravel', -22, 8.0, 1.0)]
-# S13 car: engine start, crane over the traffic; S14 drive away, ghost cheque
-C += W(2163, 2200, 2262, 2334, 2367, 2441, 2492) + [(2205, 'car_start', -17), (2370, 'car_drive', -18), (2423, 'shimmer', -15), (2462, 'shimmer', -18), (2480, 'shimmer', -20), (2505, 'truckpass', -22, 2.0, 3.0)]
-for c in C: cue(*c)
-bed = norm(dec(f'{SFX}/traffic_bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-env = np.zeros(N)
-for (fa, fb, db) in ((1, 121, -24), (1381, 1646, -26), (1647, 1889, -36), (2163, 2543, -27)):
-    i0 = int((fa - 1) / 60 * SR); i1 = min(N, int((fb - 1) / 60 * SR)); r_ = int(0.25 * SR)
-    seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = np.maximum(env[i0:i1], seg)
-mix += bed * env[:, None]
+    i = int((frame - 1) / FPS * SR); j = min(N, i + len(x))
+    if 0 <= i < N: mix[i:j] += x[:j - i]
+STEP = [(3.59, 0.42), (4.97, 0.42), (8.74, 0.42)]
+def steps(frames, db, ranges):
+    for n, f in enumerate(frames):
+        if any(a <= f <= b for a, b in ranges):
+            s, d = STEP[n % 3]; cue(f, 'steps_tile', db + (n % 2) * -1.5, s, d)
+# MAIN's footsteps (hall, concourse, globe: his feet are on screen in those ranges), walkers' footsteps lower
+steps(cj['STEPS_MAIN'], -21, [(1, 948), (1070, 2429), (3165, 3948), (3949, 4270)])
+for t in 'GSOBR':
+    steps(cj['STEPS_' + t], -29, [(1100, 1700), (2430, 2724), (3949, 4270)])
+# camera whips / fly-throughs (each on a visible fast move)
+for f in (361, 846, 940, 1062, 1070, 2420, 2430, 2716, 2725, 2850, 2858, 3160, 3166, 3944, 3950):
+    cue(f, 'whoosh' if f % 2 else 'whoosh2', -20)
+# the jet climbing past the window (hook)
+cue(1, 'jet', -21, 2.0, 7.0)
+# counter tower flap spins (visible) + landings, odometer, tail board
+for a, b in ((118, 132), (400, 452), (1452, 1640), (950, 1040), (3010, 3030), (4206, 4212)):
+    for f in range(a, b + 1, 6): cue(f, 'flap', -27, 0.40, 0.25)
+for f in (132, 452, 1640, 1040, 3030): cue(f, 'clunk2', -22)
+# arch: power-on hum at the tilt-up, a beep for every passenger crossing, the green pass ding for the last passenger
+cue(300, 'hum', -26, 0.0, 1.6)
+for f in cj['CROSS']: cue(f, 'beep', -20)
+cue(cj['G_CROSS'], 'ding', -17)
+# button presses, flap barriers
+for f in (1132, 2458): cue(f, 'button', -16)
+for f in (1138, 1460, 4028): cue(f, 'turnstile', -22, 1.9, 0.9)
+# pictogram stands lock up as they rise
+for f in (1800, 1930, 2060, 2110, 2160, 2200): cue(f + 12, 'clunk', -22)
+# 100 gates rise: hydraulic + cascading clunks getting quieter into the distance
+cue(2465, 'hydraulic', -19, 0.3, 2.4)
+for k in range(0, 100, 6):
+    f = 2465 + int(105 * (k / 99.0) ** 0.6) + 12; cue(f, 'clunk2', -20 - k * 0.18)
+# crowd shuffle on the reveal of the queue; cloth on MAIN's big gestures
+cue(400, 'shuffle', -27, 1.1, 2.4); cue(2600, 'shuffle', -29, 3.0, 2.0)
+for f in (262, 700, 1100, 1700, 2350, 2440, 3080, 4186): cue(f, 'cloth', -26)
+# globe tokens pass the lens
+cue(3360, 'bike', -22, 4.1, 1.6); cue(3500, 'water', -20); cue(3530, 'water', -22, 0.3); cue(3640, 'jetpass', -19, 0.6, 2.4); cue(3730, 'jetpass', -21, 0.6, 2.4)
+# beds: terminal ambience in the halls, wind outside (both are what the frame shows)
+def bed(name, ranges, db):
+    b = norm(dec(f'{SFX}/{name}.mp3')); reps = int(np.ceil(N / len(b))) + 1; b = np.tile(b, (reps, 1))[:N]
+    env = np.zeros(N)
+    for fa, fb in ranges:
+        i0 = int((fa - 1) / FPS * SR); i1 = min(N, int((fb - 1) / FPS * SR)); r_ = int(0.2 * SR)
+        seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_)
+        env[i0:i1] = np.maximum(env[i0:i1], seg)
+    return b * env[:, None]
+mix += bed('terminal', [(1, 940), (1070, 2724), (3949, 4270)], -30)
+mix += bed('wind', [(2725, 3164)], -27)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:len(vo) + SR // 2]
+if pk > 0.95: mix *= 0.95 / pk
 with wave.open(OUT, 'wb') as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
-print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+print('MIX', OUT, round(N / SR, 2), 's peak', round(pk, 3))

@@ -66,9 +66,9 @@ for i, (x, y) in enumerate([(-9, -5), (0, -5), (9, -5), (-9, 4), (0, 4), (9, 4),
     l = OB.new('HallArea', bpy.data.lights.new(f'HallArea{i}', 'AREA')); C_FX.objects.link(l)
     l.location = (x, y, 11.6); l.data.energy = 1800; l.data.size = 5.5; l.data.color = srgb('#F4FBFF')
     drive(l.data, 'energy', '1800*(1-globe)')
-for i, (x, y) in enumerate([(CX - 8, 2), (CX + 6, 2), (CX - 8, -12), (CX + 6, -12), (CX - 1, -30)]):
+for i, (x, y) in enumerate([(CX - 8, 6), (CX + 6, 6), (CX - 8, -6), (CX + 6, -6), (CX - 8, -18), (CX + 6, -18), (CX - 1, -32), (CX - 1, -50), (CX - 1, -75)]):
     l = OB.new('ConcArea', bpy.data.lights.new(f'ConcArea{i}', 'AREA')); C_FX.objects.link(l)
-    l.location = (x, y, 8.7); l.data.energy = 1500; l.data.size = 5.0
+    l.location = (x, y, 8.7); l.data.energy = 2600; l.data.size = 6.0
 gk = OB.new('GlobeKey', bpy.data.lights.new('GlobeKey', 'AREA')); C_FX.objects.link(gk)
 gk.location = GLOBE_C + Vector((10, 14, 12)); gk.data.size = 12; gk.data.energy = 9000
 d_ = (GLOBE_C - gk.location); gk.rotation_euler = d_.to_track_quat('-Z', 'Y').to_euler()
@@ -220,8 +220,8 @@ def orbit(o, f0, f1, r, tilt_deg, laps, lon0=0.0, face_rot=0.0, hdg_fix=(0, 0, 0
     set_interp(o, 'LINEAR')
 orbit(BIKE, 3313, 3960, GLOBE_R + 0.55, 35, 3.2, 0.3, hdg_fix=(0, 0, 0))
 orbit(BOAT, 3457, 3960, GLOBE_R + 0.45, -20, 2.6, 2.0, hdg_fix=(0, 0, math.radians(90)))
-orbit(PLANE, 3613, 3960, GLOBE_R + 1.6, 60, 4.0, 4.0, hdg_fix=(0, 0, math.radians(90)))
-for o, rng in ((BIKE, [(3313, 3960)]), (BOAT, [(3457, 3960)]), (PLANE, [(3613, 3960)])):
+orbit(PLANE, 3613, 3870, GLOBE_R + 1.4, 60, 3.0, 4.0, hdg_fix=(0, 0, math.radians(90)))
+for o, rng in ((BIKE, [(3313, 3960)]), (BOAT, [(3457, 3960)]), (PLANE, [(3613, 3870)])):
     for ob in [o] + list(o.children_recursive): show_ranges(ob, rng, FEND)
 def ring_trail(name, r, tilt_deg, hexc, f0, f1, n_rings=1, spread=0.0):
     out = []
@@ -239,17 +239,17 @@ def ring_trail(name, r, tilt_deg, hexc, f0, f1, n_rings=1, spread=0.0):
         cu.bevel_factor_end = 1.0; cu.keyframe_insert('bevel_factor_end', frame=fb)
         show_ranges(o, [(fa, 3960)], FEND); out.append(o)
     return out
-ring_trail('TrailBike', GLOBE_R + 0.5, 35, '#22D3EE', 3313, 3450, 4, 4)
-ring_trail('TrailBoat', GLOBE_R + 0.42, -20, '#FFFFFF', 3457, 3600, 10, 3)
-ring_trail('TrailPlane', GLOBE_R + 1.55, 60, '#FFD21F', 3613, 3780, 24, 6)
+ring_trail('TrailBike', GLOBE_R + 0.5, 35, '#22D3EE', 3313, 3450, 3, 5)
+ring_trail('TrailBoat', GLOBE_R + 0.42, -20, '#FFFFFF', 3457, 3600, 5, 5)
+ring_trail('TrailPlane', GLOBE_R + 1.35, 60, '#FFD21F', 3613, 3780, 12, 9)
 # footprint loop (B24): a dotted white trail around the globe's equator band, grows as MAIN walks
 ring_trail('TrailWalk', GLOBE_R + 0.02, 90, '#FFFFFF', 3180, 3900, 1)
 
 # badges near the globe (face the camera; set in camera.py with Track To)
 BADGES = []
-for txt, f0, off in (('2,500,000 KM', 960, (0, -3.0, GLOBE_R + 3.3)), ('1x', 3190, (-6.5, 0, 3.5)), ('SEVERAL', 3330, (6.8, 0, 2.6)),
-                     ('10+', 3480, (-6.2, 0, -3.2)), ('100s', 3640, (6.2, 0, -3.4))):
-    o = text_obj('Badge_' + txt, txt, 1.05 if txt != '2,500,000 KM' else 0.9, M_TXT_Y, bpy.data.collections['GLOBE'], 0.05)
+for txt, f0, off in (('2,500,000 KM', 960, (0, 0, GLOBE_R + 2.4)), ('1x', 3190, (-7.6, -2, 4.0)), ('SEVERAL', 3330, (8.2, 0, 3.4)),
+                     ('10+', 3480, (-7.6, 2, -2.0)), ('100s', 3640, (7.8, 2, -2.6))):
+    o = text_obj('Badge_' + txt, txt, 0.75 if txt != '2,500,000 KM' else 0.6, M_TXT_Y, bpy.data.collections['GLOBE'], 0.05)
     o.location = GLOBE_C + Vector(off)
     end = 1069 if txt == '2,500,000 KM' else 3948
     show_ranges(o, [(f0, end)], FEND); BADGES.append(o)
@@ -259,7 +259,7 @@ BADGES = [b for b in BADGES if b.name in OB and not b.name.startswith('Badge_2,5
 seq = spin(950, 1040, '2,500,000 KM', 3, '0,000,000 KM', 9)
 for i, (f0, t) in enumerate(seq):
     f1 = seq[i + 1][0] - 1 if i + 1 < len(seq) else 1069
-    o = text_obj(f'Odo_{i}', t, 0.9, M_TXT_Y, bpy.data.collections['GLOBE'], 0.05); o.location = GLOBE_C + V_((0, -3.0, GLOBE_R + 3.3))
+    o = text_obj(f'Odo_{i}', t, 0.6, M_TXT_Y, bpy.data.collections['GLOBE'], 0.04); o.location = GLOBE_C + V_((0, 0, GLOBE_R + 2.4))
     show_ranges(o, [(f0, f1)], FEND); BADGES.append(o)
 
 # tail board (B23): '~1.5 YEARS' flips in

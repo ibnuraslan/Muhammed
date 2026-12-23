@@ -95,6 +95,7 @@ class LegIK:
         self.hips = rig.pose.bones[P + 'Hips']
         self.keys_root = []
         self.z = 0.0
+        self.contacts = []
 
     def foot_world(self, s, x, y, yaw, lift=0.0, pitch=0.0, fwd=0.0):
         """ankle target for foot s when the body stands at (x, y, yaw); fwd = foot offset along the facing."""
@@ -169,6 +170,7 @@ class LegIK:
                 base = p0 + dirv * dpos
                 p, q = self.foot_world(s, base.x, base.y, yaw)
                 self.key_foot(s, fl, p, q)
+                if j > 0: self.contacts.append(fl)
                 if j + 1 < len(pl):
                     fn, dn = pl[j + 1]
                     lift_f = fl + max(2, round((fn - fl) * 0.08))       # stays planted (toe-off) until here
@@ -266,7 +268,7 @@ def treadmill(LG, f0, f1, x, y, yaw, stride=0.56, cadence=1.8):
             fo = round(fl + stance)
             pf, qf = LG.foot_world(s, x, y, yaw, fwd=stride / 2)
             pb, qb = LG.foot_world(s, x, y, yaw, fwd=-stride / 2)
-            LG.key_foot(s, fl, pf, qf); _interp_at(LG.T[s]['tgt'], fl, 'LINEAR')
+            LG.key_foot(s, fl, pf, qf); _interp_at(LG.T[s]['tgt'], fl, 'LINEAR'); LG.contacts.append(fl)
             LG.key_foot(s, fo, pb, qb)
             fm = round(fo + (2 * T - stance) * 0.45)
             pm, qm = LG.foot_world(s, x, y, yaw, lift=0.08, fwd=0.0, pitch=-6)

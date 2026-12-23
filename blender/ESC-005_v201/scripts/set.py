@@ -24,7 +24,7 @@ sc['GLOBE_C'] = list(GLOBE_C); sc['GLOBE_R'] = GLOBE_R
 
 def box(name, size, loc, mat, c, bev=0.01, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
-    o = bpy.context.object; o.name = name; o.scale = size; bpy.ops.object.transform_apply(scale=True)
+    o = bpy.context.object; o.name = name; o.scale = size; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     o.data.materials.append(mat); link_to(o, c)
     if bev: bevel_all(o, bev, 3)
     return o
@@ -358,20 +358,33 @@ box('Verge', (2.0, 6000, 0.035), (-6, 3080, 0.0), mat_basic('Verge', '#D8D2C2', 
 for k in range(300):
     box('RoadDash', (0.18, 3.0, 0.005), (-3.0, 90 + k * 20, 0.02), M_LED_W if False else mat_basic('Paint', '#FFFFFF', 0.5), C_OUT, 0)
 # rows of trees along the road (simple stylised cones on trunks, instanced), far fields
-M_TREE = mat_basic('TreeGreen', '#2F8F3A', 0.7); M_TRUNK = mat_basic('Trunk', '#7A5230', 0.7)
-bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=1.6, depth=4.2, location=(0, 0, 3.4)); tc_ = bpy.context.object
-bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.22, depth=1.4, location=(0, 0, 0.7)); tt = bpy.context.object
-tc_.data.materials.append(M_TREE); tt.data.materials.append(M_TRUNK)
-bpy.ops.object.select_all(action='DESELECT'); tc_.select_set(True); tt.select_set(True); bpy.context.view_layer.objects.active = tc_
-bpy.ops.object.join(); TREE = bpy.context.object; TREE.name = 'TreeProto'
-d = TREE.modifiers.new('S', 'SUBSURF'); d.levels = 1; d.render_levels = 1
+# trees: CC-BY oak (Sketchfab, massive-graphisme), instanced along the road; crop-field patches so the land never reads empty
+GLB2 = os.path.join(AS, 'glb2')
+tr_root, tr_m = import_glb(f'{GLB2}/oak.glb', C_OUT, 'OakImp', target_size=9.0, axis='z', ground=True)
+TREE = bake_root(tr_root, C_OUT, 'TreeProto'); TREE.location = (0, 0, 0)
+bpy.context.view_layer.update()
+mn_z = min((TREE.matrix_world @ Vector(c)).z for c in TREE.bound_box); TREE.location.z = -mn_z
+for sl in TREE.material_slots:
+    pz = sl.material.node_tree.nodes.get('Principled BSDF') if sl.material else None
+    if pz and 'bark' not in sl.material.name:
+        hs = sl.material.node_tree.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 1.35; hs.inputs['Value'].default_value = 1.15
+        lk = pz.inputs['Base Color'].links
+        if lk: sl.material.node_tree.links.new(lk[0].from_socket, hs.inputs['Color']); sl.material.node_tree.links.new(hs.outputs['Color'], pz.inputs['Base Color'])
 CT = bpy.data.collections.new('TREE_LIB'); C_LIB.children.link(CT); link_to(TREE, CT)
 tpts = []
-for k in range(500):
-    y = 120 + k * 4.4 + rnd.uniform(-1, 1)
-    for side in (-1, 1):
-        if rnd.random() < 0.75: tpts.append((Vector((-6 + side * rnd.uniform(9, 30), y, 0)), rnd.uniform(0, 6)))
-instancer('Trees', tpts, CT, 1, C_OUT, 3)
+for k in range(1400):
+    y = 60 + k * 1.6 + rnd.uniform(-0.7, 0.7)
+    side = 1 if k % 2 else -1
+    if rnd.random() < 0.8: tpts.append((Vector((-6 + side * rnd.uniform(7.5, 26), y, 0)), rnd.uniform(0, 6)))
+for k in range(900):
+    tpts.append((Vector((rnd.uniform(-900, 900), rnd.uniform(80, 2600), 0)), rnd.uniform(0, 6)))
+PAL = ['#78C043', '#A6D35A', '#D8C35A', '#5FA845', '#8FCB4F', '#C9D86A']
+for k in range(140):
+    w_ = rnd.uniform(40, 160); h_ = rnd.uniform(60, 220); x_ = rnd.choice([-1, 1]) * rnd.uniform(20 + w_ / 2, 700); y_ = rnd.uniform(80, 2600)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x_, y_, 0.01 + 0.004 * k)); fp_ = bpy.context.object; fp_.name = f'Field{k}'
+    fp_.scale = (w_, h_, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    fp_.data.materials.append(mat_basic(f'Field{k % len(PAL)}', PAL[k % len(PAL)], 0.8)); link_to(fp_, C_OUT)
+TR = instancer('Trees', tpts, CT, 1, C_OUT, 3)
 # airliner (climbing past the window in the hook; parked at the apron later) — two copies
 for nm in ('JetClimb', 'JetPark'):
     jr, jm = import_glb(f'{GLB}/airliner.glb', C_OUT, nm, target_size=36.0, axis='max', ground=True)
@@ -379,7 +392,13 @@ for nm in ('JetClimb', 'JetPark'):
         for s in m.material_slots:
             if s.material:
                 p = s.material.node_tree.nodes.get('Principled BSDF')
-                if p: p.inputs['Roughness'].default_value = 0.3
+                if p:
+                    p.inputs['Roughness'].default_value = 0.3
+                    if p.inputs['Base Color'].default_value[0] > 0.5:
+                        p.inputs['Base Color'].default_value = (0.92, 0.94, 0.96, 1); p.inputs['Coat Weight'].default_value = 0.5
+                        p.inputs['Emission Color'].default_value = (1, 1, 1, 1); p.inputs['Emission Strength'].default_value = 0.35
+                    else:
+                        p.inputs['Base Color'].default_value = (*srgb('#1A4FA0'), 1)
 bpy.data.objects['JetClimb'].location = (-70, 10, 30)
 bpy.data.objects['JetPark'].location = (-48, 70, 0); bpy.data.objects['JetPark'].rotation_euler = (0, 0, math.radians(30))
 
@@ -396,7 +415,9 @@ for m in gm:
     for s in m.material_slots:
         if s.material:
             p = s.material.node_tree.nodes.get('Principled BSDF')
-            if p: p.inputs['Roughness'].default_value = 0.45; p.inputs['Coat Weight'].default_value = 0.4
+            if p:
+                p.inputs['Roughness'].default_value = 0.5; p.inputs['Coat Weight'].default_value = 0.3; p.inputs['Metallic'].default_value = 0.0
+                p.inputs['Emission Strength'].default_value = 0.25
 sc['EARTH'] = gr.name
 # a thin atmosphere rim
 bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=GLOBE_R * 1.025, location=GLOBE_C)
@@ -418,7 +439,9 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(CX - 3, -GL / 2 + 10, 0)); cf
 cf.scale = (34, GL, 1); bpy.ops.object.transform_apply(scale=True); cf.data.materials.append(M_FLOOR); link_to(cf, C_CONC)
 box('ConcCeil', (34, GL, 0.3), (CX - 3, -GL / 2 + 10, 9.15), M_WHITE, C_CONC, 0)
 box('ConcWallE', (0.4, GL, 9.3), (CX + 14.2, -GL / 2 + 10, 4.6), M_PLASTER, C_CONC, 0)
-box('ConcBandE', (0.1, GL, 0.6), (CX + 13.95, -GL / 2 + 10, 2.6), M_TEAL, C_CONC, 0)
+box('ConcBandE', (0.1, GL, 1.2), (CX + 13.95, -GL / 2 + 10, 2.6), M_TEAL, C_CONC, 0)
+box('ConcBandW', (0.1, GL, 1.2), (CX - 19.95, -GL / 2 + 10, 2.6), M_TEAL, C_CONC, 0)
+box('ConcRunner', (2.2, GL, 0.006), (CX - 3.0, -GL / 2 + 10, 0.003), M_TEAL, C_CONC, 0)
 box('ConcWallW', (0.4, GL, 9.3), (CX - 20.2, -GL / 2 + 10, 4.6), M_PLASTER, C_CONC, 0)
 box('ConcWallN', (34.8, 0.4, 9.3), (CX - 3, 10.2, 4.6), M_PLASTER, C_CONC, 0)
 for j in range(int(GL / 6)):
