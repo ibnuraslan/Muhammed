@@ -272,9 +272,9 @@ for i in range(-60, 61):
     box(f'Sleeper{i}', 0.25, 2.6, 0.14, M_SLEEPER, (x2 + i * 0.7, -5.2, -0.86), C2, 0.01)
 for yy in (-5.92, -4.48):
     box(f'Rail{yy}', 120, 0.07, 0.14, M_RAIL, (x2, yy, -0.72), C2, 0.005)
-loco = inst(LOCO, (x2 - 6, -5.2, -0.79), 0, 1.0, C2, 'Loco'); d = dims(loco)
+loco = inst(LOCO, (x2 - 15, -5.2, -0.79), 0, 1.0, C2, 'Loco'); d = dims(loco)
 s = 17.0 / max(d.x, d.y); loco.scale = (s, s, s); bpy.context.view_layer.update()
-if loco.dimensions.y > loco.dimensions.x: loco.rotation_euler = (0, 0, math.radians(90)); bpy.context.view_layer.update()
+loco.rotation_euler = (0, 0, math.radians(270 if loco.dimensions.y > loco.dimensions.x else 180)); bpy.context.view_layer.update()
 zmin = min((loco.matrix_world @ V(c)).z for c in loco.bound_box); loco.location.z += (-0.72 + 0.07) - zmin
 sc['LOCO'] = list(loco.location)
 # station building behind the platform
@@ -287,7 +287,7 @@ CAP = glb('cap', 0.27, coll_=C_LIB); BED = glb('bed', 2.05, coll_=C_LIB); INK = 
 BOOK2 = glb('books', 0.32, coll_=C_LIB); WIN = glb('window', 1.6, coll_=C_LIB); DLAMP = glb('desklamp', 0.48, axis='z', coll_=C_LIB)
 TENT = glb('tent', 4.2, coll_=C_LIB); FLAGP = glb('flagpole', 7.0, axis='z', coll_=C_LIB); ROPE = glb('rope', 0.55, coll_=C_LIB)
 IRONF = glb('fence', 2.4, coll_=C_LIB); TED = glb('teddy', 0.62, coll_=C_LIB)
-SALE_CRATE = join_copies(CRATEPH, 'SaleCrate', C2); _d = dims(SALE_CRATE); _s = 0.62 / max(_d.x, _d.y); SALE_CRATE.scale = (_s,) * 3; bpy.context.view_layer.update(); SALE_CRATE.location = (x2 + 0.9, -1.2, 0); SALE_CRATE.rotation_euler = (0, 0, math.radians(12)); bpy.context.view_layer.update(); SALE_CRATE.location.z -= min((SALE_CRATE.matrix_world @ V(c)).z for c in SALE_CRATE.bound_box)        # the cub sits on it in B4/B5
+SALE_CRATE = join_copies(CRATEPH, 'SaleCrate', C2); _d = dims(SALE_CRATE); _s = 0.62 / max(_d.x, _d.y); SALE_CRATE.scale = (_s,) * 3; bpy.context.view_layer.update(); SALE_CRATE.location = (x2 + 0.9, -1.2, 0); SALE_CRATE.rotation_euler = (0, 0, math.radians(192)); bpy.context.view_layer.update(); SALE_CRATE.location.z -= min((SALE_CRATE.matrix_world @ V(c)).z for c in SALE_CRATE.bound_box)        # the cub sits on it in B4/B5
 bpy.context.view_layer.update(); sc['SALE_CRATE'] = list(SALE_CRATE.location) + [SALE_CRATE.dimensions.z]
 for i, (dx, dy, o, rz) in enumerate(((3.2, 1.6, CR, 30), (3.9, 1.9, CR2, 5), (3.5, 2.5, CR, -20), (-3.5, 1.8, SU, 80), (-3.0, 2.2, SU2, 10),
                                       (-4.2, 1.4, BRL, 0), (6.5, 1.0, CR, 45), (-7.5, 2.0, CR2, 0), (8.6, 2.2, SU, 20), (-1.8, 2.4, SU2, -35))):
@@ -425,7 +425,7 @@ sc['BED'] = list(bed.location) + list(bed.dimensions)
 b6 = inst(BOOK2, (x6 + 1.5, 1.7, 0.0), 30, 1.0, C6, 'Books6')
 inst(CHAIR, (x6 + 1.6, 0.9, 0), 200, 1.0, C6, 'Chair6')
 # crayon drawing of a black bear pinned on the east wall (made in film.py as an image), placeholder plane
-draw = plane('BearDrawing', 0.42, 0.30, M_PAPER, (x6 + RW / 2 - 0.01, 0.4, 1.55), rot=(90, 0, -90), c=C6)
+draw = plane('BearDrawing', 0.84, 0.60, M_PAPER, (x6 + RW / 2 - 0.01, 0.35, 1.3), rot=(90, 0, -90), c=C6)
 # outside the window: lawn + trees
 plane('Garden6', 120, 80, M_GRASS, (x6, 40, -0.4), c=C6, uv=1.0)
 for o in scatter(FIR + PINEPH + SHRUB, C6, x6, 30, 24, 8, 40, 0.8, 1.3, None, 61, zfix=-0.4, arc=(0.3, math.pi - 0.3)): pass

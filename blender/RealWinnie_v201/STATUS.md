@@ -31,3 +31,15 @@
 - Captions (48 chunks, fixed style) and the SFX mix (59 CC0 cues on visible actions + forest/dock/park beds) are ready. CREDITS.md written.
 - **Preview render started 13:33**: 540×960, odd frames (30 fps), 4 spp + OIDN, only the current set loaded (memory), 2 workers × 2 threads.
   Measured 11–15 s/frame per worker (forest heaviest) → ~6.5 s/frame overall; 1380 frames → **ETA ≈ 16:15 UTC**.
+
+## 14:40 UTC (T+2:10)
+- Preview pass 1 at ~60 %: worker A f1–559 (11–16 s/frame, forest heaviest), worker B f1150–2059 (6–10 s/frame). ETA for the full pass ≈ 15:45 UTC.
+- Watched every rendered frame so far on contact pages. Faults found and already fixed in the scripts (to be re-rendered and spliced):
+  - f13–17 camera sweeps past the hunter's left hand (fills frame) → camera rises over his shoulder; f21–27 snow clumps read as grey rocks → removed.
+  - f177–187 camera pushes through the mother bear's body → push lifted over her.
+  - f241–309 hunter's close-up has no change (quick rig, no face keys) → head/neck acting keys; f311–349 empty "carry" arms → hands on knees.
+  - f401–414 first steam wipe not visible (hard cut to the platform) → to be checked; second wipe held blank too long (f1144–1161) → shortened.
+  - f415–453 readable "42" on the locomotive tender → locomotive turned and moved so the tender is far away.
+  - f533–559 his hand never reaches the $20 note (out of reach) → he moves to the crate and crouches to pay; faint stencil letters on the crate turned away.
+  - f1195–1203 Winnie walks through him at the gate and the camera passes through a gate pillar → new path and an outside three-quarter framing.
+  - f1483–1619 ride opening nearly static → stronger arc; f1847–1965 bedroom on an empty wall → bigger drawing, over-the-shoulder framing.

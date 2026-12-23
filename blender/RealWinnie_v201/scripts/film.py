@@ -353,7 +353,7 @@ STANDH = OP(upperarmL=(4, 0, -3), upperarmR=(4, 0, 3), forearmL=(12, 0, 0), fore
 CARRY = OP(upperarmR=(36, -6, -10), forearmR=(88, 0, 0), upperarmL=(36, 6, 10), forearmL=(88, 0, 0), head=(14, 0, 0), chest=(2, 0, 0), spine1=(-4, 0, 0))
 KNEELH = OP(thighL=(85, 0, 0), shinL=(-95, 0, 0), thighR=(20, 0, 0), shinR=(-120, 0, 0), footR=(40, 0, 0),
             spine1=(12, 0, 0), chest=(6, 0, 0), head=(14, 0, 0), upperarmL=(20, 0, -6), forearmL=(40, 0, 0), upperarmR=(20, 0, 6), forearmR=(40, 0, 0))
-KNEELC = dict(KNEELH); KNEELC.update(CARRY); KNEELC.update({k: KNEELH[k] for k in ('thighL', 'shinL', 'thighR', 'shinR', 'footR')})
+KNEELC = dict(KNEELH)
 HIPZ = HUNT.data.bones['hips'].head_local.z
 opose(HUNT, 1, RIFLE_UP, root=(H1, 180)); opose(HUNT, 8, RIFLE_UP); opose(HUNT, 11, RIFLE_KICK); opose(HUNT, 22, RIFLE_UP)
 opose(HUNT, 60, RIFLE_UP); opose(HUNT, 110, RIFLE_LOW); opose(HUNT, 240, RIFLE_LOW)
@@ -372,6 +372,12 @@ for fc in iter_fcurves(HUNT.animation_data.action):
     if fc.data_path in ('location', 'rotation_euler'):
         for k in fc.keyframe_points:
             if 330 <= k.co.x < 414: k.interpolation = 'LINEAR'
+# head acting on the guilty close-up (no face keys on this rig): looks down at the cub, a slow shake, a sigh, eyes up
+_hb = HUNT.pose.bones['head']; _nb = HUNT.pose.bones['neck']
+for f, hv, nv in ((241, (14, 0, 0), (0, 0, 0)), (256, (26, 6, -4), (6, 0, 0)), (269, (30, -8, 6), (8, 0, 0)), (282, (24, 10, -4), (6, 0, 0)),
+                  (296, (32, -6, 3), (10, 0, 0)), (312, (12, 4, 0), (2, 0, 0)), (330, (16, 0, 0), (0, 0, 0))):
+    _hb.rotation_euler = [r(a) for a in hv]; _hb.keyframe_insert('rotation_euler', frame=f)
+    _nb.rotation_euler = [r(a) for a in nv]; _nb.keyframe_insert('rotation_euler', frame=f)
 RIFLE = relink(OB['rifle'], C_CH); RIFLE.parent = None
 setf(1); upd()
 rd = RIFLE.dimensions; RIFLE.scale = (1.1 / max(rd),) * 3 if max(rd) > 0 else (1, 1, 1)
@@ -419,7 +425,7 @@ for i in range(9):
     show_tree(objs, [(9, 94)]); crows.append(ctrl)
 # snow clump falling off a branch above the hunter (f10-60): a few soft white chunks
 M_SNOWC = mat_basic('SnowClump', '#F4F8FF', 0.6)
-for i in range(7):
+for i in range(0):
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.05 + 0.03 * rnd.random())
     for v in bm.verts: v.co += v.normal * rnd.uniform(-0.012, 0.012)
     me = bpy.data.meshes.new('Clump'); bm.to_mesh(me); bm.free(); me.materials.append(M_SNOWC)
@@ -466,8 +472,8 @@ def plane_obj(name, sx, sy, m, c=None):
     for l in me.loops: me.uv_layers[0].data[l.index].uv = (me.vertices[l.vertex_index].co.x / sx + 0.5, me.vertices[l.vertex_index].co.y / sy + 0.5)
     o = bpy.data.objects.new(name, me); (c or C_FX).objects.link(o); me.materials.append(m); return o
 WIPES = []
-WIPES.append(wipe('SteamWipe1', [(1, 0), (392, 0), (408, 1.0), (418, 1.0), (432, 0.0)]))
-WIPES.append(wipe('SteamWipe2', [(1, 0), (1128, 0), (1144, 1.0), (1154, 1.0), (1170, 0.0)]))
+WIPES.append(wipe('SteamWipe1', [(1, 0), (400, 0), (410, 1.0), (416, 1.0), (426, 0.0)]))
+WIPES.append(wipe('SteamWipe2', [(1, 0), (1136, 0), (1146, 1.0), (1150, 1.0), (1160, 0.0)]))
 # distant locomotive plume rising over the pines (S1, f380-414)
 PLUME = []
 for i in range(6):
@@ -497,11 +503,11 @@ show_tree([CUBP] + CUBP_M, [(415, 743)])
 MS = V((x2 + 1.75, -1.0, 0.0))
 stance(1, x2 + 40, 60, -30, 0)                       # off set during S1
 stance(415, MS.x, MS.y, 0.0, 200)
-stance(526, MS.x, MS.y, 0.0, 180)
+stance(526, CRATE_C.x + 0.62, CRATE_C.y + 0.12, 0.0, 180)
 stance(642, CRATE_C.x + 0.62, CRATE_C.y + 0.02, 0.0, 180)
-legs(1, 'stand'); legs(415, 'stand'); legs(526, 'stand'); legs(642, 'stand'); legs(652, 'crouch'); legs(743, 'crouch')
+legs(1, 'stand'); legs(415, 'stand'); legs(526, 'stand'); legs(540, 'crouch'); legs(590, 'crouch'); legs(612, 'stand'); legs(642, 'stand'); legs(652, 'crouch'); legs(743, 'crouch')
 body(415, 2, 4, -55, 0, -20); body(436, 2, 2, -48, 0, -18); body(448, 2, 0, 0, 2, 0); body(463, 3, 2, 8, 6, 0); body(490, 2, 0, 4, -3, 0); body(525, 3, 4, 2, 0, 0)
-body(526, 8, 18, 0, 0, 0); body(560, 14, 26, -4, 0, 0); body(590, 8, 10, 0, 0, 0); body(615, 2, -2, 0, 3, 0); body(641, 2, 0, 4, 0, 0)
+body(526, 8, 18, 0, 0, 0); body(545, 22, 24, -4, 0, 0); body(560, 24, 26, -4, 0, 0); body(590, 14, 10, 0, 0, 0); body(615, 2, -2, 0, 3, 0); body(641, 2, 0, 4, 0, 0)
 body(642, 10, 6, 0, 0, 0); body(660, 12, 4, 14, 10, 0); body(672, 6, -6, 22, 14, 0); body(690, 8, 2, 8, 4, 0); body(710, 8, 6, -6, 0, 0); body(743, 10, 4, 0, 0, 0)
 fb(415, 'neutral'); fb(440, 'curious', 8); fb(455, 'surprise_s', 6); fb(470, 'soft_smile', 8); fb(500, 'curious', 8)
 fb(526, 'focus', 8); fb(575, 'soft_smile', 8); fb(605, 'grin', 6); fb(628, 'proud_s', 8)
@@ -717,7 +723,7 @@ wz_act = strip_root(ACT['Walk'])
 nla(WINZ_ARM, [(wz_act, 1150, 1200), (ACT['Stand_Idle_01'], 1200, 1243), (ACT['StandHind_Idle_01'], 1243, 1482),
                (strip_root(ACT['WalkSlow']), 1483, 1760), (ACT['Stand_Idle_02'], 1760, 1850)])
 v_w = walk_speed(WINZ, WINZ_ARM, ACT['Walk'])
-for f, p, rz in ((1150, V((GX + 0.2, GY - 1.0, 0)), 90), (1200, V((GX + 0.2, GY - 1.0, 0)) + V((0, v_w * 50, 0)), 90), (1242, V((GX + 0.2, GY - 1.0 + v_w * 50, 0)), 250),
+for f, p, rz in ((1150, V((GX - 0.7, GY - 1.6, 0)), 90), (1200, V((GX - 0.7, GY - 1.6, 0)) + V((0, v_w * 50, 0)), 90), (1242, V((GX - 0.7, GY - 1.6 + v_w * 50, 0)), 250),
                  (1243, V((PALM.x, 0.62, 0)), -90), (1482, V((PALM.x, 0.62, 0)), -90)):
     WINZ.location = p; WINZ.rotation_euler = (0, 0, r(rz)); WINZ.keyframe_insert('location', frame=f); WINZ.keyframe_insert('rotation_euler', frame=f)
 # put her muzzle 7 cm beyond the palm at the nuzzle (f1374): shift the whole B10 placement
@@ -844,7 +850,7 @@ ti = Nd.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(os.path.join(
 mxd = Nd.new('ShaderNodeMix'); mxd.data_type = 'RGBA'; mxd.inputs[6].default_value = (*srgb('#FBF4E4'), 1); mxd.inputs[7].default_value = (*srgb('#2B1E16'), 1)
 Ld.new(ti.outputs['Alpha'], mxd.inputs[0]); Ld.new(mxd.outputs[2], Pd.inputs['Base Color']); Pd.inputs['Roughness'].default_value = 0.8
 DRAW.data.materials.clear(); DRAW.data.materials.append(M_DRAW)
-for l in DRAW.data.uv_layers[0].data: l.uv = (l.uv[0] / 0.42 + 0.5, l.uv[1] / 0.30 + 0.5)
+for l in DRAW.data.uv_layers[0].data: l.uv = (l.uv[0] / 0.84 + 0.5, l.uv[1] / 0.60 + 0.5)
 
 # ================================================================== B13–B14  S7 the desk: hands write; pages flutter; push into the ink
 DT = sc['DESK_TOP']
@@ -1137,7 +1143,8 @@ def BH(arm, f, up=0.0): return HB(arm, 'RigHead_021', f, (0, 0, up))   # bear he
 f1 = OF(1)
 ck(1, 1, f1 + V((0.55, 0.05, 0.02)), f1 + V((0, 0.05, -0.02)), 50, 8)
 ck(1, 8, f1 + V((0.50, 0.04, 0.02)), f1 + V((0, 0.05, -0.02)), 52, 8)
-ck(1, 12, f1 + V((0.55, 0.0, 0.05)), f1 + V((0, 0.08, 0.02)), 50, 8)
+ck(1, 12, f1 + V((0.55, 0.0, 0.08)), f1 + V((0, 0.08, 0.02)), 50, 8)
+ck(1, 22, f1 + V((0.6, -0.15, 0.55)), V((x1 + 1.0, 10, 5.0)), 40, 8)
 ck(1, 40, f1 + V((0.9, -0.3, 0.2)), V((x1 + 1.5, 12, 6.5)), 32, 8)
 ck(1, 60, f1 + V((1.0, -0.4, 0.3)), V((x1 + 4, 16, 10)), 28, 8)
 ck(1, 80, f1 + V((0.9, 0.6, 0.0)), LOGP + V((0, 0, 1.0)), 30, 8)
@@ -1146,8 +1153,9 @@ ck(1, 94, LOGP + V((0.2, -3.6, 0.7)), LOGP + V((1.6, 1.0, 0.45)), 28, 8)
 ck(2, 95, LOGP + V((0.3, -3.4, 0.7)), LOGP + V((1.6, 1.0, 0.45)), 28, 8)
 ck(2, 170, LOGP + V((2.6, -2.6, 0.75)), LOGP + V((1.8, 1.0, 0.4)), 30, 8)
 cubh = BH(CUBF_ARM, 200)
-ck(2, 196, cubh + V((0.25, -1.1, 0.05)), cubh, 50, 8)
-ck(2, 240, cubh + V((-0.15, -0.95, 0.10)), cubh, 54, 8)
+ck(2, 184, cubh + V((0.6, -1.9, 0.75)), cubh, 40, 8)
+ck(2, 196, cubh + V((0.35, -1.3, 0.5)), cubh, 50, 8)
+ck(2, 240, cubh + V((-0.1, -1.2, 0.5)), cubh, 54, 8)
 # --- B3a the hunter's guilty face (kneeling), rise with the cub in the coat, tilt to the plume
 hf = OF(260)
 ck(3, 241, hf + V((0.3, -0.85, 0.0)), hf, 50, 5.6)
@@ -1203,8 +1211,8 @@ ck(8, 1149, wyh + V((1.4, 2.4, 1.6)), wyh + V((-0.4, -0.5, 0.6)), 28, 8)
 # --- B9 tilt down from the sign to the gate; arc to his face between two bars
 ck(9, 1150, V((GX + 0.4, GY - 6.0, 3.0)), V((GX, GY, 3.5)), 26, 8)
 ck(9, 1185, V((GX + 0.6, GY - 5.0, 1.9)), V((GX, GY + 1.0, 1.0)), 26, 8)
-ck(9, 1210, MF(1215) + V((0.35, 1.25, 0.0)), MF(1215), 40, 4)
-ck(9, 1242, MF(1240) + V((-0.25, 1.15, 0.0)), MF(1240), 44, 4)
+ck(9, 1210, MF(1215) + V((-1.05, -0.55, 0.0)), MF(1215), 40, 4)
+ck(9, 1242, MF(1240) + V((-0.85, -0.85, 0.02)), MF(1240), 44, 4)
 # --- B10 push between the hats to Winnie; whip to his face; orbit across the nuzzle; pull back to reveal the visitors
 wz = BH(WINZ_ARM, 1290)
 ck(10, 1243, V((GX + 0.2, -3.9, 1.65)), wz, 30, 8)
@@ -1216,8 +1224,8 @@ ck(10, 1400, mid10 + V((-1.2, -0.9, -0.05)), mid10 + V((0, 0, -0.04)), 40, 5.6)
 ck(10, 1425, mid10 + V((-1.5, -1.3, 0.05)), MF(1425), 36, 5.6)
 ck(10, 1482, V((GX + 0.3, -4.8, 2.1)), V((GX, 0.0, 1.1)), 26, 8)
 # --- B11 inside the enclosure, on her far side (the boy's back): track her walk; arc to the hug; tilt up to the canopy
-for f in (1483, 1560):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-0.6, 2.3, 1.05)), p_ + V((0.0, 0.0, 0.8)), 35, 8)
+for f, o_ in ((1483, (-1.4, 2.5, 1.35)), (1540, (-0.4, 2.1, 1.1)), (1590, (0.6, 1.8, 0.95))):
+    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V(o_), p_ + V((0.0, 0.0, 0.8)), 35, 8)
 for f in range(1600, 1667, 16):
     setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-0.4, 2.1, 0.95)), p_ + V((0.2, 0.0, 0.75)), 32, 8)
 for f, a_ in ((1690, 100), (1730, 135), (1775, 160)):
@@ -1226,9 +1234,11 @@ setf(1800); p_ = WINR.matrix_world.translation.copy()
 ck(11, 1805, p_ + V((-1.2, 0.9, 1.4)), p_ + V((0.1, 0, 1.0)), 40, 8)
 ck(11, 1845, p_ + V((-1.1, 0.8, 1.6)), p_ + V((0.6, 1.5, 7.0)), 30, 8)
 # --- B12 bedroom: tilt down from the window; behind him toward the drawing; round to the teddy over his shoulder; tag; pull back
-ck(12, 1846, V((x6 - 1.2, -1.5, 2.2)), V((x6 - 0.2, 2.1, 1.9)), 26, 8)
-ck(12, 1890, V((x6 - 0.6, -0.5, 1.55)), V((x6 + 2.2, 0.4, 1.35)), 28, 8)
-ck(12, 1950, V((x6 + 0.25, -0.05, 1.3)), V((x6 + 2.2, 0.4, 1.45)), 32, 8)
+KB = V((x6 + 1.0, 0.35, 0.0)); DRW = V((x6 + 2.19, 0.35, 1.3))
+ck(12, 1846, V((x6 - 0.6, -1.2, 2.1)), V((x6 - 0.1, 2.1, 1.9)), 26, 8)
+ck(12, 1866, KB + V((-1.5, -0.7, 1.55)), DRW + V((0, 0, -0.1)), 28, 8)
+ck(12, 1900, KB + V((-0.95, -0.35, 1.2)), DRW, 32, 8)
+ck(12, 1950, KB + V((-0.55, -0.15, 1.05)), DRW + V((0, 0, 0.05)), 36, 8)
 setf(2005); tagw = TAG6.matrix_world.translation.copy(); tedw = TB6.matrix_world.translation.copy()
 ck(12, 1985, tedw + V((-0.75, -0.45, 0.2)), tedw + V((0, 0, 0.06)), 40, 8)
 ck(12, 2002, tedw + V((-0.65, -0.35, 0.15)), tedw + V((0, 0, 0.05)), 42, 8)
