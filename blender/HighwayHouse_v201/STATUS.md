@@ -91,3 +91,8 @@
   (f1051, 5 toe vertices 2 cm into the pipe walkway, not visible). Pipeline clip_scan flags "self" hits on every frame (its
   MPFB group heuristics misread this rig, as in C27); limb_check finds no MPFB character; body_prop_cross: fingers in the
   cheque (it is gripped), feet on the pipe walkway, hips on the kitchen chair, hands on the box — all intended contacts.
+
+## 19:22 UTC
+- Final clean re-render: 270/1272 frames since 18:31. Measured ≈ 23–25 s/frame per worker (2 workers × 2 threads) ≈ 12 s/frame
+  overall → **ETA ≈ 22:45 UTC**. Watched the new frames as they land (hook, offer, porch, traffic, terrace): faces now modelled
+  (skin V 0.55–0.69), no staging regressions. Packed file rebuilt from the final scene: 94.2 MB.
