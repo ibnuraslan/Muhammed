@@ -148,8 +148,8 @@ E_ = eyes_of(LEAD)
 ck(1, rel(E_, (0.40, 0.13, -0.03)), rel(E_, (0, 0.0, -0.02)), 85, 2.8)
 ck(38, rel(E_, (0.31, 0.10, -0.02)), rel(E_, (0, 0.01, -0.02)), 85, 2.8)
 iL = FLASH_EV[3][1]; CL = CAMS[iL][0]
-ck(41, obj_at(CL, (-0.28, 0.10, 0.10)), rel(E_, (0, 0, -0.03)), 50, 4)        # over a rig camera + flash (soft fg) onto his face
-ck(78, obj_at(CL, (-0.26, -0.08, 0.12)), rel(E_, (0, 0, -0.03)), 52, 4)
+ck(41, obj_at(CL, (-0.60, 0.26, 0.20)), rel(E_, (0, 0, -0.03)), 75, 4)        # over a rig camera + flash (soft fg) onto his face
+ck(78, obj_at(CL, (-0.58, 0.10, 0.22)), rel(E_, (0, 0, -0.03)), 78, 4)
 ck(81, rel(E_, (0.95, -0.42, -0.28)), rel(E_, (0, 0, -0.08)), 50, 2.8)
 ck(124, rel(E_, (0.92, 0.30, -0.22)), rel(E_, (0, 0, -0.08)), 52, 2.8)
 ck(126, lambda f: LOC(BO, 0.80, -0.78, 0.48), lambda f: LOC(BO, 0.0, -0.02, 0.66), 32, 4)    # fists on the stool edge + knees

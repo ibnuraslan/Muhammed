@@ -10,7 +10,7 @@ P = 'mixamorig:'
 def yawM(yaw): return Matrix.Rotation(math.radians(yaw), 3, 'Z')
 def eul(M): return [math.degrees(a) for a in M.to_euler('XYZ')]
 
-CH.EXPR.update({
+_EX = {
     'annoyed_s': {'annoyed': 0.7, 'brows_down': 0.3}, 'angry_s': {'angry': 0.85, 'brows_angry': 0.3},
     'angry_peak': {'angry': 1.35, 'brows_angry': 0.8, 'vis_A': 0.5}, 'shout': {'angry': 0.9, 'brows_angry': 0.5, 'vis_A': 0.8},
     'shout_O': {'angry': 0.7, 'brows_angry': 0.4, 'vis_O': 0.8},
@@ -33,7 +33,14 @@ CH.EXPR.update({
     'cold_blink': {'stubborn': 0.45, 'smile': 0.25, 'brows_down': 0.15}, 'cold_lid': {'stubborn': 0.35, 'smile_L': 0.4, 'brows_up': 0.1},
     'calm': {'smile': 0.4, 'brows_up': 0.25},
     'proud_s': {'smile': 0.9, 'brows_up': 0.55},
-})
+}
+for _k, _d in _EX.items():
+    _d = dict(_d)
+    if 'eyes_wide' in _d: _d['eyes_wide'] = min(_d['eyes_wide'], 0.65)
+    if 'surprised' in _d: _d['surprised'] = min(_d['surprised'], 1.0)
+    if 'brows_up' in _d and ('eyes_wide' in _d or 'surprised' in _d): _d['brows_up'] = min(_d['brows_up'], 0.6)
+    _EX[_k] = _d
+CH.EXPR.update(_EX)
 
 class Actor:
     def __init__(self, name, root, rig, body, ikt, fend):

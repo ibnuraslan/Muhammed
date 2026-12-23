@@ -102,3 +102,12 @@
     - the street man's phone kept facing away → he accuses with an open palm (simplify rule), red alarm ring on "thief";
     - low-angle billboard shot less steep;
     - arcade palm shot from inside, so it's no longer black.
+
+## 18:27 UTC (T+6:40) (clock check: the entry labelled 18:00 was actually pushed at 17:41)
+- Preview pass (prev2): booth f1–316 rendered (build 5) and watched. The flashes now visibly hit his face, holo copies stay behind him, and the top-down halo works.
+- Build 7 is in and is now the render source for S2 onward:
+  - expression caps (an extreme surprise mix pushed the brow into the eye: dark patch at f113);
+  - the over-the-rig-camera framing pulled back (the DSLR was a big black blob);
+  - all build-6 fixes (phones, street man, billboard angle, arcade).
+- Booth f41–125 will be re-rendered from build 7 and spliced.
+- Measured: booth 17–23 s/frame (23 while a build shared the CPU). Remaining ≈ 2900 frames × ~15 s → **ETA ≈ 06:40 UTC** + ~15 min for splices.
