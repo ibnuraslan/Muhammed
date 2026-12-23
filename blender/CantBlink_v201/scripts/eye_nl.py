@@ -352,7 +352,7 @@ def build(location=(0, 0, 1.5)):
     slot, recess, ghost = slot_band(root, slotm, ghost_material(), recm)
     slm = sling_material()
     sl = sling_curve(root, up, ctl, slm)
-    ring_lid = ring_device(root, 'RingLid', LIME, (0.0, -0.14, 0.0), 0.125, 10.0, 'RING')
+    ring_lid = ring_device(root, 'RingLid', LIME, (0.0, -0.14, 0.0), 0.11, 10.0, 'RING')
     ring_brow = ring_device(root, 'RingBrow', LIME, (0.0, -0.15, 0.235), 0.15, 10.0, 'RING')
     ring_alarm = ring_device(root, 'RingAlarm', PINK, (0.0, -0.14, 0.0), 0.13, 10.0, 'RING')
     return dict(root=root, ctl=ctl, skin=skin, bed=bed, muscle=mus, ball=ball, lid=up, lidlo=lo, slot=slot, recess=recess, ghost=ghost,

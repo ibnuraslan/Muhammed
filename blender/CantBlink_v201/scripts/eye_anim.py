@@ -134,14 +134,19 @@ if W:
     def face_ring(name, f_in, f_out, up, fwd, radius, hexc):
         sc.frame_set(f_in + 4); bpy.context.view_layer.update()
         pb = W.rig.pose.bones[cast.P + 'Head']; Mh = W.rig.matrix_world @ pb.matrix
-        upv = (Mh.to_3x3() @ V((0, 1, 0))).normalized(); fwv = (Mh.to_3x3() @ V((0, 0, 1))).normalized()
-        if fwv.dot((W.root.matrix_world.to_3x3() @ V((1, 0, 0)))) < 0: fwv = -fwv
-        o = ring(name, Mh.translation + upv * up + fwv * fwd, fwv, radius, hexc, f_in, f_out, 0.0022, 9.0)
+        def eye_c(nm):
+            dg_ = bpy.context.evaluated_depsgraph_get(); ev = OB[nm].evaluated_get(dg_); me_ = ev.to_mesh()
+            c_ = sum((ev.matrix_world @ v.co for v in me_.vertices), V()) / len(me_.vertices); ev.to_mesh_clear(); return c_
+        el, er = eye_c('Woman_Eye_L'), eye_c('Woman_Eye_R')
+        em_ = (el + er) / 2; fwv = em_ - Mh.translation; across = (el - er).normalized()
+        fwv = (fwv - fwv.dot(across) * across); upv = (Mh.to_3x3() @ V((0, 1, 0))).normalized()
+        fwv = (fwv - fwv.dot(upv) * upv).normalized()
+        o = ring(name, em_ + upv * (up - 0.075) + fwv * (fwd - 0.09), fwv, radius, hexc, f_in, f_out, 0.0022, 9.0)
         child_of(o, W.rig, cast.P + 'Head', f_in + 4)
         return o
-    face_ring('EyeRingS17', 1525, 1570, 0.085, 0.16, 0.05, LIME)
-    face_ring('BrowRingS17', 1578, 1622, 0.125, 0.16, 0.05, LIME)
-    face_ring('EyesRingS18', 1704, 1760, 0.085, 0.17, 0.085, PINK)
+    face_ring('EyeRingS17', 1514, 1531, 0.075, 0.15, 0.04, LIME)
+    face_ring('BrowRingS17', 1532, 1549, 0.115, 0.15, 0.04, LIME)
+    face_ring('EyesRingS18', 1704, 1760, 0.075, 0.16, 0.06, PINK)
 
 # ------------------------------------------------------------------ corridor: silhouette kids + whisper bubbles (S19)
 KIDS = []
@@ -173,7 +178,7 @@ for j, (f0, x, y) in enumerate([(1817, 59.7, 9.3), (1830, 60.4, 9.9), (1845, 60.
 # ------------------------------------------------------------------ hearts + comment bubbles (S22-S24)
 H0 = heart_mesh('HeartOffice', 0.06, '#FF3D7F', C_FX)
 H0.rotation_euler = (math.radians(90), 0, 0)
-for f, p_ in ((2163, HEART_BTN + V((0, -0.02, 0))), (2172, HEART_BTN + V((-0.05, -0.30, 0.10))), (2183, HEART_BTN + V((-0.12, -0.75, 0.22)))):
+for f, p_ in ((2163, HEART_BTN + V((0, -0.02, 0))), (2172, HEART_BTN + V((0.22, -0.18, 0.12))), (2183, HEART_BTN + V((0.55, -0.45, 0.26)))):
     H0.location = p_; H0.keyframe_insert('location', frame=f)
 pop(H0, 2163, 6, s1=1.0, over=1.35); key_hide(H0, 2184, True)
 SCR_C = V((81.72, -0.35, 0.95))
@@ -248,8 +253,8 @@ except Exception as e: print('glare', e)
 cur = gl.outputs['Image']
 cv = N.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lk.new(cur, cv.inputs['Image'])
 c_ = cv.mapping.curves[3]; c_.points[0].location = (0.0, 0.0); c_.points[1].location = (1.0, 1.0)
-c_.points.new(0.06, 0.05); c_.points.new(0.25, 0.20); c_.points.new(0.75, 0.80); cv.mapping.update()
-hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.0
+c_.points.new(0.06, 0.035); c_.points.new(0.25, 0.18); c_.points.new(0.75, 0.82); cv.mapping.update()
+hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.3
 el = N.new('CompositorNodeEllipseMask'); el.inputs['Size'].default_value = (0.95, 0.85)
 blv = N.new('CompositorNodeBlur'); Lk.new(el.outputs['Mask'], blv.inputs['Image']); blv.inputs['Size'].default_value = (220, 220)
 vm = N.new('ShaderNodeMapRange'); Lk.new(blv.outputs['Image'], vm.inputs['Value']); vm.inputs['To Min'].default_value = 0.85; vm.inputs['To Max'].default_value = 1.0
@@ -257,6 +262,6 @@ vx = N.new('ShaderNodeMix'); vx.data_type = 'RGBA'; vx.blend_type = 'MULTIPLY'; 
 Lk.new(hs.outputs['Image'], vx.inputs[6]); Lk.new(vm.outputs['Result'], vx.inputs[7])
 Lk.new(vx.outputs[2], out_.inputs[0])
 sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = 0.0
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -1.75
 print('DEVICES_DONE')
 exec(open(os.path.join(HERE, 'camera.py')).read())

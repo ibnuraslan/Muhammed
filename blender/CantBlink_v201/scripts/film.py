@@ -121,12 +121,18 @@ CAP.modifiers.move(len(CAP.modifiers) - 1, 1)
 capm = bpy.data.materials.new('ScrubCap'); capm.use_nodes = True; N_ = capm.node_tree.nodes; L_ = capm.node_tree.links
 pc = N_['Principled BSDF']; pc.inputs['Roughness'].default_value = 0.85; pc.inputs['Sheen Weight'].default_value = 0.4
 wv = N_.new('ShaderNodeTexWave'); wv.inputs['Scale'].default_value = 60; wv.inputs['Distortion'].default_value = 1.5
-rmp = N_.new('ShaderNodeValToRGB'); rmp.color_ramp.elements[0].color = (*srgb('#1F7F86'), 1); rmp.color_ramp.elements[1].color = (*srgb('#2B9AA2'), 1)
-L_.new(wv.outputs['Fac'], rmp.inputs[0]); L_.new(rmp.outputs[0], pc.inputs['Base Color'])
+rmp = N_.new('ShaderNodeValToRGB'); rmp.color_ramp.elements[0].color = (*srgb('#1F6F8A'), 1); rmp.color_ramp.elements[1].color = (*srgb('#2A86A6'), 1)
+L_.new(wv.outputs['Fac'], rmp.inputs[0])
+# printed fabric (small white/yellow dots, like a patterned scrub cap) so it never reads as hair
+tcc = N_.new('ShaderNodeTexCoord'); vo_ = N_.new('ShaderNodeTexVoronoi'); vo_.inputs['Scale'].default_value = 140; L_.new(tcc.outputs['Object'], vo_.inputs['Vector'])
+dot_ = N_.new('ShaderNodeMapRange'); L_.new(vo_.outputs['Distance'], dot_.inputs['Value']); dot_.inputs['From Min'].default_value = 0.10; dot_.inputs['From Max'].default_value = 0.16
+dot_.inputs['To Min'].default_value = 1.0; dot_.inputs['To Max'].default_value = 0.0
+mxp = N_.new('ShaderNodeMix'); mxp.data_type = 'RGBA'; L_.new(dot_.outputs['Result'], mxp.inputs['Factor']); L_.new(rmp.outputs[0], mxp.inputs[6]); mxp.inputs[7].default_value = (*srgb('#F3F0D8'), 1)
+L_.new(mxp.outputs[2], pc.inputs['Base Color'])
 bp_ = N_.new('ShaderNodeBump'); bp_.inputs['Strength'].default_value = 0.3; L_.new(wv.outputs['Fac'], bp_.inputs['Height']); L_.new(bp_.outputs[0], pc.inputs['Normal'])
 CAP.data.materials.clear(); CAP.data.materials.append(capm)
-show_ranges(CAP, [(606, 947)])
-show_ranges(mh, [(1, 605), (948, FEND)])
+# v201: the cap read as teal hair in test renders (pumpkin-helmet risk) -> no cap; his own hair stays visible
+CAP.hide_render = True; CAP.hide_viewport = True
 
 HAS_W = os.path.exists(WOMAN_RIG)
 W = None
@@ -224,7 +230,9 @@ SET_RANGES = {'EYE': [(1, 132), (339, 400), (756, 886), (1080, 1255), (1301, 134
               'OR': [(606, 947)], 'CORR': [(1631, 1932)], 'BED': [(1933, 2098), (2184, 2262)]}
 def apply_set_ranges():
     for cn, rr in SET_RANGES.items():
-        for o in bpy.data.collections[cn].all_objects:
+        names = [o.name for o in bpy.data.collections[cn].all_objects if o is not None]
+        for nm_ in names:
+            o = OB.get(nm_)
             if o is None or o.hide_render: continue          # statically hidden asset parts stay hidden
             ad = o.animation_data
             if ad and ad.action and any(fc.data_path == 'hide_render' for fc in iter_fcurves(ad.action)): continue

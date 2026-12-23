@@ -8,6 +8,9 @@ sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounc
 r.use_motion_blur = False; r.compositor_device = 'CPU'
 for n in sc.compositing_node_group.nodes:
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = max(1, int(5 * W / 1080))
+if os.environ.get('EXPO'): sc.view_settings.exposure = float(os.environ['EXPO'])
+if os.environ.get('SAT'): sc.compositing_node_group.nodes['Sat'].inputs['Saturation'].default_value = float(os.environ['SAT'])
+if os.environ.get('LOOK'): sc.view_settings.look = os.environ['LOOK']
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 for f in [int(x) for x in a[3:]]:
     sc.frame_set(f); r.filepath = f'{out}/f_{f:04d}.jpg'; bpy.ops.render.render(write_still=True)

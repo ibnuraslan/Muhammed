@@ -18,3 +18,13 @@
 - Film pipeline: `film.py` -> `shots.py` (all 25 shots, both characters) -> `eye_anim.py` (macro + devices + grade) -> `camera.py`.
 - First test strip (MAIN-only build) watched: rings too large for the macro, cap read as teal hair, coil faint -> fixed.
 - Next: WOMAN test strip, fixes, SFX, captions, then the 540x960 preview render. No preview timing measured yet.
+
+## 14:35 UTC (T+2:00)
+- WOMAN integrated (patient: exam, OR lying under a drape, corridor walk, bedroom laptop). Four test strips watched and fixed:
+  portrait two-shots that dropped a character -> over-the-shoulder staging (S03/S12/S17); OR dolly over the drape -> side angle;
+  scrub cap read as teal hair -> removed (his own hair stays); face rings placed from the real eye centres; office heart now
+  flies toward camera; thumbs-up read as a fist -> open palm offered to her; segfault in the per-set visibility pass fixed.
+- Grade measured on 12 test frames: luma 119.7, p2 16.1, p98 201.9, SD 48.6, colourfulness 62.4, S 0.41 (all inside NL-K).
+- Captions (fixed style, 43 chunks) and SFX mix (67 CC0 cues from the studio sfx_library, all visible-source + room/walla beds) built.
+- **Preview render started 14:27**: 540x960, every 2nd frame, 6 spp + OIDN, motion blur, 2 workers x 2 threads.
+  Measured 27 s/frame per worker -> 13.5 s/frame overall; 1145 frames -> **ETA ~18:45 UTC**. Cast limb check (both rigs + props) running.
