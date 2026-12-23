@@ -26,7 +26,7 @@
   moon bands, FRI shatter, THU/WED/TUE/MON burns with embers, WED re-form, SURPRISE stamp), 71 camera set-ups with whips.
 - First test sheet rendering now (one frame per set-up, 270×480: ~8 s/frame per 2-thread worker).
 
-## 14:55 UTC (T+2:25)
+## 13:58 UTC (T+1:28)  (entry first pushed with a wrong 14:55 label; corrected)
 - Three test-sheet rounds (71 + 33 + 10 + 7 frames) fixed: the court chair faced backwards (its carved back covered MAIN's face),
   the gavel model carried its own base (grip computed on the wrong part; now the head strikes the block and the fist holds the
   handle), the judge's fused fingers read as a claw up close → gavel macros framed on the head/block with the hand out of frame,
@@ -37,6 +37,6 @@
 - Captions (fixed client style, 54 chunks of 2–4 words, widest 434 px @540) and 23 CC0 Freesound SFX clips ready; SFX cue list on
   visible actions only (gavel, taps, card flicks/zaps, shatter + shards, burns, springs, pillow, door clang, boots, grabs, steps,
   stamp, whips).
-- **Preview render started 14:50**: 540×960, every 2nd frame (30 fps), 5 spp + OIDN, motion blur, 1 worker × 4 threads (two
-  workers do not fit in memory: 6.6–7.4 GB each). Measured **9–11 s/frame** on the court → 1635 frames → **ETA ≈ 19:45 UTC**.
+- **Preview render started 13:52**: 540×960, every 2nd frame (30 fps), 5 spp + OIDN, motion blur, 1 worker × 4 threads (two
+  workers do not fit in memory: 6.6–7.4 GB each). Measured **9–11 s/frame** on the court → 1635 frames → **ETA ≈ 18:45 UTC**.
   Frames are watched in chunks as they land; fixes are re-rendered by range and spliced.
