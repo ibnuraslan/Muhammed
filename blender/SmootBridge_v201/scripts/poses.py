@@ -102,15 +102,18 @@ def step(phase, side='L', head=(0, 0, 0), arm_swing=1.0):
                                          'Neck': (hr * 0.4, hp * 0.4, hy * 0.4), 'Head': (hr * 0.6, hp * 0.6, hy * 0.6)})
 
 
-def squat(head=(0, 0, 0), lean=30.0, knees=1.0):
+import os as _os
+SQ_AB, SQ_FL, SQ_LK, SQ_FA = (float(x) for x in _os.environ.get('SQARM', '30,-40,0.4,-60').split(','))
+def squat(head=(0, 0, 0), lean=30.0, knees=1.0, spread=10.0):
     """deep squat on the balls of the feet (heels up), knees forward and a little apart, torso leaning forward from the hips
     (NATURAL POSTURE RULE: no kneeling to work or wait)"""
     hp, hy, hr = head
     k = knees
+    ab = 8 + (SQ_AB - 8) * min(1.0, max(0.0, (lean - 20) / 42))   # arms out past the thighs only in the deep lean
     return merge(ARMS_RELAX, {
         'Hips': (0, lean * 0.45, 0),
-        'RightUpLeg': (-10, -112 * k - lean * 0.45, 0), 'RightLeg': (0, 128 * k, 0), 'RightFoot': (0, -38 * k, 0),
-        'LeftUpLeg': (10, -112 * k - lean * 0.45, 0), 'LeftLeg': (0, 128 * k, 0), 'LeftFoot': (0, -38 * k, 0),
+        'RightUpLeg': (-spread, -112 * k - lean * 0.45, 0), 'RightLeg': (0, 128 * k, 0), 'RightFoot': (0, -38 * k, spread * 0.6),
+        'LeftUpLeg': (spread, -112 * k - lean * 0.45, 0), 'LeftLeg': (0, 128 * k, 0), 'LeftFoot': (0, -38 * k, -spread * 0.6),
         'Spine': (0, lean * 0.25, 0), 'Spine1': (0, lean * 0.2, 0), 'Spine2': (0, lean * 0.1, 0),
-        'LeftArm': (0, -28, 0), 'LeftForeArm': (0, -40, 0), 'RightArm': (0, -28, 0), 'RightForeArm': (0, -40, 0),
+        'LeftArm': (ab, SQ_FL - lean * SQ_LK, 0), 'LeftForeArm': (0, SQ_FA, 0), 'RightArm': (-ab, SQ_FL - lean * SQ_LK, 0), 'RightForeArm': (0, SQ_FA, 0),
         'Neck': (hr * 0.4, hp * 0.4, hy * 0.4), 'Head': (hr * 0.6, hp * 0.6, hy * 0.6)})

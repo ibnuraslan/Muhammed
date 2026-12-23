@@ -1,0 +1,362 @@
+{
+ "step": 4,
+ "frames_checked": 118,
+ "hits": {
+  "1": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 42,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 64
+  },
+  "5": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 38,
+   "Young_Body.001:R_arm>torso": 8,
+   "Young_Body.001:R_arm>legs": 57
+  },
+  "9": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 35,
+   "Young_Body.001:R_arm>torso": 8,
+   "Young_Body.001:R_arm>legs": 63
+  },
+  "13": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>torso": 4,
+   "Young_Body.001:L_arm>legs": 41,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 71
+  },
+  "17": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 39,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 69
+  },
+  "21": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 54,
+   "Young_Body.001:R_arm>torso": 10,
+   "Young_Body.001:R_arm>legs": 70
+  },
+  "25": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 13,
+   "Young_Body.001:R_arm>torso": 10,
+   "Young_Body.001:R_arm>legs": 71
+  },
+  "29": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 58
+  },
+  "33": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 6,
+   "Young_Body.001:R_arm>torso": 7,
+   "Young_Body.001:R_arm>legs": 56
+  },
+  "37": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 4,
+   "Young_Body.001:R_arm>torso": 7,
+   "Young_Body.001:R_arm>legs": 59
+  },
+  "41": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 4,
+   "Young_Body.001:R_arm>torso": 7,
+   "Young_Body.001:R_arm>legs": 59
+  },
+  "45": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:R_arm>torso": 7,
+   "Young_Body.001:R_arm>legs": 59
+  },
+  "49": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 5,
+   "Young_Body.001:R_arm>torso": 10,
+   "Young_Body.001:R_arm>legs": 58
+  },
+  "53": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>torso": 4,
+   "Young_Body.001:L_arm>legs": 12,
+   "Young_Body.001:R_arm>torso": 10,
+   "Young_Body.001:R_arm>legs": 69
+  },
+  "57": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 39,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 74
+  },
+  "61": {
+   "Young_Body:L_arm>legs": 4,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 39,
+   "Young_Body.001:R_arm>torso": 10,
+   "Young_Body.001:R_arm>legs": 78
+  },
+  "65": {
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 40,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 78
+  },
+  "69": {
+   "Young_Body:L_arm>legs": 6,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 40,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "73": {
+   "Young_Body:L_arm>legs": 6,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 42,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 67
+  },
+  "77": {
+   "Young_Body:L_arm>legs": 4,
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>legs": 40,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 66
+  },
+  "81": {
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:L_arm>torso": 4,
+   "Young_Body.001:L_arm>legs": 40,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 71
+  },
+  "85": {
+   "Young_Body:R_arm>legs": 7
+  },
+  "89": {
+   "Young_Body:R_arm>legs": 7
+  },
+  "93": {
+   "Young_Body:R_arm>legs": 7
+  },
+  "97": {
+   "Young_Body:R_arm>legs": 7
+  },
+  "101": {
+   "Young_Body:R_arm>legs": 7
+  },
+  "105": {
+   "Young_Body:L_arm>legs": 4,
+   "Young_Body:R_arm>legs": 7
+  },
+  "109": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7
+  },
+  "121": {
+   "Young_Body.001:L_arm>legs": 42,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 64
+  },
+  "197": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "201": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "205": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "209": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "213": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "217": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "221": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "225": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "229": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "233": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "237": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "241": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "245": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "249": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "253": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "257": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "261": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "265": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "269": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "273": {
+   "Smoot_Body:L_arm>torso": 24,
+   "Young_Body:L_arm>legs": 7
+  },
+  "277": {
+   "Smoot_Body:L_arm>torso": 23,
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 8
+  },
+  "281": {
+   "Smoot_Body:L_arm>torso": 13,
+   "Young_Body:L_arm>legs": 7
+  },
+  "285": {
+   "Smoot_Body:L_arm>torso": 12,
+   "Young_Body:L_arm>legs": 7
+  },
+  "289": {
+   "Smoot_Body:L_arm>torso": 7,
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>torso": 4
+  },
+  "293": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "297": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 5
+  },
+  "301": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 9
+  },
+  "305": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>torso": 7
+  },
+  "309": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "313": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "317": {
+   "Young_Body.001:L_arm>legs": 37,
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 79
+  },
+  "321": {
+   "Young_Body.001:L_arm>legs": 37,
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 70
+  },
+  "325": {
+   "Young_Body.001:L_arm>legs": 37,
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 79
+  },
+  "329": {
+   "Young_Body.001:L_arm>torso": 12,
+   "Young_Body.001:L_arm>legs": 45,
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 72
+  },
+  "333": {
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 71
+  },
+  "337": {
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "341": {
+   "Young_Body:R_arm>legs": 7,
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "345": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "349": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "353": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "357": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "361": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "365": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "369": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  },
+  "373": {
+   "Young_Body.001:R_arm>torso": 12,
+   "Young_Body.001:R_arm>legs": 73
+  }
+ },
+ "ranges": [
+  [
+   1,
+   109
+  ],
+  [
+   121,
+   121
+  ],
+  [
+   197,
+   373
+  ]
+ ]
+}

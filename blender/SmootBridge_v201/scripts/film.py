@@ -134,7 +134,7 @@ M.key(110, PS.squat(h(-2, 8, 3), lean=20), ST(90), KH)
 M.key(140, PS.squat(h(-10, -4, 0), lean=20), ST(90), KH); M.key(168, PS.squat(h(-6, 4, 2), lean=20), ST(90), KH)
 # S03 watching the tape: head to his right (A kneels at his right), snort-laugh, headshake + "no" palm to the lens
 M.key(200, PS.squat(h(10, -30, 0), lean=20), ST(90), KH); M.key(250, PS.squat(h(14, -34, -2), lean=20), ST(90), KH)
-nopalm = lambda w: {'L': (V((LX + 0.05, -0.12, 1.02)), V((LX + 0.5, -0.9, 0.6)), hand_rot('L', (0.2, 0.3, 1), (1, 0.3, 0)), w, w)}
+nopalm = lambda w: {'L': (V((LX - 0.1, 0.12, 0.9)), V((LX + 0.5, -0.9, 0.6)), hand_rot('L', (0.2, 0.3, 1), (1, 0.3, 0)), w, w)}
 M.key(262, PS.squat(h(-6, -20, 4), lean=20), ST(90), KH, nopalm(0.0))
 M.key(272, PS.squat(h(-2, -12, 0), lean=20), ST(90), KH, nopalm(1.0))
 M.key(279, PS.squat(h(0, 12, 0), lean=20), ST(90), KH, nopalm(1.0))
@@ -142,12 +142,12 @@ M.key(286, PS.squat(h(0, -12, 0), lean=20), ST(90), KH, nopalm(1.0))
 M.key(293, PS.squat(h(0, 10, 0), lean=20), ST(90), KH, nopalm(1.0))
 M.key(305, PS.squat(h(4, -4, 3), lean=20), ST(90), KH, nopalm(0.0))
 # S04 thumb-point at himself (2 cm gap), chin up, grin, waggle, determined, leans to the palms
-thumb = lambda w: {'R': (V((LX + 0.12, -0.12, 0.98)), V((LX + 0.75, -0.6, 0.5)), hand_rot('R', (-0.5, -0.85, 0.1), (0, 0, -1)), w, w)}
-M.key(330, PS.squat(h(0, 10, 0), lean=20), ST(90), KH, thumb(0.0))
-M.key(348, PS.squat(h(-10, 0, 0), lean=20), ST(90), KH, thumb(1.0))
-M.key(395, PS.squat(h(-12, 4, 3), lean=20), ST(90), KH, thumb(1.0))
-M.key(410, PS.squat(h(-6, -3, -2), lean=20), ST(90), KH, thumb(0.0))
-M.key(428, PS.squat(h(6, 0, 0), lean=20), ST(90), KH)
+thumb = lambda w: {'R': (V((LX + 0.14, -0.22, 1.28)), V((LX + 0.75, -0.7, 0.9)), hand_rot('R', (-0.5, -0.85, 0.1), (0, 0, -1)), w, w)}   # standing: index 12-15 cm in front of the chest
+M.key(330, PS.stand(h(0, 10, 0)), ST(90), KH + V((0, 0.05, 0.35)), thumb(0.0))
+M.key(348, PS.stand(h(-10, 0, 0)), ST(90), KH + V((0, 0.05, 0.35)), thumb(1.0))
+M.key(395, PS.stand(h(-12, 4, 3)), ST(90), KH + V((0, 0.05, 0.35)), thumb(1.0))
+M.key(410, PS.stand(h(-6, -3, -2)), ST(90), KH + V((0, 0.05, 0.35)), thumb(0.0))
+M.key(428, PS.stand(h(6, 0, 0)), ST(90), KH + V((0, 0.05, 0.35)))
 # --- S05 lowers: kneel -> all fours -> sphinx, feet on line 0, head toward +Y, face turned to the camera (his right = +X)
 M.key(445, PS.squat(h(-8, 0, 0), lean=20), ST(90), KH)
 M.key(470, PS.squat(h(4, 0, 0), lean=20), ST(90), KH + V((0, 0.15, 0)))
@@ -173,7 +173,7 @@ M.key(812, PS.stand(h(4, -20, 0)), ST(90), V((LX, stand_hips_on(0), 0.95)))
 M.grounds += [(G_STAND, 746, 822, 0.0)]
 M.locks += [('ballL', 752, 766, 1.0), ('ballR', 768, 782, 1.0)]
 # --- S08 routine drop: kneel -> all fours -> sphinx on line 1
-M.key(826, PS.squat(h(0, -6, 0), lean=20), ST(90), V((LX, y1 + 0.45, 0.6)))
+M.key(826, PS.merge(PS.squat(h(0, -6, 0), lean=20), {'LeftArm': (8, -40, 0), 'RightArm': (-8, -40, 0)}), ST(90), V((LX, y1 + 0.45, 0.6)))
 M.key(840, PS.allfours(h(-6, -12, 0)), PR(90), V((LX, lie_hips(1) - 0.05, 0.5)))
 M.key(852, PS.sphinx(h(-22, -24, 0)), PR(90), V((LX, lie_hips(1), 0.2)))
 for f, hh in ((870, h(-26, -26, 4)), (885, h(-20, -18, 0)), (898, h(-24, -24, 0))):
@@ -308,7 +308,7 @@ yk(YA, 70, PS.squat(h(-10, 0, 0), lean=15), ST(90), AH, {'L': (V((LX - 0.62, -0.
 yk(YA, 110, PS.squat(h(-8, 4, 0), lean=15), ST(90), AH, {'L': (V((LX - 0.62, -0.95, 1.2)), V((LX - 0.2, -1.6, 0.8)), None, 0.0, 0.0)})
 # S03 A kneels at MAIN's right (x+), tape case in the right fist in front of the chest; blade out, buckles, toss over the shoulder
 AT = V((LX + 0.85, -0.55, 0.6))
-tape_hold = lambda dz, w: {'R': (AT + V((-0.1, 0.33, 0.55 + dz)), AT + V((0.4, 0.1, 0.0)), hand_rot('R', (0, 0.3, -1), (1, 0, 0)), w, w)}
+tape_hold = lambda dz, w: {'R': (AT + V((-0.08, 0.45, 0.32 + dz)), AT + V((0.4, 0.1, 0.0)), hand_rot('R', (0, 0.3, -1), (1, 0, 0)), w, w)}
 yk(YA, 130, PS.squat(h(10, 0, 0), lean=15), ST(90), AT, tape_hold(0, 1.0))
 yk(YA, 200, PS.squat(h(20, 0, 0), lean=15), ST(90), AT, tape_hold(0, 1.0))
 yk(YA, 255, PS.squat(h(24, 0, 0), lean=15), ST(90), AT, tape_hold(0.02, 1.0))
@@ -325,33 +325,33 @@ yk(YA, 392, PS.squat(h(4, 20, 0), lean=15), ST(90), AT, {'L': (AT + V((-0.5, 0.3
 YA.grounds += [(G_STAND, 1, 440, 0.0)]
 # S06 + S08: A on all fours facing -X at MAIN's head end, chalk line under the right hand (x 1.25 -> 1.75)
 def a_chalk(f0, k, frames):
-    ly = chalk_line_y(k); hips = V((2.32, ly - 0.18, 0.5))   # squat beside the line (NATURAL POSTURE RULE)
-    yk(YA, f0 - 30, PS.squat(h(10, 0, 0), lean=62), ST(180), hips, {'R': (tool_wrist((2.08, ly, 0.07), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+    ly = chalk_line_y(k); hips = V((2.28 + 0.1 * k, ly - float(__import__('os').environ.get('CHOFF', '0.44')), 0.5))   # squat beside the line (NATURAL POSTURE RULE)
+    yk(YA, f0 - 30, PS.squat(h(10, 0, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((2.08, ly, 0.07), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
     for j, ff in enumerate(frames):
         x = 2.04 - 0.32 * j / (len(frames) - 1)
-        yk(YA, ff, PS.squat(h(16, 0, 0), lean=62), ST(180), hips, {'R': (tool_wrist((x, ly, 0.004), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
-    yk(YA, frames[-1] + 10, PS.squat(h(4, -20, 0), lean=62), ST(180), hips, {'R': (tool_wrist((1.78, ly, 0.08), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+        yk(YA, ff, PS.squat(h(16, 0, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((x, ly, 0.004), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+    yk(YA, frames[-1] + 10, PS.squat(h(4, -20, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((1.78, ly, 0.08), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
     return hips
 yk(YA, 420, PS.stand(h(0, 0, 0)), ST(90), V((2.6, 0.4, 0.95)))
 A6 = a_chalk(582, 0, (582, 592, 602, 612, 625))
-yk(YA, 690, PS.squat(h(0, -30, 0), lean=62), ST(180), A6)
+yk(YA, 690, PS.squat(h(0, -30, 0), lean=62, spread=28), ST(180), A6)
 yk(YA, 735, PS.squat(h(0, -20, 0), lean=15), ST(180), A6 + V((0.15, 0, 0.1)))
 A8 = a_chalk(860, 1, (860, 868, 876, 884, 890))
 YA.grounds += [(G_STAND, 441, 950, 0.0)]
 # S10-S11 at the far end: A paints "SMOOTS" (baseline +X, read from the -Y side: x 1.02 -> 1.80 at y = END + 1.2)
 # on all fours facing -Y beyond the word; the can stands at its right end
-WYP = END + 1.2; CANP = V((2.30, END + 1.20, 0.0))
+WYP = END + 1.2; CANP = V((2.02, END + 1.55, 0.0))   # beside A's right foot (clear of his knees)
 def draw_rot_y():    # facing -Y: tool tip (bone X) points down
     return hand_rot('R', (0, -1, -0.35), (1, 0, 0))
-def a_hips_for(x): return V((x + 0.2, WYP + 0.42, 0.5))   # squatting beyond the word
+def a_hips_for(x): return V((x + 0.34, WYP + 0.42, 0.5))   # squatting beyond the word
 yk(YA, 1064, PS.squat(h(10, 0, 0), lean=15), ST(-90), V((2.45, END + 2.3, 0.6)))
-yk(YA, 1098, PS.squat(h(10, 0, 0), lean=62), ST(-90), a_hips_for(2.22), {'R': (tool_wrist(CANP + V((0, 0, 0.30)), TIP_BRUSH, draw_rot_y()), V((2.6, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
-yk(YA, 1110, PS.squat(h(16, 0, 0), lean=62), ST(-90), a_hips_for(2.22), {'R': (tool_wrist(CANP + V((0, 0, 0.16)), TIP_BRUSH, draw_rot_y()), V((2.6, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
-yk(YA, 1124, PS.squat(h(14, 0, 0), lean=62), ST(-90), a_hips_for(1.2), {'R': (tool_wrist((1.02, WYP, 0.06), TIP_BRUSH, draw_rot_y()), V((1.5, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
+yk(YA, 1098, PS.squat(h(10, 0, 0), lean=62, spread=28), ST(-90), a_hips_for(2.3), {'R': (tool_wrist(CANP + V((0, 0, 0.30)), TIP_BRUSH, draw_rot_y()), V((2.6, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
+yk(YA, 1110, PS.squat(h(16, 0, 0), lean=62, spread=28), ST(-90), a_hips_for(2.3), {'R': (tool_wrist(CANP + V((0, 0, 0.16)), TIP_BRUSH, draw_rot_y()), V((2.6, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
+yk(YA, 1124, PS.squat(h(14, 0, 0), lean=62, spread=28), ST(-90), a_hips_for(1.2), {'R': (tool_wrist((1.02, WYP, 0.06), TIP_BRUSH, draw_rot_y()), V((1.5, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
 for j in range(9):
     ff = 1136 + 94 * j // 8; x = 1.02 + 0.78 * j / 8
-    yk(YA, ff, PS.squat(h(18, 0, 0), lean=62), ST(-90), a_hips_for(x), {'R': (tool_wrist((x, WYP + 0.06 * ((j % 2) - 0.5), 0.004), TIP_BRUSH, draw_rot_y()), V((x + 0.4, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
-yk(YA, 1240, PS.squat(h(0, 10, 0), lean=62), ST(-90), a_hips_for(1.9), {'R': (tool_wrist((1.95, WYP + 0.1, 0.15), TIP_BRUSH, draw_rot_y()), V((2.3, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
+    yk(YA, ff, PS.squat(h(18, 0, 0), lean=62, spread=28), ST(-90), a_hips_for(x), {'R': (tool_wrist((x, WYP + 0.06 * ((j % 2) - 0.5), 0.004), TIP_BRUSH, draw_rot_y()), V((x + 0.4, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
+yk(YA, 1240, PS.squat(h(0, 10, 0), lean=62, spread=28), ST(-90), a_hips_for(1.9), {'R': (tool_wrist((1.95, WYP + 0.1, 0.15), TIP_BRUSH, draw_rot_y()), V((2.3, WYP + 0.4, 0.6)), draw_rot_y(), 1.0, 1.0)})
 yk(YA, 1256, PS.squat(h(0, 0, 0), lean=15), ST(-90), V((2.0, WYP + 0.85, 0.6)))
 yk(YA, 1300, PS.stand(h(0, 0, 0)), ST(-90), V((0.55, END + 1.9, 0.95)))
 yk(YA, 1372, PS.stand(h(0, 0, 0)), ST(-90), V((0.55, END + 1.9, 0.95)))
@@ -365,10 +365,10 @@ YA.grounds += [(G_STAND, 951, 1530, 0.0)]
 M350 = 350 * SMOOT
 def a_repaint(f0, dy):     # A on all fours facing -Y (toward the camera side), brush on the 350 mark under his right hand
     for j, (ff, x) in enumerate(((f0, 0.80), (f0 + 6, 0.62), (f0 + 12, 0.80), (f0 + 18, 0.62))):
-        yk(YA, ff, PS.squat(h(18, 0, 0), lean=62), ST(-90), V((x + 0.2, M350 + 0.35 + 0.42 + dy, 0.5)), {'R': (tool_wrist((x, M350 + 0.35 + dy, 0.004), TIP_BRUSH, draw_rot_y()), V((x + 0.5, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
+        yk(YA, ff, PS.squat(h(18, 0, 0), lean=62, spread=28), ST(-90), V((x + 0.34, M350 + 0.35 + 0.42 + dy, 0.5)), {'R': (tool_wrist((x, M350 + 0.35 + dy, 0.004), TIP_BRUSH, draw_rot_y()), V((x + 0.5, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
 for i, f0 in enumerate((1545, 1582, 1618, 1652)): a_repaint(f0, 0.0)
-yk(YA, 1523, PS.squat(h(10, 0, 0), lean=62), ST(-90), V((1.0, M350 + 0.77, 0.5)), {'R': (tool_wrist((0.8, M350 + 0.35, 0.12), TIP_BRUSH, draw_rot_y()), V((1.3, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
-yk(YA, 1536, PS.squat(h(14, 0, 0), lean=62), ST(-90), V((1.0, M350 + 0.77, 0.5)), {'R': (tool_wrist((0.8, M350 + 0.35, 0.10), TIP_BRUSH, draw_rot_y()), V((1.3, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
+yk(YA, 1523, PS.squat(h(10, 0, 0), lean=62, spread=28), ST(-90), V((1.14, M350 + 0.77, 0.5)), {'R': (tool_wrist((0.8, M350 + 0.35, 0.12), TIP_BRUSH, draw_rot_y()), V((1.3, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
+yk(YA, 1536, PS.squat(h(14, 0, 0), lean=62, spread=28), ST(-90), V((1.14, M350 + 0.77, 0.5)), {'R': (tool_wrist((0.8, M350 + 0.35, 0.10), TIP_BRUSH, draw_rot_y()), V((1.3, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
 YA.grounds += [(G_STAND, 1531, 1710, 0.0)]
 yk(YA, 1720, PS.stand(), ST(90), V((2.6, -30, 0.95)))
 WA = YA.bake(1, 1730)

@@ -1,0 +1,143 @@
+{
+ "step": 4,
+ "frames_checked": 88,
+ "hits": {
+  "1103": {
+   "Young_Body:R_arm>torso": 4,
+   "Young_Body:R_arm>legs": 5
+  },
+  "1107": {
+   "Young_Body:R_arm>torso": 4,
+   "Young_Body:R_arm>legs": 6
+  },
+  "1111": {
+   "Young_Body:R_arm>torso": 6,
+   "Young_Body:R_arm>legs": 7
+  },
+  "1115": {
+   "Young_Body:R_arm>torso": 5,
+   "Young_Body:R_arm>legs": 5
+  },
+  "1131": {
+   "Young_Body:R_arm>legs": 13
+  },
+  "1135": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 38
+  },
+  "1139": {
+   "Young_Body:R_arm>legs": 34
+  },
+  "1143": {
+   "Young_Body:R_arm>legs": 20
+  },
+  "1147": {
+   "Young_Body:R_arm>legs": 21
+  },
+  "1151": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 20
+  },
+  "1155": {
+   "Young_Body:R_arm>legs": 32
+  },
+  "1159": {
+   "Young_Body:R_arm>legs": 38
+  },
+  "1163": {
+   "Young_Body:R_arm>legs": 32
+  },
+  "1167": {
+   "Young_Body:R_arm>legs": 20
+  },
+  "1171": {
+   "Young_Body:R_arm>legs": 21
+  },
+  "1175": {
+   "Young_Body:R_arm>legs": 20
+  },
+  "1179": {
+   "Young_Body:R_arm>legs": 32
+  },
+  "1183": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 38
+  },
+  "1187": {
+   "Young_Body:R_arm>legs": 33
+  },
+  "1191": {
+   "Young_Body:R_arm>legs": 22
+  },
+  "1195": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 22
+  },
+  "1199": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 24
+  },
+  "1203": {
+   "Young_Body:R_arm>legs": 33
+  },
+  "1207": {
+   "Young_Body:R_arm>legs": 39
+  },
+  "1211": {
+   "Young_Body:R_arm>legs": 31
+  },
+  "1215": {
+   "Young_Body:R_arm>legs": 23
+  },
+  "1219": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 22
+  },
+  "1379": {
+   "Young_Body:L_arm>legs": 42,
+   "Young_Body:R_arm>torso": 8,
+   "Young_Body:R_arm>legs": 62,
+   "Young_Body.001:L_arm>legs": 42,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 60
+  },
+  "1383": {
+   "Young_Body:L_arm>legs": 42,
+   "Young_Body:R_arm>torso": 7,
+   "Young_Body:R_arm>legs": 58,
+   "Young_Body.001:L_arm>legs": 42,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 64
+  },
+  "1387": {
+   "Young_Body:L_arm>legs": 34,
+   "Young_Body:R_arm>torso": 8,
+   "Young_Body:R_arm>legs": 68,
+   "Young_Body.001:L_arm>legs": 37,
+   "Young_Body.001:R_arm>torso": 10,
+   "Young_Body.001:R_arm>legs": 70
+  },
+  "1391": {
+   "Young_Body:L_arm>legs": 30,
+   "Young_Body:R_arm>torso": 10,
+   "Young_Body:R_arm>legs": 74,
+   "Young_Body.001:L_arm>legs": 30,
+   "Young_Body.001:R_arm>torso": 9,
+   "Young_Body.001:R_arm>legs": 78
+  }
+ },
+ "ranges": [
+  [
+   1103,
+   1115
+  ],
+  [
+   1131,
+   1219
+  ],
+  [
+   1379,
+   1391
+  ]
+ ]
+}

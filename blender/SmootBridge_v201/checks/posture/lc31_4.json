@@ -1,0 +1,123 @@
+{
+ "step": 4,
+ "frames_checked": 96,
+ "hits": {
+  "1521": {
+   "Young_Body.001:L_arm>legs": 35,
+   "Young_Body.001:R_arm>torso": 8,
+   "Young_Body.001:R_arm>legs": 75
+  },
+  "1525": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>torso": 4,
+   "Young_Body:R_arm>legs": 70
+  },
+  "1529": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>torso": 4,
+   "Young_Body:R_arm>legs": 78
+  },
+  "1533": {
+   "Young_Body:R_arm>legs": 80
+  },
+  "1537": {
+   "Young_Body:R_arm>legs": 84
+  },
+  "1541": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 60
+  },
+  "1545": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  },
+  "1549": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1553": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1557": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  },
+  "1561": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1565": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  },
+  "1569": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1573": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1577": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 27
+  },
+  "1581": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1585": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1589": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1593": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  },
+  "1597": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1601": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1605": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  },
+  "1609": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1613": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  },
+  "1617": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1621": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1625": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1629": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  },
+  "1633": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1637": {
+   "Young_Body:R_arm>legs": 27
+  },
+  "1641": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1645": {
+   "Young_Body:R_arm>legs": 28
+  }
+ },
+ "ranges": [
+  [
+   1521,
+   1645
+  ]
+ ]
+}

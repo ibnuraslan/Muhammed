@@ -1,0 +1,125 @@
+{
+ "step": 2,
+ "frames_checked": 36,
+ "hits": {
+  "250": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "252": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "254": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "256": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "258": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "260": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "262": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "264": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "266": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "268": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "270": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "272": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "274": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 5
+  },
+  "276": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 6
+  },
+  "278": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "280": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "282": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "284": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "286": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "288": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "290": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "292": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "294": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "296": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>torso": 5
+  },
+  "298": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 8
+  },
+  "300": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 11
+  },
+  "302": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7
+  },
+  "304": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>torso": 4
+  },
+  "306": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>torso": 11
+  },
+  "308": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>torso": 6
+  },
+  "310": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "312": {
+   "Young_Body:L_arm>legs": 7
+  },
+  "314": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 9
+  },
+  "316": {
+   "Young_Body:L_arm>legs": 7,
+   "Young_Body:R_arm>legs": 7
+  }
+ },
+ "ranges": [
+  [
+   250,
+   316
+  ]
+ ]
+}
