@@ -40,3 +40,16 @@
   orange→amber, lower emission); MAIN's shirt bleached white in the corner-flag beat (he faces straight into the sun there) →
   face key and sun eased down for that beat only. Workers switched to the fixed file at 22:37; f121–329 and f1701–1805 cleared.
   ≈1430 frames left at ≈9 s → **ETA ≈ 02:00 UTC**.
+
+## 23:30 UTC: CLIENT VO IN, RETIMED, RENDER READY (split rendering)
+- VO checked: whisper transcript of `ESC-002_VO.mp3` matches the script word for word (129 words, speech 0.00–44.18 s).
+- Retimed with sentence-level anchors (`scripts/make_anchors.py` → `scripts/ESC002.anchors.json`, warp 0.74–1.10×, no speed jumps):
+  **film frames 1–2742** (45.7 s). The pre-VO preview render was stopped (obsolete timing).
+- SEATING RULE applied (new client rule): the cart seat was faulty — MAIN sat facing away from the wheel, his hands sank into the
+  seat and he drifted inside the cart while driving (interpolation). Fixed: the cart drives with its real front leading, the spool
+  rack moved to the rear deck, MAIN faces the wheel with the pelvis on the cushion against the backrest, palms on the thighs, and is
+  Child Of the cart for the whole seated range. Rig body-vs-cart check every 3rd seated frame = **0**; front/side/3/4 stills checked.
+  NATURAL POSTURE RULE: no kneeling anywhere in the film.
+- `RENDER_READY.md` + `render_range.sh` + packed `ESC-002_v201_60fps.blend` (40.3 MB, factory-startup clean, VO packed) pushed.
+  Helpers: ranges 687–1371, 1373–2057, 2059–2742. **This session renders 1–685 (started 23:29).**
+- Note: a direct reply to the director session was refused by the platform; status is logged here.
