@@ -77,7 +77,7 @@ M['plank'] = pbr('OakPanel', f'{PH}/wood_planks', scale=1.2, tint='#B97A45', tin
 M['floorC'] = pbr('CourtFloor', f'{PH}/dark_wooden_planks', scale=0.6, rough_mul=0.8)
 M['plasterC'] = pbr('CourtPlaster', f'{PH}/painted_plaster_wall', scale=0.7, tint='#8FC7C9', tint_fac=0.85, coord='Object')
 M['cellWallLo'] = pbr('CellWallLow', f'{PH}/painted_plaster_wall', scale=0.8, tint='#3E8E92', tint_fac=0.92, coord='Object')
-M['cellWallHi'] = pbr('CellWallHigh', f'{PH}/painted_plaster_wall', scale=0.8, tint='#B9DCD8', tint_fac=0.85, coord='Object')
+M['cellWallHi'] = pbr('CellWallHigh', f'{PH}/painted_plaster_wall', scale=0.8, tint='#86C2BF', tint_fac=0.92, coord='Object')
 M['cellFloor'] = pbr('CellFloor', f'{PH}/concrete_floor_worn_001', scale=0.45, coord='Object')
 M['brick'] = pbr('CorridorBrick', f'{PH}/brick_wall_10', scale=0.5, tint='#E9E1CF', tint_fac=0.7, coord='Object')
 M['corFloor'] = pbr('CorridorFloor', f'{PH}/laminate_floor_02', scale=0.5, tint='#C9C2B4', tint_fac=0.4, coord='Object')

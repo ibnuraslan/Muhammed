@@ -144,8 +144,8 @@ for df, dz, tilt in ((1, 0.16, 0.3), (5, 0.05, 0.1), (8, 0.0, 0.0), (11, 0.025, 
     key_hand_matrix(JUDGE, 'R', df, hand_for_gavel(hd, hdir, V((0, 0, 1))), 'out')
 rest_gavel(40); rest_gavel(320)
 # 1h (333-380): lifts the gavel and tilts it toward MAIN (handle level, head forward), back to rest by 420
-for f, lift, fwd in ((345, 0.12, 0.05), (362, 0.16, 0.12), (380, 0.15, 0.12)):
-    hd = BLOCK_TOP + V((0.05, -fwd, 0.032 + lift)); key_hand_matrix(JUDGE, 'R', f, hand_for_gavel(hd, V((0.25, 1.0, 0.35)).normalized(), V((0, -0.5, 1))), 'out')
+for df, dz in ((-12, 0.0), (-5, 0.07), (0, 0.0), (4, 0.01), (8, 0.0)):     # 1h: a small tap toward him (no lift near the face)
+    rest_gavel(362 + df, dz)
 rest_gavel(420); rest_gavel(468)
 slam(490); rest_gavel(520); rest_gavel(2800)
 # 5d gentle tap (2888)
@@ -217,8 +217,8 @@ def knee_hands(f):
         handL(MAIN, s_, f, (0.40, sg * 0.13, 0.60), (0.9, 0, -0.4), (0, 0, -1), 1.0, 'low'); grip(MAIN, f, s_, 'relaxed')
 for f in (527, 545, 566, 650, 700, 890): knee_hands(f)
 # 2b index finger raised beside his head (575-640), no contact
-for f in (578, 600, 636):
-    handL(MAIN, 'R', f, (0.18, -0.24, 1.32 + (0.02 if f == 600 else 0)), (0.05, 0.0, 1.0), (1.0, 0.2, 0.0), 1.0, 'out')
+for f in (578, 600, 636):          # seated: his head is ~0.35 m lower than standing
+    handL(MAIN, 'R', f, (0.20, -0.24, 1.00 + (0.02 if f == 600 else 0)), (0.05, 0.0, 1.0), (1.0, 0.2, 0.0), 1.0, 'out')
 grip(MAIN, 575, 'R', 'relaxed'); grip(MAIN, 580, 'R', 'point'); grip(MAIN, 636, 'R', 'point'); grip(MAIN, 652, 'R', 'relaxed')
 # looks up over his left shoulder at the calendar (yaw +) / back to front; nods
 for f, ln, pt, yw, tl, tw in ((527, 6, 8, 0, 0, 0), (545, 4, 2, 0, 0, 0), (571, 2, -10, 10, 4, 0), (600, 2, -16, 18, 6, 0), (621, 0, -20, 45, 4, 14),

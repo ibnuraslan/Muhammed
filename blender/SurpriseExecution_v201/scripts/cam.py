@@ -58,7 +58,7 @@ S(381, 434, [pk(381, (-0.80, 7.25, 2.58), (-0.80, 8.3, 2.47), 32, 8), pk(434, (0
 S(435, 480, [fk(MAIN, 435, 0.78, 0, 0.0, 50), fk(MAIN, 480, 0.36, 0, 0.0, 52)], 0, 26)
 S(481, 526, [pk(481, BLK + V((0.12, -0.33, 0.05)), BLK, 50, 7), pk(490, BLK + V((0.12, -0.33, 0.05)), BLK, 50, 7),
              pk(492, BLK + V((0.124, -0.336, 0.056)), BLK + V((0.003, 0, 0.004)), 50, 7), pk(494, BLK + V((0.12, -0.33, 0.05)), BLK, 50, 7),
-             pk(526, BLK + V((0.09, -0.27, 0.045)), BLK, 52, 7)], -26, 30)
+             pk(526, BLK + V((0.09, -0.27, 0.045)), BLK, 52, 7)], 26, 30)
 # ------------------------------------------------------------------ CELL, sitting
 MC = lambda f: BWP(MAIN, 'Spine1', f)
 S(527, 570, [pk(527, (30.25, -0.55, 1.30), MC(527) + V((0, 0, 0.2)), 34, 2.8), pk(570, (30.30, -0.95, 1.34), MC(570) + V((0, 0, 0.22)), 34, 2.8)], -30, 0)
@@ -271,6 +271,13 @@ sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 sc.view_settings.exposure = -0.45
+# per-set exposure (keyed, constant at the set changes): court -0.45, cell/corridor -1.05 (measured: cell luma 150 -> target ~105)
+EXPO = [(1, -0.45), (527, -1.80), (2796, -0.45), (2893, -1.80)]
+for f_, e_ in EXPO:
+    sc.view_settings.exposure = e_; sc.view_settings.keyframe_insert('exposure', frame=f_)
+for fc in iter_fcurves(sc.animation_data.action):
+    if 'exposure' in fc.data_path:
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 # ------------------------------------------------------------------ render settings (final) + motion blur
 r = sc.render
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'

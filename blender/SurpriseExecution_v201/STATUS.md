@@ -50,3 +50,13 @@
     quaternions with hemisphere continuity, so no motion-blur spin can happen; those frames re-render.
 - Watched frames 1–300 (contact pages): clean after the fixes above.
 - Measured 12.0 s/frame render (14.7 s wall incl. load/compositor) → ~1500 frames left → **ETA ≈ 21:00 UTC** for the full pass.
+
+## 15:55 UTC (T+3:25)
+- Watched frames 1–714 (contact pages). Fixed and queued for re-render: the judge's 1h gavel lift brought his fist and the gavel up
+  to his ear (now a small tap on the block), a whip-in that swept past his sleeve (direction flipped), MAIN's seated "finger up"
+  raised the fist above his head (target lowered for the seated pose).
+- **Grade measured on the preview frames** (grade_metrics.py, above the caption band): court luma 101 / p2 15 / SD 55 /
+  colourfulness 50 (on target); **cell was washed out** (luma 150, p2 40, S 0.24). Fix: upper cell walls a deeper teal, and a
+  keyed per-set exposure (court −0.45, cell/corridor −1.80). Test frames now: luma 112, p2 26, SD 54, colourfulness 56.
+- Worker restarted 15:54 on the fixed build; the 227 court frames already watched are kept (court look unchanged), cell frames
+  re-render. 1408 frames left × 14.7 s → **ETA ≈ 21:40 UTC**.
