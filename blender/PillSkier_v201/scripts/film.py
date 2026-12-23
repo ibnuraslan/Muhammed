@@ -23,6 +23,13 @@ _gb = bpy.data.objects['Ground_B']
 for _v in _gb.data.vertices:
     if _v.co.x + _gb.location.x < 40: _v.co.z -= 0.004
 TOP = crate['top_z']
+# painted olive plates on the crate's back and side faces too (the asset texture carries printed letters; no readable text allowed)
+_pn = bpy.data.objects['StencilPanel']
+for _nm, _loc, _rz, _sc in (('PanelBack', (crate['back_x'] - 0.006, 0.0, 0.42), math.radians(-90), (1.70, 0.62, 1)),
+                            ('PanelSideL', (0.81, crate['half_y'] + 0.006, 0.42), math.radians(180), (0.78, 0.62, 1)),
+                            ('PanelSideR', (0.81, -crate['half_y'] - 0.006, 0.42), 0.0, (0.78, 0.62, 1))):
+    _o = _pn.copy(); _o.name = _nm; _pn.users_collection[0].objects.link(_o)
+    _o.location = _loc; _o.rotation_euler = (math.radians(90), 0, _rz); _o.scale = _sc
 
 # ======================= MAIN =======================
 S = build_main(RIG, AS, C_CH)
