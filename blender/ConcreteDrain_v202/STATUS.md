@@ -34,3 +34,9 @@
 - 718/1228 preview frames rendered (≈ 6 frames/min overall with the re-queues). Pages watched so far: B1–B7 (WOMAN pours,
   MAIN's head-shake insert and background presence), the section, B13–B15 at MAIN's own flooded house next door: clean.
 - ETA for the full preview ≈ 22:40 UTC, then the full watch, package, checks and push.
+
+## 22:05 UTC
+- Preview: ≈ 1070/1228 frames; last ranges (f247–371 re-render, B16–B17) running. ETA ≈ 22:25 UTC.
+- Package built from the final scripts: **89.2 MB** (two rigs pushed it to 120 MB; fixed by deduplicating repeated glTF
+  meshes/images, dropping unused Poly Haven LOD leftovers and never-animated face keys, character maps at 2k, prop data maps
+  at 512). The package-vs-preview frame comparison runs after the preview completes.
