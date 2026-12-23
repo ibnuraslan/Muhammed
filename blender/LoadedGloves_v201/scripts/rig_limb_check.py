@@ -1,4 +1,4 @@
-"""Cast-rig (Mixamo bones) limb check: arm/hand vertices inside the torso/head/legs, left arm vs right arm, and hand
+"""Cast-rig (Mixamo bones) limb check (4th arg: body object, default Main_Body): arm/hand vertices inside the torso/head/legs, left arm vs right arm, and hand
 vertices inside listed props.  blender -b film.blend --python rig_limb_check.py -- OUT.json STEP [Prop1,Prop2,...]
 A probe vertex counts as inside when it lies >= 2 cm under the target surface (closest point + normal test on a BVH of
 the target region). Only frames where the body is in the camera frustum are counted. Writes per-frame hits and ranges."""
@@ -8,8 +8,9 @@ from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, STEP = a[0], int(a[1]); PROPS = a[2].split(',') if len(a) > 2 and a[2] else []
+BODY = a[3] if len(a) > 3 else 'Main_Body'
 sc = bpy.context.scene; cam = sc.camera
-body = bpy.data.objects['Main_Body']
+body = bpy.data.objects[BODY]
 P = 'mixamorig:'
 def region(name):
     n = name.replace(P, '')

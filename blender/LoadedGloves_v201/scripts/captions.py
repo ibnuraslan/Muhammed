@@ -16,11 +16,10 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """his house stood|directly in the path|of a new road|so developers offered|him more than|$200,000 to move|he refused|
-so instead of|demolishing the house|they built the highway|around it|the road surrounded|the property|and a concrete tunnel|had to be installed|
-just so he could|still enter and leave|his own home|at first he had|managed to keep|the house|but then the|traffic started|cars passed beside him|
-all day and night|while heavy trucks|created enough|vibration to make|the house shake|eventually living there|became so miserable|that he moved|out anyway|
-by then the road|was already finished|around the property|and he regretted|not accepting the money|when he had|the chance"""
+CHUNKS = """during the fight|one boxer kept|landing punches|that caused far|more damage|than normal|the injured boxer's|father was watching|from outside the ring|and became suspicious|because his son's|face looked|unusually damaged|
+so as soon|as the fight ended|he rushed over|and grabbed the|winner's glove|it felt wrong|the glove was|far thinner than|it should have been|officials examined it|and discovered|small holes where|the padding had|been removed|
+but by the time|they found out|the damage was|already done|the injured boxer|had suffered|permanent damage|to his vision|and could never|fight again|the boxer and|his trainer were|later sent to prison|and banned from boxing|
+they eventually admitted|that the padding|had been removed|and that the gloves|had even been|hardened with plaster|to make the punches|more damaging"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n

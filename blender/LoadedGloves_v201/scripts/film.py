@@ -195,6 +195,9 @@ pose('Y', 80, Neck=(3, 0, 0), Head=(5, 2, 0)); spine('Y', 80, 12)
 # SECOND: chin tucked, eyes on the son; f67 his face (determined), combo jab-jab-hook f120-175 on the son's guard + cheek
 pose('S', 1, Neck=(8, 0, 0), Head=(6, 0, 0))
 pose('S', 66, Neck=(9, 2, 0), Head=(7, 4, 2)); pose('S', 100, Neck=(10, -3, 0), Head=(8, -4, -2))
+for f in (62, 112):     # f67-116 his face reads: gloves a little lower, chin up
+    h = H('S'); key_arm('S', 'L', f, (0.27, 0.19, 0.70 * h)); key_arm('S', 'R', f, (0.22, -0.20, 0.69 * h))
+pose('S', 64, Neck=(2, 2, 0), Head=(0, 4, 2)); pose('S', 112, Neck=(3, -3, 0), Head=(1, -4, -2))
 JAB = [(122, 'L'), (140, 'L'), (162, 'R')]
 for fj, s in JAB:
     h = H('S')
@@ -226,10 +229,10 @@ guard('S', 270); spine('S', 270, 12)
 pose('Y', 196, Neck=(2, 0, 0), Head=(3, 0, 0)); spine('Y', 196, 10)
 pose('Y', 236, Neck=(-8, -22, -10), Head=(-10, -28, -14)); spine('Y', 236, -6, -16, -8)
 guard('Y', 236, cover=False)
-key_arm('Y', 'L', 262, (0.20, 0.10, 0.80 * H('Y'))); key_arm('Y', 'R', 262, (0.22, -0.10, 0.81 * H('Y')))
-pose('Y', 262, Neck=(6, -10, -4), Head=(10, -12, -6)); spine('Y', 262, 18, -8, -2)       # hurt, hunched
-pose('Y', 300, Neck=(8, -6, -2), Head=(12, -4, -2)); spine('Y', 300, 20, -4, 0)
-pose('Y', 342, Neck=(6, -2, 0), Head=(10, 0, 0))
+key_arm('Y', 'L', 262, (0.24, 0.18, 0.64 * H('Y'))); key_arm('Y', 'R', 262, (0.24, -0.18, 0.64 * H('Y')))
+pose('Y', 262, Neck=(3, -10, -4), Head=(4, -12, -6)); spine('Y', 262, 12, -8, -2)       # hurt, hunched
+pose('Y', 300, Neck=(4, -6, -2), Head=(5, -4, -2)); spine('Y', 300, 12, -4, 0)
+pose('Y', 342, Neck=(3, -2, 0), Head=(4, 0, 0))
 # S03-S04: the fight continues behind the father (son covering up, SECOND punching), 343-784
 for f in range(343, 785, 12):
     for k, ph in (('Y', 0.0), ('S', 1.7)):
@@ -239,7 +242,7 @@ for fj, s in ((380, 'L'), (404, 'R'), (440, 'L'), (470, 'R'), (520, 'L'), (560, 
     key_arm('S', s, fj - 6, G_LOC[s][:2] + (G_LOC[s][2] * h,))
     key_arm_w('S', s, fj, glove_hit_wrist('S', s, 'Y', GL['Y'][0 if s == 'L' else 1], fj), Wc('S', fj, (-0.2, 0.7 if s == 'L' else -0.7, 0.9)))
     key_arm('S', s, fj + 9, G_LOC[s][:2] + (G_LOC[s][2] * h,)); spine('S', fj, 15, 10 if s == 'R' else -8); spine('S', fj + 10, 12)
-    pose('Y', fj + 2, Neck=(12, -4, 0), Head=(10, -6, 0)); spine('Y', fj + 2, 20, -4); spine('Y', fj + 9, 16)
+    pose('Y', fj + 2, Neck=(5, -4, 0), Head=(4, -6, 0)); spine('Y', fj + 2, 13, -4); spine('Y', fj + 9, 10)
 guard('Y', 343); guard('Y', 784); guard('S', 784)
 
 # ================================================================== S03-S04: MAIN at ringside (343-784)
@@ -328,7 +331,7 @@ gL_S = GL['S'][1]
 gm = gL_S.matrix_world; GC = gm @ V((0, 0, 0.17))           # glove body centre (cuff at z=0, fist toward +z)
 sc['GC'] = list(GC)
 # wrist below/behind the glove so the palm wraps its underside
-w_grab = GC + V((0.0, -0.05, -0.115))
+w_grab = (gm @ V((0, 0, 0.09))) + V((0.0, -0.085, -0.035))
 key_arm_w('M', 'R', 948, Wc('M', 948, (0.12, -0.22, 1.10)), Wc('M', 948, (-0.3, -0.6, 0.8)))
 grip(mrig, 948, 'R', 'flat')
 key_arm_w('M', 'R', 975, w_grab + V((0, -0.06, -0.05)), Wc('M', 975, (-0.2, -0.7, 0.9)))
@@ -369,7 +372,7 @@ hy = H('Y')
 # hands (gloves on to 2004) resting on the thighs; head down, then lifts toward his father at 1760, bowed again
 for f in (1595, 1700, 1815, 1900, 2004):
     key_arm('Y', 'L', f, (0.30, 0.13, 0.36), (0.0, 0.6, 0.6)); key_arm('Y', 'R', f, (0.30, -0.13, 0.36), (0.0, -0.6, 0.6))
-for f, p_, t in ((1595, 22, 4), (1660, 26, -3), (1730, 14, -8), (1780, 8, -12), (1816, 4, -8), (1888, 6, -6), (1950, 14, 4), (2040, 26, 6), (2114, 24, 2)):
+for f, p_, t in ((1595, 22, 4), (1660, 26, -3), (1730, 14, -8), (1780, 8, -12), (1816, -6, -8), (1888, -4, -6), (1950, 14, 4), (2040, 26, 6), (2114, 24, 2)):
     pose('Y', f, Neck=(p_ * 0.5, t * 0.4, 0), Head=(p_ * 0.5, t * 0.6, 0))
 # S11 end: gloves are off (lying beside the stool), bare hands on the knees
 for f in (2005, 2114):
@@ -388,8 +391,8 @@ for i, (gname, side) in enumerate((('gloveL', 'L'), ('gloveR', 'R'))):
 for f in (1595, 1815, 2114):
     crouch('M', f); spine('M', f, 18)
 for f in (1595, 1700, 1815, 2114):
-    key_arm_w('M', 'L', f, Wc('M', f, (0.40, 0.14, 0.62)), Wc('M', f, (0.2, 0.6, 0.3)))
-    key_arm_w('M', 'R', f, Wc('M', f, (0.36, -0.18, 0.60)), Wc('M', f, (0.2, -0.6, 0.3)))
+    key_arm_w('M', 'L', f, Wc('M', f, (0.28, 0.16, 0.55)), Wc('M', f, (0.2, 0.6, 0.3)))
+    key_arm_w('M', 'R', f, Wc('M', f, (0.26, -0.18, 0.52)), Wc('M', f, (0.2, -0.6, 0.3)))
     grip(mrig, f, 'L', 'relaxed'); grip(mrig, f, 'R', 'relaxed')
 YF = lambda f: Wc('Y', f, (0.1, 0, 1.1))
 for f, tl in ((1595, 3), (1650, -4), (1720, 5), (1790, -2), (1860, 4), (1960, -5), (2040, 3), (2100, 0)):
@@ -418,11 +421,11 @@ face(1316, 'grim', 8); face(1340, 'angry', 8); face(1362, 'shout', 8); face(1392
 BL += [1372, 1460, 1540]
 # magnifier on a stand: post + arm (brushed steel), the lens slides along the arm over the glove 1350-1405
 M_STEEL = mat_basic('Steel', '#B8C2CC', 0.22, metal=1.0)
-bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.34, location=(TABLE_C.x + 0.42, TABLE_C.y - 0.10, TT + 0.17))
+bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.45, location=(TABLE_C.x + 0.42, TABLE_C.y - 0.10, TT + 0.225))
 post = bpy.context.active_object; post.name = 'MagPost'; link_to(post, C_PROP); post.data.materials.append(M_STEEL)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.07, depth=0.02, location=(TABLE_C.x + 0.42, TABLE_C.y - 0.10, TT + 0.01))
 pb_ = bpy.context.active_object; pb_.name = 'MagBase'; link_to(pb_, C_PROP); pb_.data.materials.append(M_STEEL)
-bpy.ops.mesh.primitive_cylinder_add(radius=0.008, depth=0.62, location=(TABLE_C.x + 0.12, TABLE_C.y - 0.10, TT + 0.33), rotation=(0, math.radians(90), 0))
+bpy.ops.mesh.primitive_cylinder_add(radius=0.008, depth=0.62, location=(TABLE_C.x + 0.12, TABLE_C.y - 0.10, TT + 0.44), rotation=(0, math.radians(90), 0))
 arm_ = bpy.context.active_object; arm_.name = 'MagArm'; link_to(arm_, C_PROP); arm_.data.materials.append(M_STEEL)
 mag = OB['Magnifier']; link_to(mag, C_PROP)
 md = mag.dimensions
@@ -449,6 +452,12 @@ for i, (u, v) in enumerate(((-0.025, 0.0), (0.012, 0.018), (0.03, -0.022))):
     tf.parent = GT; tf.location = p_loc + V((0, 0.005, 0)); tf.scale = (1.0, 1.6, 1.0)
     HOLES.append((hd, tf))
 sc['GT_PATH'] = 'GloveTable'
+sc.frame_set(1440); HC_ = sum((h[0].matrix_world.translation for h in HOLES), V()) / 3
+mag.animation_data_clear()
+for f, x, y in ((1316, TABLE_C.x + 0.30, TABLE_C.y - 0.10), (1350, TABLE_C.x + 0.30, TABLE_C.y - 0.10), (1405, HC_.x, HC_.y), (1594, HC_.x, HC_.y)):
+    mag.location = (x, y, TT + 0.42); mag.keyframe_insert('location', frame=f)
+for f in (1316, 1594): mag.keyframe_insert('rotation_euler', frame=f)
+show_ranges(mag, [(1316, 1594)])
 
 # ================================================================== S08 / S13: the nowhere-stage glove (turntable), ghost of a normal glove, cutaway
 GN = load_glove(f'{GLB}/gloveL.glb', 'GloveNow', C_PROP, '#7A1424', val_mul=0.42, hue_shift=-0.025)
@@ -523,7 +532,7 @@ show_ranges(GC_, [(2447, 2732)]); show_ranges(WR, [(2447, 2732)])
 show_ranges(GN, [(1146, 1315), (2733, FEND)])
 # the glove flies at the lens (2733-2825): GN travels toward the camera path (set in camera.py), spinning
 FLY0 = V((NW.x, NW.y, TZ)); sc['FLY0'] = list(FLY0)
-for f, p, r in ((2733, FLY0, 0), (2790, FLY0 + V((0.0, -0.9, 0.55)), 25), (2825, FLY0 + V((0.0, -1.55, 0.75)), 40)):
+for f, p, r in ((2733, FLY0, 0), (2790, FLY0 + V((0.0, -0.40, 0.18)), 25), (2825, FLY0 + V((0.0, -0.62, 0.26)), 40)):
     GN.location = p; GN.keyframe_insert('location', frame=f)
 # S12/S13: the maroon gloves hanging on the corridor hook (laces knotted)
 GH = []
@@ -546,14 +555,14 @@ for g in GL['S']:
     key_hide(g, 2115, True)
 for f, p_, t in ((2115, 18, -4), (2170, 14, 6), (2230, 20, -2), (2300, 12, 4), (2374, 10, 0), (2405, 34, 2), (2446, 36, 0)):
     pose('S', f, Neck=(p_ * 0.5, t * 0.4, 0), Head=(p_ * 0.5, t * 0.6, 0))   # 2375-2405: head drops (admits)
-r_, ms_ = import_glb(f'{GLB}/cuffs.glb', C_PROP, 'CuffsRoot', target_size=0.24)
+r_, ms_ = import_glb(f'{GLB}/cuffs.glb', C_PROP, 'CuffsRoot', target_size=0.24)  # (kept hidden: the cuff macro was cut)
 cuffs = bake_root(r_, C_PROP, 'Cuffs')
 cuffs.data.materials.clear(); cuffs.data.materials.append(mat_basic('CuffSteel', '#C9D1D8', 0.18, metal=1.0))
 sc.frame_set(2240)
 wl = srig.matrix_world @ srig.pose.bones[P + 'LeftHand'].head; wr_ = srig.matrix_world @ srig.pose.bones[P + 'RightHand'].head
 cuffs.location = (wl + wr_) / 2 + V((0, 0, 0.012))
 ax_ = (wl - wr_).normalized(); cuffs.rotation_euler = ax_.to_track_quat('X', 'Z').to_euler()
-show_ranges(cuffs, [(2115, 2446)])
+show_ranges(cuffs, [(FEND + 5, FEND + 6)])
 # OLDER: hands on his knees, looks at the floor, then at SECOND (2159 rack focus), shakes head slowly
 for f in (2115, 2240, 2374, 2446):
     key_arm('O', 'L', f, (0.34, 0.15, 0.40), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34, -0.15, 0.40), (0.1, -0.7, 0.5))
@@ -564,7 +573,7 @@ for f, p_, t in ((2115, 20, 0), (2159, 10, 30), (2185, 12, 36), (2210, 10, 24), 
 # ================================================================== FX: sweat spray at the impacts (f1, f196), bruise bloom on the son
 M_SWEAT = bpy.data.materials.new('Sweat'); M_SWEAT.use_nodes = True; ps = M_SWEAT.node_tree.nodes['Principled BSDF']
 ps.inputs['Base Color'].default_value = (0.9, 0.95, 1.0, 1); ps.inputs['Roughness'].default_value = 0.02
-ps.inputs['Transmission Weight'].default_value = 1.0; ps.inputs['Coat Weight'].default_value = 1.0; ps.inputs['IOR'].default_value = 1.33
+ps.inputs['Coat Weight'].default_value = 1.0; ps.inputs['Base Color'].default_value = (0.75, 0.88, 1.0, 1); ps.inputs['Alpha'].default_value = 0.55; ps.inputs['Specular IOR Level'].default_value = 1.0
 def spray(f0, origin, direction, n=18, speed=1.0, slow=1.0, name='Sw'):
     for i in range(n):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0018 + 0.0018 * rnd.random(), segments=10, ring_count=6)
@@ -576,9 +585,9 @@ def spray(f0, origin, direction, n=18, speed=1.0, slow=1.0, name='Sw'):
             d.location = V(origin) + dv * t + V((0, 0, -4.9 * t * t)); d.keyframe_insert('location', frame=f0 + j)
         d.scale = (1, 1, 1.6); show_ranges(d, [(max(1, f0), f0 + dur)])
 sc.frame_set(1); o1 = head_w('Y', 1, fwd=0.07, up=0.04, side=0.09)
-spray(1, o1, (0.4, -1.0, 0.3), 22, 0.8, 4.0, 'SwA')
+spray(1, o1 + V((0.0, -0.03, 0.0)), (0.4, -1.0, 0.3), 12, 1.1, 4.0, 'SwA')
 sc.frame_set(196); o2 = head_w('Y', 196, fwd=0.07, up=0.04, side=0.09)
-spray(196, o2, (0.4, -1.0, 0.3), 26, 0.9, 3.3, 'SwB')
+spray(196, o2 + V((0.0, -0.03, 0.0)), (0.4, -1.0, 0.3), 14, 1.2, 3.3, 'SwB')
 spray(170, head_w('Y', 170, fwd=0.07, up=0.04, side=0.09), (0.4, -1.0, 0.3), 12, 1.0, 1.0, 'SwC')
 # bruise: purple-blue swelling tint on YOUNG's left cheek/eye (object-space mask round an empty on his head bone)
 br = OB.new('BruiseCtr', None); C_CH.objects.link(br); br.parent = yrig; br.parent_type = 'BONE'; br.parent_bone = P + 'Head'

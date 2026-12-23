@@ -35,7 +35,7 @@ for k in range(2):
         r_.scale = (s, s, s); r_.keyframe_insert('scale', frame=f)
 # D: pink ring on the son's bruise (f605 "unusually damaged") and again at the macro (f652)
 for k, (fa, fb) in enumerate(((605, 648), (652, 716))):
-    r_ = ring('BruiseRing%d' % k, (0, 0, 0), (0, 0, 1), 0.05, PINK, fa, fb, 0.0028, 10.0, parent=br)
+    r_ = ring('BruiseRing%d' % k, (0, 0, 0), (0, 0, 1), 0.034, PINK, fa, fb, 0.0022, 10.0, parent=br)
     r_.rotation_euler = (0, 0, 0)
     for f, s in ((fa + 7, 1.0), (fb - 6, 1.12)):
         r_.scale = (s, s, s); r_.keyframe_insert('scale', frame=f)

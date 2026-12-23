@@ -46,7 +46,7 @@ for k in range(16):
     a = 2 * math.pi * k / 16
     w_ = wbox('Wall%02d' % k, (6.8, 0.3, 9.0), (17 * math.cos(a), 17 * math.sin(a), 4.5), wall, rot=(0, 0, a + math.pi / 2))
 # arena ceiling (navy) with a dark truss grid
-wbox('Ceiling', (36, 36, 0.3), (0, 0, 11.0), mat_basic('Ceiling', '#1C3558', 0.7))
+wbox('Ceiling', (36, 36, 0.3), (0, 0, 11.0), mat_basic('Ceiling', '#3A6A9E', 0.7))
 for k in range(-3, 4):
     wbox('CeilBeamX%d' % k, (36, 0.25, 0.4), (0, k * 4.5, 10.7), mat_basic('CeilBeam', '#121C2A', 0.5, metal=0.5))
     wbox('CeilBeamY%d' % k, (0.25, 36, 0.4), (k * 4.5, 0, 10.7), mat_basic('CeilBeam', '#121C2A', 0.5, metal=0.5))
