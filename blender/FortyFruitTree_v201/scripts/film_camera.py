@@ -106,7 +106,7 @@ K = {
      (941, (1.0, -1.95, 1.6), G2 + N2 * R2, 55, 5.6), (964, (0.98, -1.92, 1.6), G2 + N2 * R2, 62, 5.6),
      (966, (1.12, -2.15, 1.65), G3 + N3 * R3, 55, 5.6), (985, (1.1, -2.1, 1.64), G3 + N3 * R3, 62, 5.6),
      (1006, (1.05, -2.05, 1.62), G3 + N3 * R3, 70, 5.6)],
- 9: [(1007, G2 + D2 * 0.17 + N2 * (R2 + 0.13) + V3((0, 0, -0.03)), G2 + N2 * R2, 85, 9.0), (1045, G2 + D2 * 0.15 + N2 * (R2 + 0.15) + V3((0, 0, -0.03)), G2 + N2 * R2, 90, 9.0),
+ 9: [(1007, G2 + D2 * 0.30 + N2 * (R2 + 0.24) + V3((0, 0, -0.075)), G2 + N2 * R2, 72, 11.0), (1045, G2 + D2 * 0.27 + N2 * (R2 + 0.25) + V3((0, 0, -0.07)), G2 + N2 * R2, 78, 11.0),
      (1070, (0.80, -1.62, 1.62), G2 + V3((-0.1, -0.6, 0.8)) * 0.18, 50, 8.0), (1095, (0.66, -1.62, 1.68), SC2, 70, 8.0),
      (1146, (0.62, -1.75, 1.70), SC2, 75, 8.0)],
  10: [(1147, SC3 + V3((0.1, -0.4, 0.05)), SC3, 60, 11.0), (1185, SC3 + V3((0.05, -0.32, 0.03)), SC3, 70, 11.0),
@@ -201,10 +201,14 @@ for f in range(1, FEND + 1):
     camd.dof.focus_distance = seg_focus(seg, f, loc, tgt); camd.dof.aperture_fstop = fst
     cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
     camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
+JUMPS = set(TRANS) | {573, 720}
 for idb in (cam, camd):
     for fc_ in iter_fcurves(idb.animation_data.action):
-        for k in fc_.keyframe_points: k.interpolation = 'LINEAR'
+        for k in fc_.keyframe_points:
+            # hold the last frame before every set-up change: no interpolated smear across a camera jump
+            k.interpolation = 'CONSTANT' if int(round(k.co.x)) + 1 in JUMPS else 'LINEAR'
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+sc.render.motion_blur_position = 'START'   # blur samples [f, f+0.5]: a frame never mixes both sides of a jump
 # deformation blur only matters on the camera + fast hands; keep it off on the static set for speed
 for o in sc.objects:
     if o.type in ('MESH', 'CURVE') and o.name.startswith(('Ground', 'Scatter', 'Soil', 'Pit', 'CutTop', 'CutScatter')):
