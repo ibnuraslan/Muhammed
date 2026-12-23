@@ -115,3 +115,8 @@
   skin-break with the earlobe rim glow on "the skin".
 - Note for the fix list: the S7 section framing is a slow push for ~3 s (passes camera_check; reads calmer than the reference).
 - Measured 30 s/frame; 315 frames left => ETA ~10:10 UTC.
+
+## 08:30 UTC: status 13
+- 496/724 frames rendered; watched frames 1-991 (0-16.5 s): clean. S8: back outlined on "letting the back" and sinking into
+  the dermis in the section (fat lobules give way), peel closes, whip under the lobe into the S9 rear macro.
+- Measured 38 s/frame over the last hour (rear macro section is the slow part); 228 frames left => ETA ~10:55 UTC.
