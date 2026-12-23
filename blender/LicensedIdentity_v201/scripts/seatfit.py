@@ -35,6 +35,16 @@ def measure(o, objs=None):
     return seat, Vector((c.x, c.y, seat)), bdir
 def pelvis(rig, f):
     bpy.context.scene.frame_set(f); return rig.matrix_world @ rig.pose.bones[P + 'Hips'].head
+def lowest_body(rig, f, cen, r):
+    bpy.context.scene.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); low = None
+    for c in rig.children_recursive:
+        if c.type != 'MESH' or c.hide_render: continue
+        e = c.evaluated_get(dg); me = e.to_mesh(); mw = e.matrix_world
+        for v in me.vertices:
+            p = mw @ v.co
+            if (p.x - cen.x) ** 2 + (p.y - cen.y) ** 2 < r * r and p.z > cen.z - 0.25 and (low is None or p.z < low): low = p.z
+        e.to_mesh_clear()
+    return low
 def fit(act, f, seat_objs, stance_frames, buttock=0.10, back_off=0.03, turn=True):
     """seat_objs[0] is the movable root (all of seat_objs move together); stance_frames: the actor's stance keys to shift in z."""
     root = seat_objs[0]
@@ -56,7 +66,8 @@ def fit(act, f, seat_objs, stance_frames, buttock=0.10, back_off=0.03, turn=True
         if o.parent in seat_objs: continue
         o.location += d
     bpy.context.view_layer.update(); seat, cen, bdir = measure(root, seat_objs)
-    dz = (seat + buttock) - pv.z
+    low = lowest_body(act.rig, f, cen, 0.22)          # measured skin/cloth under the pelvis, not a fixed bone offset
+    dz = (seat + 0.006 - low) if low is not None else (seat + buttock) - pv.z
     # shift the actor's root z at its stance keys for this seated shot
     newST = []
     for (sf, x, y, z, yaw) in act.ST:

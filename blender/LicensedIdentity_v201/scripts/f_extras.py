@@ -83,7 +83,10 @@ for x_ in [o for o in C_EX.objects if o.name.startswith('X_seated')]:
         seat, cen, bdir = seatfit.measure(ch)
     ch.location += V((pv.x - cen.x, pv.y - cen.y, 0)) - fwd * 0.03; vl.update()
     seat, cen, bdir = seatfit.measure(ch)
-    dz = seat + 0.10 - pv.z
+    mws = [x_] + [c for c in x_.children_recursive if c.type == 'MESH']
+    lows = [(m_.matrix_world @ v.co).z for m_ in mws if m_.type == 'MESH' for v in m_.data.vertices
+            if ((m_.matrix_world @ v.co).xy - cen.xy).length < 0.22 and (m_.matrix_world @ v.co).z > seat - 0.25]
+    dz = (seat + 0.006 - min(lows)) if lows else seat + 0.15 - pv.z
     for fc_owner in (x_,):
         if x_.animation_data: x_.animation_data_clear()
     x_.location.z += dz

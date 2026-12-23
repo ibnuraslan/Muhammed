@@ -111,3 +111,22 @@
   - all build-6 fixes (phones, street man, billboard angle, arcade).
 - Booth f41–125 will be re-rendered from build 7 and spliced.
 - Measured: booth 17–23 s/frame (23 while a build shared the CPU). Remaining ≈ 2900 frames × ~15 s → **ETA ≈ 06:40 UTC** + ~15 min for splices.
+
+## 20:52 UTC (T+9:05): SEATING RULE pass (no render running right now)
+- Build 10: a seat fit for every seated set-up:
+  - booth stool (lead, stranger);
+  - office visitor chair (lead, double) and employee chair;
+  - café chairs (lead, friend);
+  - apartment sofa;
+  - 7 seated office extras.
+- Each fit turns the seat so its backrest is behind the sitter and slides the seat under the pelvis.
+- Front/side/3-4 stills (24) checked by eye:
+  - the backrest is behind the sitter on every chair and the sofa (the visitor chair and the sofa had faced the wrong way before);
+  - the café chairs were 1 m off and are now under the sitters;
+  - the stool stills were hidden by the truss, so seat_stills.py now hides occluders between lens and pelvis.
+- New seated-only crossing check (scripts/seat_cross.py, every 6 frames, body edges against seat meshes):
+  - the stool **fails**, with ~500 crossings per frame (trousers/shirt);
+  - probe: the body sat 4–6 cm into every seat, because the fit assumed a 10 cm hip-bone-to-skin offset where the real offset is 14–16 cm;
+  - fix: seatfit and the extras fit now put the *measured lowest body vertex* under the pelvis on the seat top (+6 mm).
+- Next: build 11 → seat_cross must report 0 → stills again → re-render every range with a seated person (booth 1–316, office 317–703, café 1025–1250, 1631→end).
+- Measured: booth ~20 s, office ~18 s, street ~11 s per frame. Re-render ≈ 5700 frames, odd frames only ≈ 2850 × ~16 s → **ETA ≈ 10:00 UTC** (Dec 24) for the full preview.

@@ -24,4 +24,11 @@ for job in JOBS:
     yaw = root.matrix_world.to_euler().z; fwd = Vector((math.cos(yaw), math.sin(yaw), 0)); left = Vector((-fwd.y, fwd.x, 0))
     for nm, d in (('front', fwd), ('side', left), ('34', (fwd + left).normalized())):
         cam.location = pv + d * 2.0 + Vector((0, 0, 0.25)); cam.rotation_euler = (pv + Vector((0, 0, 0.1)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        keep = {rig} | set(rig.children_recursive); hidden = []
+        for _ in range(40):   # hide occluders between lens and pelvis (truss, other furniture) so the seat contact is visible
+            dg = bpy.context.evaluated_depsgraph_get(); d_ = pv - cam.location
+            hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, cam.location, d_.normalized(), distance=d_.length - 0.45)
+            if not hit or ob in keep: break
+            ob = bpy.data.objects.get(ob.name) or ob; ob.hide_render = ob.hide_viewport = True; hidden.append(ob)
         r.filepath = os.path.join(OUT, f'seat_{rig_n}_{f}_{nm}.jpg'); bpy.ops.render.render(write_still=True)
+        for ob in hidden: ob.hide_render = ob.hide_viewport = False
