@@ -164,6 +164,6 @@ sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
-sc.view_settings.exposure = 0.78
+sc.view_settings.exposure = 0.85
 print('DEVICES_DONE', len(DEV))
 exec(open(os.path.join(HERE, 'camera.py')).read())

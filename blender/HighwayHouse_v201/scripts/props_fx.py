@@ -177,6 +177,15 @@ for o in DEVC.objects:
                         n.inputs['Use Original'].default_value = 0.0; n.inputs['Shirt Colour'].default_value = (*srgb('#1E2A44'), 1)
         if 'Hair' in o.name or 'Eye' in o.name or 'Teeth' in o.name or 'Tongue' in o.name or 'Mouth' in o.name:
             o.hide_render = True; o.hide_viewport = True
+for o in DEVC.objects:                       # same skin exposure on the developer's arm
+    if o.type == 'MESH':
+        for m in o.data.materials:
+            if m and 'Skin' in m.name and m.use_nodes:
+                Pd = m.node_tree.nodes.get('Principled BSDF')
+                if Pd and Pd.inputs['Base Color'].links:
+                    dk = m.node_tree.nodes.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs['Factor'].default_value = 1.0
+                    m.node_tree.links.new(Pd.inputs['Base Color'].links[0].from_socket, dk.inputs[6]); dk.inputs[7].default_value = (0.66, 0.64, 0.62, 1)
+                    m.node_tree.links.new(dk.outputs[2], Pd.inputs['Base Color'])
 DEV_IK = {}
 fa_ = DEV_RIG.pose.bones['mixamorig:RightForeArm']
 tgt_ = OB.new('DevIK_R', None); C_CH.objects.link(tgt_); pole_ = OB.new('DevPole_R', None); C_CH.objects.link(pole_)

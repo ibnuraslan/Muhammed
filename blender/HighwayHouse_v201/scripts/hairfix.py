@@ -66,6 +66,10 @@ def fix_moustache():
     mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
     src = P.inputs['Base Color'].links[0].from_socket
     L.new(src, mul.inputs[6]); L.new(mixf.outputs[0], mul.inputs[7]); L.new(mul.outputs[2], P.inputs['Base Color'])
+    # exposure of the skin albedo: the Tripo texture is bright; scale it so lit faces land at V 0.55-0.70 (NL-K / F9)
+    dk = N.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs['Factor'].default_value = 1.0; dk.name = 'SkinExposure'
+    src2 = P.inputs['Base Color'].links[0].from_socket
+    L.new(src2, dk.inputs[6]); dk.inputs[7].default_value = (0.66, 0.64, 0.62, 1); L.new(dk.outputs[2], P.inputs['Base Color'])
     # skin realism: SSS + roughness variation (NL skin recipe)
     P.inputs['Subsurface Weight'].default_value = 0.2
     P.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2); P.inputs['Subsurface Scale'].default_value = 0.008

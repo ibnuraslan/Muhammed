@@ -75,3 +75,19 @@
     so each hand went to the opposite side → mirrored; top views at f1915/2067/2080 show the hands on their own sides.
     Also a key added so the hands come down from his head on their own sides (f2064).
 - Final rig limb check and the pipeline checks (clip_scan, limb_check, body_prop_cross) are running on the fixed file.
+
+## 18:32 UTC (T+9:42)
+- The full preview from the 16:20–18:00 passes was watched as contact pages (all 26 pages, 1272 frames). Staging,
+  hands, devices and transitions read; the remaining fault was the grade on faces: **face-skin V 0.85–0.92** on most
+  face shots (NL-K target 0.55–0.70; F9 fails above 0.72) = the "waxy, overexposed" look the client rejected before.
+- Fix: skin albedo scaled ×0.66 (main rig + developer arm), face key 40→18 W (day), rim 28→16 W, day sky 0.55→0.9, exposure
+  0.78→0.85. Test frames 81/401/1283/1455/1695/1861: skin V 0.57–0.69, faces modelled by light.
+- Also fixed after watching: the photo-into-box macro (arm filled the lens → high side angle onto the photo), the
+  over-the-shoulder photo shot (shoulder filled half the frame → camera raised).
+- **Full clean re-render started 18:31** from the final file (so the preview matches the .blend exactly): 1272 frames at
+  ≈12 s/frame overall → **ETA ≈ 22:45 UTC**. Packaging is ready: `package.py` gives a 94 MB packed file; packed-file test
+  renders match the preview (RMSE 0.6–1.9 %).
+- Checks on the fixed file: rig limb check (arm/hand vs torso/head/legs, left vs right arm, every 6th frame) = 1 frame left
+  (f1051, 5 toe vertices 2 cm into the pipe walkway, not visible). Pipeline clip_scan flags "self" hits on every frame (its
+  MPFB group heuristics misread this rig, as in C27); limb_check finds no MPFB character; body_prop_cross: fingers in the
+  cheque (it is gripped), feet on the pipe walkway, hips on the kitchen chair, hands on the box — all intended contacts.

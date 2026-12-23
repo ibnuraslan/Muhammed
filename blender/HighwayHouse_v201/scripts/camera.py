@@ -124,13 +124,13 @@ ck(10, 1889, K + V((0.55, -0.15, 1.33)), FK(1889), 44, 2.8)
 FCR = lambda f: W(f, 0.30, 0, 1.66 - 0.55)
 ck(11, 1890, K + V((0.4, 0.6, 1.3)), W(1900, 0.4, 0, 0.5), 28, 4)
 ck(11, 1939, K + V((0.6, 0.45, 1.2)), W(1930, 0.4, 0, 0.6), 30, 4)
-ck(11, 1940, W(1950, -0.38, 0.62, 1.62), FR_HELD(1950) + V((0, 0, 0.1)), 40, 8)   # over his shoulder onto the photo
-ck(11, 1989, W(1980, -0.35, 0.60, 1.60), FR_HELD(1980) + V((0, 0, 0.12)), 44, 8)
+ck(11, 1940, W(1950, -0.12, 0.62, 1.95), FR_HELD(1950) + V((0, 0, 0.1)), 36, 8)   # over his shoulder onto the photo
+ck(11, 1989, W(1980, -0.08, 0.58, 1.92), FR_HELD(1980) + V((0, 0, 0.12)), 40, 8)
 ck(11, 1990, W(2000, 1.15, 0.25, 1.62), FCS(2000), 40, 2.8)
 ck(11, 2069, W(2060, 1.0, -0.10, 1.64), FCS(2060), 46, 2.8)
 # ---- S12 photo into the box; out of the pipe carrying the box
-ck(12, 2070, BOX_T + V((0.45, -0.55, 0.75)), BOX_T + V((0, 0, 0.32)), 40, 8)
-ck(12, 2097, BOX_T + V((0.38, -0.48, 0.66)), BOX_T + V((0, 0, 0.28)), 44, 8)
+ck(12, 2070, W(2080, 0.30, 0.62, 2.00), BOX_T + V((0, 0, 0.30)), 32, 8)
+ck(12, 2097, W(2090, 0.28, 0.56, 1.96), BOX_T + V((0, 0, 0.28)), 36, 8)
 ck(12, 2099, (2.6, -38.2, 1.45), (0.0, -34.0, 1.1), 28, 4)
 ck(12, 2162, (0.8, -38.8, 1.5), (-1.6, -35.6, 1.1), 30, 4)
 # ---- S13 in the car: hand on the box, glance back at the house, crane over the roof to the traffic ring
@@ -204,11 +204,11 @@ sc['cuts'] = sorted(CUTS)
 key_l = OB.new('FaceKey', bpy.data.lights.new('FaceKey', 'AREA')); C_CH.objects.link(key_l); key_l.data.size = 0.9
 key_l.data.color = srgb('#FFE6CC'); key_l.parent = GROOT; key_l.location = (1.3, 0.9, 2.3)
 key_l.rotation_euler = (V((0.1, 0, 1.55)) - V((1.3, 0.9, 2.3))).to_track_quat('-Z', 'Y').to_euler()
-drive(key_l.data, 'energy', '40 + 0*night')
+drive(key_l.data, 'energy', '18 + 4*night')
 rim_l = OB.new('FaceRim', bpy.data.lights.new('FaceRim', 'AREA')); C_CH.objects.link(rim_l); rim_l.data.size = 0.6
 rim_l.data.color = srgb('#BFE4FF'); rim_l.parent = GROOT; rim_l.location = (-1.2, -0.9, 2.1)
 rim_l.rotation_euler = (V((0.0, 0, 1.55)) - V((-1.2, -0.9, 2.1))).to_track_quat('-Z', 'Y').to_euler()
-drive(rim_l.data, 'energy', '28 + 22*night')
+drive(rim_l.data, 'energy', '16 + 10*night')
 for l_ in (key_l, rim_l):
     l_.data.cycles.max_bounces = 2 if hasattr(l_.data, 'cycles') else 0
 # kitchen lights: warm bulb, cool window

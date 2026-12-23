@@ -58,7 +58,7 @@ L.new(tdsk.outputs[0], dsk_tint.inputs[6]); dsk_tint.inputs[7].default_value = (
 mixw = N.new('ShaderNodeMix'); mixw.data_type = 'RGBA'; mixw.name = 'DayNight'
 L.new(tday.outputs[0], mixw.inputs[6]); L.new(dsk_tint.outputs[2], mixw.inputs[7]); L.new(mixw.outputs[2], bg.inputs['Color'])
 drive(mixw.inputs['Factor'], 'default_value', 'night')
-drive(bg.inputs['Strength'], 'default_value', '0.55*(1-night) + 0.9*night')
+drive(bg.inputs['Strength'], 'default_value', '0.9*(1-night) + 1.0*night')
 # sun: day key, off at night (a cool moon fill stays)
 sun = OB.new('Sun', bpy.data.lights.new('Sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.angle = math.radians(1.2); sun.data.color = srgb('#FFF1DC')
