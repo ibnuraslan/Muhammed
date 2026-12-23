@@ -1,0 +1,16 @@
+# RENDER_READY: ESC-004_v201 (split preview render, director protocol of Dec 24)
+
+- File: `ESC-004_v201_60fps.blend` (38.9 MB, everything packed incl. the VO; opens with factory startup). Timed to the client VO.
+- **Total frame range: 1 – 6037** (60 fps). The preview renders every odd frame (30 fps): 3019 frames.
+- Command (run in `blender/ESC-004_v201/`): `./render_range.sh START END` → `segments/seg_START_END.mkv` (lossless FFV1).
+  Settings are fixed inside `scripts/render_range.py`: 540×960, 4 spp + OIDN, bounces 3/2/2, transparent 8, no motion blur.
+
+| Range | START | END | odd frames | who |
+|---|---|---|---|---|
+| 1 | 1 | 1510 | 755 | this session (ESC-004 build) |
+| 2 | 1511 | 3020 | 755 | helper |
+| 3 | 3021 | 4530 | 755 | helper |
+| 4 | 4531 | 6037 | 754 | helper |
+
+- Expected cost on a 4-core cloud CPU: ~5 s/frame with the 2×2 split in the script → ~63 min per range.
+- Push only `segments/seg_START_END.mkv` (not the PNG frames) to branch `claude/esc-004-v201`.

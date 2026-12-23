@@ -8,7 +8,7 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 6889
+r.fps = 60; sc.frame_start = 1   # frame_end: kept from the file (retime_to_vo sets it to the VO length)
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -19,7 +19,7 @@ r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.ima
 r.filepath = '//render/ESC004_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
-for n in sc.compositing_node_group.nodes:
+for n in (sc.compositing_node_group.nodes if sc.compositing_node_group else []):
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 5
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (3, 3)
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (4, 4)
@@ -37,7 +37,7 @@ for snd in list(bpy.data.sounds):
     if snd.users == 0: bpy.data.sounds.remove(snd)
 # ---- heavy far meshes: decimate (machines and traffic cars are never seen closer than a few metres)
 import bmesh
-for me in [m for m in bpy.data.meshes if len(m.vertices) > 25000 and not m.name.startswith('Main_')]:
+for me in [m for m in bpy.data.meshes if len(m.vertices) > 25000 and not m.name.startswith(('Main_', 'MoonGround', 'Pile', 'PitFill'))]:
     tmp = bpy.data.objects.new('dec_tmp', me); sc.collection.objects.link(tmp)
     d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = 0.4 if len(me.vertices) > 60000 else 0.6
     dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
