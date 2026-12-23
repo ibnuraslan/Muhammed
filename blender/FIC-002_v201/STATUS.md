@@ -27,3 +27,21 @@
 - SFX: the studio CC0 sfx_library (Freesound API refused by the proxy after a burst); 61 cues + 3 beds, visible sources only.
 - Captions: 50 chunks (1–4 words, fixed client style) from the provisional timing; CC-BY credit line 48.49–53.49 s.
 - Preview pass 1 starting now (540×960, odd frames, 6 spp, 2 workers × 2 threads). Speed not measured yet.
+
+## 23:30 UTC (T+3:25)
+- Watch pass on build 4 (every 5th frame, 270×480, ~560 of 702 frames read on contact pages) + cast limb checks (every 10th frame,
+  all 4 rigs). Fixed in build 5:
+  - limb check: MAIN forearms 2 cm inside the counter/table (rest height raised), torso twist into the counter (B3), hands in the
+    cake's landing spot, the bite forearm inside the chest, finger/fork contacts under the rim; WOMAN: plate pressed into her body
+    during the carry (plate now offset in her facing frame), dropped arm through the table (hand now rests on it); OLDER: pinch
+    fingers inside the plate rims (grip moved out); SECOND: arms crossing for one frame at the stop (3011).
+  - watch pass: dishes popped into the chef's hands at f206 (now carried from frame 1), chef mannequin arms after the set-down (hands
+    rest on the counter), his face hidden by the cap on "die" (camera below the eye line), the pan through the chef's body (722),
+    MAIN's head in the top-downs, the fork popping in at 1770 (rides on the plate), the laugh too weak (open-mouth laugh keys),
+    car framing, airbag size, the camera starting inside the shifted door (2898), the bare grey seat wander, and hard jumps at
+    every beat boundary (the camera is now ONE continuous PCHIP path; hard reframes only at the orbit swap 1366/1367, the whip
+    landing 2582/2583 and the time jump 2897/2898).
+  - render speed: each set's static meshes merged into one object (92 / 62 / 215 objects -> 3) so per-frame sync is cheap.
+- **Measured: 540×960, 4 spp + OIDN, no motion blur, 4 threads: ~13 s/frame** (6 spp + motion blur: ~22 s/frame).
+- **Preview pass started 23:28 UTC** on build 5 (`film5.blend`): odd frames 1–3509 (30 fps), 2 workers × 2 threads →
+  1755 frames × ~13 s ≈ **6.3 h, ETA ≈ 05:45 UTC**. Changed ranges will be re-rendered and spliced as fixes land.

@@ -1,5 +1,21 @@
 # exec'd from film.py after f_perf: per-range set visibility, highlight devices (compositor outlines by object index), grade
 vl.use_pass_object_index = True
+GOLD, LIME, PINK, CYAN, RED, WHITE, ORANGE = '#FFC94A', '#B6FF3A', '#FF5FB0', '#38E8F0', '#FF3A3A', '#F4F4F4', '#FF9A2A'
+def pidx(objs, i):
+    for o_ in objs:
+        if o_ is None: continue
+        o_.pass_index = i
+        for c in getattr(o_, 'children_recursive', []): c.pass_index = i
+pidx([mpage, mpage3, covi], 1)
+pidx([CLO_W, CLO_M], 2)
+pidx([PLATE_W], 3)
+pidx([PLATE_M, CAKE, PLATE_H2, CAKE2], 4)
+pidx([rose, STK, rose2, STK2], 5)
+pidx([ban], 6)
+pidx([FORK], 7)
+pidx([CRUMB], 8)
+pidx([TL_RED] + ([OBJ.get('C_TrafficLight')] if OBJ.get('C_TrafficLight') else []), 9)
+pidx([RC2], 10)
 def _has_hide(o_):
     ad = o_.animation_data
     return ad is not None and ad.action is not None and any(fc.data_path == 'hide_render' for fc in iter_fcurves(ad.action))
@@ -28,22 +44,6 @@ for o_ in list(sc.objects):
     sn = _set_of(o_)
     if sn is None or o_.hide_render or _has_hide(o_): continue
     show_ranges(o_, [_SETR[sn]])
-GOLD, LIME, PINK, CYAN, RED, WHITE, ORANGE = '#FFC94A', '#B6FF3A', '#FF5FB0', '#38E8F0', '#FF3A3A', '#F4F4F4', '#FF9A2A'
-def pidx(objs, i):
-    for o_ in objs:
-        if o_ is None: continue
-        o_.pass_index = i
-        for c in getattr(o_, 'children_recursive', []): c.pass_index = i
-pidx([mpage, mpage3, covi], 1)
-pidx([CLO_W, CLO_M], 2)
-pidx([PLATE_W], 3)
-pidx([PLATE_M, CAKE, PLATE_H2, CAKE2], 4)
-pidx([rose, STK, rose2, STK2], 5)
-pidx([ban], 6)
-pidx([FORK], 7)
-pidx([CRUMB], 8)
-pidx([TL_RED] + ([OBJ.get('C_TrafficLight')] if OBJ.get('C_TrafficLight') else []), 9)
-pidx([RC2], 10)
 ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ng
 ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
 N = ng.nodes; Lk = ng.links
