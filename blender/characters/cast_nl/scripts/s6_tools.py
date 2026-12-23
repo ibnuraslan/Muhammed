@@ -60,6 +60,8 @@ for op in cfg.get('tex_fix', []):
     ob = bpy.data.objects[P + '_' + op['object']]
     fc = face_centres(ob); bx = np.array(op['box'])     # [[xmin,ymin,zmin],[xmax,ymax,zmax]] rest metres
     fm = np.all((fc >= bx[0]) & (fc <= bx[1]), axis=1)
+    for ex in op.get('exclude', []):
+        ex = np.array(ex); fm &= ~np.all((fc >= ex[0]) & (fc <= ex[1]), axis=1)
     if 'parts' in op and 'part' in ob.data.attributes:
         fl = np.empty(len(ob.data.polygons), np.int32); ob.data.attributes['part'].data.foreach_get('value', fl); fm &= np.isin(fl, op['parts'])
     if op.get('smooth_geo'):
@@ -78,6 +80,10 @@ for op in cfg.get('tex_fix', []):
             c2 = c2 + 0.5 * wv[:, None] * lap
             s3 = np.zeros((n_, 3)); np.add.at(s3, ed_[:, 0], c2[ed_[:, 1]]); np.add.at(s3, ed_[:, 1], c2[ed_[:, 0]])
             if not op.get('plain_smooth'): c2 = c2 - 0.53 * wv[:, None] * (s3 / np.maximum(dg_, 1)[:, None] - c2)
+        if me_.shape_keys:
+            dl_ = (c2 - vco).ravel()
+            for kb_ in me_.shape_keys.key_blocks:
+                kc_ = np.empty(n_ * 3); kb_.data.foreach_get('co', kc_); kb_.data.foreach_set('co', kc_ + dl_)
         me_.vertices.foreach_set('co', c2.ravel()); me_.update()
         cs_ = ob.modifiers.get('CorrectiveSmooth')
         if cs_:
@@ -241,6 +247,10 @@ if gr and (P + '_Glasses') in bpy.data.objects:
     from mathutils.bvhtree import BVHTree
     y0 = gr['y0']; keep = gr['keep_side']       # keep_side -1: keep y < y0 (character right), mirror to the left
     go = bpy.data.objects[P + '_Glasses']; gm = go.data
+    from mathutils.kdtree import KDTree
+    gkd = KDTree(len(gm.vertices))
+    for i_, v_ in enumerate(gm.vertices): gkd.insert(v_.co, i_)
+    gkd.balance()
     bm = bmesh.new(); bm.from_mesh(gm)
     kill = [f for f in bm.faces if (f.calc_center_median().y - y0) * keep < 0]
     bmesh.ops.delete(bm, geom=kill, context='FACES')
@@ -280,6 +290,8 @@ if gr and (P + '_Glasses') in bpy.data.objects:
         for e in comp:
             for v in e.verts: deg[v] = deg.get(v, 0) + 1
         if len(comp) < 3 or any(d % 2 for d in deg.values()): continue
+        onglass = np.mean([gkd.find(v.co)[2] < 1e-5 for v in deg])
+        if onglass < 0.8: continue     # a body/hair or body/shirt seam, not a hole left by the frame
         uv0 = comp[0].link_faces[0].loops[0][uvl].uv.copy()
         res = bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=comp)
         nf = [g for g in res['geom'] if isinstance(g, bmesh.types.BMFace)]

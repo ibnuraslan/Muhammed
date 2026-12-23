@@ -112,7 +112,9 @@ bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
 EYEFRONT = {}
 for s in ('R', 'L'):
     E = EYE[s]; m = headv & (co[:, 1] > E['y0']) & (co[:, 1] < E['y1']) & (np.abs(co[:, 2] - E['zc']) < 0.006)
-    EYEFRONT[s] = float(co[m, 0].max())
+    if 'rigid0' in me.attributes:   # glasses frame stands proud of the eye: measure the skin, not the frame
+        r0_ = np.zeros(len(co), np.float32); me.attributes['rigid0'].data.foreach_get('value', r0_); m &= r0_ < 0.5
+    EYEFRONT[s] = float(co[m, 0].max()) if 'rigid0' not in me.attributes else float(np.percentile(co[m, 0], 70) + 0.003)
 cut = []
 for v in bm.verts:
     x, y, z = v.co

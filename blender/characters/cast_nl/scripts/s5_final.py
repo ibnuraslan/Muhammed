@@ -98,6 +98,30 @@ def smooth_cols(cols, region, iters, lam=0.5):
     W[:, idx] = sub
 def seg_t(p, a_, b_):
     d = b_ - a_; return np.clip(((p - a_) @ d) / (d @ d), -0.5, 1.5)
+# re-gate by the final vertex labels (s4 splits change ownership after s3 skinned): hands/arms/legs keep only their chain
+def _chain(kind, s_):
+    if kind == 'hand': return [nm('ForeArm', s_), nm('Hand', s_)] + [nm('Hand%s%d' % (f, k), s_) for f in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky') for k in (1, 2, 3)]
+    if kind == 'arm': return [nm('Shoulder', s_), nm('Arm', s_), nm('ForeArm', s_), nm('Hand', s_), nm('Spine2')]
+    if kind == 'leg': return [nm('Hips'), nm('Spine'), nm('UpLeg', s_), nm('Leg', s_), nm('Foot', s_)]
+for s_ in ('L', 'R'):
+    for kind in ('hand', 'arm', 'leg'):
+        rows = np.nonzero(sel(kind + s_))[0]
+        if not len(rows): continue
+        keep = [gi[c] for c in _chain(kind, s_) if c in gi]
+        mask = np.zeros(len(names), bool); mask[keep] = True
+        sub = W[rows]; bad = sub[:, ~mask].sum(1); sub[:, ~mask] = 0
+        z_ = sub.sum(1) < 1e-4
+        if z_.any():
+            tgt = gi[nm('Hand', s_)] if kind == 'hand' else gi[nm('ForeArm', s_)] if kind == 'arm' else gi[nm('UpLeg', s_)]
+            sub[z_, tgt] = 1.0
+        W[rows] = sub
+        log('regate', kind + s_, 'rows', len(rows), 'with foreign weight', int((bad > 1e-3).sum()), 'emptied', int(z_.sum()))
+# torso garment: never forearm / hand / finger weights
+rows = np.nonzero(sel('shirt'))[0]
+badc = [gi[x] for x in names if any(t in x for t in ('ForeArm', 'Hand'))]
+lost = W[np.ix_(rows, badc)].sum(1); W[np.ix_(rows, badc)] = 0
+W[rows, gi[nm('Spine1')]] += lost
+log('regate torso: rows with forearm/hand weight', int((lost > 1e-3).sum()))
 # smooth the raw heat a little everywhere off the head/hands (removes heat speckle on loose cloth)
 body_reg = (~sel('head', 'hair', 'handL', 'handR')).astype(float)
 smooth_cols(names, body_reg * 0.6, 3)
@@ -198,7 +222,8 @@ if cfg.get('sleeve_arms'):
 crz = min(Hd(nm('UpLeg', 'L'))[2], Hd(nm('UpLeg', 'R'))[2])
 for s in ('L', 'R'):
     lg = sel('leg' + s) | sel('shirt')
-    mf = ss(cfg.get('crotch_w', 0.045), 0.0, np.abs(co[:, 1])) * ss(crz - 0.16, crz - 0.04, co[:, 2]) * lg
+    cz0, cz1 = cfg.get('crotch_z', [-0.16, -0.04])
+    mf = ss(cfg.get('crotch_w', 0.045), 0.0, np.abs(co[:, 1])) * ss(crz + cz0, crz + cz1, co[:, 2]) * lg
     ul = gi[nm('UpLeg', s)]; mv = W[:, ul] * mf * 0.85
     W[:, ul] -= mv; W[:, gi[nm('Hips')]] += mv
 log('crotch midline blended to Hips')

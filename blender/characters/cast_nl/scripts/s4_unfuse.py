@@ -62,7 +62,7 @@ for s, side in (('L', 'Left'), ('R', 'Right')):
             for v in e.verts: deg[v] = deg.get(v, 0) + 1
         ends = [v for v, d in deg.items() if d == 1]
         if len(ends) == 2:
-            ne = bm.edges.get(ends) or bm.edges.new(ends); comp = comp + [ne]
+            ne = bm.edges.get(ends) or bm.edges.new(ends); comp = comp + ([ne] if ne not in comp else [])
         elif ends:
             log(s, 'boundary chain not closable (part %d, %d edges, %d ends) left as is' % (lab, len(comp), len(ends))); continue
         f0 = comp[0].link_faces[0]; uv0 = f0.loops[0][uvl].uv.copy()   # one texel: uniform colour patch
@@ -81,6 +81,66 @@ hcut = [e for e in bm.edges if len(e.link_faces) == 2 and (
         (e.link_faces[0][pl] in HAIR) != (e.link_faces[1][pl] in HAIR)) and not any(f[pl] in HEADP for f in e.link_faces)]
 if hcut and cfg.get('split_hair', True):
     bmesh.ops.split_edges(bm, edges=hcut); log('hair split from garments: edges', len(hcut))
+# hands resting on thighs / hips: split hands from everything but their own sleeve, close the small openings
+for s, side in (('L', 'Left'), ('R', 'Right')):
+    HND = set(SEM['hand' + s]); OWN = set(SEM['arm' + s]) | HND
+    LEGS = set(SEM.get('legL', [])) | set(SEM.get('legR', [])) | set(SEM.get('footL', [])) | set(SEM.get('footR', []))
+    SLV_ = set(SEM['arm' + s])
+    hc = [e for e in bm.edges if len(e.link_faces) == 2 and (
+          (e.link_faces[0][pl] in HND and e.link_faces[1][pl] not in OWN) or (e.link_faces[1][pl] in HND and e.link_faces[0][pl] not in OWN)
+          or (e.link_faces[0][pl] in SLV_ and e.link_faces[1][pl] in LEGS) or (e.link_faces[1][pl] in SLV_ and e.link_faces[0][pl] in LEGS))]
+    if not hc: continue
+    old_b = set(e for e in bm.edges if e.is_boundary)
+    bmesh.ops.split_edges(bm, edges=hc)
+    nb = [e for e in bm.edges if e.is_boundary and e not in old_b]
+    seen = set(); bs = set(nb); nf_tot = 0
+    for e0 in nb:
+        if e0 in seen: continue
+        comp = []; st = [e0]; seen.add(e0); lab0 = e0.link_faces[0][pl]
+        while st:
+            e = st.pop(); comp.append(e)
+            for v in e.verts:
+                for e2 in v.link_edges:
+                    if e2 in bs and e2 not in seen and e2.link_faces[0][pl] == lab0: seen.add(e2); st.append(e2)
+        deg = {}
+        for e in comp:
+            for v in e.verts: deg[v] = deg.get(v, 0) + 1
+        ends = [v for v, d in deg.items() if d == 1]
+        if len(ends) == 2:
+            ne = bm.edges.get(ends) or bm.edges.new(ends); comp = comp + ([ne] if ne not in comp else [])
+        elif ends or len(comp) < 3: continue
+        uv0 = comp[0].link_faces[0].loops[0][uvl].uv.copy()
+        res = bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=comp)
+        nf = [g for g in res['geom'] if isinstance(g, bmesh.types.BMFace)]
+        for f in nf:
+            f[pl] = lab0
+            for l in f.loops: l[uvl].uv = uv0
+        bmesh.ops.recalc_face_normals(bm, faces=list(set(nf) | {f for e in comp for f in e.link_faces}))
+        nf_tot += len(nf)
+    log(s, 'hand un-fused from body/legs: edges', len(hc), 'fill faces', nf_tot)
+# tiny disconnected islands left by the splits take the label of the nearest face of a big component
+bm.faces.ensure_lookup_table()
+comp = -np.ones(len(bm.faces), int); sizes = []
+for f0 in bm.faces:
+    if comp[f0.index] >= 0: continue
+    st = [f0]; comp[f0.index] = len(sizes); nn = 0
+    while st:
+        f = st.pop(); nn += 1
+        for e in f.edges:
+            for g in e.link_faces:
+                if comp[g.index] < 0: comp[g.index] = len(sizes); st.append(g)
+    sizes.append(nn)
+sizes = np.array(sizes); small = sizes[comp] < cfg.get('island_max', 300)
+if small.any():
+    from mathutils.kdtree import KDTree
+    cen = np.array([f.calc_center_median()[:] for f in bm.faces]); big = np.nonzero(~small)[0]
+    kd = KDTree(len(big))
+    for k_, i in enumerate(big): kd.insert(cen[i], k_)
+    kd.balance(); ch = 0
+    for i in np.nonzero(small)[0]:
+        lab_new = bm.faces[big[kd.find(cen[i])[1]]][pl]
+        if bm.faces[i][pl] != lab_new: bm.faces[i][pl] = lab_new; ch += 1
+    log('small islands', int((sizes < cfg.get('island_max', 300)).sum()), 'faces relabelled', ch)
 bm.to_mesh(me); bm.free(); me.update()
 n = len(me.vertices); fl = np.empty(len(me.polygons), np.int32); me.attributes['part'].data.foreach_get('value', fl)
 pv = np.empty(len(me.loops), np.int64); me.loops.foreach_get('vertex_index', pv)
