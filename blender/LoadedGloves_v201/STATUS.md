@@ -53,3 +53,13 @@
     many frames, but the unposed rest mesh already scores 37-95 (`checks/rest_young.json`, `rest_second.json`): the Tripo
     jacket/hoodie sleeves are sculpted into the torso. A baseline of the clothing, not animation; the hands/arms are checked by eye.
 - Render rate ~13 s/frame overall when nothing else runs; 30/1413 frames valid after the restarts -> ETA ~20:00 UTC.
+
+## 15:20 UTC (T+2:50)
+- More faults caught while frames rendered, fixed, render file hot-swapped (only unrendered or cleared frames affected):
+  SECOND's maroon-hoodie recolour was also tinting his skin red (texture sampled: hoodie hue 0.98-1.00 / sat 0.8-0.9, skin
+  hue 0.04-0.06 / sat 0.5-0.6 -> mask tightened; S01-S02 cleared and re-rendering); the grab macro clipped SECOND's chin at
+  the top edge (re-aimed); the father's run swung his near arm behind his body (now forward/hip swing, fists); the first cell
+  shot cut the trainer at the frame edge (wider, both men framed); medium two-shots tilted down (less ceiling).
+- Full-res (1080x1920) hand crops checked: the grab (fingers wrap under the glove, arm to the frame edge), the squeeze, the
+  father's hands on his knees in S10: clean.
+- 86/1413 preview frames valid on the current file; ~12-15 s/frame overall -> ETA ~20:30 UTC.

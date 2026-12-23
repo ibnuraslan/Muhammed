@@ -50,7 +50,7 @@ def recolour_region(body, src_hex, dst_hex, tol=0.18, name='Recol'):
     wr = N.new('ShaderNodeMath'); wr.operation = 'PINGPONG'; L.new(sub.outputs[0], wr.inputs[0]); wr.inputs[1].default_value = 0.5
     mk = N.new('ShaderNodeMapRange'); L.new(wr.outputs[0], mk.inputs['Value']); mk.inputs['From Min'].default_value = tol
     mk.inputs['From Max'].default_value = tol * 0.6
-    sk = N.new('ShaderNodeMapRange'); L.new(hsv.outputs[1], sk.inputs['Value']); sk.inputs['From Min'].default_value = 0.3; sk.inputs['From Max'].default_value = 0.45
+    sk = N.new('ShaderNodeMapRange'); L.new(hsv.outputs[1], sk.inputs['Value']); sk.inputs['From Min'].default_value = 0.62; sk.inputs['From Max'].default_value = 0.72   # skin is sat 0.5-0.6
     mm = N.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; L.new(mk.outputs['Result'], mm.inputs[0]); L.new(sk.outputs['Result'], mm.inputs[1])
     # keep the original value (folds), new hue/sat
     r2, g2, b2 = [int(dst_hex.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]; h1, s1, v1 = colorsys.rgb_to_hsv(r2, g2, b2)

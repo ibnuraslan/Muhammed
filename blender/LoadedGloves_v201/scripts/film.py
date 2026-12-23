@@ -28,7 +28,7 @@ mroot, mrig, mbody = append_char(f'{WK}/main_rig.blend', 'Main', C_CH); main_loo
 yroot, yrig, ybody = append_char(f'{WK}/young_rig.blend', 'Young', C_CH); skin_look(ybody)
 sroot, srig, sbody = append_char(f'{WK}/second_rig.blend', 'Second', C_CH); skin_look(sbody)
 oroot, orig, obody = append_char(f'{WK}/older_rig.blend', 'Older', C_CH); skin_look(obody)
-recolour_region(sbody, '#C0202A', '#6E1626', tol=0.06)          # SECOND: bright-red hoodie -> maroon (brief)
+recolour_region(sbody, '#C0202A', '#6E1626', tol=0.03)   # hoodie hue 0.98-1.00 sat 0.8-0.9; skin hue 0.04-0.06 is left alone          # SECOND: bright-red hoodie -> maroon (brief)
 CH = {'M': (mroot, mrig, mbody, 1.78), 'Y': (yroot, yrig, ybody, 1.75), 'S': (sroot, srig, sbody, 1.80), 'O': (oroot, orig, obody, 1.70)}
 IK = {k: add_ik(v[1], C_CH, k) for k, v in CH.items()}
 
@@ -306,10 +306,13 @@ for f in (785, 820, 860, 890):
     grip(mrig, f, 'L', 'relaxed'); grip(mrig, f, 'R', 'relaxed')
 look('M', 785, Wc('S', 785, (0, 0, 2.3)), 0); look('M', 840, Wc('S', 840, (0, 0, 2.3)), 4)
 face(785, 'determined', 10); face(830, 'angry', 10); face(870, 'determined', 8)
+def Wm_(f, l):
+    sc.frame_set(f); return mroot.matrix_world @ V(l)
 for i, f in enumerate(range(891, 948, 7)):        # run cycle (upper body only shows): alternate arm swing, bob, pitch
     sg = 1 if i % 2 else -1
-    key_arm_w('M', 'L', f, Wc('M', f, (0.18 * sg, 0.22, 1.02 + 0.06 * (sg > 0))), Wc('M', f, (-0.4, 0.6, 0.9)))
-    key_arm_w('M', 'R', f, Wc('M', f, (-0.18 * sg, -0.22, 1.02 + 0.06 * (sg < 0))), Wc('M', f, (-0.4, -0.6, 0.9)))
+    xl = 0.24 if sg > 0 else 0.02; xr = 0.24 if sg < 0 else 0.02          # swing forward / to the hip, never behind the body
+    key_arm_w('M', 'L', f, Wm_(f, (xl, 0.22, 1.08 + 0.08 * (sg > 0))), Wm_(f, (-0.4, 0.6, 0.9)))
+    key_arm_w('M', 'R', f, Wm_(f, (xr, -0.22, 1.08 + 0.08 * (sg < 0))), Wm_(f, (-0.4, -0.6, 0.9)))
     grip(mrig, f, 'L', 'fist'); grip(mrig, f, 'R', 'fist')
     hips('M', f, -0.03 + 0.03 * (i % 2))
     spine('M', f, 16, 4 * sg)
