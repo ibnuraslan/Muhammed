@@ -17,6 +17,7 @@ vl = bpy.context.view_layer
 vl.layer_collection.children['LIB'].exclude = False
 C_CH = coll('CHAR'); C_FX = coll('FX'); C_DEV = coll('DEVICES')
 RR = bpy.data.objects['RaftRig']
+for _n in ('Ocean', 'SeaFar', 'Deep'): bpy.data.objects[_n].cycles.use_motion_blur = False
 SH = {}   # shot id -> (f0, f1)
 for sid, a, b in [(1, 1, 47), (2, 47, 86), (3, 86, 127), (4, 127, 181), (5, 181, 225), (6, 225, 275), (7, 275, 309), (8, 309, 348),
                   (9, 348, 410), (10, 410, 452), (11, 452, 499), (12, 499, 536), (13, 536, 589), (14, 589, 643), (15, 643, 705),

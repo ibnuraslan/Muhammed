@@ -33,7 +33,7 @@ def hook_pts():
         th = math.pi * 1.15 * j / rest
         pts.append((0.010 - 0.010 * math.cos(th), 0.0, -0.046 - 0.010 * math.sin(th) + (0.004 * (j / rest) ** 3 if j > rest * 0.85 else 0)))
     return pts
-SPRING = poly_curve('Spring', coil_pts(), 0.0009, M_STEEL)
+SPRING = poly_curve('Spring', coil_pts(), 0.0014, M_STEEL)
 SPRING.shape_key_add(name='Basis')
 for nm, fn in (('straight', straight_pts), ('hook', hook_pts)):
     kb = SPRING.shape_key_add(name=nm)
@@ -44,7 +44,7 @@ def spring_shape(f, straight, hookv):
     SKS['hook'].value = hookv; SKS['hook'].keyframe_insert('value', frame=f)
 
 # ---- static hook for the line (same J shape, eye at the top)
-HOOK = poly_curve('Hook', hook_pts(), 0.0009, M_STEEL)
+HOOK = poly_curve('Hook', hook_pts(), 0.0014, M_STEEL)
 
 # ---- fishing line: 2 control points on hook empties (hand end, far end) + a sag point
 M_LINE = emit_mat('Line', '#EEF6F8', 0.6)

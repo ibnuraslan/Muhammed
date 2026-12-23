@@ -67,11 +67,12 @@ Ls.new(mxs.outputs[0], Ns['Material Output'].inputs['Surface'])
 bpy.ops.mesh.primitive_plane_add(size=2)
 oc = bpy.context.active_object; oc.name = 'Ocean'; link(oc, C_SEA)
 om = oc.modifiers.new('Ocean', 'OCEAN')
-om.geometry_mode = 'GENERATE'; om.resolution = 14; om.spatial_size = 40; om.repeat_x = 7; om.repeat_y = 7
+om.geometry_mode = 'GENERATE'; om.resolution = 11; om.spatial_size = 40; om.repeat_x = 5; om.repeat_y = 5
 om.wave_scale = 0.30; om.choppiness = 1.1; om.wind_velocity = 9.0; om.wave_alignment = 0.35; om.wave_direction = 0.6
 om.use_foam = True; om.foam_layer_name = 'foam'; om.foam_coverage = 0.25; om.random_seed = 7
 om.time = 1.0
-oc.location = (-140, -140, -0.10)   # GENERATE builds from the origin corner: centre the 200 m tile on the raft
+oc.location = (-100, -100, -0.10)
+oc.cycles.use_motion_blur = False   # deformation blur on the 1.5 M-vertex sea doubled the render time   # GENERATE builds from the origin corner: centre the 200 m tile on the raft
 om.keyframe_insert('time', frame=1)
 om.time = 1.0 + 2330 / 60 * 0.9; om.keyframe_insert('time', frame=2330)
 for fc in iter_fcurves(oc.animation_data.action):

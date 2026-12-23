@@ -34,3 +34,12 @@ Nothing has been sent to the client.
 - Captions (client's fixed style, 46 chunks) + CC-BY credit line (end−10 s → end−5 s) done; SFX mix: 90 cues on visible actions + sea bed.
 - **Preview render restarted 14:06** from the exact package: 540×960, 30 fps, 6 spp + OIDN, motion blur, 4 workers × 1 thread.
   Measured ~38 s/frame per worker ≈ 9.5 s/frame overall → **ETA ≈ 17:10 UTC**.
+
+## 15:04 UTC (T+2:32)
+- Preview pass (restarted 14:31 after fixing: shark lying across the raft with half its body over the water → now along the raft facing him;
+  MAIN standing on the tin → tin moved, stances re-placed; the line visible from the knife hand → line only while fishing; 3 sea speed-ups:
+  no deformation blur on the sea, lighter sea tiles, preview light paths 3/1/1/2, 5 spp + OIDN). Measured **8.4 frames/min with 2 workers × 2 threads
+  (≈7 s/frame overall, 14 s per frame per worker)**; 286/1165 frames done → **ETA ≈ 16:50 UTC**.
+- Watched so far (contact sheets): f1–260 and f1165–1310. S04 bend was unreadable (wire hidden behind fingers/torch) → thicker wire,
+  camera from his left; f1–225 will be re-rendered from the updated package after the main pass.
+- Grade on the frames so far (NL-K, above the caption band): luma 108, p2 11, p98 210, SD 61, clip 0 %, colourfulness 59, S 0.49. style_check 5/5.

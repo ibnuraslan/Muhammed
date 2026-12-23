@@ -28,8 +28,8 @@ stance(901, -0.28, 0.72, 105, 'stand')               # S20-S21 at the post with 
 stance(977, 0.12, -0.05, 0, 'kneel')                 # S22-S24 fishing again
 stance(1106, -0.38, -0.05, 0, 'brace')               # S25 haul (standing braced)
 stance(1247, -0.47, 0.05, 0, 'sitback')              # S28 knocked back onto his palms
-stance(1292, -0.42, -0.02, 0, 'kneel1')              # S29 grab the tin
-stance(1347, -0.38, -0.08, 0, 'stand')               # S30-S31 the tin overhead, the blows
+stance(1292, -0.38, -0.45, 0, 'kneel1')              # S29 grab the tin
+stance(1347, -0.12, -0.62, 0, 'stand')               # S30-S31 the tin overhead, the blows
 stance(1452, 0.0, 0.2, -30, 'kneel')                 # S32 eating (shark strips on the line behind)
 stance(1503, 0.0, 0.0, -90, 'stand', z=SHIP_DECK_Z)  # S33-S35 flashback on the ship deck, at the rail (facing -Y, the sea side)
 stance(1646, 0.05, 0.05, 30, 'heels')                # S36-S38 alone on the raft
@@ -42,8 +42,8 @@ stance(2189, 0.12, -0.05, 10, 'kneel'); stance(2230, 0.12, -0.05, 0, 'kneel', in
 stance(2244, 0.22, -0.05, 0, 'stand')                # S46-S47 standing, grabbing the ring
 stance(410, 0.12, -0.05, 0, 'kneel', interp='BEZIER'); stance(426, 0.12, -0.05, 0, 'kneel_lean', interp='BEZIER'); stance(452, 0.12, -0.05, 0, 'kneel_lean')
 stance(499, 0.08, -0.05, 0, 'kneel_lean', interp='BEZIER'); stance(512, 0.0, -0.05, 0, 'kneel')
-stance(1399, -0.38, -0.08, 0, 'stand', interp='BEZIER'); stance(1405, -0.38, -0.08, 0, 'brace', interp='BEZIER'); stance(1420, -0.38, -0.08, 0, 'stand', interp='BEZIER')
-stance(1430, -0.38, -0.08, 0, 'brace', interp='BEZIER'); stance(1446, -0.38, -0.08, 0, 'stand')
+stance(1399, -0.12, -0.62, 0, 'stand', interp='BEZIER'); stance(1405, -0.12, -0.62, 0, 'brace', interp='BEZIER'); stance(1420, -0.12, -0.62, 0, 'stand', interp='BEZIER')
+stance(1430, -0.12, -0.62, 0, 'brace', interp='BEZIER'); stance(1446, -0.12, -0.62, 0, 'stand')
 stance(1590, 0.0, 0.0, -90, 'stand', z=SHIP_DECK_Z, interp='BEZIER'); stance(1601, 0.0, 0.0, -90, 'brace', z=SHIP_DECK_Z)
 build_stances()
 
@@ -111,10 +111,12 @@ for f, p in ((225, local_pt(225, 0.36, -0.14, 0.92)), (236, local_pt(236, 0.06, 
 bodies([(225, 8, 14, -6), (236, 2, 18, -10, 0, -8), (248, 14, 20, -4, 0, 6), (262, 12, 24, -2), (305, 13, 26, -2)])
 cR2, aR2, MhR2 = grip_world('R', 225, 'fist')
 hold_world(E_LH, 'R', 225, Matrix.Translation(cR2))
-show_between(LINE, 225, 1019 + 60)
+show_between(LINE, 225, 548)
+key_hide(LINE, 977, False); key_hide(LINE, 1200, True)
 set_index(LINE, 0)
 HOOK.parent = E_LE; HOOK.location = (0, 0, 0)
-show_between(HOOK, 225, 1080)
+show_between(HOOK, 225, 548)
+key_hide(HOOK, 977, False); key_hide(HOOK, 1200, True)
 # far end: hangs, flies, splashes, sinks
 LANDA = V3((1.65, -0.40, -0.10))
 key_loc(E_LE, 225, cR2 + V3((0, 0, -0.22))); key_loc(E_LE, 236, cR2 + V3((-0.25, -0.05, -0.30)))
@@ -334,16 +336,16 @@ for k, f in enumerate((1112, 1138, 1160)):
     splash('SplashThrash%d' % k, V3((1.6 - 0.3 * k, -0.5 + 0.1 * k, -0.1)), f, n=18, spread=0.35, up=1.1, size=0.014, seed=k)
 face(1106, 'strain', 4); face(1118, 'fear'); face(1130, 'strain'); face(1144, 'puff'); face(1156, 'fear'); face(1168, 'strain')
 # S26 slides up over the edge onto the planks; S27 thrash + snap (jaws stop short of his shin); S28 he falls back
-SK_DECK = V3((0.46, -0.10, DECK + 0.12))
-for f, p, r in ((1188, (0.62, -0.15, DECK + 0.10), (-14, 0, 120)), (1200, SK_DECK, (0, 0, 100)), (1215, SK_DECK, (0, 0, 96))):
+SK_DECK = V3((0.48, -0.10, DECK + 0.03))
+for f, p, r in ((1188, (0.78, -0.12, DECK + 0.08), (-10, 0, 35)), (1200, SK_DECK, (0, 0, 8)), (1215, SK_DECK, (0, 0, 4))):
     key_loc(SK, f, p, r)
 splash('SplashSlide', V3((0.74, -0.15, 0.1)), 1186, n=26, spread=0.3, up=0.9, size=0.013)
 show_between(SK, 1019, 1452 + 1)
 shark.location = (0, 0, -50)
 # thrash on the deck: yaw swings, the head end reaches toward him (stays >= 0.15 m from his shin)
-for f, yw, xo in ((1222, 78, 0.0), (1228, 112, 0.02), (1232, 72, -0.02), (1238, 108, 0.0), (1244, 82, 0.0), (1252, 104, 0.01), (1262, 90, 0.0), (1292, 92, 0.0)):
+for f, yw, xo in ((1222, -14, 0.0), (1228, 16, 0.02), (1232, -20, 0.03), (1238, 12, 0.0), (1244, -10, 0.02), (1252, 8, 0.01), (1262, -4, 0.0), (1292, 0, 0.0)):
     key_loc(SK, f, SK_DECK + V3((xo, 0, 0.0)), (0, 0, yw))
-wiggle(SK, 1215, 1300, axis=0, amp=6, period=7, base=(0, 0, 96))
+wiggle(SK, 1215, 1300, axis=1, amp=7, period=7, base=(0, 0, 0))
 for k, f in enumerate((1222, 1232, 1244)):
     splash('SplashDeckT%d' % k, SK_DECK + V3((0.1, 0.35 - 0.3 * k, 0)), f, n=14, spread=0.25, up=0.7, size=0.010, seed=10 + k)
 grip(rig, 1176, 'R', 'relaxed'); grip(rig, 1176, 'L', 'relaxed')
@@ -362,7 +364,7 @@ face(1250, 'fear', 3); face(1262, 'jawdrop', 6); face(1276, 'fury', 5); face(128
 blink(1270)
 
 # ==================== S29-S32: the water container, the blows, eating ====================
-TIN_DECK = local_pt(1292, 0.05, -0.36, DECK)
+TIN_DECK = V3((-0.40, -0.86, DECK))
 TIN_D = dup_tree(tin, 'Deck'); TIN_D.parent = RR; TIN_D.location = TIN_DECK; TIN_D.rotation_euler = (0, 0, math.radians(20)); set_index(TIN_D, 8)
 show_between(TIN_D, 1, 1332)
 TIN_TOP = TIN_DECK + V3((0, 0, 0.345))
@@ -379,7 +381,7 @@ show_between(TIN_H, 1332, 1452)
 tin.location = (0, 0, -50)
 face(1292, 'fury'); face(1306, 'determined'); face(1320, 'focus'); face(1334, 'fury', 5)
 # overhead (S30) and two blows (1405, 1430) landing on the shark's head
-SK_HEAD = SK_DECK + V3((-0.02, -0.62, 0.20))
+SK_HEAD = SK_DECK + V3((-0.02, -0.66, 0.24))
 for f, p, sw in ((1347, local_pt(1347, 0.25, -0.20, 1.10), 80), (1362, local_pt(1362, 0.22, -0.32, 1.70), 140), (1385, local_pt(1385, 0.20, -0.36, 1.90), 150),
                  (1399, local_pt(1399, 0.20, -0.36, 1.92), 152)):
     hand('R', f, p, swing=sw, twist=-80)
