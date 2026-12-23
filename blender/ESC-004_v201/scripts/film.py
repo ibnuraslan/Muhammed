@@ -674,10 +674,10 @@ M_LINE = bpy.data.materials.new('BoundaryGlow'); M_LINE.use_nodes = True
 Nl = M_LINE.node_tree.nodes
 for n in list(Nl):
     if n.type == 'BSDF_PRINCIPLED': Nl.remove(n)
-em = Nl.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb('#33E6FF'), 1); em.inputs['Strength'].default_value = 6.0
+em = Nl.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb('#33E6FF'), 1); em.inputs['Strength'].default_value = 3.5
 M_LINE.node_tree.links.new(em.outputs[0], Nl['Material Output'].inputs[0])
 prof = bpy.data.curves.new('LineProfile', 'CURVE'); prof.dimensions = '2D'; sp0 = prof.splines.new('POLY'); sp0.points.add(1)
-sp0.points[0].co = (-2.0, 0, 0, 1); sp0.points[1].co = (2.0, 0, 0, 1)
+sp0.points[0].co = (-0.75, 0, 0, 1); sp0.points[1].co = (0.75, 0, 0, 1)
 PROF = OB.new('LineProfile', prof); bpy.data.collections['LIB'].objects.link(PROF)
 cu = bpy.data.curves.new('BoundaryLine', 'CURVE'); cu.dimensions = '3D'; cu.bevel_mode = 'OBJECT'; cu.bevel_object = PROF; cu.twist_mode = 'Z_UP'
 sp_ = cu.splines.new('POLY'); corners = [(0, -PIT), (PIT, -PIT), (PIT, PIT), (-PIT, PIT), (-PIT, -PIT), (0, -PIT)]
@@ -1135,11 +1135,12 @@ ck(125, W(125, 1.6, -0.25, 1.15), face(125, 1.5), 30)
 ck(143, W(143, 2.0, 1.9, 1.35), V((-3.4, -497.2, 1.1)), 26)
 ck(165, V((-4.0, -501.4, 1.6)), V((-6.2, -497.2, 1.0)), 24)
 ck(215, V((-8.6, -501.6, 1.7)), V((-10.0, -497.0, 0.9)), 24)
-ck(255, V((-9.0, -505.0, 4.5)), V((-2.0, -480.0, 0.0)), 22)
-ck(300, V((-20.0, -560.0, 70.0)), V((0.0, -380.0, 0.0)), 20)
-ck(345, V((-150.0, -780.0, 420.0)), V((0.0, -60.0, 0.0)), 22)
-ck(400, V((-60.0, -860.0, 520.0)), V((30.0, 0.0, 0.0)), 22)
-ck(468, V((160.0, -860.0, 470.0)), V((40.0, 0.0, 0.0)), 22)
+ck(250, V((-12.0, -503.5, 3.2)), V((0.0, -497.0, 0.6)), 24)        # behind the digger line, MAIN at the far end
+ck(290, V((-26.0, -509.0, 14.0)), V((40.0, -499.0, 0.0)), 22)       # rise: the glowing line races east along the edge
+ck(330, V((-40.0, -540.0, 60.0)), V((60.0, -470.0, 0.0)), 22)       # diggers + MAIN small at the edge, line turning the corner
+ck(380, V((-160.0, -760.0, 300.0)), V((0.0, -250.0, 0.0)), 22)      # the square grows out of the frame
+ck(430, V((-60.0, -860.0, 470.0)), V((10.0, -60.0, 0.0)), 22)       # 1 km² : whole square, orbiting
+ck(468, V((130.0, -880.0, 440.0)), V((30.0, -40.0, 0.0)), 22)
 # ---- B02 down to rim level beside MAIN (the dig sinks), track along the edge, crane to the berm
 ck(500, V((60.0, -620.0, 60.0)), V((2.0, -497.0, 0.0)), 24)
 ck(535, V((6.0, -506.0, 2.4)), W(535, 0.2, 0.0, 1.0), 26)
