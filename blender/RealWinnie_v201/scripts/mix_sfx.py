@@ -26,37 +26,34 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
-W = lambda *fs: [(f, 'whoosh', -19) for f in fs]
-# S1 hook: drone dive, the logo truck roars past, cars, the mug trembles
-C += W(2, 108) + [(18, 'truckpass', -15, 2.0, 5.0), (40, 'carpass', -22, 3.0, 2.5), (70, 'carpass', -23, 3.0, 2.5), (86, 'mug', -24)]
-# S2 offer: survey dashes, the cheque slides, counter ticks, pickup
-C += W(122, 176, 232, 262) + [(182, 'paper_slide', -15), (276, 'paper_slide', -20)] + [(f, 'tick', -33) for f in range(262, 301, 6)]
-# S3 refusal: no-palm swish, the tear, pieces flutter
-C += W(343, 395, 430, 470, 510) + [(432, 'cloth', -24, 2.0, 0.6), (480, 'paper_tear', -11, 0.0, 1.2), (498, 'paper_tear', -13, 2.0, 1.0), (515, 'paper_flutter', -24, 0.0, 1.0)]
-# S4 construction: loader pushes dirt, excavator, roller laying the road
-C += W(560, 600, 640, 690, 745) + [(521, 'loader', -17, 0.0, 2.6), (545, 'dirt', -17, 0.0, 1.0), (620, 'hydraulic', -21, 0.0, 1.5), (690, 'roller', -19, 0.0, 2.0)]
-# S5 the empty road, the walk to the pipe
-C += W(789, 830) + [(790, 'wind', -26, 0.0, 2.0), (880, 'steps_gravel', -20, 4.0, 1.0)]
-# S6 the pipe: palm on the rim, steps inside, out into the yard
-C += W(937, 965, 1010, 1101, 1158) + [(975, 'pat', -18), (1012, 'steps_concrete', -20, 2.0, 1.5), (1103, 'steps_concrete', -21, 6.0, 0.9), (1172, 'cloth', -24, 4.0, 0.6)]
-# S7 pats the rail, thumbs-up
-C += W(1260, 1315) + [(1230, 'pat', -18), (1270, 'pat', -19), (1297, 'pat', -16), (1318, 'cloth', -24, 6.0, 0.5)]
-# S8 traffic starts; S9 wheels at the parapet
-C += W(1371, 1381, 1438, 1485, 1520) + [(1395, 'carpass', -18, 3.0, 2.5), (1415, 'carpass', -19, 3.0, 2.5), (1432, 'carpass', -20, 3.0, 2.5),
-      (1488, 'carpass', -15, 3.0, 2.5), (1500, 'truckpass', -17, 4.0, 3.0), (1560, 'carpass', -24, 3.0, 2.5)]
-# S10 kitchen: the truck outside, dishes rattle, the frame falls
-C += W(1647, 1690, 1736, 1790, 1847) + [(1680, 'truckpass', -11, 1.0, 6.0), (1738, 'dishes', -12, 0.0, 2.2), (1806, 'pat', -24), (1838, 'frame_fall', -10)]
-# S11 picks up the frame, hands on head; S12 box, carry
-C += W(1890, 1940, 1990, 2070, 2099) + [(1900, 'cloth', -23, 8.0, 0.6), (1906, 'pat', -25), (2003, 'cloth', -24, 10.0, 0.5), (2078, 'box', -19, 2.0, 1.5), (2102, 'steps_gravel', -22, 8.0, 1.0)]
-# S13 car: engine start, crane over the traffic; S14 drive away, ghost cheque
-C += W(2163, 2200, 2262, 2334, 2367, 2441, 2492) + [(2205, 'car_start', -17), (2370, 'car_drive', -18), (2423, 'shimmer', -15), (2462, 'shimmer', -18), (2480, 'shimmer', -20), (2505, 'truckpass', -22, 2.0, 3.0)]
+W = lambda *fs: [(f, 'whoosh', -24, 0.0, 0.9) for f in fs]
+# B1-B2 forest: rifle crack, wings, falling snow, the cub's paws and sniff
+C += [(8, 'rifle', -9), (11, 'wings', -15), (24, 'wings', -19), (30, 'snowthump', -24, 0.0, 1.2), (186, 'snowcrunch', -22, 0.0, 0.6), (230, 'snuffle', -20)]
+C += W(80, 390)
+# B3 kneel, rise, walk off; cub follows; steam
+C += [(245, 'snowcrunch', -21, 1.0, 0.8), (340, 'cloth', -20), (366, 'snowcrunch', -19, 2.0, 2.4), (372, 'snowcrunch', -26, 4.0, 1.5), (398, 'steamhiss', -17, 0.0, 1.5)]
+# B3b-B5 platform: loco chuff, note crinkle, cub snuffle + lick, laugh breath, crate creak
+C += [(418, 'chuff', -16), (450, 'chuff', -21), (440, 'cloth', -22), (552, 'paper', -17, 0.0, 0.8), (575, 'paper', -22, 1.0, 0.5), (600, 'cloth', -23),
+      (652, 'creak', -22), (658, 'snuffle', -18), (672, 'lick', -20, 1.0, 1.2)]
+# B6 camp road: marching boots, flag, paws
+C += [(744, 'march', -18, 0.0, 2.6), (780, 'flag', -24, 0.0, 2.0), (846, 'march', -15, 3.0, 0.8), (850, 'gravel', -24)] + W(830)
+# B7-B8 dock: water bed, gangway creaks, ship horn on "fight", rope creak, whine, boot scrape
+C += [(895, 'water', -26, 0.0, 4.2), (920, 'creak', -21), (950, 'creak', -23), (1005, 'horn', -14), (1048, 'water', -28, 4.0, 1.8),
+      (1070, 'rope', -20), (1090, 'whine', -21, 0.0, 1.5), (1115, 'gravel', -22)] + W(1000, 1132)
+# B9-B11 zoo: hinge squeak, latch, paws, footfalls, huff
+C += [(1150, 'paws', -22), (1170, 'paws', -24), (1178, 'hinge', -18, 0.0, 1.6), (1200, 'latch', -18, 1.6, 1.2), (1290, 'footfall', -24),
+      (1374, 'sniff2', -18), (1395, 'cloth', -24), (1620, 'footfall', -22), (1660, 'footfall', -23), (1700, 'footfall', -23), (1790, 'huff', -22)] + W(1302)
+# B12 bedroom: bed creak, hug squeeze; B13-B14 desk: chair, nib scratch, page flutter, pen tap
+C += [(1900, 'bedcreak', -24, 0.0, 1.2), (2080, 'cloth', -22), (2165, 'chair', -24, 0.0, 1.0), (2216, 'scratch', -20), (2290, 'scratch', -21), (2340, 'scratch', -22),
+      (2280, 'pages', -24), (2395, 'flutter', -17, 0.0, 1.0), (2425, 'pages', -22), (2615, 'tap', -20, 0.0, 0.5)]
 for c in C: cue(*c)
-bed = norm(dec(f'{SFX}/traffic_bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-env = np.zeros(N)
-for (fa, fb, db) in ((1, 121, -24), (1381, 1646, -26), (1647, 1889, -36), (2163, 2543, -27)):
+# beds: winter forest birds (S1), dock water (S4), light park birds (S5)
+def bedseg(name, fa, fb, db):
+    b_ = norm(dec(f'{SFX}/{name}.mp3')); reps = int(np.ceil(N / len(b_))) + 1; b_ = np.tile(b_, (reps, 1))[:N]
     i0 = int((fa - 1) / 60 * SR); i1 = min(N, int((fb - 1) / 60 * SR)); r_ = int(0.25 * SR)
-    seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = np.maximum(env[i0:i1], seg)
-mix += bed * env[:, None]
+    env = np.zeros(N); seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = seg
+    mix[:] += b_ * env[:, None]
+bedseg('birds', 1, 414, -30); bedseg('water', 895, 1149, -32); bedseg('birds', 1150, 1845, -36)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
 mix = mix[:len(vo) + SR // 2]

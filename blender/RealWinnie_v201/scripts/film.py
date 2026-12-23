@@ -140,10 +140,10 @@ def fit_cap(cap_src, rig, hair, name):
     hv = [hair.matrix_world @ v.co for v in hair.data.vertices]
     top = max(p.z for p in hv); cx = sum(p.x for p in hv) / len(hv); cy = sum(p.y for p in hv) / len(hv)
     wid = max(p.y for p in hv) - min(p.y for p in hv)
-    s = (wid * 1.22) / max(cap_src.dimensions.x, cap_src.dimensions.y)
+    s = (wid * 1.38) / max(cap_src.dimensions.x, cap_src.dimensions.y)
     cap.scale = (s, s, s); cap.rotation_euler = (0, 0, rig.matrix_world.to_euler().z + r(cap['visor_rz'] if 'visor_rz' in cap else 0))
     upd(); h = cap.dimensions.z
-    cap.location = (cx + 0.012 * math.cos(rig.matrix_world.to_euler().z), cy, top - h * 0.55)
+    cap.location = (cx + 0.012 * math.cos(rig.matrix_world.to_euler().z), cy, top - h * 0.78)
     upd(); child_of(cap, rig, P + 'Head')
     return cap
 CAPO['visor_rz'] = 0.0
@@ -322,8 +322,9 @@ def pole(side, f, kind='low'):
 def hand(side, f, palm_c, fingers, palm, infl=1.0, pk='low'):
     M = handM(side, fingers, palm); key_ik(IKT, side, f, wrist_for(palm_c, M, side), eul(M), pole(side, f, pk), infl)
 def rest(side, f):
-    tgt, po, ik, cr = IKT[side]; ik.influence = 0; cr.influence = 0
-    ik.keyframe_insert('influence', frame=f); cr.keyframe_insert('influence', frame=f)
+    """relaxed hanging arm (IK on): hand beside the thigh, palm in, slight elbow bend."""
+    sg = -1 if side == 'R' else 1
+    hand(side, f, W(f, 0.04, sg * 0.25, 0.86), WD(f, (0.15, 0, -1)), WD(f, (0, -sg, 0)), 1.0, 'low')
 CH.EXPR.update({
     'curious': {'brows_up': 0.55, 'eyes_wide': 0.25, 'smile_L': 0.2}, 'soft_smile': {'happy': 0.55, 'brows_up': 0.35},
     'grin': {'happy': 1.2, 'brows_up': 0.7, 'smile': 0.4}, 'laugh': {'happy': 1.35, 'smile': 0.5, 'vis_A': 0.35, 'brows_up': 0.5},
@@ -340,7 +341,7 @@ def fb(f, name, ramp=8): FACE.append((f, name, ramp))
 x1, x2, x3, x4, x5, x6, x7 = (X[k] for k in range(1, 8))
 LOGP = V(sc['LOGP'])
 SALE = sc['SALE_CRATE']; CRATE_C = V(SALE[:3]); CRATE_TOP = 0.0
-SC_ = OB['SaleCrate']; SC_.scale = (1.7, 1.7, 1.7); upd()
+SC_ = OB['SaleCrate']; upd()
 CRATE_TOP = max((SC_.matrix_world @ V(c)).z for c in SC_.bound_box)
 
 # ================================================================== B1–B3a  S1 forest: the hunter, the rifle, the mother, the cub
@@ -360,12 +361,17 @@ opose(HUNT, 60, RIFLE_UP); opose(HUNT, 110, RIFLE_LOW); opose(HUNT, 240, RIFLE_L
 HK = V((x1 + 0.7, 7.3, 0.0))
 opose(HUNT, 241, KNEELC, root=(HK - V((0, 0, 0.42)), 180 + 160))
 opose(HUNT, 300, KNEELC); opose(HUNT, 330, KNEELC, root=(HK - V((0, 0, 0.42)), 340))
-opose(HUNT, 362, CARRY, root=(HK, 340)); opose(HUNT, 380, CARRY, root=(HK, 330)); opose(HUNT, 414, CARRY, root=(HK, 250))
+opose(HUNT, 352, STANDH, root=(HK, 340)); opose(HUNT, 366, STANDH, root=(HK, 270))
+for i, f in enumerate(range(366, 415, 8)):
+    ph = (f - 366) / 60.0 * math.pi * 1.8; s_ = math.sin(ph)
+    pz = OP(thighL=(20 * s_, 0, 0), thighR=(-20 * s_, 0, 0), shinL=(-10 - 25 * max(0, math.cos(ph)), 0, 0), shinR=(-10 - 25 * max(0, -math.cos(ph)), 0, 0),
+            upperarmL=(-12 * s_, 0, -4), upperarmR=(12 * s_, 0, 4), forearmL=(15, 0, 0), forearmR=(15, 0, 0), head=(6, 0, 0))
+    opose(HUNT, f, pz, root=(HK + V((-(f - 366) * 0.018, 0, 0)), 270))
 obj_const(HUNT)
 for fc in iter_fcurves(HUNT.animation_data.action):
     if fc.data_path in ('location', 'rotation_euler'):
         for k in fc.keyframe_points:
-            if 330 <= k.co.x < 414: k.interpolation = 'BEZIER'
+            if 330 <= k.co.x < 414: k.interpolation = 'LINEAR'
 RIFLE = relink(OB['rifle'], C_CH); RIFLE.parent = None
 setf(1); upd()
 rd = RIFLE.dimensions; RIFLE.scale = (1.1 / max(rd),) * 3 if max(rd) > 0 else (1, 1, 1)
@@ -374,21 +380,27 @@ RIFLE.location = H1 + V((0.13, 0.42, 1.36)); RIFLE.rotation_euler = (0, 0, r(180
 child_of(RIFLE, HUNT, 'handR', 1)
 show_ranges(RIFLE, [(1, 240)])
 # mother: lying still behind the log (flank only, never whole)
-MOTH, MOTH_ARM, MOTH_M = bear('Mother', 0.95, LOGP + V((0.2, 1.1, 0.0)), 95)
+MOTH, MOTH_ARM, MOTH_M = bear('Mother', 0.95, LOGP + V((1.9, 0.8, 0.0)), 100)
 nla_hold(MOTH_ARM, ACT['Lying_Idle_01'], 1, 420, 1)
 show_tree([MOTH] + MOTH_M, [(1, 414)])
 # cub in the forest: hidden behind the mother, pops up on "cub" (f185-191), looks around
-CUBF, CUBF_ARM, CUBF_M = bear('CubF', 0.32, LOGP + V((0.55, 1.75, -0.45)), 250)
-nla(CUBF_ARM, [(ACT['Sitting_Idle_01'], 1, 420)])
-for f, z, rz in ((1, -0.45, 250), (180, -0.45, 250), (186, 0.05, 255), (191, 0.0, 255), (205, 0.0, 230), (222, 0.0, 280), (240, 0.0, 262)):
+CUBF, CUBF_ARM, CUBF_M = bear('CubF', 0.32, LOGP + V((1.7, 1.55, -0.45)), 250)
+nla(CUBF_ARM, [(ACT['Sitting_Idle_01'], 1, 340), (strip_root(ACT['Walk']), 340, 420)])
+for f, z, rz in ((1, -0.45, 250), (180, -0.45, 250), (186, 0.05, 255), (191, 0.0, 255), (205, 0.0, 230), (222, 0.0, 280), (240, 0.0, 262), (330, 0.0, 262)):
     CUBF.location.z = z; CUBF.rotation_euler = (0, 0, r(rz)); CUBF.keyframe_insert('location', frame=f); CUBF.keyframe_insert('rotation_euler', frame=f)
-show_tree([CUBF] + CUBF_M, [(95, 299)])
-# cub in the coat (B3a f300-414, B3b f415-525): head + front paws peek out, body inside the coat
+show_tree([CUBF] + CUBF_M, [(95, 414)])
+_cw = 0.0
+# cub follows the hunter (f340-414)
+_c0 = CUBF.location.copy()
+CUBF.keyframe_insert('location', frame=338)
+CUBF.location = V((HK.x + 0.9, HK.y - 0.45, 0.0)); CUBF.rotation_euler = (0, 0, r(185)); CUBF.keyframe_insert('location', frame=372); CUBF.keyframe_insert('rotation_euler', frame=345)
+CUBF.location = V((HK.x - 0.1, HK.y - 0.5, 0.0)); CUBF.keyframe_insert('location', frame=414)
+# cub in the coat: dropped (re-staged)
 CUBC, CUBC_ARM, CUBC_M = bear('CubC', 0.32, (0, 0, 0), 0)
 nla(CUBC_ARM, [(ACT['StandHind_Idle_01'], 1, 600)])
 CUBC.parent = HUNT; CUBC.parent_type = 'BONE'; CUBC.parent_bone = 'chest'
 CUBC.location = (0.0, 0.0, 0.0); CUBC.rotation_euler = (r(-90), 0, r(180)); upd()
-show_tree([CUBC] + CUBC_M, [(300, 525)])
+show_tree([CUBC] + CUBC_M, [(FEND + 5, FEND + 6)])
 # crows burst from the pines at the crack (f8)
 CROW_SRC = OB['Crow0']
 crows = []
@@ -399,10 +411,10 @@ for i in range(9):
             for fc in iter_fcurves(o.animation_data.action):
                 if not any(m.type == 'CYCLES' for m in fc.modifiers): fc.modifiers.new('CYCLES')
     ctrl.animation_data_clear()
-    sx, sy, sz = x1 + rnd.uniform(-5, 6), rnd.uniform(11, 18), rnd.uniform(5, 8)
-    ctrl.scale = (0.012,) * 3
+    sx, sy, sz = x1 + rnd.uniform(-1.5, 3.5), rnd.uniform(3.5, 8), rnd.uniform(2.6, 4.5)
+    ctrl.scale = (0.02,) * 3
     ctrl.location = (sx, sy, sz); ctrl.keyframe_insert('location', frame=9)
-    ctrl.location = (sx + rnd.uniform(4, 14), sy + rnd.uniform(4, 12), sz + rnd.uniform(9, 15)); ctrl.keyframe_insert('location', frame=90)
+    ctrl.location = (sx + rnd.uniform(2, 7), sy + rnd.uniform(2, 6), sz + rnd.uniform(5, 9)); ctrl.keyframe_insert('location', frame=90)
     ctrl.rotation_euler = (0, 0, r(rnd.uniform(-30, 60))); ctrl.keyframe_insert('rotation_euler', frame=9)
     show_tree(objs, [(9, 94)]); crows.append(ctrl)
 # snow clump falling off a branch above the hunter (f10-60): a few soft white chunks
@@ -422,7 +434,7 @@ M_STEAM = bpy.data.materials.new('Steam'); M_STEAM.use_nodes = True
 Ns = M_STEAM.node_tree.nodes; Ls = M_STEAM.node_tree.links
 for n in list(Ns):
     if n.type == 'BSDF_PRINCIPLED': Ns.remove(n)
-em = Ns.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb('#F6F8FA'), 1); em.inputs['Strength'].default_value = 1.3
+em = Ns.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb('#F6F8FA'), 1); em.inputs['Strength'].default_value = 2.2
 tr_ = Ns.new('ShaderNodeBsdfTransparent'); mxs = Ns.new('ShaderNodeMixShader')
 tcs = Ns.new('ShaderNodeTexCoord'); nzs = Ns.new('ShaderNodeTexNoise'); nzs.inputs['Scale'].default_value = 2.2; nzs.inputs['Detail'].default_value = 5
 Ls.new(tcs.outputs['Generated'], nzs.inputs[0])
@@ -472,15 +484,15 @@ for i in range(6):
 
 # ================================================================== B3b–B5  S2 platform: the soldier spots the cub, pays, gets licked, names her
 H2 = V((x2 + 0.05, -0.55, 0.0))
-opose(HUNT, 415, CARRY, root=(H2, 90)); opose(HUNT, 470, CARRY); opose(HUNT, 525, CARRY)
+opose(HUNT, 415, STANDH, root=(H2, 90)); opose(HUNT, 470, STANDH); opose(HUNT, 525, STANDH)
 OPEN_H = OP(upperarmL=(8, 0, -4), upperarmR=(14, 0, 6), forearmL=(18, 0, 0), forearmR=(30, 0, 0), head=(10, 0, 0))
 PALM_H = OP(upperarmL=(8, 0, -4), forearmL=(18, 0, 0), upperarmR=(40, 0, 4), forearmR=(62, 0, 0), handR=(0, 80, 0), head=(14, 0, 0), spine1=(4, 0, 0))
 opose(HUNT, 526, OPEN_H, root=(H2, 90)); opose(HUNT, 560, PALM_H); opose(HUNT, 590, PALM_H); opose(HUNT, 610, OPEN_H); opose(HUNT, 641, OPEN_H)
 opose(HUNT, 642, OPEN_H, root=(V((x2 - 30, 40, -20)), 90))          # off set after B4
 # the cub on the sale crate (B4-B5): sits, then stands up to lick his cheek
 CUBP, CUBP_ARM, CUBP_M = bear('CubP', 0.32, (CRATE_C.x - 0.18, CRATE_C.y, CRATE_TOP), 0)
-nla(CUBP_ARM, [(ACT['Sitting_Idle_01'], 526, 646), (ACT['Trans_Sitting_to_StandHind'], 646, 662), (ACT['StandHind_Idle_01'], 662, 760)])
-show_tree([CUBP] + CUBP_M, [(526, 743)])
+nla(CUBP_ARM, [(ACT['Sitting_Idle_01'], 415, 646), (ACT['Trans_Sitting_to_StandHind'], 646, 662), (ACT['StandHind_Idle_01'], 662, 760)])
+show_tree([CUBP] + CUBP_M, [(415, 743)])
 # MAIN on the platform
 MS = V((x2 + 1.75, -1.0, 0.0))
 stance(1, x2 + 40, 60, -30, 0)                       # off set during S1
@@ -494,22 +506,21 @@ body(642, 10, 6, 0, 0, 0); body(660, 12, 4, 14, 10, 0); body(672, 6, -6, 22, 14,
 fb(415, 'neutral'); fb(440, 'curious', 8); fb(455, 'surprise_s', 6); fb(470, 'soft_smile', 8); fb(500, 'curious', 8)
 fb(526, 'focus', 8); fb(575, 'soft_smile', 8); fb(605, 'grin', 6); fb(628, 'proud_s', 8)
 fb(642, 'soft_smile', 6); fb(656, 'surprise_s', 6); fb(668, 'laugh', 6); fb(688, 'say_win', 4); fb(699, 'say_nie', 4); fb(712, 'grin', 6); fb(730, 'proud_s', 8)
-rest('R', 1); rest('L', 1); grip(RIGO, 1, 'R', 'relaxed'); grip(RIGO, 1, 'L', 'relaxed')
+rest('R', 415); rest('L', 415); grip(RIGO, 1, 'R', 'relaxed'); grip(RIGO, 1, 'L', 'relaxed')
 # B4: the $20 note lies on the crate lid; his flat right hand presses it toward the hunter, then lifts off (fallback staging, no hand-over)
 NOTE_P = V((CRATE_C.x + 0.12, CRATE_C.y + 0.16, CRATE_TOP + 0.002))
-hand('R', 526, W(526, 0.35, -0.25, 0.95), WD(526, (1, 0, -0.4)), WD(526, (0, 0, -1)), 0.0)
+rest('R', 526); rest('L', 526)
 hand('R', 540, NOTE_P + V((0.0, 0.0, 0.11)), WD(540, (1, 0.1, -0.2)), WD(540, (0, 0, -1)), 1.0, 'out')
 hand('R', 552, NOTE_P + V((0.02, 0.0, 0.035)), WD(552, (1, 0.1, -0.05)), WD(552, (0, 0, -1)), 1.0, 'out')
 hand('R', 572, NOTE_P + V((-0.03, 0.0, 0.035)), WD(572, (1, 0.1, -0.05)), WD(572, (0, 0, -1)), 1.0, 'out')
 hand('R', 590, NOTE_P + V((0.0, 0.0, 0.16)), WD(590, (1, 0, -0.3)), WD(590, (0, 0, -1)), 1.0, 'out')
-hand('R', 606, W(606, 0.2, -0.25, 0.95), WD(606, (1, 0, -0.6)), WD(606, (0, 0, -1)), 0.0)
+rest('R', 610); rest('L', 641)
 grip(RIGO, 526, 'R', 'relaxed'); grip(RIGO, 540, 'R', 'flat'); grip(RIGO, 590, 'R', 'flat'); grip(RIGO, 606, 'R', 'relaxed')
 # B5: crouched, hands resting on his knees (no contact with the cub)
 for f in (652, 743):
     hand('R', f, W(f, 0.42, -0.16, 0.56), WD(f, (1, 0, -0.5)), WD(f, (0, 0, -1)), 1.0, 'out')
     hand('L', f, W(f, 0.42, 0.16, 0.56), WD(f, (1, 0, -0.5)), WD(f, (0, 0, -1)), 1.0, 'out')
-hand('R', 642, W(642, 0.2, -0.25, 0.95), WD(642, (1, 0, -0.6)), WD(642, (0, 0, -1)), 0.0)
-hand('L', 642, W(642, 0.2, 0.25, 0.95), WD(642, (1, 0, -0.6)), WD(642, (0, 0, -1)), 0.0)
+rest('R', 642); rest('L', 642)
 grip(RIGO, 652, 'R', 'cup'); grip(RIGO, 652, 'L', 'cup')
 # the $20 note + collar + tag
 M_NOTE = bpy.data.materials.new('Note'); M_NOTE.use_nodes = True
@@ -544,8 +555,8 @@ fb(744, 'proud_s', 6); fb(770, 'grin', 6); fb(800, 'tender', 6); fb(812, 'laugh'
 # left arm swings, right fist holds the leash loop low at the hip
 for f in range(744, 895, 15):
     ph = math.pi * 2.0 * (f - 744) / 60.0
-    hand('L', f, W(f, 0.12 * math.sin(ph), 0.24, 0.86), WD(f, (0.2 * math.sin(ph), 0.1, -1)), WD(f, (0, 1, 0)), 1.0, 'low')
-    hand('R', f, W(f, 0.18, -0.26, 0.92), WD(f, (0.5, 0, -0.8)), WD(f, (0, -1, 0)), 1.0, 'low')
+    hand('L', f, W(f, 0.06 + 0.07 * math.sin(ph), 0.25, 0.87), WD(f, (0.12 + 0.15 * math.sin(ph), 0, -1)), WD(f, (0, -1, 0)), 1.0, 'low')
+    hand('R', f, W(f, 0.12, -0.25, 0.93), WD(f, (0.4, 0, -0.9)), WD(f, (0, 1, 0)), 1.0, 'low')
 grip(RIGO, 744, 'R', 'fist'); grip(RIGO, 744, 'L', 'relaxed')
 WINY, WINY_ARM, WINY_M = bear('WinnieY', 0.42, (0, 0, 0), 90)
 v_trot = walk_speed(WINY, WINY_ARM, ACT['Walk'])
@@ -572,7 +583,7 @@ def main_copy(name):
         ms.append(o2)
     return rg, ms
 RANK = []
-for i, (lx, ly) in enumerate(((-1.6, -0.45), (-1.6, 0.45), (-3.0, -0.45), (-3.0, 0.45))):
+for i, (lx, ly) in enumerate(((-2.2, -0.5), (-2.2, 0.5), (-3.6, -0.5), (-3.6, 0.5))):
     rg, ms = main_copy(f'Rank{i}')
     RANK.append((rg, ms, lx, ly))
     for f in range(744, 895, 5):
@@ -582,7 +593,7 @@ for i, (lx, ly) in enumerate(((-1.6, -0.45), (-1.6, 0.45), (-3.0, -0.45), (-3.0,
               'RightLeg': (-8 - 34 * max(0, -math.cos(ph)), 0, 0), 'LeftArm': (0, 0, 0), 'RightArm': (0, 0, 0)}
         key_pose(rg, f, pz)
         p = W(f, lx, ly, 0.0); rg.location = p; rg.rotation_euler = (0, 0, r(90)); rg.keyframe_insert('location', frame=f); rg.keyframe_insert('rotation_euler', frame=f)
-    show_tree([rg] + ms, [(744, 894)])
+    show_tree([rg] + ms, [(831, 894)])
 
 # ================================================================== B7–B8  S4 dock: overseas; Winnie can't go
 GANG = V(sc['GANG']); BOLL = V(sc['BOLLARD'])
@@ -596,17 +607,17 @@ fb(895, 'neutral'); fb(960, 'resolve', 8); fb(1000, 'swallow', 6); fb(1012, 'res
 fb(1048, 'worry', 6); fb(1062, 'sad_peak', 6); fb(1090, 'brave', 8); fb(1110, 'wistful', 8); fb(1130, 'resolve', 8)
 for f in (895, 1047):
     hand('R', f, W(f, 0.15, -0.26, 0.9), WD(f, (0.4, 0, -0.9)), WD(f, (0, -1, 0)), 1.0, 'low')
-rest('L', 895); grip(RIGO, 895, 'L', 'relaxed')
+rest('L', 895); rest('L', 1047); grip(RIGO, 895, 'L', 'relaxed')
 # B8: the leash is already looped on the bollard; his right fist on the leash opens on "couldn't" (f1067); left hand on his knee
 BTOP = BOLL + V((0, 0, 0.6))
 hand('R', 1048, BTOP + V((0.0, 0.12, 0.02)), WD(1048, (1, 0, -0.3)), WD(1048, (0, -1, 0)), 1.0, 'out')
 hand('R', 1067, BTOP + V((0.0, 0.12, 0.02)), WD(1067, (1, 0, -0.3)), WD(1067, (0, -1, 0)), 1.0, 'out')
 hand('R', 1080, BTOP + V((0.0, 0.16, 0.14)), WD(1080, (1, 0, 0)), WD(1080, (0, 0, -1)), 1.0, 'out')
 hand('R', 1098, W(1098, 0.42, -0.16, 0.56), WD(1098, (1, 0, -0.5)), WD(1098, (0, 0, -1)), 1.0, 'out')
-hand('R', 1118, W(1118, 0.15, -0.26, 0.9), WD(1118, (0.4, 0, -0.9)), WD(1118, (0, -1, 0)), 0.0)
+rest('R', 1118); rest('R', 1149)
 hand('L', 1048, W(1048, 0.42, 0.16, 0.56), WD(1048, (1, 0, -0.5)), WD(1048, (0, 0, -1)), 1.0, 'out')
 hand('L', 1098, W(1098, 0.42, 0.16, 0.56), WD(1098, (1, 0, -0.5)), WD(1098, (0, 0, -1)), 1.0, 'out')
-hand('L', 1118, W(1118, 0.15, 0.26, 0.9), WD(1118, (0.4, 0, -0.9)), WD(1118, (0, 1, 0)), 0.0)
+rest('L', 1118); rest('L', 1149)
 grip(RIGO, 1048, 'R', 'fist'); grip(RIGO, 1064, 'R', 'fist'); grip(RIGO, 1072, 'R', 'relaxed'); grip(RIGO, 1048, 'L', 'cup')
 # Winnie beside him at the gangway (B7) then sitting by the bollard, head tilt + paw lift (B8)
 for f, p, rz in ((895, W(895, 0.25, -0.75, 0.0), -60), (1047, W(1047, 0.25, -0.75, 0.0), -60), (1048, BOLL + V((-0.55, 0.25, 0)), 20), (1149, BOLL + V((-0.55, 0.25, 0)), 20)):
@@ -655,10 +666,13 @@ li = Nl.new('ShaderNodeTexImage'); li.image = bpy.data.images.load('/home/user/M
 Ll.new(li.outputs['Color'], Pl.inputs['Base Color']); Ll.new(li.outputs['Alpha'], Pl.inputs['Alpha']); Pl.inputs['Roughness'].default_value = 0.6
 iw, ih = li.image.size
 LOGO = plane_obj('LogoStencil', 0.82, 0.82 * ih / iw, M_LOGO, C_FX)
-upd(); lw = LC.matrix_world
-LOGO.parent = LC; LOGO.matrix_parent_inverse = lw.inverted()
-LOGO.matrix_world = Matrix.Translation(lw.translation + (lw.to_3x3() @ V((0, lcd.y / LC.scale.y / 2 + 0.003, 0)))) @ Euler((r(90), 0, LC.rotation_euler.z + r(180)), 'XYZ').to_matrix().to_4x4()
-
+upd()
+_c = LC.matrix_world.translation.copy(); _cam = _c + V((1.5, 3.4, 0.9)); _dir = (_cam - _c); _dir.z = 0; _dir.normalize()
+_half = max(lcd.x, lcd.y) * 0.5 * 0.92
+_zc = _c.z if _c.z > 0.3 else lcd.z * 0.5
+LOGO.location = V((_c.x, _c.y, 0)) + _dir * (_half + 0.004) + V((0, 0, lcd.z * 0.55))
+LOGO.rotation_euler = (r(90), 0, math.atan2(_dir.y, _dir.x) + r(90))
+LOGO.scale = (min(1.0, (lcd.x * 0.8) / 0.82),) * 3
 # ================================================================== B9–B10  S5 zoo: the gate, the rail visit
 GATE = sc['GATE']; GX, GY = GATE
 for n in ('GateLeafL', 'GateLeafR'):
@@ -675,29 +689,27 @@ HL, LL = gate_leaf('GateL', V((GX - 1.4, GY, 0)), 1); HR, LR = gate_leaf('GateR'
 for f, aL, aR in ((1150, 80, -80), (1176, 80, -80), (1200, 80, 0), (FEND, 80, 0)):
     HL.rotation_euler = (0, 0, r(aL)); HR.rotation_euler = (0, 0, r(aR)); HL.keyframe_insert('rotation_euler', frame=f); HR.keyframe_insert('rotation_euler', frame=f)
 stance(1150, GX + 0.55, GY - 0.85, 0.0, 90)
-stance(1243, GX - 0.2, -0.78, 0.0, 90)
-legs(1150, 'stand'); legs(1242, 'stand'); legs(1243, 'kneel'); legs(1482, 'kneel')
+stance(1243, GX - 0.2, -0.45, 0.0, 90)
+legs(1150, 'stand'); legs(1242, 'stand'); legs(1243, 'stand'); legs(1482, 'stand')
 body(1150, 2, 6, 10, 0, 0); body(1176, 10, 4, 24, 0, 10); body(1200, 6, 2, 6, 0, 0); body(1218, 2, 10, 0, 3, 0); body(1242, 2, 4, 0, 0, 0)
 body(1243, 6, -6, 0, 0, 0); body(1300, 8, -10, 6, 4, 0); body(1374, 12, 8, 0, 6, 0); body(1390, 10, 4, -8, -4, 0); body(1440, 8, 0, 4, 2, 0); body(1482, 6, -4, 0, 0, 0)
 fb(1150, 'wistful', 8); fb(1200, 'tender', 6); fb(1214, 'neutral', 6); fb(1222, 'brave', 6); fb(1235, 'soft_smile', 6)
 fb(1243, 'delight', 6); fb(1300, 'grin', 6); fb(1340, 'tender', 6); fb(1374, 'laugh', 6); fb(1400, 'tender', 8); fb(1450, 'soft_smile', 8)
 # flat palm pushes the right leaf shut (no grip)
 BAR = lambda f: HR.matrix_world @ V((-0.95, 0, 1.0))
-for f in (1150, 1170):
-    hand('R', f, W(f, 0.2, -0.25, 0.95), WD(f, (1, 0, -0.6)), WD(f, (0, 0, -1)), 0.0)
+rest('R', 1150); rest('R', 1166)
 setf(1176); p76 = HR.matrix_world @ V((-1.1, -0.04, 1.05)); setf(1200); p00 = HR.matrix_world @ V((-1.1, -0.04, 1.05))
 hand('R', 1176, p76 + V((0, -0.05, 0)), WD(1176, (0.2, 0, 1)), V((0, 1, 0)), 1.0, 'out')
 hand('R', 1200, p00 + V((0, -0.05, 0)), WD(1200, (0.2, 0, 1)), V((0, 1, 0)), 1.0, 'out')
 hand('R', 1225, p00 + V((0, -0.05, 0)), WD(1225, (0.2, 0, 1)), V((0, 1, 0)), 1.0, 'out')
-hand('R', 1242, W(1242, 0.2, -0.25, 0.95), WD(1242, (1, 0, -0.6)), WD(1242, (0, 0, -1)), 0.0)
-grip(RIGO, 1170, 'R', 'flat'); grip(RIGO, 1235, 'R', 'relaxed'); rest('L', 1150)
+rest('R', 1240)
+grip(RIGO, 1170, 'R', 'flat'); grip(RIGO, 1235, 'R', 'relaxed'); rest('L', 1150); rest('L', 1242)
 # B10: kneels at the rail with a flat upturned palm; Winnie (grown) stands up with paws on the rail and nuzzles it
 RAIL = V(sc['RAIL'])
-PALM = V((GX - 0.2 + 0.55, -0.12, RAIL.z + 0.08))
+PALM = W(1243, 0.52, -0.08, 1.22)
 for f in (1243, 1482):
     hand('R', f, PALM, WD(f, (1, 0, 0.05)), V((0, 0, 1)), 1.0, 'out')
-hand('L', 1243, W(1243, 0.4, 0.18, 0.5), WD(1243, (1, 0, -0.5)), WD(1243, (0, 0, -1)), 1.0, 'out')
-hand('L', 1482, W(1482, 0.4, 0.18, 0.5), WD(1482, (1, 0, -0.5)), WD(1482, (0, 0, -1)), 1.0, 'out')
+rest('L', 1243); rest('L', 1482)
 grip(RIGO, 1243, 'R', 'flat'); grip(RIGO, 1243, 'L', 'cup')
 WINZ, WINZ_ARM, WINZ_M = bear('WinnieZ', 0.72, (GX, GY - 1.2, 0), 90)
 vz = walk_speed(WINZ, WINZ_ARM, ACT['WalkSlow'])
@@ -706,8 +718,15 @@ nla(WINZ_ARM, [(wz_act, 1150, 1200), (ACT['Stand_Idle_01'], 1200, 1243), (ACT['S
                (strip_root(ACT['WalkSlow']), 1483, 1760), (ACT['Stand_Idle_02'], 1760, 1850)])
 v_w = walk_speed(WINZ, WINZ_ARM, ACT['Walk'])
 for f, p, rz in ((1150, V((GX + 0.2, GY - 1.0, 0)), 90), (1200, V((GX + 0.2, GY - 1.0, 0)) + V((0, v_w * 50, 0)), 90), (1242, V((GX + 0.2, GY - 1.0 + v_w * 50, 0)), 250),
-                 (1243, V((PALM.x + 0.05, 0.62, 0)), -90), (1482, V((PALM.x + 0.05, 0.62, 0)), -90)):
+                 (1243, V((PALM.x, 0.62, 0)), -90), (1482, V((PALM.x, 0.62, 0)), -90)):
     WINZ.location = p; WINZ.rotation_euler = (0, 0, r(rz)); WINZ.keyframe_insert('location', frame=f); WINZ.keyframe_insert('rotation_euler', frame=f)
+# put her muzzle 7 cm beyond the palm at the nuzzle (f1374): shift the whole B10 placement
+_h = bone_w(WINZ_ARM, 'RigHead_021', 1374); _d = (PALM + V((0, 0.10, 0.06))) - _h; _d.z = 0.0
+for fc in iter_fcurves(WINZ.animation_data.action):
+    if fc.data_path == 'location' and fc.array_index < 2:
+        for k in fc.keyframe_points:
+            if k.co.x >= 1243: k.co.y += _d[fc.array_index]; k.handle_left.y += _d[fc.array_index]; k.handle_right.y += _d[fc.array_index]
+print('B10_SHIFT', _d)
 # visitors: three OLDER copies (flat caps), backs to camera, behind him
 VIS = []
 for i, (dx, dy, tint) in enumerate(((-1.3, -2.0, 0.55), (0.9, -2.3, 0.15), (2.2, -1.9, 0.75))):
@@ -729,6 +748,7 @@ for fc in iter_fcurves(WINR.animation_data.action):
 show_tree([WINZ] + WINZ_M, [(1150, 1482)]); show_tree([WINR] + WINR_M, [(1483, 1845)])
 # the boy (free CC-BY child asset, rebuilt FK chain from v101) seated on her back, back three-quarter only
 KID0 = OB['Kid']
+KID_RZ_RIDE = 90; KID_RZ_BED = -90
 for o in tree(KID0): o.animation_data_clear()
 def baim(ctrl, arm, f, dirs):
     setf(f)
@@ -758,7 +778,7 @@ hit, hp, hn, hi, ho, hm = sc.ray_cast(dg, back + V((0, 0, 3)), V((0, 0, -1)))
 topz = hp.z if hit else back.z + 0.1
 print('BEAR_BACK', back, hit, topz, ho.name if ho else None)
 KIDR.parent = WINR; KIDR.matrix_parent_inverse = Matrix.Identity(4)
-KIDR.matrix_basis = WINR.matrix_world.inverted() @ Matrix.Translation((back.x + 0.02, back.y, topz - 0.43)) @ Matrix.Rotation(r(90), 4, 'Z')
+KIDR.matrix_basis = WINR.matrix_world.inverted() @ Matrix.Translation((back.x + 0.02, back.y, topz - 0.43)) @ Matrix.Rotation(r(KID_RZ_RIDE), 4, 'Z')
 base = KIDR.location.copy()
 for f in range(1483, 1846, 12):
     bob = 0.012 * math.sin((f - 1619) / 12 * math.pi) if 1619 <= f <= 1760 else 0.0
@@ -773,7 +793,7 @@ KIDB.parent = None
 KIDB_ARM = next(o for o in KIDB_OBJS if o.type == 'ARMATURE')
 if KIDB.animation_data: KIDB.animation_data_clear()
 BEDD = sc['BED']
-KIDB.matrix_world = Matrix.Translation((BEDD[0] + 0.35, BEDD[1] - 0.15, 0.0)) @ Matrix.Rotation(r(0), 4, 'Z')
+KIDB.matrix_world = Matrix.Translation((x6 + 1.0, 0.35, 0.0)) @ Matrix.Rotation(r(KID_RZ_BED), 4, 'Z')
 HUGT = {'c_spine_01.x': (-0.06, 0.0, 1), **mirror({'arm_stretch.l': (0.35, -0.6, -0.7), 'forearm_stretch.l': (-0.75, -0.55, 0.35)})}
 HUGT2 = dict(HUGT); HUGT2['c_spine_01.x'] = (0.08, 0.05, 1)
 LEAN = dict(HUGT); LEAN['c_spine_01.x'] = (0.0, 0.25, 1)
@@ -839,10 +859,10 @@ for s, S_ in (('R', 'Right'), ('L', 'Left')):
     fa = FATH.pose.bones[P + S_ + 'ForeArm']; ik = fa.constraints.new('IK'); ik.target = tgt; ik.pole_target = pol; ik.chain_count = 2; ik.use_tail = True
     hb = FATH.pose.bones[P + S_ + 'Hand']; cr = hb.constraints.new('COPY_ROTATION'); cr.target = tgt
     FIK[s] = (tgt, pol, ik, cr)
-FS = V((x7, 0.55, 0.0))           # seated, facing +Y toward the desk
+FS = V((x7, 0.88, 0.0))           # seated, facing +Y toward the desk
 FATH.location = FS + V((0, 0, -0.42)); FATH.rotation_euler = (0, 0, r(90))
 key_pose(FATH, 2158, {'LeftUpLeg': (86, 0, 0), 'RightUpLeg': (86, 0, 0), 'LeftLeg': (-88, 0, 0), 'RightLeg': (-88, 0, 0), 'Spine': (6, 0, 0), 'Spine1': (8, 0, 0), 'Head': (22, 0, 0)})
-PAGE_C = V((x7 + 0.02, 1.05, DT + 0.002))
+PAGE_C = V((x7 + 0.02, 1.42, DT + 0.002))
 def fhand(side, f, palm_c, fingers, palm):
     tgt, pol, ik, cr = FIK[side]
     M = handM(side, fingers, palm); tgt.location = wrist_for(palm_c, M, side); tgt.rotation_euler = M.to_euler('XYZ')
@@ -857,16 +877,18 @@ for f in range(2158, 2392, 6):
     fhand('R', f, PAGE_C + V((0.05, -0.05, 0.035)) + travel + wob + lift, V((0.1, 1, -0.6)), V((-0.6, 0, -1)))
     fhand('L', f, PAGE_C + V((-0.16, 0.02, 0.012)), V((0.3, 1, -0.05)), V((0, 0, -1)))
 grip(FATH, 2158, 'R', 'pinch'); grip(FATH, 2158, 'L', 'flat')
-show_tree([FATH] + FATH_M, [(2158, 2400)])
+show_tree([FATH] + FATH_M, [(2158, 2391)])
 PEN = relink(OB['pen'], C_FX); PEN.parent = None; pd = PEN.dimensions; PEN.scale = (0.14 / max(pd),) * 3
 setf(2158); hb = FATH.pose.bones[P + 'RightHandIndex2']; hp_ = FATH.matrix_world @ hb.head
 PEN.location = hp_ + V((0, 0.02, -0.03)); PEN.rotation_euler = (r(-55), 0, r(10)); upd()
 child_of(PEN, FATH, P + 'RightHand', 2158)
-show_ranges(PEN, [(2158, 2400)])
+show_ranges(PEN, [(2158, 2391)])
 # the pages: the sketch page (real bear among snowy pines), handwritten line "Christopher", loose pages that flutter
 M_PAGE = bpy.data.materials.new('Page'); M_PAGE.use_nodes = True
 Np = M_PAGE.node_tree.nodes; Lp = M_PAGE.node_tree.links; Pp = Np['Principled BSDF']
 tip = Np.new('ShaderNodeTexImage'); tip.image = ti.image; tip.extension = 'CLIP'
+_uv = Np.new('ShaderNodeTexCoord'); _mp = Np.new('ShaderNodeMapping'); _mp.inputs['Scale'].default_value = (1.08, 1.45, 1.0); _mp.inputs['Location'].default_value = (-0.04, 0.0, 0.0)
+Lp.new(_uv.outputs['UV'], _mp.inputs[0]); Lp.new(_mp.outputs[0], tip.inputs[0])
 rv = Np.new('ShaderNodeValue'); rv.name = 'SketchReveal'
 for f, v in ((1, 0.0), (2330, 0.0), (2400, 1.0)):
     rv.outputs[0].default_value = v; rv.outputs[0].keyframe_insert('default_value', frame=f)
@@ -875,8 +897,8 @@ mxp = Np.new('ShaderNodeMix'); mxp.data_type = 'RGBA'; mxp.inputs[6].default_val
 Lp.new(mxa.outputs[0], mxp.inputs[0]); Lp.new(mxp.outputs[2], Pp.inputs['Base Color']); Pp.inputs['Roughness'].default_value = 0.55
 PAGE = plane_obj('SketchPage', 0.21, 0.297, M_PAGE, C_FX); PAGE.location = PAGE_C + V((0.05, 0.08, 0)); PAGE.rotation_euler = (0, 0, r(-4))
 LINE = ink_text('PageChristopher', 'Christopher', 0.024, PAGE_C + V((0.0, -0.06, 0.001)), (0, 0, -4), None, reveal=[(1, 0), (2296, 0), (2330, 1.05)])
-LINE2 = ink_text('PageWinnie', 'Winnie', 0.03, PAGE_C + V((0.05, 0.215, 0.0012)), (0, 0, -4), None, reveal=[(1, 0), (2400, 0), (2430, 1.05)])
-UNDER = ink_text('PageUnderline', '______', 0.03, PAGE_C + V((0.05, 0.208, 0.0013)), (0, 0, -4), None, reveal=[(1, 0), (2612, 0), (2626, 1.05)])
+LINE2 = ink_text('PageWinnie', 'Winnie', 0.03, PAGE_C + V((0.005, 0.212, 0.0012)), (0, 0, -4), None, reveal=[(1, 0), (2400, 0), (2430, 1.05)])
+UNDER = ink_text('PageUnderline', '______', 0.03, PAGE_C + V((0.005, 0.205, 0.0013)), (0, 0, -4), None, reveal=[(1, 0), (2612, 0), (2626, 1.05)])
 loose = []
 for i in range(3):
     lp = plane_obj(f'Loose{i}', 0.21, 0.297, bpy.data.materials.get('Paper') or mat_basic('Paper', '#F7EEDC', 0.6), C_FX)
@@ -896,7 +918,7 @@ M_STAMP = bpy.data.materials.new('Stamp'); M_STAMP.use_nodes = True
 Nst = M_STAMP.node_tree.nodes; Lst = M_STAMP.node_tree.links; Pst = Nst['Principled BSDF']
 lis = Nst.new('ShaderNodeTexImage'); lis.image = bpy.data.images.load('/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_dark.png'); lis.extension = 'CLIP'
 Lst.new(lis.outputs['Color'], Pst.inputs['Base Color']); Lst.new(lis.outputs['Alpha'], Pst.inputs['Alpha'])
-STAMP = plane_obj('LogoStamp', 0.08, 0.08 * ih / iw, M_STAMP, C_FX); STAMP.location = PAGE_C + V((0.11, 0.21, 0.0015)); STAMP.rotation_euler = (0, 0, r(-4))
+STAMP = plane_obj('LogoStamp', 0.06, 0.06 * ih / iw, M_STAMP, C_FX); STAMP.location = PAGE_C + V((0.11, 0.175, 0.0015)); STAMP.rotation_euler = (0, 0, r(-4))
 for f, s_ in ((1, 0.01), (2639, 0.01), (2646, 1.2), (2652, 1.0)):
     STAMP.scale = (s_, s_, 1); STAMP.keyframe_insert('scale', frame=f)
 show_ranges(STAMP, [(2639, FEND)])
@@ -1023,7 +1045,7 @@ for k in range(24):
     pop(o, 967 + k, 4, f_out=1000 + k // 3, over=1.4); DOTS.append(o)
 # compositor outlines by object index
 IDX = {'cubC': 2, 'tag': 3, 'winY': 4, 'sign': 5, 'winZ': 6, 'teddy': 7, 'page': 8}
-for o in CUBC_M: o.pass_index = 2
+for o in CUBF_M: o.pass_index = 2
 for o in C_CH.objects:
     if o.name.startswith('CollarP_Tag'): o.pass_index = 3
 for o in WINY_M: o.pass_index = 4
@@ -1040,7 +1062,7 @@ print('RL_OUTS', [o.name for o in rl_.outputs])
 cur = rl_.outputs['Image']
 DEV = []
 def on(f, hold=24, peak=1.0, rr=6): return [(1, 0.0), (f, 0.0), (f + rr, peak), (f + rr + hold, peak * 0.85), (f + 2 * rr + hold, 0.0)]
-DEV.append(('cub_coat', 2, CYAN, on(347, 18)))
+DEV.append(('young_bear', 2, CYAN, on(347, 18)))
 DEV.append(('tag', 3, LIME, on(690, 26)))
 DEV.append(('mascot', 4, LIME, on(769, 25)))
 DEV.append(('zoo_sign', 5, LIME, on(1195, 24)))
@@ -1119,10 +1141,10 @@ ck(1, 12, f1 + V((0.55, 0.0, 0.05)), f1 + V((0, 0.08, 0.02)), 50, 8)
 ck(1, 40, f1 + V((0.9, -0.3, 0.2)), V((x1 + 1.5, 12, 6.5)), 32, 8)
 ck(1, 60, f1 + V((1.0, -0.4, 0.3)), V((x1 + 4, 16, 10)), 28, 8)
 ck(1, 80, f1 + V((0.9, 0.6, 0.0)), LOGP + V((0, 0, 1.0)), 30, 8)
-ck(1, 94, LOGP + V((-0.6, -3.2, 0.6)), LOGP + V((0.3, 1.0, 0.45)), 28, 8)
+ck(1, 94, LOGP + V((0.2, -3.6, 0.7)), LOGP + V((1.6, 1.0, 0.45)), 28, 8)
 # --- B2 low along the log; the cub pops up over the flank; slow arc keeps her eyes high
-ck(2, 95, LOGP + V((-0.8, -2.6, 0.45)), LOGP + V((0.3, 1.2, 0.45)), 28, 8)
-ck(2, 170, LOGP + V((0.9, -2.2, 0.38)), LOGP + V((0.5, 1.4, 0.5)), 30, 8)
+ck(2, 95, LOGP + V((0.3, -3.4, 0.7)), LOGP + V((1.6, 1.0, 0.45)), 28, 8)
+ck(2, 170, LOGP + V((2.6, -2.6, 0.75)), LOGP + V((1.8, 1.0, 0.4)), 30, 8)
 cubh = BH(CUBF_ARM, 200)
 ck(2, 196, cubh + V((0.25, -1.1, 0.05)), cubh, 50, 8)
 ck(2, 240, cubh + V((-0.15, -0.95, 0.10)), cubh, 54, 8)
@@ -1130,39 +1152,39 @@ ck(2, 240, cubh + V((-0.15, -0.95, 0.10)), cubh, 54, 8)
 hf = OF(260)
 ck(3, 241, hf + V((0.3, -0.85, 0.0)), hf, 50, 5.6)
 ck(3, 300, hf + V((0.15, -0.65, 0.0)), hf, 54, 5.6)
-cc = HB(CUBC_ARM, 'RigHead_021', 350)
-ck(3, 320, cc + V((0.5, -1.1, 0.25)), cc, 40, 8)
-ck(3, 372, cc + V((0.2, -0.8, 0.05)), cc, 45, 8)
-ck(3, 390, cc + V((-0.6, -1.6, 0.8)), V((x1 - 20, 55, 12)), 30, 8)
-ck(3, 414, cc + V((-0.6, -1.6, 0.9)), V((x1 - 20, 55, 16)), 34, 8)
-# --- B3b platform: behind his ear, past his profile; rack to the cub peeking from the coat
-m1 = MF(430)
-ck(31, 415, m1 + V((-0.55, -0.45, 0.05)), m1 + V((-1.0, 0.6, -0.1)), 35, 4)
-ck(31, 460, m1 + V((-0.40, -0.60, 0.02)), m1, 40, 4)
-ch_ = HB(CUBC_ARM, 'RigHead_021', 485)
-ck(31, 482, m1 + V((0.25, -0.65, 0.05)), ch_, 45, 5.6)
-ck(31, 505, m1 + V((-0.35, -0.75, 0.0)), MF(505), 40, 4)
-ck(31, 525, m1 + V((-0.30, -0.80, -0.1)), MF(525), 38, 4)
+ck(3, 330, hf + V((0.6, -1.6, 0.3)), hf + V((0, 0, -0.1)), 35, 8)
+ck(3, 352, HK + V((1.4, -3.4, 1.4)), HK + V((0.4, 0.8, 0.5)), 28, 8)
+ck(3, 380, HK + V((0.6, -3.6, 1.2)), HK + V((-0.6, 0.6, 0.6)), 28, 8)
+ck(3, 400, HK + V((0.2, -3.2, 1.5)), V((x1 - 22, 55, 12)), 28, 8)
+ck(3, 414, HK + V((0.2, -3.0, 1.6)), V((x1 - 22, 55, 16)), 30, 8)
+# --- B3b platform: behind his right ear, past his profile; rack to the cub peeking from the coat (MAIN-local framings)
+def WL(f, fwd, left, up): return W(f, fwd, left, up)
+ck(31, 415, W(430, -0.45, -0.38, 1.66), W(430, 2.4, 0.8, 1.35), 35, 4)
+ck(31, 445, W(445, -0.30, -0.55, 1.64), MF(445), 40, 4)
+ch_ = HB(CUBP_ARM, 'RigHead_021', 485)
+ck(31, 478, W(478, 0.35, -0.75, 1.62), ch_, 45, 5.6)
+ck(31, 500, W(500, 0.75, -0.55, 1.62), MF(500), 42, 4)
+ck(31, 525, W(525, 0.85, -0.45, 1.60), MF(525), 45, 4)
 # --- B4 down to the note on the crate, the flat hand; tilt up the sleeve to his grin on "soldier"
-ck(4, 526, CRATE_C + V((0.6, -1.5, 1.4)), NOTE_P + V((0, 0, 0.05)), 30, 8)
-ck(4, 540, NOTE_P + V((0.25, -0.75, 0.45)), NOTE_P + V((0, 0, 0.04)), 40, 8)
-ck(4, 590, NOTE_P + V((0.2, -0.7, 0.5)), NOTE_P + V((0, 0, 0.08)), 42, 8)
-ck(4, 615, MF(615) + V((-0.6, -0.75, 0.0)), MF(615), 45, 4)
-ck(4, 641, MF(641) + V((-0.55, -0.70, 0.02)), MF(641), 48, 4)
-# --- B5 orbit into the two-shot, push to the tag macro, pull back to his laugh
-c5 = BH(CUBP_ARM, 680)
-m5 = MF(680)
-mid5 = (c5 + m5) / 2
-ck(5, 642, mid5 + V((-0.2, -1.1, 0.1)), mid5, 35, 5.6)
-ck(5, 675, mid5 + V((0.1, -0.85, 0.05)), mid5, 45, 5.6)
-tagp = lambda f: HB(CUBP_ARM, 'RigNeck2_020', f, (0, 0, -0.06))
-ck(5, 690, tagp(694) + V((0.05, -0.32, 0.02)), tagp(694), 60, 11)
-ck(5, 705, tagp(700) + V((0.02, -0.30, 0.03)), tagp(700), 62, 11)
-ck(5, 720, MF(725) + V((-0.25, -0.65, 0.02)), MF(725), 48, 4)
-ck(5, 743, MF(743) + V((-0.15, -0.70, 0.02)), MF(743), 50, 4)
+ck(4, 526, CRATE_C + V((0.5, -1.3, 1.3)), NOTE_P + V((0, 0, 0.05)), 30, 8)
+ck(4, 545, NOTE_P + V((0.15, -0.7, 0.42)), NOTE_P + V((0, 0, 0.04)), 40, 8)
+ck(4, 590, NOTE_P + V((0.1, -0.65, 0.48)), NOTE_P + V((0, 0, 0.08)), 42, 8)
+ck(4, 600, W(600, 0.9, -0.5, 1.25), W(600, 0.0, -0.2, 1.2), 38, 5.6)
+ck(4, 615, W(615, 0.8, -0.35, 1.62), MF(615), 45, 4)
+ck(4, 641, W(641, 0.75, -0.30, 1.62), MF(641), 48, 4)
+# --- B5 two-shot over the crate, push to the tag as it flips, pull back to his laugh
+c5 = BH(CUBP_ARM, 680); m5 = MF(680); mid5 = (c5 + m5) / 2
+print('B5', c5, m5)
+ck(5, 642, mid5 + V((0.1, -2.1, 0.25)), mid5, 30, 5.6)
+ck(5, 676, mid5 + V((0.05, -1.6, 0.12)), mid5, 32, 5.6)
+tagp = lambda f: HB(CUBP_ARM, 'RigNeck2_020', f, (0, 0, -0.05))
+ck(5, 690, mid5 + V((0.15, -1.15, 0.0)), mid5 + V((-0.1, 0, -0.05)), 38, 5.6)
+ck(5, 706, mid5 + V((0.05, -1.05, 0.0)), mid5 + V((-0.12, 0, -0.06)), 42, 5.6)
+ck(5, 722, W(725, 0.75, -0.35, 1.25), MF(725), 45, 4)
+ck(5, 743, W(743, 0.70, -0.30, 1.22), MF(743), 48, 4)
 # --- B6 backward tracking in front of him; crane down to the boots and Winnie
 for f in range(744, 831, 12):
-    m_ = MF(f); ck(6, f, m_ + V((0.0, 1.6 - (f - 744) * 0.004, -0.05)), m_ + V((0, 0, -0.08)), 28 + (f - 744) * 0.08, 5.6)
+    m_ = MF(f); ck(6, f, m_ + V((0.15, 1.25 - (f - 744) * 0.003, -0.1)), m_ + V((0, 0, -0.12)), 32 + (f - 744) * 0.06, 5.6)
 for f in range(846, 895, 12):
     w_ = W(f, -1.0, 0.0, 0.0)
     ck(6, f, w_ + V((1.6, 0.4, 0.45)), w_ + V((0, 0.2, 0.35)), 24, 8)
@@ -1181,52 +1203,51 @@ ck(8, 1149, wyh + V((1.4, 2.4, 1.6)), wyh + V((-0.4, -0.5, 0.6)), 28, 8)
 # --- B9 tilt down from the sign to the gate; arc to his face between two bars
 ck(9, 1150, V((GX + 0.4, GY - 6.0, 3.0)), V((GX, GY, 3.5)), 26, 8)
 ck(9, 1185, V((GX + 0.6, GY - 5.0, 1.9)), V((GX, GY + 1.0, 1.0)), 26, 8)
-ck(9, 1210, MF(1215) + V((0.4, -1.0, 0.0)), MF(1215), 40, 4)
-ck(9, 1242, MF(1240) + V((0.6, -0.8, 0.0)), MF(1240), 44, 4)
+ck(9, 1210, MF(1215) + V((0.35, 1.25, 0.0)), MF(1215), 40, 4)
+ck(9, 1242, MF(1240) + V((-0.25, 1.15, 0.0)), MF(1240), 44, 4)
 # --- B10 push between the hats to Winnie; whip to his face; orbit across the nuzzle; pull back to reveal the visitors
 wz = BH(WINZ_ARM, 1290)
-ck(10, 1243, V((GX + 0.2, -3.6, 1.6)), wz, 30, 8)
-ck(10, 1298, V((GX + 0.1, -2.6, 1.5)), wz, 35, 8)
-ck(10, 1312, MF(1320) + V((0.6, -0.9, 0.05)), MF(1320), 42, 4)
-ck(10, 1345, PALM + V((0.6, -0.7, 0.25)), PALM + V((0, 0.1, 0.1)), 45, 8)
-ck(10, 1400, PALM + V((-0.5, -0.8, 0.3)), PALM + V((0, 0.1, 0.12)), 45, 8)
-ck(10, 1420, MF(1420) + V((0.7, -1.0, 0.1)), MF(1420), 38, 5.6)
-ck(10, 1482, V((GX + 0.3, -4.6, 2.1)), V((GX, 0.0, 1.0)), 26, 8)
-# --- B11 low inside the enclosure; track her walk; arc behind the boy; push to her eye; tilt up into the canopy
-def wr(f): return WINR.matrix_world.translation if True else None
+ck(10, 1243, V((GX + 0.2, -3.9, 1.65)), wz, 30, 8)
+ck(10, 1298, V((GX + 0.1, -2.9, 1.55)), wz, 35, 8)
+mid10 = (MF(1374) + BH(WINZ_ARM, 1374)) / 2
+ck(10, 1312, mid10 + V((-1.9, -0.35, 0.05)), mid10, 34, 5.6)
+ck(10, 1345, mid10 + V((-1.45, -0.55, 0.0)), mid10, 40, 5.6)
+ck(10, 1400, mid10 + V((-1.2, -0.9, -0.05)), mid10 + V((0, 0, -0.04)), 40, 5.6)
+ck(10, 1425, mid10 + V((-1.5, -1.3, 0.05)), MF(1425), 36, 5.6)
+ck(10, 1482, V((GX + 0.3, -4.8, 2.1)), V((GX, 0.0, 1.1)), 26, 8)
+# --- B11 inside the enclosure, on her far side (the boy's back): track her walk; arc to the hug; tilt up to the canopy
 for f in (1483, 1560):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((0.4, -2.3, 1.0)), p_ + V((0.0, 0.0, 0.75)), 35, 8)
+    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-0.6, 2.3, 1.05)), p_ + V((0.0, 0.0, 0.8)), 35, 8)
 for f in range(1600, 1667, 16):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((0.6, -2.0, 0.9)), p_ + V((0.2, 0.0, 0.7)), 32, 8)
-for f, a in ((1680, -70), (1720, -110), (1760, -150)):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((1.9 * math.cos(r(a)), 1.9 * math.sin(r(a)) * -1 - 0.4, 1.25)), p_ + V((0.3, 0, 0.85)), 35, 8)
-we = BH(WINR_ARM, 1790)
-ck(11, 1790, we + V((-0.5, -0.35, 0.15)), we, 70, 11)
-ck(11, 1812, we + V((-0.45, -0.32, 0.18)), we, 75, 11)
-ck(11, 1845, we + V((-0.4, -0.3, 0.35)), we + V((0.5, 2.0, 6.0)), 32, 8)
-# --- B12 bedroom: tilt down from the window; over his shoulder to the drawing; orbit to the teddy; tag macro; pull back
-BEDP = V(BEDD[:3])
-ck(12, 1846, V((x6 + 0.6, -1.4, 2.3)), V((x6, 2.1, 1.9)), 26, 8)
-ck(12, 1890, V((x6 + 0.4, -1.2, 1.6)), V((x6 + 0.8, 0.6, 1.0)), 28, 8)
-ck(12, 1950, V((x6 + 0.2, -0.6, 1.25)), V((x6 + 2.2, 0.4, 1.5)), 32, 8)
+    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-0.4, 2.1, 0.95)), p_ + V((0.2, 0.0, 0.75)), 32, 8)
+for f, a_ in ((1690, 100), (1730, 135), (1775, 160)):
+    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((1.8 * math.cos(r(a_)), 1.8 * math.sin(r(a_)), 1.3)), p_ + V((0.1, 0, 0.95)), 35, 8)
+setf(1800); p_ = WINR.matrix_world.translation.copy()
+ck(11, 1805, p_ + V((-1.2, 0.9, 1.4)), p_ + V((0.1, 0, 1.0)), 40, 8)
+ck(11, 1845, p_ + V((-1.1, 0.8, 1.6)), p_ + V((0.6, 1.5, 7.0)), 30, 8)
+# --- B12 bedroom: tilt down from the window; behind him toward the drawing; round to the teddy over his shoulder; tag; pull back
+ck(12, 1846, V((x6 - 1.2, -1.5, 2.2)), V((x6 - 0.2, 2.1, 1.9)), 26, 8)
+ck(12, 1890, V((x6 - 0.6, -0.5, 1.55)), V((x6 + 2.2, 0.4, 1.35)), 28, 8)
+ck(12, 1950, V((x6 + 0.25, -0.05, 1.3)), V((x6 + 2.2, 0.4, 1.45)), 32, 8)
 setf(2005); tagw = TAG6.matrix_world.translation.copy(); tedw = TB6.matrix_world.translation.copy()
-ck(12, 1985, tedw + V((0.6, -0.8, 0.2)), tedw + V((0, 0, 0.08)), 40, 8)
-ck(12, 2002, tagw + V((0.05, -0.3, 0.06)), tagw, 60, 11)
-ck(12, 2045, tagw + V((0.03, -0.28, 0.07)), tagw, 62, 11)
-ck(12, 2075, tedw + V((0.7, -1.0, 0.35)), tedw + V((0, 0, 0.1)), 36, 8)
-ck(12, 2157, tedw + V((1.1, -1.6, 0.6)), tedw + V((-0.2, 0.2, 0.2)), 30, 8)
-# --- B13 over the hands; push to the nib; pan along the line; arc to the teddy
-ck(13, 2158, PAGE_C + V((0.35, -0.75, 0.55)), PAGE_C + V((0, 0, 0.03)), 35, 8)
-ck(13, 2216, PAGE_C + V((0.22, -0.45, 0.32)), PAGE_C + V((0.0, -0.04, 0.02)), 45, 8)
-ck(13, 2270, PAGE_C + V((0.12, -0.32, 0.22)), PAGE_C + V((0.05, -0.05, 0.02)), 55, 11)
-ck(13, 2330, PAGE_C + V((0.2, -0.35, 0.25)), PAGE_C + V((0.08, -0.05, 0.02)), 50, 11)
-ck(13, 2391, PAGE_C + V((0.5, -0.5, 0.35)), V((x7 + 0.45, 1.4, DT + 0.12)), 38, 8)
-# --- B14 rise with the fluttering pages, arc down to the page (ghost), push into the ink
-ck(14, 2392, PAGE_C + V((0.5, -0.5, 0.4)), PAGE_C + V((0.15, 0.1, 0.1)), 32, 8)
-ck(14, 2440, PAGE_C + V((0.1, -0.35, 0.45)), PAGE_C + V((0.05, 0.12, 0.05)), 36, 8)
-ck(14, 2550, PAGE_C + V((0.05, -0.12, 0.42)), PAGE_C + V((0.05, 0.12, 0.0)), 42, 8)
-ck(14, 2620, PAGE_C + V((0.05, 0.02, 0.30)), PAGE_C + V((0.05, 0.15, 0.0)), 45, 11)
-ck(14, FEND, PAGE_C + V((0.05, 0.12, 0.08)), PAGE_C + V((0.05, 0.16, 0.0)), 50, 11)
+ck(12, 1985, tedw + V((-0.75, -0.45, 0.2)), tedw + V((0, 0, 0.06)), 40, 8)
+ck(12, 2002, tedw + V((-0.65, -0.35, 0.15)), tedw + V((0, 0, 0.05)), 42, 8)
+ck(12, 2045, tedw + V((-0.6, -0.3, 0.16)), tedw + V((0, 0, 0.05)), 44, 8)
+ck(12, 2080, tedw + V((-0.9, -0.6, 0.3)), tedw + V((0, 0, 0.08)), 36, 8)
+ck(12, 2157, tedw + V((-1.4, -1.0, 0.5)), tedw + V((0.2, 0.2, 0.1)), 30, 8)
+# --- B13 over his right shoulder-side onto the page and the hands; push to the nib; pan along the line; arc to the teddy
+ck(13, 2158, PAGE_C + V((0.55, -0.15, 0.55)), PAGE_C + V((0, -0.02, 0.03)), 35, 8)
+ck(13, 2216, PAGE_C + V((0.38, -0.05, 0.36)), PAGE_C + V((0.0, -0.04, 0.02)), 42, 8)
+ck(13, 2270, PAGE_C + V((0.26, 0.02, 0.26)), PAGE_C + V((0.04, -0.05, 0.02)), 50, 8)
+ck(13, 2330, PAGE_C + V((0.30, 0.06, 0.28)), PAGE_C + V((0.06, -0.05, 0.02)), 48, 8)
+ck(13, 2391, PAGE_C + V((0.62, -0.25, 0.42)), V((x7 + 0.5, 1.45, DT + 0.14)), 34, 8)
+# --- B14 rise with the fluttering pages, arc down to the page (ghost), push onto the underlined "Winnie" and the stamp
+WN = PAGE_C + V((0.05, 0.20, 0.0))
+ck(14, 2392, PAGE_C + V((0.55, -0.1, 0.45)), PAGE_C + V((0.15, 0.1, 0.12)), 32, 8)
+ck(14, 2440, PAGE_C + V((0.25, -0.30, 0.50)), PAGE_C + V((0.05, 0.12, 0.06)), 36, 8)
+ck(14, 2550, PAGE_C + V((0.1, -0.20, 0.45)), PAGE_C + V((0.05, 0.12, 0.02)), 40, 8)
+ck(14, 2620, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
+ck(14, FEND, WN + V((0.03, -0.14, 0.34)), WN + V((0.01, 0, 0)), 42, 8)
 
 def key_camera():
     prev = None; cuts = set()

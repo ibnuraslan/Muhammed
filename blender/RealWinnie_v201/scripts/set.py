@@ -69,7 +69,8 @@ def ph_model(name, res='1k', lod='LOD0'):
 
 def inst(src, loc, rz=0.0, s=1.0, c=None, name=None):
     o = src.copy(); o.name = name or (src.name + '_i')
-    (c or C[1]).objects.link(o); o.location = V(loc); o.rotation_euler = (0, 0, math.radians(rz))
+    (c or C[1]).objects.link(o); o.location = V(loc) + V((0, 0, src.location.z * s if src.name in C_LIB.objects else 0.0))
+    o.rotation_euler = (0, 0, math.radians(rz))
     o.scale = (src.scale.x * s, src.scale.y * s, src.scale.z * s)
     return o
 
@@ -247,7 +248,7 @@ LOGP = V((x1 + 1.0, 9.0, 0))
 log = inst(FALLEN, LOGP, 0, 1.0, C[1], 'MotherLog'); d = dims(log)
 s = 3.2 / max(d.x, d.y); log.scale = (s, s, s); log.rotation_euler = (0, 0, math.radians(8))
 sc['LOGP'] = list(LOGP)
-avoid = [((x1, 0), 4.0), ((LOGP.x, LOGP.y), 3.5), ((x1 + 0.5, 4.5), 2.5)]
+avoid = [((x1, 0), 4.0), ((LOGP.x, LOGP.y), 5.0), ((x1 + 0.5, 4.5), 3.0), ((LOGP.x + 1.0, LOGP.y - 2.5), 3.0), ((x1 + 2.5, 10.5), 3.0)]
 pine_d = dims(PINE); PS = 9.0 / pine_d.z
 for k, (rmin, rmax, n, seed) in enumerate(((8, 18, 26, 1), (18, 40, 40, 2), (40, 80, 50, 3))):
     for o in scatter([PINE], C[1], x1, 6, n, rmin, rmax, 0.7, 1.35, avoid, seed):
@@ -286,8 +287,8 @@ CAP = glb('cap', 0.27, coll_=C_LIB); BED = glb('bed', 2.05, coll_=C_LIB); INK = 
 BOOK2 = glb('books', 0.32, coll_=C_LIB); WIN = glb('window', 1.6, coll_=C_LIB); DLAMP = glb('desklamp', 0.48, axis='z', coll_=C_LIB)
 TENT = glb('tent', 4.2, coll_=C_LIB); FLAGP = glb('flagpole', 7.0, axis='z', coll_=C_LIB); ROPE = glb('rope', 0.55, coll_=C_LIB)
 IRONF = glb('fence', 2.4, coll_=C_LIB); TED = glb('teddy', 0.62, coll_=C_LIB)
-SALE_CRATE = inst(CR, (x2 + 0.9, -1.2, PZ), 12, 1.0, C2, 'SaleCrate')        # the cub sits on it in B4/B5
-sc['SALE_CRATE'] = list(SALE_CRATE.location) + [SALE_CRATE.dimensions.z]
+SALE_CRATE = join_copies(CRATEPH, 'SaleCrate', C2); _d = dims(SALE_CRATE); _s = 0.62 / max(_d.x, _d.y); SALE_CRATE.scale = (_s,) * 3; bpy.context.view_layer.update(); SALE_CRATE.location = (x2 + 0.9, -1.2, 0); SALE_CRATE.rotation_euler = (0, 0, math.radians(12)); bpy.context.view_layer.update(); SALE_CRATE.location.z -= min((SALE_CRATE.matrix_world @ V(c)).z for c in SALE_CRATE.bound_box)        # the cub sits on it in B4/B5
+bpy.context.view_layer.update(); sc['SALE_CRATE'] = list(SALE_CRATE.location) + [SALE_CRATE.dimensions.z]
 for i, (dx, dy, o, rz) in enumerate(((3.2, 1.6, CR, 30), (3.9, 1.9, CR2, 5), (3.5, 2.5, CR, -20), (-3.5, 1.8, SU, 80), (-3.0, 2.2, SU2, 10),
                                       (-4.2, 1.4, BRL, 0), (6.5, 1.0, CR, 45), (-7.5, 2.0, CR2, 0), (8.6, 2.2, SU, 20), (-1.8, 2.4, SU2, -35))):
     inst(o, (x2 + dx, dy, PZ), rz, 1.0, C2, f'PlatProp{i}')
@@ -346,7 +347,7 @@ for i, dx in enumerate((-12, -6, 2, 8, 14)):
     lathe(f'Bollard{i}', BOLP, M_BOL, (x4 + dx, -6.4, DZ), C4)
 sc['BOLLARD'] = [x4 + 2, -6.4, DZ]
 # cargo: crates (one carries the logo), barrels, rope coils, suitcases
-LOGO_CRATE = join_copies(MILCRATE, 'LogoCrate', C4)
+LOGO_CRATE = join_copies(CRATEPH, 'LogoCrate', C4)
 d = dims(LOGO_CRATE); s = 1.25 / max(d.x, d.y); LOGO_CRATE.scale = (s, s, s); bpy.context.view_layer.update()
 LOGO_CRATE.location = (x4 + 5.2, -3.0, 0); LOGO_CRATE.rotation_euler = (0, 0, math.radians(-8)); bpy.context.view_layer.update()
 zmin = min((LOGO_CRATE.matrix_world @ V(c)).z for c in LOGO_CRATE.bound_box); LOGO_CRATE.location.z -= zmin - DZ
@@ -406,10 +407,19 @@ def wall_with_window(name, m, cx, y, c, w=RW):
     plane(name + 'R', (w - WINW) / 2, RH, m, (cx + (w + WINW) / 4, y, RH / 2), rot=(90, 0, 0), c=c, uv=0.8)
     plane(name + 'B', WINW, WINZ0, m, (cx, y, WINZ0 / 2), rot=(90, 0, 0), c=c, uv=0.8)
     plane(name + 'T', WINW, RH - WINZ1, m, (cx, y, (RH + WINZ1) / 2), rot=(90, 0, 0), c=c, uv=0.8)
+def win_frame(name, cx, y, c):
+    for nm, sx, sz, ox, oz in (('L', 0.07, WINZ1 - WINZ0 + 0.14, -WINW / 2, (WINZ0 + WINZ1) / 2), ('R', 0.07, WINZ1 - WINZ0 + 0.14, WINW / 2, (WINZ0 + WINZ1) / 2),
+                               ('T', WINW + 0.14, 0.07, 0, WINZ1), ('B', WINW + 0.24, 0.09, 0, WINZ0), ('M', 0.035, WINZ1 - WINZ0, 0, (WINZ0 + WINZ1) / 2),
+                               ('H', WINW, 0.035, 0, (WINZ0 + WINZ1) / 2)):
+        box(name + nm, sx, 0.12, sz, M_WHITE, (cx + ox, y - 0.03, oz), c, 0.01)
+    M_CUR = mat_basic(name + 'Curtain', '#E9D7B0', 0.8)
+    for sd in (-1, 1):
+        cu_ = plane(name + 'Cur' + str(sd), 0.42, WINZ1 - WINZ0 + 0.45, M_CUR, (cx + sd * (WINW / 2 + 0.16), y - 0.09, (WINZ0 + WINZ1) / 2 + 0.1), rot=(90, 0, 0), c=c, sub=20)
+        wv_ = cu_.modifiers.new('folds', 'WAVE'); wv_.height = 0.025; wv_.width = 0.09; wv_.narrowness = 1.0; wv_.use_y = False; wv_.speed = 0.0
 wall_with_window('Wall6N', M_WALL6, x6, RD / 2, C6)
 plane('Wall6W', RD, RH, M_WALL6, (x6 - RW / 2, 0, RH / 2), rot=(90, 0, 90), c=C6, uv=0.8)
 plane('Wall6E', RD, RH, M_WALL6, (x6 + RW / 2, 0, RH / 2), rot=(90, 0, -90), c=C6, uv=0.8)
-w6 = inst(WIN, (x6, RD / 2 - 0.02, 0.8), 0, 1.0, C6, 'Window6')
+win_frame('Win6', x6, RD / 2, C6)
 bed = inst(BED, (x6 - 0.6, 1.0, 0), 0, 1.0, C6, 'Bed6')
 sc['BED'] = list(bed.location) + list(bed.dimensions)
 b6 = inst(BOOK2, (x6 + 1.5, 1.7, 0.0), 30, 1.0, C6, 'Books6')
@@ -427,7 +437,7 @@ plane('Ceil7', RW, RD, M_WHITE, (x7, 0, RH), rot=(180, 0, 0), c=C7)
 wall_with_window('Wall7N', M_WALL7, x7, RD / 2, C7)
 plane('Wall7W', RD, RH, M_WALL7, (x7 - RW / 2, 0, RH / 2), rot=(90, 0, 90), c=C7, uv=0.8)
 plane('Wall7E', RD, RH, M_WALL7, (x7 + RW / 2, 0, RH / 2), rot=(90, 0, -90), c=C7, uv=0.8)
-inst(WIN, (x7, RD / 2 - 0.02, 0.8), 0, 1.0, C7, 'Window7')
+win_frame('Win7', x7, RD / 2, C7)
 desk = inst(DESK, (x7, 1.25, 0), 0, 1.0, C7, 'Desk7'); d = dims(desk); s = 1.4 / max(d.x, d.y); desk.scale = (s, s, s)
 bpy.context.view_layer.update(); DESK_TOP = max((desk.matrix_world @ V(c)).z for c in desk.bound_box)
 if desk.dimensions.y > desk.dimensions.x: desk.rotation_euler = (0, 0, math.radians(90)); bpy.context.view_layer.update()
@@ -436,8 +446,6 @@ inst(CHAIR, (x7, 0.35, 0), 0, 1.0, C7, 'Chair7')
 inst(DLAMP, (x7 - 0.52, 1.5, DESK_TOP), 20, 1.0, C7, 'DeskLamp7')
 inst(INK, (x7 + 0.33, 1.38, DESK_TOP), 0, 1.0, C7, 'Inkwell7')
 inst(BOOK2, (x7 + 0.52, 1.55, DESK_TOP), -20, 1.0, C7, 'Books7')
-for o in BOOKS[:1]:
-    inst(o, (x7 - 0.25, 1.68, DESK_TOP), 0, 0.8, C7, 'Encyc7')
 plane('Garden7', 120, 80, M_GRASS, (x7, 40, -0.4), c=C7, uv=1.0)
 for o in scatter(FIR + PINEPH + SHRUB, C7, x7, 30, 24, 8, 40, 0.8, 1.3, None, 71, zfix=-0.4, arc=(0.3, math.pi - 0.3)): pass
 

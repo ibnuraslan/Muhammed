@@ -16,11 +16,11 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """his house stood|directly in the path|of a new road|so developers offered|him more than|$200,000 to move|he refused|
-so instead of|demolishing the house|they built the highway|around it|the road surrounded|the property|and a concrete tunnel|had to be installed|
-just so he could|still enter and leave|his own home|at first he had|managed to keep|the house|but then the|traffic started|cars passed beside him|
-all day and night|while heavy trucks|created enough|vibration to make|the house shake|eventually living there|became so miserable|that he moved|out anyway|
-by then the road|was already finished|around the property|and he regretted|not accepting the money|when he had|the chance"""
+CHUNKS = """a hunter shot|a bear and then|discovered she had|left behind a cub|feeling guilty|he took the young|bear back with him|instead of leaving|her alone|
+the cub was|eventually sold|to a soldier|who named her winnie|and made her|the mascot of|his military unit|but when the soldiers|were sent overseas|to fight|
+winnie couldn't go|with them|so he left her|at a zoo|where she quickly|became famous|for being unusually|friendly with visitors|children could even|
+get close enough|to climb onto|her back|one of those children|was a boy|named christopher|he became so|fascinated by winnie|that he renamed|his own teddy bear|
+after her|then his father|began writing stories|about christopher|and his bear|and that real|zoo animal|eventually became|the inspiration for|winnie the pooh"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
