@@ -1,0 +1,20 @@
+# FIC-004 v201: RENDER READY (split preview rendering)
+
+- **File:** `FIC-004_v201_60fps.blend` (94.6 MB, everything packed, opens with `--factory-startup`). It is retimed to the client VO
+  (`FIC-004_v201_VO.mp3`, 52.35 s). Scene range f1–3216 at 60 fps.
+- **Preview:** odd film frames only (30 fps), 540×960, 6 spp + OIDN, motion blur, compositor grade.
+- **Script:** `./render_range.sh START END`, run from `blender/FIC-004_v201/`. It renders PNG frames and encodes a lossless FFV1 segment to
+  `segments/seg_START_END.mkv`.
+- **Total:** 1608 preview frames (f1, f3, … f3215).
+
+| Range | Film frames | Preview frames | Who |
+|---|---|---|---|
+| 1 | 1–803 | 402 | this session (started 00:55 UTC) |
+| 2 | 805–1607 | 402 | helper |
+| 3 | 1609–2411 | 402 | helper |
+| 4 | 2413–3215 | 402 | helper |
+
+- **Expected speed:** 10–17 s/frame on a 4-core CPU container (measured: clinic ~10 s, street/penthouse ~16 s). That is about 1.5–1.9 h per range.
+- **Push:** each helper pushes `segments/seg_START_END.mkv` to branch `claude/fic-004-v201`. Push only the segment, not the PNG frames.
+- After the segments land, this session concatenates them losslessly, adds the VO, SFX and captions, watches every frame, re-renders any faulty
+  range, and makes the 2K.

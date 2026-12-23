@@ -7,7 +7,7 @@ import json, sys, os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
 CREDIT = open(sys.argv[3]).read().strip() if len(sys.argv) > 3 else ''
-END = 61.90
+END = 53.58
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = json.load(open(WJ))
 mw = []
@@ -18,7 +18,7 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """a pharmaceutical|company invents|a procedure|that removes guilt|murderers cheaters|corrupt executives|anyone can erase|the emotion completely|but guilt cannot|actually be destroyed|it must be transferred|poor people are paid|enormous amounts|to become|guilt carriers|one desperate father|signs up|to pay for|his daughter's surgery|afterward he|begins crying|for people|he has never met|he dreams about crimes|he never committed|then he recognizes|one memory|a little girl|being hit|by a car|he realizes the guilt|belonged to|the wealthy man|who paid for|his procedure|and the girl|in the memory|was his daughter|the man responsible|for her accident|had paid to forget|what he did|the father races|to confront him|but when he arrives|the millionaire|calmly smiles|because he|has purchased|another transfer|and this time|the father|is the recipient again"""
+CHUNKS = """a pharmaceutical|company invents|a procedure|that removes guilt|murderers cheaters|corrupt executives—|anyone can erase|the emotion completely|but guilt cannot|actually be destroyed|it must be transferred|poor people are paid|enormous amounts|to become|guilt carriers|one desperate father|signs up|to pay for|his daughter's surgery|afterward he|begins crying|for people|he has never met|he dreams about crimes|he never committed|then he recognizes|one memory|a little girl|being hit|by a car|he realizes the guilt|belonged to|the wealthy man|who paid for|his procedure|and the girl|in the memory|was his daughter|the man responsible|for her accident|had paid to forget|what he did|the father races|to confront him|but when he arrives|the millionaire|calmly smiles|because he|has purchased|another transfer|and this time|the father|is the recipient again"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n

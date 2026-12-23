@@ -1,7 +1,7 @@
 """FIC-004 SFX mix: one synced clip per VISIBLE action (no decorative sounds), under the VO when it exists.
-python3 mix_sfx.py SFX_DIR VO.mp3|none OUT.wav [joins.json]      (cue frames are film frames at 60 fps; CC0 clips, see CREDITS.md)"""
+python3 mix_sfx.py SFX_DIR VO.mp3|none OUT.wav [joins.json] [anchors.json]   (joins already in the final timeline; cues are warped)      (cue frames are film frames at 60 fps; CC0 clips, see CREDITS.md)"""
 import sys, subprocess, json, numpy as np
-SR = 48000; DUR = 61.95
+SR = 48000; DUR = 53.6
 SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
@@ -22,11 +22,19 @@ def clip(name, start=0.0, dur=None):
     k = (name, start, dur)
     if k not in CLIP: CLIP[k] = fade(norm(dec(f'{SFX}/{name}.mp3', start, dur)))
     return CLIP[k]
-def cue(frame, name, db, start=0.0, dur=None):
+AN = [(o, n) for o, n, t in json.load(open(sys.argv[5]))['anchors']] if len(sys.argv) > 5 else None
+def warp(x):
+    if not AN: return x
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
+def cue(frame, name, db, start=0.0, dur=None, raw=False):
+    frame = frame if raw else warp(frame)
     x = clip(name, start, dur) * 10 ** (db / 20); i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
 JOINS = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else []
-C += [(j - 3, 'whoosh' if k % 2 else 'whoosh2', -24) for k, j in enumerate(JOINS[:-1])]          # camera whips (visible moves)
+JC = [(j - 3, 'whoosh' if k % 2 else 'whoosh2', -24) for k, j in enumerate(JOINS[:-1])]          # camera whips (visible moves)
 # S1-S4 clinic: ad text animates, cards flip, servo arm, meter drain, unit pulse, delete tap/error, cable zip, label beep
 C += [(60, 'ui_pop', -20), (195, 'switch', -20), (250, 'card', -18), (290, 'card', -18), (335, 'card', -17), (345, 'servo', -16, 0.0, 0.7), (360, 'servo', -18, 0.0, 0.7)]
 C += [(f, 'ui_tick', -24) for f in (405, 420, 435, 450, 465)] + [(440, 'whoomp', -20), (556, 'switch', -16), (575, 'error', -14), (650, 'passby2', -18), (700, 'confirm', -16)]
@@ -52,6 +60,7 @@ C += [(f, 'step2', -18) for f in range(3068, 3092, 11)] + [(3094, 'leather', -20
 C += [(3300, 'chime', -16), (3312, 'confirm', -18), (3360, 'riser', -16, 0.0, 2.2), (3380, 'step', -20), (3430, 'ui_pop', -18), (3520, 'confirm', -14), (3528, 'riser', -17, 0.0, 2.2)]
 C += [(3360, 'hum', -30, 5.0, 5.8)]
 for c in C: cue(*c)
+for j, n, db in JC: cue(j, n, db, raw=True)
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 pk = np.abs(mix).max(); mix = mix / pk * 0.89 if pk > 0.89 else mix
 pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
