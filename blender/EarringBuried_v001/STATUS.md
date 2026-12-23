@@ -99,3 +99,8 @@
 - New full preview (package md5 77be6361): 90/724 frames rendered; watched frames 1-179 (0-2.97 s): clean (no ear seam,
   whip under the lobe, sink + earlobe rim glow, iris seal starting).
 - Measured 37 s/frame over the last hour (rear macros are the slow shots); 634 frames left => ETA ~11:15 UTC.
+
+## 05:43 UTC: status 10
+- 201/724 frames rendered; watched frames 1-379 (0-6.3 s): clean (iris seal to the post tip, reset under the lobe, S3 section
+  with the new push/orbit, back + hole outlines, peel close, S4 rear 3/4).
+- Measured 30 s/frame over the last hour; 523 frames left => ETA ~10:05 UTC.
