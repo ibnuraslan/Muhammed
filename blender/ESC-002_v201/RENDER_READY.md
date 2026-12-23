@@ -11,3 +11,6 @@
   3. `./render_range.sh 1373 2057`
   4. `./render_range.sh 2059 2742`
 - Expected speed: 12–17 s per preview frame on a 4-core cloud CPU (measured here) → ≈70–95 min per range.
+
+**Fix 23:31 UTC (commit 8c74733):** `scripts/range_render.py` in the first push (e32183c) failed at start-up (NameError). Pull 8c74733 or
+later before rendering. Tested on the packed file: frame 1201 renders clean (23.7 s at 4 threads, 540×960).
