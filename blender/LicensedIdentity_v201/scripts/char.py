@@ -71,7 +71,7 @@ def grip(rig, f, side, preset):
          'flat': (4, 4, 2, 2, (5, 0, 0)),                  # open palm (present / on trunk)
          'thumbpress': (55, 60, 40, 60, (5, 0, 0)),
          'point': (0, 0, 0, 75, (20, 20, 10)),
-         'phone': (2, 3, 2, 2, (-25, -10, 0))}[preset]
+         'phone': (-12, -8, -4, -12, (-25, -10, 0))}[preset]
     base, mid, tip, others, th = c
     for k, fn in enumerate(FINGERS):
         a = (base, mid, tip)

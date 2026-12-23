@@ -65,8 +65,10 @@ def build(O, ui):
     for nm in ('storefront', 'storefront_haight'):
         try: sf.append(A.glb(nm, size=4.2, axis='z', decimate=80000))
         except Exception as e: print('storefront', nm, e)
-    for k, x in enumerate((-14, -6, 2.5, 26, 34)):
-        if sf: A.place(sf[k % len(sf)], C, L(x, 7.35, 0.12), (0, 0, 180), name=f'Shop{k}')
+    for k, x in enumerate((-14, -6, 26, 34)):
+        if sf:
+            o = A.place(sf[k % len(sf)], C, L(x, 0, 0.12), (0, 0, 180), name=f'Shop{k}'); bpy.context.view_layer.update()
+            mny = min((o.matrix_world @ Vector(c)).y for c in o.bound_box); o.location.y += (O.y + 7.45) - mny
     # arcade window (in-house shopfront: black frame, big glass, cabinets inside, neon)
     blk = mat_basic('ShopFrame', '#141516', rough=0.35, metal=0.5)
     box('ArcadeFrameL', L(8.0, 7.3, 1.7), (0.18, 0.3, 3.4), blk, C, 0.01); box('ArcadeFrameR', L(12.0, 7.3, 1.7), (0.18, 0.3, 3.4), blk, C, 0.01)
@@ -101,11 +103,13 @@ def build(O, ui):
         A.place(cups, C, L(20.0, 5.9, 0.12 + 0.74), (0, 0, 30), name='CafeCups')
     except Exception as e: print('cups', e)
     # ---------------- billboard on the north roofline above x = 0..9 (faces -Y)
-    try:
-        bb = A.glb('billboard', size=10.0, axis='max'); A.place(bb, C, L(4.0, 7.2, 14.5), (0, 0, 180), name='BillboardRig')
-    except Exception as e: print('billboard', e)
-    bb_face = plane_uv('BillboardFace', 9.0, 4.5, C); bb_face.location = L(4.0, 6.9, 19.0); bb_face.rotation_euler = (0, 0, 0)
-    bb_face.data.materials.append(img_mat('BillboardFace_m', ui['billboard'], emit=1.4, rough=0.6))
+    steel_ = mat_basic('BillboardSteel', '#3A3D42', rough=0.45, metal=0.8)
+    box('BillboardFrame', L(4.0, 7.0, 19.0), (9.4, 0.25, 4.9), steel_, C, 0.02)
+    for xx in (1.2, 6.8):
+        box(f'BillboardStrut{xx}', L(xx, 7.3, 16.0), (0.22, 0.22, 3.2), steel_, C, 0.01)
+    box('BillboardWalk', L(4.0, 6.7, 16.45), (9.2, 0.7, 0.08), steel_, C, 0.01)
+    bb_face = plane_uv('BillboardFace', 9.0, 4.5, C); bb_face.location = L(4.0, 6.86, 19.0); bb_face.rotation_euler = (0, 0, 0)
+    bb_face.data.materials.append(img_mat('BillboardFace_m', ui['billboard'], emit=0.35, rough=0.75))
     # ---------------- street furniture
     for aid, xs, y, size, rz in (('street_lamp_01', (-16, -2, 12, 30, 44), 4.45, 5.5, 90), ('fire_hydrant', (6, 24), 4.5, 0.75, 0),
                                 ('metal_trash_can', (-9, 15, 31), 4.6, 0.95, 0), ('utility_box_01', (-20, 40), 7.0, 1.3, 180),

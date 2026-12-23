@@ -87,3 +87,18 @@
   - S2b: the tablet turned by itself while EMP's hand hovered out of reach → EMP's chair moved in; he slides the tablet under a flat palm (hand on it every frame); the lead's chair moved in so he can reach the signature.
   - S2a over-the-shoulder raised so EMP's monitor no longer cuts the lead's face.
 - The booth→office monitor match (S1g → S2a) works as planned.
+
+## 18:00 UTC (T+6:15) (clock check: the 16:25/17:25 entries were labelled ahead of real time and were actually pushed at ~15:55 / ~16:55 UTC)
+- Build 5 done. **Preview pass restarted 17:37 UTC on build 5** (dir prev2). Nearly every range changed (expressions, focus rule, portals, booth, S2, street), so pass-1 frames are kept only as reference.
+  - Measured: booth 17.5 s/frame, street 8–14 s, office ~17–18 s.
+  - **ETA ≈ 06:30 UTC** for the full 3057 frames.
+- Fixes found by watching pass 1 + a street test sheet (in build 5 or queued for build 6):
+  - Happy faces read as scowls: the Tripo "happy" key squints and lowers the brows. Every smile/grin/laugh is now smile + brows_up (face-key test sheet confirms).
+  - Prop/screen close-ups were too soft: f/14 minimum below 0.6 m.
+  - Billboard: the Sketchfab rig's pole crossed the face → in-house steel frame; emission lowered (was washed out).
+  - A storefront model's awning hid the walking and low-angle shots → storefronts aligned to the building line, the one at the billboard removed.
+  - Build 6 (queued):
+    - fingers kept curling over phone screens → phone grip with fingers back;
+    - the street man's phone kept facing away → he accuses with an open palm (simplify rule), red alarm ring on "thief";
+    - low-angle billboard shot less steep;
+    - arcade palm shot from inside, so it's no longer black.

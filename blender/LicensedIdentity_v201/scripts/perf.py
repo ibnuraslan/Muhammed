@@ -20,9 +20,9 @@ CH.EXPR.update({
     'jawdrop': {'surprised': 1.1, 'eyes_wide': 1.0, 'brows_up': 0.8, 'vis_A': 0.9},
     'frown_s': {'frown': 0.7, 'brows_down': 0.5}, 'wince': {'brows_down': 0.8, 'brows_angry': 0.4, 'smile_R': 0.3, 'vis_E': 0.3},
     'squint': {'brows_down': 0.9, 'brows_angry': 0.3, 'smile_R': 0.2},
-    'tempted': {'smile_L': 0.55, 'brows_up': 0.4, 'eyes_wide': 0.2}, 'happy_peak': {'happy': 1.5, 'brows_up': 0.8, 'smile': 0.6, 'eyes_wide': 0.2},
-    'grin': {'happy': 1.2, 'smile': 0.65, 'brows_up': 0.45}, 'laugh': {'happy': 1.4, 'vis_A': 0.7, 'brows_up': 0.7, 'smile': 0.4},
-    'nervous': {'smile': 0.35, 'brows_sad': 0.35, 'brows_up': 0.25}, 'nervous2': {'smile_L': 0.45, 'brows_sad': 0.3},
+    'tempted': {'smile_L': 0.55, 'brows_up': 0.4, 'eyes_wide': 0.2}, 'happy_peak': {'smile': 1.35, 'brows_up': 1.05, 'eyes_wide': 0.35, 'vis_A': 0.3},
+    'grin': {'smile': 1.05, 'brows_up': 0.7, 'vis_A': 0.12}, 'laugh': {'smile': 1.25, 'vis_A': 0.65, 'brows_up': 0.85},
+    'nervous': {'smile': 0.45, 'brows_sad': 0.3, 'brows_up': 0.45}, 'nervous2': {'smile_L': 0.45, 'brows_sad': 0.3},
     'sigh': {'sad': 0.5, 'brows_sad': 0.6, 'vis_O': 0.3}, 'sad_s': {'sad': 0.75, 'brows_sad': 0.4},
     'panic': {'eyes_wide': 1.0, 'brows_sad': 0.8, 'brows_up': 0.5, 'vis_O': 0.4}, 'panic2': {'eyes_wide': 0.8, 'brows_sad': 1.0, 'vis_E': 0.5, 'sad': 0.4},
     'horror': {'eyes_wide': 1.3, 'brows_sad': 0.9, 'brows_up': 0.6, 'vis_O': 0.6, 'sad': 0.3},
@@ -31,7 +31,8 @@ CH.EXPR.update({
     'scream': {'angry': 0.6, 'brows_sad': 0.9, 'vis_A': 1.0, 'sad': 0.4},
     'cold': {'stubborn': 0.4, 'smile': 0.3}, 'cold_smile': {'stubborn': 0.3, 'smile': 0.55, 'smile_L': 0.2},
     'cold_blink': {'stubborn': 0.45, 'smile': 0.25, 'brows_down': 0.15}, 'cold_lid': {'stubborn': 0.35, 'smile_L': 0.4, 'brows_up': 0.1},
-    'calm': {'smile': 0.3, 'brows_up': 0.15},
+    'calm': {'smile': 0.4, 'brows_up': 0.25},
+    'proud_s': {'smile': 0.9, 'brows_up': 0.55},
 })
 
 class Actor:

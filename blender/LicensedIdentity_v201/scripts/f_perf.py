@@ -343,7 +343,7 @@ for f in range(1430, 1481, 6):
 EMP.stance(1481, SO.x + 30.65, SO.y + SY, 0.12, 180); EMP.legs(1481, 'stand')
 for f in (1430, 1481): arms_down(EMP, f)
 for f in (1492, 1580):    # phone held up toward LEAD (screen toward LEAD)
-    EMP.handL('R', f, (0.36, -0.06, 1.25), (0.0, 0.2, 1), (1, 0, 0), 1.0, 'low'); EMP.grip(f, 'R', 'phone')
+    EMP.handL('R', f, (0.40, -0.18, 1.18), (0.7, 0.1, 0.5), (0.3, 0.3, 1), 1.0, 'out'); EMP.grip(f, 'R', 'flat')
 for f in (1592, 1625):    # left finger jab toward LEAD, stops 40 cm short
     EMP.handL('L', f, (0.48, 0.10, 1.38), (1, -0.1, 0.05), (0, -0.2, -1), 1.0, 'out'); EMP.grip(f, 'L', 'point')
 arms_down(EMP, 1430)
@@ -675,9 +675,8 @@ def place_toward(o, f, act, side, tgt_act, back=0.03, along=0.03):
     fing = (Mh.to_3x3() @ V((0, 1, 0))).normalized(); fing = (fing - fing.dot(pn) * pn).normalized()
     X = fing.cross(pn); o.matrix_world = Matrix.Translation(pc + pn * back + fing * along) @ Matrix((X, fing, pn)).transposed().to_4x4()
 DEFER_LATE.append(lambda: attach_follow(PH_F, EMP, 'R', 1025, 1250, lambda o, f: place_toward(o, f, EMP, 'R', LEAD)))
-DEFER_LATE.append(lambda: attach_follow(PH_S, EMP, 'R', 1486, 1600, lambda o, f: place_toward(o, f, EMP, 'R', LEAD)))
 show_ranges(PH_F, [(1025, 1250)]); [show_ranges(c, [(1025, 1250)]) for c in PH_F.children]
-show_ranges(PH_S, [(1486, 1600)]); [show_ranges(c, [(1486, 1600)]) for c in PH_S.children]
+show_ranges(PH_S, [(9000, 9001)]); [show_ranges(c, [(9000, 9001)]) for c in PH_S.children]
 DEFER_LATE.append(lambda: attach_follow(PH_L, LEAD, 'R', 1240, 1345, place_screenwise))
 DEFER_LATE.append(lambda: attach_follow(PH_L, LEAD, 'R', 4186, 4330, place_screenwise))
 show_ranges(PH_L, [(317, 703), (1240, 1345), (4186, 4330)]); [show_ranges(c, [(317, 703), (1240, 1345), (4186, 4330)]) for c in PH_L.children]
@@ -859,15 +858,15 @@ ck(746, lambda f: LOC(SO, 2.2, 3.3, 1.5), lambda f: LEAD.W(f, 0, 0, 1.25), 30, 4
 ck(772, lambda f: LOC(SO, 2.0, 3.2, 0.95), lambda f: LEAD.W(f, 0, 0, 1.35), 30, 4)
 ck(773, rel(eyes_of(LEAD), (0.72, -0.28, -0.28)), rel(eyes_of(LEAD), (0, 0, 0.0)), 55, 2.8)
 ck(815, rel(eyes_of(LEAD), (0.60, -0.12, -0.32)), rel(eyes_of(LEAD), (0, 0, 0.03)), 58, 2.8)
-ck(816, lambda f: LOC(SO, -1.9, 3.4, 0.35), lambda f: LOC(SO, 2.6, 6.2, 10.5), 15, 5.6)
-ck(872, lambda f: LOC(SO, -1.7, 3.6, 0.45), lambda f: LOC(SO, 2.8, 6.2, 11.0), 15, 5.6)
+ck(816, lambda f: LOC(SO, -1.2, -1.6, 0.45), lambda f: LOC(SO, 2.4, 6.4, 9.0), 16, 5.6)
+ck(872, lambda f: LOC(SO, -1.0, -1.3, 0.55), lambda f: LOC(SO, 2.6, 6.4, 9.5), 16, 5.6)
 ck(885, lambda f: LOC(SO, -1.3, 3.7, 0.6), lambda f: LOC(SO, 7.0, 7.0, 3.0), 20, 5.6)
 ck(886, lambda f: LOC(SO, 9.55, 6.85, 1.62), lambda f: LOC(SO, 10.0, 8.1, 1.62), 40, 5.6)
 ck(930, lambda f: LOC(SO, 9.65, 6.95, 1.64), lambda f: LOC(SO, 10.0, 8.1, 1.62), 44, 5.6)
 ck(931, lambda f: LOC(SO, 10.12, 7.6, 1.60), rel(eyes_of(LEAD), (0, 0, -0.02)), 50, 2.8)
 ck(975, lambda f: LOC(SO, 10.05, 7.5, 1.62), rel(eyes_of(LEAD), (0, 0, -0.02)), 55, 2.8)
-ck(976, lambda f: LOC(SO, 9.45, 6.75, 1.45), lambda f: LOC(SO, 10.05, 7.2, 1.42), 45, 4)
-ck(1024, lambda f: LOC(SO, 9.05, 6.8, 1.45), lambda f: LOC(SO, 9.9, 7.2, 1.40), 40, 4)
+ck(976, lambda f: LOC(SO, 10.35, 8.05, 1.50), lambda f: LOC(SO, 10.05, 7.2, 1.42), 40, 4)
+ck(1024, lambda f: LOC(SO, 10.75, 8.0, 1.52), lambda f: LOC(SO, 10.1, 7.2, 1.45), 38, 4)
 ck(1025, lambda f: LEAD.W(f, 0.42, 0.06, 1.02), obj_at(PH_F), 50, 2.8)        # friend's phone toward the lens (his face above frame)
 ck(1070, lambda f: LEAD.W(f, 0.50, 0.03, 1.02), obj_at(PH_F), 52, 2.8)
 ck(1071, obj_at(PH_F, (0.0, 0.0, 0.24)), obj_at(PH_F), 45, 8)                                    # phone macro, assistant head
@@ -889,8 +888,8 @@ ck(1391, lambda f: LEAD.W(f, 1.2, -1.7, 1.25), lambda f: LEAD.W(f, 0, 0, 1.25), 
 ck(1435, lambda f: LEAD.W(f, 1.1, -1.6, 1.30), lambda f: LEAD.W(f, 0, 0, 1.3), 32, 4)
 ck(1436, lambda f: EMP.W(f, -0.65, 0.22, 1.65), rel(eyes_of(LEAD), (0, 0, -0.05)), 40, 2.8)        # over the street man's soft shoulder
 ck(1485, lambda f: EMP.W(f, -0.55, 0.18, 1.62), rel(eyes_of(LEAD), (0, 0, -0.05)), 45, 2.8)
-ck(1486, lambda f: LEAD.W(f, 0.55, 0.10, 1.30), obj_at(PH_S), 55, 2.8)          # his phone held up (red ring), his face above frame
-ck(1530, lambda f: LEAD.W(f, 0.62, 0.06, 1.30), obj_at(PH_S), 58, 2.8)
+ck(1486, lambda f: LEAD.W(f, 0.55, -0.95, 1.45), lambda f: LEAD.W(f, 0.62, 0.0, 1.40), 30, 4)          # side two-shot: the accusing palm, LEAD stopped
+ck(1530, lambda f: LEAD.W(f, 0.60, -0.90, 1.48), lambda f: LEAD.W(f, 0.62, 0.0, 1.42), 30, 4)
 ck(1531, rel(eyes_of(LEAD), (0.68, -0.18, -0.08)), rel(eyes_of(LEAD), (0, 0, -0.02)), 55, 2.8)
 ck(1580, rel(eyes_of(LEAD), (0.55, -0.12, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.02)), 58, 2.8)
 ck(1581, lambda f: LOC(SO, 29.0, 3.55, 1.45), lambda f: LOC(SO, 30.0, 5.25, 1.45), 24, 4)

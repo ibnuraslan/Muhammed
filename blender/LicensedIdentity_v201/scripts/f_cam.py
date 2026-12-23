@@ -57,7 +57,9 @@ for i, smp in enumerate(ALL):
         if prev_e is not None: e.make_compatible(prev_e)
         prev_e = e
         CAM.location = loc; CAM.rotation_euler = e; camd.lens = cL(f)
-        camd.dof.focus_distance = max(0.08, d.length); camd.dof.aperture_fstop = max(2.0, min(22.0, cF(f)))
+        fs_ = cF(f)
+        if d.length < 0.6 and cL(f) >= 30: fs_ = max(fs_, 14.0)      # prop / screen close-ups stay readable
+        camd.dof.focus_distance = max(0.08, d.length); camd.dof.aperture_fstop = max(2.0, min(22.0, fs_))
         CAM.keyframe_insert('location', frame=f); CAM.keyframe_insert('rotation_euler', frame=f)
         camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
     JOINS.append(f1)
