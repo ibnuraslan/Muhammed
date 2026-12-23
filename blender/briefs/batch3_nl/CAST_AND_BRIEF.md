@@ -61,3 +61,8 @@ Characters sitting THROUGH chairs, sofas, stools or benches is banned. For every
 - Run body_prop_cross (or the rig-specific arm/body check) on every seated frame against every seat mesh. It must return 0 visible crossings.
 - Render one full-res still per seated set-up from the front, the side and a 3/4 angle, and look at it before rendering the range.
 A film with one seat intersection fails review.
+
+## NATURAL POSTURE RULE (client, Dec 24 2026, from C23)
+No unnatural kneeling. Characters do not drop to their knees to work, fish, pick things up or talk. Use what a real person would do:
+stand, bend at the hips, squat on their feet with heels down or up, or sit properly on a seat (see SEATING RULE). Kneel only when the
+script explicitly says so. Check every low pose at full res from front, side and 3/4 before rendering.
