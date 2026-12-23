@@ -360,8 +360,12 @@ for nm, loc, tgt, e, col in (('ArcadeFaceLight', LOC(SO, 10.2, 5.4, 2.3), LOC(SO
 MV = ST['mover']
 if MV:
     for f, x in ((704, -40), (845, -5), (870, 3), (900, 14)):
-        MV.location = LOC(SO, x, -1.25, 0); MV.keyframe_insert('location', frame=f)
+        MV.location = LOC(SO, x, 1.8, 0); MV.keyframe_insert('location', frame=f)   # far lane: the near lane drove through the low camera (f853-865 black)
     set_interp(MV, 'LINEAR')
+# S5 palm shot from inside the arcade (f973-1030): the lens sits 5 cm from the game screen/bezel -> black out-of-focus arc. Hide them.
+for n_ in ('GameScreen', 'GameScreen_frame'):
+    o_ = OB.get(n_)
+    if o_: key_hide(o_, 973, True); key_hide(o_, 1031, False)
 SUN = ST['sun']
 for f, el, az, e in ((1, 50, 150, 4.0), (1340, 50, 150, 4.0), (1395, 14, 100, 3.2), (1630, 18, 105, 3.4)):
     SUN.rotation_euler = (math.radians(90 - el), 0, math.radians(az)); SUN.data.energy = e
