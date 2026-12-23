@@ -56,3 +56,14 @@
   - S03 f273–275: the tape blade's bend deform swept a translucent band over the frame → hinge droop, snaps back before the toss.
   - S02: the "?" flag faced away from the camera (would read mirrored) → faces the camera.
 - Checks so far: limb/arm check clean on the fixed ranges (above). style_check / grade on the finished preview.
+
+## 15:48 UTC (T+3:25)
+- MAIN's face read stern in close-ups (heavy brows + moustache hide the smile keys) → stronger grin/laugh/smirk/proud composites
+  (more smile + brows up + a slightly open jaw; no bared teeth). Checked on test frames: the laugh and the smiles at the mark read.
+  The preview was restarted at 15:01 on that file (only 26 already-valid frames kept).
+- Package trial: 117 MB → 93.4 MB after removing duplicate image loads, converting the 16-bit displacement PNG, the 1k lighting HDRI,
+  decimating the baked static copies (stack/map/ghost) and keeping the rig keys on odd frames (the preview renders exactly those).
+- Watched every new frame (S01–S04, S12, S13, S14 start). Fixed: S13 A slid into frame from 25 m away (now in place from f1523),
+  S13 pull-up swung the lens through A (now a hard reframe at f1650). Final film = film_r9 (r8 + that camera split).
+- 392/1410 preview frames valid. Rate ≈ 8 frames/min → **ETA ≈ 17:55 UTC**, then re-render f1645–1660 from r9, assemble with
+  VO + SFX + captions, watch the whole preview, checks, package + 3 full-res test frames, 2K mp4, push.
