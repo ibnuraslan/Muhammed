@@ -1,0 +1,163 @@
+# exec'd from film.py: the one camera (per-shot key lists, PCHIP inside a shot; keys <= 4 frames apart = a hard reframe),
+# compositor (highlight outlines by object index, glare, NL-K grade), render settings, save.
+for o in list(OB):
+    if o.type == 'CAMERA': bpy.data.objects.remove(o, do_unlink=True)
+camd = bpy.data.cameras.new('FilmCam'); cam = OB.new('FilmCam', camd); sc.collection.objects.link(cam); sc.camera = cam
+camd.sensor_fit = 'AUTO'; camd.sensor_width = 36; camd.clip_start = 0.01; camd.clip_end = 300
+camd.dof.use_dof = False            # plan: DOF off everywhere (no blur), macros sharp
+CK = {s: [] for s in SH}
+def ck(s, f, loc, tgt, lens):
+    CK[s].append((f, V(loc), V(tgt), lens))
+def mid(a, b, t=0.5): return V(a).lerp(V(b), t)
+def hw(f, up=0.07, fwd=0.05): return W.head(f, up, fwd)
+def hm(f, up=0.06, fwd=0.05): return M.head(f, up, fwd)
+def refl(p):                         # mirror image of a point in the bathroom mirror plane (y = WY - 0.012)
+    yy = BX.y + WY - 0.012; return V((p.x, 2 * yy - p.y, p.z))
+
+# ---- S1 (1-196) hook: 3/4 front close-up between her and the mirror, slow push, face mid-flinch
+h1 = hw(1)
+ck(1, 1, hw(1) + V((0.30, 0.34, 0.02)), hw(1), 45); ck(1, 70, hw(70) + V((0.26, 0.30, 0.02)), hw(70), 48)
+ck(1, 130, hw(130) + V((0.22, 0.28, 0.00)), hw(130) + V((0.015, 0, -0.005)), 52); ck(1, 196, hw(196) + V((0.36, 0.14, 0.03)), hw(196), 50)
+# ---- S2 (197-335) arc round her right side to over the right shoulder, onto the reflection; push + zoom into the reflected eye
+ck(2, 197, hw(197) + V((0.36, 0.13, 0.03)), hw(197), 50); ck(2, 228, hw(228) + V((0.46, -0.12, 0.06)), mid(hw(228), refl(hw(228)), 0.5), 40)
+ck(2, 262, hw(262) + V((0.30, -0.34, 0.08)), refl(hw(262)), 38); ck(2, 300, hw(300) + V((0.24, -0.22, 0.07)), refl(hw(300)) + V((0.02, 0, -0.01)), 70)
+ck(2, 335, hw(335) + V((0.21, -0.15, 0.065)), refl(hw(335)) + V((0.03, 0, -0.012)), 120)
+# ---- S3 (336-412) macro: the worm slides under the membrane; drift with it; the lid closes
+ck(3, 336, em(0.16, -1.00, 0.05), em(0.07, 0.0, 0.0), 100); ck(3, 375, em(0.11, -0.86, 0.03), em(0.06, 0.0, -0.005), 100)
+ck(3, 412, em(0.07, -0.80, 0.03), em(0.04, 0.0, 0.0), 100)
+# ---- S4 (413-499) her face as the eye opens, pull back to the exam two-shot: the doctor leaning in, the logo screen behind
+ck(4, 413, hw(413) + V((-0.42, -0.30, 0.02)), hw(413), 60); ck(4, 440, hw(440) + V((-0.55, -0.85, 0.02)), mid(hw(440), hm(440), 0.25), 45)
+ck(4, 499, V((20.12, -1.35, 1.42)), mid(hw(499), hm(499)) + V((0, 0, 0.12)), 38)
+# ---- S5 (500-757) fast push back into the macro: needle draws the slit, membrane arc, forceps draw the worm out, rise with it
+ck(5, 500, em(0.30, -1.15, 0.02), em(0.08, 0.0, -0.01), 100); ck(5, 520, em(0.20, -0.72, -0.01), em(0.085, 0.0, -0.02), 100)
+ck(5, 560, em(0.17, -0.66, -0.02), em(0.08, 0.0, -0.02), 100); ck(5, 600, em(0.20, -0.64, 0.00), em(0.08, 0.0, -0.02), 100)
+ck(5, 632, em(0.32, -0.58, 0.03), em(0.08, 0.0, -0.015), 100); ck(5, 668, em(0.30, -0.62, 0.02), em(0.085, 0.0, -0.01), 100)
+ck(5, 712, em(0.38, -0.78, 0.06), tip_at(712) + V((-0.02, 0.06, -0.02)), 100); ck(5, 757, em(0.50, -0.95, 0.20), tip_at(757) + V((-0.03, 0.06, -0.06)), 100)
+# ---- S6 (758-905) the worm in the dish on the tick ruler (3 cm glows), the doctor's satisfied nod, push down into the white floor
+ck(6, 758, DISH_C + V((0.13, -0.12, 0.17)), DISH_C + V((0.0, 0.0, 0.003)), 70); ck(6, 820, DISH_C + V((0.02, -0.17, 0.16)), DISH_C + V((0.0, -0.004, 0.003)), 80)
+ck(6, 822, V((19.55, 1.10, 1.48)), hm(822) + V((0, 0, -0.05)), 50); ck(6, 870, V((19.47, 1.18, 1.50)), hm(870) + V((0, 0, -0.05)), 58)
+ck(6, 872, DISH_C + V((0.004, -0.03, 0.17)), DISH_C + V((0, 0, 0.0)), 50); ck(6, 905, DISH_C + V((0.0, -0.002, 0.045)), DISH_C + V((0, 0, 0.0)), 50)
+# ---- S7 (906-1253) gradient: the parasite floats (outline), boom down to the skin block as the fly arrives, bite, larvae, glide, whip
+ck(7, 906, FW + V((0.05, -0.55, 0.0)), FW, 50); ck(7, 950, FW + V((0.30, -0.80, 0.08)), FW + V((0.05, 0, -0.05)), 45)
+ck(7, 1000, CX + V((0.95, -2.35, 1.30)), CX + V((0.25, -0.25, 0.42)), 40); ck(7, 1040, CX + V((0.60, -1.55, 0.85)), BITE + V((0, 0, 0.05)), 45)
+ck(7, 1080, CX + V((0.42, -1.25, 0.62)), BITE + V((0, -0.05, -0.04)), 55); ck(7, 1120, CX + V((0.20, -1.45, 0.62)), CX + V((0.05, -0.45, 0.25)), 48)
+ck(7, 1180, CX + V((-0.20, -1.40, 0.55)), CX + V((-0.25, -0.45, 0.22)), 48); ck(7, 1234, CX + V((-0.45, -1.35, 0.55)), CX + V((-0.50, -0.45, 0.22)), 48)
+ck(7, 1253, CX + V((-0.40, -1.35, 0.55)), CX + V((1.8, -0.6, 0.4)), 40)
+# ---- S8 (1254-1430) the globe: his fingertip on Nigeria (glow), arc to the UK, four rings; pull back to his face
+ck(8, 1254, V((17.95, 1.20, 1.20)), mid(TOUCH, hm(1254), 0.35), 42); ck(8, 1290, V((18.12, 1.55, 1.08)), TOUCH + V((0, 0, 0.03)), 70)
+ck(8, 1336, V((18.05, 1.50, 1.22)), GLOBE_C + V((0, 0, 0.05)), 58); ck(8, 1396, V((17.85, 1.20, 1.30)), mid(GLOBE_C, hm(1396), 0.35), 40)
+ck(8, 1430, V((17.85, 1.08, 1.36)), mid(GLOBE_C, hm(1430), 0.45), 38)
+# ---- S9 (1431-1671) exam two-shot (logo screen behind), his open palm toward her, push; reverse over his shoulder onto her
+ck(9, 1431, V((20.12, -1.25, 1.42)), mid(hw(1431), hm(1431)) + V((0, 0, 0.10)), 40); ck(9, 1500, V((20.14, -0.80, 1.40)), mid(hw(1500), hm(1500)) + V((0, 0, 0.06)), 44)
+ck(9, 1544, V((20.30, -0.45, 1.38)), mid(hw(1544), hm(1544), 0.3), 52)
+ck(9, 1546, V((19.05, 0.42, 1.48)), hw(1546), 80); ck(9, 1671, V((19.16, 0.40, 1.47)), hw(1671), 92)
+# ---- S10 (1672-1710) the clean eye (healed slit), push; the lid closes
+ck(10, 1672, em(-0.05, -1.25, 0.06), em(0.04, 0.0, 0.01), 100); ck(10, 1710, em(0.0, -0.95, 0.03), em(0.04, 0.0, 0.0), 100)
+# ---- S11 (1711-1765) flashback: the worm in the mirror moment again, drifting the other way
+ck(11, 1711, em(0.04, -0.85, 0.03), em(0.06, 0.0, 0.0), 100); ck(11, 1765, em(0.18, -1.02, 0.06), em(0.07, 0.0, 0.0), 100)
+# ---- S12 (1766-1800) back to the frame-1 composition: she flinches (loop)
+ck(12, 1766, hw(1766) + V((0.40, 0.30, 0.04)), hw(1766), 42); ck(12, 1800, hw(1800) + V((0.30, 0.34, 0.02)), hw(1800), 45)
+
+
+def key_camera():
+    prev = None; cuts = set()
+    for s, (a, b) in SH.items():
+        ks = sorted(CK[s], key=lambda k: k[0])
+        segs = [[ks[0]]]
+        for k in ks[1:]:
+            if k[0] - segs[-1][-1][0] <= 4: segs.append([k])
+            else: segs[-1].append(k)
+        for si, seg in enumerate(segs):
+            f0 = a if si == 0 else seg[0][0]
+            f1 = (segs[si + 1][0][0] - 1) if si + 1 < len(segs) else b
+            if si + 1 < len(segs): cuts.add(f1)
+            fr = [k[0] for k in seg]
+            if len(fr) == 1: fr, seg = [fr[0], fr[0] + 1], [seg[0], seg[0]]
+            ch = [pchip(fr, [k[1][i] for k in seg]) for i in range(3)]
+            ct = [pchip(fr, [k[2][i] for k in seg]) for i in range(3)]
+            cl = pchip(fr, [k[3] for k in seg])
+            for f in range(f0, f1 + 1):
+                loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
+                e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+                if prev is not None: e.make_compatible(prev)
+                prev = e
+                cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
+                cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f); camd.keyframe_insert('lens', frame=f)
+        cuts.add(b)
+    for idb in (cam, camd):
+        for fc in iter_fcurves(idb.animation_data.action):
+            for k in fc.keyframe_points:
+                k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
+    return cuts
+CUTS = key_camera(); sc['cuts'] = sorted(CUTS)
+
+# ---------------- compositor: outlines on the named objects (lime worm, white mirror frame, yellow fly, cyan skin, lime eye)
+LIME, WHITE, YEL, CYN = '#B6FF3A', '#FFFFFF', '#FFE14D', '#4FE3FF'
+ng = bpy.data.node_groups.new('CompWTF', 'CompositorNodeTree'); sc.compositing_node_group = ng
+ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+N = ng.nodes; Lk = ng.links
+rl_ = N.new('CompositorNodeRLayers'); out_ = N.new('NodeGroupOutput'); cur = rl_.outputs['Image']
+bpy.context.view_layer.use_pass_object_index = True
+def on(f, hold=36, peak=1.0, r=6): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
+DEV = [('eye', 5, LIME, on(150, 26)), ('mirror', 2, WHITE, on(246, 30)), ('worm', 1, LIME, on(344, 40) + []),
+       ('fly', 3, YEL, on(1078, 30)), ('skin', 4, CYN, on(1196, 30))]
+WORM2 = [(1, 0.0), (344, 0.0), (350, 1.0), (386, 0.85), (392, 0.0), (714, 0.0), (720, 1.0), (750, 0.85), (757, 0.0),
+         (776, 0.0), (782, 1.0), (812, 0.85), (818, 0.0), (925, 0.0), (931, 1.0), (961, 0.85), (967, 0.0)]
+def comp_dev(name, idx, col, ramp):
+    global cur
+    idm = N.new('CompositorNodeIDMask'); idm.name = 'IDM_' + name
+    Lk.new(rl_.outputs['Object Index'] if 'Object Index' in rl_.outputs else rl_.outputs['IndexOB'], idm.inputs['ID value'])
+    idm.inputs['Index'].default_value = idx; idm.inputs['Anti-Alias'].default_value = True
+    mb_ = N.new('CompositorNodeBlur'); mb_.name = 'MBL_' + name; Lk.new(idm.outputs['Alpha'], mb_.inputs['Image']); mb_.inputs['Size'].default_value = (4, 4)
+    th = N.new('ShaderNodeMapRange'); th.clamp = True; th.inputs['From Min'].default_value = 0.3; th.inputs['From Max'].default_value = 0.65
+    Lk.new(mb_.outputs['Image'], th.inputs['Value']); msk = th.outputs['Result']
+    st = N.new('ShaderNodeValue'); st.name = 'STR_' + name
+    for f, v in ramp:
+        st.outputs[0].default_value = v; st.outputs[0].keyframe_insert('default_value', frame=f)
+    dl = N.new('CompositorNodeDilateErode'); dl.name = 'DIL_' + name; Lk.new(msk, dl.inputs['Mask'])
+    try: dl.inputs['Type'].default_value = 'Distance'
+    except Exception: pass
+    dl.inputs['Size'].default_value = 5
+    sub = N.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; sub.use_clamp = True; Lk.new(dl.outputs['Mask'], sub.inputs[0]); Lk.new(msk, sub.inputs[1])
+    bl = N.new('CompositorNodeBlur'); bl.name = 'BLR_' + name; Lk.new(sub.outputs[0], bl.inputs['Image']); bl.inputs['Size'].default_value = (3, 3)
+    mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; Lk.new(bl.outputs['Image'], mul.inputs[0]); Lk.new(st.outputs[0], mul.inputs[1])
+    mul2 = N.new('ShaderNodeMath'); mul2.operation = 'MULTIPLY'; Lk.new(mul.outputs[0], mul2.inputs[0]); mul2.inputs[1].default_value = 1.6
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'ADD'; mx.clamp_factor = False
+    Lk.new(mul2.outputs[0], mx.inputs['Factor']); Lk.new(cur, mx.inputs[6]); mx.inputs[7].default_value = (*srgb(col), 1)
+    cur = mx.outputs[2]
+for d_ in DEV:
+    comp_dev(d_[0], d_[1], d_[2], WORM2 if d_[0] == 'worm' else d_[3])
+gl = N.new('CompositorNodeGlare'); gl.name = 'Glare'; Lk.new(cur, gl.inputs['Image'])
+try:
+    gl.inputs['Type'].default_value = 'Fog Glow'; gl.inputs['Threshold'].default_value = 1.0; gl.inputs['Strength'].default_value = 0.4
+except Exception as e: print('glare', e)
+cur = gl.outputs['Image']
+cv = N.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lk.new(cur, cv.inputs['Image'])
+c_ = cv.mapping.curves[3]; c_.points[0].location = (0.0, 0.0); c_.points[1].location = (1.0, 1.0)
+c_.points.new(0.06, 0.035); c_.points.new(0.25, 0.18); c_.points.new(0.75, 0.82); cv.mapping.update()
+hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.25
+Lk.new(hs.outputs['Image'], out_.inputs[0])
+sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -1.75
+
+# ---------------- render settings (final) + VO strip
+r = sc.render
+r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
+r.fps = 60; sc.frame_start = 1; sc.frame_end = FEND
+sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
+sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
+sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+r.use_motion_blur = False; r.use_persistent_data = True
+r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'
+r.filepath = '//render/WTF007_####.png'
+if bpy.data.collections.get('LIB'): bpy.data.collections['LIB'].hide_render = True
+if not sc.sequence_editor: sc.sequence_editor_create()
+for s_ in list(sc.sequence_editor.strips_all if hasattr(sc.sequence_editor, 'strips_all') else []):
+    sc.sequence_editor.strips.remove(s_)
+if os.path.exists(VO):
+    try: sc.sequence_editor.strips.new_sound('VO', VO, 1, 1)
+    except Exception as e: print('VO strip', e)
+sc.frame_set(1)
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print('FILM_SAVED', OUT, 'cuts', sorted(CUTS))
