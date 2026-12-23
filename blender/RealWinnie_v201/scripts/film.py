@@ -38,7 +38,7 @@ def set_at(f): return [s for ff, s in SET_KEYS if ff <= f][-1]
 
 # sun per set (keyed, CONSTANT at the switches): (elev, azimuth, energy, colour)
 SUN = OB['Sun']
-SUNK = {1: (16, 205, 3.6, '#FFD9A8'), 2: (48, 140, 4.2, '#FFF2DE'), 3: (50, 120, 4.2, '#FFF2DE'), 4: (42, 210, 4.0, '#FFF0DA'),
+SUNK = {1: (16, 205, 3.6, '#FFD9A8'), 2: (48, 140, 4.2, '#FFF2DE'), 3: (50, 120, 4.2, '#FFF2DE'), 4: (58, 200, 5.2, '#FFF0DA'),
         5: (30, 160, 3.8, '#FFEBD0'), 6: (35, 195, 4.5, '#FFE7C4'), 7: (35, 195, 4.5, '#FFE2BA')}
 for f, s in SET_KEYS:
     el, az, en, col = SUNK[s]
@@ -472,8 +472,6 @@ def plane_obj(name, sx, sy, m, c=None):
     for l in me.loops: me.uv_layers[0].data[l.index].uv = (me.vertices[l.vertex_index].co.x / sx + 0.5, me.vertices[l.vertex_index].co.y / sy + 0.5)
     o = bpy.data.objects.new(name, me); (c or C_FX).objects.link(o); me.materials.append(m); return o
 WIPES = []
-WIPES.append(wipe('SteamWipe1', [(1, 0), (400, 0), (410, 1.0), (416, 1.0), (426, 0.0)]))
-WIPES.append(wipe('SteamWipe2', [(1, 0), (1136, 0), (1146, 1.0), (1150, 1.0), (1160, 0.0)]))
 # distant locomotive plume rising over the pines (S1, f380-414)
 PLUME = []
 for i in range(6):
@@ -917,7 +915,7 @@ for i in range(3):
     lp.keyframe_insert('location', frame=2450); lp.keyframe_insert('rotation_euler', frame=2450)
     show_ranges(lp, [(2158, FEND)]); loose.append(lp)
 TB7 = TB6.copy(); C_FX.objects.link(TB7); TB7.name = 'Teddy7'; TB7.parent = None; TB7.animation_data_clear()
-TB7.location = (x7 + 0.5, 1.45, DT); TB7.rotation_euler = (0, 0, r(-140)); TB7.scale = (TS, TS, TS)
+TB7.location = (x7 + 0.58, 1.74, DT); TB7.rotation_euler = (0, 0, r(-140)); TB7.scale = (TS, TS, TS)
 show_ranges(TB7, [(2158, FEND)])
 # the logo ink stamp on the page (second placement), f2640-2760
 M_STAMP = bpy.data.materials.new('Stamp'); M_STAMP.use_nodes = True
@@ -1098,6 +1096,13 @@ def comp_dev(name, idx, col, ramp):
     Lk.new(mul2.outputs[0], mx.inputs['Factor']); Lk.new(cur, mx.inputs[6]); mx.inputs[7].default_value = (*srgb(col), 1)
     cur = mx.outputs[2]
 for d_ in DEV: comp_dev(*d_)
+# steam wipes at the two set changes (forest -> platform, dock -> zoo): a soft white-out in the compositor
+wv_ = Nc.new('ShaderNodeValue'); wv_.name = 'SteamWipe'
+for f, v in ((1, 0.0), (398, 0.0), (409, 0.92), (416, 0.92), (428, 0.0), (1134, 0.0), (1145, 0.92), (1150, 0.92), (1162, 0.0)):
+    wv_.outputs[0].default_value = v; wv_.outputs[0].keyframe_insert('default_value', frame=f)
+wmx = Nc.new('ShaderNodeMix'); wmx.data_type = 'RGBA'; wmx.name = 'SteamMix'
+Lk.new(wv_.outputs[0], wmx.inputs['Factor']); Lk.new(cur, wmx.inputs[6]); wmx.inputs[7].default_value = (0.93, 0.95, 0.97, 1)
+cur = wmx.outputs[2]
 gl = Nc.new('CompositorNodeGlare'); gl.name = 'Glare'; Lk.new(cur, gl.inputs['Image'])
 try:
     gl.inputs['Type'].default_value = 'Fog Glow'; gl.inputs['Threshold'].default_value = 1.0; gl.inputs['Strength'].default_value = 0.4
@@ -1193,9 +1198,10 @@ ck(5, 743, W(743, 0.70, -0.30, 1.22), MF(743), 48, 4)
 # --- B6 backward tracking in front of him; crane down to the boots and Winnie
 for f in range(744, 831, 12):
     m_ = MF(f); ck(6, f, m_ + V((0.15, 1.25 - (f - 744) * 0.003, -0.1)), m_ + V((0, 0, -0.12)), 32 + (f - 744) * 0.06, 5.6)
-for f in range(846, 895, 12):
-    w_ = W(f, -1.0, 0.0, 0.0)
-    ck(6, f, w_ + V((1.6, 0.4, 0.45)), w_ + V((0, 0.2, 0.35)), 24, 8)
+ck(6, 838, MF(838) + V((-1.3, 1.2, -0.2)), MF(838) + V((0, 0, -0.5)), 28, 8)
+for f in range(850, 895, 11):
+    w_ = W(f, -1.3, 0.0, 0.0)
+    ck(6, f, w_ + V((-2.0, 0.8, 0.5)), w_ + V((0.2, 0.3, 0.35)), 24, 8)
 # --- B7 slide past the logo crate (readable), rack to him, crane up the hull
 lcp = OB['LogoCrate'].matrix_world.translation
 for f, dx in ((895, 0.0), (940, -0.6), (985, -1.2)):
@@ -1203,11 +1209,11 @@ for f, dx in ((895, 0.0), (940, -0.6), (985, -1.2)):
 ck(7, 1000, MF(1000) + V((0.9, 1.0, -0.1)), MF(1000), 40, 4)
 ck(7, 1047, MF(1000) + V((1.5, 2.2, 0.8)), V((GANG.x, -14, sc['SHIP_TOP'] - 6)), 26, 8)
 # --- B8 orbit his face to Winnie's face; rise and pull back as he stands
-ck(8, 1048, MF(1055) + V((0.75, 0.55, 0.0)), MF(1055), 45, 4)
-ck(8, 1075, MF(1070) + V((0.6, 0.75, -0.05)), MF(1070), 48, 4)
+ck(8, 1048, MF(1055) + V((0.75, -0.6, 0.0)), MF(1055), 45, 4)
+ck(8, 1075, MF(1070) + V((0.35, -0.8, -0.02)), MF(1070), 48, 4)
 wyh = BH(WINY_ARM, 1095)
-ck(8, 1090, wyh + V((0.35, 0.7, 0.05)), wyh, 48, 5.6)
-ck(8, 1149, wyh + V((1.4, 2.4, 1.6)), wyh + V((-0.4, -0.5, 0.6)), 28, 8)
+ck(8, 1092, wyh + V((-0.15, -0.85, 0.1)), wyh, 45, 5.6)
+ck(8, 1149, wyh + V((0.6, -2.4, 1.5)), wyh + V((0.3, 0.6, 0.4)), 28, 8)
 # --- B9 tilt down from the sign to the gate; arc to his face between two bars
 ck(9, 1150, V((GX + 0.4, GY - 6.0, 3.0)), V((GX, GY, 3.5)), 26, 8)
 ck(9, 1185, V((GX + 0.6, GY - 5.0, 1.9)), V((GX, GY + 1.0, 1.0)), 26, 8)
@@ -1247,10 +1253,10 @@ ck(12, 2080, tedw + V((-0.9, -0.6, 0.3)), tedw + V((0, 0, 0.08)), 36, 8)
 ck(12, 2157, tedw + V((-1.4, -1.0, 0.5)), tedw + V((0.2, 0.2, 0.1)), 30, 8)
 # --- B13 over his right shoulder-side onto the page and the hands; push to the nib; pan along the line; arc to the teddy
 ck(13, 2158, PAGE_C + V((0.55, -0.15, 0.55)), PAGE_C + V((0, -0.02, 0.03)), 35, 8)
-ck(13, 2216, PAGE_C + V((0.38, -0.05, 0.36)), PAGE_C + V((0.0, -0.04, 0.02)), 42, 8)
-ck(13, 2270, PAGE_C + V((0.26, 0.02, 0.26)), PAGE_C + V((0.04, -0.05, 0.02)), 50, 8)
-ck(13, 2330, PAGE_C + V((0.30, 0.06, 0.28)), PAGE_C + V((0.06, -0.05, 0.02)), 48, 8)
-ck(13, 2391, PAGE_C + V((0.62, -0.25, 0.42)), V((x7 + 0.5, 1.45, DT + 0.14)), 34, 8)
+ck(13, 2216, PAGE_C + V((0.5, -0.05, 0.5)), PAGE_C + V((0.0, -0.03, 0.02)), 40, 8)
+ck(13, 2270, PAGE_C + V((0.45, 0.05, 0.46)), PAGE_C + V((0.03, -0.03, 0.02)), 42, 8)
+ck(13, 2330, PAGE_C + V((0.42, 0.12, 0.45)), PAGE_C + V((0.05, -0.04, 0.02)), 42, 8)
+ck(13, 2391, PAGE_C + V((0.5, -0.35, 0.45)), V((x7 + 0.58, 1.74, DT + 0.14)), 34, 8)
 # --- B14 rise with the fluttering pages, arc down to the page (ghost), push onto the underlined "Winnie" and the stamp
 WN = PAGE_C + V((0.05, 0.20, 0.0))
 ck(14, 2392, PAGE_C + V((0.55, -0.1, 0.45)), PAGE_C + V((0.15, 0.1, 0.12)), 32, 8)

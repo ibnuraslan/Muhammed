@@ -472,7 +472,7 @@ for h, t in envs.items():
     drv(mx.inputs['Factor'], ' + '.join(f'(s > {k - 0.5})*(s < {k + 0.5})' for k in ks))
     cur = mx.outputs[2]
 L.new(cur, bg.inputs['Color'])
-drv(bg.inputs['Strength'], '1.0 + 0.6*(s > 5.5)')
+drv(bg.inputs['Strength'], '1.0 + 0.6*(s > 5.5) + 0.7*(s > 3.5)*(s < 4.5)')
 # HDRI z-rotation per set (keeps the sun direction plausible)
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.angle = math.radians(2.0)

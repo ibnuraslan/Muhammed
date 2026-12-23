@@ -43,3 +43,13 @@
   - f533–559 his hand never reaches the $20 note (out of reach) → he moves to the crate and crouches to pay; faint stencil letters on the crate turned away.
   - f1195–1203 Winnie walks through him at the gate and the camera passes through a gate pillar → new path and an outside three-quarter framing.
   - f1483–1619 ride opening nearly static → stronger arc; f1847–1965 bedroom on an empty wall → bigger drawing, over-the-shoulder framing.
+
+## 15:30 UTC (T+3:00)
+- Pass 1 watched to the end of the rendered ranges; all changed ranges are being re-rendered from the fixed builds (v4/v5), keeping only
+  ranges whose content did not change. More faults found and fixed this hour:
+  - dock too dark (sun behind the warehouse) → higher sun + dock-only HDRI lift; logo crate now bright and sharp (f895–985).
+  - parade crane-down brushed MAIN's arm and Winnie's fur at the lens (f833–843) → routed round his left side to the marching legs.
+  - desk push ended on a giant fist and then inside the teddy (f2241–2365) → medium framing, teddy moved off the lens path.
+  - the steam-wipe card never rendered (set changes read as hard cuts) → compositor steam white-out at f398–428 and f1134–1162.
+  - bollard orbit passed through MAIN's back (f1081–1087) → orbit kept on the water side.
+- Render: 2 workers × 2 threads, 9–19 s/frame per worker (forest heaviest). Remaining ≈ 900 preview frames → **ETA ≈ 17:15 UTC**.
