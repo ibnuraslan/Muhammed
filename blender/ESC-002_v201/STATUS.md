@@ -11,3 +11,18 @@
 - C32 v201 pipeline fetched (hlib/char/hairfix/camera/devices/captions/mix_sfx/queue_render). Poly Haven CC0 assets fetched
   (foundry + stadium + sky HDRIs, metal/concrete textures, pliers, tape, tool chest, shelves, crate, lamp, cart, gloves, barrel).
 - Next: sets (mill, wire die, orbit/Earth, stadium + pitch, bench), then the film script. No render timing yet.
+
+## 21:15 UTC (T+1:10)
+- Film builds from scripts in ~35 s: `sets.py` (mill, Earth/space, stadium + town, cart, spool, cutter) → `film.py`
+  (MAIN performance) → `film_fx.py` (props, fans, devices, compositor labels, grade) → `film_cam.py` (one camera, 10 shots).
+- 4 test-sheet rounds fixed: MAIN off-frame in the hook, pour leaving the ladle bottom (now from the lip), mirrored "1 cm"
+  device, camera inside the spool/cart (black frames), cloud cards whitening the aerials, a black town pitch, a hub cap
+  through the logo, a rack cheek in front of the logo, straight "mannequin" arms reaching the spool (pats moved to the coil side),
+  the cart model facing backwards (measured by ray casts; turned 180°, seat/deck heights measured), a readable "AREA 9" print
+  on the cart texture (painted out), teeth-baring grin (smile keys toned down), lime glow wash from the fan coils.
+- Rig limb check (cast rig, every 6th frame) round 1: fixed the spool/cart hits above; re-check runs on the render file.
+- No VO yet: a clearly marked espeak **scratch VO** (`scripts/scratch_vo.py`, timed to the plan's beat starts) is used for the
+  review preview only; captions (`scripts/captions.py`, 43 one-line chunks) and the SFX mix (`scripts/mix_sfx.py`, 86 cues +
+  5 beds, CC0 Freesound, `scripts/sfx_credits.json`) are built on it. Retime when the client VO lands.
+- **Preview render started 21:11**: 540×960, every 2nd frame (30 fps), 6 spp + OIDN, motion blur, 2 workers × 2 threads.
+  Measured 13–17 s/frame per 4 threads → ≈8 s/frame overall; 1536 frames left → **ETA ≈ 01:00 UTC**.
