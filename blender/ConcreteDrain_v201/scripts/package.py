@@ -42,9 +42,36 @@ vl0 = bpy.context.view_layer
 try: vl0.layer_collection.children['LIB'].exclude = True
 except Exception: pass
 # ---- debris scatter meshes: decimate (far ground dressing, 2% of the scatter)
-for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and len(m.polygons) > 20000]:
+# unused LOD1 tree mesh (left in LIB by the asset append) and the mosquito mesh's loose vertices (render-neutral)
+for o in [o for o in bpy.data.objects if o.name.startswith('island_tree_01_LOD1')]: bpy.data.objects.remove(o, do_unlink=True)
+import bmesh as _bm
+mq_ = bpy.data.objects.get('MosquitoMesh')
+if mq_:
+    b_ = _bm.new(); b_.from_mesh(mq_.data); lv = [v for v in b_.verts if not v.link_faces]; _bm.ops.delete(b_, geom=lv, context='VERTS'); b_.to_mesh(mq_.data); b_.free()
+    print('mosquito loose verts removed', len(lv))
+# background trees: the TreeLib instances used Poly Haven's realised LOD0 mesh (1.2 M verts, ~50 MB). Swap in the same
+# asset's own geometry-nodes tree (identical branches/leaves, built from instances at render time) to stay under 95 MB.
+tl_ = bpy.data.collections.get('TreeLib'); gn_ = bpy.data.objects.get('island_tree_01_geometry_nodes')
+if tl_ and gn_:
+    for o in list(tl_.objects):
+        if o.name.startswith('island_tree_01_LOD0'): bpy.data.objects.remove(o, do_unlink=True)
+    for u in list(gn_.users_collection): u.objects.unlink(gn_)
+    tl_.objects.link(gn_); gn_.location = (0, 0, 0); gn_.hide_render = False
+    print('TreeLib -> geometry-nodes tree')
+# HDRIs light the scene only (camera rays see the brief's gradient sky): 1k versions of the same Poly Haven HDRIs
+import os as _os
+for im in bpy.data.images:
+    if im.filepath.endswith('_2k.hdr'):
+        p1 = im.filepath.replace('_2k.hdr', '_1k.hdr')
+        if _os.path.exists(bpy.path.abspath(p1)): im.filepath = p1; im.reload(); print('HDRI 1k', p1)
+DEC = {}
+def _ratio(n):
+    for k, r in DEC.items():
+        if n.startswith(k): return r
+    return None
+for me in [m for m in bpy.data.meshes if _ratio(m.name) and len(m.polygons) > 100000]:
     tmp = bpy.data.objects.new('dec_tmp', me); sc.collection.objects.link(tmp)
-    d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = 0.2
+    d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = _ratio(me.name)
     dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
     n0 = len(me.polygons); me.clear_geometry(); 
     import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
@@ -54,22 +81,24 @@ seen = {}
 for im in list(bpy.data.images):
     if im.source != 'FILE' or im.users == 0: continue
     key = os.path.basename(im.filepath).replace('.001', '')
-    if key in seen and seen[key].size[:] == im.size[:]:
+    if key and key in seen and seen[key].size[:] == im.size[:]:   # never dedupe glTF-embedded images (empty filepath)
         im.user_remap(seen[key]); continue
-    seen[key] = im
+    if key: seen[key] = im
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
                                             any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
+    if any(k in name.lower() for k in ('_nor', '_rough', '_disp', '_arm', '_spec', '_ao')): has_alpha = False   # data maps carry no alpha
     big = im.size[0] * im.size[1] >= 1024 * 1024
     if is_hdr or has_alpha or not big:
         continue
     w, h = im.size
     if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
-    p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg')
+    import re as _re
+    p = os.path.join(TMP, _re.sub(r'[^A-Za-z0-9_-]', '_', im.name) + '_%d.jpg' % len(os.listdir(TMP)))   # unique: glTF images share base names (Image_0, Image_0.001)
     cs = im.colorspace_settings.name
     im.file_format = 'JPEG'
-    im.save(filepath=p, quality=90)
+    im.save(filepath=p, quality=84)
     new = bpy.data.images.load(p); new.colorspace_settings.name = cs; new.alpha_mode = 'NONE'
     im.user_remap(new); new.name = im.name + '_j'
 for im in list(bpy.data.images):

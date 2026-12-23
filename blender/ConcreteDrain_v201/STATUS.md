@@ -54,3 +54,15 @@
 - Grade: style_check on the pass-1 frames = 2/5 (contrast 0.180, highlights 0) and luma SD 45.6. New final grade
   (stronger S-curve + saturation 1.12) measured on 12 test frames: **style_check 4/5 PASS, luma SD 49.0**. It is applied
   in `package.py`; the preview frames are matched to it with a fitted 3D LUT (`grade_lut.py`, mean error ≈ 2.5/255).
+
+## 16:40 UTC (T+4:05)
+- Pass 1 complete for every non-queued range; re-renders done: 171–371, 393–533, 1813–1961, 2031–2069. In progress: the
+  section 781–1519 (2 workers, ≈ 9 frames/min combined), then 2169–2227 and 2303–2455. **ETA for the full preview ≈ 17:25 UTC.**
+- B17 fix: the shrug flung the arms out sideways (mannequin arms at the frame edges) → elbows bent, palms up close to the
+  body, moved onto "every" with the face; the counter now shows the $600 tick on camera and the label changes from
+  "PER DAY" ($300) to "TOTAL FINE" ($600 → $1,200) so the number never claims $600 per day.
+- Package built and checked: `ConcreteDrain_v201_60fps.blend` **91.5 MB**, opens with factory startup, renders. Under 95 MB by
+  swapping the background trees' realised LOD0 mesh for the same Poly Haven asset's geometry-nodes tree, 1k light-only HDRIs,
+  JPEG q84 textures, mosquito loose verts removed. Two packaging bugs found by rendering the package and fixed (glTF
+  images all named Image_N were deduplicated / written to the same JPEG → wrong textures on houses, palms, barrow).
+  5 frames rendered from the package vs the graded preview: mean abs difference 2.5–3.0/255 (5.9 on a noisy rain frame).

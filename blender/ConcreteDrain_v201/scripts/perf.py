@@ -187,16 +187,16 @@ body(2048, 4, 10, 30, 0); body(2080, 8, 18, 0, 0); body(2106, 10, 22, -4, 2); bo
 fb(2048, 'neutral', 8); fb(2080, 'frown_s', 8); fb(2106, 'suspicious', 6); fb(2130, 'eyeswide', 6); fb(2147, 'shock_peak', 6); fb(2175, 'dismay', 8)
 # ---------------------------------------------------------------- B17 (2229-2455): jaw drop at $300, palms-up shrug at "every", head sinks at "blocked"
 legs(2229, 'stand')
-body(2229, 0, 6, 0, 0); body(2262, -4, -6, 0, 0); body(2270, -6, -10, 0, 0); body(2300, -2, 0, 6, 0); body(2351, 0, 2, 0, 8); body(2370, 0, 4, 0, 10)
+body(2229, 0, 6, 0, 0); body(2262, -4, -6, 0, 0); body(2270, -6, -10, 0, 0); body(2300, -2, 0, 6, 0); body(2324, 0, 2, 0, 8); body(2346, 0, 4, 0, 10); body(2370, 0, 4, 0, 4)
 body(2411, 8, 30, 0, 0); body(2440, 10, 34, -6, 0); body(FEND, 10, 32, 4, 0)
 for side, sg in (('R', -1), ('L', 1)):
     hand(side, 2229, W(2229, 0.1, sg * 0.22, 0.9), WD(2229, (0.2, 0, -1)), WD(2229, (0, -sg, 0)), 0.0)
-    hand(side, 2340, W(2340, 0.18, sg * 0.24, 0.98), WD(2340, (0.4, sg * 0.1, -0.8)), WD(2340, (0, -sg, 0)), 1.0, 'out')
-    hand(side, 2354, W(2354, 0.34, sg * 0.36, 1.08), WD(2354, (0.8, sg * 0.45, 0.05)), WD(2354, (0, 0, 1)), 1.0, 'out')
-    hand(side, 2400, W(2400, 0.35, sg * 0.37, 1.09), WD(2400, (0.8, sg * 0.45, 0.05)), WD(2400, (0, 0, 1)), 1.0, 'out')
-    hand(side, 2420, W(2420, 0.15, sg * 0.24, 0.95), WD(2420, (0.3, 0, -1)), WD(2420, (0, -sg, 0)), 0.0)
-    grip(RIGO, 2340, side, 'relaxed'); grip(RIGO, 2354, side, 'flat'); grip(RIGO, 2402, side, 'flat'); grip(RIGO, 2420, side, 'relaxed')
-fb(2229, 'dismay', 6); fb(2262, 'shock_peak', 6); fb(2290, 'eyeswide', 8); fb(2320, 'dismay', 8); fb(2351, 'dismay_peak', 6); fb(2380, 'eyeswide', 6)
+    hand(side, 2306, W(2306, 0.16, sg * 0.23, 0.96), WD(2306, (0.4, sg * 0.1, -0.8)), WD(2306, (0, -sg, 0)), 1.0, 'low')
+    hand(side, 2322, W(2322, 0.32, sg * 0.27, 1.03), WD(2322, (0.85, sg * 0.35, 0.1)), WD(2322, (0, 0, 1)), 1.0, 'low')
+    hand(side, 2346, W(2346, 0.33, sg * 0.28, 1.04), WD(2346, (0.85, sg * 0.35, 0.1)), WD(2346, (0, 0, 1)), 1.0, 'low')
+    hand(side, 2372, W(2372, 0.15, sg * 0.24, 0.95), WD(2372, (0.3, 0, -1)), WD(2372, (0, -sg, 0)), 0.0)
+    grip(RIGO, 2306, side, 'relaxed'); grip(RIGO, 2322, side, 'flat'); grip(RIGO, 2346, side, 'flat'); grip(RIGO, 2372, side, 'relaxed')
+fb(2229, 'dismay', 6); fb(2262, 'shock_peak', 6); fb(2290, 'eyeswide', 8); fb(2310, 'dismay', 6); fb(2324, 'dismay_peak', 6); fb(2380, 'eyeswide', 6)
 fb(2411, 'sad_peak', 6); fb(2440, 'regret_s', 10)
 
 # ---------------------------------------------------------------- key the body / legs (+ breathing drift), face, blinks

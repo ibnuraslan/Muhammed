@@ -561,7 +561,11 @@ for k, (txt, f0, f1) in enumerate((('$300', 2262, 2350), ('$600', 2351, 2379), (
 PERDAY = text_obj('Counter_perday', 'PER DAY', 0.085, '#FFFFFF', C_DEV, extrude=0.008, emit=3.0)
 PERDAY.visible_glossy = False; PERDAY.visible_transmission = False
 PERDAY.location = CNT_P + V((0, 0, -0.17)); PERDAY.rotation_euler = (math.radians(90), 0, 0)
-show_ranges(PERDAY, [(2272, FEND)])
+show_ranges(PERDAY, [(2272, 2350)])
+TOTAL = text_obj('Counter_total', 'TOTAL FINE', 0.085, '#FFFFFF', C_DEV, extrude=0.008, emit=3.0)
+TOTAL.visible_glossy = False; TOTAL.visible_transmission = False
+TOTAL.location = CNT_P + V((0, 0, -0.17)); TOTAL.rotation_euler = (math.radians(90), 0, 0)
+show_ranges(TOTAL, [(2351, FEND)])
 DAYS = []
 for k, f0 in enumerate((2272, 2351, 2380, 2411)):
     o = text_obj('DayTag_%d' % k, 'DAY %d' % (k + 1), 0.07, '#FFD23A', C_DEV, extrude=0.006, emit=3.0)
