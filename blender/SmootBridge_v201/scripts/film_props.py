@@ -38,16 +38,17 @@ bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=24, y_segments=1, size=0.
 for v in bm.verts: v.co.x = (v.co.x + 0.5) * 0.45; v.co.y *= 0.05; v.co.z = 0.004 * (1 - (2 * v.co.y / 0.05) ** 2)
 me = bpy.data.meshes.new('TapeBlade'); bm.to_mesh(me); bm.free(); me.materials.append(M_BLADE)
 blade = bpy.data.objects.new('TapeBlade', me); C_FX.objects.link(blade)
+BUCKLE = 65
 sc.frame_set(220); bpy.context.view_layer.update()
 blade.parent = tape; blade.matrix_parent_inverse = Matrix()
 # blade base at the case front, pointing down the bridge (+Y world) in the case's frame at f220
 Wt = tape.matrix_world.copy()
 blade.matrix_world = Matrix.Translation(Wt.translation + V((0, 0.045, 0.0))) @ (V((0, 1, 0)).to_track_quat('X', 'Z').to_matrix().to_4x4())
-sd = blade.modifiers.new('Bend', 'SIMPLE_DEFORM'); sd.deform_method = 'BEND'; sd.deform_axis = 'Y'
-for f, sx, ang in ((205, 0.02, 0), (245, 1.0, 0), (252, 1.0, 0), (262, 1.0, -95), (285, 1.0, -95), (292, 0.05, 0)):
+# the blade slides out, then buckles: a hinge at the case (delta rotation, the tip drops toward the pavement); no deform modifiers
+for f, sx, ang in ((205, 0.02, 0), (245, 1.0, 0), (252, 1.0, 0), (259, 1.0, BUCKLE), (264, 1.0, BUCKLE), (270, 0.02, BUCKLE)):   # snaps back in before the toss
     blade.scale = (sx, 1, 1); blade.keyframe_insert('scale', frame=f)
-    sd.angle = math.radians(ang); blade.keyframe_insert('modifiers["Bend"].angle', frame=f)
-vis(blade, [(205, 292)])
+    blade.delta_rotation_euler = (0, math.radians(ang), 0); blade.keyframe_insert('delta_rotation_euler', frame=f)
+vis(blade, [(205, 270)])
 tape.pass_index = 5; blade.pass_index = 5
 # the tossed copy: ballistic arc from the hand to the pavement behind A
 tfree = inst('prop_tape', 'Tape_Free', C_FX)
@@ -162,7 +163,7 @@ def bake_static(frame, name, mats=None):
 M_GHOST = emit_mat('GhostCyan', '#5CF2FF', 2.2)
 ghost = bake_static(600, 'SmootGhost', M_GHOST)
 gm_ = ghost.matrix_world.copy(); hp_ = WM[600]['Hips'].translation
-ghost.data.transform(Matrix.Translation(-V((hp_.x, hp_.y, 0)))); ghost.location = (2.35, M350 - 1.2, 0.0)
+ghost.data.transform(Matrix.Translation(-V((hp_.x, hp_.y, 0)))); ghost.location = (1.62, M350 + 1.95, 0.0)   # lying beyond A, head toward +Y
 vis(ghost, [(1523, 1704)]); ghost.pass_index = 8
 # stack copies: the stand-stiff pose, two face variants, scaled to exactly 1 smoot
 st1 = bake_static(2330, 'SmootStandA'); st2 = bake_static(2300, 'SmootStandB')

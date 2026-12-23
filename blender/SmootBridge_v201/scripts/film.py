@@ -222,8 +222,8 @@ M.grounds += [(G_ALL, 1336, 1350, 0.0), (G_STAND, 1351, 1530, 0.0)]
 # --- S12 laugh (head back), laugh-tear wipe (no contact), warm smile at the mark; he faces the camera side (+X)
 SY = lie_hips(kE) - 0.05
 for f, pose in ((1390, PS.stand(h(-6, -40, 0))), (1410, PS.stand(h(-10, -60, 0), lean=-4)), (1420, PS.stand(h(-24, -50, 4), lean=-10)),
-                (1430, PS.stand(h(-18, -44, -4), lean=-6)), (1452, PS.stand(h(4, -40, 0), lean=4)), (1470, PS.stand(h(24, -60, 0), lean=8)),
-                (1500, PS.stand(h(20, -56, 2), lean=6)), (1522, PS.stand(h(16, -50, 0), lean=4))):
+                (1430, PS.stand(h(-18, -44, -4), lean=-6)), (1452, PS.stand(h(4, -40, 0), lean=4)), (1470, PS.stand(h(14, -50, 0), lean=6)),
+                (1500, PS.stand(h(10, -44, 2), lean=4)), (1522, PS.stand(h(8, -40, 0), lean=3))):
     M.key(f, pose, ST(90), V((LX, SY, 0.95)))
 # --- S13: MAIN is not live (the cyan ghost carries him); S14-S16 leaning on the railing over the phone
 RY = 605.0; RAIL = V((3.30, RY, 1.21))
@@ -293,7 +293,7 @@ HF.face_beats(MB, [
     (828, 'weary', 6), (850, 'grin_big', 6), (880, 'grin', 8), (910, 'determined', 6), (948, 'effort', 4), (955, 'wow', 3),
     (962, 'grin', 4), (1000, 'effort', 6), (1025, 'wipe_tired', 6), (1035, 'proud', 8), (1050, 'grin_big', 6), (1070, 'puff', 6), (1088, 'sheepish', 6),
     (1120, 'halfsmile', 8), (1150, 'proud', 8), (1200, 'grin', 8), (1300, 'determined', 6), (1330, 'effort', 6), (1362, 'proud', 6),
-    (1400, 'grin_big', 6), (1415, 'laugh', 5), (1440, 'laugh', 6), (1460, 'grin', 6), (1470, 'warm', 8),
+    (1400, 'grin_big', 6), (1415, 'laugh', 5), (1440, 'laugh', 6), (1460, 'grin', 6), (1470, 'grin_big', 8), (1500, 'grin', 8),
     (1705, 'focus', 6), (1760, 'concentrate', 8), (1790, 'aha', 6), (1805, 'wow', 4), (1825, 'grin_big', 6), (1840, 'grin', 6),
     (1865, 'focus', 6), (1906, 'aha', 4), (1930, 'halfsmile', 6), (1956, 'aha', 4), (1960, 'laugh', 6), (1985, 'grin_big', 6), (2005, 'proud', 6),
     (2200, 'grin', 6), (2225, 'smirk', 6), (2240, 'aha', 6),
@@ -368,9 +368,9 @@ for f, lean, hp in ((1380, 0, 0), (1418, 30, 20), (1430, 18, -10), (1445, 34, 24
 YA.grounds += [(G_ALL, 951, 1300, 0.0), (G_STAND, 1301, 1530, 0.0)]
 # S13 A repaints the marks year by year (all fours facing -X, brush on the 350 mark)
 M350 = 350 * SMOOT
-def a_repaint(f0, dy):
-    for j, (ff, x) in enumerate(((f0, 0.78), (f0 + 6, 0.62), (f0 + 12, 0.78), (f0 + 18, 0.62))):
-        yk(YA, ff, PS.allfours(h(16, 0, 0)), PR(180), V((1.38, M350 + 0.17 + dy, 0.5)), {'R': (tool_wrist((x, M350 + 0.35 + dy, 0.004), TIP_BRUSH), V((1.0, M350 - 0.3, 0.6)), draw_rot(), 1.0, 1.0)})
+def a_repaint(f0, dy):     # A on all fours facing -Y (toward the camera side), brush on the 350 mark under his right hand
+    for j, (ff, x) in enumerate(((f0, 0.80), (f0 + 6, 0.62), (f0 + 12, 0.80), (f0 + 18, 0.62))):
+        yk(YA, ff, PS.allfours(h(18, 0, 0)), PR(-90), V((x + 0.2, M350 + 0.35 + 0.69 + dy, 0.5)), {'R': (tool_wrist((x, M350 + 0.35 + dy, 0.004), TIP_BRUSH, draw_rot_y()), V((x + 0.5, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
 for i, f0 in enumerate((1545, 1582, 1618, 1652)): a_repaint(f0, 0.0)
 YA.grounds += [(G_ALL, 1531, 1710, 0.0)]
 yk(YA, 1720, PS.stand(), ST(90), V((2.6, -30, 0.95)))

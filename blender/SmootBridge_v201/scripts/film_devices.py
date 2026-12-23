@@ -35,7 +35,7 @@ def line3d(name, pts, col, width, f0, f1, f_out=None, strength=6.0):
 line3d('MeasureLine', [(0.35, 0.0, 0.03), (0.35, END, 0.03)], LIME, 0.05, 128, 172, 193, 8.0)
 qm = bpy.data.curves.new('QFlag', 'FONT'); qm.body = '?'; qm.font = FONT; qm.size = 22; qm.align_x = 'CENTER'; qm.extrude = 0.6
 qo = bpy.data.objects.new('QFlag', qm); C_DEV.objects.link(qo); qm.materials.append(emit_mat('QFlag_M', LIME, 6.0))
-qo.location = (0.35, END, 4.0); qo.rotation_euler = (math.radians(90), 0, math.radians(180))
+qo.location = (0.35, END, 4.0); qo.rotation_euler = (math.radians(90), 0, 0)   # faces -Y: reads from the start of the bridge
 pop(qo, 168, 8, f_out=193)
 # S05: cyan bracket head-to-toe beside him; S07: lime ring at the heels on line 1; S09: ring on his ear
 line3d('Bracket1', [(LX + 0.5, 0.0, 0.02), (LX + 0.5, chalk_line_y(0), 0.02)], CYAN, 0.012, 452, 470, 558)

@@ -43,3 +43,16 @@
 - Captions (45 chunks, fixed style) and the SFX mix (109 CC0 cues on visible actions + traffic bed, ducked in the map/stack) are ready.
 - **Preview pass 3 started 13:58** on the fixed file: 540×960, 30 fps, 5 spp + OIDN, motion blur, 2 workers × 2 threads,
   **15 s/frame per worker = 7.5 s/frame overall → ETA ≈ 17:20 UTC**. Watching pages as they render.
+
+## 14:46 UTC (T+2:25)
+- Pass 3 → both workers moved at 14:21 to the S12/S13 fix (frames ≥ f1374 cleared and re-rendered): 303/1410 preview frames
+  valid. Rate 15–17 s/frame per worker ≈ 8 s/frame overall → **ETA ≈ 17:10 UTC**, then re-render f165–195, f205–275, f1455–1525
+  (~85 preview frames, ~12 min) from the final file and splice.
+- Watched every frame rendered so far (S01–S04, S12, S13 start). Fixed:
+  - S12 f1443–1451: the camera swept through A (giant cream blur) → a hard whip, and the mark beat (f1453–1522) is a frontal close-up
+    of MAIN looking at the paint, grinning (he showed his back before; the empty static mark close-up is gone).
+  - S13: the ghost blurred past the lens and A painted with his back to the camera → A faces the camera on all fours, the brush on the
+    350 mark, the cyan ghost lies beyond him; the year chip (HUD) is now drawn in front of everything (0.6 × focus distance).
+  - S03 f273–275: the tape blade's bend deform swept a translucent band over the frame → hinge droop, snaps back before the toss.
+  - S02: the "?" flag faced away from the camera (would read mirrored) → faces the camera.
+- Checks so far: limb/arm check clean on the fixed ranges (above). style_check / grade on the finished preview.
