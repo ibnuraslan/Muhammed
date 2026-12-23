@@ -104,3 +104,6 @@
 ## 21:05 UTC
 - Final re-render: 792/1272 frames (≈24 s/frame per worker, ≈12 s overall) → **ETA ≈ 22:40 UTC**. Watched the new frames
   (time-lapse, empty road + look-up, dish rattle, photo fall, crouch pickup): clean.
+
+## 21:53 UTC
+- Final re-render: 1059/1272 frames (≈12 s/frame overall) → **ETA ≈ 22:40 UTC**; then assembly, last watch pass, checks, push.
