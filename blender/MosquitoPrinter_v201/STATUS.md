@@ -44,3 +44,14 @@
   rest are kept. Rate 4.6 frames/min (4 workers × 1 thread, ~52 s/frame each, ~13 s/frame overall). 201/1095 done → **ETA ≈ 18:10 UTC**.
 - WOMAN: director says she must not be dropped; `claude/cast-nl-rigs` is polled every 20 min. When she lands, her colleague beats go back
   in (3b lean + point, 3c two-shot nod, 5c glance, 8b laptop nod, 11b thumbs-up, 13c thumbs-up on "printer") and only those shots re-render.
+
+## 15:50 UTC (T+3:20)
+- **WOMAN landed** (`claude/cast-nl-rigs`, READY 15:01): `scripts/woman.py` appends `Woman_rig.blend` (path in env `WOMAN_RIG`), her IK
+  targets unparented and keyed in world space; A-pose rest → her hands are always IK-keyed down/relaxed when idle; arms stay below head
+  height (README limit). Beats back in: 3b lean + points at the tube on the monitor (MAIN leans in instead of pointing), 3c turns to MAIN
+  and nods (two-shot), 5c beside him glancing monitor → him, 8b left of the printer looks + nods + smile-lean, 11b beside him at the
+  monitor leans in, nods, smiles (MAIN's point removed there: it threw a giant hand at the lens), 13c smiles and presents the printer
+  with an open palm on "printer". Cameras 3b, 5c, 8b, 11b, 13c reframed as two-shots (test sheets checked).
+- Rig limb checks every 2nd frame: MAIN 0 hits; WOMAN (vs own torso/arms, MAIN's body, printer, monitor) 0 hits.
+- Queue switched to the WOMAN file at 15:27 (frames of her shots and the new S2b lift rim deleted and re-rendering). 3 workers now
+  (each 3.8 GB with both rigs; 4 would exceed the 16 GB limit). 298/1095 done, ~3.3 frames/min → **ETA ≈ 19:50 UTC**.

@@ -93,10 +93,8 @@ def point_at(side, f, target, dist=0.42, infl=1.0):
     sh = W(f, 0.05, -0.19 if side == 'R' else 0.19, 1.42)
     d = (target - sh).normalized(); pc = sh + d * dist
     hand(side, f, pc, d, V((0, 0, -1)) if side == 'R' else V((0, 0, -1)), infl, 'out')
-hand('R', 232, W(232, 0.31, -0.20, TOP + 0.03), WD(232, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
-point_at('R', 244, SCR_C); point_at('R', 270, SCR_C + V((0, 0, 0.01)))
+hand('R', 232, W(232, 0.31, -0.20, TOP + 0.012), WD(232, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')   # WOMAN points; he leans in on both palms
 hand('R', 286, W(286, 0.31, -0.20, TOP + 0.012), WD(286, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
-grip(RIGO, 236, 'R', 'flat'); grip(RIGO, 242, 'R', 'point'); grip(RIGO, 276, 'R', 'point'); grip(RIGO, 284, 'R', 'flat')
 fb(150, 'focus', 4); fb(160, 'curious', 6); fb(173, 'wonder', 6); fb(182, 'curious', 6); fb(196, 'wonder', 8); fb(212, 'aha', 8)
 fb(230, 'curious', 6); fb(244, 'idea', 6); fb(252, 'wonder_peak', 6); fb(276, 'knowing', 8); fb(300, 'halfsmile', 8); fb(318, 'grin', 6); fb(332, 'knowing', 8)
 # ================================================================== 5c (761-822): high-angle MS, back to the bench: head drops, shake, palms-up shrug
@@ -115,7 +113,7 @@ rest('R', 830); rest('L', 830)
 # ================================================================== 8b (1136-1230): presents the finished printer (front-right of him) with his right palm, turns to camera
 body(1100, 4, 6, 20); body(1136, 4, 10, 30, 0); body(1140, 6, 14, 36, -2); body(1158, 6, 16, 38, -3); body(1170, 5, 8, 24, 0)
 body(1180, 3, 0, -30, 2); body(1196, 3, -4, -40, 3); body(1212, 4, 6, -32, 0); body(1230, 4, 2, -36, 0)
-PR_C = MP0 + V((0.0, -0.04, 0.16))
+PR_C = MP0 + V((0.13, -0.04, 0.22))
 def present(side, f, infl=1.0):
     sg = 1 if side == 'L' else -1
     sh = W(f, 0.05, sg * 0.19, 1.40); d = (PR_C - sh); d.z = 0; d = d.normalized()
@@ -136,10 +134,9 @@ for side, ly in (('L', 0.20),):
     hand(side, 1740, W(1740, 0.40, ly, TOP + 0.012), WD(1740, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
 grip(RIGO, 1661, 'L', 'flat')
 hand('R', 1661, W(1661, 0.38, -0.20, TOP + 0.012), WD(1661, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
-hand('R', 1704, W(1704, 0.36, -0.20, TOP + 0.04), WD(1704, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
-point_at('R', 1712, SCR_C); point_at('R', 1730, SCR_C + V((0, 0, 0.01)))
-hand('R', 1740, W(1740, 0.38, -0.20, TOP + 0.04), WD(1740, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
-grip(RIGO, 1661, 'R', 'flat'); grip(RIGO, 1708, 'R', 'point'); grip(RIGO, 1732, 'R', 'point'); grip(RIGO, 1740, 'R', 'flat')
+hand('R', 1704, W(1704, 0.36, -0.20, TOP + 0.012), WD(1704, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
+hand('R', 1740, W(1740, 0.38, -0.20, TOP + 0.012), WD(1740, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
+grip(RIGO, 1661, 'R', 'flat')
 fb(1600, 'curious', 4); fb(1661, 'curious', 4); fb(1668, 'wonder', 6); fb(1682, 'wonder_peak', 6); fb(1700, 'idea', 6); fb(1712, 'grin', 6); fb(1730, 'proud', 6)
 rest('R', 1760); rest('L', 1760)
 # ================================================================== 13 (1995-2190): leaning toward the nozzle, straightens (2076-2086), turns to camera, presents (right palm), nods

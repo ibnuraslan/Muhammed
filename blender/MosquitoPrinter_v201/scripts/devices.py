@@ -73,6 +73,7 @@ DEV = []
 def dev(name, idx, col, kind, ramp): DEV.append((name, idx, col, kind, ramp))
 def on(f, hold=12, peak=1.0, r=6): return [(1, 0.0), (f - r, 0.0), (f, peak), (f + hold, peak * 0.9), (f + hold + 8, 0.0)]
 dev('spec_prob', 9, CYAN, 'outline', on(78, 16))
+dev('spec_prob_lift', 9, CYAN, 'outline', on(126, 22, 0.9))
 dev('tube_red', 1, RED, 'outline', on(699, 14))
 dev('coat_lime', 7, LIME, 'outline', on(902, 20))
 dev('needle', 2, CYAN, 'outline', on(1024, 16))

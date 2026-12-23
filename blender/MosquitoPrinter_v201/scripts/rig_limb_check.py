@@ -9,7 +9,8 @@ from bpy_extras.object_utils import world_to_camera_view
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, STEP = a[0], int(a[1]); PROPS = a[2].split(',') if len(a) > 2 and a[2] else []
 sc = bpy.context.scene; cam = sc.camera
-body = bpy.data.objects['Main_Body']
+import os
+body = bpy.data.objects[os.environ.get('LC_BODY', 'Main_Body')]
 P = 'mixamorig:'
 def region(name):
     n = name.replace(P, '')

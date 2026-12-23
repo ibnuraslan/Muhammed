@@ -50,6 +50,7 @@ IKT = add_ik(RIGO, C_CH)
 RIGO.pass_index = 0
 
 exec(open(os.path.join(HERE, 'perf.py')).read())
+exec(open(os.path.join(HERE, 'woman.py')).read())
 exec(open(os.path.join(HERE, 'props_anim.py')).read())
 exec(open(os.path.join(HERE, 'devices.py')).read())
 exec(open(os.path.join(HERE, 'camera.py')).read())
