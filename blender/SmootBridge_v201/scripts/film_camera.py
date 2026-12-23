@@ -127,7 +127,7 @@ side = V((-dirx.y, dirx.x, 0))
 shot(2565, 2729, [(2565, LEGTOP + V((6.0, -4.0, -0.5)), LEGTOP, 40, 11), (2600, LEGTOP + dirx * 9 + side * 3 + V((0, 0, 0.3)), LEGTOP, 35, 11),
                   (2617, LEGTOP + dirx * 14 + side * 0.8 + V((0, 0, 0.0)), SPIRE, 30, 16), (2664, LEGTOP + dirx * 60 + side * 20 + V((0, 0, -6)), (LEGTOP + SPIRE) / 2, 26, 16),
                   (2729, LEGTOP + dirx * 80 + side * 30 + V((0, 0, -10)), (LEGTOP + SPIRE) / 2 - V((0, 0, 20)), 24, 16)])
-SL = V((SIDE.x + 0.6, SIDE.y - 0.3, ZB + 0.03))
+SL = V((SIDE.x + 0.4, SIDE.y - 0.3, ZB + 0.03))
 shot(2730, 2820, [(2730, SIDE + V((3.4, -0.75, 0.4)), face(2745), 40, 7.1), (2760, SIDE + V((2.0, -0.2, 0.1)), face(2760), 60, 7.1),
                   (2788, SIDE + V((1.7, -0.1, -0.45)), mixv(SL, face(2790), 0.55), 28, 7.1), (2820, SIDE + V((1.6, 0.0, -0.55)), mixv(SL, face(2815), 0.55), 26, 7.1)])
 SHOTS.sort(key=lambda s_: s_[0])
