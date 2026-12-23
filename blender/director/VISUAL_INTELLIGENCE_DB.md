@@ -66,6 +66,9 @@ Why: a 3-frame pop of a yellow emissive hull on the object at the noun ties word
 ### VI-EAR-03 · One-float deformation story · tags: rig, deformation
 Why: driving every shape key from one `depth` float keeps a slow, uncomfortable process monotonic and continuous across shots. Source: EarringBuried plan.
 
+### VI-WTF2-01 · Light-gap portal to the explainer space · tags: transition, one-camera, set-economy
+The set's only light source (a daylight gap overhead) doubles as the door: the camera rises through it into a bright aqua explainer space and dives back down. This motivates a second space with no cut. Vary the arrival angle each time. Source: WTF-002 plan.
+
 ## Competitor deep analysis, Dec 22 2026 (12 unique reels, measured; source: director/reference/COMPETITOR_DEEP_ANALYSIS.md)
 - **VI-128** · #colour #grade · Mid-key grade with real blacks: luma mean 90–120, p2 black 8–25, luma SD ≥48, colourfulness 38–70, face-skin V 0.55–0.70. "Lively" comes from contrast plus prop/wardrobe accents, not global saturation. Ours measured luma 139–152, p2 50–69, colourfulness 84–86 = milky/toy. · AgX/Filmic Medium High Contrast, exposure −0.3 to −0.7, S-curve, saturation 0.9, vignette. · All films · competitor ref (12 reels)
 - **VI-129** · #camera #cadence · New framing every 0.6–0.9 s (ref median 0.72 s), move type changes ~0.55 s, camera never still >0.5 s, image flow 1.2–3.0 px/f @180w. C32 already matched cadence; what failed was that its reframes landed on empty space. Every reframe must land on new information. · competitor ref
