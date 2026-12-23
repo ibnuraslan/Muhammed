@@ -36,6 +36,7 @@ EXPR = {
     'strain': {'brows_up': 1.2, 'eyes_wide': 0.3, 'frown': 0.25, 'vis_E': 0.2}, 'grin': {'happy': 1.1, 'smile': 0.4, 'brows_up': 0.5},
     'smile_peak': {'happy': 1.3, 'smile': 0.35, 'brows_up': 0.6}, 'calm': {'smile': 0.15}, 'type_focus': {'brows_down': 0.35, 'vis_M': 0.3, 'smile_L': 0.15},
     'exhale': {'sad': 0.25, 'vis_O': 0.35, 'brows_up': 0.2}, 'nod_ok': {'smile': 0.4, 'brows_up': 0.3, 'happy': 0.3},
+    'smile_w': {'smile': 0.7, 'happy': 0.35, 'brows_up': 0.35, 'vis_E': 0.15}, 'smile_w2': {'smile': 0.9, 'happy': 0.5, 'brows_up': 0.45, 'vis_A': 0.12},
 }
 
 
@@ -124,16 +125,16 @@ class Character:
         if kind == 'seat': return self.W(f, -0.1, sg * 0.8, 0.55)
         if kind == 'back': return self.W(f, -0.8, sg * 0.4, 0.9)
 
-    def hand(self, side, f, palm_c, fingers, palm, infl=1.0, pk='low'):
+    def hand(self, side, f, palm_c, fingers, palm, infl=1.0, pk='low', rot_infl=None):
         M = self.handM(side, fingers, palm)
         tgt, po, ik, cr = self.IKT[side]
         tgt.location = self.wrist_for(palm_c, M, side); tgt.rotation_euler = M.to_euler('XYZ'); po.location = self.pole(side, f, pk)
         tgt.keyframe_insert('location', frame=f); tgt.keyframe_insert('rotation_euler', frame=f); po.keyframe_insert('location', frame=f)
         ik.influence = infl; ik.keyframe_insert('influence', frame=f)
-        cr.influence = infl; cr.keyframe_insert('influence', frame=f)
+        cr.influence = infl if rot_infl is None else rot_infl; cr.keyframe_insert('influence', frame=f)
 
-    def hand_local(self, side, f, lc, lfingers, lpalm, infl=1.0, pk='low'):
-        self.hand(side, f, self.W(f, *lc), self.WD(f, lfingers), self.WD(f, lpalm), infl, pk)
+    def hand_local(self, side, f, lc, lfingers, lpalm, infl=1.0, pk='low', rot_infl=None):
+        self.hand(side, f, self.W(f, *lc), self.WD(f, lfingers), self.WD(f, lpalm), infl, pk, rot_infl)
 
     def rest(self, side, f):
         tgt, po, ik, cr = self.IKT[side]; ik.influence = 0; cr.influence = 0

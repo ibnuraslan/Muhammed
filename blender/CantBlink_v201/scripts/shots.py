@@ -34,7 +34,7 @@ for o in (LAPTOP,) + tuple(LAPTOP.children_recursive):
     pass
 # school photo (D11 fade) on the bedroom desk is optional dressing: a standing frame
 # ------------------------------------------------------------------ MAIN stances
-M_MON = (19.25, 2.05, 0, -30); M_DESK = (18.75, 1.35, 0, 90); M_OR = (37.85, 0.575, 0, 0); M_STOOL = (19.45, 0.75, 0, 0)
+M_MON = (19.25, 2.05, 0, -30); M_DESK = (18.62, 1.60, 0, 90); M_OR = (37.85, 0.575, 0, 0); M_STOOL = (19.45, 0.75, 0, 0)
 M_OFFICE = (18.05, 1.78, 0, 90)
 M.stance(1, *M_MON); M.stance(339, *M_DESK); M.stance(606, *M_OR); M.stance(948, *M_STOOL); M.stance(2099, *M_OFFICE)
 M.legs(1, 'stand'); M.legs(338, 'stand'); M.legs(339, 'stand_w'); M.legs(605, 'stand_w'); M.legs(606, 'sit'); M.legs(947, 'sit')
@@ -134,6 +134,7 @@ M.BLINKS = [60, 145, 200, 250, 300, 372, 430, 500, 548, 600, 640, 700, 790, 860,
             1515, 1560, 1620, 1700, 1820, 1950, 2040, 2108, 2140, 2172, 2230]
 
 # ------------------------------------------------------------------ WOMAN
+W_TYPE_ROT = float(os.environ.get('W_TYPE_ROT', '1.0'))
 W_CHAIR = (20.80, 0.75, 0, 180); W_LIE = (40.33, 0.575, 0.82, 0, -90); W_CORR0 = (59.25, 0.3, 0, 90)
 if W:
     W.stance(1, *W_CHAIR); W.stance(606, *W_LIE); W.stance(948, *W_CHAIR); W.stance(1631, *W_CORR0); W.stance(1933, *W_BED, 0)
@@ -165,7 +166,7 @@ if W:
     W.body(1495, 3, -2, 0); W.body(1540, 3, -6, 4, 3); W.body(1590, 2, -4, 8, 4); W.body(1630, 3, -2, 4, 0)
     for f, e, r in ((948, 'hopeful', 6), (990, 'calm', 6), (1024, 'strain', 6), (1036, 'browsup_peak', 6), (1056, 'surprise', 6), (1070, 'shy', 6),
                     (1256, 'strain', 4), (1270, 'calm', 8), (1288, 'shy', 6), (1341, 'calm', 4), (1352, 'shy', 6), (1366, 'halfsmile', 6), (1382, 'warm', 6),
-                    (1397, 'warm', 6), (1430, 'shy', 6), (1462, 'halfsmile', 6), (1495, 'halfsmile', 6), (1530, 'warm', 6), (1590, 'grin', 6), (1610, 'smile_peak', 8)):
+                    (1397, 'warm', 6), (1430, 'shy', 6), (1462, 'halfsmile', 6), (1495, 'halfsmile', 6), (1530, 'warm', 6), (1590, 'smile_w', 6), (1610, 'smile_w2', 8)):
         W.fb(f, e, r)
     # corridor (1631-1932): walks, slows, hears them; hunch + head bows (sad peak), walks on
     W.rest('R', 1631); W.rest('L', 1631)
@@ -181,15 +182,15 @@ if W:
         k = (f - 1933) // 6
         for s, sg in (('R', -1), ('L', 1)):
             bob = 0.012 if (k + (s == 'L')) % 2 == 0 else 0.0
-            W.hand_local(s, f, (0.40, sg * 0.10, 0.865 + bob), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat')
+            W.hand_local(s, f, (0.40, sg * 0.10, 0.865 + bob), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
         if f == 1933: W.grip(f, 'R', 'type'); W.grip(f, 'L', 'type')
-    W.hand_local('R', 2066, (0.33, -0.02, 0.858), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat'); W.grip(2062, 'R', 'point')
-    W.hand_local('R', 2074, (0.33, -0.02, 0.850), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat')
-    W.hand_local('L', 2066, (0.30, 0.16, 0.86), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat')
+    W.hand_local('R', 2066, (0.33, -0.02, 0.858), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT); W.grip(2062, 'R', 'point')
+    W.hand_local('R', 2074, (0.33, -0.02, 0.850), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
+    W.hand_local('L', 2066, (0.30, 0.16, 0.86), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
     seat_hands(W, 2110, fwd=0.32, out=0.12, z=0.62); seat_hands(W, FEND, fwd=0.32, out=0.12, z=0.62)
     for f, e, r in ((1933, 'calm', 6), (1960, 'type_focus', 8), (1990, 'hopeful', 6), (2011, 'type_focus', 6), (2035, 'concentrate', 6), (2058, 'hopeful', 6),
-                    (2075, 'shy', 8), (2100, 'calm', 6), (2184, 'surprise', 6), (2196, 'halfsmile', 6), (2210, 'grin', 6), (2226, 'smile_peak', 8),
-                    (2244, 'grin', 6), (2258, 'smile_peak', 6)):
+                    (2075, 'shy', 8), (2100, 'calm', 6), (2184, 'surprise', 6), (2196, 'halfsmile', 6), (2210, 'smile_w', 6), (2226, 'smile_w2', 8),
+                    (2244, 'smile_w', 6), (2258, 'smile_w2', 6)):
         W.fb(f, e, r)
     W.BLINKS = [90, 180, 262, 330, 1000, 1110, 1180, 1270, 1352, 1410, 1480, 1530, 1600, 1650, 1720, 1790, 1845, 1910, 1960, 2030, 2090, 2150, 2214, 2250]
 

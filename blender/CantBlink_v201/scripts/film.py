@@ -102,6 +102,13 @@ for n in bpy.data.materials['Main_Hair'].node_tree.nodes:
     if n.type == 'MAP_RANGE' and abs(n.inputs['To Min'].default_value - 0.72) < 1e-3:
         n.inputs['To Min'].default_value = 0.42; n.inputs['To Max'].default_value = 0.78
 M = Character('Main', M_RIG, M_BODY, M_ROOT, cm)
+# skin: clamp texture saturation (an orange baked patch on both wrists/forearms read as a glow under the punchy grade)
+_m = bpy.data.materials['Main_Skin']; _N = _m.node_tree.nodes; _L = _m.node_tree.links; _p = _N['Principled BSDF']
+_src = _p.inputs['Base Color'].links[0].from_socket
+_sp = _N.new('ShaderNodeSeparateColor'); _sp.mode = 'HSV'; _L.new(_src, _sp.inputs[0])
+_mn = _N.new('ShaderNodeMath'); _mn.operation = 'MINIMUM'; _mn.inputs[1].default_value = 0.52; _L.new(_sp.outputs[1], _mn.inputs[0])
+_cb = _N.new('ShaderNodeCombineColor'); _cb.mode = 'HSV'; _L.new(_sp.outputs[0], _cb.inputs[0]); _L.new(_mn.outputs[0], _cb.inputs[1]); _L.new(_sp.outputs[2], _cb.inputs[2])
+_L.new(_cb.outputs[0], _p.inputs['Base Color'])
 # shirt: teal scrubs (doctor scenes) <-> mustard tee (years later, S22) keyed on the ShirtSwap colour
 SHIRT_SWAP = None
 for n in bpy.data.materials['Main_Shirt'].node_tree.nodes:
@@ -167,11 +174,11 @@ set_screen('EX_tablet_screen', 'diag_ptosis.png', 1.3)
 set_screen('EX_deskmon_screen', 'post_desk.png', 1.4)
 # lime loop drawn on the tablet (S07): a curve on the screen plane, bevel grows
 tscr = OB['EX_tablet_screen']
-cu = bpy.data.curves.new('TabLoop', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0022; cu.bevel_resolution = 2
-sp = cu.splines.new('BEZIER'); pts = [(-0.035, 0.0), (-0.03, 0.035), (0.0, 0.05), (0.03, 0.035), (0.035, 0.0)]
+cu = bpy.data.curves.new('TabLoop', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0026; cu.bevel_resolution = 2
+sp = cu.splines.new('BEZIER'); pts = [(-0.042, -0.018), (-0.044, 0.02), (0.0, 0.052), (0.044, 0.02), (0.042, -0.018)]
 sp.bezier_points.add(len(pts) - 1)
 for bp, (x, z) in zip(sp.bezier_points, pts):
-    bp.co = (x, -0.004, z); bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    bp.co = (x, -0.0095, z); bp.handle_left_type = bp.handle_right_type = 'AUTO'
 TABLOOP = OB.new('TabLoop', cu); C_DEV.objects.link(TABLOOP); TABLOOP.parent = OB['EX_tablet']
 cu.materials.append(emit_mat('TabLoop_M', '#B6FF3A', 6.0)); cu.bevel_factor_mapping_end = 'SPLINE'
 for f, v in ((1, 0.0), (515, 0.0), (570, 1.0)):

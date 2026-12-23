@@ -46,3 +46,17 @@
   - f150-232: MAIN's pointing arm swept huge across the left edge during the monitor pull-back -> point now starts at f180.
   - f1341-1396: her "opens her eyes and smiles" beat was in profile -> camera moved in front of her.
 - Captions, credit overlay (end-10 s..end-5 s), SFX mix, package script ready.
+
+## 18:00 UTC (T+5:25)
+- Pass 1 watched up to f2000 (846 frames). Faults found and fixed (all in the final file `film_r5`):
+  - S06 whip passed through MAIN's shoulder + his finger stopped 25 cm short of the tablet -> MAIN closer to the desk, hard cut
+    to a high over-the-shoulder on the glass; S07 push into the tablet is now a lens zoom (an earlier path went through him).
+  - S07 lime loop sat behind the tablet glass -> in front, larger.
+  - S17 whip-out landed on an empty wall for 0.15 s -> starts later.
+  - S19 kids too small in a static wide -> camera closer at kid height with a push.
+  - Orange baked patch on MAIN's wrists/forearms glowed under the grade -> skin saturation clamp (0.52) on his skin.
+  - Bedroom: her typing hands drooped like claws in view -> cameras behind the laptop, the lid hides the hands (logo sticker
+    now large and readable); blank comment bubbles crossed her face -> removed (hearts only, routed beside her face);
+    her big smiles squeezed the eyes into slits -> softer smile keys for her.
+- Re-render on film_r5 from 17:56: 506 frames kept, 639 queued (every frame with MAIN on camera + the changed ranges),
+  ~25-30 s/frame per worker -> **ETA ~20:10 UTC**.

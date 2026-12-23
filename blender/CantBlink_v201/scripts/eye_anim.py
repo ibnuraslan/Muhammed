@@ -200,19 +200,19 @@ for f, p_ in ((2163, HEART_BTN + V((0, -0.02, 0))), (2172, HEART_BTN + V((0.22, 
 pop(H0, 2163, 6, s1=1.0, over=1.35); key_hide(H0, 2184, True)
 SCR_C = V((81.72, -0.35, 0.95))
 HEARTS = []
-for j in range(9):
+for j in range(12):
     h = heart_mesh(f'HeartBed{j}', 0.035 + 0.012 * (j % 3), '#FF3D7F', C_FX)
-    f0 = 2186 + j * 6
-    ang = math.radians(-70 + 140 * ((j * 37) % 9) / 8)
-    p0 = SCR_C + V((-0.02, 0.0, 0.02)); p1 = SCR_C + V((-0.35 - 0.1 * (j % 2), 0.55 * math.sin(ang), 0.55 + 0.12 * (j % 3)))
-    p2 = p1 + V((-0.15, 0.25 * math.sin(ang), 0.35))
+    f0 = 2186 + j * 5
+    side = 1 if j % 2 else -1; spread = 0.30 + 0.07 * ((j * 5) % 4)
+    p0 = SCR_C + V((-0.09, 0.06 * side, 0.13)); p1 = SCR_C + V((-0.12 - 0.04 * (j % 3), spread * side, 0.32 + 0.09 * (j % 4)))
+    p2 = p1 + V((-0.10, 0.12 * side, 0.40))
     for f, p_ in ((f0, p0), (f0 + 24, p1), (FEND, p2)):
         h.location = p_; h.keyframe_insert('location', frame=f)
     h.rotation_euler = (math.radians(90), 0, math.radians(-90)); h.keyframe_insert('rotation_euler', frame=f0)
     h.rotation_euler = (math.radians(90), math.radians(12 * (1 if j % 2 else -1)), math.radians(-90)); h.keyframe_insert('rotation_euler', frame=FEND)
     pop(h, f0, 7, s1=1.0, over=1.3)
     HEARTS.append(h)
-for j in range(4):
+for j in range(0):   # v201: the comment bubbles rendered blank and crossed her face -> hearts only
     b = bubble_mesh(f'Bubble{j}', 0.20, 0.10, f'bubble{j}.png', C_FX)
     f0 = 2196 + j * 9
     side = 1 if j % 2 else -1
