@@ -1,6 +1,6 @@
-"""(from C27, adapted) Package for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
+"""(from C27/C32, adapted for ESC-003) Package for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
 with Image.save so alpha survives), decimate the bark-debris scatter meshes, pack everything, compressed save.
-blender -b film.blend --python package.py -- OUT.blend VO.mp3 TMPDIR"""
+blender -b film.blend --python package.py -- OUT.blend AUDIO(VO or scratch SFX) TMPDIR"""
 import bpy, sys, os
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, VO, TMP = a[0], a[1], a[2]
@@ -8,15 +8,15 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2543
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 5916
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
-sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
-r.use_motion_blur = True; r.motion_blur_shutter = 0.5
+r.use_motion_blur = True; r.motion_blur_shutter = 0.35
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/HighwayHouse_'
+r.filepath = '//render/ESC003_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
@@ -31,7 +31,7 @@ try:
 except Exception:
     strips = list(se.sequences_all)
 if not any(st.type == 'SOUND' for st in strips):
-    try: se.strips.new_sound('VO', VO, 1, 1)
+    try: se.strips.new_sound('VO_or_scratch_audio', VO, 1, 1)
     except Exception as e: print('VO strip', e)
 for snd in list(bpy.data.sounds):
     if snd.users == 0: bpy.data.sounds.remove(snd)
@@ -43,14 +43,7 @@ if dev:
             bpy.data.objects.remove(o, do_unlink=True)
         elif o.type == 'MESH' and o.data.shape_keys:
             o.shape_key_clear()
-# ---- heavy far meshes: decimate (machines and traffic cars are never seen closer than a few metres)
-import bmesh
-for me in [m for m in bpy.data.meshes if len(m.vertices) > 25000 and not m.name.startswith('Main_')]:
-    tmp = bpy.data.objects.new('dec_tmp', me); sc.collection.objects.link(tmp)
-    d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = 0.4 if len(me.vertices) > 60000 else 0.6
-    dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
-    n0 = len(me.vertices); me.clear_geometry(); bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
-    bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.vertices))
+# (no decimation: the city/wall/sea are boxes and the ESB/boat are hero meshes)
 # ---- textures: dedupe, cap at 2048 (character) / 1024 (props, sets), JPEG q88 except HDRIs and alpha cut-outs
 seen = {}
 for im in list(bpy.data.images):
@@ -80,8 +73,8 @@ for im in list(bpy.data.images):
     if 'qwantani_dusk' in name and im.size[0] > 1024:      # night sky: blurred behind the streaks, 1k is enough
         im.scale(1024, 512); continue
     if name.endswith('.hdr') or name.endswith('.exr') and 'nor' not in name and 'rough' not in name and 'disp' not in name: continue
-    alpha = any(k in name for k in ('leaf', 'leaves', 'logo'))
-    if alpha and max(im.size) > 512: im.scale(512, 512) or (im.alpha_mode != 'NONE' and im.depth in (32, 64, 128) and 'cheque' in name)
+    alpha = any(k in name for k in ('leaf', 'leaves', 'logo', 'panel', 'swimmer', 'pill', 'phone_icon'))
+    if alpha and max(im.size) > 1600: w0, h0 = im.size; im.scale(1600 * w0 // max(w0, h0), 1600 * h0 // max(w0, h0))
     if 'cheque' in name or 'photo' in name: continue
     w, h = im.size; cap = 2048 if name.startswith('main_') else 640
     if max(w, h) > cap: im.scale(cap * w // max(w, h), cap * h // max(w, h))
