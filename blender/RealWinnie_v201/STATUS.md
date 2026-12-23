@@ -63,3 +63,14 @@
   - hunter's head dropped so far the cap hid his face → softer head acting; gate close-up now from inside the open half of the gate.
 - Final re-render from v6 of every changed range (f241–330, 415–1482, 2158–2760; 880 preview frames), 2 workers. **ETA ≈ 17:30 UTC.**
   Unchanged ranges (f1–240, 331–414, 1483–2157) were rendered from earlier builds whose content there is identical.
+
+## 19:15 UTC (T+6:45): delivered to the branch (not to the client)
+- Final pass watched: every one of the 1380 preview frames on contact pages, re-watching each re-rendered range.
+- Last fixes: knees inside the bollard (f1051–1099) and a knee on the suitcase (f595) found by the cast-rig limb check → moved, re-rendered,
+  re-check 0 hits; style gate FAIL 3/5 (contrast) → display S-curve in the view settings and the identical curve in the preview → PASS 4/5;
+  packed file 311 MB → 94.7 MB (JPEG maps, unused library rigs and loose vertices removed, background meshes decimated, bear clips thinned);
+  the render check then showed facets on the hunter's face from the decimation → custom normals dropped, smooth shading, re-checked at full res.
+- Package: `RealWinnie_v201_60fps.blend` 94.7 MB, md5 8ff45b06af90cf5c30b33545296fda99. Open check PASS, render check PASS (f1 379 s,
+  f1301 175 s, f2701 161 s on 4 shared threads). Preview 540×960 30 fps (46.0 s) + 2K (64 MB) with VO, SFX and captions.
+- Open items for the director: see README "Known limits" (hunter has no face keys, pen grip, child asset, ending is a push not a dissolve,
+  render cost of the forest).

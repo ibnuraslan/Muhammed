@@ -1,0 +1,1 @@
+BPC_DONE visible crossing frames: 0 []

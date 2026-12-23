@@ -501,7 +501,7 @@ show_tree([CUBP] + CUBP_M, [(415, 743)])
 MS = V((x2 + 1.75, -1.0, 0.0))
 stance(1, x2 + 40, 60, -30, 0)                       # off set during S1
 stance(415, MS.x, MS.y, 0.0, 200)
-stance(526, CRATE_C.x + 0.80, CRATE_C.y + 0.12, 0.0, 180)
+stance(526, CRATE_C.x + 0.92, CRATE_C.y + 0.12, 0.0, 180)
 stance(642, CRATE_C.x + 0.78, CRATE_C.y + 0.02, 0.0, 180)
 legs(1, 'stand'); legs(415, 'stand'); legs(526, 'stand'); legs(540, 'crouch'); legs(590, 'crouch'); legs(612, 'stand'); legs(642, 'stand'); legs(652, 'crouch'); legs(743, 'crouch')
 body(415, 2, 4, -55, 0, -20); body(436, 2, 2, -48, 0, -18); body(448, 2, 0, 0, 2, 0); body(463, 3, 2, 8, 6, 0); body(490, 2, 0, 4, -3, 0); body(525, 3, 4, 2, 0, 0)
@@ -602,8 +602,8 @@ for i, (lx, ly) in enumerate(((-2.2, -0.5), (-2.2, 0.5), (-3.6, -0.5), (-3.6, 0.
 # ================================================================== B7–B8  S4 dock: overseas; Winnie can't go
 GANG = V(sc['GANG']); BOLL = V(sc['BOLLARD'])
 stance(895, GANG.x + 1.6, -3.2, 0.0, -90)
-stance(1048, BOLL.x + 0.05, BOLL.y + 0.62, 0.0, -90)
-stance(1100, BOLL.x + 0.05, BOLL.y + 0.62, 0.0, -90)
+stance(1048, BOLL.x + 0.05, BOLL.y + 0.92, 0.0, -90)
+stance(1100, BOLL.x + 0.05, BOLL.y + 0.92, 0.0, -90)
 legs(895, 'stand'); legs(1047, 'stand'); legs(1048, 'crouch'); legs(1098, 'crouch'); legs(1118, 'stand'); legs(1149, 'stand')
 body(895, 0, -18, 6, 0, 0); body(940, 0, -26, 0, 0, 0); body(990, 0, -14, -6, 0, 0); body(1005, 0, -24, 0, 0, 0); body(1020, 2, 18, 20, 3, 0); body(1047, 4, 24, 26, 5, 0)
 body(1048, 10, 8, 30, 4, 0); body(1067, 12, 14, 34, 8, 0); body(1090, 10, 8, 26, 3, 0); body(1118, 2, 0, 10, 0, 0); body(1135, 2, -6, -60, 0, -25); body(1149, 2, -4, -70, 0, -30)
@@ -614,9 +614,9 @@ for f in (895, 1047):
 rest('L', 895); rest('L', 1047); grip(RIGO, 895, 'L', 'relaxed')
 # B8: the leash is already looped on the bollard; his right fist on the leash opens on "couldn't" (f1067); left hand on his knee
 BTOP = BOLL + V((0, 0, 0.6))
-hand('R', 1048, BTOP + V((0.0, 0.12, 0.02)), WD(1048, (1, 0, -0.3)), WD(1048, (0, -1, 0)), 1.0, 'out')
-hand('R', 1067, BTOP + V((0.0, 0.12, 0.02)), WD(1067, (1, 0, -0.3)), WD(1067, (0, -1, 0)), 1.0, 'out')
-hand('R', 1080, BTOP + V((0.0, 0.16, 0.14)), WD(1080, (1, 0, 0)), WD(1080, (0, 0, -1)), 1.0, 'out')
+hand('R', 1048, BTOP + V((0.0, 0.2, 0.03)), WD(1048, (1, 0, -0.3)), WD(1048, (0, -1, 0)), 1.0, 'out')
+hand('R', 1067, BTOP + V((0.0, 0.2, 0.03)), WD(1067, (1, 0, -0.3)), WD(1067, (0, -1, 0)), 1.0, 'out')
+hand('R', 1080, BTOP + V((0.0, 0.26, 0.15)), WD(1080, (1, 0, 0)), WD(1080, (0, 0, -1)), 1.0, 'out')
 hand('R', 1098, W(1098, 0.42, -0.16, 0.56), WD(1098, (1, 0, -0.5)), WD(1098, (0, 0, -1)), 1.0, 'out')
 rest('R', 1118); rest('R', 1149)
 hand('L', 1048, W(1048, 0.42, 0.16, 0.56), WD(1048, (1, 0, -0.5)), WD(1048, (0, 0, -1)), 1.0, 'out')
@@ -1218,8 +1218,8 @@ ck(8, 1149, wyh + V((0.6, -2.4, 1.5)), wyh + V((0.3, 0.6, 0.4)), 28, 8)
 ck(9, 1150, V((GX + 0.4, GY - 6.0, 3.0)), V((GX, GY, 3.5)), 26, 8)
 ck(9, 1185, V((GX + 0.6, GY - 5.0, 1.9)), V((GX, GY + 1.0, 1.0)), 26, 8)
 ck(9, 1200, V((GX - 0.7, GY - 1.2, 1.6)), MF(1205), 34, 5.6)
-ck(9, 1214, MF(1215) + V((-0.95, 1.0, 0.0)), MF(1215), 40, 4)
-ck(9, 1242, MF(1240) + V((-0.75, 1.1, 0.02)), MF(1240), 44, 4)
+ck(9, 1214, MF(1215) + V((-0.6, 0.75, 0.0)), MF(1215) + V((0.03, 0, 0.02)), 58, 5.6)
+ck(9, 1242, MF(1240) + V((-0.5, 0.8, 0.02)), MF(1240) + V((0.03, 0, 0.02)), 62, 5.6)
 # --- B10 push between the hats to Winnie; whip to his face; orbit across the nuzzle; pull back to reveal the visitors
 wz = BH(WINZ_ARM, 1290)
 ck(10, 1243, V((GX + 0.2, -3.9, 1.65)), wz, 30, 8)
@@ -1322,6 +1322,14 @@ vl.layer_collection.children['LIB'].exclude = True
 if not sc.sequence_editor: sc.sequence_editor_create()
 try: sc.sequence_editor.strips.new_sound('VO', VO, 1, 1)
 except Exception: sc.sequence_editor.sequences.new_sound('VO', VO, 1, 1)
+# display-space S-curve (view transform curve mapping, applied after the AgX look): the style-gate contrast lift.
+# The preview assembly applies the identical curve: ffmpeg curves=all='0/0 0.2/0.17 0.5/0.53 0.8/0.86 1/1'.
+vs_ = bpy.context.scene.view_settings; vs_.use_curve_mapping = True
+cm_ = vs_.curve_mapping; c3_ = cm_.curves[3]
+while len(c3_.points) > 2: c3_.points.remove(c3_.points[1])
+c3_.points[0].location = (0.0, 0.0); c3_.points[1].location = (1.0, 1.0)
+for _x, _y in ((0.2, 0.17), (0.5, 0.53), (0.8, 0.86)): c3_.points.new(_x, _y)
+cm_.update()
 sc.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('FILM_SAVED', OUT)
