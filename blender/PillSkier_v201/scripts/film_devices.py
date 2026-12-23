@@ -63,7 +63,7 @@ hand_anchor = bpy.data.objects.new('PalmAnchor', None); C_DEV.objects.link(hand_
 hand_anchor.location = PALM + Vector((0.0, 0.0, 0.12))
 for k in range(1, 31):
     t_ = text_obj('Cnt30_%02d' % k, str(k), LIME, 0.05, hand_anchor)
-    f0 = 642 + 2 * (k - 1); f1 = f0 + 2 if k < 30 else 722
+    f0 = 642 + int(round(1.8 * (k - 1))); f1 = 642 + int(round(1.8 * k)) if k < 30 else 722
     ramp_vis([t_], f0, f1); CNT30.append(t_)
 # D4-style cyan iris ring pulse (b12 pupils dilate) on the R eye
 eyeR = bpy.data.objects['Main_Eye_R']

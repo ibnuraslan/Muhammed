@@ -237,9 +237,9 @@ tgtRr = Mr[S['T']['R'][0]]; poRr = Mr[S['T']['R'][1]]
 grip(rgr, 1, 'R', 'relaxed'); grip(rgr, 2742, 'R', 'palm'); grip(rgr, 2754, 'R', 'cup'); grip(rgr, 1, 'L', 'relaxed')
 ikRr.influence = 0.0; ikRr.keyframe_insert('influence', frame=1); ikRr.keyframe_insert('influence', frame=2730)
 ikRr.influence = 1.0; ikRr.keyframe_insert('influence', frame=2742)
-window(Mr, 2730, FEND + 1)
+window(Mr, 2718, FEND + 1)
 for c in Mr.values():
-    if ('Ski_' in c.name or 'Pole_' in c.name or 'Rucksack' in c.name or 'bag_' in c.name.lower()): key_hide(c, 2730, True)
+    if ('Ski_' in c.name or 'Pole_' in c.name or 'Rucksack' in c.name or 'bag_' in c.name.lower()): key_hide(c, 2718, True)
 # ======================= MINE + BLAST =======================
 mroot, mobjs = import_glb(AS + '/../sf/models/mine.glb', C_PR, 'Mine')
 mroot.scale = (0.6, 0.6, 0.6); mroot.location = MINE + Vector((0, 0, -0.05))
