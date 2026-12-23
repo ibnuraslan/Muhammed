@@ -94,3 +94,8 @@
 - camera_check PASS (longest near-static 0.05 s), clearance_check 0 frames under 1.1 cm (2 721 hair strands hidden near the path).
 - Because the hidden-hair set changed, every frame is re-rendered: full preview restarted 03:50 UTC from package md5 77be6361...
   At ~32 s/frame x 724 frames => ETA ~10:40 UTC.
+
+## 04:48 UTC: status 9
+- New full preview (package md5 77be6361): 90/724 frames rendered; watched frames 1-179 (0-2.97 s): clean (no ear seam,
+  whip under the lobe, sink + earlobe rim glow, iris seal starting).
+- Measured 37 s/frame over the last hour (rear macros are the slow shots); 634 frames left => ETA ~11:15 UTC.
