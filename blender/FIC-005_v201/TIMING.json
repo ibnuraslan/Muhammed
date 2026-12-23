@@ -1,0 +1,173 @@
+[
+ {
+  "i": 1,
+  "t0": 0.3,
+  "t1": 5.11,
+  "f0": 19,
+  "f1": 308,
+  "words": 13,
+  "text": "A new museum becomes famous because every exhibit is supposedly from the future."
+ },
+ {
+  "i": 2,
+  "t0": 5.51,
+  "t1": 7.0,
+  "f0": 332,
+  "f1": 421,
+  "words": 4,
+  "text": "A phone from 2041."
+ },
+ {
+  "i": 3,
+  "t0": 7.4,
+  "t1": 10.36,
+  "f0": 445,
+  "f1": 623,
+  "words": 8,
+  "text": "A newspaper describing a war that hasn't happened."
+ },
+ {
+  "i": 4,
+  "t0": 10.76,
+  "t1": 14.09,
+  "f0": 647,
+  "f1": 847,
+  "words": 9,
+  "text": "A championship trophy from a game still years away."
+ },
+ {
+  "i": 5,
+  "t0": 14.49,
+  "t1": 17.09,
+  "f0": 871,
+  "f1": 1026,
+  "words": 7,
+  "text": "Nobody knows where the objects come from."
+ },
+ {
+  "i": 6,
+  "t0": 17.49,
+  "t1": 21.93,
+  "f0": 1050,
+  "f1": 1317,
+  "words": 12,
+  "text": "One employee notices a locked exhibit labeled: DO NOT OPEN UNTIL THURSDAY."
+ },
+ {
+  "i": 7,
+  "t0": 22.33,
+  "t1": 23.07,
+  "f0": 1341,
+  "f1": 1385,
+  "words": 2,
+  "text": "It's Tuesday."
+ },
+ {
+  "i": 8,
+  "t0": 23.47,
+  "t1": 24.95,
+  "f0": 1409,
+  "f1": 1498,
+  "words": 4,
+  "text": "He breaks the glass."
+ },
+ {
+  "i": 9,
+  "t0": 25.35,
+  "t1": 29.43,
+  "f0": 1522,
+  "f1": 1767,
+  "words": 11,
+  "text": "Inside is a blood-covered shirt with his name stitched into it."
+ },
+ {
+  "i": 10,
+  "t0": 29.83,
+  "t1": 32.79,
+  "f0": 1791,
+  "f1": 1968,
+  "words": 8,
+  "text": "Terrified, he steals the shirt and burns it."
+ },
+ {
+  "i": 11,
+  "t0": 33.19,
+  "t1": 33.93,
+  "f0": 1992,
+  "f1": 2037,
+  "words": 2,
+  "text": "Thursday arrives."
+ },
+ {
+  "i": 12,
+  "t0": 34.33,
+  "t1": 35.07,
+  "f0": 2061,
+  "f1": 2105,
+  "words": 2,
+  "text": "Nothing happens."
+ },
+ {
+  "i": 13,
+  "t0": 35.47,
+  "t1": 38.06,
+  "f0": 2129,
+  "f1": 2285,
+  "words": 7,
+  "text": "He laughs, convinced he changed the future."
+ },
+ {
+  "i": 14,
+  "t0": 38.46,
+  "t1": 41.06,
+  "f0": 2309,
+  "f1": 2464,
+  "words": 7,
+  "text": "Then alarms suddenly erupt inside the museum."
+ },
+ {
+  "i": 15,
+  "t0": 41.46,
+  "t1": 44.42,
+  "f0": 2488,
+  "f1": 2666,
+  "words": 8,
+  "text": "A fire starts where he burned the shirt."
+ },
+ {
+  "i": 16,
+  "t0": 44.82,
+  "t1": 47.04,
+  "f0": 2690,
+  "f1": 2823,
+  "words": 6,
+  "text": "He runs back inside to help."
+ },
+ {
+  "i": 17,
+  "t0": 47.44,
+  "t1": 49.66,
+  "f0": 2847,
+  "f1": 2981,
+  "words": 6,
+  "text": "A collapsing display cuts him badly."
+ },
+ {
+  "i": 18,
+  "t0": 50.06,
+  "t1": 55.62,
+  "f0": 3005,
+  "f1": 3338,
+  "words": 15,
+  "text": "When paramedics remove his shirt, a curator quietly places it inside an empty glass case."
+ },
+ {
+  "i": 19,
+  "t0": 56.02,
+  "t1": 58.24,
+  "f0": 3362,
+  "f1": 3495,
+  "words": 6,
+  "text": "The label automatically changes: EXHIBIT ACQUIRED."
+ }
+]

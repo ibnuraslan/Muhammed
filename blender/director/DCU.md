@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- FIC005_MuseumFuture (Dec 23 2026): no DCU appearances (client rule: narrated story only).
