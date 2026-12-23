@@ -87,12 +87,12 @@ for i, o in enumerate(LAYERS):
 fr = list(range(1571, 1661, 3))
 for k, f in enumerate(fr):
     layer = min(13, max(0, (f - 1575) // 6))
-    sx = 0.016 * math.sin(k * 1.9); sy = 0.016 * math.cos(k * 1.3)
+    sx = 0.013 * math.sin(k * 0.42); sy = 0.012 * math.cos(k * 0.29)      # smooth sweeps (no 3-frame zig-zag smear)
     tube_pose(f, LX + sx, LY + sy, TIPZ + (layer + 1) * LH)
 # hold over the lattice through 11c, then S13a printing again
 tube_pose(1661, LX, LY, TIPZ + 14 * LH)
 for k, f in enumerate(range(1995, 2062, 3)):
-    tube_pose(f, LX + 0.016 * math.sin(k * 1.7), LY + 0.014 * math.cos(k * 1.1), TIPZ + 14.5 * LH)
+    tube_pose(f, LX + 0.012 * math.sin(k * 0.40), LY + 0.011 * math.cos(k * 0.27), TIPZ + 14.5 * LH)
 set_interp(LUER, 'LINEAR'); set_interp(TUBE, 'LINEAR')
 # hard cuts: make every key CONSTANT except inside the continuous moves
 CONT = [(951, 1026), (1381, 1570), (1571, 1660), (1995, 2061)]

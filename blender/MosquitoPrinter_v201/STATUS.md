@@ -91,3 +91,7 @@
 ## 19:08 UTC (T+6:38)
 - EXR preview pass: 264/1095 frames (started 18:06), measured ~4.3 frames/min overall (~50 s/frame per worker, 3 workers on 4 cores)
   → **ETA ≈ 22:20 UTC**. Converted frames f1–211 watched (match the watched old-grade versions, new grade, 3a face in frame).
+
+## 20:08 UTC (T+7:38)
+- EXR preview pass: 503/1095. Fixed during the pass (re-rendered, checked): f215 head motion-blur at the 3a→3b cut (pose now held
+  through the cut), 11a/13a print-head zig-zag smear (smooth raster sweeps). Rate ~4.3 frames/min → **ETA ≈ 22:30 UTC**.
