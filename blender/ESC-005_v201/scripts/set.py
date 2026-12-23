@@ -41,9 +41,9 @@ def text(name, body, size, loc, rot, mat, c, extrude=0.01, align='CENTER'):
     return o
 
 # ------------------------------------------------------------------ materials
-M_FLOOR = pbr('Terrazzo', f'{PH}/marble_01', scale=0.35, tint='#9FE3E0', tint_fac=0.55, rough_mul=0.45, bump=0.25, coord='Object')
+M_FLOOR = pbr('Terrazzo', f'{PH}/marble_01', scale=0.35, tint='#E6CFA8', tint_fac=0.7, rough_mul=0.45, bump=0.25, coord='Object')
 M_FLOOR.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 0.35
-M_PLASTER = pbr('Plaster', f'{PH}/white_plaster_02', scale=0.25, tint='#FFFFFF', tint_fac=0.0, bump=0.15, coord='Object', bright=1.6)
+M_PLASTER = pbr('Plaster', f'{PH}/white_plaster_02', scale=0.25, tint='#1C93A6', tint_fac=0.92, bump=0.15, coord='Object', bright=1.25)
 M_WHITE = mat_basic('PanelWhite', '#EEF3F6', 0.35)
 M_STEEL = mat_basic('Steel', '#C9D1D8', 0.22, metal=1.0)
 M_DARK = mat_basic('DarkGrey', '#2C3440', 0.45)
@@ -395,8 +395,8 @@ for nm in ('JetClimb', 'JetPark'):
                 if p:
                     p.inputs['Roughness'].default_value = 0.3
                     if p.inputs['Base Color'].default_value[0] > 0.5:
-                        p.inputs['Base Color'].default_value = (0.92, 0.94, 0.96, 1); p.inputs['Coat Weight'].default_value = 0.5
-                        p.inputs['Emission Color'].default_value = (1, 1, 1, 1); p.inputs['Emission Strength'].default_value = 0.35
+                        p.inputs['Base Color'].default_value = (1, 1, 1, 1); p.inputs['Coat Weight'].default_value = 0.0; p.inputs['Roughness'].default_value = 0.5
+                        p.inputs['Emission Color'].default_value = (1, 1, 1, 1); p.inputs['Emission Strength'].default_value = 0.8
                     else:
                         p.inputs['Base Color'].default_value = (*srgb('#1A4FA0'), 1)
 bpy.data.objects['JetClimb'].location = (-70, 10, 30)

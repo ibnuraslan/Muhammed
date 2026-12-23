@@ -54,7 +54,7 @@ def draw(W, H, txt, path):
     return x1 - x0 + 2 * sw
 
 END = 4270 / 60.0
-CREDIT = ["3D models CC BY 4.0 (Sketchfab): Mauro3D, Alan Zimmerman, masterjack20,", "CvO, scailman, ioannapnl, Arline Tjandra"]
+CREDIT = ["3D models CC BY 4.0 (Sketchfab): Mauro3D, Alan Zimmerman, masterjack20,", "CvO, scailman, ioannapnl, Arline Tjandra, massive-graphisme"]
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))

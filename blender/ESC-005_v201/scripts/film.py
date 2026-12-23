@@ -331,8 +331,28 @@ sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounc
 sc.cycles.transparent_max_bounces = 12; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 sc.render.use_persistent_data = True
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.15
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -1.0
+# NL-K compositor grade (from C27): S-curve with a black point, slight saturation, soft vignette (corners x0.85)
+ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ng
+Nc = ng.nodes; Lc = ng.links
+rl = Nc.new('CompositorNodeRLayers')
+ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+out_ = Nc.new('NodeGroupOutput')
+cv = Nc.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lc.new(rl.outputs['Image'], cv.inputs['Image'])
+cc = cv.mapping.curves[3]; cc.points[0].location = (0.04, 0.0); cc.points[1].location = (1.0, 1.0)
+cc.points.new(0.25, 0.19); cc.points.new(0.72, 0.78); cv.mapping.update()
+hs = Nc.new('CompositorNodeHueSat'); Lc.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.15
+el = Nc.new('CompositorNodeEllipseMask'); el.inputs['Size'].default_value = (0.95, 0.85)
+bl = Nc.new('CompositorNodeBlur'); Lc.new(el.outputs['Mask'], bl.inputs['Image']); bl.inputs['Size'].default_value = (220, 220)
+vm = Nc.new('ShaderNodeMapRange'); Lc.new(bl.outputs['Image'], vm.inputs['Value']); vm.inputs['To Min'].default_value = 0.85; vm.inputs['To Max'].default_value = 1.0
+vx = Nc.new('ShaderNodeMix'); vx.data_type = 'RGBA'; vx.blend_type = 'MULTIPLY'; vx.inputs['Factor'].default_value = 1.0
+Lc.new(hs.outputs['Image'], vx.inputs[6]); Lc.new(vm.outputs['Result'], vx.inputs[7]); Lc.new(vx.outputs[2], out_.inputs[0])
+sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
 sc.render.image_settings.file_format = 'PNG'
 sc.render.filepath = '//render/ESC005_'
+# decorative emitters (LED strips, ceiling panels, sign/counter text, trails) are not light-sampled: the area lights light the set
+for m in bpy.data.materials:
+    if m.node_tree and any(nd.type == 'EMISSION' for nd in m.node_tree.nodes) and not any(nd.type == 'BSDF_PRINCIPLED' for nd in m.node_tree.nodes):
+        m.cycles.emission_sampling = 'NONE'
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('FILM OK', OUT)

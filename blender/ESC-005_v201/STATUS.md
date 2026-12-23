@@ -45,3 +45,14 @@
 - Captions (64 chunks, fixed style, script-timed) and the SFX library (21 CC0 Freesound clips) are ready.
 - **Full preview render started 21:30**: 540×960, odd frames (30 fps), 8 spp + OIDN, 2 workers × 2 threads.
   Measured ~16 s/frame per process at 4 threads (interiors), ~4 s on the fly-back → ETA ≈ 03:30–04:30 UTC.
+
+## 22:05 UTC (T+2:00)
+- Style gate failed on the blocking frames (S 0.18, vivid 0.07, contrast 0.148; NL-K luma 154, p2 57, SD 39): neutral white
+  walls and a pale floor. Fixed with colour from the set, not global saturation: teal plaster walls, warm sand terrazzo,
+  AgX Medium High Contrast, exposure −1.0, C27's NL-K compositor grade (S-curve with a black point, sat 1.15, vignette).
+  20 test frames across the film: **style_check PASS 5/5** (S 0.40, vivid 0.34, contrast 0.197); NL-K p2 21, p98 207,
+  SD 48.8, colourfulness 66, S 0.43 (luma 137 at −0.85 before the last −0.15 step).
+- Render cost profiled: scene evaluation is <1 s/frame; path tracing dominates. 5 spp + OIDN with decorative emitters
+  unsampled looks the same as 8 spp and is ~35 % faster.
+- **Preview restarted 22:05** (540×960, odd frames, 5 spp, 2 workers × 2 threads, ~19 s/frame/worker) → ETA ≈ 03:40 UTC.
+  Watching pages as they complete; faults go into one batched re-render of the changed ranges.
