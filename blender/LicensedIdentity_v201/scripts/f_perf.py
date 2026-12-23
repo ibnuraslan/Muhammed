@@ -17,7 +17,7 @@ CARD, CARDF = PR.card('Licence', C_PROP, U('licence.png'))
 bpy.data.objects.remove(CARDF); CARDF = PR._screen_plane('Licence_Face', 0.0852, 0.0536, 0.00047, U('atlas_licence.png'), C_PROP, 0.15, 2); CARDF.parent = CARD
 PASS, PASSH, PASSP = PR.passport('Passport', C_PROP, U('passport_cover.png'), U('passport_page.png'))
 SCAN, SCANE = PR.scanner('Scanner', C_PROP)
-WAL = A.place(A.glb('wallet', size=0.11, axis='max'), C_PROP, (0, 0, 0), name='Wallet')
+WAL = A.place(A.glb('wallet', size=0.11, axis='max'), C_PROP, (0, 0, -30), name='Wallet'); WAL.hide_render = True
 # laptop (in-house so the lid can close): base + hinged lid with an atlas screen
 LAP = OB.new('Laptop_ROOT', None); C_PROP.objects.link(LAP)
 lap_alu = mat_basic('LapAlu', '#A9ADB2', rough=0.3, metal=1.0)
@@ -27,12 +27,12 @@ tp = PR._slab('LaptopPad', 0.09, 0.055, 0.0005, mat_basic('Pad', '#8F9398', roug
 LID = OB.new('LaptopHinge', None); C_PROP.objects.link(LID); LID.parent = LAP; LID.location = (0, 0.11, 0.012)
 ld = PR._slab('LaptopLid', 0.32, 0.21, 0.006, lap_alu, C_PROP, 0.004); ld.parent = LID; ld.location = (0, 0, 0.105); ld.rotation_euler = (math.radians(90), 0, 0)
 ld.location = (0, 0.003, 0.105)
-LAPS = PR._screen_plane('Laptop_Screen', 0.295, 0.185, 0.0031, U('atlas_laptop.png'), C_PROP, 2.0, 4); LAPS.parent = ld; LAPS.rotation_euler = (math.radians(180), 0, 0)
+LAPS = PR._screen_plane('Laptop_Screen', 0.295, 0.185, 0.0031, U('atlas_laptop.png'), C_PROP, 2.0, 4); LAPS.parent = ld; LAPS.rotation_euler = (0, 0, 0)
 LID.rotation_euler = (math.radians(-12), 0, 0)
 # put the laptop on the apartment coffee table (screen toward the couch, +Y), hide the set's GLB laptop + screen
 if APT['laptop']: APT['laptop'].hide_render = True
 APT['lscreen'].hide_render = True
-LAP.location = LOC(AO, 0, 0.40, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))
+LAP.location = LOC(AO, 0, 0.62, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))
 # pad + EMP monitor atlases on the office set
 PADS = PR._screen_plane('Pad_Screen', 0.12, 0.2, 0.0, U('atlas_pad.png'), C_PROP, 2.5, 3)
 PADS.location = LOC(OO, OFF['PADX'], OFF['Y0'] + 0.054, 1.25); PADS.rotation_euler = (math.radians(90), 0, 0)
@@ -134,11 +134,11 @@ HOLOS = []
 hb = EYES(LEAD, 1) + V((-0.03, 0, -0.04))
 for k in range(12):
     f0 = FLASHES[3 + k * 2] if 3 + k * 2 < len(FLASHES) else 250 + k
-    a = math.radians(k * 137.5 + 20); r0, r1 = 0.25, 0.62 + 0.1 * (k % 3); z = hb.z + (-0.25 + 0.5 * ((k * 0.37) % 1.0))
+    a = math.radians(k * 137.5 + 20); r0, r1 = 0.42, 0.75 + 0.1 * (k % 3); z = hb.z + (-0.25 + 0.5 * ((k * 0.37) % 1.0))
     o = A.place(HOLO_SRC, C_DEV, hb, (0, 0, 0), name=f'Holo{k}'); o['holo'] = 0.0; o.visible_shadow = False
     yaw_ = math.degrees(a) + 180 + rnd.uniform(-40, 40)
-    for f, r, s, h in ((f0 - 1, 0.0, 0.01, 0.0), (f0, r0, 0.7, 1.0), (f0 + 6, r0 + 0.08, 1.05, 1.0), (f0 + 10, r0 + 0.12, 1.0, 1.0), (316, r1, 1.0, 0.85)):
-        o.location = V((hb.x + r * math.cos(a), hb.y + r * math.sin(a), z if r > 0 else hb.z)); o.scale = (s, s, s)
+    for f, r, s, h in ((f0 - 1, r0, 0.01, 0.0), (f0, r0, 0.7, 1.0), (f0 + 6, r0 + 0.08, 1.05, 1.0), (f0 + 10, r0 + 0.12, 1.0, 1.0), (316, r1, 1.0, 0.85)):
+        o.location = V((hb.x + r * math.cos(a), hb.y + r * math.sin(a), z)); o.scale = (s, s, s)
         o.rotation_euler = (0, rnd.uniform(-0.2, 0.2), math.radians(yaw_ + (f - f0) * 0.15)); o['holo'] = h
         o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f); o.keyframe_insert('rotation_euler', frame=f); o.keyframe_insert('["holo"]', frame=f)
     show_ranges(o, [(f0, 316)])
@@ -152,8 +152,8 @@ ck(41, obj_at(CL, (0.42, -0.10, 0.06)), obj_at(CL, (0, 0, 0.04)), 60, 4)        
 ck(78, obj_at(CL, (0.40, 0.12, 0.08)), obj_at(CL, (0, 0, 0.05)), 60, 4)
 ck(81, rel(E_, (0.95, -0.42, -0.28)), rel(E_, (0, 0, -0.08)), 50, 2.8)
 ck(124, rel(E_, (0.92, 0.30, -0.22)), rel(E_, (0, 0, -0.08)), 52, 2.8)
-ck(126, lambda f: LOC(BO, 0.55, -0.62, 0.52), lambda f: LOC(BO, 0.02, -0.18, 0.66), 40, 4)    # fists on the stool edge
-ck(160, lambda f: LOC(BO, 0.58, -0.50, 0.62), lambda f: LOC(BO, 0.03, -0.16, 0.80), 40, 4)
+ck(126, lambda f: LOC(BO, 0.80, -0.78, 0.48), lambda f: LOC(BO, 0.0, -0.02, 0.66), 32, 4)    # fists on the stool edge + knees
+ck(160, lambda f: LOC(BO, 0.82, -0.62, 0.58), lambda f: LOC(BO, 0.0, -0.02, 0.78), 32, 4)
 ck(170, lambda f: LOC(BO, 0.60, -0.45, 0.80), rel(E_, (0, 0, -0.1)), 40, 4)
 ck(171, lambda f: LOC(BO, 0.55, 0.05, 2.45), lambda f: LOC(BO, 0.0, 0.0, 1.0), 22, 6)            # top-down rise, halo of copies
 ck(214, lambda f: LOC(BO, 0.25, 0.10, 3.25), lambda f: LOC(BO, 0.0, 0.0, 1.0), 20, 6)
@@ -224,8 +224,8 @@ PR.set_atlas(PH_LS, 1, 0, 9); PR.set_atlas(PH_LS, 572, 1, 9)
 # camera S2
 EL = eyes_of(LEAD); EE = eyes_of(EMP)
 EMS = OFF['emp_screen']
-ck(317, obj_at(EMS, (0, -0.33, 0.0)), obj_at(EMS, (0, 0, 0)), 45, 8)        # out of EMP's monitor (match of the booth monitor)
-ck(340, obj_at(EMS, (0.0, -0.62, 0.05)), obj_at(EMS, (0, 0, -0.02)), 40, 8)
+ck(317, lambda f: OL(0.35, 0.335 + 0.30, DZ + 0.33), lambda f: OL(0.35, 0.335, DZ + 0.33), 45, 8)        # out of EMP's monitor (match of the booth monitor)
+ck(340, lambda f: OL(0.40, 0.335 + 0.62, DZ + 0.40), lambda f: OL(0.35, 0.335, DZ + 0.31), 40, 8)
 ck(345, lambda f: LOC(OO, 0.42, 1.45, 1.42), rel(EL, (0, 0, -0.05)), 50, 2.8)                 # over EMP's soft shoulder onto LEAD
 ck(358, lambda f: LOC(OO, 0.30, 1.40, 1.40), rel(EL, (0, 0, -0.05)), 52, 2.8)
 ck(361, lambda f: LOC(OO, 0.55, -0.35, 1.05), lambda f: TAB_DESK + V((0, 0, 0.01)), 40, 5.6)    # EMP's hand turns the tablet
@@ -294,7 +294,7 @@ cafe_lead_rest(1025); cafe_lead_rest(1112)
 # hand to mouth laugh (left), f1120-1155, palm 7 cm in front of the mouth
 def _d_s5():
     for f in (1122, 1150):
-        LEAD.hand('L', f, EYES(LEAD, f) + LEAD.WD(f, (0.09, 0.0, -0.10)), LEAD.WD(f, (0, -0.3, 1)), LEAD.WD(f, (-1, 0, 0)), 1.0, 'out'); LEAD.grip(f, 'L', 'relaxed')
+        LEAD.hand('L', f, EYES(LEAD, f) + LEAD.WD(f, (0.13, 0.01, -0.17)), LEAD.WD(f, (0, -0.3, 1)), LEAD.WD(f, (-1, 0, 0)), 1.0, 'out'); LEAD.grip(f, 'L', 'relaxed')
 DEFER.append(_d_s5)
 cafe_lead_rest(1162)
 for f in (1176, 1200):     # point at the friend's phone
@@ -302,7 +302,7 @@ for f in (1176, 1200):     # point at the friend's phone
 cafe_lead_rest(1212)
 # FRIEND holds his phone up toward LEAD (screen to LEAD / camera)
 def friend_phone(f, lift=0.0):
-    EMP.handL('R', f, (0.30, -0.10, TZ - 0.12 + 0.22 + lift), (0.05, 0.25, 1), (-1, 0, 0.15), 1.0, 'low'); EMP.grip(f, 'R', 'flat')
+    EMP.handL('R', f, (0.28, -0.10, TZ - 0.12 + 0.22 + lift), (0.05, 0.25, 1), (1, 0, 0.15), 1.0, 'low'); EMP.grip(f, 'R', 'phone')
     EMP.handL('L', f, (0.36, 0.20, TZ - 0.12 + 0.01), (1, -0.1, -0.2), (0, 0, -1), 1.0, 'out'); EMP.grip(f, 'L', 'relaxed')
 friend_phone(1025); friend_phone(1100, 0.03); friend_phone(1160); friend_phone(1250)
 head_drift(EMP, 1025, 1250, (0, 6, 0, 0), (3, 6, 3), 22, 5, lean=4); fseq(EMP, 1025, 1250, 'happy', 22)
@@ -312,7 +312,7 @@ fseq(LEAD, 1025, 1250, 'happy', 16); LEAD.fb(1092, 'eyeswide', 5); LEAD.fb(1124,
 LEAD.stance(1251, SO.x + 24.0, SO.y + 5.0, 0.12, 0); LEAD.legs(1251, 'stand')
 def look_phone(act, f, side='R'):
     sg = -1 if side == 'R' else 1
-    act.handL(side, f, (0.30, sg * 0.05, 1.22), (0.25, -sg * 0.3, 1), (-0.6, 0, 0.75), 1.0, 'low'); act.grip(f, side, 'flat')
+    act.handL(side, f, (0.30, sg * 0.05, 1.22), (0.25, -sg * 0.3, 1), (-0.6, 0, 0.75), 1.0, 'low'); act.grip(f, side, 'phone')
 look_phone(LEAD, 1251); look_phone(LEAD, 1292)
 LEAD.handL('L', 1251, (0.06, 0.24, 0.84), (0.2, 0.05, -1), (0, -1, 0), 1.0, 'back'); LEAD.grip(1251, 'L', 'relaxed')
 for f, z in ((1300, 1.55), (1312, 1.80), (1324, 1.62), (1336, 1.40)):
@@ -339,7 +339,7 @@ for f in range(1430, 1481, 6):
 EMP.stance(1481, SO.x + 30.65, SO.y + SY, 0.12, 180); EMP.legs(1481, 'stand')
 for f in (1430, 1481): arms_down(EMP, f)
 for f in (1492, 1580):    # phone held up toward LEAD (screen toward LEAD)
-    EMP.handL('R', f, (0.36, -0.06, 1.45), (0.0, 0.2, 1), (-1, 0, 0), 1.0, 'low'); EMP.grip(f, 'R', 'flat')
+    EMP.handL('R', f, (0.36, -0.06, 1.25), (0.0, 0.2, 1), (1, 0, 0), 1.0, 'low'); EMP.grip(f, 'R', 'phone')
 for f in (1592, 1625):    # left finger jab toward LEAD, stops 40 cm short
     EMP.handL('L', f, (0.48, 0.10, 1.38), (1, -0.1, 0.05), (0, -0.2, -1), 1.0, 'out'); EMP.grip(f, 'L', 'point')
 arms_down(EMP, 1430)
@@ -347,6 +347,11 @@ head_drift(EMP, 1482, 1630, (0, 2, 0, 0), (3, 6, 3), 16, 9, lean=4); fseq(EMP, 1
 LEAD.body(1391, 2, 4, 0, 0); LEAD.body(1440, 2, 2, 6, 0); LEAD.body(1484, 0, 0, 0, 0); LEAD.body(1540, 0, -4, -4, 2); LEAD.body(1600, -4, 2, 0, -3); LEAD.body(1630, -6, 4, 0, 0)
 fseq(LEAD, 1391, 1530, 'happy', 18); LEAD.fb(1531, 'grin', 4); LEAD.fb(1545, 'frown_s', 6); LEAD.fb(1562, 'surprise_peak', 6); fseq(LEAD, 1580, 1630, 'confused', 14)
 LEAD.fb(1598, 'flinch', 4); blinks_every(LEAD, 1391, 1630)
+for nm, loc, tgt, e, col in (('ArcadeFaceLight', LOC(SO, 10.2, 5.4, 2.3), LOC(SO, 10.25, 6.62, 1.6), 90, '#FFE9D6'),
+                              ('ThiefFill', LOC(SO, 30.0, 3.4, 2.0), LOC(SO, 30.0, 5.3, 1.5), 160, '#FFEBD8'),
+                              ('RallyFill', LOC(RO, 1.5, 7.0, 2.6), LOC(RO, 1.4, 3.0, 1.4), 650, '#FFF3E6')):
+    l_ = OB.new(nm, bpy.data.lights.new(nm, 'AREA')); C_ST.objects.link(l_) if 'Rally' not in nm else C_RALLY.objects.link(l_)
+    l_.location = loc; l_.data.size = 1.5; l_.data.energy = e; l_.data.color = srgb(col); l_.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
 # moving car (S3 pass) and the morning sun sweep (S6c-S7a)
 MV = ST['mover']
 if MV:
@@ -361,7 +366,7 @@ for f, el, az, e in ((1, 50, 150, 4.0), (1340, 50, 150, 4.0), (1395, 14, 100, 3.
 # S8 · f1631–1815 SEARCH   S9 · 1816–2154 BANK CCTV -> RALLY VIDEO   S10 · 2155–2502 WANTED  (apartment + clip sets)
 # =====================================================================================================================
 LAPC = LAP.matrix_world.translation.copy()           # laptop base centre on the coffee table
-LEAD.stance(1631, AO.x + 0.0, AO.y + 1.22, 0.0, -90); LEAD.legs(1631, 'sit')
+LEAD.stance(1631, AO.x + 0.0, AO.y + 1.16, 0.0, -90); LEAD.legs(1631, 'sit')
 KEYZ = LAPC.z + 0.016
 def typing(f0, f1, step=5):
     k = 0
@@ -389,7 +394,7 @@ LEAD.hand('R', 2250, LAPC + V((0.0, 0.07, 0.045)), V((0.0, -0.6, -0.8)), V((0, -
 lap_rest(2262)
 def _d_s10():
     for f in (2350, 2392):     # hand over mouth (left), 6 cm in front of the lips
-        LEAD.hand('L', f, EYES(LEAD, f) + LEAD.WD(f, (0.08, -0.01, -0.10)), LEAD.WD(f, (0, -0.35, 1)), LEAD.WD(f, (-1, 0, 0)), 1.0, 'out'); LEAD.grip(f, 'L', 'relaxed')
+        LEAD.hand('L', f, EYES(LEAD, f) + LEAD.WD(f, (0.13, -0.01, -0.17)), LEAD.WD(f, (0, -0.35, 1)), LEAD.WD(f, (-1, 0, 0)), 1.0, 'out'); LEAD.grip(f, 'L', 'relaxed')
 DEFER.append(_d_s10)
 lap_rest(2405)
 for f in (2470, 2484):     # both hands to the lid
@@ -447,18 +452,18 @@ SIGN.keyframe_insert('location', frame=2064); SIGN.keyframe_insert('rotation_eul
 # camera S8-S10
 EA = eyes_of(LEAD)
 PANE = APT['pane']
-ck(1631, lambda f: LOC(AO, 0.25, -6.0, 1.75), lambda f: LOC(AO, 0.0, 0.8, 0.95), 35, 8)        # dusk window, warm practicals
-ck(1660, lambda f: LOC(AO, 0.05, -3.0, 1.55), lambda f: LOC(AO, 0.0, 0.8, 0.95), 35, 8)
-ck(1675, lambda f: LOC(AO, 0.0, -1.6, 1.35), lambda f: LOC(AO, 0.0, 0.9, 0.85), 32, 8)        # through the pane
+ck(1631, lambda f: LOC(AO, 0.50, -6.0, 1.75), lambda f: LOC(AO, 0.2, 0.8, 0.95), 35, 8)        # dusk window, warm practicals
+ck(1660, lambda f: LOC(AO, 0.50, -3.0, 1.55), lambda f: LOC(AO, 0.2, 0.8, 0.95), 35, 8)
+ck(1675, lambda f: LOC(AO, 0.45, -1.6, 1.35), lambda f: LOC(AO, 0.1, 0.9, 0.85), 32, 8)        # through the pane
 key_hide(PANE, 1665, True); key_hide(PANE, 2502, False)
-ck(1676, lambda f: LAPC + V((0.30, 0.18, 0.22)), lambda f: LAPC + V((0, 0.02, 0.03)), 45, 8)   # hands typing
-ck(1720, lambda f: LAPC + V((0.24, 0.26, 0.20)), lambda f: LAPC + V((0, 0.02, 0.03)), 45, 8)
+ck(1676, lambda f: LAPC + V((0.40, -0.12, 0.26)), lambda f: LAPC + V((0, 0.03, 0.03)), 40, 8)   # hands typing
+ck(1720, lambda f: LAPC + V((0.34, -0.16, 0.24)), lambda f: LAPC + V((0, 0.03, 0.03)), 40, 8)
 ck(1721, rel(EA, (-0.05, -0.72, -0.10)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # face, cool screen fill
 ck(1765, rel(EA, (0.12, -0.55, -0.08)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 LSC = lambda f: (sc.frame_set(f), LAPS.matrix_world.translation.copy())[1]
 LSN = lambda f: (sc.frame_set(f), (LAPS.matrix_world.to_3x3() @ V((0, 0, 1))).normalized())[1]
-ck(1766, lambda f: LSC(f) + LSN(f) * 0.42 + V((0, 0, 0.02)), LSC, 45, 8)                       # results grid
-ck(1800, lambda f: LSC(f) + LSN(f) * 0.25, lambda f: LSC(f) + V((-0.04, 0, 0.02)), 50, 8)
+ck(1766, lambda f: LSC(f) + LSN(f) * 0.40 + V((0, 0, 0.10)), LSC, 45, 8)                       # results grid (above his hands)
+ck(1800, lambda f: LSC(f) + LSN(f) * 0.24 + V((0, 0, 0.06)), lambda f: LSC(f) + V((-0.04, 0, 0.02)), 50, 8)
 ck(1815, lambda f: LSC(f) + LSN(f) * 0.12 + V((-0.04, 0, 0.02)), lambda f: LSC(f) + V((-0.045, 0, 0.025)), 55, 8)
 CM = BANK['cctv_mark']
 ck(1816, lambda f, c=CM: c, lambda f: LOC(KO, -0.1, 2.3, 1.2), 14, 11)                         # CCTV fisheye corner (PTZ zoom)
@@ -485,8 +490,10 @@ ck(2346, rel(EA, (0.40, -0.45, -0.08)), rel(EA, (0, 0, -0.05)), 50, 2.8)        
 ck(2395, rel(EA, (-0.10, -0.62, -0.06)), rel(EA, (0, 0, -0.05)), 55, 2.8)
 ck(2396, lambda f: LSC(f) + LSN(f) * 0.32, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # tape + WANTED
 ck(2465, lambda f: LSC(f) + LSN(f) * 0.22, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 48, 8)
-ck(2466, rel(EA, (0.04, -0.44, -0.05)), rel(EA, (0, 0, -0.02)), 65, 2.8)                       # eyes wide -> slam (lid wipes the lens)
-ck(2484, rel(EA, (0.02, -0.40, -0.05)), rel(EA, (0, 0, -0.02)), 68, 2.8)
+ck(2466, rel(EA, (0.30, -0.40, -0.02)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # eyes wide -> slam (lid wipes the lens)
+ck(2476, rel(EA, (0.28, -0.38, -0.02)), rel(EA, (0, 0, -0.02)), 62, 2.8)
+ck(2478, lambda f: LAPC + V((0.55, 0.20, 0.30)), lambda f: LAPC + V((0, 0.0, 0.14)), 35, 5.6)
+ck(2484, lambda f: LAPC + V((0.50, 0.18, 0.28)), lambda f: LAPC + V((0, 0.0, 0.12)), 35, 5.6)
 ck(2486, lambda f: LAPC + V((0.0, 0.32, 0.20)), lambda f: LAPC + V((0, 0.10, 0.12)), 30, 5.6)
 ck(2502, lambda f: LAPC + V((0.0, 0.28, 0.16)), lambda f: LAPC + V((0, 0.05, 0.05)), 30, 5.6)
 # =====================================================================================================================
@@ -632,7 +639,7 @@ def held(act, side, f, lc, face_dir, up_dir, grip='flat'):
     act.hand(side, f, pc, fing, pn, 1.0, 'low'); act.grip(f, side, grip); return pc, pn, fing.normalized()
 LEAD.handL('L', 4141, (0.08, 0.25, 0.86), (0.2, 0.05, -1), (0, -1, 0), 1.0, 'back'); LEAD.grip(4141, 'L', 'relaxed')
 LEAD.handL('R', 4170, (0.10, -0.24, 0.90), (0.2, -0.05, -1), (0, 1, 0), 1.0, 'back'); LEAD.grip(4170, 'R', 'relaxed')
-DEFER.append(lambda: [held(LEAD, 'R', f, (0.30, -0.05, 1.38), None, (0, 0, 1)) for f in (4186, 4230, 4300, 4325)])
+DEFER.append(lambda: [held(LEAD, 'R', f, (0.30, -0.05, 1.38), None, (0, 0, 1), 'phone') for f in (4186, 4230, 4300, 4325)])
 LEAD.handL('R', 4345, (0.10, -0.24, 0.90), (0.2, -0.05, -1), (0, 1, 0), 1.0, 'back'); LEAD.grip(4345, 'R', 'relaxed')
 DEFER.append(lambda: [held(LEAD, 'R', f, (0.28, -0.04, 1.36), None, (0, 0.4, 1), 'pinch') for f in (4362, 4400, 4470)])
 LEAD.handL('R', 4488, (0.10, -0.24, 0.90), (0.2, -0.05, -1), (0, 1, 0), 1.0, 'back'); LEAD.grip(4488, 'R', 'relaxed')
@@ -648,7 +655,7 @@ def attach_follow(o, act, side, f0, f1, place_fn):
     sc.frame_set(f0); vl.update(); place_fn(o, f0)
     o.keyframe_insert('location', frame=f0 - 1); o.keyframe_insert('rotation_euler', frame=f0 - 1)
     follow(o, act.rig, ('Right' if side == 'R' else 'Left') + 'Hand', f0, f1, step=1)
-def place_screenwise(o, f, act=LEAD, side='R', back=0.016, along=0.03):
+def place_screenwise(o, f, act=LEAD, side='R', back=0.03, along=0.03):
     Mh = act.rig.matrix_world @ act.rig.pose.bones[P_ + ('RightHand' if side == 'R' else 'LeftHand')].matrix
     pc = Mh @ V((0, 0.07, 0)); eye = EYES(act, f); pn = (eye - pc).normalized()
     fing = (Mh.to_3x3() @ V((0, 1, 0))).normalized(); fing = (fing - fing.dot(pn) * pn).normalized()
@@ -657,6 +664,15 @@ def place_screenwise(o, f, act=LEAD, side='R', back=0.016, along=0.03):
 PH_L.animation_data_clear()
 PH_L.location = LOC(OO, -0.42, -0.18, DZ + 0.0041); PH_L.rotation_euler = (0, 0, math.radians(-8))
 for ff in (316, 703): PH_L.keyframe_insert('location', frame=ff); PH_L.keyframe_insert('rotation_euler', frame=ff)
+def place_toward(o, f, act, side, tgt_act, back=0.03, along=0.03):
+    Mh = act.rig.matrix_world @ act.rig.pose.bones[P_ + ('RightHand' if side == 'R' else 'LeftHand')].matrix
+    pc = Mh @ V((0, 0.07, 0)); pn = (EYES(tgt_act, f) - pc).normalized()
+    fing = (Mh.to_3x3() @ V((0, 1, 0))).normalized(); fing = (fing - fing.dot(pn) * pn).normalized()
+    X = fing.cross(pn); o.matrix_world = Matrix.Translation(pc + pn * back + fing * along) @ Matrix((X, fing, pn)).transposed().to_4x4()
+DEFER_LATE.append(lambda: attach_follow(PH_F, EMP, 'R', 1025, 1250, lambda o, f: place_toward(o, f, EMP, 'R', LEAD)))
+DEFER_LATE.append(lambda: attach_follow(PH_S, EMP, 'R', 1486, 1600, lambda o, f: place_toward(o, f, EMP, 'R', LEAD)))
+show_ranges(PH_F, [(1025, 1250)]); [show_ranges(c, [(1025, 1250)]) for c in PH_F.children]
+show_ranges(PH_S, [(1486, 1600)]); [show_ranges(c, [(1486, 1600)]) for c in PH_S.children]
 DEFER_LATE.append(lambda: attach_follow(PH_L, LEAD, 'R', 1240, 1345, place_screenwise))
 DEFER_LATE.append(lambda: attach_follow(PH_L, LEAD, 'R', 4186, 4330, place_screenwise))
 show_ranges(PH_L, [(317, 703), (1240, 1345), (4186, 4330)]); [show_ranges(c, [(317, 703), (1240, 1345), (4186, 4330)]) for c in PH_L.children]
@@ -806,7 +822,7 @@ for k, f in enumerate(range(4640, 4704, 6)): PR.set_atlas(ELI, f, k, 13)
 PR.set_atlas(ELI, 4704, 12, 13)
 EMS.hide_render = True
 EMS2 = PR._screen_plane('EmpMonitorAtlas', 0.54, 0.31, 0.0, U('atlas_emp.png'), C_PROP, 2.5, 2)
-EMS2.location = EMS.location.copy(); EMS2.rotation_euler = (math.radians(90), 0, 0)
+EMS2.location = OL(0.35, 0.335, DZ + 0.33); EMS2.rotation_euler = (math.radians(90), 0, math.radians(180))
 PR.set_atlas(EMS2, 1, 0, 2); PR.set_atlas(EMS2, 5094, 1, 2)
 EMS = EMS2
 # =====================================================================================================================
@@ -819,8 +835,8 @@ ck(746, lambda f: LOC(SO, 2.2, 3.3, 1.5), lambda f: LEAD.W(f, 0, 0, 1.25), 30, 4
 ck(772, lambda f: LOC(SO, 2.0, 3.2, 0.95), lambda f: LEAD.W(f, 0, 0, 1.35), 30, 4)
 ck(773, rel(eyes_of(LEAD), (0.72, -0.28, -0.28)), rel(eyes_of(LEAD), (0, 0, 0.0)), 55, 2.8)
 ck(815, rel(eyes_of(LEAD), (0.60, -0.12, -0.32)), rel(eyes_of(LEAD), (0, 0, 0.03)), 58, 2.8)
-ck(816, lambda f: LOC(SO, -1.7, 3.5, 0.35), lambda f: LOC(SO, 1.6, 6.4, 6.0), 18, 5.6)
-ck(872, lambda f: LOC(SO, -1.5, 3.7, 0.45), lambda f: LOC(SO, 1.9, 6.4, 6.6), 18, 5.6)
+ck(816, lambda f: LOC(SO, -1.9, 3.4, 0.35), lambda f: LOC(SO, 2.6, 6.2, 10.5), 15, 5.6)
+ck(872, lambda f: LOC(SO, -1.7, 3.6, 0.45), lambda f: LOC(SO, 2.8, 6.2, 11.0), 15, 5.6)
 ck(885, lambda f: LOC(SO, -1.3, 3.7, 0.6), lambda f: LOC(SO, 7.0, 7.0, 3.0), 20, 5.6)
 ck(886, lambda f: LOC(SO, 9.55, 6.85, 1.62), lambda f: LOC(SO, 10.0, 8.1, 1.62), 40, 5.6)
 ck(930, lambda f: LOC(SO, 9.65, 6.95, 1.64), lambda f: LOC(SO, 10.0, 8.1, 1.62), 44, 5.6)
@@ -828,16 +844,16 @@ ck(931, lambda f: LOC(SO, 10.12, 7.6, 1.60), rel(eyes_of(LEAD), (0, 0, -0.02)), 
 ck(975, lambda f: LOC(SO, 10.05, 7.5, 1.62), rel(eyes_of(LEAD), (0, 0, -0.02)), 55, 2.8)
 ck(976, lambda f: LOC(SO, 9.45, 6.75, 1.45), lambda f: LOC(SO, 10.05, 7.2, 1.42), 45, 4)
 ck(1024, lambda f: LOC(SO, 9.05, 6.8, 1.45), lambda f: LOC(SO, 9.9, 7.2, 1.40), 40, 4)
-ck(1025, lambda f: LEAD.W(f, 0.25, 0.05, 1.18), hand_of(EMP, 'R', (0, 0, 0.04)), 40, 4)        # friend's phone toward the lens
-ck(1070, lambda f: LEAD.W(f, 0.33, 0.02, 1.16), hand_of(EMP, 'R', (0, 0, 0.04)), 42, 4)
+ck(1025, lambda f: LEAD.W(f, 0.42, 0.06, 1.02), obj_at(PH_F), 50, 2.8)        # friend's phone toward the lens (his face above frame)
+ck(1070, lambda f: LEAD.W(f, 0.50, 0.03, 1.02), obj_at(PH_F), 52, 2.8)
 ck(1071, obj_at(PH_F, (0.0, 0.0, 0.24)), obj_at(PH_F), 45, 8)                                    # phone macro, assistant head
 ck(1115, obj_at(PH_F, (0.01, 0.0, 0.19)), obj_at(PH_F), 48, 8)
 ck(1116, rel(eyes_of(LEAD), (0.12, 0.70, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.04)), 55, 2.8)
 ck(1160, rel(eyes_of(LEAD), (0.06, 0.52, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.04)), 58, 2.8)
 ck(1161, lambda f: EMP.W(f, -0.55, 0.30, 1.35), rel(eyes_of(LEAD), (0, 0, -0.06)), 40, 2.8)
 ck(1205, lambda f: EMP.W(f, -0.50, 0.20, 1.32), rel(eyes_of(LEAD), (0, 0, -0.06)), 42, 2.8)
-ck(1206, lambda f: LEAD.W(f, 0.75, -0.55, 0.95), hand_of(LEAD, 'R'), 40, 4)
-ck(1250, lambda f: LEAD.W(f, 0.70, -0.50, 1.05), hand_of(LEAD, 'R'), 40, 4)
+ck(1206, rel(eyes_of(LEAD), (0.55, 0.30, -0.12)), rel(eyes_of(LEAD), (0, 0, -0.10)), 45, 2.8)
+ck(1250, rel(eyes_of(LEAD), (0.50, 0.25, -0.10)), rel(eyes_of(LEAD), (0, 0, -0.12)), 48, 2.8)
 ck(1251, rel(eyes_of(LEAD), (-0.16, -0.14, 0.07)), obj_at(PH_L), 45, 5.6)                      # OTS phone counter
 ck(1295, rel(eyes_of(LEAD), (-0.12, -0.12, 0.05)), obj_at(PH_L), 48, 5.6)
 ck(1296, rel(eyes_of(LEAD), (0.78, 0.22, -0.32)), rel(eyes_of(LEAD), (0, 0, 0.05)), 35, 2.8)
@@ -849,12 +865,12 @@ ck(1391, lambda f: LEAD.W(f, 1.2, -1.7, 1.25), lambda f: LEAD.W(f, 0, 0, 1.25), 
 ck(1435, lambda f: LEAD.W(f, 1.1, -1.6, 1.30), lambda f: LEAD.W(f, 0, 0, 1.3), 32, 4)
 ck(1436, lambda f: EMP.W(f, -0.65, 0.22, 1.65), rel(eyes_of(LEAD), (0, 0, -0.05)), 40, 2.8)        # over the street man's soft shoulder
 ck(1485, lambda f: EMP.W(f, -0.55, 0.18, 1.62), rel(eyes_of(LEAD), (0, 0, -0.05)), 45, 2.8)
-ck(1486, lambda f: LEAD.W(f, 0.42, 0.14, 1.52), hand_of(EMP, 'R', (0, 0, 0.05)), 40, 5.6)          # his phone held up (red ring)
-ck(1530, lambda f: LEAD.W(f, 0.50, 0.10, 1.50), hand_of(EMP, 'R', (0, 0, 0.05)), 44, 5.6)
+ck(1486, lambda f: LEAD.W(f, 0.55, 0.10, 1.30), obj_at(PH_S), 55, 2.8)          # his phone held up (red ring), his face above frame
+ck(1530, lambda f: LEAD.W(f, 0.62, 0.06, 1.30), obj_at(PH_S), 58, 2.8)
 ck(1531, rel(eyes_of(LEAD), (0.68, -0.18, -0.08)), rel(eyes_of(LEAD), (0, 0, -0.02)), 55, 2.8)
 ck(1580, rel(eyes_of(LEAD), (0.55, -0.12, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.02)), 58, 2.8)
-ck(1581, lambda f: LOC(SO, 30.0, 3.7, 1.40), lambda f: LOC(SO, 30.0, 5.3, 1.45), 26, 4)
-ck(1615, lambda f: LOC(SO, 29.9, 3.9, 1.6), lambda f: LOC(SO, 29.9, 5.4, 1.6), 26, 4)
+ck(1581, lambda f: LOC(SO, 29.0, 3.55, 1.45), lambda f: LOC(SO, 30.0, 5.25, 1.45), 24, 4)
+ck(1615, lambda f: LOC(SO, 29.1, 3.65, 1.6), lambda f: LOC(SO, 29.9, 5.3, 1.6), 24, 4)
 ck(1630, lambda f: LOC(SO, 29.8, 4.2, 2.6), lambda f: LOC(SO, 29.8, 6.0, 4.6), 24, 5.6)
 # ---- S11
 ck(2503, lambda f: OL(-5.5, -0.05, 1.35), lambda f: OL(-7.05, -0.25, 1.30), 32, 4)

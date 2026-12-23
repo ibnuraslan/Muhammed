@@ -36,16 +36,30 @@ def build(O, ui):
         while x < x1:
             src = fac[k % len(fac)] if fac else None
             if src:
-                w = max(src.dimensions.x, src.dimensions.y)
-                rz = 180 if side > 0 else 0
-                o = A.place(src, C, L(x + w / 2, side * 7.6, 0), (0, 0, rz + (90 if src.dimensions.y > src.dimensions.x else 0)), name=f'Facade{side}_{k}')
+                rz = (180 if side > 0 else 0) + (90 if src.dimensions.y > src.dimensions.x else 0)
+                o = A.place(src, C, L(0, 0, 0), (0, 0, rz), name=f'Facade{side}_{k}')
+                bpy.context.view_layer.update()
+                pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+                mnx = min(p.x for p in pts); mxx = max(p.x for p in pts); w = mxx - mnx
+                mny = min(p.y for p in pts); mxy = max(p.y for p in pts)
+                o.location.x += (O.x + x) - mnx
+                o.location.y += ((O.y + 7.6) - mny) if side > 0 else ((O.y - 7.6) - mxy)
                 x += w + 0.05
             else:
                 x += 10
             k += 1
-        # solid backing (in case a scan facade is open) + roof parapet line
-        box(f'Backing{side}', L((x0 + x1) / 2, side * 9.5, 9), (x1 - x0 + 10, 3.5, 18), brick if False else wall, C, 0)
-    facade_row(1, -40, 60); facade_row(-1, -40, 60)
+        box(f'Backing{side}_{x0}', L((x0 + x) / 2, side * 14.0, 9), (x - x0 + 2, 3.5, 18), wall, C, 0)
+    facade_row(1, -40, 6.0); facade_row(1, 14.0, 60); facade_row(-1, -40, 60)
+    # in-house brick building around the arcade (x 6..14): front wall with the shop opening x 8..12, z 0..3.4
+    bw = brick_m = wall
+    box('ArcadeBldgL', L(7.0, 7.7, 7.0), (2.0, 0.3, 14.0), bw, C, 0); box('ArcadeBldgR', L(13.0, 7.7, 7.0), (2.0, 0.3, 14.0), bw, C, 0)
+    box('ArcadeBldgTop', L(10.0, 7.7, 8.7), (4.0, 0.3, 10.6), bw, C, 0)
+    for k_, zz in enumerate((5.2, 8.4, 11.6)):
+        for xx in (8.2, 10.0, 11.8):
+            box(f'ArcadeBldgWin{k_}{xx}', L(xx, 7.54, zz), (1.0, 0.04, 1.5), glass_mat('UpperWin', '#9FB6C2', 0.05), C, 0)
+            box(f'ArcadeBldgSill{k_}{xx}', L(xx, 7.5, zz - 0.8), (1.15, 0.12, 0.08), mat_basic('Sill', '#CFC8BC', rough=0.6), C, 0.005)
+    box('ArcadeSideL', L(8.0, 9.2, 1.7), (0.15, 3.2, 3.4), mat_basic('ArcadeWallS', '#1B1030', rough=0.7), C, 0)
+    box('ArcadeSideR', L(12.0, 9.2, 1.7), (0.15, 3.2, 3.4), mat_basic('ArcadeWallS2', '#1B1030', rough=0.7), C, 0)
     # ---------------- storefronts at ground level (north side), x = -8, 0, 10 (arcade), 18 (cafe)
     sf = []
     for nm in ('storefront', 'storefront_haight'):

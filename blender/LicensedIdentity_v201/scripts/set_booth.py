@@ -98,7 +98,10 @@ def logo_decal(name, img_path, w, h, coll_):
     ob = bpy.data.objects.new(name, me); coll_.objects.link(ob)
     m = bpy.data.materials.new(name + '_m'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; P = N['Principled BSDF']
     t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img_path, check_existing=True)
-    L.new(t.outputs['Color'], P.inputs['Base Color']); L.new(t.outputs['Alpha'], P.inputs['Alpha']); P.inputs['Roughness'].default_value = 0.35
+    L.new(t.outputs['Color'], P.inputs['Base Color']); P.inputs['Roughness'].default_value = 0.35
+    gm = N.new('ShaderNodeNewGeometry'); inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+    L.new(gm.outputs['Backfacing'], inv.inputs[1]); mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
+    L.new(t.outputs['Alpha'], mul.inputs[0]); L.new(inv.outputs[0], mul.inputs[1]); L.new(mul.outputs[0], P.inputs['Alpha'])
     m.blend_method = 'HASHED' if hasattr(m, 'blend_method') else None
     me.materials.append(m); return ob
 

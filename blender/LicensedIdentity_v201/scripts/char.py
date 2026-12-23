@@ -70,7 +70,8 @@ def grip(rig, f, side, preset):
          'cup': (30, 30, 20, 25, (20, 10, 10)),            # cupping a fruit
          'flat': (4, 4, 2, 2, (5, 0, 0)),                  # open palm (present / on trunk)
          'thumbpress': (55, 60, 40, 60, (5, 0, 0)),
-         'point': (0, 0, 0, 75, (20, 20, 10))}[preset]
+         'point': (0, 0, 0, 75, (20, 20, 10)),
+         'phone': (2, 3, 2, 2, (-25, -10, 0))}[preset]
     base, mid, tip, others, th = c
     for k, fn in enumerate(FINGERS):
         a = (base, mid, tip)

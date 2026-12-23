@@ -119,7 +119,7 @@ def hud(name, img, f0, f1):
         p.location = (0, 0, -0.1); p.rotation_euler = (math.radians(-90), 0, 0); p.scale = (w, 1, h)
         p.keyframe_insert('location', frame=f); p.keyframe_insert('rotation_euler', frame=f); p.keyframe_insert('scale', frame=f)
     return p
-hud('HUD_CCTV', 'hud_cctv.png', 1816, 1955); hud('HUD_Phone', 'hud_phone.png', 1956, 2090)
+HUDS = [('hud_cctv.png', 1816, 1955), ('hud_phone.png', 1956, 2090)]   # composited (a 3D plane at the lens is lost in DOF)
 # handheld shake on the rally phone video (camera rotation noise added on top of the keys)
 for f in range(1956, 2091):
     sc.frame_set(f); e = CAM.rotation_euler.copy()
@@ -179,7 +179,27 @@ el = N.new('CompositorNodeEllipseMask'); el.inputs['Size'].default_value = (0.95
 bl = N.new('CompositorNodeBlur'); Lk.new(el.outputs['Mask'], bl.inputs['Image']); bl.inputs['Size'].default_value = (220, 220)
 vm = N.new('ShaderNodeMapRange'); Lk.new(bl.outputs['Image'], vm.inputs['Value']); vm.inputs['To Min'].default_value = 0.85; vm.inputs['To Max'].default_value = 1.0
 vx = N.new('ShaderNodeMix'); vx.data_type = 'RGBA'; vx.blend_type = 'MULTIPLY'; vx.inputs['Factor'].default_value = 1.0
-Lk.new(hs.outputs['Image'], vx.inputs[6]); Lk.new(vm.outputs['Result'], vx.inputs[7]); Lk.new(vx.outputs[2], out_.inputs[0])
+Lk.new(hs.outputs['Image'], vx.inputs[6]); Lk.new(vm.outputs['Result'], vx.inputs[7])
+cur = vx.outputs[2]
+for img, f0, f1 in HUDS:
+    im_ = N.new('CompositorNodeImage'); im_.image = bpy.data.images.load(U(img), check_existing=True)
+    scl = N.new('CompositorNodeScale'); Lk.new(im_.outputs['Image'], scl.inputs['Image'])
+    try: scl.inputs['Type'].default_value = 'Render Size'
+    except Exception:
+        try: scl.space = 'RENDER_SIZE'
+        except Exception as e: print('scale', e)
+    try: scl.inputs['Frame Type'].default_value = 'Stretch'
+    except Exception:
+        try: scl.frame_method = 'STRETCH'
+        except Exception: pass
+    ao = N.new('CompositorNodeAlphaOver'); Lk.new(cur, ao.inputs[0 if 'Background' not in ao.inputs else 'Background'])
+    fg = ao.inputs['Foreground'] if 'Foreground' in ao.inputs else ao.inputs[2]
+    Lk.new(scl.outputs['Image'], fg)
+    fac = ao.inputs['Factor'] if 'Factor' in ao.inputs else ao.inputs['Fac']
+    for f, v in ((1, 0.0), (f0 - 1, 0.0), (f0, 1.0), (f1, 1.0), (f1 + 1, 0.0)):
+        fac.default_value = v; fac.keyframe_insert('default_value', frame=f)
+    cur = ao.outputs[0]
+Lk.new(cur, out_.inputs[0])
 sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'

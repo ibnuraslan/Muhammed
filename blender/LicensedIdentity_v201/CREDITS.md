@@ -1,0 +1,191 @@
+# CREDITS: LicensedIdentity_v201
+
+## Character
+- Main character ("the Grafter"): Tripo model 01a29ec3 (studio's own Tripo account), rigged for C27 FortyFruitTree_v201 (Mixamo skeleton, 22 face keys); hair/skin shading from C32 HighwayHouse_v201; suit/hoodie wardrobe and support-cast looks in-house (`scripts/wardrobe.py`, `scripts/cast.py`).
+
+## Sketchfab models (via the Objaverse mirror), CC BY 4.0 unless noted: credit in the video description + the 5 s on-screen line
+
+- "Nikon D6" by The Clipping Path Service, LLC. (https://sketchfab.com/theclippingpathservice) — CC BY 4.0 — https://sketchfab.com/3d-models/a258ee3070fe43abb8686cab42ef86d4 — used as nikon
+- "Ring Light" by Ben Benston (https://sketchfab.com/Buriuddin) — CC BY 4.0 — https://sketchfab.com/3d-models/aa63227c6d4d42a697338f2d89f8f890 — used as ringlight
+- "Simple Studio Light" by AleixoAlonso (https://sketchfab.com/AleixoAlonso) — CC BY 4.0 — https://sketchfab.com/3d-models/771d351d2329444fab348909ebfd160b — used as softbox
+- "My photogrammetry RIG" by Yannoid (https://sketchfab.com/y.decouessin) — CC BY 4.0 — https://sketchfab.com/3d-models/12c31a22838148b1953ab77dbc408d20 — used as camrig
+- "Case OBJ" by iradmir777 (https://sketchfab.com/iradmir777) — CC BY 4.0 — https://sketchfab.com/3d-models/a0241d73816242d0b0de4469dfa2ad07 — used as flightcase
+- "FREE 3D MODEL - Shared Office Desk" by Daniel Quaresma (https://sketchfab.com/danquaresma) — CC BY 4.0 — https://sketchfab.com/3d-models/204cf9e210c34d908e92c89afe4f1dc3 — used as bench desk
+- "Office Chair" by j.a.m (https://sketchfab.com/j.a.m) — CC BY 4.0 — https://sketchfab.com/3d-models/41973aa1808d4a13b84c24497fc77c63 — used as officechair
+- "Office Chair" by Tytan (https://sketchfab.com/tylerhalterman) — CC BY 4.0 — https://sketchfab.com/3d-models/87a8de3461bf44848f3629fa8a8dcd68 — used as officechair2
+- "Monitor" by Microsoft (https://sketchfab.com/microsoft) — CC BY 4.0 — https://sketchfab.com/3d-models/d80755755dba4169a9605f591296f53e — used as monitor
+- "Curved monitor" by Crodattilo (https://sketchfab.com/Crodattilo) — CC BY 4.0 — https://sketchfab.com/3d-models/1caab76438a54c6b9274794a5c75b7e3 — used as curvedmon
+- "Monstera Deliciosa Potted Mid-Century plant" by Giora (https://sketchfab.com/ChubbyPanda) — CC BY 4.0 — https://sketchfab.com/3d-models/1ab9bf841df04c07b1819be596327629 — used as monstera
+- "Potted Plant" by laanita (https://sketchfab.com/laanita) — CC BY 4.0 — https://sketchfab.com/3d-models/83986836419445edb3e507b9eb0c786b — used as plant2
+- "[FREE] Pothos Potted Plant - Money Plant" by AllQuad (https://sketchfab.com/AllQuad) — CC BY 4.0 — https://sketchfab.com/3d-models/e9832f38484f4f85b3f9081b51fa3799 — used as pothos
+- "potted_plant-1" by attben (https://sketchfab.com/attben) — CC BY 4.0 — https://sketchfab.com/3d-models/9c6eccd1a8eb434981317bf3e66ec2bb — used as plant7
+- "elevator interior" by My Imaginary World (https://sketchfab.com/myimaginaryworld) — CC BY 4.0 — https://sketchfab.com/3d-models/2f58502adc504681b4bbf7b940373f6b — used as elevator
+- "Facade Skrivanova 8, Brno" by 3dhdscan (https://sketchfab.com/3dhdscan) — CC BY 4.0 — https://sketchfab.com/3d-models/4be117df2df0425e82e8a9ed85a0302d — used as facade brno
+- "Brick & Door in Berlin, Germany" by Azad Balabanian (https://sketchfab.com/azadbal) — CC BY 4.0 — https://sketchfab.com/3d-models/097ea6845423427480b15a3e1cfb0801 — used as facade berlin
+- "Building Facade - Quick Scan" by Léonard_Doye / Leoskateman (https://sketchfab.com/leoskateman) — CC BY 4.0 — https://sketchfab.com/3d-models/1a015406047e43d78530c5eaf355416e — used as facade scan
+- "Storefront" by David Malkasian (https://sketchfab.com/note2david97) — CC BY 4.0 — https://sketchfab.com/3d-models/447f7c5908fa4082a1ef8f1f807b750b — used as storefront
+- "#13 - Yellow Storefront in the Haight" by Azad Balabanian (https://sketchfab.com/azadbal) — CC BY 4.0 — https://sketchfab.com/3d-models/63e4eafbd9734425874f2cef9f183b4c — used as storefront haight
+- "Billboard" by Polina (https://sketchfab.com/arhona) — CC BY 4.0 — https://sketchfab.com/3d-models/47287a74a2744979b149c64ab32ee5f7 — used as billboard
+- "Volvo 240 styled sedan car downloadable" by Libau Media (https://sketchfab.com/robinmikart) — CC BY 4.0 — https://sketchfab.com/3d-models/66697669831b47cea7874fc8c4544e74 — used as volvo
+- "Oldsmobile Cutlass Supreme Sedan '71" by Barbo (https://sketchfab.com/barbo-autos) — CC BY 4.0 — https://sketchfab.com/3d-models/78f76d386a4341b0b71745bdc50fd5ab — used as oldsmobile
+- "Soviet Car. VAZ-2103 Zhiguli" by assg709 (https://sketchfab.com/assg709) — CC BY 4.0 — https://sketchfab.com/3d-models/0afaec0b8352486b836e921c77381859 — used as vaz
+- "CCTV camera" by Just8 (https://sketchfab.com/Just8) — CC BY 4.0 — https://sketchfab.com/3d-models/281b2b84260447e49ab4a6b34bf78697 — used as cctv
+- "ATM" by David(Bingxin) Pang (https://sketchfab.com/David_Pang) — CC BY 4.0 — https://sketchfab.com/3d-models/36f391fa8e3340419210e26a1edef3cf — used as atm
+- "arcade machine" by Logotyp (https://sketchfab.com/Logotyp) — CC BY 4.0 — https://sketchfab.com/3d-models/a914bf3651e3496ea708dc0782eca212 — used as arcade
+
+## Poly Haven (CC0, polyhaven.com)
+
+- Sofa 01 — Kirill Sannikov — CC0 — https://polyhaven.com/a/Sofa_01
+- Sofa 02 — Kirill Sannikov — CC0 — https://polyhaven.com/a/sofa_02
+- Modern Coffee Table 01 — Amin — CC0 — https://polyhaven.com/a/modern_coffee_table_01
+- Throw Pillows 01 — Serhii Khromov — CC0 — https://polyhaven.com/a/throw_pillows_01
+- Desk Lamp Arm 01 — Yann Kervran, Kuutti Siitonen — CC0 — https://polyhaven.com/a/desk_lamp_arm_01
+- Modern Ceiling Lamp 01 — James Ray Cock — CC0 — https://polyhaven.com/a/modern_ceiling_lamp_01
+- Potted Plant 01 — Rico Cilliers — CC0 — https://polyhaven.com/a/potted_plant_01
+- Potted Plant 02 — Rico Cilliers — CC0 — https://polyhaven.com/a/potted_plant_02
+- Potted Plant 04 — James Ray Cock — CC0 — https://polyhaven.com/a/potted_plant_04
+- Pachira Aquatica 01 — Rob Tuytel, Rico Cilliers — CC0 — https://polyhaven.com/a/pachira_aquatica_01
+- Calathea Orbifolia 01 — Rob Tuytel, Rico Cilliers — CC0 — https://polyhaven.com/a/calathea_orbifolia_01
+- Anthurium Botany 01 — Rob Tuytel, Rico Cilliers — CC0 — https://polyhaven.com/a/anthurium_botany_01
+- Wooden Bookshelf Worn — Ulan Cabanilla — CC0 — https://polyhaven.com/a/wooden_bookshelf_worn
+- Decorative Book Set 01 — James Ray Cock — CC0 — https://polyhaven.com/a/decorative_book_set_01
+- Book Encyclopedia Set 01 — John Malcolm — CC0 — https://polyhaven.com/a/book_encyclopedia_set_01
+- Side Table 01 — James Ray Cock — CC0 — https://polyhaven.com/a/side_table_01
+- Hanging Picture Frame 01 — James Ray Cock — CC0 — https://polyhaven.com/a/hanging_picture_frame_01
+- Hanging Picture Frame 02 — James Ray Cock — CC0 — https://polyhaven.com/a/hanging_picture_frame_02
+- Fancy Picture Frame 01 — Rob Tuytel, Rico Cilliers — CC0 — https://polyhaven.com/a/fancy_picture_frame_01
+- Ceramic Vase 03 — James Ray Cock — CC0 — https://polyhaven.com/a/ceramic_vase_03
+- Tea Set 01 — James Ray Cock, Rico Cilliers, Jurita Burger — CC0 — https://polyhaven.com/a/tea_set_01
+- Vintage Electric Kettle — SV Garip — CC0 — https://polyhaven.com/a/vintage_electric_kettle
+- Classic Laptop — Arrangemonk — CC0 — https://polyhaven.com/a/classic_laptop
+- Television 02 — Benny Weimer — CC0 — https://polyhaven.com/a/television_02
+- Wall Clock — PierreB3D — CC0 — https://polyhaven.com/a/wall_clock
+- Standing Picture Frame 01 — James Ray Cock — CC0 — https://polyhaven.com/a/standing_picture_frame_01
+- Alarm Clock 01 — Yann Kervran, James Ray Cock — CC0 — https://polyhaven.com/a/alarm_clock_01
+- Metal Office Desk — Ulan Cabanilla — CC0 — https://polyhaven.com/a/metal_office_desk
+- Mid Century Lounge Chair — Kuutti Siitonen — CC0 — https://polyhaven.com/a/mid_century_lounge_chair
+- Modern Arm Chair 01 — Vibrant Nordic — CC0 — https://polyhaven.com/a/modern_arm_chair_01
+- Steel Frame Shelves 01 — James Ray Cock — CC0 — https://polyhaven.com/a/steel_frame_shelves_01
+- Office Notepads — Ulan Cabanilla — CC0 — https://polyhaven.com/a/office_notepads
+- Stationery Supplies — Mateusz Sadek — CC0 — https://polyhaven.com/a/stationery_supplies
+- Binder Notebook — DaDrood — CC0 — https://polyhaven.com/a/binder_notebook
+- Security Camera 01 — Alexander Otterbeck, Yann Kervran — CC0 — https://polyhaven.com/a/security_camera_01
+- Security Camera 02 — Garrison Gager, Yann Kervran — CC0 — https://polyhaven.com/a/security_camera_02
+- Fire Alarm — Slinc — CC0 — https://polyhaven.com/a/fire_alarm
+- Korean Fire Extinguisher 01 — UM JOORIN — CC0 — https://polyhaven.com/a/korean_fire_extinguisher_01
+- Clipboard — ProgrammerOnCoffee — CC0 — https://polyhaven.com/a/clipboard
+- Street Lamp 01 — Josh Dean — CC0 — https://polyhaven.com/a/street_lamp_01
+- Street Lamp 02 — Josh Dean — CC0 — https://polyhaven.com/a/street_lamp_02
+- Fire Hydrant — Gonçalo Felício — CC0 — https://polyhaven.com/a/fire_hydrant
+- Modular Street Seating — Stuart Attenborrow — CC0 — https://polyhaven.com/a/modular_street_seating
+- Metal Trash Can — GurJas Studios — CC0 — https://polyhaven.com/a/metal_trash_can
+- Utility Box 01 — James Ray Cock — CC0 — https://polyhaven.com/a/utility_box_01
+- Exterior Aircon Unit — Monsta3D — CC0 — https://polyhaven.com/a/exterior_aircon_unit
+- Water Manhole Cover — Raunox — CC0 — https://polyhaven.com/a/water_manhole_cover
+- Planter Box 01 — James Ray Cock — CC0 — https://polyhaven.com/a/planter_box_01
+- Tree Small 02 — Rico Cilliers — CC0 — https://polyhaven.com/a/tree_small_02
+- Outdoor Table Chair Set 01 — James Ray Cock — CC0 — https://polyhaven.com/a/outdoor_table_chair_set_01
+- Rollershutter Door — MP — CC0 — https://polyhaven.com/a/rollershutter_door
+- Camera 01 — Rajil Jose Macatangay — CC0 — https://polyhaven.com/a/Camera_01
+- Vintage Video Camera — James Ray Cock, Jenelle van Heerden — CC0 — https://polyhaven.com/a/vintage_video_camera
+- Flood Lights — James Ray Cock — CC0 — https://polyhaven.com/a/flood_lights
+- Metal Tool Chest — Yann Kervran, John Hutcheson — CC0 — https://polyhaven.com/a/metal_tool_chest
+- Tool Cart — Savva Zakharov — CC0 — https://polyhaven.com/a/tool_cart
+- Industrial Storage Cart — Jule Bielitz — CC0 — https://polyhaven.com/a/industrial_storage_cart
+- Modular Electric Cables — Kuutti Siitonen — CC0 — https://polyhaven.com/a/modular_electric_cables
+- Cash Register 01 — Joe Seabuhr — CC0 — https://polyhaven.com/a/CashRegister_01
+- Wet Floor Sign 01 — Fran Calvente — CC0 — https://polyhaven.com/a/WetFloorSign_01
+- Chandelier 02 — Kirill Sannikov — CC0 — https://polyhaven.com/a/Chandelier_02
+- Trashbag — Benny Weimer — CC0 — https://polyhaven.com/a/trashbag
+- Cardboard Box 01 — Rahul Chaudhary — CC0 — https://polyhaven.com/a/cardboard_box_01
+- Plastic Crate 01 — PierreB3D — CC0 — https://polyhaven.com/a/plastic_crate_01
+- Ceramic Pot — Aron Łyczek — CC0 — https://polyhaven.com/a/ceramic_pot
+- Round Spectacles — Sean Buckley — CC0 — https://polyhaven.com/a/round_spectacles
+- Digital Wrist Watch — Adrian C — CC0 — https://polyhaven.com/a/digital_wrist_watch
+- Modern Coffee Table 02 — Amin — CC0 — https://polyhaven.com/a/modern_coffee_table_02
+- Side Table Tall 01 — James Ray Cock — CC0 — https://polyhaven.com/a/side_table_tall_01
+- Modular Urban Apartments Facade — James Ray Cock — CC0 — https://polyhaven.com/a/modular_urban_apartments_facade
+- Covered Car — MP — CC0 — https://polyhaven.com/a/covered_car
+- Marble 01 — Rob Tuytel — CC0 — https://polyhaven.com/a/marble_01
+- Marble Tiles — Charlotte Baglioni — CC0 — https://polyhaven.com/a/marble_tiles
+- Laminate Floor 02 — Dario Barresi, Charlotte Baglioni — CC0 — https://polyhaven.com/a/laminate_floor_02
+- Herringbone Parquet — Jenelle van Heerden, Sergej Majboroda — CC0 — https://polyhaven.com/a/herringbone_parquet
+- White Stucco — Amal Kumar — CC0 — https://polyhaven.com/a/white_stucco
+- Painted Plaster Wall — Amal Kumar — CC0 — https://polyhaven.com/a/painted_plaster_wall
+- Concrete Floor 02 — Rob Tuytel — CC0 — https://polyhaven.com/a/concrete_floor_02
+- Concrete Pavement — Charlotte Baglioni — CC0 — https://polyhaven.com/a/concrete_pavement
+- Brick Wall 02 — Dimitrios Savva — CC0 — https://polyhaven.com/a/brick_wall_02
+- Painted Brick — Amal Kumar — CC0 — https://polyhaven.com/a/painted_brick
+- Clean Asphalt — Dimitrios Savva — CC0 — https://polyhaven.com/a/clean_asphalt
+- Granite Tile — Charlotte Baglioni — CC0 — https://polyhaven.com/a/granite_tile
+- Terrazzo Tiles — Amal Kumar — CC0 — https://polyhaven.com/a/terrazzo_tiles
+- Rectangular Facade Tiles — Charlotte Baglioni — CC0 — https://polyhaven.com/a/rectangular_facade_tiles
+- Fabric Leather 02 — Rob Tuytel — CC0 — https://polyhaven.com/a/fabric_leather_02
+- Velour Velvet — colormass, Rico Cilliers — CC0 — https://polyhaven.com/a/velour_velvet
+- Wool Boucle — colormass, Rico Cilliers — CC0 — https://polyhaven.com/a/wool_boucle
+- Black Oak Veneer — Jenelle van Heerden — CC0 — https://polyhaven.com/a/black_oak_veneer
+- White Oak Veneer — Jenelle van Heerden — CC0 — https://polyhaven.com/a/white_oak_veneer
+- Rubber Tiles — Amal Kumar — CC0 — https://polyhaven.com/a/rubber_tiles
+- Large Grey Tiles — Rob Tuytel — CC0 — https://polyhaven.com/a/large_grey_tiles
+- Grey Plaster — Rob Tuytel — CC0 — https://polyhaven.com/a/grey_plaster
+- Potsdamer Platz — Greg Zaal — CC0 — https://polyhaven.com/a/potsdamer_platz
+- Urban Street 01 — Andreas Mischok — CC0 — https://polyhaven.com/a/urban_street_01
+- Wide Street 01 — Sergej Majboroda — CC0 — https://polyhaven.com/a/wide_street_01
+- Canary Wharf — Andreas Mischok — CC0 — https://polyhaven.com/a/canary_wharf
+- Studio Kontrast 03 — Grzegorz Wronkowski — CC0 — https://polyhaven.com/a/studio_kontrast_03
+- Unfinished Office — Sergej Majboroda — CC0 — https://polyhaven.com/a/unfinished_office
+- Modern Evening Street — Grzegorz Wronkowski — CC0 — https://polyhaven.com/a/modern_evening_street
+- Metal Stool 01 — Ulan Cabanilla — CC0 — https://polyhaven.com/a/metal_stool_01
+- Bar Chair Round 01 — Dairon Sanchez — CC0 — https://polyhaven.com/a/bar_chair_round_01
+- Lightbulb Led — Josh Dean — CC0 — https://polyhaven.com/a/lightbulb_led
+
+## Sound effects (CC0)
+
+- flash_pop | https://bigsoundbank.com/old-camera-trigger-s3022.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- shutter | https://bigsoundbank.com/trigger-of-camera-1-s2394.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- whoosh | https://opengameart.org/content/air-whoosh | PyranoStudios (OpenGameArt user pyranostudios) | CC0 1.0 (public domain)
+- whoosh2 | https://bigsoundbank.com/whoosh-3-s1795.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- chair_roll | https://bigsoundbank.com/chair-s0666.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- ui_pop | https://opengameart.org/content/interface-sounds | Kenney (kenney.nl), "Interface Sounds" pack | CC0 1.0 (public domain)
+- ui_tick | https://opengameart.org/content/interface-sounds | Kenney (kenney.nl), "Interface Sounds" pack | CC0 1.0 (public domain)
+- tap_glass | https://bigsoundbank.com/finger-on-smartphone-s2650.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- footsteps_street | https://bigsoundbank.com/fast-steps-on-concrete-s1318.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- footsteps_office | https://bigsoundbank.com/steps-on-a-wooden-floor-1-s1515.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- shoes_dress | https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- car_pass | https://bigsoundbank.com/car-passing-50km-h-3-s2987.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- cup_clink | https://bigsoundbank.com/teaspoon-handled-on-a-plate-s1196.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- phone_chime | https://bigsoundbank.com/notification-lasolisa-1-s2063.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- cloth | https://bigsoundbank.com/synthetic-coat-rubbed-s1104.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- crowd_murmur | https://bigsoundbank.com/crowd-of-50-60-people-1-s3515.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- cash_thump | https://bigsoundbank.com/closed-book-1-s1410.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- zipper | https://bigsoundbank.com/zipper-2-s0270.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- typing | https://bigsoundbank.com/slow-macbook-pro-keyboard-1-s1728.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- trackpad_click | https://bigsoundbank.com/macbook-pro-trackpad-single-click-s1738.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- laptop_close | https://bigsoundbank.com/metal-box-lid-s0053.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- door_glass_slide | https://bigsoundbank.com/opening-closing-an-sliding-door-s0336.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- door_push | https://bigsoundbank.com/apartment-door-opening-1-s1702.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- palm_slap | https://bigsoundbank.com/slaps-s0597.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- desk_rattle | https://bigsoundbank.com/mobile-phone-vibrator-2-s0023.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- button_click | https://bigsoundbank.com/computer-mouse-s0029.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- beep_lock | https://bigsoundbank.com/beep-of-a-cash-register-2-s3527.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- scanner_sweep | https://opengameart.org/content/50-cc0-retro-synth-sfx | rubberduck (OpenGameArt), "50 CC0 retro / synth SFX" | CC0 1.0 (public domain)
+- power_up | https://opengameart.org/content/50-cc0-retro-synth-sfx | rubberduck (OpenGameArt), "50 CC0 retro / synth SFX" | CC0 1.0 (public domain)
+- error_buzz | https://bigsoundbank.com/operation-game-1-s1682.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- success_tone | https://opengameart.org/content/interface-sounds | Kenney (kenney.nl), "Interface Sounds" pack | CC0 1.0 (public domain)
+- elevator_ding | https://opengameart.org/content/elevator-ding | fvcalderan (OpenGameArt) | CC0 1.0 (public domain)
+- elevator_door | https://opengameart.org/content/elevatordoor | pagdev (OpenGameArt) | CC0 1.0 (public domain)
+- chest_pat | https://bigsoundbank.com/punch-5-s2460.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- page_flip | https://bigsoundbank.com/turned-page-s0164.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- latch_click | https://bigsoundbank.com/suitcase-s0802.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- stool_creak | https://bigsoundbank.com/floating-floor-squeaks-s0518.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- room_tone_office | https://bigsoundbank.com/air-conditioner-s1471.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- street_bed | https://bigsoundbank.com/little-parisian-street-s1713.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- shimmer | https://bigsoundbank.com/chimes-dream-1-s2079.html | Joseph Sardin (BigSoundBank / LaSonotheque) | CC0 1.0 (public domain)
+- game_blips | https://opengameart.org/content/512-sound-effects-8-bit-style | Juhani Junkala (SubspaceAudio), "The Essential Retro Video Game Sound Effects Collection" | CC0 1.0 (public domain)
+- flash_whine | (synthesised in-house with numpy: rising 2.5->9.5 kHz sine, no third-party material) | generated for this project | public domain (no third-party rights)
+
+## Font
+- Montserrat ExtraBold (SIL OFL 1.1)
+
+## Fictional brands
+- ECHOSELF, CIVIC SAVINGS, AURA, NOVA MOBILE, ZIPPY, SHADOW RUN, FINDFACE, VOTE 9 / CITY FIRST and all UI are designed in-house and fictional.

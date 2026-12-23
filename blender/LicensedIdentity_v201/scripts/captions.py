@@ -6,6 +6,8 @@ python3 captions.py WORDS.json OUT_DIR  -> OUT_DIR/captions.json, OUT_DIR/{540,1
 import json, sys, os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
+CREDIT = open(sys.argv[3]).read().strip() if len(sys.argv) > 3 else ''
+END = 101.88
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = json.load(open(WJ))
 mw = []
@@ -50,12 +52,22 @@ def draw(W, H, txt, path):
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
-    ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
+    ws = [draw(W, H, t, os.path.join(d, f"c_{n:03d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
     assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
     pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
+    if CREDIT:        # CC-BY credit line: small, centred near the bottom (under the captions), end-10 s .. end-5 s only
+        k = H / 960.0; font = ImageFont.truetype(FP, round(H * 0.0135)); im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+        words_ = CREDIT.split(' '); lines_ = ['']
+        for w_ in words_:
+            if dd.textlength((lines_[-1] + ' ' + w_).strip(), font=font) > 0.9 * W: lines_.append(w_)
+            else: lines_[-1] = (lines_[-1] + ' ' + w_).strip()
+        for li, t_ in enumerate(lines_):
+            tw = dd.textlength(t_, font=font); dd.text(((W - tw) / 2, H * 0.885 + li * H * 0.018), t_, font=font, fill=(255, 255, 255, 220), stroke_width=max(1, round(k)), stroke_fill=(0, 0, 0, 200))
+        n = len(caps) + 1; im.save(os.path.join(d, f"c_{n:03d}.png"))
+        g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END - 10:.3f},{END - 5:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")

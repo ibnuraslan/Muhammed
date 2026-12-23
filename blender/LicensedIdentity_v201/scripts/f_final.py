@@ -1,6 +1,7 @@
 # ---- stage 5: render settings (final), VO strip, purge, save
 A.hide_lib()
 import vis; vis.apply()
+import speedfix; speedfix.apply()
 r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
 r.fps = 60; sc.frame_start = 1; sc.frame_end = FEND

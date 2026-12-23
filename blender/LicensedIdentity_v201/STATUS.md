@@ -47,3 +47,15 @@
   - Preview ≈ 3057 frames × ~12 s ≈ **10 h**. That ETA is not committed yet: the test sheet of all 112 framings is rendering now.
 - SFX: 42 CC0 clips (BigSoundBank and OpenGameArt; Freesound's API is blocked by the proxy) and a 202-cue mix script, tied to visible actions only.
 - Captions: 101 chunks, all 2–4 words, in the fixed client style.
+
+## 15:20 UTC (T+3:35)
+- Third build done. Test-sheet round 2 (121 framings at 216 px) fixed:
+  - Booth: holo copies no longer pop on his head; wider stool-grip framing; the logo decal can't be seen mirrored from behind.
+  - Street: facades aligned to the building line; in-house brick shopfront around the arcade (scans no longer cover the window); billboard low angle re-aimed; thief wide no longer blocked by a trash can.
+  - Café / street phones: both phones attached, palms toward the viewer, face kept above frame; the lead's phone sits out of the palm with flat fingers.
+  - Apartment: laptop within reach; laptop screen no longer mirrored; window push avoids the mullion; side view of the slam.
+  - CCTV and phone HUDs moved into the compositor (a 3D plane at the lens was lost in DOF).
+  - Fill lights on dark faces (arcade, thief, rally).
+- Speed investigation (540×960, 6 spp, office): ~18 s/frame. Persistent data, motion blur, set visibility and corrective smooth were each tested and are not the bottleneck. Sampling itself is ~1.5 M rays/s on this CPU.
+- Memory: an office frame peaks at ~13 GB of the ~14 GB limit, so one render process at a time.
+- **Preview ETA:** ~3057 frames × ~15 s ≈ 12.7 h on one 4-thread process. It starts as soon as the office half of this sheet is reviewed and the next build is in.
