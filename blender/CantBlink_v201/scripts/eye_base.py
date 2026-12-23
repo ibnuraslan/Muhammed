@@ -138,7 +138,7 @@ def build_skin(root, mat, extent=0.36, offset=0.0, name="EyeSkin", nang=192, nri
             w = 1.0 - smooth(0.0, 0.24, d)
             d2 = x * x + z * z
             ys = -math.sqrt(max(RS * RS - d2, 0.0005))
-            fold = 0.007 * math.exp(-((d - 0.045) / 0.016) ** 2) * (1 if z > 0 else 0.0)
+            fold = 0.0015 * math.exp(-((d - 0.05) / 0.04) ** 2) * (1 if z > 0 else 0.0)
             # v201: smooth union of the eye bulge and the face (no ring where they meet)
             k_ = 0.010
             yu = -k_ * math.log(math.exp(-ys / k_) + math.exp(-yf / k_))

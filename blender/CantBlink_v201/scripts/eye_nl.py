@@ -21,7 +21,7 @@ from eye_base import R, RL, face_y, value_node, build_skin, add_brow_key, drive_
 WIN_C = (0.0, 0.140)          # window centre (x, z) in EyeRoot space
 WIN_R = (0.160, 0.074)        # window radii at WINDOW = 1
 
-PINK = (1.0, 0.16, 0.52); LIME = (0.22, 1.0, 0.02); CYAN = (0.10, 0.85, 1.0)
+PINK = (1.0, 0.16, 0.52); LIME = (0.22, 1.0, 0.02); CYAN = (0.0, 0.70, 1.0)
 
 
 def _root_coords(N, root):
@@ -67,7 +67,7 @@ def skin_material(root, name='EyeSkin', windowed=True):
     # base tone (her skin: light warm) with mottling + crease redness near the eye
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 7; nz.inputs['Detail'].default_value = 8; L.new(co, nz.inputs['Vector'])
     ramp = N.new('ShaderNodeValToRGB'); E = ramp.color_ramp.elements
-    E[0].position = 0.3; E[0].color = (0.60, 0.33, 0.22, 1); E[1].position = 0.75; E[1].color = (0.76, 0.46, 0.33, 1)
+    E[0].position = 0.3; E[0].color = (0.62, 0.40, 0.31, 1); E[1].position = 0.75; E[1].color = (0.78, 0.56, 0.46, 1)
     L.new(nz.outputs['Fac'], ramp.inputs[0])
     ln = N.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; L.new(co, ln.inputs[0])
     red = N.new('ShaderNodeMapRange'); L.new(ln.outputs['Value'], red.inputs['Value']); red.inputs[1].default_value = 0.13; red.inputs[2].default_value = 0.26
@@ -130,6 +130,7 @@ def tissue_material(name='Tissue', col=(0.85, 0.55, 0.36)):
     p.inputs['Roughness'].default_value = 0.22; p.inputs['Coat Weight'].default_value = 0.5
     p.inputs['Subsurface Weight'].default_value = 0.3; p.inputs['Subsurface Radius'].default_value = (1, 0.4, 0.2); p.inputs['Subsurface Scale'].default_value = 0.02
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.4; L.new(vo.outputs['Distance'], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
+    L.new(ramp.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 0.35   # never a black hole inside the cut
     return m
 
 
@@ -143,13 +144,15 @@ def frontalis_material():
     L.new(tc.outputs['Object'], wave.inputs['Vector'])
     ramp = N.new('ShaderNodeValToRGB'); E = ramp.color_ramp.elements
     E[0].color = (0.40, 0.04, 0.04, 1); E[1].color = (0.92, 0.25, 0.20, 1)
-    L.new(wave.outputs['Fac'], ramp.inputs[0]); L.new(ramp.outputs[0], p.inputs['Base Color'])
+    L.new(wave.outputs['Fac'], ramp.inputs[0])
     p.inputs['Roughness'].default_value = 0.25; p.inputs['Coat Weight'].default_value = 0.7
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; L.new(wave.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
     p.inputs['Emission Color'].default_value = (*CYAN, 1)
     v = value_node(m, 'MUSCLE', 0.0)
     fib = N.new('ShaderNodeMath'); fib.operation = 'MULTIPLY'; L.new(wave.outputs['Fac'], fib.inputs[0]); L.new(v.outputs[0], fib.inputs[1])
-    mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 3.5; L.new(fib.outputs[0], mul.inputs[0])
+    tint = N.new('ShaderNodeMix'); tint.data_type = 'RGBA'; L.new(v.outputs[0], tint.inputs['Factor'])
+    L.new(ramp.outputs[0], tint.inputs[6]); tint.inputs[7].default_value = (0.0, 0.55, 0.85, 1); L.new(tint.outputs[2], p.inputs['Base Color'])
+    mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.9; L.new(fib.outputs[0], mul.inputs[0])
     L.new(mul.outputs[0], p.inputs['Emission Strength'])
     return m
 

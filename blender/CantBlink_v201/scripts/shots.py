@@ -95,13 +95,13 @@ for f, e, r in ((606, 'focus', 6), (624, 'concentrate', 8), (640, 'squint', 6), 
                 (926, 'nod_ok', 6), (938, 'proud', 8)):
     M.fb(f, e, r)
 # ---- S12 (948-1079) follow-up: demonstrates "raise your eyebrows" (palms lift + caricature brows), she copies
-seat_hands(M, 948); seat_hands(M, 968)
+seat_hands(M, 948, z=0.76, fwd=0.32); seat_hands(M, 968, z=0.76, fwd=0.32)
 M.body(948, 6, 4, 0); M.body(968, 4, 0, 6, 2); M.body(985, 2, -8, 4, 0); M.body(1005, 3, -6, 2, 0); M.body(1022, 6, 6, 8, 3); M.body(1045, 8, 8, 4, 0)
 M.body(1079, 7, 6, 2, 0)
 for f, z in ((978, 0.95), (990, 1.18), (1004, 1.20)):
     for s, sg in (('R', -1), ('L', 1)):
         M.hand_local(s, f, (0.34, sg * 0.22, z), (0.8, sg * 0.25, 0.3), (0, 0, 1), 1.0, 'low'); M.grip(f, s, 'flat')
-seat_hands(M, 1020)
+seat_hands(M, 1020, z=0.76, fwd=0.32)
 for f, e, r in ((948, 'warm', 6), (962, 'explain', 6), (976, 'explain_O', 6), (986, 'browsup_peak', 6), (1006, 'browsup_peak', 4), (1016, 'explain', 6),
                 (1030, 'hopeful', 6), (1046, 'halfsmile', 6), (1062, 'warm', 6)):
     M.fb(f, e, r)
@@ -110,10 +110,10 @@ M.body(1256, 10, 8, 4, 0); M.body(1275, 11, 10, 6, 2); M.body(1300, 10, 12, 4, 0
 M.body(1341, 6, 4, 6, 0); M.body(1356, 6, 14, 6, 0); M.body(1368, 6, 2, 6, 0); M.body(1382, 6, 12, 8, 2); M.body(1396, 6, 4, 6, 0)
 M.body(1397, 6, 6, 4, 0); M.body(1430, 7, 8, 2, -2); M.body(1494, 6, 6, 0, 0)
 M.body(1495, 6, 4, 4); M.body(1560, 4, 0, 8, 2); M.body(1590, 2, -4, 10, 3); M.body(1630, 3, 0, 8, 0)
-seat_hands(M, 1256); seat_hands(M, 1560)
+seat_hands(M, 1256, z=0.76, fwd=0.32); seat_hands(M, 1560, z=0.76, fwd=0.32)
 M.hand_local('R', 1578, (0.44, -0.14, 1.02), (1.0, 0.05, 0.15), (0, 0, 1), 1.0, 'low'); M.grip(1572, 'R', 'flat')   # open palm offered toward her
 M.hand_local('R', 1610, (0.45, -0.13, 1.04), (1.0, 0.05, 0.15), (0, 0, 1), 1.0, 'low')
-seat_hands(M, 1630, side='R')
+seat_hands(M, 1630, side='R', z=0.76, fwd=0.32)
 for f, e, r in ((1256, 'focus', 6), (1272, 'hopeful', 8), (1288, 'knowing', 6), (1341, 'nod_ok', 6), (1356, 'proud', 6), (1372, 'warm', 6),
                 (1397, 'warm', 6), (1420, 'halfsmile', 8), (1450, 'proud', 8), (1495, 'warm', 6), (1540, 'knowing', 6), (1578, 'proud_peak', 6),
                 (1600, 'proud', 8)):

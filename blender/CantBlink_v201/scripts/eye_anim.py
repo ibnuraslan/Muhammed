@@ -15,12 +15,12 @@ def kbrow(keys):
         BROW.keyframe_insert('location', index=2, frame=f); BROW.keyframe_insert('location', index=1, frame=f)
 DROOP, OPEN, CLOSED = -0.07, -0.56, 0.37
 # ---- S01 hook (1-70): the heavy lid shudders up twice and fails; the brow strains with it
-klid([(1, -0.10), (8, -0.08), (14, -0.065), (20, -0.17), (24, -0.15), (30, -0.05), (36, -0.085), (44, -0.09), (49, -0.18), (53, -0.165), (59, -0.045), (65, -0.075)])
+klid([(1, -0.10), (8, -0.08), (14, -0.06), (20, -0.26), (24, -0.23), (30, -0.03), (36, -0.085), (44, -0.09), (49, -0.28), (53, -0.25), (59, -0.03), (65, -0.075)])
 kbrow([(1, 0.012), (12, 0.008), (20, 0.036), (26, 0.03), (31, 0.006), (44, 0.008), (49, 0.042), (55, 0.035), (60, 0.004), (70, 0.006)])
 # ---- S02 (71-132): window opens over the empty slot; the ghost of the missing muscle flickers in and dissolves upward
 klid([(71, -0.07), (86, -0.085), (100, -0.07), (116, -0.08), (132, -0.07)])
 kbrow([(71, 0.006), (132, 0.004)])
-kv('EyeSkin', 'WINDOW', [(1, 0.0), (71, 0.0), (86, 1.0), (132, 1.0), (133, 0.0), (755, 0.0), (756, 1.0), (886, 1.0), (887, 0.0),
+kv('EyeSkin', 'WINDOW', [(1, 0.0), (71, 0.0), (74, 0.5), (86, 1.0), (132, 1.0), (133, 0.0), (755, 0.0), (756, 1.0), (886, 1.0), (887, 0.0),
                          (1079, 0.0), (1080, 1.0), (1340, 1.0), (1341, 0.0), (1445, 0.0), (1446, 1.0), (1476, 1.0), (1477, 0.0)])
 kv('SlotGlow', 'SLOT', [(1, 0.0), (71, 0.0), (79, 1.0), (132, 1.0), (133, 0.0), (755, 0.0), (756, 1.0), (812, 1.0), (845, 0.0)])
 kv('SlotRecess', 'RECESS', [(1, 0.0), (71, 0.0), (79, 1.0), (132, 1.0), (133, 0.0), (755, 0.0), (756, 1.0), (812, 1.0), (845, 0.0)])
@@ -62,7 +62,7 @@ def ring_keys(name, keys):
     o = OB[name]
     for f, v in keys:
         mv(name + '_m', 'RING').default_value = v; mv(name + '_m', 'RING').keyframe_insert('default_value', frame=f)
-        s = 0.001 if v <= 0.001 else (0.92 + 0.08 * min(v, 1.0)); o.scale = (s, s, s); o.keyframe_insert('scale', frame=f)
+        s = 0.80 + 0.20 * min(v, 1.0); o.scale = (s, s, s); o.keyframe_insert('scale', frame=f)
 ring_keys('RingLid', [(1, 0.0), (18, 0.0), (23, 1.3), (27, 1.0), (50, 1.0), (58, 0.0), (2265, 0.0), (2270, 1.3), (2290, 1.0)])
 ring_keys('RingAlarm', [(1, 0.0), (339, 0.0), (344, 1.3), (348, 1.0), (380, 1.0), (390, 0.0)])
 ring_keys('RingBrow', [(1, 0.0)])
@@ -95,6 +95,23 @@ def drape_mesh():
     me.materials.append(dm)
     return o
 DRAPE = drape_mesh(); show_ranges(DRAPE, [(600, 947)])
+if W:   # conform the drape to her body (never cuts through chest or toes): ray-cast her posed meshes at f700
+    sc.frame_set(700); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    from mathutils.bvhtree import BVHTree
+    bv = []
+    for nm in ('Woman_Shirt', 'Woman_Trousers', 'Woman_Footwear', 'Woman_Body'):
+        o = OB.get(nm)
+        if o: bv.append(BVHTree.FromObject(o, dg))
+    me = DRAPE.data
+    for v in me.vertices:
+        top = None
+        for t in bv:
+            h = t.ray_cast(V((v.co.x, v.co.y, 2.0)), V((0, 0, -1)))
+            if h[0] is not None: top = h[0].z if top is None else max(top, h[0].z)
+        if top is not None: v.co.z = max(v.co.z, top + 0.035)
+    # smooth the lifted sheet so it drapes instead of copying the body
+    sm = DRAPE.modifiers.new('relax', 'SMOOTH'); sm.factor = 0.8; sm.iterations = 6
+    DRAPE.modifiers.move(len(DRAPE.modifiers) - 1, 0)
 vl.use_pass_object_index = True
 OB['SlingCoil'].pass_index = 1; OB['OR_dish'].pass_index = 1
 PLASTER = None

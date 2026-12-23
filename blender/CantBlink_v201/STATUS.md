@@ -28,3 +28,13 @@
 - Captions (fixed style, 43 chunks) and SFX mix (67 CC0 cues from the studio sfx_library, all visible-source + room/walla beds) built.
 - **Preview render started 14:27**: 540x960, every 2nd frame, 6 spp + OIDN, motion blur, 2 workers x 2 threads.
   Measured 27 s/frame per worker -> 13.5 s/frame overall; 1145 frames -> **ETA ~18:45 UTC**. Cast limb check (both rigs + props) running.
+
+## 15:05 UTC (T+2:30)
+- Watched the first preview frames (S01-S02, S13): eye macro was framed too tight (the brow, the point of the beat, was off
+  frame), the frontalis glowed white, a dark crease line sat over the lid, the window opened as a black hole, rings popped
+  from a dot in the pupil -> all fixed; every macro shot re-framed with brow + lid in frame. Render restarted twice (eye
+  frames only were lost).
+- Cast limb check (both rigs, step 6) on the fixed file: MAIN hand-in-thigh hits gone (hand rest raised on the stool); OR drape
+  now ray-cast conformed over her body; remaining flags are WOMAN sleeve folds at the armpit (<=8 pts) -> to confirm by eye.
+  `checks/limb_check_r2.json`.
+- Preview render (3rd start) 15:01: 2 workers x 2 threads, measured ~25 s/frame per worker (4.8 frames/min) -> **ETA ~19:00 UTC**.
