@@ -7,7 +7,7 @@ OUT, TMP = a[0], a[1]; VO = a[2] if len(a) > 2 else None
 os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 3331; sc.frame_step = 1
+r.fps = 60; sc.frame_start = 1; sc.frame_step = 1   # frame_end comes from the VO retime (timemap.END)
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'

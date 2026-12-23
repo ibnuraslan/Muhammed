@@ -26,34 +26,43 @@ CUFFW = lambda f: WP(cuff, (0, 0, 0), f)
 CN = nrm.copy()
 # ---- Sh1 hook: MCU face through the visor, Earth below; cuff ECU; face; whip over his left shoulder to the house
 e1 = EYE(1); f1 = FWD(1); l1 = LFT(1)
+def GZ(f, tgt):                       # unit gaze from his eyes to a target; right vector
+    g = (tgt - EYE(f)).normalized(); r = g.cross(Z).normalized(); return g, r
+def OTS(f, tgt, back=0.6, side=0.28, up=0.12):
+    g, r = GZ(f, tgt); return EYE(f) - g * back - r * side + Z * up
+def POVCUFF(f):                       # over his left shoulder, outside the helmet, looking down at the wrist display
+    return EYE(f) + LFT(f) * 0.30 + Z * 0.12 - FWD(f) * 0.04
 shot([(1, e1 + f1 * 0.64 + Z * 0.06 + l1 * 0.06, e1 - Z * 0.13, 24, 4.0),
-      (100, EYE(100) + rotz(FWD(100), 15) * 0.62 + Z * 0.06, EYE(100) - Z * 0.13, 25, 4.0),
-      (150, EYE(150) + rotz(FWD(150), 18) * 0.56 + Z * 0.05, EYE(150) * 0.8 + CUFFW(150) * 0.2 - Z * 0.08, 26, 4.5),
-      (190, EYE(190) + FWD(190) * 0.60 + Z * 0.07, EYE(190) - Z * 0.10, 26, 4.0),
+      (110, EYE(110) + rotz(FWD(110), 15) * 0.62 + Z * 0.06, EYE(110) - Z * 0.13, 25, 4.0)])
+shot([(111, EYE(111) + rotz(FWD(111), 62) * 1.25 - Z * 0.20, (EYE(111) + CUFFW(111)) / 2, 35, 5.6),
+      (170, EYE(170) + rotz(FWD(170), 52) * 1.05 - Z * 0.18, (EYE(170) + CUFFW(170)) / 2, 38, 5.6)])
+shot([(171, EYE(171) + FWD(171) * 0.60 + Z * 0.07, EYE(171) - Z * 0.10, 26, 4.0),
       (240, EYE(240) + FWD(240) * 0.60 + Z * 0.13 + LFT(240) * 0.06, EYE(240), 32, 4.0),
       (262, EYE(262) + FWD(262) * 0.60 + Z * 0.12 + LFT(262) * 0.12, EYE(262), 32, 4.5),
-      (288, EYE(288) + LFT(288) * 0.85 + FWD(288) * 0.12 + Z * 0.15, houseA(288) * 0.15 + EYE(288) * 0.85, 30, 5.6),
-      (314, EYE(314) - FWD(314) * 0.42 + LFT(314) * 0.58 + Z * 0.14, houseA(314), 32, 5.6),
-      (354, EYE(354) - FWD(354) * 0.50 + LFT(354) * 0.55 + Z * 0.12, houseA(354), 35, 5.6)])
-# ---- Sh2 over-shoulder push toward house A
-shot([(355, EYE(355) - FWD(355) * 0.50 + LFT(355) * 0.55 + Z * 0.12, houseA(355), 35, 5.6),
-      (444, EYE(444) - FWD(444) * 0.05 + LFT(444) * 0.62 + Z * 0.14, houseA(444), 55, 5.6)])
+      (290, OTS(290, houseA(290), 0.55, 0.45, 0.24), houseA(290), 40, 5.6),
+      (354, OTS(354, houseA(354), 0.60, 0.28, 0.24), houseA(354), 50, 8.0)])
+# ---- Sh2 over-shoulder push toward house A (helmet in the right foreground, house fills the frame)
+shot([(355, OTS(355, houseA(355), 0.60, 0.28, 0.24), houseA(355), 50, 8.0),
+      (444, OTS(444, houseA(444), 0.25, 0.30, 0.20), houseA(444), 75, 8.0)])
 # ---- Sh3 house B slides out from behind A: truck right/out
-shot([(445, EYE(445) - FWD(445) * 0.30 + LFT(445) * 0.62 + Z * 0.16, houseA(445) * 0.5 + houseB(480) * 0.5, 42, 5.6),
-      (513, EYE(513) - FWD(513) * 0.65 + LFT(513) * 1.55 + Z * 0.40, houseA(513) * 0.45 + houseB(513) * 0.55, 35, 5.6)])
+shot([(445, OTS(445, houseA(445) * 0.5 + houseB(480) * 0.5, 0.45, 0.30, 0.12), houseA(445) * 0.5 + houseB(480) * 0.5, 45, 8.0),
+      (513, OTS(513, houseA(513) * 0.45 + houseB(513) * 0.55, 0.70, 0.55, 0.25), houseA(513) * 0.45 + houseB(513) * 0.55, 40, 8.0)])
 # ---- Sh4 crane up and out (MAIN small, lower left), glide through the suburb: lawn, car, mailbox, then the mint porch
 SC = V((115.0, 45.0, 6.0))
 shot([(514, EYE(514) - FWD(514) * 0.8 + LFT(514) * 1.6 + Z * 0.5, houseA(514), 30, 5.6),
-      (600, M0 + V((-4.5, -10.5, 5.5)), M0 + (SC - M0).normalized() * 30 + V((-6, -3, -6)), 24, 8.0)])
+      (600, M0 + V((-10.0, -22.0, 38.0)), SC + V((0.0, 0.0, -45.0)), 24, 8.0)])
 LE = lambda x, y, z, f: LOTP('LotE', (x, y, z), f)
 shot([(601, V((70.0, 0.0, 22.0)), LE(0, 0, 3, 601), 28, 8.0),
       (652, V((88.0, 22.0, 21.0)), LE(10, 0, 1, 652), 28, 8.0),
       (700, LE(15.2, 4.5, 1.6, 700), LE(12.2, 1.2, 0.0, 700), 26, 8.0),
-      (745, LE(13.5, -11.0, 1.4, 745), LE(6.5, -7.5, 0.6, 745), 28, 8.0),
-      (786, LE(14.0, 4.0, 1.5, 786), LE(11.8, 2.3, 1.0, 786), 36, 8.0),
-      (815, LE(15.0, 6.0, 3.0, 815), LE(9.0, 3.0, 2.5, 815), 30, 8.0)])
-shot([(816, HW(8.5, 4.2, 3.0), HW(2.7, 2.3, 1.8), 26, 8.0),
-      (846, HW(5.6, 3.4, 2.25), HW(2.5, 2.25, 1.6), 28, 6.3)])
+      (724, LE(15.0, 3.6, 1.7, 724), LE(12.0, 0.8, 0.1, 724), 27, 8.0)])
+shot([(725, LE(14.2, -11.6, 1.5, 725), LE(6.5, -7.5, 0.6, 725), 28, 8.0),
+      (785, LE(13.4, -10.6, 1.4, 785), LE(6.5, -7.4, 0.6, 785), 30, 8.0)])
+shot([(786, LE(14.0, 4.0, 1.5, 786), LE(11.8, 2.3, 1.0, 786), 36, 8.0),
+      (815, LE(14.4, 4.6, 2.2, 815), LE(10.5, 2.6, 1.8, 815), 32, 8.0)])
+# mint porch: camera through the gap between the porch columns (house y 1.39-2.63), MAIN floats in along y 2.2
+shot([(816, HW(9.6, 1.55, 3.0), HW(2.6, 2.2, 1.8), 26, 8.0),
+      (846, HW(6.1, 1.60, 2.3), HW(2.5, 2.2, 1.6), 28, 6.3)])
 # ---- Sh5 palm on the door, it swings in, push with him to the warm doorway (over his right shoulder, +Y side)
 shot([(847, HW(4.5, 3.05, 2.15), HW(2.45, 2.25, 1.55), 30, 5.6),
       (880, HW(4.05, 2.95, 2.05), HW(2.45, 2.25, 1.55), 32, 5.6),
@@ -107,8 +116,8 @@ shot([(2131, HW(1.55, -1.18, 2.36), STC, 32, 5.6),
       (2352, HW(2.62, -1.38, 2.38), EYE(2352) + HL.to_3x3() @ V((0.25, 0, 0)), 34, 4.0)])
 # ---- Sh14 telephoto past his shoulder: the house materialises where the station was
 HOMEC = OB['LotHome'].location + V((0, 0, 5.0))
-shot([(2353, HW(1.95, -1.17, 2.34), HOMEC, 70, 8.0),
-      (2532, HW(2.32, -1.07, 2.31), HOMEC, 85, 8.0)])
+shot([(2353, OTS(2353, HOMEC, 0.55, 0.26, 0.06), HOMEC, 50, 8.0),
+      (2532, OTS(2532, HOMEC, 0.42, 0.24, 0.05), HOMEC, 65, 8.0)])
 # ---- Sh15 cut to the childhood home: approach to the porch
 shot([(2533, H5W(16.0, 4.5, 5.0), H5W(3.4, 0.75, 2.7), 28, 8.0),
       (2625, H5W(7.4, 1.6, 2.85), H5W(3.4, 0.75, 2.6), 30, 6.3)])

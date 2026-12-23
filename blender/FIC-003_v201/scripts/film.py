@@ -111,19 +111,19 @@ for f, side, lz in ((215, 'L', 0.28), (250, 'L', -0.04)):
 arms_relax(354, M0 + V((0.05, 0.06, 0.02)), Y0 + 18); arms_relax(513, M0 + V((0.14, 0.16, 0.0)), Y0 + 36, spread=0.03)
 pk(444, Neck=(-2, 18, 0), Head=(-3, 22, 0)); pk(470, Neck=(-2, 26, 0), Head=(-3, 34, 0)); pk(513, Neck=(-1, 26, 0), Head=(-2, 32, 0))
 gp(1, 'L', 'flat'); gp(200, 'L', 'flat'); gp(240, 'L', 'relaxed'); gp(1, 'R', 'relaxed')
-FACEB += [(1, 'neutral', 6), (60, 'focus', 14), (170, 'neutral', 10), (200, 'focus', 10), (232, 'awe', 10), (300, 'awe_smile', 18),
+FACEB += [(1, 'neutral', 6), (40, 'halfsmile', 16), (120, 'concentrate', 12), (170, 'neutral', 10), (200, 'focus', 10), (232, 'awe', 10), (300, 'awe_smile', 18),
           (360, 'awe', 12), (460, 'awe', 8), (520, 'awe_smile', 16)]
 BLINKS += [40, 130, 186, 330, 410, 490]
 
 # ---- Sh4 tail / Sh5: arrives at the mint porch (f700-960). MAIN-yaw facing the door (house -X)
 MY = math.degrees(MINT_YAW) + 180.0
 def HW(x, y, z): return HL @ V((x, y, z))
-D0 = HW(3.30, 2.20, 0.45 + HIP_H + 0.16)                  # floating just off the porch, facing the door
-rk(601, HW(6.5, 3.6, 2.3), MY + 25, mode='C')
-rk(800, HW(5.0, 2.9, 1.9), MY + 15); rk(846, HW(3.65, 2.25, 0.45 + HIP_H + 0.22), MY + 4)
+D0 = HW(3.30, 2.18, 0.45 + HIP_H + 0.16)                  # floating just off the porch, facing the door
+rk(601, HW(7.8, 2.2, 2.2), MY, mode='C')
+rk(800, HW(5.4, 2.2, 1.95), MY); rk(846, HW(3.65, 2.2, 0.45 + HIP_H + 0.22), MY)
 rk(880, D0, MY); rk(925, HW(2.95, 2.175, 0.45 + HIP_H + 0.16), MY); rk(960, HW(2.30, 2.175, 0.45 + HIP_H + 0.14), MY)
 fpose(601); fpose(960, LeftUpLeg=(18, 0, -4), RightUpLeg=(10, 0, 4))
-arms_relax(601, HW(6.5, 3.6, 2.3), MY + 25); arms_relax(846, HW(3.65, 2.25, 0.45 + HIP_H + 0.22), MY + 4)
+arms_relax(601, HW(7.8, 2.2, 2.2), MY); arms_relax(846, HW(3.65, 2.2, 0.45 + HIP_H + 0.22), MY)
 # right palm flat on the door (outer face x = 2.4625 + 0.012), pushes it open as the door swings (hinge y=1.70, +Z = inward)
 DOOR = OB[sc['MINT_DOOR']]
 def door_pt(f, ang_deg, y, z):
@@ -353,8 +353,17 @@ WPOSE = {2600: dict(Spine=(0, 0, 0), Head=(0, 0, 0), Neck=(0, 0, 0)),
 for f, d in WPOSE.items(): CH.key_pose(wrig, f, d)
 # her face: warm soft smile; lip sync for "You took longer than the others" (f3008-3141)
 WF = [(2600, 'warm', 8), (2760, 'warm', 10), (2900, 'knowing', 18)]
-LIPS = [(3008, 'speak_O'), (3020, 'speak_M'), (3030, 'speak_O'), (3044, 'speak_E'), (3054, 'speak_A'), (3066, 'speak_E'), (3076, 'speak_A'),
-        (3088, 'speak_E'), (3098, 'speak_A'), (3110, 'speak_O'), (3124, 'speak_E'), (3136, 'knowing')]
+# lip sync keyed from the client VO word times (FIC-003_VO.words.json), mapped back into plan frames (timemap)
+import json as _json, timemap as _TM
+_W = _json.load(open(os.path.join(AS, 'FIC-003_VO.words.json')))
+_VIS = {'you': ['speak_O'], 'took': ['speak_O', 'speak_M'], 'longer': ['speak_A', 'speak_E'], 'than': ['speak_A'], 'the': ['speak_E'],
+        'others.': ['speak_O', 'speak_E'], 'others': ['speak_O', 'speak_E']}
+_i0 = max(i for i, w in enumerate(_W) if w[2].lower().startswith('you'))
+LIPS = []
+for w in _W[_i0:]:
+    vs = _VIS.get(w[2].lower().strip(',.'), ['speak_A']); d = (w[1] - w[0]) / len(vs)
+    for k, v in enumerate(vs): LIPS.append((round(_TM.unwarp(_TM.F(w[0] + k * d))), v))
+LIPS.append((round(_TM.unwarp(_TM.F(_W[-1][1] + 0.05))), 'knowing'))
 for f, nm in LIPS: WF.append((f, nm, 4))
 WF.append((3150, 'knowing', 10))
 CH.face_beats(wbody, WF, FEND)
@@ -381,7 +390,7 @@ for o in OB:
 # station dissolve (STATION_T 0 -> 1.3 over f2250-2350), home build (HOME_T 0 -> 1.3 over f2365-2500): keyed scene props
 for f, v in ((1, 0.0), (2250, 0.0), (2350, 1.3), (FEND, 1.3)):
     sc['STATION_T'] = v; sc.keyframe_insert('["STATION_T"]', frame=f)
-for f, v in ((1, 0.0), (2365, 0.0), (2500, 1.3), (FEND, 1.3)):
+for f, v in ((1, 0.0), (2353, 0.05), (2500, 1.3), (FEND, 1.3)):
     sc['HOME_T'] = v; sc.keyframe_insert('["HOME_T"]', frame=f)
 set_interp(sc, 'LINEAR')
 # childhood lights off until the house is built (they would light the station earlier)
