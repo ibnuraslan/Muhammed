@@ -33,6 +33,30 @@ if not strips:
 else:
     for st in strips:
         if st.type == 'SOUND': st.sound.filepath = VO
+# ---- size budget (<95 MB): drop the unused scrub-cap shell, HDRI + non-character textures above 1K -> 1K
+cap = bpy.data.objects.get('Main_ScrubCap')
+if cap: bpy.data.objects.remove(cap, do_unlink=True)
+for im in list(bpy.data.images):
+    if im.size[0] * im.size[1] == 0 or im.name.startswith(('Main_', 'Woman_')): continue
+    if im.name.endswith('.hdr') or im.filepath.endswith('.hdr'):
+        if im.size[0] > 1024:
+            im.scale(1024, 512); p = os.path.join(TMP, 'hdri_1k.hdr'); im.file_format = 'HDR'; im.save(filepath=p)
+            new = bpy.data.images.load(p); im.user_remap(new); new.name = im.name + '_1k'
+        continue
+    nm_ = im.name.lower()
+    if any(k in nm_ for k in ('post_', 'sticker', 'diag_', 'keyboard', 'eyechart', 'vitals', 'kid', 'whisper', 'paper', 'bubble')): continue
+    big_surface = any(k in nm_ for k in ('terrazzo', 'plaster', 'tiles', 'wood_floor', 'oak_wood'))
+    cap_ = 1024 if big_surface else 512      # small props are small on screen
+    if max(im.size) > cap_:
+        w, h = im.size; f_ = cap_ / max(w, h); im.scale(max(1, int(w * f_)), max(1, int(h * f_)))
+        alpha_ = any(k in nm_ for k in ('opacity', 'alpha', 'logo')) or (im.alpha_mode != 'NONE' and im.depth in (32, 64, 128) and nm_.endswith('.png') and 'opacity' in nm_)
+        cs = im.colorspace_settings.name
+        base_ = os.path.splitext(os.path.basename(im.filepath) or im.name)[0] + '_%d' % cap_
+        p = os.path.join(TMP, base_ + ('.png' if alpha_ else '.jpg'))
+        im.file_format = 'PNG' if alpha_ else 'JPEG'; im.save(filepath=p, quality=88) if not alpha_ else im.save(filepath=p)
+        new = bpy.data.images.load(p); new.colorspace_settings.name = cs
+        if not alpha_: new.alpha_mode = 'NONE'
+        im.user_remap(new); new.name = im.name + '_s'
 # ---- textures
 seen = {}
 for im in list(bpy.data.images):

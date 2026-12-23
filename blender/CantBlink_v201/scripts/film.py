@@ -189,7 +189,7 @@ LAPTOP = OB.new('Laptop', None); C_FX.objects.link(LAPTOP)
 alu = bpy.data.materials.new('Alu'); alu.use_nodes = True; pa = alu.node_tree.nodes['Principled BSDF']
 pa.inputs['Base Color'].default_value = (*srgb('#C9CED3'), 1); pa.inputs['Metallic'].default_value = 0.9; pa.inputs['Roughness'].default_value = 0.28
 LBASE = rbox('LaptopBase', (0.235, 0.33, 0.014), (0, 0, 0.007), alu, C_FX, 0.004, LAPTOP)
-KB = plane('LaptopKeys', 0.20, 0.30, (0.0, 0.0, 0.0142), (0, 0, math.radians(90)), img_surface('Keys', TEX + 'keyboard.png', 0.5), C_FX, LAPTOP)
+KB = plane('LaptopKeys', 0.30, 0.13, (-0.01, 0.0, 0.0142), (0, 0, math.radians(90)), img_surface('Keys', TEX + 'keyboard.png', 0.5), C_FX, LAPTOP)
 LHINGE = OB.new('LaptopHinge', None); C_FX.objects.link(LHINGE); LHINGE.parent = LAPTOP; LHINGE.location = (0.115, 0, 0.014)
 LHINGE.rotation_euler = (0, math.radians(-105 + 90), 0)
 LLID = rbox('LaptopLid', (0.008, 0.33, 0.225), (0.004, 0, 0.1125), alu, C_FX, 0.004, LHINGE)
