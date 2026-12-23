@@ -326,6 +326,25 @@ pil.data.materials.append(mat_basic('PillowMat', '#F4F7F8', 0.8)); link_to(pil, 
 mattress = [o for o in OB if o.name.startswith('Scaniverse.001_Scaniverse.004_main.003_0') and o.type == 'MESH']
 PXW = proxy([MBODY, OB['Main_Shirt'], OB['Main_Trousers'], OB['Main_Footwear']] + mattress, WARD_F, 'ProxyWard')
 blanket_m = mat_basic('Blanket', '#8FC3E0', 0.9)
-BL = hsheet('Blanket', PXW, WARD.x + 0.50, WARD.x + 1.30, WARD.y + 5.64, WARD.y + 6.62, 44, 54, 0.012, 0.52, blanket_m)
+BL = hsheet('Blanket', PXW, WARD.x + 0.50, WARD.x + 1.12, WARD.y + 5.64, WARD.y + 6.62, 44, 54, 0.012, 0.52, blanket_m)
 OB.remove(PXW)
 hide_ranges(BL, [(WARD_F, FEND)]); hide_ranges(pil, [(WARD_F, FEND)])
+
+# ---- DA KRAS FILMS print on MAIN's ward gown (chest), rigid on Spine2: in frame through S15-S17 (logo >= 1.5 s, in-scene surface)
+LOGO_P = os.path.abspath(os.path.join(HERE, '..', '..', 'assets', 'brand', 'DaKrasFilms_logo_dark.png'))
+sc.frame_set(1); vl.update()
+sp2 = MRIG.matrix_world @ MRIG.pose.bones[P + 'Spine2'].head
+lim = bpy.data.images.load(LOGO_P, check_existing=True); lar = lim.size[1] / max(1, lim.size[0])
+bpy.ops.mesh.primitive_plane_add(size=1); lg = bpy.context.active_object; lg.name = 'Logo_Gown'
+bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.subdivide(number_cuts=12); bpy.ops.object.mode_set(mode='OBJECT')
+R3 = MR.matrix_world.to_3x3().normalized(); nrm = R3 @ V((1, 0, 0)); upv = R3 @ V((0, 1, 0)); xv = upv.cross(nrm)   # text reads across his chest from his right side
+Mlg = Matrix((xv * 0.15, upv * 0.15 * lar, nrm)).transposed().to_4x4(); Mlg.translation = sp2 + nrm * 0.16 + (R3 @ V((0, 0, 1))) * 0.02
+lg.matrix_world = Mlg
+sw = lg.modifiers.new('SW', 'SHRINKWRAP'); sw.target = OB['Main_Shirt']; sw.wrap_method = 'NEAREST_SURFACEPOINT'; sw.offset = 0.004
+vl.objects.active = lg
+with bpy.context.temp_override(object=lg, active_object=lg): bpy.ops.object.modifier_apply(modifier='SW')
+lm = bpy.data.materials.new('Logo_GownMat'); lm.use_nodes = True; N = lm.node_tree.nodes; L = lm.node_tree.links; Pn = N['Principled BSDF']
+t = N.new('ShaderNodeTexImage'); t.image = lim; L.new(t.outputs['Color'], Pn.inputs['Base Color']); L.new(t.outputs['Alpha'], Pn.inputs['Alpha'])
+Pn.inputs['Roughness'].default_value = 0.8
+lg.data.materials.append(lm); link_to(lg, C_PR); parent_to_bone(lg, MRIG, 'Spine2')
+hide_ranges(lg, [(WARD_F, FEND)])

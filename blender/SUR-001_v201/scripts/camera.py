@@ -108,10 +108,10 @@ l, t = around(4420, 48, 6, 0.62); ck(4420, l, t, 32, 8)
 sc.frame_set(4560); vl.update(); HC2 = (IKM['R'][0].matrix_world.translation + IKM['L'][0].matrix_world.translation) / 2
 ck(4535, HC2 + V((0.10, -0.68, 0.18)), HC2, 34, 8); ck(4580, HC2 + V((0.18, -0.62, 0.14)), HC2, 34, 8)
 sc.frame_set(4615); vl.update(); FT2 = (MRIG.matrix_world @ MRIG.pose.bones[P + 'RightFoot'].head + MRIG.matrix_world @ MRIG.pose.bones[P + 'LeftFoot'].head) / 2
-ck(4600, FT2 + V((0.05, -0.70, 0.30)), FT2 + V((0, 0, 0.04)), 32, 8); ck(4644, FT2 + V((-0.10, -0.66, 0.32)), FT2 + V((0, 0, 0.05)), 32, 8)
+ck(4600, WARD + V((2.35, 5.05, 1.30)), WARD + V((1.30, 6.13, 0.80)), 28, 8); ck(4644, WARD + V((2.30, 5.15, 1.36)), WARD + V((1.20, 6.13, 0.82)), 28, 8)
 # S17: glide back to frame 1's composition (same az/el/dist in the head basis), then a slow push to the end
-for f, az, el, d, ln in ((4720, 60, 0, 0.70, 30), (4800, 52, -8, 0.52, 30), (4958, 50, -7, 0.50, 30), (5100, 48, -6, 0.47, 31), (FEND, 44, -5, 0.42, 32)):
-    l, t = around(f, az, el, d); ck(f, l, t, ln, 8)
+for f, az, el, d, ln in ((4720, 58, 4, 0.85, 28), (4800, 52, 2, 0.80, 28), (4958, 50, 0, 0.76, 28), (5100, 48, 0, 0.74, 28), (FEND, 46, 0, 0.72, 28)):
+    l, t = around(f, az, el, d, look=V((0.13, 0, -0.04))); ck(f, l, t, ln, 8)   # face + the gown logo (tail)
 
 def key_camera():
     ks = sorted(CK, key=lambda k: k[0]); prev = None; cuts = set(); hold = {}

@@ -199,6 +199,9 @@ wr.location = WARD; wr.scale = (0.175,) * 3
 for n in list(wr.children_recursive):
     if n.name.startswith('Cube.') is False and n.name in ('Cube', 'Icosphere'):
         n.hide_render = True; n.hide_viewport = True
+# the scan's wall TV sits where our ward monitor hangs: hidden (our monitor replaces it)
+for n in list(wr.children_recursive):
+    if n.name.startswith('Cube.004_tv'): n.hide_render = True; n.hide_viewport = True
 # mint walls: tint the scanned wall material
 for m in bpy.data.materials:
     if m.name == 'wall2' and m.use_nodes:

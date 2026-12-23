@@ -83,7 +83,7 @@ for im in list(bpy.data.images):
             continue
     p = os.path.join(TMP, f'tx_{abs(hash(im.name)) % 10**8}.jpg'); cs = im.colorspace_settings.name
     im.file_format = 'JPEG'
-    try: im.save(filepath=p, quality=74)
+    try: im.save(filepath=p, quality=68)
     except Exception as e: print('skip', im.name, e); continue
     new = bpy.data.images.load(p); new.colorspace_settings.name = cs; new.alpha_mode = 'NONE'
     im.user_remap(new); new.name = im.name + '_k'
