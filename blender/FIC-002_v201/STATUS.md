@@ -45,3 +45,16 @@
 - **Measured: 540×960, 4 spp + OIDN, no motion blur, 4 threads: ~13 s/frame** (6 spp + motion blur: ~22 s/frame).
 - **Preview pass started 23:28 UTC** on build 5 (`film5.blend`): odd frames 1–3509 (30 fps), 2 workers × 2 threads →
   1755 frames × ~13 s ≈ **6.3 h, ETA ≈ 05:45 UTC**. Changed ranges will be re-rendered and spliced as fixes land.
+
+## 23:15 UTC (clock check: the entries labelled 21:45 / 23:30 were stamped ahead of real time; real ≈ 21:00 / 22:25)
+- **Client VO arrived** (blender/director/vo/FIC-002_VO.mp3, 44.67 s). Transcribed (faster-whisper): matches the script word for word
+  (132 words, speech 0.00–44.34 s). Provisional timing was 56.49 s → ×0.79 overall.
+- Build 6 (all watch/limb fixes) retimed to the VO with per-sentence anchors (`scripts/FIC-002.anchors.json`, 24 anchors):
+  **frames 1–2781** (44.34 s VO + 2.0 s moving tail), 73,894 keys warped, VO strip in. Captions rebuilt from the VO word times
+  (50 chunks), SFX cues warped through the same anchors, CC-BY line 36.35–41.35 s.
+- Limb check on build 5 (every 10th frame): WOMAN 0, SECOND 0, MAIN 6 small (fork grab/put-down into the plate → fixed in build 6),
+  OLDER right-hand pinch 2 cm into the plate rim during the carry (→ grip moved out in build 6).
+- Speed: ~11 s/frame at 540×960 regardless of samples (per-frame deformation of the 4 high-poly cast meshes + 2 s compositor).
+- **VO-timed preview started 23:13 UTC** on `film7.blend`: odd frames 1–2781 (1391 frames, 30 fps), 3 spp + OIDN, preview bounces,
+  2 workers × 2 threads. **ETA ≈ 02:15 UTC.** Watching pages as they land; the 2K is an upscale of the watched preview.
+- Retime risk to watch: some beats compress up to ~0.5× (B12 "Everyone laughs", B18 the wreck reveal).

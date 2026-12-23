@@ -1,7 +1,15 @@
 """FIC-002 v201: SFX for every visible action (CC0 clips from the studio sfx_library, list in sfx_pick.txt), beds per location,
 under the client's VO when it exists. python3 mix_sfx.py CLIPS_DIR OUT.wav [VO.mp3]   (cue frames are film frames at 60 fps)"""
 import sys, subprocess, numpy as np
-SR = 48000; FEND = 3510
+SR = 48000
+import json, os
+_AN = json.load(open(os.environ.get('FM_ANCHORS', '/home/user/work/vo/FIC-002.anchors.json')))
+AN = [(a, b) for a, b, _ in _AN['anchors']]; FEND = _AN['end']
+def warp(x):
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 CL, OUT = sys.argv[1], sys.argv[2]; VO = sys.argv[3] if len(sys.argv) > 3 else None
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
@@ -24,8 +32,9 @@ def clip(name, start=0.0, dur=None):
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     x = clip(name, start, dur) * 10 ** (db / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
-    i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
+    i = int((warp(frame) - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 def bed(name, f0, f1, db, start=0.0):
+    f0, f1 = warp(f0), warp(f1)
     x = dec(f'{CL}/{name}.mp3', start, (f1 - f0) / 60 + 0.1)
     x = fade(norm(x), 1.0, 1.5) * 10 ** (db / 20)
     i = int((f0 - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
@@ -59,8 +68,8 @@ C += [(2680, 'brake', -26, 0.0, 0.8), (2715, 'slap', -34), (2745, 'slap', -34), 
 C += [(f, 'step%d' % (1 + k % 3), -24) for k, f in enumerate(range(2935, 3011, 18))]
 C += [(2940, 'glass', -34, 4.0, 0.4), (2976, 'glass', -34, 4.6, 0.4), (2960, 'torchclick', -18), (3150, 'paper', -28, 0.0, 0.8), (3320, 'paper', -30, 1.0, 0.8)]
 # engine bed inside the car while driving and stopped (stops at the impact)
-x = dec(f'{CL}/onroad.mp3', 0.0, (2836 - 2583) / 60); x = fade(norm(x), 0.3, 0.05) * 10 ** (-26 / 20)
-i = int((2583 - 1) / 60 * SR); mix[i:i + len(x)] += x[:N - i]
+x = dec(f'{CL}/onroad.mp3', 0.0, (warp(2836) - warp(2583)) / 60); x = fade(norm(x), 0.3, 0.05) * 10 ** (-26 / 20)
+i = int((warp(2583) - 1) / 60 * SR); mix[i:i + len(x)] += x[:N - i]
 for c in C: cue(*c)
 pk = np.abs(mix).max(); mix = mix / max(pk, 1.0) * 0.95 if pk > 1.0 else mix
 import wave

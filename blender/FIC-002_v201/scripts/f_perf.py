@@ -277,7 +277,7 @@ def rim_palm(plate_c, side, lift=0.0):
     toward = V((0, 1, 0))                     # the chef stands at +Y
     sgn = 1 if side == 'L' else -1
     side_v = V((1, 0, 0)) * (1 if side == 'L' else -1)
-    return plate_c + toward * (0.205 if side == 'L' else 0.195) + side_v * 0.06 + V((0, 0, 0.045 + lift))
+    return plate_c + toward * (0.205 if side == 'L' else 0.215) + side_v * 0.06 + V((0, 0, 0.045 + lift))
 for side, key in (('L', 'W'), ('R', 'M')):
     pc = CL[key]
     o.hand(side, 395, rim_palm(pc, side, 0.05), V((0.0, -1, -0.25)), V((0, 0, -1)) if False else V((-0.2 if side == 'L' else 0.2, 0, -1)), 1.0, 'low')
@@ -500,15 +500,15 @@ w.hand('R', 2290, FORK_REST + V((0.045, 0.012, 0.025)), V((-1, 0.2, -0.3)), V((0
 w.hand('R', 2310, FORK_REST + V((0.12, 0.04, 0.12)), V((-1, 0.2, -0.4)), V((0, 0, -1)), 1.0, 'low')
 w.hand('R', 2340, V((HX + 0.40, 0.50, TZ + 0.03)), V((-1, 0.1, -0.1)), V((0, 0, -1)), 1.0, 'low'); w.grip(2340, 'R', 'relaxed')
 # his pickup (right hand, fist round the handle) 2350, the crumb to the lips 2410-2425, fork down 2470
-m.hand('R', 2338, FORK_REST + V((0.02, -0.08, 0.10)), V((0.3, 1, -0.4)), V((0, 0, -1)), 1.0, 'low'); m.grip(2338, 'R', 'relaxed')
-m.hand('R', 2350, FORK_REST + V((0.0, -0.075, 0.048)), V((0.3, 1, -0.3)), V((0.2, 0, -1)), 1.0, 'low'); m.grip(2350, 'R', 'fist')
+m.hand('R', 2338, FORK_REST + V((0.08, -0.02, 0.12)), V((0.3, 1, -0.4)), V((0, 0, -1)), 1.0, 'low'); m.grip(2338, 'R', 'relaxed')
+m.hand('R', 2350, FORK_REST + V((0.085, -0.01, 0.045)), V((0.3, 1, -0.3)), V((0.2, 0, -1)), 1.0, 'low'); m.grip(2350, 'R', 'fist')
 m.hand('R', 2378, PLATE_H + V((0.0, -0.20, 0.22)), V((0.1, 1, -0.6)), V((0.3, 0, -1)), 1.0, 'low')
 m.hand('R', 2384, PLATE_H + V((0.0, -0.20, 0.19)), V((0.1, 1, -0.7)), V((0.3, 0, -1)), 1.0, 'low')
 LIPS = lambda f: mA.W(f, 0.17, -0.05, 1.12)
 m.handL('R', 2412, (0.27, -0.07, 1.10), (-0.35, 0.25, 0.75), (0.1, 0.9, 0.2), 1.0, 'low')
 m.handL('R', 2440, (0.29, -0.09, 1.07), (-0.35, 0.25, 0.75), (0.1, 0.9, 0.2), 1.0, 'low')
-m.hand('R', 2475, PLATE_H + V((0.12, -0.12, 0.08)), V((0.1, 1, -0.4)), V((0.3, 0, -1)), 1.0, 'low')
-m.hand('R', 2490, PLATE_H + V((0.12, -0.12, 0.06)), V((0.1, 1, -0.3)), V((0.3, 0, -1)), 1.0, 'low'); m.grip(2490, 'R', 'fist'); m.grip(2498, 'R', 'relaxed')
+m.hand('R', 2475, FORK_REST + V((0.085, -0.03, 0.09)), V((0.1, 1, -0.4)), V((0.3, 0, -1)), 1.0, 'low')
+m.hand('R', 2490, FORK_REST + V((0.085, -0.03, 0.05)), V((0.1, 1, -0.3)), V((0.3, 0, -1)), 1.0, 'low'); m.grip(2490, 'R', 'fist'); m.grip(2498, 'R', 'relaxed')
 rest_table(m, 'R', 2520, 0.30, 0.26)
 # ---- party hats (WOMAN-B and SECOND, from the time jump) and the officer cap (SECOND, from 2898)
 def head_local(rig, bone, world_pt, f):
