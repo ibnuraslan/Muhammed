@@ -106,7 +106,7 @@ for f in range(1236, 1290, 7):      # racing heart: 2 beats in 7 frames
     for d_, s_ in ((0, 1.0), (2, 1.35), (4, 1.05), (5, 1.25), (7, 1.0)):
         ho.scale = (s_,) * 3; ho.keyframe_insert('scale', frame=f + d_)
 XR = [xd, xrr, ho]
-ramp_vis(XR, 1236, 1288)
+ramp_vis(XR, 1236, 1286)
 # D7 dotted cyan line along his lone track (b20 "continued alone"), dashes pop in from behind him forward
 DASH = []
 for k in range(26):
