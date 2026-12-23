@@ -230,8 +230,8 @@ EL = eyes_of(LEAD); EE = eyes_of(EMP)
 EMS = OFF['emp_screen']
 ck(317, lambda f: OL(0.35, 0.335 + 0.30, DZ + 0.33), lambda f: OL(0.35, 0.335, DZ + 0.33), 45, 8)        # out of EMP's monitor (match of the booth monitor)
 ck(340, lambda f: OL(0.40, 0.335 + 0.62, DZ + 0.40), lambda f: OL(0.35, 0.335, DZ + 0.31), 40, 8)
-ck(345, lambda f: LOC(OO, 0.42, 1.45, 1.62), rel(EL, (0, 0, -0.05)), 50, 2.8)                 # over EMP's soft shoulder onto LEAD
-ck(358, lambda f: LOC(OO, 0.30, 1.40, 1.60), rel(EL, (0, 0, -0.05)), 52, 2.8)
+ck(345, lambda f: LOC(OO, -0.32, 1.30, 1.62), rel(EL, (0, 0, -0.05)), 50, 2.8)                 # over EMP's soft shoulder onto LEAD
+ck(358, lambda f: LOC(OO, -0.24, 1.26, 1.60), rel(EL, (0, 0, -0.05)), 52, 2.8)
 ck(361, lambda f: LOC(OO, 0.55, -0.35, 1.05), lambda f: (sc.frame_set(f), TAB.matrix_world.translation + V((0, 0.05, 0.01)))[1], 40, 5.6)    # EMP's hand slides the tablet over
 ck(405, lambda f: LOC(OO, 0.35, -0.48, 1.08), lambda f: (sc.frame_set(f), TAB.matrix_world.translation + V((0, 0.02, 0.01)))[1], 40, 5.6)
 ck(406, lambda f: TAB_DESK + V((0.02, -0.27, 0.30)), lambda f: TAB_DESK + V((0, -0.05, 0.0)), 50, 8)   # tablet mock-ups
