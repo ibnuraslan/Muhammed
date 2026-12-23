@@ -78,8 +78,8 @@ EARP = ear
 shot(1003, 1063, [(1003, (1.0, E_ - 22, 6.5), (1.45, E_ - 1.2, 0.2), 24, 8), (1025, (2.85, E_ - 4.2, 1.45), (1.45, E_ - 0.9, 0.3), 38, 7.1),
                   (1040, EARP + V((0.55, 0.3, 0.12)), EARP, 80, 8), (1063, EARP + V((0.6, 0.15, 0.1)), EARP, 80, 8)])
 shot(1064, 1099, [(1064, face(1064) + V((0.72, 0.45, 0.05)), face(1064), 70, 7.1), (1099, face(1099) + V((0.75, 0.25, 0.1)), face(1099), 70, 7.1)])
-shot(1100, 1180, [(1100, CANP + V((0.3, -0.75, 0.3)), CANP + V((0, 0, 0.12)), 50, 7.1), (1124, CANP + V((0.15, -0.95, 0.42)), CANP + V((-0.35, 0, 0.08)), 45, 7.1),
-                  (1140, (2.35, WYP - 1.05, 0.75), (1.3, WYP, 0.02), 40, 7.1), (1180, (2.2, WYP - 1.2, 0.85), (1.4, WYP, 0.02), 38, 7.1)])
+shot(1100, 1130, [(1100, CANP + V((0.3, -0.75, 0.3)), CANP + V((0, 0, 0.12)), 50, 7.1), (1130, CANP + V((0.22, -0.68, 0.34)), CANP + V((0, 0, 0.13)), 54, 7.1)])   # logo can + brush dip
+shot(1131, 1180, [(1131, (2.35, WYP - 1.05, 0.75), (1.3, WYP, 0.02), 40, 7.1), (1180, (2.2, WYP - 1.2, 0.85), (1.4, WYP, 0.02), 38, 7.1)])
 shot(1181, 1259, [(1181, (2.0, WYP - 1.0, 0.65), (1.45, WYP, 0.0), 45, 7.1), (1242, (1.6, WYP - 1.4, 0.9), (1.1, WYP, 0.0), 32, 7.1),
                   (1259, (1.4, WYP - 1.6, 1.1), (0.9, WYP, 0.0), 30, 7.1)])
 shot(1260, 1373, [(1260, (2.4, E_ + 2.6, 2.2), (0.9, E_ - 12, 0.0), 28, 8), (1300, (2.5, E_ + 4.0, 4.4), (0.9, E_ - 45, 0.0), 26, 8),
@@ -117,7 +117,7 @@ def stack_top(f):
 k18 = []
 for f in range(2403, 2565, 18):
     u = (f - 2403) / 161; top = stack_top(f)
-    ang = math.radians(-30 + 80 * u); dist = 10 + (50 if 2470 < f < 2530 else 0) * math.sin(math.pi * (f - 2470) / 60) if 2470 < f < 2530 else 10
+    ang = math.radians(-30 + 80 * u); dist = 4.5 + 50 * math.sin(math.pi * (f - 2470) / 60) if 2470 < f < 2530 else 4.5
     k18.append((f, V((BASE.x + dist * math.cos(ang), BASE.y - dist * math.sin(ang), top - 1.5)), V((BASE.x, BASE.y, top - 0.5)), 30, 11))
 k18.append((2564, V((BASE.x + 8.0, BASE.y - 4.0, BASE.z + N_ST * SMOOT - 0.5)), V((BASE.x, BASE.y, BASE.z + N_ST * SMOOT + 0.4)), 35, 11))
 shot(2403, 2564, k18)
@@ -142,7 +142,7 @@ for si, (f0, f1, ks) in enumerate(SHOTS):
     fl = [pchip(fr, [V(k_[1])[i] for k_ in ks]) for i in range(3)]
     ft = [pchip(fr, [V(k_[2])[i] for k_ in ks]) for i in range(3)]
     fL = pchip(fr, [k_[3] for k_ in ks]); fF = pchip(fr, [k_[4] for k_ in ks])
-    whip_in = si > 0; whip_out = si < len(SHOTS) - 1
+    whip_in = si > 0; whip_out = si < len(SHOTS) - 1 and f1 not in (1804,)   # f1804: the whip-out swung through his dark shirt (black frame)
     for f in range(f0, f1 + 1):
         loc = V([c(f) for c in fl]); tgt = V([c(f) for c in ft])
         d = tgt - loc; dist = d.length
@@ -186,6 +186,13 @@ for f in range(1, FEND + 1):
 for fc in iter_fcurves(HUD.animation_data.action):
     for k_ in fc.keyframe_points: k_.interpolation = 'CONSTANT' if int(round(k_.co.x)) in jump_frames else 'LINEAR'
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5; sc.render.motion_blur_position = 'START'
+# S18: the camera rides 443 m up in 2.7 s: a near-closed shutter keeps the stacked copies sharp (no vertical streak)
+for f, v in ((1, 0.5), (936, 0.5), (937, 0.08), (962, 0.08), (963, 0.5), (2402, 0.5), (2403, 0.04), (2564, 0.04), (2565, 0.5)):   # + S09 face whips
+    sc.render.motion_blur_shutter = v; sc.render.keyframe_insert('motion_blur_shutter', frame=f)
+if sc.animation_data and sc.animation_data.action:
+    for fc in iter_fcurves(sc.animation_data.action):
+        if 'motion_blur_shutter' in fc.data_path:
+            for k_ in fc.keyframe_points: k_.interpolation = 'CONSTANT'
 json.dump({'shots': [(a, b) for a, b, _ in SHOTS]}, open(os.path.join(os.path.dirname(os.path.abspath(OUT)), 'shots.json'), 'w'))
 sc.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)

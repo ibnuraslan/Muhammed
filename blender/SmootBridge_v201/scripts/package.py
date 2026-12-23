@@ -42,6 +42,23 @@ for me in [m for m in bpy.data.meshes if m.name.startswith(('SmootStand', 'Smoot
 for o in list(bpy.data.objects):
     if o.name.startswith(('PROTO_', 'prop_')) and getattr(o.data, 'users', 2) <= 1 and not o.children:
         print('removed unused prototype', o.name); bpy.data.objects.remove(o)
+# ---- YOUNG B shares YOUNG A's (identical) mesh; B's recolour moves to an object-level material slot
+ya = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('Young_Body') and o.parent and o.parent.name == 'YoungA_Rig']
+yb = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('Young_Body') and o.parent and o.parent.name == 'YoungB_Rig']
+if ya and yb and len(ya[0].data.vertices) == len(yb[0].data.vertices):
+    mB = bpy.data.materials.get('YoungB_Mat'); old = yb[0].data
+    yb[0].data = ya[0].data
+    yb[0].material_slots[0].link = 'OBJECT'; yb[0].material_slots[0].material = mB
+    if old.users == 0: bpy.data.meshes.remove(old)
+    print('YoungB shares the YoungA mesh')
+# ---- duplicate packed images from appending the same rig twice ('model_rm' / 'model_rm.001', same size): merge
+import re as _re
+stems = {}
+for im in list(bpy.data.images):
+    if im.filepath or im.source != 'FILE' or not im.name.startswith('model_'): continue   # only the YOUNG rig's own textures
+    stem = _re.sub(r'\.\d{3}$', '', im.name)
+    if stem != im.name and stem in bpy.data.images and bpy.data.images[stem].size[:] == im.size[:]:
+        im.user_remap(bpy.data.images[stem]); print('merged packed duplicate', im.name)
 # ---- rig keys: the bake has a key on every frame (LINEAR); keep the odd frames (the 30 fps preview renders exactly these),
 # even frames interpolate linearly between them (60 fps final)
 from lib import iter_fcurves
@@ -62,7 +79,7 @@ for im in list(bpy.data.images):
 # ---- duplicate image loads (same file loaded by several materials): remap to one
 byname = {}
 for im in list(bpy.data.images):
-    if im.source != 'FILE': continue
+    if im.source != 'FILE' or not im.filepath: continue      # packed GLB textures have no path: never merge them by name
     key = os.path.basename(im.filepath)
     if key in byname and byname[key].size[:] == im.size[:]: im.user_remap(byname[key])
     else: byname[key] = im
@@ -71,7 +88,7 @@ seen = {}
 for im in list(bpy.data.images):
     if im.source != 'FILE' or im.users == 0: continue
     key = os.path.basename(im.filepath).replace('.001', '')
-    if key in seen and seen[key].size[:] == im.size[:]:
+    if key and key in seen and seen[key].size[:] == im.size[:]:
         im.user_remap(seen[key]); continue
     seen[key] = im
     name = os.path.basename(im.filepath) or im.name

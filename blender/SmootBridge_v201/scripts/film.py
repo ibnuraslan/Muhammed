@@ -79,20 +79,15 @@ YB = Actor(YOUNG_RIG, 'Young', 'YoungB')
 mB = YB.meshes[0].data.materials[0].copy(); mB.name = 'YoungB_Mat'; YB.meshes[0].data.materials[0] = mB
 ntB = mB.node_tree; pB = [n for n in ntB.nodes if n.type == 'BSDF_PRINCIPLED'][0]
 src = pB.inputs['Base Color'].links[0].from_socket
-sep = ntB.nodes.new('ShaderNodeSeparateColor'); sep.mode = 'HSV'; ntB.links.new(src, sep.inputs[0])
-# cream (low sat, high value) -> navy; red (hue ~0, sat high) -> bottle green; skin/hair kept
-cre = ntB.nodes.new('ShaderNodeMath'); cre.operation = 'LESS_THAN'; ntB.links.new(sep.outputs[1], cre.inputs[0]); cre.inputs[1].default_value = 0.22
-crv = ntB.nodes.new('ShaderNodeMath'); crv.operation = 'GREATER_THAN'; ntB.links.new(sep.outputs[2], crv.inputs[0]); crv.inputs[1].default_value = 0.62
-cm_ = ntB.nodes.new('ShaderNodeMath'); cm_.operation = 'MULTIPLY'; ntB.links.new(cre.outputs[0], cm_.inputs[0]); ntB.links.new(crv.outputs[0], cm_.inputs[1])
-redh = ntB.nodes.new('ShaderNodeMath'); redh.operation = 'GREATER_THAN'; ntB.links.new(sep.outputs[1], redh.inputs[0]); redh.inputs[1].default_value = 0.55
-redl = ntB.nodes.new('ShaderNodeMath'); redl.operation = 'LESS_THAN'; ntB.links.new(sep.outputs[0], redl.inputs[0]); redl.inputs[1].default_value = 0.04
-redh2 = ntB.nodes.new('ShaderNodeMath'); redh2.operation = 'GREATER_THAN'; ntB.links.new(sep.outputs[0], redh2.inputs[0]); redh2.inputs[1].default_value = 0.93
-ror = ntB.nodes.new('ShaderNodeMath'); ror.operation = 'MAXIMUM'; ntB.links.new(redl.outputs[0], ror.inputs[0]); ntB.links.new(redh2.outputs[0], ror.inputs[1])
-rm_ = ntB.nodes.new('ShaderNodeMath'); rm_.operation = 'MULTIPLY'; ntB.links.new(ror.outputs[0], rm_.inputs[0]); ntB.links.new(redh.outputs[0], rm_.inputs[1])
-navy = ntB.nodes.new('ShaderNodeMix'); navy.data_type = 'RGBA'; navy.blend_type = 'MULTIPLY'; ntB.links.new(cm_.outputs[0], navy.inputs[0])
-ntB.links.new(src, navy.inputs[6]); navy.inputs[7].default_value = (*srgb('#243A6B'), 1)
-grn = ntB.nodes.new('ShaderNodeMix'); grn.data_type = 'RGBA'; ntB.links.new(rm_.outputs[0], grn.inputs[0])
-ntB.links.new(navy.outputs[2], grn.inputs[6]); grn.inputs[7].default_value = (*srgb('#1F5C3A'), 1)
+# texture-space mask (assets/young_b_recolour_mask.png: R = red sweater/jeans, G = cream jacket; large cloth islands only, so the
+# skin, hands and face are never touched). Color blend keeps the folds and shading of the original texture.
+mimg = bpy.data.images.load(os.path.join(HERE, '..', 'assets', 'young_b_recolour_mask.png')); mimg.colorspace_settings.name = 'Non-Color'
+mt = ntB.nodes.new('ShaderNodeTexImage'); mt.image = mimg; mt.interpolation = 'Linear'
+sepm = ntB.nodes.new('ShaderNodeSeparateColor'); ntB.links.new(mt.outputs['Color'], sepm.inputs[0])
+navy = ntB.nodes.new('ShaderNodeMix'); navy.data_type = 'RGBA'; navy.blend_type = 'MULTIPLY'; ntB.links.new(sepm.outputs[1], navy.inputs[0])
+ntB.links.new(src, navy.inputs[6]); navy.inputs[7].default_value = (*srgb('#3A5A9A'), 1)
+grn = ntB.nodes.new('ShaderNodeMix'); grn.data_type = 'RGBA'; grn.blend_type = 'COLOR'; ntB.links.new(sepm.outputs[0], grn.inputs[0])
+ntB.links.new(navy.outputs[2], grn.inputs[6]); grn.inputs[7].default_value = (*srgb('#1F7A45'), 1)
 ntB.links.new(grn.outputs[2], pB.inputs['Base Color'])
 for o in MAINA.meshes: o.pass_index = 30
 YA.meshes[0].pass_index = 31; YB.meshes[0].pass_index = 31

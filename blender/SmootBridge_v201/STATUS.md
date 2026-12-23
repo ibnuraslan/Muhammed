@@ -90,3 +90,18 @@
 - Watched S05–S17 frames since the last entry. Fixed: the ear-ring close-up (f1043–1059) showed a "ghost face": the emissive ring's
   shadow on his cheek → devices and HUD never cast shadows; the S09 crane passed a lamp post (moved off the lamp line); S16
   pull-back through his torso → hard reframe to his face.
+
+## 19:43 UTC (T+6:30)
+- Main preview pass complete 19:05 (1410/1410). Assembled with VO + 109 SFX cues + 45 captions (47.0 s; the mix now runs to f2820).
+- **Watched the assembled preview start to finish** (24 contact pages, every frame, captions included). Fixed after the watch:
+  S09 face whips smeared (near-closed shutter f937–962), a black whip-out frame at f1803 (whip-in only there), S18 stack streak
+  (shutter 0.04 during the 443 m ride), stack ride camera 4.5 m (copies read as people).
+- style_check **PASS 5/5**; grade: luma median 135 (slightly above 90–120), p2 18, p98 207, SD 49, colourfulness 62, S 0.34.
+- Package bugs found by re-rendering frames from the packed file and comparing with the preview (RMSE): the duplicate-image remap
+  merged every packed GLB texture (empty path) onto one image (YOUNG black patches, pink car wheels) → fixed (path-less images are
+  never merged by name; only the twice-appended YOUNG textures are merged; YOUNG B shares A's mesh). Package 90.2 MB, factory-startup
+  load clean, all packed; RMSE vs preview 0.5–3.4 %.
+- Full-res test frame f41 (344 s on 4 cores) showed **green blotches on YOUNG B's face/hand** (the HSV recolour caught skin) →
+  texture-space mask (assets/young_b_recolour_mask.png, large cloth islands only), checked at 1080 crop: navy jacket, green
+  sweater/jeans, clean skin. Re-rendering B's ranges (f1–121, 317–437, 559–686, 1374–1522) now, then reassemble, repackage,
+  3 full-res test frames, push.

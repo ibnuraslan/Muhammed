@@ -9,7 +9,7 @@ def dec(p, start=0.0, dur=None):
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
 vo = dec(VO)
-N = len(vo) + SR
+N = max(len(vo) + SR, int(47.6 * SR))   # the film runs to f2820 (47.0 s)
 mix = np.zeros((N, 2))
 mix[:len(vo)] += vo
 def fade(x, fi=0.004, fo=0.05):
@@ -76,7 +76,7 @@ duck(2017, 2199, 0.15); duck(2403, 2729, 0.35)
 mix += fade(bed, 1.0, 1.5) * env[:, None] * 10 ** (-30 / 20)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:len(vo) + SR // 2]
+mix = mix[:max(len(vo) + SR // 2, int(47.05 * SR))]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
