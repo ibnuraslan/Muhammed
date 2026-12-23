@@ -109,3 +109,9 @@
 - 299/724 frames rendered; watched frames 1-597 (0-9.9 s): clean. S4 press rings + post outline, then the re-keyed S5:
   pull-back to a wide side with the aqua backdrop in frame, push-in with the earlobe rim glow, swing toward the back.
 - Measured 34 s/frame over the last hour; 425 frames left => ETA ~10:40 UTC.
+
+## 07:34 UTC: status 12
+- 409/724 frames rendered; watched frames 1-817 (0-13.6 s): clean. Stud outlined on "and the stud", S7 peel opens, pressure +
+  skin-break with the earlobe rim glow on "the skin".
+- Note for the fix list: the S7 section framing is a slow push for ~3 s (passes camera_check; reads calmer than the reference).
+- Measured 30 s/frame; 315 frames left => ETA ~10:10 UTC.
