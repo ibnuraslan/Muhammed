@@ -163,6 +163,9 @@ MON = OB.get('CartMonitor')
 mon_c = (MON.matrix_world @ V((0, 0, 0.28))) if MON else LOC(BO, -0.6, 2.9, 1.28)
 ck(261, lambda f: LOC(BO, 0.9, 1.0, 1.45), lambda f, m=mon_c: m, 35, 5.6)                        # push toward the monitor
 ck(316, lambda f, m=mon_c: m + (LOC(BO, 0.9, 1.0, 1.45) - m).normalized() * 0.42, lambda f, m=mon_c: m, 40, 8)
+for nm, loc, e, col in (('CartLight', LOC(BO, -0.4, 2.6, 2.4), 140, '#CFE6FF'), ('CartLight2', LOC(BO, 0.6, 3.4, 1.6), 60, '#FFE2C4')):
+    l_ = OB.new(nm, bpy.data.lights.new(nm, 'AREA')); C_BOOTH.objects.link(l_); l_.location = loc; l_.data.size = 1.2; l_.data.energy = e
+    l_.data.color = srgb(col); l_.rotation_euler = (LOC(BO, -0.7, 3.1, 0.8) - loc).to_track_quat('-Z', 'Y').to_euler()
 # screen on the booth cart monitor (same face-mesh image as EMP's monitor: the S1 -> S2 portal match)
 from set_office import plane_uv, img_mat
 _d = (LOC(BO, 0.9, 1.0, 1.45) - mon_c); _d.z = 0; _d.normalize()
@@ -173,25 +176,26 @@ BMS.data.materials.append(img_mat('BoothMonitorScreen_m', U('emp_monitor.png'), 
 # S2 · f317–703 · THE DEAL (office): LEAD seated across the desk, EMP behind it
 # =====================================================================================================================
 DZ = set_office.DESK_Z
-VCH = A.place(A.glb('officechair', size=1.05, axis='z'), C_OFF, LOC(OO, 0.0, -0.95, 0), (0, 0, 0), name='VisitorChair')
-LEAD.stance(317, OO.x + 0.0, OO.y - 0.92, 0.0, 90); LEAD.legs(317, 'sit')
-EMP.stance(317, OO.x + 0.1, OO.y + 0.88, 0.0, -90); EMP.legs(317, 'sit')
+VCH = A.place(A.glb('officechair', size=1.05, axis='z'), C_OFF, LOC(OO, 0.0, -0.83, 0), (0, 0, 0), name='VisitorChair')
+LEAD.stance(317, OO.x + 0.0, OO.y - 0.80, 0.0, 90); LEAD.legs(317, 'sit')
+EMP.stance(317, OO.x + 0.1, OO.y + 0.66, 0.0, -90); EMP.legs(317, 'sit')
 cast.set_look([o for o in SUPA[3]], frame=317, **cast.LOOKS['emp'])
-TAB_DESK = LOC(OO, 0.0, 0.10, DZ + 0.0035)
+TAB_DESK = LOC(OO, 0.0, -0.02, DZ + 0.0035)
 def tab_key(f, loc, rz, rx=0.0):
     TAB.location = loc; TAB.rotation_euler = (math.radians(rx), 0, math.radians(rz)); TAB.keyframe_insert('location', frame=f); TAB.keyframe_insert('rotation_euler', frame=f)
-tab_key(1, TAB_DESK, 180); tab_key(361, TAB_DESK, 180); tab_key(398, TAB_DESK + V((0, -0.08, 0)), 0)
+tab_key(1, TAB_DESK + V((0.04, 0.30, 0)), 0); tab_key(362, TAB_DESK + V((0.04, 0.30, 0)), 0); tab_key(398, TAB_DESK, 0)
 PR.set_atlas(TABS, 1, 0, 8)
 # EMP: hands rest on the desk, then his right hand turns the tablet (on its corner), then rests
 def emp_rest(f):
     EMP.handL('R', f, (0.38, -0.18, DZ + 0.02), (1, 0.1, -0.15), (0, 0, -1), 1.0, 'out'); EMP.grip(f, 'R', 'relaxed')
     EMP.handL('L', f, (0.38, 0.22, DZ + 0.02), (1, -0.1, -0.15), (0, 0, -1), 1.0, 'out'); EMP.grip(f, 'L', 'relaxed')
 emp_rest(317); emp_rest(355)
-for f in (362, 380, 397):
-    sc.frame_set(f); TABc = TAB.matrix_world @ V((0.08, -0.115, 0.004))
-    EMP.hand('R', f, TABc + V((0, 0, 0.012)), V((0, -1, -0.1)), V((0, 0, -1)), 1.0, 'out'); EMP.grip(f, 'R', 'flat')
+for f in range(356, 400, 6):
+    sc.frame_set(max(f, 362)); TABc = TAB.matrix_world @ V((0.03, 0.10, 0.004))
+    EMP.hand('R', f, TABc + V((0, 0, 0.014)), V((0, -1, -0.12)), V((0, 0, -1)), 1.0, 'out'); EMP.grip(f, 'R', 'flat')
 emp_rest(412); emp_rest(703)
 head_drift(EMP, 317, 703, (0, 4, 0, 0), (2, 4, 2), 24, 3, lean=6)
+EMP.body(356, 24, 16, 0, 0); EMP.body(398, 22, 14, 0, 0); EMP.body(418, 8, 4, 0, 0)
 fseq(EMP, 317, 703, 'calm', 22); EMP.fb(640, 'cold_smile', 8)
 # LEAD: hands on the desk edge, leaning in; signs with his index fingertip f611-660; grin + nod on "paid"
 def lead_desk(f, lean=10):
@@ -226,10 +230,10 @@ EL = eyes_of(LEAD); EE = eyes_of(EMP)
 EMS = OFF['emp_screen']
 ck(317, lambda f: OL(0.35, 0.335 + 0.30, DZ + 0.33), lambda f: OL(0.35, 0.335, DZ + 0.33), 45, 8)        # out of EMP's monitor (match of the booth monitor)
 ck(340, lambda f: OL(0.40, 0.335 + 0.62, DZ + 0.40), lambda f: OL(0.35, 0.335, DZ + 0.31), 40, 8)
-ck(345, lambda f: LOC(OO, 0.42, 1.45, 1.42), rel(EL, (0, 0, -0.05)), 50, 2.8)                 # over EMP's soft shoulder onto LEAD
-ck(358, lambda f: LOC(OO, 0.30, 1.40, 1.40), rel(EL, (0, 0, -0.05)), 52, 2.8)
-ck(361, lambda f: LOC(OO, 0.55, -0.35, 1.05), lambda f: TAB_DESK + V((0, 0, 0.01)), 40, 5.6)    # EMP's hand turns the tablet
-ck(405, lambda f: LOC(OO, 0.35, -0.48, 1.08), lambda f: TAB_DESK + V((0, -0.06, 0.01)), 40, 5.6)
+ck(345, lambda f: LOC(OO, 0.42, 1.45, 1.62), rel(EL, (0, 0, -0.05)), 50, 2.8)                 # over EMP's soft shoulder onto LEAD
+ck(358, lambda f: LOC(OO, 0.30, 1.40, 1.60), rel(EL, (0, 0, -0.05)), 52, 2.8)
+ck(361, lambda f: LOC(OO, 0.55, -0.35, 1.05), lambda f: (sc.frame_set(f), TAB.matrix_world.translation + V((0, 0.05, 0.01)))[1], 40, 5.6)    # EMP's hand slides the tablet over
+ck(405, lambda f: LOC(OO, 0.35, -0.48, 1.08), lambda f: (sc.frame_set(f), TAB.matrix_world.translation + V((0, 0.02, 0.01)))[1], 40, 5.6)
 ck(406, lambda f: TAB_DESK + V((0.02, -0.27, 0.30)), lambda f: TAB_DESK + V((0, -0.05, 0.0)), 50, 8)   # tablet mock-ups
 ck(470, lambda f: TAB_DESK + V((-0.01, -0.21, 0.24)), lambda f: TAB_DESK + V((0, -0.05, 0.0)), 50, 8)
 ck(471, rel(EL, (0.30, 0.95, -0.10)), rel(EL, (0, 0, -0.02)), 60, 2.8)                            # LEAD's face push-in
@@ -507,7 +511,7 @@ def door_key(f, open_):
 door_key(1, False); door_key(2510, False); door_key(2522, True); door_key(2600, True); door_key(2625, False)
 door_key(3533, False); door_key(3548, True); door_key(5560, True); door_key(5590, True); door_key(5612, False)
 cast.set_look(SUPA[3], frame=2503, **cast.LOOKS['emp'])
-EMP.stance(2503, OO.x + 0.1, OO.y + 0.88, 0.0, -90); EMP.legs(2503, 'sit')
+EMP.stance(2503, OO.x + 0.1, OO.y + 0.66, 0.0, -90); EMP.legs(2503, 'sit')
 emp_rest(2503); emp_rest(2740)
 head_drift(EMP, 2503, 3529, (0, 6, 0, 0), (2, 4, 2), 26, 41, lean=6); fseq(EMP, 2503, 3529, 'calm', 24)
 # S11: shoves the door (f2516), strides to the desk, palms slap the desk f2637

@@ -78,3 +78,12 @@
   - the rig-camera macro was a dark abstract blur: now over a rig camera onto his face;
   - holo copies crossed in front of his face: now only behind and beside him;
   - a white tooth sliver flickered in the parted lips: removed.
+
+## 17:25 UTC (T+5:40)
+- Preview pass 1: 215/3057 frames done (booth f1–316 complete, office S2 in progress). Measured 17.5 s/frame (booth) and 18 s/frame (office); remaining ≈ 2840 × ~15 s → **ETA ≈ 05:10 UTC** for pass 1.
+- Watched every rendered frame (contact pages of all odd frames). Fixed in the scripts; these ranges will be re-rendered from the next build and spliced in:
+  - S1 end: the push to the booth monitor was mostly black → practical cart lights added.
+  - Portal joins (booth→office, ad→billboard, laptop→CCTV, …) were losing the screen to the whip swing → straight pushes now.
+  - S2b: the tablet turned by itself while EMP's hand hovered out of reach → EMP's chair moved in; he slides the tablet under a flat palm (hand on it every frame); the lead's chair moved in so he can reach the signature.
+  - S2a over-the-shoulder raised so EMP's monitor no longer cuts the lead's face.
+- The booth→office monitor match (S1g → S2a) works as planned.

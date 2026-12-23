@@ -114,7 +114,7 @@ def build(O, ui, font_path, brand_dir=None):
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.042, depth=0.1, location=L(-0.35, 0.3, DESK_Z + 0.05))
     mug = bpy.context.active_object; mug.name = 'EmpMug'; link_to(mug, C); mug.data.materials.append(mat_basic('MugCeramic', '#2C6F7C', rough=0.2, coat=0.5))
     sol = mug.modifiers.new('S', 'SOLIDIFY'); sol.thickness = 0.004; bevel_all(mug, 0.003)
-    try: A.place(A.glb('officechair', size=1.05, axis='z'), C, L(0.1, 0.85, 0), (0, 0, 180), name='EmpChair')
+    try: A.place(A.glb('officechair', size=1.05, axis='z'), C, L(0.1, 0.64, 0), (0, 0, 180), name='EmpChair')
     except Exception as e: print('chair', e)
     # ---------------- open plan: 3 rows of bench desks with monitors, chairs, plants (behind EMP and to the sides)
     chair2 = A.glb('officechair2', size=1.0, axis='z')

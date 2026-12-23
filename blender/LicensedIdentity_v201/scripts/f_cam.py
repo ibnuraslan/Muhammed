@@ -42,14 +42,16 @@ for i, smp in enumerate(ALL):
     cl = [pchip(xs, [s[1][j] for s in smp]) for j in range(3)]; ct = [pchip(xs, [s[2][j] for s in smp]) for j in range(3)]
     cL = pchip(xs, [s[3] for s in smp]); cF = pchip(xs, [s[4] for s in smp])
     swing_out = rng.choice((-1, 1)) * math.radians(24); swing_in = -swing_out
+    PORTAL = any(abs(f1 - p) <= 4 for p in (316, 703, 1630, 1815, 1955, 2090, 2502, 5955, 6005))
+    PORTAL_IN = any(abs(f0 - 1 - p) <= 4 for p in (316, 703, 1630, 1815, 1955, 2090, 2502, 5955, 6005))
     for f in range(f0, f1 + 1):
         loc = V([c(f) for c in cl]); tgt = V([c(f) for c in ct])
         # handheld drift (tiny), so no framing is ever frozen
         loc += V((0.004 * math.sin(f * 0.11 + i), 0.004 * math.sin(f * 0.07 + 2 * i), 0.003 * math.sin(f * 0.13 + i)))
         d = (tgt - loc); q = d.to_track_quat('-Z', 'Y')
         sw = 0.0
-        if i + 1 < len(ALL) and f > f1 - 5: sw = swing_out * ((f - (f1 - 5)) / 5.0) ** 2
-        if i > 0 and f < f0 + 6: sw = swing_in * (1 - (f - f0) / 6.0) ** 2
+        if i + 1 < len(ALL) and f > f1 - 5 and not PORTAL: sw = swing_out * ((f - (f1 - 5)) / 5.0) ** 2
+        if i > 0 and f < f0 + 6 and not PORTAL_IN: sw = swing_in * (1 - (f - f0) / 6.0) ** 2
         if sw: q = Quaternion((0, 0, 1), sw) @ q
         e = q.to_euler()
         if prev_e is not None: e.make_compatible(prev_e)
