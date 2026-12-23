@@ -37,6 +37,17 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
     n0 = len(me.polygons); me.clear_geometry(); 
     import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
     bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.polygons))
+# ---- size trims that do not change the picture: never-seen potting soil decimated, unused face keys removed
+for o in [o for o in bpy.data.objects if o.type == 'MESH' and 'potted_plant_02_dirt' in o.name]:
+    d = o.modifiers.new('Dec', 'DECIMATE'); d.ratio = 0.12
+    dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    o.modifiers.remove(d); old = o.data; o.data = new; print('decimated', o.name, len(old.vertices), '->', len(new.vertices))
+for bn in ('Main_Body', 'Woman_Body'):
+    ob = bpy.data.objects.get(bn)
+    if ob and ob.data.shape_keys:
+        for kn in ('angry', 'annoyed', 'regret', 'stubborn'):
+            kb = ob.data.shape_keys.key_blocks.get(kn)
+            if kb: ob.shape_key_remove(kb)
 # ---- textures
 seen = {}
 for im in list(bpy.data.images):
@@ -48,20 +59,31 @@ for im in list(bpy.data.images):
     seen[key] = im
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
-    has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
-                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo', 'hair', 'lash', 'brow', 'eye', 'opacity')))
+    nl = name.lower()
+    has_alpha = ('leaves' in nl and 'diff' in nl) or 'logo' in nl or 'opacity' in nl or 'alpha' in nl
+    if has_alpha and im.size[0] > 1024 and 'leaves' in nl:
+        im.scale(1024, 1024); im.file_format = 'PNG'
+        p = os.path.join(TMP, os.path.splitext(name)[0] + '_1k.png'); im.save(filepath=p)     # Image.save keeps alpha
+        new = bpy.data.images.load(p); new.colorspace_settings.name = im.colorspace_settings.name; im.user_remap(new); new.name = im.name + '_1k'; seen[key] = new
+        continue
+    if is_hdr and im.size[0] > 1024:      # ambient-only world light: 1K HDR
+        im.scale(1024, 512); im.file_format = 'HDR'; p = os.path.join(TMP, os.path.splitext(name)[0] + '_1k.hdr'); im.save(filepath=p)
+        new = bpy.data.images.load(p); new.colorspace_settings.name = im.colorspace_settings.name; im.user_remap(new); new.name = im.name + '_1k'; seen[key] = new
+        continue
     big = im.size[0] * im.size[1] >= 1024 * 1024
     if is_hdr or has_alpha or not big:
-        continue
+        print('SKIP', name, is_hdr, has_alpha, big); continue
     w, h = im.size
     if w > 4096: im.scale(4096, int(4096 * h / w)); w, h = im.size
     if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
+    if not name.startswith(('Main_', 'Woman_')) and w >= 2048:      # set/prop maps: 1K is plenty at their screen size (keeps the file < 95 MB)
+        im.scale(w // 2, h // 2); w, h = im.size
     p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg')
     cs = im.colorspace_settings.name
     im.file_format = 'JPEG'
     im.save(filepath=p, quality=90)
     new = bpy.data.images.load(p); new.colorspace_settings.name = cs; new.alpha_mode = 'NONE'
-    im.user_remap(new); new.name = im.name + '_j'
+    im.user_remap(new); new.name = im.name + '_j'; seen[key] = new; print('JPG', name, w, h, round(os.path.getsize(p)/1e6, 2))
 for im in list(bpy.data.images):
     if im.users == 0: bpy.data.images.remove(im)
 bpy.ops.outliner.orphans_purge(do_recursive=True)

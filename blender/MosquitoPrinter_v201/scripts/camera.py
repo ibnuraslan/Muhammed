@@ -103,8 +103,8 @@ lfp = [o for o in OB['MQ_Leaf'].children_recursive if o.type == 'MESH' and o.dat
 sc.frame_set(1900); vl.update()
 lp = mesh_pts(lfp); LH_ = max(lp, key=lambda p: p.z); LT_ = min(lp, key=lambda p: p.z)
 def lal(u): return LH_.lerp(LT_, u)
-su(1871, 1940, [(1871, lal(-0.4) + V((0.45, -0.85, 0.30)), lal(-0.3), 45, 8), (1905, lal(0.0) + V((0.26, -0.62, 0.10)), lal(0.2), 55, 8), (1940, lal(0.4) + V((0.08, -0.42, 0.04)), lal(0.55), 62, 9)])
-su(1941, 1994, [(1941, lal(0.4) + V((0.08, -0.42, 0.04)), lal(0.55), 62, 9), (1994, LT_ + V((0.0, -0.26, 0.02)), LT_ + V((0, 0, 0.005)), 60, 10)])
+su(1871, 1919, [(1871, lal(-0.4) + V((0.45, -0.85, 0.30)), lal(-0.3), 45, 8), (1919, lal(-0.1) + V((0.32, -0.70, 0.14)), lal(0.1), 52, 8)])
+su(1920, 1994, [(1920, lal(0.4) + V((0.08, -0.42, 0.04)), lal(0.55), 62, 9), (1994, LT_ + V((0.0, -0.26, 0.02)), LT_ + V((0, 0, 0.005)), 60, 10)])
 # ---- S13 match cut: the tube tip over the lattice (same screen spot), pull up along the nozzle / MAIN CU / MS with the plate
 TT = LC + V((0, 0, 0.004))
 su(1995, 2075, [(1995, TT + V((0.0, -0.26, 0.02)), TT + V((0, 0, 0.005)), 60, 10), (2030, TT + V((0.0, -0.30, 0.12)), TT + V((0, 0, 0.12)), 55, 10),

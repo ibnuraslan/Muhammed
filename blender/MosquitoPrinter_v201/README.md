@@ -1,6 +1,6 @@
 # MosquitoPrinter_v201: C26 "They Built A 3D Printer Using Part Of A Mosquito"
 
-**Status: built; preview being rendered and watched by the build session. NOT client-approved. Director review first.**
+**Status: built; final preview watched start to finish (every frame, with captions) by the build session. NOT client-approved. Director review first.**
 Nothing has been sent to the client.
 
 ## Files
@@ -25,3 +25,22 @@ WOMAN_RIG=Woman_rig.blend blender -b set.blend --python scripts/film.py -- main_
 blender -b film.blend --python scripts/package.py -- MosquitoPrinter_v201_60fps.blend MosquitoPrinter_v201_VO.mp3 TMPDIR
 ```
 ASSETS_DIR holds the downloaded free assets (Sketchfab CC-BY via Objaverse, Poly Haven CC0; see CREDITS.md).
+
+## Checks (on the delivered preview / packed file)
+| Check | Result |
+|---|---|
+| Watched every frame (11 contact pages of all 1095 preview frames, with captions) + per-range pages during the build | done; every fault found was fixed and re-rendered (STATUS.md lists them) |
+| style_check.py (on MosquitoPrinter_v201_preview.mp4) | **PASS 4/5** (saturation 0.51, vivid 0.53, highlights 0.007, brightness 0.47, teal 84%; contrast 0.177 vs 0.185) |
+| NL-K grade (all 1095 frames) | luma 121.5 (90–120), p2 18.5 (8–25), p98 199 (195–220), SD 47.6 (≥48), colourfulness 62.6 (38–70), S 0.50 (0.30–0.48), V 0.57 |
+| Cast-rig limb check, every 2nd frame (arm vs torso, arm vs arm, hands vs printer/bed/slide/monitor; WOMAN also vs MAIN) | see checks/limb_*.json (0 hits on the build file; final-file run in checks/) |
+| clip_scan / limb_check / body_prop_cross (pipeline) | not applicable: they look for MPFB bone names; replaced by the cast-rig check above (as in C27/C32) |
+| Packed file vs preview (factory-startup render of 4 frames) | match (mean abs diff 0.2–4.7 levels; noise + 1K prop textures) |
+| Natural posture rule (Dec 24) | no kneeling or squatting; the only low pose is bending at the hips over the microscope/printer |
+
+## Known limits (honest list for the director)
+1. Faces: the 22-key Tripo face kit; expressions change on every beat, but the faces stay slightly toy-like next to the sets.
+2. Contrast is just under the style-check reference (0.177 vs 0.185); saturation slightly above the NL-K band. Both are grade-only
+   (view transform / compositor) and can be tuned without touching the staging.
+3. WOMAN is in 3b, 3c, 5c, 8b and 13c. She was taken out of the 11b face shot (her hair merged with MAIN's chin behind him).
+4. The tweezers in S2 enter from the top of the microscope view with no hand (standard microscope view; the plan's fingertip option was dropped).
+5. The procedural micro-printer, chitin tube, sand grain and lattice are stylised (no third-party asset for them).

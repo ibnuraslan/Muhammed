@@ -116,3 +116,12 @@
   - Credit line too long for 540 px (clipped at both edges) → shortened (364 px wide), captions rebuilt.
 - Everything else on the pages passes: hands with arms, no limbs through bodies/props, faces readable, no blank/blurred stretches,
   no holds over 2 s without motion, captions one line in the fixed style.
+
+## 23:30 UTC (T+11:00): delivered to the branch
+- Last fixes after the full watch: S12 cut at f1920 to the proboscis close-up (no leg past the lens), 11b face shot without WOMAN,
+  13c recentred, credit line shortened. Final preview re-assembled and the changed ranges re-watched.
+- style_check on the final preview: PASS 4/5; NL-K numbers in README.
+- Packed .blend 93.1 MB (set/prop maps 1K, HDRI 1K, never-seen soil decimated, 4 unused face keys removed); factory-startup render
+  of 4 frames matches the watched preview. 2K (1440×2560) 39 MB. VO padded to 36.5 s.
+- Natural posture rule (Dec 24): checked, no kneeling/squatting in the film.
+- Nothing has been sent to the client.
