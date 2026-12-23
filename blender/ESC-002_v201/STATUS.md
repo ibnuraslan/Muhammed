@@ -26,3 +26,11 @@
   5 beds, CC0 Freesound, `scripts/sfx_credits.json`) are built on it. Retime when the client VO lands.
 - **Preview render started 21:11**: 540×960, every 2nd frame (30 fps), 6 spp + OIDN, motion blur, 2 workers × 2 threads.
   Measured 13–17 s/frame per 4 threads → ≈8 s/frame overall; 1536 frames left → **ETA ≈ 01:00 UTC**.
+
+## 21:55 UTC (T+1:50)
+- Watching the preview as it renders (contact pages). Fixed and re-queued: the pull-back wide (MAIN half off the left edge,
+  f121–245), the town wide (flat green → field patches, glowing outlines), the dive (skimmed the stand roof → enters over the
+  pitch), the corner-flag beat (brown board flag → small yellow flag; ring raised to 1.22 m so the point reads; camera arcs).
+  Limb check on the render file: 7 frames (fist into the cart roof; right arm carried over a stance jump) → fixed, re-check 0.
+- Workers switched to the fixed file at 21:53; affected rendered frames cleared. ≈1500 frames left at ≈9 s → **ETA ≈ 01:45 UTC**.
+- Packaging trial: 40 MB packed, factory-startup load OK, no libraries, nothing unpacked, frames 1–3120, scratch VO strip packed.

@@ -344,6 +344,17 @@ pitch = box('Pitch', (PL + 14, PW + 14, 0.1), T + V((0, 0, -0.05)), M_PITCH, C_S
 M_TRACK = mat_basic('Track', '#B9553C', 0.75)
 M_GROUND = pbr('Ground', f'{PH}/concrete_floor_worn_001', scale=0.02, tint='#6FA24E', tint_fac=0.95, coord='Object', bright=1.2)
 ground = box('Ground', (4200, 4200, 0.1), T + V((0, 0, -0.12)), M_GROUND, C_STAD)
+# break up the flat green: large-scale field patches (meadow / dry grass / tilled) + darker hedgerow noise
+Ng = M_GROUND.node_tree.nodes; Lg = M_GROUND.node_tree.links; Pg = Ng['Principled BSDF']
+src_g = Pg.inputs['Base Color'].links[0].from_socket
+tg = Ng.new('ShaderNodeTexCoord'); vg = Ng.new('ShaderNodeTexVoronoi'); vg.inputs['Scale'].default_value = 0.012; Lg.new(tg.outputs['Object'], vg.inputs['Vector'])
+cg = Ng.new('ShaderNodeValToRGB'); cg.color_ramp.interpolation = 'CONSTANT'
+for pos, col in ((0.0, '#5E9440'), (0.3, '#8DAA4E'), (0.55, '#4C7F36'), (0.75, '#B49A5C'), (0.9, '#6E9C45')):
+    e_ = cg.color_ramp.elements.new(pos) if pos > 0 else cg.color_ramp.elements[0]; e_.position = pos; e_.color = (*srgb(col), 1)
+Lg.new(vg.outputs['Color'], cg.inputs['Fac']) if False else Lg.new(vg.outputs['Distance'], cg.inputs['Fac'])
+mg = Ng.new('ShaderNodeMix'); mg.data_type = 'RGBA'; mg.blend_type = 'MULTIPLY'; mg.inputs['Factor'].default_value = 1.0
+hs_g = Ng.new('ShaderNodeHueSaturation'); hs_g.inputs['Saturation'].default_value = 0.0; hs_g.inputs['Value'].default_value = 1.6; Lg.new(src_g, hs_g.inputs['Color'])
+Lg.new(hs_g.outputs['Color'], mg.inputs[6]); Lg.new(cg.outputs['Color'], mg.inputs[7]); Lg.new(mg.outputs[2], Pg.inputs['Base Color'])
 # stands: stepped tiers on 4 sides, coloured seat rows, roof canopy
 M_SEAT = bpy.data.materials.new('Seats'); M_SEAT.use_nodes = True
 Ns = M_SEAT.node_tree.nodes; Ls = M_SEAT.node_tree.links; Ps = Ns['Principled BSDF']
@@ -396,13 +407,14 @@ for sx in (-1, 1):
     for gy in (-3.66, 3.66): cyl(f'GoalPost{sx}{gy}', 0.06, 2.44, (gx, T.y + gy, 1.22), M_POST, C_STAD, seg=16)
     cyl(f'GoalBar{sx}', 0.06, 7.32, (gx, T.y, 2.44), M_POST, C_STAD, seg=16, rot=(math.radians(90), 0, 0))
 # corner flags (the SW one is MAIN's anchor)
-M_FLAG = mat_basic('CornerFlag', '#FF5A1F', 0.5)
+M_FLAG = mat_basic('CornerFlag', '#FFC21F', 0.5, emit=0.4, emit_col='#FFC21F')
 for sx in (-1, 1):
     for sy in (-1, 1):
         fp = T + V((sx * PL / 2, sy * PW / 2, 0))
         cyl(f'FlagPole{sx}{sy}', 0.018, 1.6, fp + V((0, 0, 0.8)), M_YEL, C_STAD, seg=12)
-        bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=4, y_segments=4, size=0.2)
-        fl = mesh_obj(f'Flag{sx}{sy}', bm, M_FLAG, C_STAD); fl.location = fp + V((0.2 * -sx, 0, 1.4)); fl.rotation_euler = (math.radians(90), 0, 0)
+        bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=4, y_segments=4, size=0.5)
+        bmesh.ops.scale(bm, vec=(0.34, 0.24, 1), verts=bm.verts)
+        fl = mesh_obj(f'Flag{sx}{sy}', bm, M_FLAG, C_STAD); fl.location = fp + V((0.17 * -sx, 0, 1.47)); fl.rotation_euler = (math.radians(90), 0, 0)
 CORNER = T + V((-PL / 2, -PW / 2, 0)); sc['CORNER'] = CORNER
 # the lap path: a rounded rectangle 1.2 m outside the touchline (the cart lays the wire on it); starts at the SW corner flag going +X
 def lap_points(n=400, off=1.2):
@@ -439,7 +451,7 @@ for k in range(26):
     p_ = box(f'TownPitch{k}', (90, 58, 0.05), c_ + V((0, 0, 0.0)), M_TOWNPITCH, C_STAD, rot=(0, 0, yaw))
     pts = [V((-45, -29, 0.08)), V((45, -29, 0.08)), V((45, 29, 0.08)), V((-45, 29, 0.08))]
     Rz = Matrix.Rotation(yaw, 3, 'Z')
-    ol = curve_obj(f'TownOutline{k}', [tuple(c_ + Rz @ p) for p in pts], 0.35, M_OUTLINE, C_STAD, cyclic=True)
+    ol = curve_obj(f'TownOutline{k}', [tuple(c_ + Rz @ p) for p in pts], 1.2, M_OUTLINE, C_STAD, cyclic=True)
     TOWN.append((c_, yaw))
 sc['TOWN'] = [[c.x, c.y, c.z, y] for c, y in TOWN]
 # houses scattered between the fields (simple gable houses; only ever seen from far above)
@@ -529,7 +541,7 @@ piece = cyl('OneCmPiece', WR, 0.01, (0.0, -0.08, 0.012), M_WIRE, C_PROPS, seg=24
 feed = cyl('CutterFeedWire', WR, 0.30, (-0.16, 0, 0.095), M_WIRE, C_PROPS, seg=16, rot=(0, math.radians(90), 0)); feed.parent = CUT
 # wire end from the spool to the corner flag ring (ring = steel carabiner-style loop on the flag pole)
 M_RING = mat_basic('Ring', '#C8CDD3', 0.22, 1.0)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.035, minor_radius=0.006, major_segments=32, minor_segments=12, location=CORNER + V((0, 0, 1.0)))
+bpy.ops.mesh.primitive_torus_add(major_radius=0.035, minor_radius=0.006, major_segments=32, minor_segments=12, location=CORNER + V((0, 0, 1.22)))
 ring_o = bpy.context.active_object; ring_o.name = 'FlagRing'; ring_o.data.materials.append(M_RING); link_to(ring_o, C_PROPS)
 
 # ================================================================== fans (instanced MAIN-proxy silhouettes) are added in film.py (they need the rig)

@@ -240,7 +240,7 @@ for f, v in ((1, 0.0), (1560, 0.0), (1625, 0.7), (FEND, 0.7)):
     gv.outputs[0].default_value = v; gv.outputs[0].keyframe_insert('default_value', frame=f)
 # town pitch outlines light up 1640-1690
 M_OUT = bpy.data.materials['FieldOutline']; Pout = M_OUT.node_tree.nodes['Principled BSDF']
-for f, v in ((1, 0.0), (1640, 0.0), (1690, 6.0), (FEND, 6.0)):
+for f, v in ((1, 0.0), (1636, 0.0), (1672, 14.0), (FEND, 14.0)):
     Pout.inputs['Emission Strength'].default_value = v; Pout.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
 # ghost 1 cm sparks rising from every stand + field into one skyward chain (2185-2420)
 gme = bpy.data.meshes.new('GhostPts'); sel = rnd.sample(range(len(pts)), 700)
