@@ -191,11 +191,11 @@ cyl('C_MicHead', 0.016, 0.06, (-0.27, 6.8, BENCH_TOP + 0.3), M['black'], CR, rot
 for k in range(5):
     box('C_File', (0.24, 0.32, 0.012), (1.2 + rnd.uniform(-0.02, 0.02), 6.65, BENCH_TOP + 0.006 + k * 0.013), [M['paper'], M['cream']][k % 2], CR, 0.002, rot=(0, 0, rnd.uniform(-0.1, 0.1)))
 # defendant's table + chair, the bar rail, benches, wall clock, plant, picture
-ph_model('WoodenTable_02', CR, (0, 2.35, 0), 0, 1.0, 'C_DefTable')
+dt_ = ph_model('WoodenTable_02', CR, (0, 2.35, 0), 0, 1.0, 'C_DefTable'); dt_.scale = (1.15, 1.0, 1.80)   # coffee-table asset raised to desk height (0.75 m)
 DEF_CHAIR = ph_model('WoodenChair_01', CR, (0, 1.55, 0), 0, 1.0, 'C_DefChair')
-ph_model('decorative_book_set_01', CR, (-0.55, 2.45, 0.0), 0, 1.0, 'C_DefBooksTmp')
+ph_model('decorative_book_set_01', CR, (-0.55, 2.45, 0.752), 0, 1.0, 'C_DefBooks')
 for k in range(3):
-    box('C_DefPaper', (0.21, 0.297, 0.004), (0.42 + k * 0.03, 2.38, 0.0), M['paper'], CR, 0.001, rot=(0, 0, rnd.uniform(-0.2, 0.2)))
+    box('C_DefPaper', (0.21, 0.297, 0.004), (0.42 + k * 0.03, 2.38, 0.754 + k * 0.004), M['paper'], CR, 0.001, rot=(0, 0, rnd.uniform(-0.2, 0.2)))
 box('C_BarRail', (6.0, 0.08, 0.08), (0, 0.55, 0.95), M['plank'], CR, 0.015)
 box('C_BarBase', (6.0, 0.12, 0.1), (0, 0.55, 0.05), M['plank'], CR, 0.01)
 for x in [-2.9 + 0.29 * k for k in range(21)]:
@@ -287,27 +287,27 @@ for li, l in enumerate(me.loops):
 me.materials.append(M['blanket']); BLANKET = OB.new('Cot_Blanket', me); CEL.objects.link(BLANKET)
 BLANKET.location = (COT_C.x + 0.32, COT_C.y, MAT_TOP + 0.012); BLANKET.modifiers.new('S', 'SOLIDIFY').thickness = 0.012
 # steel toilet + sink combo in the front-right corner
-TS = Vector((31.3, 1.1, 0))
+TS = Vector((31.3, 3.6, 0))
 box('Cell_ToiletBack', (0.32, 0.5, 1.0), TS + Vector((0.12, 0, 0.5)), M['steel'], CEL, 0.03)
 cyl('Cell_ToiletBowl', 0.2, 0.38, TS + Vector((-0.12, 0, 0.19)), M['steel'], CEL, verts=32, bev=0.01)
 cyl('Cell_ToiletRim', 0.21, 0.04, TS + Vector((-0.12, 0, 0.4)), M['steel'], CEL, verts=32, bev=0.01)
 cyl('Cell_SinkBowl', 0.16, 0.1, TS + Vector((0.05, 0, 0.95)), M['steel'], CEL, verts=32, bev=0.01)
 cyl('Cell_Tap', 0.012, 0.08, TS + Vector((0.2, 0, 1.06)), M['steel'], CEL, rot=(0, math.radians(70), 0), verts=10)
 # shelf on the right wall with the tray, cup, spoon, book, soap, toothbrush cup; towel on a hook
-SH = Vector((31.45, 2.6, 1.45))
+SH = Vector((28.55, 0.95, 1.45))     # on the left wall, by the door side
 box('Cell_Shelf', (0.26, 0.9, 0.035), SH, M['steel'], CEL, 0.006)
 for dy in (-0.38, 0.38):
-    box('Cell_ShelfBracket', (0.22, 0.02, 0.14), SH + Vector((0.02, dy, -0.08)), M['steel'], CEL, 0.004)
+    box('Cell_ShelfBracket', (0.22, 0.02, 0.14), SH + Vector((-0.02, dy, -0.08)), M['steel'], CEL, 0.004)
 tray, _ = glb_model('tray.glb', CEL, 0.36, name='TrayImport') if os.path.exists(os.path.join(GLB, 'tray.glb')) else (None, None)
-if tray: tray.location = Vector(tray.location) + SH + Vector((-0.02, 0.15, 0.02))
+if tray: tray.location = Vector(tray.location) + SH + Vector((0.02, 0.15, 0.02))
 ph_model('metal_jug', CEL, SH + Vector((-0.02, -0.25, 0.018)), 0, 0.7, 'Cell_Cup')
 ph_model('wooden_spoon', CEL, SH + Vector((-0.03, 0.18, 0.04)), 90, 0.8, 'Cell_Spoon')
 ph_model('decorative_book_set_01', CEL, SH + Vector((0.0, -0.05, 0.018)), 90, 0.6, 'Cell_Books')
 box('Cell_Soap', (0.07, 0.05, 0.025), SH + Vector((0.0, 0.38, 0.03)), M['soap'], CEL, 0.008)
-box('Cell_Towel', (0.03, 0.34, 0.5), (31.57, 1.75, 1.1), M['towel'], CEL, 0.012)
-cyl('Cell_TowelHook', 0.01, 0.06, (31.57, 1.75, 1.36), M['steel'], CEL, rot=(0, math.radians(90), 0))
-ph_model('metal_stool_01', CEL, (31.0, 2.45, 0), 30, 1.0, 'Cell_Stool')
-ph_model('wooden_bucket_01', CEL, (28.75, 0.55, 0), 0, 0.85, 'Cell_Bucket')
+box('Cell_Towel', (0.03, 0.34, 0.5), (31.57, 2.75, 1.1), M['towel'], CEL, 0.012)
+cyl('Cell_TowelHook', 0.01, 0.06, (31.57, 2.75, 1.36), M['steel'], CEL, rot=(0, math.radians(90), 0))
+ph_model('metal_stool_01', CEL, (28.85, 1.6, 0), 30, 1.0, 'Cell_Stool')
+ph_model('wooden_bucket_01', CEL, (28.75, 0.4, 0), 0, 0.85, 'Cell_Bucket')
 ph_model('industrial_wall_lamp', CEL, (CX1 - 0.02, 0.6, 2.4), 90, 1.0, 'Cell_WallLamp')
 for z, r in ((2.82, 0.035), (2.72, 0.022)):      # pipe run along the back wall under the ceiling, with brackets
     cyl('Cell_Pipe', r, CX1 - CX0, ((CX0 + CX1) / 2, CY1 - 0.09, z), M['steel'], CEL, rot=(0, math.radians(90), 0), verts=16)
@@ -354,15 +354,17 @@ for i, d in enumerate(DAYS):
 
 # ================================================================ CORRIDOR (x 22..38, y -2.6..0)
 CO = C_COR
-box('Cor_Floor', (16, 2.6, 0.1), (30, -1.3, -0.05), M['corFloor'], CO, 0)
-box('Cor_Ceiling', (16, 2.8, 0.1), (30, -1.3, CH + 0.05), M['ceiling'], CO, 0)
-box('Cor_WallFar', (16, 0.2, CH), (30, -2.7, CH / 2), M['brick'], CO, 0)
-box('Cor_WallFarLo', (16, 0.05, 1.1), (30, -2.58, 0.55), M['cellWallLo'], CO, 0)
-for xs, xe in ((22.0, CX0 - 0.2), (CX1 + 0.2, 38.0)):     # neighbouring cells' bars + their walls
+box('Cor_Floor', (26, 2.6, 0.1), (30, -1.3, -0.05), M['corFloor'], CO, 0)
+box('Cor_Ceiling', (26, 2.8, 0.1), (30, -1.3, CH + 0.05), M['ceiling'], CO, 0)
+box('Cor_WallFar', (26, 0.2, CH), (30, -2.7, CH / 2), M['brick'], CO, 0)
+box('Cor_WallFarLo', (26, 0.05, 1.1), (30, -2.58, 0.55), M['cellWallLo'], CO, 0)
+box('Cor_EndW', (0.2, 2.8, CH), (17.0, -1.3, CH / 2), M['brick'], CO, 0)
+box('Cor_EndE', (0.2, 2.8, CH), (43.0, -1.3, CH / 2), M['brick'], CO, 0)
+for xs, xe in ((17.1, 21.0), (21.4, 24.6), (25.0, CX0 - 0.2), (CX1 + 0.2, 35.0), (35.4, 39.0), (39.4, 42.9)):     # neighbouring cells' bars + their walls
     bar_panel('Cor_NBar', xs, xe)
-for x in (CX0 - 0.1, CX1 + 0.1):
+for x in (21.2, 24.8, CX0 - 0.1, CX1 + 0.1, 35.2, 39.2):
     box('Cor_Divider', (0.2, 0.3, CH), (x, 0.0, CH / 2), M['cellWallHi'], CO, 0.01)
-for x in (24.5, 30.0, 35.5):
+for x in (19.5, 24.5, 30.0, 35.5, 40.5):
     ph_model('mounted_fluorescent_lights', CO, (x, -1.3, CH - 0.02), 90, 1.0, 'Cor_Fluor')
 ext, _ = glb_model('extinguisher.glb', CO, 0.6, name='ExtImport') if os.path.exists(os.path.join(GLB, 'extinguisher.glb')) else (None, None)
 if ext: ext.location = Vector(ext.location) + Vector((27.2, -2.45, 0.35))
@@ -372,7 +374,7 @@ for k in range(5):
 ph_model('painted_wooden_bench', CO, (25.5, -2.25, 0), 0, 1.0, 'Cor_Bench')
 ph_model('security_camera_01', CO, (36.5, -2.5, 2.7), 135, 1.0, 'Cor_SecCam')
 ph_model('plastic_bottle_gallon', CO, (34.6, -2.4, 0), 0, 1.0, 'Cor_Bottle')
-for x, nm in ((26.4, 'C-11'), (30.0, 'C-12'), (33.6, 'C-13')):
+for x, nm in ((19.1, 'C-09'), (23.0, 'C-10'), (26.6, 'C-11'), (30.0, 'C-12'), (33.4, 'C-13'), (37.2, 'C-14')):
     box('Cor_NumPlate', (0.3, 0.02, 0.13), (x, -0.12, 2.6), M['cream'], CO, 0.004)
     text('Cor_Num', nm, 0.08, (x, -0.135, 2.6), (math.radians(90), 0, 0), M['black'], CO, 0.002)
 
