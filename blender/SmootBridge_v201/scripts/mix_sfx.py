@@ -26,30 +26,54 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
-# S01 knife strokes in the bark, S02 leaves as the camera passes
-C += [(f, 'knife', -14) for f in (3, 14, 25, 36)] + [(f, 'knife', -15) for f in (45, 52, 59, 65)] + [(100, 'rustle', -24)]
-# S03 the bud slides in, whip to the peach tree; S04 whip, pointing gesture
-C += [(186, 'knife', -22), (210, 'knife', -23), (228, 'pat', -24), (252, 'whoosh', -17), (333, 'whoosh', -17), (402, 'cloth', -22)]
-# S05 tape stretched round the branch, the bud flushes green; S06 veins fuse
-C += [(463, 'tape', -17, 0.3, 1.9), (521, 'pop', -16), (596, 'shimmer', -21, 0.0, 2.6), (626, 'pop2', -18)]
-# S07 the bud cracks, leaves unfurl, blossoms pop
-C += [(746, 'pop', -18), (770, 'rustle', -26), (830, 'pop2', -22), (838, 'pop2', -23), (846, 'pop2', -22)]
-# S08 whips + two more cuts; S09 whip, insert, growth, cherries
-C += [(884, 'whoosh', -17), (938, 'whoosh', -17), (944, 'knife', -14), (952, 'knife', -15), (963, 'whoosh', -17), (969, 'knife', -14), (977, 'knife', -15)]
-C += [(1004, 'whoosh', -17), (1015, 'knife', -23), (1050, 'rustle', -25), (1066, 'pop2', -22), (1072, 'pop2', -22), (1086, 'pop', -19), (1093, 'pop', -19)]
-# S10 three whip-lands; S11 staggered blossom bursts in the canopy
-C += [(1144, 'whoosh', -17), (1185, 'whoosh', -17), (1224, 'whoosh', -17), (1232, 'rustle', -26)]
-C += [(f, 'pop2', -22) for f in (1276, 1286, 1296, 1306, 1316)] + [(1300, 'rustle', -25)]
-# S12 sap pulses glow down the trunk; S13 soil edge + roots light up; S14 leaf wipe
-C += [(1372, 'shimmer', -22, 0.0, 3.0), (1400, 'creak', -26, 0.5, 1.6), (1530, 'crumble', -19), (1545, 'shimmer', -20, 0.0, 3.5), (1600, 'shimmer', -24, 1.0, 2.0)]
-C += [(182, 'whoosh', -17), (459, 'whoosh', -17), (1256, 'whoosh', -17)]
-# S15 lateral fruit track with whips; S16 whip, cupping the peach rustles the branch
-C += [(1786, 'whoosh', -17), (1816, 'whoosh', -18), (1846, 'whoosh', -18), (1876, 'whoosh', -18), (1908, 'whoosh', -17), (1958, 'rustle', -24), (1985, 'creak', -27, 2.0, 1.2)]
-# S17 tape band, leaves falling; S18 whip, present gesture, counter glow, palm on the trunk
-C += [(2010, 'whoosh', -17), (2026, 'tape', -18, 0.3, 1.8), (2055, 'rustle', -27), (2158, 'whoosh', -17), (2232, 'cloth', -20), (2236, 'shimmer', -24, 0.0, 1.6)]
+SL, CL, CL2, BF2, BF4, TH = 'punch_pcm-thwack_003', 'cloth_rustle-rustle_002', 'cloth_rustle-rustle_005', 'bodyfall_body-fall_002', 'bodyfall_body-fall_004', 'thud_bfh-hit_001'
+WH, WH2, MEGA, STEP, CAR = 'swish_swosh_003', 'swish_swosh_005', 'swish_qubodup-megaswosh_001', 'step_jumping-on-concrete_001', 'car_cars-passages_001'
+# S01 palm slap, a car passes behind, camera arc, A's point, B's fist pump
+C += [(4, SL, -11), (18, CAR, -24, 0.0, 2.5), (24, WH, -20), (34, CL2, -22), (66, CL, -21), (90, STEP, -26)]
+# S02 whip lands, the lime measure line races off, cars
+C += [(119, WH, -17), (128, 'designed_riser_002', -24), (135, CAR, -24, 3.0, 2.5), (178, CAR, -26, 6.0, 2.0)]
+# S03 tape blade out (ratchet), buckles (clack), "no" palm, toss, the tape lands
+C += [(191, WH2, -18), (205, 'tools_workshop-workshop-ratchet_001', -20, 0.0, 1.1), (257, 'pop_blip-select_001', -15), (272, CL, -22),
+      (296, WH2, -18), (312, TH, -20)]
+# S04 points, palms pat the pavement, car
+C += [(314, WH, -18), (328, CL2, -22), (332, CL, -23), (400, CAR, -25, 1.0, 2.0), (428, SL, -20)]
+# S05 knees, palms, chest settles on the pavement
+C += [(435, WH2, -19), (480, BF4, -18), (490, SL, -21), (512, BF2, -17), (535, CAR, -25, 4.0, 2.0)]
+# S06 chalk line (A), chalk tap
+C += [(556, WH, -19), (582, 'writing_chalk-on-bitumen_001', -14, 0.0, 0.75), (628, 'clock_audio-tick_001', -18)]
+# S07 push-up, stand, three steps, heels on the line (ring)
+C += [(684, WH, -19), (690, CL, -21), (727, CL2, -22), (752, STEP, -19), (768, STEP, -19), (786, STEP, -18)]
+# S08 knees, chest settles, the second chalk line
+C += [(816, WH, -18), (826, BF4, -18), (848, BF2, -17), (860, 'writing_chalk-on-bitumen_001', -15, 0.2, 0.55)]
+# S09 speed ramp: flops land, whips to his face and back, cars
+C += [(898, WH, -17), (920, CAR, -25, 2.0, 1.8), (937, WH, -17), (944, BF2, -18), (959, WH, -17), (970, BF2, -19), (988, BF2, -20), (985, CAR, -25, 5.0, 1.5)]
+# far end: crane lands; counter ear ring
+C += [(1000, MEGA, -16), (1040, 'pop_blip-ui_001', -20)]
+# S10 whip to the can, brush dip, paint strokes; S11 whip, stand, dust palms
+C += [(1097, WH, -17), (1110, 'metal_tin-can_001', -17), (1136, 'movement_brush-on-concrete_001', -16, 1.0, 1.6), (1181, 'movement_brush-on-concrete_001', -17, 4.0, 0.8),
+      (1256, MEGA, -17), (1330, CL, -21), (1349, CL2, -22), (1366, 'cheer_hand-clap_001', -17), (1369, 'cheer_hand-clap_001', -19)]
+# S12 laugh (cars behind); S13 repaints year by year
+C += [(1371, WH, -18), (1480, CAR, -25, 7.0, 2.0)] + [(f, 'movement_brush-on-concrete_001', -18, 2.0 + i, 0.55) for i, f in enumerate((1545, 1582, 1618, 1652))]
+# S14 phone on the railing, whip to his face; S15 taps and the UI responds
+C += [(1702, WH2, -19), (1802, WH, -18), (1857, WH2, -19), (1870, 'clock_audio-tick_001', -13), (1874, 'paper_text-scroll_001', -18),
+      (1906, 'pop_blip-ui_001', -14), (1956, 'clock_audio-tick_001', -14), (1972, WH, -19)]
+# S16 push into the map, tiny smoots flop down, pull back out
+C += [(2014, MEGA, -16)] + [(2064 + 15 * i, 'pop_blip-select_001', -27) for i in range(9)] + [(2197, MEGA, -17)]
+# S17 tilt to the tower, whip down, he steps aside, copies land
+C += [(2253, WH, -18), (2287, WH, -17), (2345, STEP, -20), (2360, STEP, -21), (2357, BF4, -19), (2372, BF4, -19), (2387, BF4, -19)]
+# S18 the rise and the copies stacking; S19 the leg lands, whip down, knee, palm slap
+C += [(2400, 'designed_riser_002', -16)] + [(f, BF4, -31) for f in range(2410, 2520, 9)]
+C += [(2562, WH2, -18), (2565, TH, -15), (2727, MEGA, -16), (2786, BF4, -19), (2797, SL, -11)]
 for c in C: cue(*c)
-bed = norm(dec(f'{SFX}/bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-mix += fade(bed, 1.0, 1.5) * 10 ** (-31 / 20)
+bed = norm(dec(f'{SFX}/traffic_street-and-roads_001.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
+env = np.ones(N)
+def duck(f0, f1, g):
+    i0, i1 = int((f0 - 1) / 60 * SR), int((f1 - 1) / 60 * SR); r = int(0.3 * SR)
+    env[i0:i1] = np.minimum(env[i0:i1], g)
+    env[max(0, i0 - r):i0] = np.minimum(env[max(0, i0 - r):i0], np.linspace(1, g, len(env[max(0, i0 - r):i0])))
+    env[i1:i1 + r] = np.minimum(env[i1:i1 + r], np.linspace(g, 1, len(env[i1:i1 + r])))
+duck(2017, 2199, 0.15); duck(2403, 2729, 0.35)
+mix += fade(bed, 1.0, 1.5) * env[:, None] * 10 ** (-30 / 20)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
 mix = mix[:len(vo) + SR // 2]

@@ -147,7 +147,7 @@ M.key(286, PS.kneel1(h(0, -12, 0)), ST(90), KH, nopalm(1.0))
 M.key(293, PS.kneel1(h(0, 10, 0)), ST(90), KH, nopalm(1.0))
 M.key(305, PS.kneel1(h(4, -4, 3)), ST(90), KH, nopalm(0.0))
 # S04 thumb-point at himself (2 cm gap), chin up, grin, waggle, determined, leans to the palms
-thumb = lambda w: {'R': (V((LX - 0.04, -0.28, 0.98)), V((LX - 0.6, -0.9, 0.7)), hand_rot('R', (0.2, -1, 0.1), (-1, 0, 0)), w, w)}
+thumb = lambda w: {'R': (V((LX + 0.12, -0.12, 0.98)), V((LX + 0.75, -0.6, 0.5)), hand_rot('R', (-0.5, -0.85, 0.1), (0, 0, -1)), w, w)}
 M.key(330, PS.kneel1(h(0, 10, 0)), ST(90), KH, thumb(0.0))
 M.key(348, PS.kneel1(h(-10, 0, 0)), ST(90), KH, thumb(1.0))
 M.key(395, PS.kneel1(h(-12, 4, 3)), ST(90), KH, thumb(1.0))
@@ -186,7 +186,7 @@ for f, hh in ((870, h(-26, -26, 4)), (885, h(-20, -18, 0)), (898, h(-24, -24, 0)
 M.grounds += [(G_ALL, 823, 900, 0.0)]
 # --- S09 speed-ramped cycles (k = 1 -> 6), each shorter: sphinx -> push-up -> stand -> step -> drop -> sphinx(k+1)
 f = 904; k = 1
-for dur in (44, 30, 22, 16, 13):
+for dur in (40, 26, 18):          # ends at f988, before the far-end teleport (f1003)
     t = lambda u: f + round(dur * u)
     M.key(t(0.0), PS.sphinx(h(-20, -20, 0)), PR(90), V((LX, lie_hips(k), 0.2)))
     M.key(t(0.22), PS.pushup(h(-8, -10, 0)), TL(78, 90), V((LX, lie_hips(k) - 0.05, 0.6)))
@@ -318,23 +318,24 @@ yk(YA, 130, PS.kneel1(h(10, 0, 0)), ST(90), AT, tape_hold(0, 1.0))
 yk(YA, 200, PS.kneel1(h(20, 0, 0)), ST(90), AT, tape_hold(0, 1.0))
 yk(YA, 255, PS.kneel1(h(24, 0, 0)), ST(90), AT, tape_hold(0.02, 1.0))
 yk(YA, 268, PS.kneel1(h(0, 30, 0)), ST(90), AT, tape_hold(0.08, 1.0))
-yk(YA, 292, PS.kneel1(h(-10, 30, 0)), ST(90), AT, {'R': (AT + V((0.05, -0.05, 1.25)), AT + V((0.4, 0.1, 0.0)), None, 1.0, 0.0)})
-yk(YA, 300, PS.kneel1(h(-14, 24, 0)), ST(90), AT, {'R': (AT + V((0.1, -0.2, 1.1)), AT + V((0.4, 0.1, 0.0)), None, 1.0, 0.0)})
-yk(YA, 316, PS.kneel1(h(0, 10, 0)), ST(90), AT, {'R': (AT + V((0.1, -0.2, 1.1)), AT + V((0.4, 0.1, 0.0)), None, 0.0, 0.0)})
+yk(YA, 281, PS.kneel1(h(-6, 30, 0)), ST(90), AT, {'R': (AT + V((0.42, 0.12, 0.85)), AT + V((0.9, -0.1, 0.3)), None, 1.0, 0.0)})
+yk(YA, 292, PS.kneel1(h(-10, 30, 0)), ST(90), AT, {'R': (AT + V((0.3, -0.08, 1.25)), AT + V((0.9, -0.1, 0.3)), None, 1.0, 0.0)})
+yk(YA, 300, PS.kneel1(h(-14, 24, 0)), ST(90), AT, {'R': (AT + V((0.32, -0.25, 1.1)), AT + V((0.9, -0.1, 0.3)), None, 1.0, 0.0)})
+yk(YA, 316, PS.kneel1(h(0, 10, 0)), ST(90), AT, {'R': (AT + V((0.32, -0.25, 1.1)), AT + V((0.9, -0.1, 0.3)), None, 0.0, 0.0)})
 # S04 A points at MAIN with the right hand (index), B with the left
-yk(YA, 326, PS.kneel1(h(0, 30, 0)), ST(90), AT, {'R': (AT + V((-0.35, 0.25, 0.75)), AT + V((0.2, -0.4, 0.2)), None, 0.0, 0.0)})
-yk(YA, 334, PS.kneel1(h(0, 34, 0)), ST(90), AT, {'R': (AT + V((-0.42, 0.22, 0.8)), AT + V((0.2, -0.4, 0.2)), None, 1.0, 0.0)})
-yk(YA, 380, PS.kneel1(h(4, 30, 0)), ST(90), AT, {'R': (AT + V((-0.42, 0.22, 0.8)), AT + V((0.2, -0.4, 0.2)), None, 1.0, 0.0)})
-yk(YA, 392, PS.kneel1(h(4, 20, 0)), ST(90), AT, {'R': (AT + V((-0.42, 0.22, 0.8)), AT + V((0.2, -0.4, 0.2)), None, 0.0, 0.0)})
+yk(YA, 326, PS.kneel1(h(0, 30, 0)), ST(90), AT, {'L': (AT + V((-0.42, 0.3, 0.75)), AT + V((-0.6, -0.3, 0.3)), None, 0.0, 0.0)})
+yk(YA, 334, PS.kneel1(h(0, 34, 0)), ST(90), AT, {'L': (AT + V((-0.5, 0.3, 0.8)), AT + V((-0.6, -0.3, 0.3)), None, 1.0, 0.0)})
+yk(YA, 380, PS.kneel1(h(4, 30, 0)), ST(90), AT, {'L': (AT + V((-0.5, 0.3, 0.8)), AT + V((-0.6, -0.3, 0.3)), None, 1.0, 0.0)})
+yk(YA, 392, PS.kneel1(h(4, 20, 0)), ST(90), AT, {'L': (AT + V((-0.5, 0.3, 0.8)), AT + V((-0.6, -0.3, 0.3)), None, 0.0, 0.0)})
 YA.grounds += [(G_STAND, 1, 440, 0.0)]
 # S06 + S08: A on all fours facing -X at MAIN's head end, chalk line under the right hand (x 1.25 -> 1.75)
 def a_chalk(f0, k, frames):
-    ly = chalk_line_y(k); hips = V((2.32, ly + 0.12, 0.5))
-    yk(YA, f0 - 30, PS.allfours(h(10, 0, 0)), PR(180), hips, {'R': (tool_wrist((1.8, ly, 0.06), TIP_CHALK), V((2.0, ly - 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+    ly = chalk_line_y(k); hips = V((2.66, ly - 0.18, 0.5))
+    yk(YA, f0 - 30, PS.allfours(h(10, 0, 0)), PR(180), hips, {'R': (tool_wrist((2.08, ly, 0.07), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
     for j, ff in enumerate(frames):
-        x = 1.78 - 0.5 * j / (len(frames) - 1)
-        yk(YA, ff, PS.allfours(h(16, 0, 0)), PR(180), hips, {'R': (tool_wrist((x, ly, 0.004), TIP_CHALK), V((2.0, ly - 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
-    yk(YA, frames[-1] + 10, PS.allfours(h(4, -20, 0)), PR(180), hips, {'R': (tool_wrist((1.3, ly, 0.08), TIP_CHALK), V((2.0, ly - 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+        x = 2.04 - 0.32 * j / (len(frames) - 1)
+        yk(YA, ff, PS.allfours(h(16, 0, 0)), PR(180), hips, {'R': (tool_wrist((x, ly, 0.004), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+    yk(YA, frames[-1] + 10, PS.allfours(h(4, -20, 0)), PR(180), hips, {'R': (tool_wrist((1.78, ly, 0.08), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
     return hips
 yk(YA, 420, PS.stand(h(0, 0, 0)), ST(90), V((2.6, 0.4, 0.95)))
 A6 = a_chalk(582, 0, (582, 592, 602, 612, 625))
@@ -369,14 +370,14 @@ YA.grounds += [(G_ALL, 951, 1300, 0.0), (G_STAND, 1301, 1530, 0.0)]
 M350 = 350 * SMOOT
 def a_repaint(f0, dy):
     for j, (ff, x) in enumerate(((f0, 0.78), (f0 + 6, 0.62), (f0 + 12, 0.78), (f0 + 18, 0.62))):
-        yk(YA, ff, PS.allfours(h(16, 0, 0)), PR(180), V((1.38, M350 + 0.35 + dy, 0.5)), {'R': (tool_wrist((x, M350 + 0.35 + dy, 0.004), TIP_BRUSH), V((1.0, M350 - 0.3, 0.6)), draw_rot(), 1.0, 1.0)})
+        yk(YA, ff, PS.allfours(h(16, 0, 0)), PR(180), V((1.38, M350 + 0.17 + dy, 0.5)), {'R': (tool_wrist((x, M350 + 0.35 + dy, 0.004), TIP_BRUSH), V((1.0, M350 - 0.3, 0.6)), draw_rot(), 1.0, 1.0)})
 for i, f0 in enumerate((1545, 1582, 1618, 1652)): a_repaint(f0, 0.0)
 YA.grounds += [(G_ALL, 1531, 1710, 0.0)]
 yk(YA, 1720, PS.stand(), ST(90), V((2.6, -30, 0.95)))
 WA = YA.bake(1, 1730)
 BD.linear_all(YA.rig)
 for f, s, p in ((1, 'R', 'fist'), (1, 'L', 'relaxed'), (64, 'L', 'point'), (112, 'L', 'relaxed'), (125, 'R', 'fist'), (296, 'R', 'flat'),
-                (318, 'R', 'relaxed'), (326, 'R', 'point'), (395, 'R', 'relaxed'), (540, 'R', 'fist'), (540, 'L', 'flat'), (700, 'R', 'fist'),
+                (318, 'R', 'fist'), (326, 'L', 'point'), (395, 'L', 'relaxed'), (540, 'R', 'fist'), (540, 'L', 'flat'), (700, 'R', 'fist'),
                 (1064, 'R', 'fist'), (1300, 'R', 'fist'), (1380, 'R', 'relaxed'), (1380, 'L', 'relaxed'), (1530, 'R', 'fist'), (1530, 'L', 'flat')):
     HF.grip(YA.rig, f, s, p)
 vis(YA.meshes, [(1, 111), (194, 316), (317, 440), (559, 910), (1064, 1522), (1523, 1704)])
@@ -384,7 +385,7 @@ vis(YA.meshes, [(1, 111), (194, 316), (317, 440), (559, 910), (1064, 1522), (152
 BH = V((LX + 0.9, -2.25, 0.95))
 for f, lean, hp, wz in ((1, 0, 0, 0.0), (20, 6, 6, 0.0), (34, 0, -6, 1.0), (44, 0, -8, 1.0), (56, 6, 0, 0.0), (90, 4, 4, 0.0), (121, 0, 0, 0.0)):
     yk(YB, f, PS.stand(h(hp, 0, 0), lean=lean), ST(90), BH - V((0, 0, 0.04 if f in (20, 56) else 0)),
-       {'L': (BH + V((0.05, 0.12, 0.85)), BH + V((-0.3, 0.6, 0.0)), None, wz, 0.0)})
+       {'L': (BH + V((-0.27, 0.12, 0.95)), BH + V((-0.85, -0.2, 0.5)), None, wz, 0.0)})   # fist pump above his left shoulder (B faces +Y)
 for f, w in ((326, 0.0), (334, 1.0), (382, 1.0), (392, 0.0)):
     yk(YB, f, PS.stand(h(14, -10, 0), lean=8), ST(90), V((LX - 0.3, -1.6, 0.95)), {'L': (V((LX - 0.15, -0.95, 1.2)), V((LX - 0.8, -1.4, 1.0)), None, w, 0.0)})
 B6 = V((2.75, 0.55, 0.95))

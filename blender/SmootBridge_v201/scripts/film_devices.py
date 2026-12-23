@@ -176,13 +176,13 @@ except Exception as e: print('glare', e)
 cur = gl.outputs['Image']
 cv = N.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lk.new(cur, cv.inputs['Image'])
 c = cv.mapping.curves[3]; c.points[0].location = (0.0, 0.0); c.points[1].location = (1.0, 1.0)
-c.points.new(0.25, 0.21); c.points.new(0.75, 0.80); cv.mapping.update()
-hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.08
+c.points.new(0.25, 0.18); c.points.new(0.75, 0.80); cv.mapping.update()
+hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.0
 Lk.new(hs.outputs['Image'], out_.inputs[0])
 sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
-sc.view_settings.exposure = 0.6
+sc.view_settings.exposure = -0.6     # NL-K mid-key, measured on test frames (luma ~120, p2 ~13, S ~0.37)
 print('DEVICES_DONE', len(DEV), flush=True)
 exec(open(os.path.join(HERE, 'film_camera.py')).read())

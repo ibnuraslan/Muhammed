@@ -13,15 +13,15 @@ for w in words:                                   # merge transcript splits like
     if mw and w[2].startswith(','): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
     else: mw.append(list(w))
 words = mw
-def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
-    return re.sub(r"[.,;:!?]+$", "", t).lower()
+def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation; "Smoot's" (plural) -> smoots
+    return re.sub(r"[.,;:!?]+$", "", t).lower().replace("smoot's", "smoots")
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """he cut a small|opening into|the branch of|a plum tree|and inserted a bud|taken from|a peach tree|because the trees|
-were closely related|the peach bud|didn't die|instead it fused|with the plum tree|and began growing|as one of|its own branches|
-so he repeated|the process|he added buds|and branches from|cherries almonds|peaches plums|and other|related fruits|
-every new branch|continued using|the same trunk|and the same|root system|underneath the ground|eventually one tree|
-was growing dozens|of completely|different varieties|at the same time|and after years|of grafting|a single tree|was able to|
-produce around|40 different fruits"""
+CHUNKS = """a group of students|wanted to measure|an entire bridge|but instead of|using a tape measure|they used one|of their friends|
+oliver smoot lay down|on the bridge|while the others marked|where his feet ended|then he stood up|moved to that mark|lay down again|
+and they repeated|the process|all the way across|because his last name|was smoot|they started recording|the bridge's length|in smoots|
+what began as|a joke became|a tradition|and students returned|every year|to repaint the markings|eventually the unit|became famous enough|
+that google even|recognized it as|a measurement|so if you wanted|you could measure|an entire journey|in smoots|and according to|
+the same scale|stacking roughly 260|oliver smoots|plus one leg|would reach about|the height of|the empire state building"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n

@@ -63,11 +63,11 @@ vis(tfree, [(300, 440)])
 # ---------------- chalk lines (one per lying position), drawn ones grow from x = 1.78 toward the curb
 M_CHALKL = bpy.data.materials.get('chalk_white')
 me = bpy.data.meshes.new('chalk_tick')
-me.from_pydata([(-0.55, -0.022, 0.0025), (0.0, -0.022, 0.0025), (0.0, 0.022, 0.0025), (-0.55, 0.022, 0.0025)], [], [(0, 1, 2, 3)])
+me.from_pydata([(-0.36, -0.022, 0.0025), (0.0, -0.022, 0.0025), (0.0, 0.022, 0.0025), (-0.36, 0.022, 0.0025)], [], [(0, 1, 2, 3)])
 me.materials.append(M_CHALKL)
 CHALK = {}
 def chalk_tick(k, f_show, grow=None):
-    o = bpy.data.objects.new('chalk_%03d' % k, me); C_FX.objects.link(o); o.location = (1.80, chalk_line_y(k), 0)
+    o = bpy.data.objects.new('chalk_%03d' % k, me); C_FX.objects.link(o); o.location = (2.06, chalk_line_y(k), 0)
     if grow:
         for f, s in ((grow[0], 0.001), (grow[1], 1.0)):
             o.scale = (s, 1, 1); o.keyframe_insert('scale', frame=f)

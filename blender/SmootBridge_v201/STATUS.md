@@ -29,3 +29,17 @@
   posts in the S09 track, MAIN out of frame in the speed ramp, counter text order, map camera not on the route, phone tap hidden.
 - **Preview render started 13:48**: 540×960, every 2nd frame (30 fps), 5 spp + OIDN, motion blur, 2 workers × 2 threads.
   Measured **15 s/frame per worker = 7.5 s/frame overall**; 1410 frames → **ETA ≈ 16:55 UTC**. Next: captions, SFX, checks.
+
+## 14:00 UTC (T+1:30)
+- Grade measured on the first preview frames: luma 173 (target 90–120), p2 34, S 0.25, so too bright and washed out. Preview stopped,
+  grade re-tuned on test frames (exposure −0.6, black curve 0.18, saturation 1.0: luma ~120, p2 ~13, S ~0.37, skin not orange).
+- Limb check (C32 Mixamo check, generalised to 3 characters + a cross-character test, every 6th frame) found and fixed:
+  MAIN's point-at-himself forearm inside his chest (f343–397); A's chalk hand reaching across his body and his left palm next to
+  MAIN's head (S06/S08, A re-staged on MAIN's right with the hand on his own right side); A pointing across his torso (now the left
+  hand); the A toss swing through the torso; B's fist pump inside his chest (target was written for +X facing); S13 repaint arms crossing.
+  Re-check on the fixed ranges: MAIN 0 hits; YOUNG only at its rest-pose baseline (the transferred weights give ~119/92 arm-vs-leg
+  hits in the rest pose itself), no cross-character hits.
+- S09 bug fixed: the speed-ramp cycles ran past f1002 (MAIN would have jumped near ↔ far at f1003–1030).
+- Captions (45 chunks, fixed style) and the SFX mix (109 CC0 cues on visible actions + traffic bed, ducked in the map/stack) are ready.
+- **Preview pass 3 started 13:58** on the fixed file: 540×960, 30 fps, 5 spp + OIDN, motion blur, 2 workers × 2 threads,
+  **15 s/frame per worker = 7.5 s/frame overall → ETA ≈ 17:20 UTC**. Watching pages as they render.
