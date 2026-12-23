@@ -75,3 +75,15 @@
   - 7a: needle and tube tiny at the frame edges → pulled back so both read from the first frame (ok).
   - 11c: "mosquito tube" / "normal nozzle" labels too large for the framing (cut at the edge) → resized and re-placed.
 - 528/1095 frames at 17:47, ~4.8 frames/min (3 workers, all 4 cores) → **ETA ≈ 19:45 UTC**.
+
+## 18:08 UTC (T+5:38): grade fix → full preview re-render
+- style_check on the 571 frames rendered so far: **FAIL 3/5** (contrast 0.130 < 0.185, highlights 0.002 < 0.003); NL-K pooled: luma 126,
+  p2 40, p98 190, SD 34 (flat, lifted blacks). The grade had to change, so every preview frame has to be re-rendered to match the .blend.
+- Colour-management Curves turned out to act before the display transform (tested), so finished JPGs cannot be regraded to match.
+  New method: the preview is rendered as **linear half-float EXR** (`scripts/exr_render.py`) and converted with the film's own view
+  settings (`scripts/exr_to_jpg.py`, verified against a direct render: 1.1 levels mean difference). Future grade tweaks = no re-render.
+- Grade search on 28 sample frames (every shot): **AgX – High Contrast, exposure −1.0, compositor saturation 0.92** →
+  style_check **PASS 5/5** (contrast 0.191, highlights 0.011) and NL-K all in range: luma 119, p2 16.9, p98 212, SD 51.7,
+  colourfulness 63.7, S 0.47, V 0.56. Checked by eye: skin natural, cyan stages stay cyan.
+- Full EXR preview pass started 18:06 (3 workers / 4 cores, ~4.6 frames/min) → **ETA ≈ 22:00 UTC**. All shot fixes from the
+  watch rounds are in this pass. The old-grade frames (watched) are kept only for reference.

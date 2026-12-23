@@ -119,7 +119,7 @@ cur = gl.outputs['Image']
 cv = N.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lk.new(cur, cv.inputs['Image'])
 c = cv.mapping.curves[3]; c.points[0].location = (0.0, 0.0); c.points[1].location = (1.0, 1.0)
 c.points.new(0.06, 0.04); c.points.new(0.25, 0.20); c.points.new(0.75, 0.82); cv.mapping.update()
-hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.10
+hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 0.92
 el = N.new('CompositorNodeEllipseMask'); el.inputs['Size'].default_value = (0.95, 0.85)
 bl = N.new('CompositorNodeBlur'); Lk.new(el.outputs['Mask'], bl.inputs['Image']); bl.inputs['Size'].default_value = (220, 220)
 vm = N.new('ShaderNodeMapRange'); Lk.new(bl.outputs['Image'], vm.inputs['Value']); vm.inputs['To Min'].default_value = 0.84; vm.inputs['To Max'].default_value = 1.0
@@ -128,9 +128,6 @@ Lk.new(hs.outputs['Image'], vx.inputs[6]); Lk.new(vm.outputs['Result'], vx.input
 Lk.new(vx.outputs[2], out_.inputs[0])
 sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
 sc.view_settings.view_transform = 'AgX'
-try: sc.view_settings.look = 'AgX - Punchy'
-except Exception:
-    try: sc.view_settings.look = 'AgX - Medium High Contrast'
-    except Exception: pass
-sc.view_settings.exposure = 0.0
+sc.view_settings.look = 'AgX - High Contrast'      # style gate 5/5 + NL-K (measured on sample EXRs, see STATUS 18:30)
+sc.view_settings.exposure = -1.0
 print('DEVICES_DONE', len(DEV))
