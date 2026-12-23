@@ -86,7 +86,7 @@
   ≈ 7–8 frames/min → main pass **ETA ≈ 18:45 UTC**, then re-render f452–558, f782–812, f1003–1063 from the final file (film_r20).
 - Full limb/arm/prop check on the final animation (every 6th frame, 470 frames, 3 characters + 9 props): MAIN 0 self hits, 0 prop
   hits; no cross-character overlap except a 6-vertex graze on the f901 whip frame; YOUNG only below its rest-pose baseline.
-  .
+  Results: checks/limb_check_final.json.
 - Watched S05–S17 frames since the last entry. Fixed: the ear-ring close-up (f1043–1059) showed a "ghost face": the emissive ring's
   shadow on his cheek → devices and HUD never cast shadows; the S09 crane passed a lamp post (moved off the lamp line); S16
   pull-back through his torso → hard reframe to his face.
