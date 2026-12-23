@@ -539,10 +539,11 @@ cu = bpy.data.curves.new('InkLine', 'CURVE'); cu.dimensions = '3D'; cu.bevel_dep
 spl = cu.splines.new('POLY'); spl.points.add(1); spl.points[0].co = (-1.2, 0, 0, 1); spl.points[1].co = (1.2, 0, 0, 1)
 INKL = OB.new('InkLine', cu); C_CY.objects.link(INKL); cu.materials.append(M_INK); INKL.location = S2 + Vector((0, 0, 0.0012))
 cu.bevel_factor_mapping_end = 'SPLINE'; cu.bevel_factor_end = 1.0
-bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=0.05)
-for v in bm.verts:
-    v.co *= 1.0 + 0.22 * math.sin(v.co.x * 61 + 1.3) * math.cos(v.co.y * 47) + 0.12 * math.sin(v.co.z * 83) + 0.08 * math.copysign(1, math.sin(v.co.x * 140 + v.co.y * 90))
-    v.co.z *= 0.72
+bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.05)
+rq = random.Random(7)
+for v in bm.verts:                       # faceted, rounded quartz grain: jittered polyhedron, slightly flattened
+    v.co *= 1.0 + rq.uniform(-0.16, 0.16)
+    v.co.x *= 1.12; v.co.z *= 0.78
 M_QZ = bpy.data.materials.new('Quartz'); M_QZ.use_nodes = True
 Nq = M_QZ.node_tree.nodes; Lq = M_QZ.node_tree.links; Pq = Nq['Principled BSDF']
 tq = Nq.new('ShaderNodeTexCoord'); nq = Nq.new('ShaderNodeTexNoise'); nq.inputs['Scale'].default_value = 90; nq.inputs['Detail'].default_value = 10
@@ -551,13 +552,13 @@ vq = Nq.new('ShaderNodeTexVoronoi'); vq.inputs['Scale'].default_value = 140; Lq.
 cq = Nq.new('ShaderNodeValToRGB'); cq.color_ramp.elements[0].color = (*srgb('#C8902E'), 1); cq.color_ramp.elements[1].color = (*srgb('#F4C76A'), 1)
 Lq.new(nq.outputs['Fac'], cq.inputs['Fac']); Lq.new(cq.outputs['Color'], Pq.inputs['Base Color'])
 hq = Nq.new('ShaderNodeMath'); hq.operation = 'ADD'; Lq.new(nq.outputs['Fac'], hq.inputs[0]); Lq.new(vq.outputs['Distance'], hq.inputs[1])
-bq = Nq.new('ShaderNodeBump'); bq.inputs['Strength'].default_value = 0.8; Lq.new(hq.outputs[0], bq.inputs['Height']); Lq.new(bq.outputs['Normal'], Pq.inputs['Normal'])
+bq = Nq.new('ShaderNodeBump'); bq.inputs['Strength'].default_value = 0.25; Lq.new(hq.outputs[0], bq.inputs['Height']); Lq.new(bq.outputs['Normal'], Pq.inputs['Normal'])
 Pq.inputs['Roughness'].default_value = 0.42; Pq.inputs['Subsurface Weight'].default_value = 0.35; Pq.inputs['Subsurface Scale'].default_value = 0.01
 Pq.inputs['Transmission Weight'].default_value = 0.35; Pq.inputs['Roughness'].default_value = 0.25; Pq.inputs['Coat Weight'].default_value = 0.3
 SAND = mesh_obj('SandGrain', bm, [M_QZ], C_CY)
 SAND.location = S2 + Vector((0.25, 0.10, 0.034))
-dsp = SAND.modifiers.new('Disp', 'DISPLACE'); tx = bpy.data.textures.new('SandVor', 'VORONOI'); tx.noise_scale = 0.012; dsp.texture = tx; dsp.strength = 0.0035
-sss_ = SAND.modifiers.new('Sub', 'SUBSURF'); sss_.levels = 1; sss_.render_levels = 2
+bvs = SAND.modifiers.new('Bevel', 'BEVEL'); bvs.width = 0.004; bvs.segments = 3; bvs.limit_method = 'ANGLE'
+for p_ in SAND.data.polygons: p_.use_smooth = False
 LAT = OB.new('Lattice', None); C_CY.objects.link(LAT); LAT.location = S2 + Vector((-0.5, 0.0, 0.0))
 M_LAT = glossy('LatticeInk', '#E8247E', 0.25, coat=0.5)
 LAT_LAYERS = []

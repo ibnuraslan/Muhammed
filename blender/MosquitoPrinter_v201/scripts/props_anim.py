@@ -151,8 +151,9 @@ for f, s in ((844, 0.001), (850, 0.9), (858, 1.25), (905, 1.25)):
     RB.scale = (s, s, s * 0.8); RB.keyframe_insert('scale', frame=f)
 show_ranges(RB, [(844, 1065)])
 # steel probe taps the coated tube at 910 (891-950)
-PR = OB['Probe']; PR.rotation_euler = (0, math.radians(70), 0)
-for f, p in ((891, V((0.30, 0, 0.36))), (906, V((0.17, 0, 0.36))), (910, V((0.162, 0, 0.36))), (918, V((0.19, 0, 0.36))), (950, V((0.26, 0, 0.36)))):
+PR = OB['Probe']; PR.rotation_euler = (0, math.radians(-70), 0)     # tip (local +Z) points at the tube (-X), slightly up
+PRC = V((0.0098 + 0.141, 0, 0.36 - 0.051))                          # centre so the tip touches the coat surface at z 0.36
+for f, p in ((891, PRC + V((0.14, 0, 0))), (906, PRC + V((0.012, 0, 0))), (910, PRC), (914, PRC + V((0.006, 0, 0))), (918, PRC + V((0.03, 0, 0))), (950, PRC + V((0.11, 0, 0)))):
     keyloc(PR, f, S_CY + p)
 show_ranges(PR, [(891, 950)])
 # S9a syringe: ink level stays full, the pusher drives the plunger down on "pushed" (1277)

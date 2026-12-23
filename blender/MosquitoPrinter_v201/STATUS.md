@@ -55,3 +55,14 @@
 - Rig limb checks every 2nd frame: MAIN 0 hits; WOMAN (vs own torso/arms, MAIN's body, printer, monitor) 0 hits.
 - Queue switched to the WOMAN file at 15:27 (frames of her shots and the new S2b lift rim deleted and re-rendering). 3 workers now
   (each 3.8 GB with both rigs; 4 would exceed the 16 GB limit). 298/1095 done, ~3.3 frames/min → **ETA ≈ 19:50 UTC**.
+
+## 16:50 UTC (T+4:20)
+- Kept watching every landed frame. New fixes:
+  - 3a (f156–215): face slid out of the left edge while he leaned back → re-targeted on his head (second nudge for f169–215 queued).
+  - 3b (f216–290): WOMAN pointed with her back/hair to camera → split: OTS monitor insert f216–247 (lime ring now 236–247 on "useful"),
+    then a reverse over-the-bench two-shot of both faces f248–290.
+  - 6b (f891–950): the probe tapped the air 1 cm from the tube → probe flipped; its tip now touches the coat at f910 (checked).
+  - 10b (f1471–1570): sand grain read as popcorn → faceted jittered quartz polyhedron with bevelled facets, frosted bump.
+  - S2b: second cyan rim on the lifted tube (rendered, reads).
+- Queue switched to each fixed file (frames of the changed ranges deleted, the rest kept). 3 workers (one with 2 threads, all 4 cores;
+  3.8 GB each). 349/1095 at 16:42, ~4.2 frames/min → **ETA ≈ 19:45 UTC**.

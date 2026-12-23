@@ -46,7 +46,7 @@ SECTO = OB['TubeSection']
 ring('RingLumen', SECTO.location + V((0, 0, 0.0015)), V((0, 0, 1)), 0.0075, CYAN, 368, 392, 0.0007, 14)
 # D8 lime ring on the monitor's tube image (S3 "useful" 248)
 scr = OB['MonitorScreen']
-ring('RingMonitor', scr.location + V((0, -0.004, 0.0)), V((0, -1, 0)), 0.075, LIME, 242, 264, 0.004, 10)
+ring('RingMonitor', scr.location + V((0, -0.004, 0.0)), V((0, -1, 0)), 0.075, LIME, 236, 247, 0.004, 10)
 # D8 ring round the sand grain (S10 "grain" 1494)
 ring('RingGrain', OB['SandGrain'].location + V((0, 0, -0.028)), V((0, 0, 1)), 0.075, '#E8FFFF', 1490, 1518, 0.0022, 10)
 # D6 labels (S4c "thin" 528; S11c "normal" 1748)
