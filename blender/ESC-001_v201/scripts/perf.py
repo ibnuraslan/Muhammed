@@ -8,6 +8,8 @@ def eul(M): return [math.degrees(a) for a in M.to_euler('XYZ')]
 # the desk seat sits closer to the desk than set.py's first guess (reach to the trackpad with a bent elbow)
 SEAT = V((-17.90, 0.0, 0.0))
 CHAIR.location = SEAT + V((0.06, 0, 0))
+CHAIR.rotation_mode = "XYZ"; CHAIR.rotation_euler = (0, 0, math.radians(-90))   # backrest behind him (+X): the model back is on its local +Y side (GLB objects import in quaternion mode)
+CHAIR.scale = (1, 1, 0.795)               # seat top 0.475 -> 0.378 m: the pelvis rests ON the seat, feet stay on the floor
 
 # ================================================================== stances (frame, x, y, z, yaw)  yaw 0 = facing +X
 STANCES = []; WALK = {}
@@ -440,6 +442,7 @@ for col, tag in SHIRTS:
     UNITS.append(cu_)
 C_FLD = coll('READERS', C_FIELD)
 n_r = 0
+_rp = []
 for ix in range(46):
     x = FIELD_X - 4.4 - ix * 2.3
     for iy in range(-28, 29):
@@ -447,8 +450,8 @@ for ix in range(46):
         if abs(y) < 1.6: continue                                    # the centre aisle (B18 dolly)
         if (x > CAL_P.x - 3.5 and abs(y - CAL_P.y) < 3.5): continue   # calendar clearing
         if (x > PODIUM_P.x - 2.6 and abs(y - PODIUM_P.y) < 2.2): continue
-        e = OB.new('Rdr', None); C_FLD.objects.link(e); e.instance_type = 'COLLECTION'; e.instance_collection = UNITS[rnd.randrange(4)]
-        e.location = (x, y, 0); e.rotation_euler = (0, 0, math.radians(rnd.uniform(-4, 4)))     # unit faces +X (toward the hall)
+        _rp.append((x, y, 0.0, math.radians(rnd.uniform(-4, 4)), rnd.randrange(4)))     # unit faces +X (toward the hall)
         n_r += 1
-for e in C_FLD.objects: show_ranges(e, [(2690, 3470)])
+RDR_GN = gn_instancer('ReadersGN', _rp, C_RU, C_FLD, collection=True)
+show_ranges(RDR_GN, [(2690, 3470)])
 print('PERF_DONE readers', n_r)

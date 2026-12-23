@@ -14,3 +14,19 @@
 - **Preview render started 21:10 UTC**: 540×960, every 2nd frame (30 fps), 6 spp + OIDN, motion blur, compositor;
   2 workers × 2 threads. Measured ≈ 24 s/frame per worker (≈ 12 s/frame overall) → 1990 frames → **ETA ≈ 04:00 UTC Dec 24**.
 - Running alongside: Mixamo-rig limb check (arms/hands vs torso/head/legs, L vs R, hands vs props), every 6th frame.
+
+## 23:45 UTC (T+3:35)
+- Director notices: SEATING RULE + NATURAL POSTURE RULE, VO arrived (55.33 s, transcript matches the script word for word;
+  "tonnes" is spoken "tons"), SPLIT RENDERING protocol. A reply to the director session could not be sent (this session is not
+  allowed to message other sessions), so status goes here.
+- SEATING fix: the desk chair was sideways (GLB imports in quaternion mode, so the euler rotation was ignored) and the pelvis sank
+  4–5 cm into the seat. Chair turned (backrest behind him), seat lowered to 0.378 m. Measured on every seated set-up
+  (f300, f2200, f2660, f3800): 0 clothing vertices under the seat top, feet on the floor (toe z ≈ 0). Front/side/3/4 stills checked.
+  POSTURE: no kneeling anywhere (the DC beat is a heels-down squat).
+- Rig limb check (every 6th frame, 664 frames): hand paths through the button pedestal / podium (f1183, f1219, f3259, f3301,
+  f3337) and the ream approach (f427) fixed (lift-over keys, fist pump closer to the body).
+- Retimed to the VO (anchors per beat; segments play 0.8–1.5× of the script timing, B21 face push 1.7×). Captions rebuilt from
+  the transcript (56 chunks), SFX cues warped onto the VO timeline (95 cues, mix with the VO).
+- Render speed: the 2,000 yard trucks and 2,541 reader units are now ONE geometry-nodes instancer each (sync cost).
+- Packed `ESC-001_v201_60fps.blend` (93 MB) + `render_range.sh` + RENDER_READY.md pushed. Range 1 (f1–843) rendering here now;
+  ranges 2–4 for the helper sessions. Then: concatenate, VO+SFX+captions, watch every frame, fix, 2K.

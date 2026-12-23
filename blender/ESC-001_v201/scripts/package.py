@@ -7,7 +7,7 @@ OUT, TMP = a[0], a[1]; VO = a[2] if len(a) > 2 else None
 os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 3979
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 3374
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -29,13 +29,18 @@ EMB = [0]
 for im in list(bpy.data.images):
     if im.source != 'FILE' or im.users == 0 or im.size[0] == 0: continue
     name = (os.path.basename(im.filepath) or im.name).lower()
-    if name.endswith(('.hdr', '.exr')): continue
+    if name.endswith('.hdr'): continue
+    if name.endswith('.exr'):
+        im.scale(1024, 1024 * im.size[1] // im.size[0])
+    if any(k in name for k in ('book_', 'leaves', 'leaf')) and max(im.size) > 512:   # small cut-out props: 512 is plenty
+        im.scale(512 * im.size[0] // max(im.size), 512 * im.size[1] // max(im.size))
     w, h = im.size
     cap = 2048 if (name.startswith('main_') or any(k in name for k in ('eastcoast_map', 'world_map'))) else (1024 if any(k in name for k in KEEP_HI) else 1024)
     if max(w, h) > cap: im.scale(cap * w // max(w, h), cap * h // max(w, h)); w, h = im.size
     if im.channels == 4:
         px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px)
-        if px[3::4].min() < 0.98:           # real alpha: keep as packed PNG
+        if px[3::4].min() < 0.98:           # real alpha: keep as packed PNG (leaf/cover cut-outs, capped at 512)
+            if max(w, h) > 512: im.scale(512 * w // max(w, h), 512 * h // max(w, h))
             continue
     EMB[0] += 1; p = os.path.join(TMP, f'tx_{EMB[0]:03d}.jpg'); cs = im.colorspace_settings.name
     im.file_format = 'JPEG'

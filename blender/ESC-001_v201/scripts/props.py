@@ -72,7 +72,7 @@ keyv(FLAP_P, 'rotation_euler', [(1, (0, 0, 0)), (246, (0, 0, 0)), (256, (0, math
 show_ranges(flap, [(246, 256)])
 # lamp + notebook moved onto the desk corner (set.py put them roughly): fix their pivots
 for o in OB:
-    if o.name == 'binder_notebook_PIV': o.location = V((-18.43, 0.50, DT)); o.rotation_euler = (0, 0, math.radians(-8))
+    if o.name == 'binder_notebook_PIV': o.location = V((-16.40, 0.18, ROUTER_Z)); o.rotation_euler = (0, 0, math.radians(80))
 # mug + pens + sticky notes (procedural, small)
 M_MUG = mat_basic('Mug', '#E8B33A', 0.3)
 cyl('Mug', 0.04, 0.095, (-18.38, -0.55, DT + 0.0475), M_MUG, coll_=C_PROP, bev=0.003)

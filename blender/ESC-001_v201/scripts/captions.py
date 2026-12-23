@@ -6,10 +6,16 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT, END = sys.argv[1], sys.argv[2], float(sys.argv[3])
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = json.load(open(WJ))
+mw = []
+for w in words:                      # merge transcript splits: '100' ',000', 'fully' '-loaded', 'D' '.C.,'
+    if mw and (w[2][:1] in ',.-'):
+        mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
+    else: mw.append(list(w))
+words = mw
 def spoken(t): return re.sub(r"[,;:!?]+$|(?<![A-Z])\.+$", "", t).lower().rstrip('.')
 CHUNKS = """if the internet|suddenly disappeared|and every email|sent around the world|in one day|had to be printed|and delivered by hand|
-you'd need roughly|392 billion|sheets of paper|weighing close to|2 million tonnes|even if each truck|carried 20 tonnes|you'd need almost|
-100,000 fully|loaded trucks|just to move|one day's emails|park them one|behind another|and if the|traffic jam started|in washington d.c|
+you'd need roughly|392 billion|sheets of paper|weighing close to|2 million tons|even if each truck|carried 20 tons|you'd need almost|
+100,000|fully-loaded trucks|just to move|one day's emails|park them one|behind another|and if the|traffic jam started|in washington d.c|
 it could stretch|almost all the way|to miami|but delivering them|is only half|the problem|if one person|tried reading every email|
 spending just|five seconds|on each one|without ever sleeping|they'd still be reading|more than 60,000|years later|so give the job|
 to one million people|even with all|one million|reading nonstop|it would take them|around 23 days|to finish the emails|from just that|one day|

@@ -93,6 +93,35 @@ def text_obj(name, body, size, loc, rot, mat, coll_=None, align='CENTER', extrud
 
 FONT = bpy.data.fonts.load(FONT_P)
 
+def gn_instancer(name, pts, source, coll_, collection=False):
+    """ONE object that instances `source` (an object, or a collection whose children are picked by 'var') on points
+    [(x, y, z, rot_z, var), ...]: thousands of instances, one object to sync (render speed)."""
+    me = bpy.data.meshes.new(name); me.from_pydata([p[:3] for p in pts], [], [])
+    a_r = me.attributes.new('rotz', 'FLOAT', 'POINT'); a_v = me.attributes.new('var', 'INT', 'POINT')
+    for i, p in enumerate(pts): a_r.data[i].value = p[3]; a_v.data[i].value = p[4]
+    o = OB.new(name, me); coll_.objects.link(o)
+    ng = bpy.data.node_groups.new(name + 'GN', 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes; L = ng.links; gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput')
+    m2p = N.new('GeometryNodeMeshToPoints'); L.new(gi.outputs[0], m2p.inputs['Mesh'])
+    iop = N.new('GeometryNodeInstanceOnPoints'); L.new(m2p.outputs[0], iop.inputs['Points'])
+    if collection:
+        ci = N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = source
+        ci.inputs['Separate Children'].default_value = True; ci.inputs['Reset Children'].default_value = False
+        L.new(ci.outputs[0], iop.inputs['Instance']); iop.inputs['Pick Instance'].default_value = True
+        nv = N.new('GeometryNodeInputNamedAttribute'); nv.data_type = 'INT'; nv.inputs['Name'].default_value = 'var'
+        L.new(nv.outputs['Attribute'], iop.inputs['Instance Index'])
+    else:
+        oi = N.new('GeometryNodeObjectInfo'); oi.inputs['Object'].default_value = source; oi.transform_space = 'ORIGINAL'
+        L.new(oi.outputs['Geometry'], iop.inputs['Instance'])
+    nr = N.new('GeometryNodeInputNamedAttribute'); nr.data_type = 'FLOAT'; nr.inputs['Name'].default_value = 'rotz'
+    cx = N.new('ShaderNodeCombineXYZ'); L.new(nr.outputs['Attribute'], cx.inputs['Z'])
+    e2r = N.new('FunctionNodeEulerToRotation'); L.new(cx.outputs[0], e2r.inputs[0]); L.new(e2r.outputs[0], iop.inputs['Rotation'])
+    L.new(iop.outputs[0], go.inputs[0])
+    md = o.modifiers.new('GN', 'NODES'); md.node_group = ng
+    return o
+
 # ---------------------------------------------------------------- world: bright partly-cloudy sky + sun
 w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True
 N = w.node_tree.nodes; L = w.node_tree.links; bg = N['Background']
@@ -339,11 +368,8 @@ tl = OB.new('TrailerLight', bpy.data.lights.new('TrailerLight', 'POINT')); C_YAR
 # ---------------------------------------------------------------- yard: asphalt to the horizon + the 100,000 trucks grid
 box('YardAsphalt', (900, 700, 0.1), (DXC, Y1 + 350.6, -0.05), M_ASPH, coll_=C_YARD)
 C_GRID = coll('TRUCKGRID')
-for iy in range(26):
-    for ix in range(-40, 41):
-        x = DXC + ix * 4.6 + (0.0 if iy % 2 == 0 else 0.0); y = Y1 + 34 + iy * 15.5
-        if abs(ix) < 2 and iy == 0: continue
-        o = OB.new('Grid', SEMI.data); C_GRID.objects.link(o); o.location = (x, y, 0); o.rotation_euler = (0, 0, math.pi)
+_gp = [(DXC + ix * 4.6, Y1 + 34 + iy * 15.5, 0.0, math.pi, 0) for iy in range(26) for ix in range(-40, 41) if not (abs(ix) < 2 and iy == 0)]
+GRID_GN = gn_instancer('TruckGridGN', _gp, SEMI, C_GRID)
 # lane paint between the grid rows
 M_PAINT = mat_basic('YardPaint', '#F4F1E6', 0.6)
 for iy in range(26):

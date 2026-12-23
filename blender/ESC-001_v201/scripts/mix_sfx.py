@@ -7,7 +7,7 @@ def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x): pk = np.abs(x).max(); return x / pk if pk > 0 else x
-vo = dec(VO); N = max(len(vo), int(66.4 * SR)) + SR; mix = np.zeros((N, 2)); mix[:len(vo)] += vo
+vo = dec(VO); N = max(len(vo), int(56.3 * SR)) + SR; mix = np.zeros((N, 2)); mix[:len(vo)] += vo
 def fade(x, fi=0.004, fo=0.06):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
@@ -39,12 +39,19 @@ C += [(3283, 'button', -18, 0, 0.5), (3290, 'ledclick', -20)]                   
 C += [(3445, 'whoosh', -20), (3450, 'motor', -20, 0, 1.5), (3505, 'digits', -24, 0, 1.4)] + [(3488 + 16 * k, 'steps', -23, (k % 3) * 0.7, 0.5) for k in range(4)]
 C += [(3556, 'avalanche', -18, 0, 2.0)]                                                                                         # B22
 C += [(3773, 'whoosh', -20), (3820, 'chair', -24, 0, 0.5), (3878, 'tap', -24, 0, 0.25)] + [(3934 + 4 * k, 'ledclick', -22, 0, 0.3) for k in range(4)]
-for c in C: cue(*c)
+import json as _j, os as _o
+_AJ = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'ESC001_VO.anchors.json')
+_A = [(o, 1 + round(t * 60)) for o, n, t in _j.load(open(_AJ))['anchors']]
+def warp(x):
+    for (a0, b0), (a1, b1) in zip(_A, _A[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return _A[-1][1] + (x - _A[-1][0])
+for c in C: cue(round(warp(c[0])), *c[1:])      # cue frames were authored on the script timeline; warp onto the VO
 bed = norm(dec(f'{SFX}/roomtone.mp3')); bed = np.tile(bed, (int(np.ceil(N / len(bed))) + 1, 1))[:N]
 mix += bed * 10 ** (-36 / 20)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:int(66.4 * SR)]
+mix = mix[:int(56.3 * SR)]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
