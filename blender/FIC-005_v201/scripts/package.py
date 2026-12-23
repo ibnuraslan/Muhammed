@@ -1,4 +1,4 @@
-"""Package for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
+"""FIC-005 package (adapted from C27) for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
 with Image.save so alpha survives), decimate the bark-debris scatter meshes, pack everything, compressed save.
 blender -b film.blend --python package.py -- OUT.blend VO.mp3 TMPDIR"""
 import bpy, sys, os
@@ -8,26 +8,21 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2345
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 3570
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
-sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.04
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
-r.use_motion_blur = True; r.motion_blur_shutter = 0.5
+r.use_motion_blur = False
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/FortyFruitTree_'
+r.filepath = '//render/FIC005_'
 r.use_stamp = False
-# compositor sizes are in pixels: the film was tuned at 1080 wide
-for n in sc.compositing_node_group.nodes:
-    if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 5
-    if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (3, 3)
-    if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (4, 4)
 # ---- VO in the sequencer (sound only, for sync reference; muted image strips none)
 if not sc.sequence_editor: sc.sequence_editor_create()
 try:
     se = sc.sequence_editor
-    se.strips.new_sound('VO', VO, 1, 1)
+    if VO and os.path.exists(VO): se.strips.new_sound('VO', VO, 1, 1)
 except Exception as e: print('VO strip', e)
 # ---- debris scatter meshes: decimate (far ground dressing, 2% of the scatter)
 for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and len(m.polygons) > 20000]:

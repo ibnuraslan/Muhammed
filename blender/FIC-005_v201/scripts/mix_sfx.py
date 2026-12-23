@@ -1,80 +1,64 @@
-"""SFX for every visible action (LESSONS Dec 16), CC0 Freesound clips, mixed under the client's VO.
-python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav     (cue frames are film frames at 60 fps)"""
+"""FIC-005 SFX mix: one cue per visible on-screen action (CC0 Freesound previews, see CREDITS.md), under the VO when it exists.
+python3 mix_sfx.py SFX_DIR OUT.wav [VO.mp3]       (cue frames are film frames at 60 fps; film = 3570 frames = 59.5 s)"""
 import sys, subprocess, numpy as np, wave
-SR = 48000
-SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+SR = 48000; FEND = 3570
+SFX, OUT = sys.argv[1], sys.argv[2]; VO = sys.argv[3] if len(sys.argv) > 3 else None
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
-vo = dec(VO)
-N = len(vo) + SR
+N = int(FEND / 60 * SR) + SR
 mix = np.zeros((N, 2))
-mix[:len(vo)] += vo
-def fade(x, fi=0.004, fo=0.05):
+if VO:
+    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
+def fade(x, fi=0.006, fo=0.12):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
-    a[:i] = np.linspace(0, 1, i) if i else 1; a[n - o:] = np.linspace(1, 0, o) if o else 1; return x * a[:, None]
-CLIP = {}
-def clip(name, start=0.0, dur=None):
-    k = (name, start, dur)
-    if k not in CLIP: CLIP[k] = fade(norm(dec(f'{SFX}/{name}.mp3', start, dur)))
-    return CLIP[k]
-def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
-    x = clip(name, start, dur) * 10 ** (db / 20)
-    if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
-    i = int((frame - 1) / 60 * SR)
-    j = min(N, i + len(x)); mix[i:j] += x[:j - i]
-C = []
-W = lambda *fs: [(f, 'whoosh' if k % 2 == 0 else 'whoosh2', -21) for k, f in enumerate(fs)]
-# whips at every framing join (low, under the VO)
+    if i: a[:i] = np.linspace(0, 1, i)
+    if o: a[n - o:] = np.linspace(1, 0, o)
+    return x * a[:, None]
+def cue(frame, name, db, start=0.0, dur=None, loop=False):
+    x = norm(dec(f'{SFX}/{name}.mp3', start))
+    if dur:
+        n = int(dur * SR)
+        if loop and len(x) < n: x = np.concatenate([x] * (n // len(x) + 1))
+        x = x[:n]
+    x = fade(x) * 10 ** (db / 20)
+    i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 import json
 JOINS = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else []
-C += [(j - 3, 'whoosh' if k % 2 else 'whoosh2', -27) for k, j in enumerate(JOINS[:-1])]
-# S1 booth: a flash pop + recharge for each visible flash, shutter clicks, stool creak, cloth
-FL = [4, 18, 32, 44, 52, 60, 70, 88, 96, 104, 112, 124, 140, 152, 164, 180, 192, 200, 214, 228, 236, 244, 250, 262, 276, 290, 304]
-C += [(f, 'flash_pop', -17 if k % 3 == 0 else -21, 0.0, 0.6) for k, f in enumerate(FL)] + [(f + 1, 'shutter', -24) for f in FL[::2]]
-C += [(f + 8, 'flash_whine', -34) for f in FL[::4]] + [(140, 'stool_creak', -22), (230, 'cloth', -26), (60, 'shimmer', -30), (180, 'shimmer', -31)]
-# S2 deal: chair, tablet turn, UI pops, "+$" pops, counter ticks, fingertip taps, click
-C += [(340, 'chair_roll', -24), (365, 'cloth', -27), (430, 'ui_pop', -20), (455, 'ui_pop', -21), (525, 'ui_pop', -17), (550, 'ui_pop', -17), (575, 'ui_pop', -17)]
-C += [(f, 'ui_tick', -26) for f in range(565, 600, 5)] + [(f, 'tap_glass', -22) for f in range(611, 661, 7)] + [(676, 'button_click', -20)]
-# S3-S7 street: bed, steps, car pass, point cloth, game blips, palm on glass, cup clink, chime, counter, pivot, thief
-C += [(704, 'footsteps_street', -21, 0.0, 1.2), (850, 'car_pass', -17), (828, 'cloth', -25), (890, 'game_blips', -27), (950, 'game_blips', -29), (985, 'tap_glass', -16),
-      (1030, 'cup_clink', -20), (1095, 'phone_chime', -18), (1125, 'cloth', -25), (1230, 'cloth', -25), (1306, 'cloth', -22), (1350, 'footsteps_street', -24, 0.0, 0.5),
-      (1395, 'footsteps_street', -21, 0.0, 1.4), (1430, 'footsteps_street', -23, 1.0, 0.9), (1490, 'cloth', -24), (1595, 'cloth', -22), (1606, 'footsteps_street', -23, 0.0, 0.4)]
-C += [(f, 'ui_tick', -25) for f in range(1255, 1300, 5)]
-# S8-S10 apartment, bank, rally
-C += [(1680, 'typing', -21), (1720, 'trackpad_click', -20), (1770, 'ui_pop', -23), (1870, 'cash_thump', -24), (1880, 'cash_thump', -24), (1890, 'cash_thump', -25), (1900, 'zipper', -24),
-      (1912, 'ui_tick', -18), (1958, 'whoosh', -19), (1965, 'crowd_murmur', -21), (2060, 'cloth', -22), (2065, 'ui_tick', -18), (2105, 'ui_pop', -21),
-      (2250, 'trackpad_click', -18), (2454, 'palm_slap', -16), (2490, 'laptop_close', -14)]
-# S11-S13 office: door push, steps, palm slap, desk rattle, tablet slide, taps + ticks, grab, rattle, chest pat, button, lock beep
-C += [(2518, 'door_push', -19, 0.0, 1.2), (2546, 'footsteps_office', -19), (2590, 'footsteps_office', -21, 1.0, 1.4), (2638, 'palm_slap', -12), (2642, 'desk_rattle', -24),
-      (2755, 'cloth', -25), (2840, 'ui_pop', -21)]
-C += [(f - 2, 'tap_glass', -18) for f in (3014, 3060, 3112, 3202)] + [(f, 'success_tone', -22) for f in (3014, 3060, 3112, 3202)]
-C += [(3264, 'cloth', -20), (3300, 'desk_rattle', -26), (3440, 'chest_pat', -24), (3505, 'button_click', -18), (3525, 'beep_lock', -19)]
-# S14-S16 guards, scanner, pad, POV cascade
-C += [(3535, 'door_glass_slide', -18), (3571, 'shoes_dress', -18), (3600, 'shoes_dress', -20, 1.0, 1.5), (3690, 'power_up', -18), (3710, 'scanner_sweep', -17), (3740, 'scanner_sweep', -19),
-      (3800, 'error_buzz', -14), (3880, 'cloth', -25), (3910, 'footsteps_office', -21, 0.0, 1.2), (3950, 'tap_glass', -16), (4000, 'scanner_sweep', -22), (4045, 'error_buzz', -14),
-      (4125, 'cloth', -24), (4182, 'cloth', -24), (4205, 'ui_tick', -22), (4236, 'tap_glass', -16), (4295, 'error_buzz', -18), (4335, 'cloth', -25), (4410, 'beep_lock', -18),
-      (4440, 'error_buzz', -16), (4545, 'page_flip', -18), (4570, 'page_flip', -19), (4635, 'elevator_ding', -14)]
-# S17-S21 elevator, double, verdicts, drag, signature, booth loop
-C += [(4706, 'elevator_door', -17), (4755, 'shoes_dress', -18), (4800, 'shoes_dress', -19, 1.5, 1.5), (4830, 'cloth', -24), (4955, 'shimmer', -27), (4960, 'shoes_dress', -22, 0.0, 1.0),
-      (5000, 'tap_glass', -16), (5004, 'success_tone', -16), (5096, 'ui_pop', -19), (5140, 'power_up', -20), (5180, 'scanner_sweep', -18), (5262, 'success_tone', -13),
-      (5320, 'cloth', -21), (5350, 'footsteps_office', -21), (5420, 'footsteps_office', -21, 1.0, 1.5), (5440, 'cloth', -22), (5500, 'footsteps_office', -22, 0.5, 1.5),
-      (5590, 'door_glass_slide', -18), (5600, 'shimmer', -26), (5730, 'chair_roll', -23), (5760, 'cloth', -24), (5780, 'cloth', -26)]
-C += [(f, 'tap_glass', -23) for f in range(5836, 5925, 8)] + [(5930, 'button_click', -20), (5970, 'ui_pop', -19), (6040, 'stool_creak', -22), (6035, 'shimmer', -24)]
-C += [(f, 'flash_pop', -18) for f in (6080, 6092, 6104, 6111)]
-for c in C: cue(*c)
-for bedname, ranges in (('street_bed', ((704, 1630, -27),)), ('room_tone_office', ((317, 703, -33), (2503, 6005, -33))), ('crowd_murmur', ((1956, 2090, -25),))):
-    bed = norm(dec(f'{SFX}/{bedname}.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-    env = np.zeros(N)
-    for (fa, fb, db) in ranges:
-        i0 = int((fa - 1) / 60 * SR); i1 = min(N, int((fb - 1) / 60 * SR)); r_ = int(0.25 * SR)
-        seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = np.maximum(env[i0:i1], seg)
-    mix += bed * env[:, None]
+for k, j in enumerate(JOINS[:-1]): cue(j - 3, 'whoosh' if k % 2 else 'whoosh2', -28)
+# hall ambience: visitors on screen (S1, S4-S5, S6-S8 hall part)
+for f, d in ((1, 5.1), (858, 9.0), (1397, 1.9), (1510, 5.8)): cue(f, 'crowd_museum', -28, start=(f % 7), dur=d)
+# devices + exhibits: holo shimmer, phone wakes, highlight pops, trophy turntable
+cue(120, 'shimmer', -27); cue(336, 'shimmer', -21)
+for f in (336, 470, 760, 1560, 1640): cue(f, 'ui_pop', -24)
+cue(640, 'turntable', -31, dur=3.2)
+# walk, label lights word by word, day screen blinks
+cue(1038, 'footsteps_walk', -25, dur=1.1); cue(1125, 'footsteps_walk', -26, start=2.0, dur=0.7)
+for f in (1214, 1262, 1300): cue(f, 'glitch', -29)
+for f in (1346, 1358): cue(f, 'ui_pop', -26)
+# elbow strike + shatter, scoop, run, tee into the barrel, lighter, flame burst
+cue(1458, 'elbow_hit', -15); cue(1460, 'glass_shatter', -9)
+cue(1800, 'cloth', -22); cue(1832, 'cloth', -24)
+cue(1842, 'footsteps_run', -22, dur=0.4); cue(1862, 'footsteps_run', -20, start=0.5, dur=0.65)
+cue(1918, 'drop_cloth', -18); cue(1934, 'lighter', -16)
+cue(1953, 'fire_loop', -11, dur=0.9); cue(1960, 'fire_loop', -19, start=2.0, dur=0.75)
+# alarm bell (on the wall by the door / inside), runners, fire re-ignites and climbs
+cue(2309, 'alarm_bell', -22, dur=11.4, loop=True)
+cue(2400, 'gasp_crowd', -27, dur=1.2); cue(2731, 'gasp_crowd', -27, start=4.0, dur=1.7)
+cue(2486, 'fire_loop', -12, start=1.0, dur=1.0); cue(2500, 'fire_loop', -18, start=3.0, dur=8.2)
+cue(2690, 'footsteps_run', -20, dur=0.65); cue(2731, 'footsteps_run', -20, start=1.0, dur=0.85)
+# the tower: swing, crash, shatter, knee down
+cue(2880, 'whoosh2', -23); cue(2926, 'glass_big', -8); cue(2926, 'metal_crash', -15); cue(2950, 'thud_body', -18)
+# paramedic draws the tee out, the curator walks, slides the board, closes the door
+cue(3015, 'cloth', -22); cue(3050, 'cloth', -24); cue(3116, 'footsteps_walk', -29, start=4.0, dur=1.3)
+cue(3262, 'cloth', -27); cue(3334, 'ui_pop', -24)
+# the label refreshes by itself, EXHIBIT ACQUIRED
+for f in (3372, 3390, 3420, 3440): cue(f, 'glitch', -22)
+cue(3451, 'shimmer', -17); cue(3452, 'ui_pop', -20)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:len(vo) + SR // 2]
-with wave.open(OUT, 'wb') as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
-print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
+if pk > 0.95: mix *= 0.95 / pk
+w = wave.open(OUT, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
+print('MIX', OUT, len(mix) / SR, 's')

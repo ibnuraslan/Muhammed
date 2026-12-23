@@ -15,3 +15,16 @@ Plan: blender/director/plans/FIC005_MuseumFuture_PLAN.md (audited, pass 2 PASS).
   tower and the sunny back lot with the burn barrel. Texts: `scripts/make_ui.py`. First set test renders look right.
 - Blender 5.2.2 was not installed in this container; installed it to /opt/blender.
 - Next: the performance + camera stages, then test sheets, then the 540×960 preview. No render timing yet.
+
+## 23:05 UTC, Dec 23
+- Full film builds end to end in ~6 min (`scripts/film.py`: f_setup → f_perf → f_cam → f_final): 15 shots, 27 camera framings
+  with short whip joins, 12 baked visitors, 6 animated actors (Leo, curator, paramedic ×2, two runners).
+- Three test-sheet rounds (first/middle/last frame of every framing) found and fixed: stale pivot parenting (trophy cup, display
+  tower and door were off-screen), mirrored day screens and posters, the chest stitch decal sitting at the hip, glass shards
+  standing upright, inverted head-turn sign, the paramedic hoodie not recoloured, limbs flung on stance jumps (hold keys added),
+  a visitor's hand in the phone close-up, framings that showed only a wall (f1040, f1356, f2347, f3118, f3352).
+- SFX: 22 CC0 Freesound clips, ~70 cues tied to visible actions (`scripts/mix_sfx.py`). Captions: 52 chunks of 2–4 words in the
+  client style (pseudo word timings from the script until the VO lands).
+- **Preview render started 22:50 UTC** (540×960, odd frames = 30 fps, 4 spp + OIDN). Measured **9–10 s/frame** with the checks
+  sharing the CPU → 1785 frames ≈ **4.7 h, ETA ≈ 03:40 UTC**.
+- Checks running: rig_limb_check (Main/Older/Second), body_prop_cross.
