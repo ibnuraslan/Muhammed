@@ -171,14 +171,19 @@ r_palm_up(600, PALM + Vector((-0.04, 0, -0.02)), 0.1); grip(rig, 590, 'R', 'claw
 r_palm_up(640, PALM, 0.75); r_palm_up(700, PALM + Vector((0.01, 0.01, 0.01)), 0.8); r_palm_up(745, PALM + Vector((-0.01, 0, 0.02)), 0.6)
 key_spine(rig, 600, 12, head_pitch=10); key_spine(rig, 700, 6, head_pitch=-4); key_spine(rig, 745, 6, head_pitch=-6)
 # b11: palm to the mouth (profile), head tips back, gulp, hand away
-MOUTH = Vector((0.13, -0.01, 1.565))
-def r_to_mouth(f, off):
-    y = Vector((0.15, 0.95, 0.30)).normalized(); z = Vector((-1, 0.0, 0.1)).normalized(); x = y.cross(z)
-    rhand(f, MOUTH + off, x, y, Vector((0.1, -0.8, 1.2)))
-r_to_mouth(772, Vector((0.16, -0.10, -0.10)))
-r_to_mouth(782, Vector((0.075, -0.075, -0.035)))     # palm stops ~1 cm short of the lips (contact hidden by the profile)
-r_to_mouth(800, Vector((0.075, -0.075, -0.02)))
+MOUTH_REST = Vector((0.125, 0.0, 1.555))
 key_spine(rig, 770, 4, head_pitch=-2); key_spine(rig, 784, 0, head_pitch=-24); key_spine(rig, 806, 0, head_pitch=-26)
+def mouth_w(fr):
+    sc.frame_set(fr); vl.update()
+    pb = rig.pose.bones['mixamorig:Head']; b_ = rig.data.bones['mixamorig:Head']
+    return rig.matrix_world @ (pb.matrix @ (b_.matrix_local.inverted() @ MOUTH_REST.to_4d())).to_3d()
+def r_to_mouth(fr, off):
+    # palm (-Z) faces his lips (-X), fingers point across the mouth toward his left (+Y), wrist on his right
+    y = Vector((0.1, 1.0, 0.25)).normalized(); z = Vector((1.0, 0.0, 0.05)).normalized(); x = y.cross(z)
+    rhand(fr, mouth_w(fr) + off, x, y, Vector((0.1, -0.8, 1.2)))
+r_to_mouth(768, Vector((0.16, -0.16, -0.14)))
+r_to_mouth(782, Vector((0.035, -0.085, 0.0)))     # palm ~3 cm short of the lips (the profile hides the gap)
+r_to_mouth(800, Vector((0.035, -0.085, 0.005)))
 r_over(830, Vector((0.33, -0.30, TOP + 0.10)), 0.1); grip(rig, 826, 'R', 'relaxed')
 key_spine(rig, 830, 6, head_pitch=0); key_spine(rig, 866, 10, head_pitch=4)
 r_over(905, Vector((0.33, -0.30, TOP + 0.06)), 0.0)
