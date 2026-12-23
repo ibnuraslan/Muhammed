@@ -154,3 +154,13 @@
   presenting the zebra); the speeding-taxi approach was mostly sky; S13 plaza crane missed MAIN and brushed an awning; MAIN
   hidden behind the bar in the chart press.
 - Re-rendering 227 non-YOUNG frames now (ETA ≈ 23:20). 225 frames wait for YOUNG.
+
+## 23:20 UTC (T+10:55) — deadline mode (finals by ≈02:00)
+- Director note received: NATURAL POSTURE + SEATING rules, finals within 3 h. No kneeling or crouch-to-ground poses exist
+  in this film; the only seated figure is the taxi driver (seat check queued on the final file).
+- YOUNG is still not READY, so the driver ships as a **stand-in** (the MAIN-rig base body in a cream shirt, no mime look),
+  with every close-up re-staged faceless: S2 money hand-over is a high macro on the hands, S9 horn is a low grille shot,
+  S11 door slap is the arm on the sill. He is only seen small, through the window, in wide shots. When the official YOUNG
+  rig is READY it plugs into `rigs.json` and the faceless override switches off by itself (`camera.py`).
+- Rendering the 225 driver frames (2 workers, measured 17–23 s/frame per worker → ETA ≈ 23:55). Package built: 164.3 MB.
+- Final 1080×1920 96 spp: measured 410.7 s/frame on 4 CPU threads (frame 841).

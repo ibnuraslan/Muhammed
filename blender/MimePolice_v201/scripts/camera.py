@@ -174,6 +174,38 @@ ck(13, 2639, (2.2, -5.8, 1.65), (-0.5, -3.1, 1.15), 34, 8)
 ckf(13, 2641, MAIN, 2.2, 35, az=0, el=-0.25, fs=4, tdz=-0.35)
 ckf(13, 2700, MAIN, 1.55, 40, az=0, el=-0.25, fs=4, tdz=-0.3)
 
+# ---------------- FACELESS DRIVER fallback (YOUNG rig not READY): the driver's face never appears on screen.
+FACELESS = not getattr(YOUNG, 'real', False)
+def _drop(sh, f0, f1):
+    CK[sh] = [k for k in CK[sh] if not (f0 <= k[0] <= f1)]
+if FACELESS:
+    # S1 hook macro: note + decal only, the window top (his face) out of frame
+    _drop(1, 1, 58)
+    ck(1, 1, TXW(1, (1.30, 1.75, 0.92)), (NOTE_P(1) + DEC_P) / 2 + V((0, 0, -0.06)), 50, 8)
+    ck(1, 30, TXW(30, (1.18, 1.65, 0.93)), (NOTE_P(30) + DEC_P) / 2 + V((0, 0, -0.05)), 50, 8)
+    ck(1, 58, TXW(58, (1.08, 1.58, 0.95)), NOTE_P(58) + V((0, 0, -0.12)), 52, 8)
+    # S2 hand-over macro: aimed lower (hands + note + door), his face above the frame
+    _drop(2, 120, 157)
+    ck(2, 120, HP2 + V((0.30, 0.55, 0.62)), HP2 + V((0, 0.02, 0)), 45, 8)
+    ck(2, 150, HP2 + V((0.26, 0.50, 0.58)), HP2 + V((0, 0.02, 0.02)), 50, 8)
+    ck(2, 157, HP2 + V((0.26, 0.50, 0.62)), HP2 + V((0, 0.05, 0.12)), 48, 8)
+    # S3a: the cop waves the taxi on, it pulls away (instead of the driver's smug face)
+    _drop(3, 247, 297)
+    ck(3, 247, (TX0 + 2.6, 1.6, 1.55), (TX0 - 0.2, -0.6, 1.2), 32, 4)
+    ck(3, 297, (TX0 + 2.9, 1.3, 1.55), (TX0 + 0.8, -1.0, 1.1), 34, 4)
+    # S9a: his palm pounding the horn, from the passenger side (face above the frame)
+    _drop(9, 1381, 1443)
+    ck(9, 1381, TXW(1381, (3.4, 0.6, 0.70)), TXW(1381, (1.2, 0.2, 0.80)), 32, 5.6)
+    ck(9, 1443, TXW(1443, (3.0, 0.5, 0.70)), TXW(1443, (1.2, 0.2, 0.84)), 36, 5.6)
+    # S11: his hand slapping the door sill (laughing), face above the frame
+    _drop(11, 1897, 1948)
+    ck(11, 1897, TXW(1897, (0.75, 1.50, 1.62)), TXW(1897, (0.40, 0.95, 1.0)), 45, 5.6)
+    ck(11, 1948, TXW(1948, (0.70, 1.45, 1.60)), TXW(1948, (0.40, 0.95, 1.02)), 50, 5.6)
+    # S12: the taxi brakes behind the cards (brake lights) instead of the mortified face
+    _drop(12, 2329, 2376)
+    ck(12, 2329, TXW(2329, (-3.6, -0.9, 1.15)), TXW(2329, (-1.5, 0.0, 0.95)), 30, 4)
+    ck(12, 2376, TXW(2376, (-3.2, -1.0, 1.15)), (-0.1, 4.8, 1.3), 30, 4)
+key_camera_faceless = FACELESS
 def key_camera():
     prev = None; cuts = set()
     for s, (a, b) in SH.items():
