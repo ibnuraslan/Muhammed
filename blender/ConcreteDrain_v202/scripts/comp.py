@@ -50,13 +50,7 @@ for k, ang in enumerate((45, -45)):
     bm.to_mesh(me); bm.free(); me.materials.append(M_X)
     o = OB.new('PlugX%d' % k, me); C_DEV.objects.link(o); o.location = (SX + 0.6, -0.02, TRUNK_Z); o.rotation_euler = (0, math.radians(ang), 0)
     o.visible_shadow = False; pop(o, 1473 + k * 3, 6, f_out=1519)
-# D8 cyan rings spreading on the street water over the plugged inlet at "street" (1623)
-for k in range(3):
-    r_ = ring('StreetRing%d' % k, V((0.0, 0.55, 0.135)), V((0, 0, 1)), 0.35, CYAN, 1556 + k * 10, 1556 + k * 10 + 30, 0.008)
-    for f, z in ((1556, 0.08), (1600, 0.13)):
-        r_.location = (0, 0.55, z); r_.keyframe_insert('location', frame=f)
-    for f, s in ((1556 + k * 10 + 6, 1.0), (1556 + k * 10 + 30, 2.6)):
-        r_.scale = (s, s, s); r_.keyframe_insert('scale', frame=f)
+# (v202: the street-water rings were removed: at the close inlet shot they blew up into white discs near the lens)
 
 # ---------------- compositor: outlines by object index, then the grade
 ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ng

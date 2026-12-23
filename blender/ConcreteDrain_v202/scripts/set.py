@@ -286,7 +286,11 @@ for k, (p, x, y, rz) in enumerate((('house4.glb', -19.0, 13.5, math.pi), ('house
         r = glb_obj('House_%d' % k, os.path.join(GLB, p), C_ST, None, drop=['Object_6', 'Object_7'])
     else:
         r = glb_obj('House_%d' % k, os.path.join(GLB, p), C_ST, 11.0, 'max')
-    r.location = V(r.location) + V((x, y, ZL - 0.02)); r.rotation_euler = (0, 0, rz)
+    if k == 1:   # MAIN's house next door: rotate about its own centre (a pivot), so it really stands at (x, y) facing the street
+        pv = bpy.data.objects.new('House_1_Pivot', None); C_ST.objects.link(pv); pv.location = (x, y, ZL - 0.02); pv.rotation_euler = (0, 0, rz)
+        r.parent = pv
+    else:
+        r.location = V(r.location) + V((x, y, ZL - 0.02)); r.rotation_euler = (0, 0, rz)
 
 # ------------------------------------------------------------------ vegetation (Poly Haven CC0 + Sketchfab palms)
 grass_objs = lib_objs(f'{PH}/grass_medium_01/grass_medium_01_1k.blend') + lib_objs(f'{PH}/grass_bermuda_01/grass_bermuda_01_1k.blend')

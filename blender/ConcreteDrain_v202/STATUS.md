@@ -20,3 +20,12 @@
   S-curve with real blacks (test frames: p2 13, SD 51.7, style 4/5 PASS; luma ≈ 122, the brief's teal sky keeps it at the
   top of 90–120); (3) camera catchlight + face key per actor (eyes read); (4) B10 lands on the outfall/pond, no pipe travel.
 - **Full preview render started 19:20** (2 workers × 2 threads, 540×960, 6 spp). ETA ≈ 21:50 UTC.
+
+## 20:20 UTC
+- Render pass at ≈ 8 frames/min (2 workers). Watching the pages as they land; fixed and re-queued:
+  - MAIN's house next door was never there: every neighbouring 2-storey had been rotated about its import root, so they all
+    stood across the street; his yard read as empty grass and sky. His house now stands at x = 15–26 behind him (B13–B15
+    re-rendered from f1551).
+  - The camera catchlight glinted on the wet concrete in the box/section dive (f247–371) → switched off there (re-queued).
+  - The street-water rings blew up into white discs at the close inlet shot (f1551–1599) → removed.
+- ETA for the full preview ≈ 22:15 UTC.

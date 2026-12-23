@@ -157,6 +157,10 @@ for nm_, rt_ in (('W', W_ROOT), ('M', M_ROOT)):
 # catchlight + soft eye fill on the camera (director: MAIN's eyes read as dark glasses): small, visible to glossy rays only
 ctl = OB.new('EyeCatch', bpy.data.lights.new('EyeCatch', 'AREA')); sc.collection.objects.link(ctl); ctl.parent = cam
 ctl.location = (0.0, 0.12, 0.05); ctl.data.size = 0.25; ctl.data.energy = 6.0; ctl.data.color = srgb('#FFF6EA'); ctl.visible_camera = False
+for f, e in ((1, 6.0), (246, 6.0), (247, 0.0), (372, 0.0), (373, 6.0)):   # off in the box / section: it showed as a glint on wet concrete
+    ctl.data.energy = e; ctl.data.keyframe_insert('energy', frame=f)
+for fc in iter_fcurves(ctl.data.animation_data.action):
+    for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 # a small fill light on the camera inside the pipe (B4) so the concrete front reads
 cl_ = OB.new('CamFill', bpy.data.lights.new('CamFill', 'POINT')); sc.collection.objects.link(cl_); cl_.parent = cam; cl_.location = (0.05, 0.08, 0.0)
 cl_.data.shadow_soft_size = 0.05; cl_.visible_camera = False; cl_.visible_glossy = False
