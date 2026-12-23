@@ -53,8 +53,9 @@ EXPR.update({
     'wonder': {'surprised': 0.7, 'brows_up': 0.6, 'eyes_wide': 0.4, 'vis_O': 0.25},
     'wonder_peak': {'surprised': 1.25, 'eyes_wide': 0.7, 'brows_up': 0.7, 'vis_O': 0.4},
     'disappoint': {'sad': 0.8, 'brows_sad': 0.8, 'frown': 0.5}, 'disappoint_peak': {'sad': 1.25, 'brows_sad': 1.0, 'frown': 0.7, 'vis_O': 0.15},
-    'idea': {'brows_up': 0.8, 'smile': 0.5, 'eyes_wide': 0.3}, 'grin': {'happy': 1.0, 'smile': 0.4, 'brows_up': 0.3},
-    'grin_peak': {'happy': 1.35, 'brows_up': 0.6, 'eyes_wide': 0.2},
+    'idea': {'brows_up': 0.8, 'smile': 0.5, 'eyes_wide': 0.3}, 'grin': {'happy': 1.0, 'smile': 0.4, 'brows_up': 0.75},
+    'proud': {'happy': 0.95, 'brows_up': 0.8, 'smile': 0.3}, 'proud_peak': {'happy': 1.3, 'brows_up': 0.9, 'eyes_wide': 0.25}, 'halfsmile': {'smile': 0.45, 'brows_up': 0.6},
+    'grin_peak': {'happy': 1.35, 'brows_up': 0.9, 'eyes_wide': 0.2},
     'ouch': {'brows_down': 0.6, 'brows_sad': 0.4, 'vis_E': 0.35, 'eyes_wide': 0.3}, 'sad': {'sad': 0.8, 'brows_sad': 0.5},
 })
 
@@ -160,10 +161,19 @@ blinks(BODY, BL)
 idle_noise()
 # the hook mosquito at real scale (x3 for readability) sits on his left forearm in 1b: linked copies of the SKIN-stage bug
 MQ_SRC = OB['MQ_Skin']
+MQ_DARK = bpy.data.materials['MQ_Body'].copy(); MQ_DARK.name = 'MQ_BodyDark'
+for n_ in MQ_DARK.node_tree.nodes:
+    if n_.type == 'MIX' and n_.data_type == 'RGBA' and abs(n_.inputs[7].default_value[0] - srgb('#ECEBE6')[0]) < 0.01:
+        n_.inputs[7].default_value = (*srgb('#8C8984'), 1)
+MQ_WING_DIM = bpy.data.materials['MQ_Wing'].copy(); MQ_WING_DIM.name = 'MQ_WingDim'
+MQ_WING_DIM.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.12
 MQ_ARM = OB.new('MQ_Arm', None); C_CH.objects.link(MQ_ARM)
 for o in MQ_SRC.children_recursive:
     if o.type != 'MESH' or o.hide_render: continue
-    n = OB.new(o.name + '_arm', o.data); C_CH.objects.link(n)
+    n = OB.new(o.name + '_arm', o.data.copy()); C_CH.objects.link(n)
+    for i_, m_ in enumerate(n.data.materials):     # darker copy so the tiny bug reads as a mosquito, not a white comb
+        if m_ and m_.name == 'MQ_Body': n.data.materials[i_] = MQ_DARK
+        if m_ and m_.name == 'MQ_Wing': n.data.materials[i_] = MQ_WING_DIM
     n.matrix_world = MQ_SRC.matrix_world.inverted() @ o.matrix_world
     n.parent = MQ_ARM
 sc.frame_set(52); vl.update()

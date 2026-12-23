@@ -32,3 +32,15 @@
 - **Preview render running since 13:35**: 540×960, every 2nd frame (1095 frames), 6 spp + OIDN, motion blur, 4 workers × 1 thread.
   Measured 45–68 s/frame per worker → ~16 s/frame overall → **ETA ≈ 18:30 UTC**. Captions (41 chunks + CC-BY credit line 26.5–31.5 s)
   and the SFX mix (63 cues, 26 CC0 Freesound clips, visible sources only) are ready.
+
+## 14:55 UTC (T+2:25)
+- Watching preview frames as they land (contact pages). Found and fixed in the scripts:
+  - 1b (f41–64): forearm mosquito read as a white comb, first frames mostly shirt blur → darker forearm copy, camera backed off.
+  - 5a/5b (f591–760): the tube did not wobble or bend (Simple Deform failed) → shape keys "Sway" (±4 cm at the tip) and "Kink"
+    (40° at the crack on "fragile"); 5b reframed wider so the bend reads.
+  - 8b / 13c: MAIN cut by the right frame edge → reframed; brows lifted in proud/grin (read stern).
+  - 11b (f1661–1740): face pushed out of the right edge, monitor and point gesture never in frame → wider framing on face + screen.
+- Queue switched to the fixed file at 14:34: the 174 frames already rendered in those ranges were deleted and are re-rendering; the
+  rest are kept. Rate 4.6 frames/min (4 workers × 1 thread, ~52 s/frame each, ~13 s/frame overall). 201/1095 done → **ETA ≈ 18:10 UTC**.
+- WOMAN: director says she must not be dropped; `claude/cast-nl-rigs` is polled every 20 min. When she lands, her colleague beats go back
+  in (3b lean + point, 3c two-shot nod, 5c glance, 8b laptop nod, 11b thumbs-up, 13c thumbs-up on "printer") and only those shots re-render.

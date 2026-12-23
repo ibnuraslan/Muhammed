@@ -108,16 +108,32 @@ HOLDER.location = S_CY + V((0, 0, BASEZ - 0.10))
 # hair: S4c only, lying next to the tip
 HAIR = OB['HumanHair']; HAIR.location = S_CY + V((-0.10, 0.034, 0.0085)); show_ranges(HAIR, [(497, 590)])
 # bend: S5a wobble (591-700), S5b sharp bend (701-760), straight after; the coat never bends (callback: stays stiff)
-BD = TUBE.modifiers['Bend']
-def kb(f, a):
-    BD.angle = math.radians(a); TUBE.keyframe_insert('modifiers["Bend"].angle', frame=f)
-kb(1, 0); kb(591, 0)
-for k, f in enumerate(range(600, 700, 7)):
-    kb(f, (7 if k % 2 == 0 else -6) * (0.6 + 0.4 * math.sin(k)))
-kb(700, 0); kb(703, 38); kb(712, 42); kb(745, 40); kb(760, 40); kb(761, 0)
-for k, f in enumerate(range(912, 930, 3)):     # probe tap: tiny stiff ring (<1.5 deg) then still
-    kb(f, (1.4 if k % 2 == 0 else -1.0) * (1 - k / 6.0))
-kb(931, 0)
+# wobble / kink as shape keys on the tube mesh (local z 0 = base, -LT = tip): reliable, keyed values
+TUBE.modifiers.remove(TUBE.modifiers['Bend'])
+me_t = TUBE.data
+TUBE.shape_key_add(name='Basis', from_mix=False)
+sk_sway = TUBE.shape_key_add(name='Sway', from_mix=False); sk_kink = TUBE.shape_key_add(name='Kink', from_mix=False)
+LT_ = 0.40; ZK = -0.22
+for i, v in enumerate(me_t.vertices):
+    z = v.co.z; t = max(0.0, -z / LT_)
+    sk_sway.data[i].co = v.co + V((0.045 * t * t, 0, 0.0))
+    d = max(0.0, ZK - z)            # below the crack point: rotate about it (sharp bend ~40 deg)
+    ang = math.radians(40)
+    if d > 0:
+        x, zz = v.co.x, z - ZK
+        sk_kink.data[i].co = V((x * math.cos(ang) - zz * math.sin(ang), v.co.y, ZK + x * math.sin(ang) + zz * math.cos(ang)))
+    else:
+        sk_kink.data[i].co = v.co.copy()
+sk_sway.slider_min = -1.5; sk_sway.slider_max = 1.5
+def ks(f, sway, kink=0.0):
+    sk_sway.value = sway; sk_sway.keyframe_insert('value', frame=f); sk_kink.value = kink; sk_kink.keyframe_insert('value', frame=f)
+ks(1, 0); ks(591, 0)
+for k, f in enumerate(range(598, 700, 8)):
+    ks(f, (1.0 if k % 2 == 0 else -0.85) * (0.75 + 0.25 * math.sin(k * 1.3)))
+ks(699, 0.2); ks(703, 0.0, 1.0); ks(708, 0.0, 1.12); ks(714, 0.0, 1.0); ks(760, 0.0, 1.0); ks(761, 0.0, 0.0)
+for k, f in enumerate(range(911, 929, 3)):     # probe tap on the coated tube: a tiny stiff ring, then still
+    ks(f, (0.10 if k % 2 == 0 else -0.08) * (1 - k / 6.0))
+ks(930, 0.0)
 show_ranges(CRACK, [(703, 760)])
 # coat: hidden until 840, wave front 840-905 (keyed value), stays
 COATV = bpy.data.materials['Resin'].node_tree.nodes['Coat'].outputs[0]
