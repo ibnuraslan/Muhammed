@@ -36,6 +36,7 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|---|---|
 | HighwayHouse (C32, Batch 3 HQ pilot) | none | – | no DCU characters, on hold (client, Dec 16 2026) | – |
 | LicensedIdentity (fiction, Dec 19 2026) | none | – | DCU on hold; the lead's AI double is the in-story second track | – |
+| ESC-005 OneLine (scale, Dec 23 2026) | none | – | no DCU characters (client rule: narrated story only); MAIN is the presenter | – |
 | LicensedIdentity v2 (client script + VO 101.9 s, Dec 19 2026) | none | – | DCU on hold; the DOUBLE (2nd override of the lead rig, charcoal suit) is in-story only | – |
 
 ## Gag & mystery ledger (open threads to pay off later)
