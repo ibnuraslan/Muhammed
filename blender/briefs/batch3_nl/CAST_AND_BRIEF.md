@@ -53,3 +53,11 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XfwPSmLbHQF2WV66wM8mt5
 
 RULE: match the cast to the VO pronouns (she/he) and the story. MAIN takes the lead only when the VO allows it; otherwise he gets a visible supporting role.
+
+## SEATING RULE (client, Dec 23 2026; the fault has recurred many times)
+Characters sitting THROUGH chairs, sofas, stools or benches is banned. For every seated frame:
+- Check the furniture's FRONT direction against the character's facing.
+- Put the pelvis bone on the seat surface (seat height measured), the back clear of or touching the backrest (never inside it), the thighs on top of the seat, and the feet on the floor.
+- Run body_prop_cross (or the rig-specific arm/body check) on every seated frame against every seat mesh. It must return 0 visible crossings.
+- Render one full-res still per seated set-up from the front, the side and a 3/4 angle, and look at it before rendering the range.
+A film with one seat intersection fails review.
