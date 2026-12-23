@@ -70,3 +70,11 @@
   punch path; the son's head snap now tilts more and turns less so his face stays readable). Frames cleared and re-rendering.
 - Everything else watched so far is clean: S01 hook, S01 medium + SECOND close-up, S03 father through the ropes, S09 table,
   S10 corner. 220/1413 frames valid; ~15 s/frame overall -> ETA ~21:15 UTC.
+
+## 17:40 UTC (T+5:10)
+- S02 restaged once more (son's front-left, above his own gloves; SECOND's hook enters from screen left; follow-through
+  retracts sooner) after the first fix still left big blurred gloves in the foreground. Watched: clean.
+- A single bad frame f1715 (a full-frame blur) traced to the camera's Euler rotation flipping representation inside the S10
+  push-in, so motion blur swept a full turn. Camera keying now converts each key closest to the previous one; f1715 re-rendering.
+- S10/S11 son close-up/eye macro holds ~3 s on a slow push-in with head moves (no face keys on the supporting cast): noted.
+- 454/1413 preview frames valid; ~13 s/frame overall -> ETA ~21:00 UTC.

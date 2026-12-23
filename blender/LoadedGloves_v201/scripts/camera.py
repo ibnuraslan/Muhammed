@@ -25,12 +25,15 @@ ck(1, 117, (-0.55, -1.35, 2.35), MID(130) + V((0, 0, -0.32)), 28, 5.6)
 ck(1, 150, (-0.05, -1.45, 2.40), MID(150) + V((0, 0, -0.32)), 28, 5.6)
 ck(1, 180, (0.45, -1.30, 2.38), MID(180) + V((0, 0, -0.32)), 29, 5.6)
 # ---- S02: push along the glove's path into the son's face (slow-mo hook f196), then a slow orbit on his face (bruise blooms)
-ck(2, 181, FR('S', 181, -0.10, -0.95, 0.12), FACE('Y', 196), 40, 5.6)     # wide of the punch path: the glove never passes the lens
-ck(2, 196, FR('S', 196, 0.25, -0.98, 0.10), FACE('Y', 196), 46, 5.6)
-ck(2, 236, FR('S', 236, 0.35, -0.95, 0.10), FACE('Y', 236), 50, 5.6)
-ck(2, 238, FR('Y', 262, 0.62, 0.52, 0.05), FACE('Y', 262), 46, 5.6)
-ck(2, 300, FR('Y', 300, 0.55, 0.64, 0.06), FACE('Y', 300), 48, 5.6)
-ck(2, 342, FR('Y', 342, 0.46, 0.75, 0.07), FACE('Y', 342), 50, 5.6)
+# son's front-left, above his gloves (they stay below the frame); SECOND's hook enters from screen left onto his cheek
+ck(2, 181, FR('Y', 181, 0.62, 0.78, 0.22), FACE('Y', 196) + V((0, 0, 0.02)), 44, 5.6)
+ck(2, 196, FR('Y', 196, 0.55, 0.72, 0.20), FACE('Y', 196) + V((0, 0, 0.02)), 48, 5.6)
+ck(2, 236, FR('Y', 236, 0.50, 0.76, 0.18), FACE('Y', 236), 50, 5.6)
+ck(2, 238, FR('Y', 238, 0.50, 0.80, 0.18), FACE('Y', 238), 48, 5.6)
+ck(2, 250, FR('Y', 250, 0.50, 0.80, 0.18), FACE('Y', 250), 48, 5.6)
+ck(2, 262, FR('Y', 262, 0.48, 0.82, 0.17), FACE('Y', 262), 48, 5.6)
+ck(2, 300, FR('Y', 300, 0.42, 0.86, 0.16), FACE('Y', 300), 50, 5.6)
+ck(2, 342, FR('Y', 342, 0.34, 0.90, 0.14), FACE('Y', 342), 52, 5.6)
 # ---- S03: over the ring to the father at the ropes, then on the apron, 3/4 front of his face
 ck(3, 343, (0.30, -1.25, 2.38), FACE('M', 360), 58, 4)
 ck(3, 430, (0.10, -1.40, 2.33), FACE('M', 430), 62, 4)
@@ -134,8 +137,8 @@ def key_camera():
             cl = pchip(fr, [k[3] for k in seg]); cf = pchip(fr, [k[4] for k in seg])
             for f in range(f0, f1 + 1):
                 loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
-                e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
-                if prev is not None: e.make_compatible(prev)
+                q = (tgt - loc).to_track_quat('-Z', 'Y')
+                e = q.to_euler('XYZ', prev) if prev is not None else q.to_euler('XYZ')   # closest to the previous key: no 2*pi flips (f1715 motion-blur sweep)
                 prev = e
                 cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
                 camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(1.8, cf(f))
