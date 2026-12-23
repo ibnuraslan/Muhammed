@@ -1,0 +1,150 @@
+{
+ "height": 1.72,
+ "parts": {
+  "shirt": [
+   0
+  ],
+  "legR": [
+   1
+  ],
+  "legL": [
+   2
+  ],
+  "footR": [
+   6
+  ],
+  "footL": [
+   7
+  ],
+  "head": [
+   8
+  ],
+  "hair": [
+   3
+  ],
+  "armR": [
+   4
+  ],
+  "armL": [
+   5
+  ],
+  "handR": [
+   9
+  ],
+  "handL": [
+   10
+  ]
+ },
+ "face": {
+  "mouth_corners": [
+   -0.019,
+   0.019
+  ],
+  "iris": [
+   [
+    0.03,
+    0.05,
+    0.07
+   ],
+   [
+    0.12,
+    0.17,
+    0.22
+   ]
+  ],
+  "jaw_halfwidth": 0.032,
+  "chin_depth": 0.045,
+  "rigid_box": [
+   [
+    -0.0455,
+    -0.01,
+    0.8835,
+    0.9115
+   ],
+   [
+    0.004,
+    0.044,
+    0.8835,
+    0.9125
+   ],
+   [
+    -0.01,
+    0.0045,
+    0.9,
+    0.9075
+   ],
+   [
+    -0.05,
+    -0.044,
+    0.905,
+    0.914
+   ],
+   [
+    0.04,
+    0.05,
+    0.905,
+    0.9145
+   ]
+  ],
+  "frame_depth": 0.012,
+  "smile_side": 0.0015,
+  "brow_scale": 1.2
+ },
+ "feet_skin_split": false,
+ "skin_rgb": [
+  0.82,
+  0.55,
+  0.47
+ ],
+ "skin_tol": 0.22,
+ "arm_radius": 0.045,
+ "sleeve_radius": 0.1,
+ "shirt_default": [
+  0.4,
+  0.3,
+  0.2
+ ],
+ "hand_template": "/tmp/claude-0/s/115549059715/scratchpad/v2/main_s3_joints.json",
+ "hide_teeth": true,
+ "sleeve_arms": true,
+ "shoulder_y": "auto",
+ "shoulder": 0.8,
+ "hair_fix": {
+  "scale": [
+   6.0,
+   420.0,
+   300.0
+  ],
+  "light_only": true,
+  "light_facial_hair": true
+ },
+ "glasses_repair": {
+  "y0": -0.0039,
+  "keep_side": -1,
+  "weld": 0.0015,
+  "hole_box": [
+   [
+    0.06,
+    -0.1,
+    1.54
+   ],
+   [
+    0.25,
+    0.1,
+    1.615
+   ]
+  ],
+  "lens_box": [
+   [
+    0.06,
+    0.01,
+    1.555
+   ],
+   [
+    0.25,
+    0.074,
+    1.6
+   ]
+  ]
+ }
+}

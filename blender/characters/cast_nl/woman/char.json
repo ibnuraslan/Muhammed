@@ -1,0 +1,170 @@
+{
+ "height": 1.68,
+ "parts": {
+  "shirt": [
+   0
+  ],
+  "legR": [
+   1
+  ],
+  "legL": [
+   2
+  ],
+  "footR": [
+   6
+  ],
+  "footL": [
+   7
+  ],
+  "head": [
+   8
+  ],
+  "hair": [
+   3
+  ],
+  "armR": [
+   4
+  ],
+  "armL": [
+   5
+  ],
+  "handR": [
+   9
+  ],
+  "handL": [
+   10
+  ]
+ },
+ "face": {
+  "mouth_corners": [
+   -0.013,
+   0.015
+  ],
+  "iris": [
+   [
+    0.05,
+    0.025,
+    0.01
+   ],
+   [
+    0.16,
+    0.09,
+    0.04
+   ]
+  ],
+  "jaw_halfwidth": 0.028,
+  "chin_depth": 0.038
+ },
+ "feet_skin_split": false,
+ "skin_rgb": [
+  0.85,
+  0.62,
+  0.52
+ ],
+ "skin_tol": 0.22,
+ "arm_radius": 0.04,
+ "sleeve_radius": 0.085,
+ "shirt_default": [
+  0.55,
+  0.06,
+  0.07
+ ],
+ "hand_template": "/tmp/claude-0/s/115549059715/scratchpad/v2/main_s3_joints.json",
+ "sleeve_arms": true,
+ "hair_spine": {
+  "lo": -0.02,
+  "hi": 0.03
+ },
+ "shoulder_y": 0.155,
+ "shoulder": 0.795,
+ "tex_fix": [
+  {
+   "name": "thigh rips geometry",
+   "object": "Trousers",
+   "mode": "blur",
+   "sigma": 16,
+   "flatten_normal": true,
+   "smooth_geo": 30,
+   "plain_smooth": true,
+   "box": [
+    [
+     -0.02,
+     0.075,
+     0.69
+    ],
+    [
+     0.2,
+     0.15,
+     0.83
+    ]
+   ]
+  },
+  {
+   "name": "thigh rips light threads",
+   "object": "Trousers",
+   "mode": "despeck",
+   "speck": [
+    0,
+    360,
+    0.0,
+    0.25,
+    0.8,
+    1.0
+   ],
+   "grow": 2,
+   "sigma": 14,
+   "min_good": 0.3,
+   "box": [
+    [
+     -0.03,
+     0.06,
+     0.66
+    ],
+    [
+     0.2,
+     0.16,
+     0.86
+    ]
+   ]
+  },
+  {
+   "name": "sleeve red blotches",
+   "object": "Shirt",
+   "mode": "blobs",
+   "parts": [
+    4,
+    5
+   ],
+   "speck": [
+    335,
+    25,
+    0.4,
+    1.0,
+    0.05,
+    1.0
+   ],
+   "max_px": 4000,
+   "grow": 2,
+   "sigma": 12,
+   "box": [
+    [
+     -1,
+     -1,
+     0.8
+    ],
+    [
+     1,
+     1,
+     1.5
+    ]
+   ]
+  }
+ ],
+ "hair_fix": {
+  "scale": [
+   6.0,
+   420.0,
+   300.0
+  ]
+ }
+}
