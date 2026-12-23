@@ -90,3 +90,33 @@ def scanner(name, coll_):
     m = bpy.data.materials.new(name + '_EmitM'); m.use_nodes = True; P = m.node_tree.nodes['Principled BSDF']
     P.inputs['Emission Color'].default_value = (*srgb('#2CD3D9'), 1); P.inputs['Emission Strength'].default_value = 12.0; em.data.materials.append(m)
     return root, em
+
+def screen_multi(name, w, l, z, imgs, coll_, emit=2.0):
+    """screen plane whose image is chosen by the object property ['state'] (keyed CONSTANT): one texture per state, so a
+    render texture limit never squashes a tall atlas. Each state image is a separate texture node, mixed by compare(state, k)."""
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    v = [bm.verts.new((x * w / 2, y * l / 2, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    f = bm.faces.new(v); uv = bm.loops.layers.uv.new()
+    for lp, (u, vv) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): lp[uv].uv = (u, vv)
+    bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); coll_.objects.link(o); o['state'] = 0.0
+    m = bpy.data.materials.new(name + '_m'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; P = N['Principled BSDF']
+    at = N.new('ShaderNodeAttribute'); at.attribute_type = 'OBJECT'; at.attribute_name = '["state"]'
+    cur = None
+    for k, p in enumerate(imgs):
+        t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p, check_existing=True)
+        if cur is None: cur = t.outputs['Color']; continue
+        cmp = N.new('ShaderNodeMath'); cmp.operation = 'COMPARE'; cmp.inputs[1].default_value = k; cmp.inputs[2].default_value = 0.25
+        L.new(at.outputs['Fac'], cmp.inputs[0])
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(cmp.outputs[0], mx.inputs['Factor']); L.new(cur, mx.inputs[6]); L.new(t.outputs['Color'], mx.inputs[7])
+        cur = mx.outputs[2]
+    L.new(cur, P.inputs['Base Color']); L.new(cur, P.inputs['Emission Color']); P.inputs['Emission Strength'].default_value = emit
+    P.inputs['Roughness'].default_value = 0.06
+    o.data.materials.append(m)
+    return o
+
+def set_state(o, frame, k, rows=None):
+    o['state'] = float(k); o.keyframe_insert('["state"]', frame=frame)
+    from hlib import iter_fcurves
+    for fc in iter_fcurves(o.animation_data.action):
+        if fc.data_path == '["state"]':
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'

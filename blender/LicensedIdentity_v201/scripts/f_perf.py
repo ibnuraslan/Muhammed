@@ -7,14 +7,14 @@ def F(t): return 1 + round(t * 60)
 def LOC(O_, x, y, z=0.0): return O_ + V((x, y, z))
 C_PROP = coll('PROPS')
 # ---------------- hero props
-PH_L, PH_LS = PR.phone('LeadPhone', C_PROP, U('atlas_phone.png'), rows=9)
+PH_L, PH_LS = PR.phone('LeadPhone', C_PROP, U('phone_pay_0.png'))
+bpy.data.objects.remove(PH_LS); PH_LS = PR.screen_multi('LeadPhone_Screen', 0.066, 0.143, 0.00448, [U(f'phone_pay_{k}.png') for k in range(7)] + [U('phone_home.png'), U('phone_unavailable.png')], C_PROP, 2.2); PH_LS.parent = PH_L
 PH_F, PH_FS = PR.phone('FriendPhone', C_PROP, U('phone_assistant.png'))
 PH_S, PH_SS = PR.phone('StreetPhone', C_PROP, U('phone_thief.png'))
 TAB, TABS = PR.tablet('Tablet', C_PROP, U('atlas_tablet.png'))
-TABS.data.materials[0].node_tree.nodes['IMG'].image  # (rows assigned below)
-bpy.data.objects.remove(TABS); TABS = PR._screen_plane('Tablet_Screen', 0.168, 0.232, 0.00365, U('atlas_tablet.png'), C_PROP, 1.8, 8); TABS.parent = TAB
+bpy.data.objects.remove(TABS); TABS = PR.screen_multi('Tablet_Screen', 0.168, 0.232, 0.00365, [U('tablet_mockups.png'), U('tablet_contract.png')] + [U(f'tablet_perm_{n}.png') for n in range(5)] + [U('tablet_licensee.png')], C_PROP, 1.8); TABS.parent = TAB
 CARD, CARDF = PR.card('Licence', C_PROP, U('licence.png'))
-bpy.data.objects.remove(CARDF); CARDF = PR._screen_plane('Licence_Face', 0.0852, 0.0536, 0.00047, U('atlas_licence.png'), C_PROP, 0.15, 2); CARDF.parent = CARD
+bpy.data.objects.remove(CARDF); CARDF = PR.screen_multi('Licence_Face', 0.0852, 0.0536, 0.00047, [U('licence.png'), U('licence_nomatch.png')], C_PROP, 0.15); CARDF.parent = CARD
 PASS, PASSH, PASSP = PR.passport('Passport', C_PROP, U('passport_cover.png'), U('passport_page.png'))
 SCAN, SCANE = PR.scanner('Scanner', C_PROP)
 WAL = A.place(A.glb('wallet', size=0.11, axis='max'), C_PROP, (0, 0, -30), name='Wallet'); WAL.hide_render = True
@@ -27,14 +27,14 @@ tp = PR._slab('LaptopPad', 0.09, 0.055, 0.0005, mat_basic('Pad', '#8F9398', roug
 LID = OB.new('LaptopHinge', None); C_PROP.objects.link(LID); LID.parent = LAP; LID.location = (0, 0.11, 0.012)
 ld = PR._slab('LaptopLid', 0.32, 0.21, 0.006, lap_alu, C_PROP, 0.004); ld.parent = LID; ld.location = (0, 0, 0.105); ld.rotation_euler = (math.radians(90), 0, 0)
 ld.location = (0, 0.003, 0.105)
-LAPS = PR._screen_plane('Laptop_Screen', 0.295, 0.185, 0.0031, U('atlas_laptop.png'), C_PROP, 2.0, 4); LAPS.parent = ld; LAPS.rotation_euler = (0, 0, 0)
+LAPS = PR.screen_multi('Laptop_Screen', 0.295, 0.185, 0.0031, [U('laptop_search.png'), U('laptop_results_ads.png'), U('laptop_results_cctv.png'), U('laptop_bulletin.png')], C_PROP, 2.0); LAPS.parent = ld; LAPS.rotation_euler = (0, 0, 0)
 LID.rotation_euler = (math.radians(-12), 0, 0)
 # put the laptop on the apartment coffee table (screen toward the couch, +Y), hide the set's GLB laptop + screen
 if APT['laptop']: APT['laptop'].hide_render = True
 APT['lscreen'].hide_render = True
 LAP.location = LOC(AO, 0, 0.62, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))
 # pad + EMP monitor atlases on the office set
-PADS = PR._screen_plane('Pad_Screen', 0.12, 0.2, 0.0, U('atlas_pad.png'), C_PROP, 2.5, 3)
+PADS = PR.screen_multi('Pad_Screen', 0.12, 0.2, 0.0, [U('pad_idle.png'), U('pad_invalid.png'), U('pad_ok.png')], C_PROP, 2.5)
 PADS.location = LOC(OO, OFF['PADX'], OFF['Y0'] + 0.054, 1.25); PADS.rotation_euler = (math.radians(90), 0, math.radians(180))
 # ---------------- helper: face / hand points
 P_ = 'mixamorig:'
@@ -184,7 +184,7 @@ TAB_DESK = LOC(OO, 0.0, -0.02, DZ + 0.0035)
 def tab_key(f, loc, rz, rx=0.0):
     TAB.location = loc; TAB.rotation_euler = (math.radians(rx), 0, math.radians(rz)); TAB.keyframe_insert('location', frame=f); TAB.keyframe_insert('rotation_euler', frame=f)
 tab_key(1, TAB_DESK + V((0.04, 0.30, 0)), 0); tab_key(362, TAB_DESK + V((0.04, 0.30, 0)), 0); tab_key(398, TAB_DESK, 0)
-PR.set_atlas(TABS, 1, 0, 8)
+PR.set_state(TABS, 1, 0)
 # EMP: hands rest on the desk, then his right hand turns the tablet (on its corner), then rests
 def emp_rest(f):
     EMP.handL('R', f, (0.38, -0.18, DZ + 0.02), (1, 0.1, -0.15), (0, 0, -1), 1.0, 'out'); EMP.grip(f, 'R', 'relaxed')
@@ -205,7 +205,7 @@ lead_desk(317); lead_desk(600)
 for k, f in enumerate(range(611, 661, 7)):     # fingertip signature strokes on the tablet's signature line
     sc.frame_set(f); TS = TAB.matrix_world @ V((-0.05 + 0.014 * k, -0.06 + 0.006 * math.sin(k * 1.7), 0.006))
     LEAD.hand('R', f, TS + V((-0.035, -0.06, 0.035)), V((0.25, 0.75, -0.6)), V((0, -0.3, -1)), 1.0, 'out'); LEAD.grip(f, 'R', 'point')
-PR.set_atlas(TABS, 600, 1, 8)
+PR.set_state(TABS, 600, 1)
 lead_desk(668); lead_desk(703)
 LEAD.body(317, 12, 4, 0, 0); head_drift(LEAD, 330, 600, (0, 6, 0, 0), (3, 6, 3), 18, 11, lean=12)
 LEAD.body(612, 22, 22, 0, 0); LEAD.body(655, 18, 14, 0, 0); LEAD.body(664, 14, -6, 0, 2); LEAD.body(676, 14, 10, 0, 0); LEAD.body(688, 14, -4, 0, -2); LEAD.body(703, 14, 4, 0, 0)
@@ -224,7 +224,7 @@ for k, f in enumerate((525, 550, 575)):
     show_ranges(p, [(f, f + 26)]); p.visible_shadow = False; PLUS.append(p)
 PH_L.location = LOC(OO, -0.42, -0.18, DZ + 0.0041); PH_L.rotation_euler = (0, 0, math.radians(-8))
 PH_L.keyframe_insert('location', frame=1); PH_L.keyframe_insert('rotation_euler', frame=1)
-PR.set_atlas(PH_LS, 1, 0, 9); PR.set_atlas(PH_LS, 572, 1, 9)
+PR.set_state(PH_LS, 1, 0); PR.set_state(PH_LS, 572, 1)
 # camera S2
 EL = eyes_of(LEAD); EE = eyes_of(EMP)
 EMS = OFF['emp_screen']
@@ -387,7 +387,7 @@ typing(1631, 1765); lap_rest(1775); lap_rest(2154)
 LEAD.body(1631, 26, 10, 0, 0); head_drift(LEAD, 1640, 1815, (0, 14, 0, 0), (3, 5, 2), 18, 21, lean=28)
 fseq(LEAD, 1631, 1815, 'confused', 18); LEAD.fb(1700, 'frown_s', 6); LEAD.fb(1760, 'annoyed_s', 6); LEAD.fb(1790, 'eyeswide', 5)
 blinks_every(LEAD, 1631, 2502)
-PR.set_atlas(LAPS, 1, 0, 4); PR.set_atlas(LAPS, 1766, 1, 4); PR.set_atlas(LAPS, 1786, 2, 4)
+PR.set_state(LAPS, 1, 0); PR.set_state(LAPS, 1766, 1); PR.set_state(LAPS, 1786, 2)
 # S9 g / S10: horror, finger frozen over the trackpad, hand over mouth, slam f2490
 LEAD.body(2091, 18, 6, 0, 0); LEAD.body(2110, 10, 2, 0, -2); LEAD.body(2150, 12, 4, 0, 0)
 fseq(LEAD, 2091, 2154, 'fear', 16); LEAD.fb(2105, 'horror', 5)
@@ -408,7 +408,7 @@ for s, sg in (('R', -1), ('L', 1)):
     LEAD.hand(s, 2492, LAPC + V((sg * -0.12, 0.05, 0.05)), V((0, -1, -0.2)), V((0, 0, -1)), 1.0, 'out'); LEAD.grip(2492, s, 'flat')
 LID.rotation_euler = (math.radians(-12), 0, 0); LID.keyframe_insert('rotation_euler', frame=1); LID.keyframe_insert('rotation_euler', frame=2484)
 LID.rotation_euler = (math.radians(-95), 0, 0); LID.keyframe_insert('rotation_euler', frame=2491)
-PR.set_atlas(LAPS, 2246, 3, 4)
+PR.set_state(LAPS, 2246, 3)
 LEAD.body(2155, 20, 14, 0, 0); LEAD.body(2200, 16, 8, -6, 2); LEAD.body(2230, 14, 4, 6, -2); LEAD.body(2290, 20, 16, 0, 0)
 LEAD.body(2350, 4, -6, 0, 0); LEAD.body(2400, 6, 2, -4, 2); LEAD.body(2440, 18, 14, 0, 0); LEAD.body(2470, 22, 6, 0, 0); LEAD.body(2492, 26, 10, 0, 0)
 fseq(LEAD, 2155, 2502, 'fear', 15); LEAD.fb(2230, 'sad_s', 5); LEAD.fb(2296, 'eyeswide', 5); LEAD.fb(2377, 'horror', 6); LEAD.fb(2454, 'surprise_peak', 5); LEAD.fb(2470, 'horror', 5)
@@ -537,13 +537,13 @@ for f in (2752, 2772, 2792):
     sc.frame_set(f); TABc = TAB.matrix_world @ V((0.0, 0.125, 0.004))
     EMP.hand('R', f, TABc + V((0.02, 0.03, 0.012)), V((0, -1, -0.1)), V((0, 0, -1)), 1.0, 'out'); EMP.grip(f, 'R', 'flat')
 emp_rest(2810)
-PR.set_atlas(TABS, 2749, 1, 8); PR.set_atlas(TABS, 2940, 2, 8)
+PR.set_state(TABS, 2749, 1); PR.set_state(TABS, 2940, 2)
 ROW_Y = [0.062, 0.022, -0.018, -0.058]          # tablet-local y of the 4 rows (top -> bottom)
 for k, fT in enumerate((3014, 3060, 3112, 3202)):
     sc.frame_set(fT); RP = TAB.matrix_world @ V((-0.055, ROW_Y[k], 0.006))
     for ff, up in ((fT - 14, 0.07), (fT - 2, 0.012), (fT + 4, 0.012), (fT + 14, 0.08)):
         EMP.hand('R', ff, RP + V((0.02, 0.06, 0.04 + up)), V((-0.2, -0.75, -0.65)), V((0, 0.3, -1)), 1.0, 'out'); EMP.grip(ff, 'R', 'point')
-    PR.set_atlas(TABS, fT, 3 + k, 8)
+    PR.set_state(TABS, fT, 3 + k)
 emp_rest(3226)
 EMP.body(2760, 18, 14, 0, 0); EMP.body(3000, 22, 18, 0, 0); EMP.body(3220, 8, 6, 0, 0)
 EMP.fb(2789, 'cold_smile', 8); EMP.fb(3014, 'calm', 6); EMP.fb(3112, 'cold_smile', 6)
@@ -629,7 +629,7 @@ for f in (3950, 3990, 4040, 4070, 4100):
     push = 0.004 if f in (4070,) else 0.0
     LEAD.hand('R', f, PADP + V((0.035, 0.035 - push, -0.055)), V((0.1, -0.3, 1)), V((-0.7, -0.7, 0)), 1.0, 'out'); LEAD.grip(f, 'R', 'thumbpress')
 arms_down(LEAD, 3950); LEAD.handL('R', 3944, (0.30, -0.22, 1.15), (0.3, 0, 1), (0, 1, 0), 1.0, 'out')
-PR.set_atlas(PADS, 1, 0, 3); PR.set_atlas(PADS, 4045, 1, 3); PR.set_atlas(PADS, 4140, 0, 3)
+PR.set_state(PADS, 1, 0); PR.set_state(PADS, 4045, 1); PR.set_state(PADS, 4140, 0)
 LEAD.body(3947, 6, 6, 0, 0); LEAD.body(4045, 2, -2, 0, 0); LEAD.body(4090, 8, 4, 6, 2); LEAD.body(4120, 4, 0, -6, 0)
 fseq(LEAD, 3906, 4140, 'fear', 15); LEAD.fb(4045, 'annoyed_s', 4); LEAD.fb(4070, 'angry_s', 5); LEAD.fb(4100, 'surprise_peak', 5)
 GD1.stance(3906, OO.x - 0.30, OO.y - 1.30, 0.0, -60); GD1.legs(3906, 'stand'); arms_down(GD1, 3906); GD1.handL('R', 3906, (0.30, -0.24, 1.10), (0.3, 0, 1), (0, 1, 0), 1.0, 'out')
@@ -680,11 +680,11 @@ show_ranges(PH_S, [(9000, 9001)]); [show_ranges(c, [(9000, 9001)]) for c in PH_S
 DEFER_LATE.append(lambda: attach_follow(PH_L, LEAD, 'R', 1240, 1345, place_screenwise))
 DEFER_LATE.append(lambda: attach_follow(PH_L, LEAD, 'R', 4186, 4330, place_screenwise))
 show_ranges(PH_L, [(317, 703), (1240, 1345), (4186, 4330)]); [show_ranges(c, [(317, 703), (1240, 1345), (4186, 4330)]) for c in PH_L.children]
-PR.set_atlas(PH_LS, 1240, 1, 9); PR.set_atlas(PH_LS, 1258, 2, 9); PR.set_atlas(PH_LS, 1268, 3, 9); PR.set_atlas(PH_LS, 1278, 4, 9); PR.set_atlas(PH_LS, 1288, 5, 9); PR.set_atlas(PH_LS, 1296, 6, 9)
-PR.set_atlas(PH_LS, 4186, 7, 9); PR.set_atlas(PH_LS, 4295, 8, 9)
+PR.set_state(PH_LS, 1240, 1); PR.set_state(PH_LS, 1258, 2); PR.set_state(PH_LS, 1268, 3); PR.set_state(PH_LS, 1278, 4); PR.set_state(PH_LS, 1288, 5); PR.set_state(PH_LS, 1296, 6)
+PR.set_state(PH_LS, 4186, 7); PR.set_state(PH_LS, 4295, 8)
 DEFER_LATE.append(lambda: attach_follow(CARD, LEAD, 'R', 4362, 4486, lambda o, f: place_screenwise(o, f, back=0.012, along=0.085)))
 show_ranges(CARD, [(4362, 4486)]); [show_ranges(c, [(4362, 4486)]) for c in CARD.children]
-PR.set_atlas(CARDF, 1, 0, 2); PR.set_atlas(CARDF, 4440, 1, 2)
+PR.set_state(CARDF, 1, 0); PR.set_state(CARDF, 4440, 1)
 def place_passport(o, f):
     pr = HAND(LEAD, 'R', f); pl = HAND(LEAD, 'L', f); c = (pr + pl) / 2; eye = EYES(LEAD, f); pn = (eye - c).normalized()
     X = (pl - pr); X = (X - X.dot(pn) * pn).normalized(); Y = pn.cross(X)
@@ -732,7 +732,7 @@ fseq(LEAD, 4661, 4910, 'fear', 15); LEAD.fb(4725, 'eyeswide', 5); LEAD.fb(4889, 
 for f in (4996, 5000, 5010, 5030):
     DBL.hand('R', f, PADP + V((0.0, 0.06 + (0.0 if f in (5000, 5010) else 0.05), -0.02)), V((0, -0.6, 0.8)), V((0.0, -0.6, -0.8)).cross(V((1, 0, 0))), 1.0, 'out'); DBL.grip(f, 'R', 'point')
 arms_down(DBL, 5045)
-PR.set_atlas(PADS, 5000, 2, 3); PR.set_atlas(PADS, 5120, 0, 3)
+PR.set_state(PADS, 5000, 2); PR.set_state(PADS, 5120, 0)
 DBL.stance(5046, OO.x + PADX - 0.02, OO.y - 2.42, 0.0, 120)
 DBL.body(4955, 2, 2, 20, 0); DBL.body(4996, 6, 10, 0, 0); DBL.body(5060, 0, -4, 0, 0); DBL.body(5200, 0, -6, -6, 0); DBL.body(5262, 4, 6, 0, 0); DBL.body(5280, 0, -4, 0, 0)
 for f, n in ((4955, 'vis_O' if False else 'calm'), (4963, 'cold_smile'), (5262, 'cold_smile')): DBL.fb(f, n, 5)
@@ -776,7 +776,7 @@ for f in (5770, 5830):
     for s, sg in (('R', -1), ('L', 1)):
         DBL.handL(s, f, (0.50, sg * 0.22, DZ + 0.015), (1, -sg * 0.15, -0.1), (0, 0, -1), 1.0, 'out'); DBL.grip(f, s, 'relaxed')
 tab_key(5776, TAB_DESK + V((0.05, 0.25, 0)), 0); tab_key(5778, TAB_DESK + V((0.05, 0.25, 0)), 0); tab_key(5818, TAB_DESK + V((0, -0.10, 0)), 0)
-PR.set_atlas(TABS, 5776, 1, 8); PR.set_atlas(TABS, 5940, 7, 8)
+PR.set_state(TABS, 5776, 1); PR.set_state(TABS, 5940, 7)
 for k, f in enumerate(range(5836, 5925, 8)):
     sc.frame_set(f); TS = TAB.matrix_world @ V((-0.05 + 0.011 * k, -0.06 + 0.006 * math.sin(k * 1.9), 0.006))
     DBL.hand('R', f, TS + V((-0.035, -0.06, 0.035)), V((0.25, 0.75, -0.6)), V((0, -0.3, -1)), 1.0, 'out'); DBL.grip(f, 'R', 'point')
@@ -844,9 +844,9 @@ PR.set_atlas(ELI, 1, 12, 13)
 for k, f in enumerate(range(4640, 4704, 6)): PR.set_atlas(ELI, f, k, 13)
 PR.set_atlas(ELI, 4704, 12, 13)
 EMS.hide_render = True
-EMS2 = PR._screen_plane('EmpMonitorAtlas', 0.54, 0.31, 0.0, U('atlas_emp.png'), C_PROP, 2.5, 2)
+EMS2 = PR.screen_multi('EmpMonitorAtlas', 0.54, 0.31, 0.0, [U('emp_monitor.png'), U('emp_name.png')], C_PROP, 2.5)
 EMS2.location = OL(0.35, 0.335, DZ + 0.33); EMS2.rotation_euler = (math.radians(90), 0, math.radians(180))
-PR.set_atlas(EMS2, 1, 0, 2); PR.set_atlas(EMS2, 5094, 1, 2)
+PR.set_state(EMS2, 1, 0); PR.set_state(EMS2, 5094, 1)
 EMS = EMS2
 # =====================================================================================================================
 # camera framings S3–S7, S11–S21 (S1, S2, S8–S10 above)
