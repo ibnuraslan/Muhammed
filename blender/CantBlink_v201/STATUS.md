@@ -84,3 +84,13 @@
   (`scripts/seat_check.py`). Front / 3/4 / side full-res stills per seated set-up are rendering.
 - Next: a low-res pass over every changed shot (her face is now higher in frame), then re-render of all EXAM/OR/BED frames
   (~760 preview frames, 2 workers × ~28 s → ~3 h), watch, re-check, re-package, push.
+
+## 22:54 UTC
+- NATURAL POSTURE RULE (brief commit 2369d772): compliant. There is no kneeling or squatting in this film. The leg poses are stand,
+  walk, sit on seats (SEATING RULE, checked at full res front/3-4/side) and the patient lying on the OR table (surgery, as
+  the script says).
+- Seat check on the final build (film_r11, every 6th seated frame): 0 body–seat and 0 body–floor crossings. Remaining
+  flags: her calves 2.4 cm into the OR table pad, under the sheet (by design, never visible).
+- Re-render of the 760 changed preview frames on film_r10 (= r11 on screen): 616/1145 frames present, measured 26 s/frame per
+  2-thread worker, 2 workers -> **ETA ~01:00 UTC**. Then: watch the changed ranges, limb check, re-package, push preview + 2K + .blend.
+- The .blend/preview/2K pushed at 21:30 predate the seat fixes: do not use them.
