@@ -30,3 +30,11 @@
 - Render speed: the 2,000 yard trucks and 2,541 reader units are now ONE geometry-nodes instancer each (sync cost).
 - Packed `ESC-001_v201_60fps.blend` (93 MB) + `render_range.sh` + RENDER_READY.md pushed. Range 1 (f1–843) rendering here now;
   ranges 2–4 for the helper sessions. Then: concatenate, VO+SFX+captions, watch every frame, fix, 2K.
+
+## 23:50 UTC
+- No helper sessions available (account session limit): this session renders all 4 ranges back to back from the packed file
+  (`render_range.sh`, chained). Measured 12.2 s per preview frame overall (2 workers × 2 threads, 6 spp) → 1687 frames ≈ 5.7 h
+  → all segments ≈ 05:00 UTC Dec 24, then join + VO/SFX/captions + full watch + 2K (≈ 45 min) → ≈ 06:00 UTC. The 4-hour
+  deadline cannot be met on this CPU.
+- Watched f1–237 (range 1): hook, red-X laptop over the shoulder, rise over his head, wall map + envelope streams, printer,
+  flip clock 23:59 → 1 DAY. No faults found.
