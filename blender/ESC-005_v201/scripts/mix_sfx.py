@@ -54,7 +54,7 @@ for f in cj['CROSS']: cue(f, 'beep', -20)
 cue(cj['G_CROSS'], 'ding', -17)
 # button presses, flap barriers
 for f in (1132, 2458): cue(f, 'button', -16)
-for f in (1138, 1460, 4028): cue(f, 'turnstile', -22, 1.9, 0.9)
+for f in (1138,): cue(f, 'turnstile', -22, 1.9, 0.9)
 # pictogram stands lock up as they rise
 for f in (1800, 1930, 2060, 2110, 2160, 2200): cue(f + 12, 'clunk', -22)
 # 100 gates rise: hydraulic + cascading clunks getting quieter into the distance

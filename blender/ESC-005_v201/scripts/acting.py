@@ -336,7 +336,7 @@ G_CROSS = 4000 + round((fe - 4000) * 3.1 / 4.7)
 arch_flash(G_CROSS, 60)
 flaps(4030, True) if False else None
 # flaps: open at B09 (1138), closed again during B12 off-screen? keep them open through B11, close at 1460, reopen at 4030
-flaps(1460, False); flaps(4028, True)
+# flaps stay open from B09 to the end (the gate never stops)
 for k, wk in enumerate(WALK):
     rng = [(1, wk['hide1']), (2420, wk['hide2'])]
     if k == 0: rng += [(2850, 3164), (3949, FEND)]

@@ -183,6 +183,10 @@ for g in range(6):
     # hidden below the floor except B14-B18 (and never seen through the floor: hide when down)
     for o in [grp] + list(grp.children): show_ranges(o, [(f_up - 1, 2440)], FEND)
     STANDS.append(grp)
+    slot = OB.new(f'StandSlot{g + 1}', bpy.data.meshes.new(f'StandSlot{g + 1}')); C_DEV.objects.link(slot)
+    import bmesh as _bm
+    bm_ = _bm.new(); _bm.ops.create_cube(bm_, size=1.0); bm_.to_mesh(slot.data); bm_.free()
+    slot.scale = (0.95, 0.16, 0.004); slot.location = (x, 3.85, 0.002); slot.data.materials.append(mat_basic('SlotDark', '#2C3440', 0.4))
 
 # globe ribbon (B08 onward): a helix of queue round the globe, growing
 def helix(name, turns, r, lat_max, hexc, depth, f0, f1, ranges):
