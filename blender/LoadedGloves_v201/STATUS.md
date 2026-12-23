@@ -90,3 +90,10 @@
   An automatic blank/black-frame scan now runs on every review (0 flagged on the current frames).
 - Watched since the last entry: S04 bruise macro + pointing, S05 celebration start, S11 pull-back, S12 cell wide: clean.
 - 778/1413 preview frames valid; ~13-15 s/frame overall -> ETA ~21:45 UTC.
+
+## 20:15 UTC (hourly)
+- Fixed before/while rendering: the trainer's S12 close-up was nearly frozen and turned away from SECOND (now he turns to
+  SECOND, shakes his head slowly, rubs his knees; camera arcs); the S13 cutaway (4.7 s single framing) now orbits 90 deg with
+  a push-in.
+- Watched since the last entry: S05 celebration + the father's run, S06 grab start, S12 cell: clean. Blank-frame scan: 0.
+- 927/1413 preview frames valid -> ETA ~22:00 UTC.

@@ -577,8 +577,14 @@ show_ranges(cuffs, [(FEND + 5, FEND + 6)])
 for f in (2115, 2240, 2374, 2446):
     key_arm('O', 'L', f, (0.34, 0.15, 0.40), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34, -0.15, 0.40), (0.1, -0.7, 0.5))
     grip(orig, f, 'L', 'relaxed'); grip(orig, f, 'R', 'relaxed')
-for f, p_, t in ((2115, 20, 0), (2159, 10, 30), (2185, 12, 36), (2210, 10, 24), (2235, 14, 34), (2280, 22, 10), (2374, 24, 0)):
-    pose('O', f, Neck=(p_ * 0.5, t * 0.4, 0), Head=(p_ * 0.5, t * 0.6, 0))
+# trainer: head down -> turns to SECOND (his right = negative turn) -> slow head shake -> drops his head; hands rub his knees
+for f, p_, t, tl in ((2115, 20, 0, 0), (2150, 18, -6, 2), (2168, 4, -40, -4), (2190, 2, -46, -6), (2208, 8, -22, 3), (2224, 8, -44, -5),
+                     (2240, 10, -20, 4), (2256, 16, -30, 0), (2280, 24, -8, 2), (2374, 26, 0, 0)):
+    pose('O', f, Neck=(p_ * 0.5, t * 0.4, tl * 0.4), Head=(p_ * 0.5, t * 0.6, tl * 0.6))
+for f, ts in ((2150, 0), (2175, -10), (2230, -14), (2280, -4), (2374, 0)):
+    spine('O', f, 14, ts)
+for f, dx in ((2160, 0.0), (2185, 0.06), (2210, 0.0), (2235, 0.06), (2260, 0.0)):
+    key_arm('O', 'L', f, (0.34 + dx, 0.15, 0.40), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34 + dx, -0.15, 0.40), (0.1, -0.7, 0.5))
 
 # ================================================================== FX: sweat spray at the impacts (f1, f196), bruise bloom on the son
 M_SWEAT = bpy.data.materials.new('Sweat'); M_SWEAT.use_nodes = True; ps = M_SWEAT.node_tree.nodes['Principled BSDF']
