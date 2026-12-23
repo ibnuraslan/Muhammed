@@ -128,3 +128,4 @@
   chair at 0.8 scale, car at 1.12, pelvis on the seat surfaces, box-carry and frame grips. body_prop_cross on the fixed
   build: 0 visible crossings on plinth, chair, table, box and frame, and car leg crossings all hidden by the bodywork.
   They are held back so the scripts match the shipped file. Ready to apply on request (needs re-render of f1485–2543).
+- Dec 24: the client chose the audio fix only. The _audiofix files are the delivery; the seating patch stays pending.
