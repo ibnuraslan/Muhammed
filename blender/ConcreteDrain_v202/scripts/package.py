@@ -23,15 +23,7 @@ for n in sc.compositing_node_group.nodes:
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 5
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (3, 3)
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (4, 4)
-# ---- final NL-K grade (stronger S-curve + saturation, measured: style_check 4/5, luma SD 49). The preview frames were
-# rendered with the earlier grade and matched to this one with grade_lut.py (3D LUT fitted on old/new frame pairs).
-ng_ = sc.compositing_node_group
-cv_ = ng_.nodes['Grade']; c_ = cv_.mapping.curves[3]
-while len(c_.points) > 2: c_.points.remove(c_.points[1])
-c_.points[0].location = (0, 0); c_.points[1].location = (1, 1)
-for x_, y_ in ((0.06, 0.035), (0.25, 0.175), (0.75, 0.88)): c_.points.new(x_, y_)   # no point near 1.0: it made the curve overshoot and inverted emissive hues
-cv_.mapping.update()
-ng_.nodes['Sat'].inputs['Saturation'].default_value = 1.12
+# (v202: the final grade lives in comp.py and is rendered natively in the preview; nothing to override here)
 # ---- VO in the sequencer (sound only, for sync reference; muted image strips none)
 if not sc.sequence_editor: sc.sequence_editor_create()
 se = sc.sequence_editor

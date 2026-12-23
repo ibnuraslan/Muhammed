@@ -9,3 +9,14 @@
   no preview LUT; (3) MAIN's eyes read as dark glasses/sockets (0:36–0:37) → eye shading + catchlight fix;
   (4) f1141–1261 long empty pipe travel → cut, land on the outfall/pond.
 - v201 is left untouched. Full re-render needed (both rigs on screen in most beats).
+
+## 19:20 UTC
+- Recast built: WOMAN (cast_nl rig appended, existing IK reused, heights scaled 1.68/1.78 in the shared performance code)
+  plays every homeowner beat; MAIN plays the neighbour: insert MCU shaking his head at the pour (f128–169), background of her
+  B5–B7 shots, his own flooded yard next door (B13 from f1594, B14, B15 at his grey 2-storey house x=+20.5), a reaction
+  MCU at the fine (f2229–2261) and the end two-shot. Estimated MAIN share ≈ 27 %.
+- Fixes in: (1) B4 f282–372 now a clean cross-section of her riser + trunk filling with concrete (lime outline), black
+  void behind the half pipes lined, overlapping slabs (rendered black) split; (2) grade rendered natively: exposure −0.5,
+  S-curve with real blacks (test frames: p2 13, SD 51.7, style 4/5 PASS; luma ≈ 122, the brief's teal sky keeps it at the
+  top of 90–120); (3) camera catchlight + face key per actor (eyes read); (4) B10 lands on the outfall/pond, no pipe travel.
+- **Full preview render started 19:20** (2 workers × 2 threads, 540×960, 6 spp). ETA ≈ 21:50 UTC.

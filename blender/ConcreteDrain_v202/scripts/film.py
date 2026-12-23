@@ -12,6 +12,7 @@ import char as CH
 
 A = sys.argv[sys.argv.index('--') + 1:]
 RIG, AS, OUT = os.path.abspath(A[0]), os.path.abspath(A[1]), os.path.abspath(A[2])
+WRIG_FILE = os.path.abspath(A[3])          # WOMAN (cast_nl) rig
 PH = os.path.join(AS, 'ph')
 FEND = 2455
 V = Vector
@@ -78,9 +79,31 @@ def key_flow(m, f0, f1, axis=0, speed=1.5):
     set_interp(m.node_tree, 'LINEAR')
 
 # ================================================================== MAIN
-root, RIGO, BODY = append_grafter(RIG, C_CH)
-GROOT = root; GROOT.name = 'Main_ROOT'
-IKT = add_ik(RIGO, C_CH)
+# MAIN (the neighbour) and WOMAN (the homeowner)
+M_ROOT, M_RIG, M_BODY = append_grafter(RIG, C_CH)
+M_ROOT.name = 'Main_ROOT'
+M_IKT = add_ik(M_RIG, C_CH)
+def append_woman(blend, target_coll):
+    with bpy.data.libraries.load(blend, link=False) as (src, dst):
+        dst.collections = [c for c in src.collections if c == 'Woman']
+    c = bpy.data.collections['Woman']; target_coll.children.link(c)
+    rig = OB['Woman_Rig']; body = OB['Woman_Body']
+    root = OB.new('Woman_ROOT', None); c.objects.link(root); root.empty_display_size = 0.3
+    vl.update()
+    T = {}
+    for s_, S_ in (('R', 'Right'), ('L', 'Left')):
+        tgt = OB['Woman_IK_' + s_]; po = OB['Woman_Pole_' + s_]
+        for e in (tgt, po):
+            mw = e.matrix_world.copy(); e.parent = None; e.matrix_world = mw
+        ik = rig.pose.bones['mixamorig:' + S_ + 'ForeArm'].constraints['IK']; cr = rig.pose.bones['mixamorig:' + S_ + 'Hand'].constraints['HandRot']
+        ik.target = tgt; ik.pole_target = po; ik.influence = 0.0; cr.target = tgt; cr.influence = 0.0
+        T[s_] = (tgt, po, ik, cr)
+    for o in c.all_objects:
+        if o.animation_data: o.animation_data_clear()
+    rig.parent = root
+    return root, rig, body, T
+W_ROOT, W_RIG, W_BODY, W_IKT = append_woman(WRIG_FILE, C_CH)
+print('WOMAN appended', W_RIG.name, len(W_RIG.pose.bones))
 # the pose-library hands are keyed by perf.py; here only the objects
 
 # ================================================================== wheelbarrow: pivot at the wheel axle, tips (handles up) about X
@@ -307,8 +330,21 @@ spill = water_slab('OutfallSpill', SX + 40.5, SX + 41.4, TRUNK_Z - 0.35, TRUNK_Z
 show_ranges(spill, [(1112, 1336)])
 # the plug in the trunk just downstream of his inlet + in his riser (from B11)
 PLUG_T = water_slab('PlugTrunk', SX + 0.0, SX + 2.6, TRUNK_Z - 0.40, TRUNK_Z + 0.40, M_PLUG_SEC, 0.006, 0.42)
-PLUG_R = water_slab('PlugRiser', SX - 0.27, SX + 0.27, TRUNK_Z + 0.3, -0.05, M_PLUG_SEC, 0.006, 0.28)
+PLUG_R = water_slab('PlugRiser', SX - 0.27, SX + 0.27, TRUNK_Z + 0.40, -0.05, M_PLUG_SEC, 0.006, 0.28)
 for o in (PLUG_T, PLUG_R): show_ranges(o, [(1337, 1519)])
+# B4 (282-372): the same cross-section, close on her inlet: the concrete runs down the riser and seals the trunk (director: readable seal)
+M_SEAL = concrete_mat('ConcreteSeal'); key_dry(M_SEAL, [(1, 0.0), (340, 0.0), (372, 1.0)])
+SEAL_R = water_slab('SealRiser', SX - 0.27, SX + 0.27, -1.0, 0.0, M_SEAL, 0.006, 0.28)
+SEAL_R.data.transform(Matrix.Translation((0, 0, 0)))
+SEAL_R.location = (0, 0, -0.05)                                   # mesh z in [-1, 0] -> scale z grows downward from the top
+for f, h in ((282, 0.02), (300, 0.75), (318, -0.05 - (TRUNK_Z + 0.40))):   # stops at the trunk crown (no overlap: overlapping slabs rendered black)
+    SEAL_R.scale = (1, 1, h); SEAL_R.keyframe_insert('scale', frame=f)
+SEAL_T = water_slab('SealTrunk', 0.0, 1.0, TRUNK_Z - 0.40, TRUNK_Z + 0.40, M_SEAL, 0.006, 0.42)
+SEAL_T.location = (SX - 0.27, 0, 0)
+for f, w in ((310, 0.001), (330, 1.6), (352, 2.87)):
+    SEAL_T.scale = (w, 1, 1); SEAL_T.keyframe_insert('scale', frame=f)
+for o in (SEAL_R, SEAL_T): show_ranges(o, [(282, 372)])
+show_ranges(SEAL_T, [(310, 372)])
 # back-up (B12): upstream trunk fills to the crown, water rises up risers -24 and -12 toward the street
 BACK_T = water_slab('BackupTrunk', SX - 30, SX - 0.02, TRUNK_Z - 0.40, TRUNK_Z + 0.40, M_FLOW, 0.006, 0.42)
 show_ranges(BACK_T, [(1337, 1519)])
@@ -432,7 +468,8 @@ MQ_ONE = vl.objects.active; MQ_ONE.name = 'MosquitoMesh'
 print('MOSQ tris', len(MQ_ONE.data.polygons))
 # hero mosquito: scaled up instance that lands on the still water (B15 ECU, f1812-1890)
 HERO_MQ = OB.new('HeroMosquito', None); HERO_MQ.instance_type = 'COLLECTION'; HERO_MQ.instance_collection = C_MQ; C_FX.objects.link(HERO_MQ)
-LAND = V((1.25, 0.95, 0.245 + 0.004))
+NBX = 20.5
+LAND = V((NBX + 1.25, 0.95, 0.245 + 0.004))
 for f, p, rz in ((1812, LAND + V((-0.035, -0.012, 0.035)), 30), (1830, LAND + V((-0.02, -0.008, 0.02)), 20), (1846, LAND + V((-0.006, 0, 0.008)), 12),
                  (1856, LAND, 10), (1890, LAND, 10), (1905, LAND + V((0.02, 0.0, 0.05)), 0), (1925, LAND + V((0.15, 0.1, 0.35)), -20)):
     HERO_MQ.location = p; HERO_MQ.rotation_euler = (0, 0, math.radians(rz)); HERO_MQ.scale = (3.0, 3.0, 3.0)
@@ -446,7 +483,7 @@ SWARM.instance_type = 'VERTS'; SWARM.show_instancer_for_render = False
 for o in mq_meshes: pass
 MQI = OB.new('MosqInst', None); MQI.instance_type = 'COLLECTION'; MQI.instance_collection = C_MQ; C_FX.objects.link(MQI)
 MQI.parent = SWARM; MQI.scale = (7.0, 7.0, 7.0)
-SW_C = V((1.4, -2.2, 1.3))
+SW_C = V((NBX + 1.4, -2.2, 1.3))
 seeds = [(rnd.uniform(0, 6.28), rnd.uniform(-1, 1), rnd.uniform(0.2, 1.0), rnd.uniform(0.6, 1.6)) for _ in range(SW_N)]
 sk_basis = SWARM.shape_key_add(name='Basis')
 def swarm_pos(i, f):
@@ -572,4 +609,7 @@ for k, f0 in enumerate((2272, 2351, 2380, 2411)):
     o.location = CNT_P + V((0, 0, 0.2)); o.rotation_euler = (math.radians(90), 0, 0); o.visible_glossy = False; o.visible_transmission = False
     show_ranges(o, [(f0, (2350, 2379, 2410, FEND)[k])]); DAYS.append(o)
 
-exec(open(os.path.join(HERE, 'perf.py')).read())
+ACT = {}
+for ROLE, GROOT, RIGO, BODY, IKT, HS in (('HOME', W_ROOT, W_RIG, W_BODY, W_IKT, 1.68 / 1.78), ('NB', M_ROOT, M_RIG, M_BODY, M_IKT, 1.0)):
+    exec(open(os.path.join(HERE, 'perf.py')).read())
+exec(open(os.path.join(HERE, 'comp.py')).read())

@@ -279,7 +279,7 @@ def house(name, path, loc, rz, size=None, keep_big=True):
 # hero ranch house: keep only the building mesh (drop its own lawn tiles), front to -Y
 H1 = glb_obj('HeroHouse', os.path.join(GLB, 'house1.glb'), C_ST, None, drop=['Object_6', 'Object_7'])
 H1.location = (0.8, 11.8, ZL - 0.02); H1.rotation_euler = (0, 0, math.pi)
-for k, (p, x, y, rz) in enumerate((('house4.glb', -19.0, 13.5, math.pi), ('house1.glb', 20.5, 13.0, math.pi), ('house4.glb', -38.0, 13.5, math.pi),
+for k, (p, x, y, rz) in enumerate((('house4.glb', -19.0, 13.5, math.pi), ('house4.glb', 20.5, 13.5, math.pi), ('house4.glb', -38.0, 13.5, math.pi),
                                    ('house4.glb', 39.0, 13.5, math.pi), ('house1.glb', -12.0, -24.0, 0.0), ('house4.glb', 8.0, -23.5, 0.0),
                                    ('house1.glb', 28.0, -24.0, 0.0), ('house4.glb', -30.0, -23.5, 0.0))):
     if p == 'house1.glb':
@@ -309,7 +309,7 @@ scatter('GrassMid', mid_src, [(cg, 1.0)], 60.0, 9, (0.45, 0.75), dist_min=0.05)
 shrubs = [mk_coll('Shrub%d' % i, lib_objs(f'{PH}/shrub_0{i}/shrub_0{i}_1k.blend')) for i in (1, 2, 3, 4)]
 for c_ in shrubs:
     for o in c_.objects: o.hide_render = False
-for hx, hy in ((0.8, 7.2), (-19.0, 8.0), (20.5, 7.2), (-38, 8.0), (39, 8.0)):
+for hx, hy in ((0.8, 7.2), (-19.0, 8.0), (20.5, 8.0), (-38, 8.0), (39, 8.0)):
     for k in range(7):
         inst(shrubs[k % 4], 'Shrub_%d_%d' % (int(hx), k), (hx - 6.0 + k * 1.6 + rnd.uniform(-0.3, 0.3), hy + rnd.uniform(-0.3, 0.3), ZL), rnd.uniform(0, 6.28), rnd.uniform(0.8, 1.2))
 for hx, hy in ((-12.0, -18.0), (8.0, -18.0), (28.0, -18.0), (-30, -18)):
@@ -397,14 +397,16 @@ def half_tube_z(name, x, z0, z1, r, coll_=C_SEC, segs=20, rings=12):
     for p in me.polygons: p.use_smooth = True
     o = bpy.data.objects.new(name, me); coll_.objects.link(o); return o
 TRUNK_Z = -1.9
+M_CAV = mat_basic('PipeCavity', '#6F6A63', 0.85)
 INLETS = [-24.0, -12.0, 0.0, 12.0]       # local x; the hero inlet is x = 0
 half_tube_x('TrunkPipe', SX - 30, SX + 40.6, TRUNK_Z, 0.42)
 for k, ix in enumerate(INLETS):
     half_tube_z('Riser_%d' % k, SX + ix, TRUNK_Z + 0.2, -0.05, 0.28)
     # inlet throat box on top, cut in half
     box('SecInlet_%d' % k, (SX + ix - 0.55, 0.0, -0.05), (SX + ix + 0.55, 0.75, 0.15), M_CURB, C_SEC, 0.012)
+    box('RiserBack_%d' % k, (SX + ix - 0.30, 0.27, TRUNK_Z), (SX + ix + 0.30, 0.31, 0.0), M_CAV, C_SEC, 0.0)   # lines the cut so no black void shows
 # pipe-shaped cavity: dark backing behind each half tube so the cut face reads as solid soil around a pipe
-M_CAV = mat_basic('PipeCavity', '#3A3632', 0.9)
+M_CAV = mat_basic('PipeCavity', '#6F6A63', 0.85)
 box('TrunkBack', (SX - 30, 0.42, TRUNK_Z - 0.42), (SX + 40.6, 0.46, TRUNK_Z + 0.42), M_CAV, C_SEC, 0.0)
 def cutter_x(name, x0, x1, z, r):
     me = bpy.data.meshes.new(name); bm = bmesh.new()
