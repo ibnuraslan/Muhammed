@@ -128,3 +128,8 @@
   top → raised onto the seat, fist lifted; re-check 0. MAIN's seats (court chair, cot) 0.
 - Final: style_check PASS 4/5; grade luma 91 / p2 17 / p98 193 / SD 51 / colourfulness 49; packed 91.4 MB (render-checked against the
   preview); 2K 55 MB. Nothing sent to the client.
+
+## 23:45 UTC: SEATING RULE stills
+- Front / side / 3-4 stills of every seated set-up (MAIN in the court chair f300, MAIN on the cot edge f700 and f2560, the judge f107)
+  checked by eye: pelvis on the seat, back in front of the backrest (never inside it), chair fronts face the sitter, feet on the floor.
+  `checks/seated_front_side_34.jpg`. Together with the seat check (0 crossings), nothing to re-render.
