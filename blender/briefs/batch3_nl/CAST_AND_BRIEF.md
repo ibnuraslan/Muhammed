@@ -66,3 +66,13 @@ A film with one seat intersection fails review.
 No unnatural kneeling. Characters do not drop to their knees to work, fish, pick things up or talk. Use what a real person would do:
 stand, bend at the hips, squat on their feet with heels down or up, or sit properly on a seat (see SEATING RULE). Kneel only when the
 script explicitly says so. Check every low pose at full res from front, side and 3/4 before rendering.
+## SPLIT RENDERING (director, Dec 24): to hit the client's 4-hour deadline
+When your preview build is final, do NOT render the whole preview yourself:
+1) Push the packed preview-ready .blend (all assets packed; it must open with factory startup), plus a render script
+   `render_range.sh START END` that renders 540x960 preview frames with your exact settings and encodes them as a lossless
+   segment (ffmpeg -c:v ffv1 to seg_START_END.mkv).
+2) Write blender/<Film>_v201/RENDER_READY.md with: the total frame range, the suggested split into 4 equal ranges, and the
+   expected s/frame.
+The director will start 4 helper sessions. Each renders one range and pushes its segment to your branch under segments/.
+Then you concatenate the segments (lossless), add the VO, SFX and captions, WATCH EVERY FRAME, fix any range (re-render only that
+range yourself), and make the 2K. Render your own range 1 meanwhile, so no time is wasted.
