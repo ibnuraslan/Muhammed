@@ -53,3 +53,11 @@
 - `RENDER_READY.md` + `render_range.sh` + packed `ESC-002_v201_60fps.blend` (40.3 MB, factory-startup clean, VO packed) pushed.
   Helpers: ranges 687–1371, 1373–2057, 2059–2742. **This session renders 1–685 (started 23:29).**
 - Note: a direct reply to the director session was refused by the platform; status is logged here.
+
+## 23:40 UTC
+- Range 1 (f1–685) rendering here since 23:31: ≈15 s per preview frame overall (2 × 2 threads) → done ≈01:00 UTC.
+- Render kit fixed and re-tested on the packed file (commit 8c74733; e32183c's range_render.py failed at start-up).
+- Captions rebuilt on the client VO word timestamps (43 one-line chunks + the 5 s CC-BY line at end−10 s … end−5 s); SFX mix
+  (86 cues + 5 beds) warped through the same anchors as the picture, padded to the full 45.7 s; `scripts/assemble_final.sh`
+  ready (lossless concat → captions + mix → preview 540×960 and 2K 1440×2560).
+- style_check on frames sampled across the packed VO file: **PASS 5/5**. Full-film rig limb check on the packed file running.
