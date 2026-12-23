@@ -23,3 +23,7 @@ concat, VO + SFX + captions, watch every frame, 2K, push.
 
 Note: the .blend pushed at 21:30 had swapped bedroom/OR asset textures (a packaging bug, now fixed in `scripts/package.py`)
 and predates the seat fixes. Do not use it.
+
+## Update 23:22 UTC
+No helper sessions are available (account session limit), so this session renders all remaining ranges itself (2 queue workers,
+same settings). Progress: 815/1145 preview frames. ETA ~00:45 UTC, then join, watch every frame, 2K, package, push.
