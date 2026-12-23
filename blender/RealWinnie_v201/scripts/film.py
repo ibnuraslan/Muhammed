@@ -351,16 +351,17 @@ RIFLE_KICK = OP(upperarmR=(60, 10, 0), forearmR=(75, 0, 0), upperarmL=(74, -12, 
 RIFLE_LOW = OP(upperarmR=(28, 4, -6), forearmR=(52, 0, 0), upperarmL=(34, -6, 6), forearmL=(54, 0, 0), head=(18, 0, 0), chest=(4, 0, 0), spine1=(4, 4, 0))
 STANDH = OP(upperarmL=(4, 0, -3), upperarmR=(4, 0, 3), forearmL=(12, 0, 0), forearmR=(12, 0, 0))
 CARRY = OP(upperarmR=(36, -6, -10), forearmR=(88, 0, 0), upperarmL=(36, 6, 10), forearmL=(88, 0, 0), head=(14, 0, 0), chest=(2, 0, 0), spine1=(-4, 0, 0))
-KNEELH = OP(thighL=(85, 0, 0), shinL=(-95, 0, 0), thighR=(20, 0, 0), shinR=(-120, 0, 0), footR=(40, 0, 0),
-            spine1=(12, 0, 0), chest=(6, 0, 0), head=(14, 0, 0), upperarmL=(20, 0, -6), forearmL=(40, 0, 0), upperarmR=(20, 0, 6), forearmR=(40, 0, 0))
+KNEELH = OP(spine=(10, 0, 0), spine1=(18, 0, 0), chest=(10, 0, 0), neck=(2, 0, 0), head=(4, 0, 0),
+            upperarmL=(14, 0, -5), forearmL=(24, 0, 0), upperarmR=(14, 0, 5), forearmR=(24, 0, 0))   # NATURAL POSTURE: he stands and bends at the hips (no kneel)
 KNEELC = dict(KNEELH)
+SQZ = 0.0
 HIPZ = HUNT.data.bones['hips'].head_local.z
 opose(HUNT, 1, RIFLE_UP, root=(H1, 180)); opose(HUNT, 8, RIFLE_UP); opose(HUNT, 11, RIFLE_KICK); opose(HUNT, 22, RIFLE_UP)
 opose(HUNT, 60, RIFLE_UP); opose(HUNT, 110, RIFLE_LOW); opose(HUNT, 240, RIFLE_LOW)
 # B3a: kneeling in front of the log, facing the camera side (rz 0 = faces -Y... rig faces -Y; 180 = faces +Y)
 HK = V((x1 + 0.7, 7.3, 0.0))
-opose(HUNT, 241, KNEELC, root=(HK - V((0, 0, 0.42)), 180 + 160))
-opose(HUNT, 300, KNEELC); opose(HUNT, 330, KNEELC, root=(HK - V((0, 0, 0.42)), 340))
+opose(HUNT, 241, KNEELC, root=(HK - V((0, 0, SQZ)), 180 + 160))
+opose(HUNT, 300, KNEELC); opose(HUNT, 330, KNEELC, root=(HK - V((0, 0, SQZ)), 340))
 opose(HUNT, 352, STANDH, root=(HK, 340)); opose(HUNT, 366, STANDH, root=(HK, 270))
 for i, f in enumerate(range(366, 415, 8)):
     ph = (f - 366) / 60.0 * math.pi * 1.8; s_ = math.sin(ph)
@@ -946,10 +947,10 @@ GH, GH_M = main_copy('Ghost')
 for o in GH_M:
     for sl in o.material_slots: sl.link = 'OBJECT'; sl.material = M_GHOST
     o.visible_shadow = False
-key_pose(GH, 2392, {'LeftUpLeg': (88, 0, 0), 'RightUpLeg': (10, 0, 0), 'LeftLeg': (-95, 0, 0), 'RightLeg': (-130, 0, 0), 'Spine': (6, 0, 0), 'Head': (4, 20, 0)})
+key_pose(GH, 2392, {'LeftUpLeg': (2, 0, 0), 'RightUpLeg': (2, 0, 0), 'LeftLeg': (-3, 0, 0), 'RightLeg': (-3, 0, 0), 'Spine': (4, 0, 0), 'Head': (8, 20, 0)})   # standing (no kneel)
 GHS = 0.12
 for f, z in ((2392, 0.0), (2412, 0.0), (2550, 0.09)):
-    GH.location = PAGE_C + V((0.02, 0.14, z - 0.52 * GHS + 0.004)); GH.rotation_euler = (0, 0, r(-70)); GH.scale = (GHS,) * 3
+    GH.location = PAGE_C + V((0.02, 0.14, z + 0.004)); GH.rotation_euler = (0, 0, r(-70)); GH.scale = (GHS,) * 3
     GH.keyframe_insert('location', frame=f)
 GWIN, GWIN_ARM, GWIN_M = bear('GhostBear', 0.72 * GHS, PAGE_C + V((0.09, 0.15, 0.004)), 200)
 nla(GWIN_ARM, [(ACT['Stand_Idle_01'], 2392, 2560)])
@@ -1167,8 +1168,8 @@ ck(2, 196, cubh + V((0.35, -1.3, 0.5)), cubh, 50, 8)
 ck(2, 240, cubh + V((-0.1, -1.2, 0.5)), cubh, 54, 8)
 # --- B3a the hunter's guilty face (kneeling), rise with the cub in the coat, tilt to the plume
 hf = OF(260)
-ck(3, 241, hf + V((0.3, -0.85, 0.0)), hf, 50, 5.6)
-ck(3, 300, hf + V((0.15, -0.65, 0.0)), hf, 54, 5.6)
+ck(3, 241, hf + V((0.3, -0.9, -0.38)), hf, 45, 5.6)
+ck(3, 300, hf + V((0.15, -0.75, -0.32)), hf, 48, 5.6)
 ck(3, 330, hf + V((0.6, -1.6, 0.3)), hf + V((0, 0, -0.1)), 35, 8)
 ck(3, 352, HK + V((1.4, -3.4, 1.4)), HK + V((0.4, 0.8, 0.5)), 28, 8)
 ck(3, 380, HK + V((0.6, -3.6, 1.2)), HK + V((-0.6, 0.6, 0.6)), 28, 8)

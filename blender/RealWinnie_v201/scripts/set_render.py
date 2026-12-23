@@ -14,6 +14,7 @@ for n in sc.compositing_node_group.nodes:
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (2, 2)
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (2, 2)
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93
+if os.environ.get('NOCURVE'): sc.view_settings.use_curve_mapping = False   # the preview assembly applies the display curve
 LC = {c.name: c for c in vl.layer_collection.children}
 cur = None
 for f in range(f0, f1 + 1):
