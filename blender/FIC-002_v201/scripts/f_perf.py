@@ -6,7 +6,7 @@ from hlib import iter_fcurves
 mA, wA, oA, sA = ACTORS['MAIN'], ACTORS['WOMAN'], ACTORS['OLDER'], ACTORS['SECOND']
 OBJ = bpy.data.objects
 EXTRA = {
-    'smirk': {'smile_L': 0.75, 'brows_up': 0.35, 'happy': 0.2}, 'smirk2': {'smile_R': 0.6, 'brows_down': 0.25, 'smile': 0.2},
+    'smirk': {'smile_L': 1.1, 'brows_up': 0.45, 'happy': 0.35, 'smile': 0.3}, 'laugh_big': {'smile': 1.4, 'vis_A': 0.85, 'brows_up': 0.6, 'happy': 0.55}, 'laugh_big2': {'smile': 1.3, 'vis_A': 0.6, 'brows_up': 0.7, 'happy': 0.7, 'vis_E': 0.2}, 'smirk2': {'smile_R': 0.6, 'brows_down': 0.25, 'smile': 0.2},
     'scoff': {'smile_L': 0.5, 'brows_up': 0.6, 'vis_E': 0.25}, 'curious': {'brows_up': 0.55, 'smile': 0.15, 'vis_M': 0.2},
     'puzzled': {'brows_up': 0.35, 'brows_angry': 0.3, 'frown': 0.35, 'vis_M': 0.3},
     'cry': {'sad': 1.15, 'brows_sad': 1.0, 'vis_O': 0.22, 'frown': 0.45}, 'cry2': {'sad': 1.0, 'brows_sad': 1.0, 'vis_E': 0.3, 'frown': 0.55},
@@ -79,7 +79,7 @@ m.stance(2900, CX + 1.17, -60.0, -30.0, 90)      # gone (the wreck is LATER, the
 m.legs(1, 'sit'); m.legs(2583, 'sit')
 m.LG[2583] = {'LeftUpLeg': (70, 0, -3), 'RightUpLeg': (70, 0, 3), 'LeftLeg': (-58, 0, 0), 'RightLeg': (-55, 0, 0), 'LeftFoot': (12, 0, 0), 'RightFoot': (12, 0, 0), '_d': 0.40}
 TZ = TOPZ + 0.012
-def rest_table(a, side, f, fwd=0.36, lat=0.17, z=TZ):
+def rest_table(a, side, f, fwd=0.36, lat=0.17, z=TZ + 0.022):
     sg = 1 if side == 'L' else -1
     a.handL(side, f, (fwd, sg * lat, z), (0.9, -sg * 0.25, -0.12), (0, 0, -1), 1.0, 'low'); a.grip(f, side, 'relaxed')
 def lap(a, side, f):
@@ -117,7 +117,7 @@ m.fb(158, 'neutral', 8); m.fb(200, 'curious', 8); m.fb(260, 'puzzled', 8); m.fb(
 m.fb(430, 'knowing', 8); m.fb(480, 'curious', 8); m.fb(520, 'puzzled', 6)
 # --- B3 (560-983): "scam": smirk, eye roll, right open palm to the camera; freezes as she cries
 for f, le, pi, ya, ti in ((560, 4, 0, 0, 0), (590, 0, -10, 10, 4), (620, -4, -14, 22, 6), (660, -2, -8, 30, 4), (700, 2, -4, 10, 0),
-                          (740, 6, 4, 35, 0), (790, 8, 6, 42, 2), (840, 10, 8, 48, 0), (900, 12, 10, 45, -2), (960, 10, 8, 30, 0)):
+                          (740, 2, 4, 20, 0), (790, 2, 6, 26, 2), (840, 3, 8, 30, 0), (900, 3, 10, 28, -2), (960, 2, 8, 20, 0)):
     m.body(f, le, pi, ya, ti)
 m.handL('R', 600, (0.38, -0.22, 0.95), (0.6, -0.2, 0.75), (0.75, 0.1, 0.2), 1.0, 'low'); m.grip(600, 'R', 'flat')
 m.handL('R', 680, (0.40, -0.24, 0.97), (0.55, -0.25, 0.8), (0.8, 0.05, 0.15), 1.0, 'low')
@@ -137,14 +137,14 @@ m.handL('R', 1212, (0.34, -0.21, TZ + 0.06), (0.9, 0.1, -0.2), (0, 0, -1), 1.0, 
 PLATE_M0 = V((0.03, 0.58, TOPZ))
 def push_hand(f, px, py):
     # fingertip of the index on the plate rim (the side nearest him); palm down, index pointing at the plate
-    rim = V((px, py - 0.14, TZ + 0.005))
+    rim = V((px, py - 0.14, TZ + 0.02))
     m.hand('R', f, rim + V((0.03, -0.085, 0.03)), V((-0.2, 1.0, -0.25)), V((0, 0, -1)), 1.0, 'low')
 push_hand(1236, PLATE_M0.x, PLATE_M0.y); m.grip(1234, 'R', 'point')
 push_hand(1248, PLATE_M0.x, PLATE_M0.y)
 push_hand(1286, PLATE_M0.x, PLATE_M0.y + 0.13); m.grip(1290, 'R', 'point')
 rest_table(m, 'R', 1306, 0.33, 0.21)
-m.fb(984, 'curious', 6); m.fb(1010, 'puzzled', 6); m.fb(1060, 'confused', 8); m.fb(1100, 'smirk', 8); m.fb(1160, 'laugh', 4)
-m.fb(1185, 'happy_peak', 4); m.fb(1200, 'laugh', 4); m.fb(1220, 'grin', 8); m.fb(1240, 'yuck', 6); m.fb(1270, 'disgust' if 'disgust' in CH.EXPR else 'yuck', 6)
+m.fb(984, 'curious', 6); m.fb(1010, 'puzzled', 6); m.fb(1060, 'confused', 8); m.fb(1100, 'smirk', 8); m.fb(1160, 'laugh_big', 4)
+m.fb(1185, 'laugh_big2', 4); m.fb(1200, 'laugh_big', 4); m.fb(1220, 'grin', 8); m.fb(1240, 'yuck', 6); m.fb(1270, 'disgust' if 'disgust' in CH.EXPR else 'yuck', 6)
 m.fb(1300, 'smirk', 8)
 # --- B7 (1323-1435): orbit; he leans back and settles; set swap at 1367 (same pose relative to the seat)
 for f, le, pi, ya, ti in ((1323, 4, 2, -8, 0), (1350, 2, 0, 0, 0), (1367, 2, 0, 0, 0), (1400, 4, 4, 6, 2), (1435, 5, 6, 0, 0)):
@@ -160,10 +160,11 @@ for side, sg in (('R', -1), ('L', 1)):
     m.handL(side, 1474, (0.30, sg * 0.24, 1.02), (0.1, sg * 0.25, 1), (0.8, 0, 0.1), 1.0, 'low'); m.grip(1474, side, 'flat')
     m.handL(side, 1500, (0.30, sg * 0.25, 1.00), (0.1, sg * 0.25, 1), (0.8, 0, 0.1), 1.0, 'low')
     rest_table(m, side, 1530, 0.34, 0.20)
-m.fb(1436, 'calm', 8); m.fb(1462, 'startle', 4); m.fb(1480, 'alarm', 6); m.fb(1505, 'joy', 6); m.fb(1530, 'happy_peak', 6); m.fb(1560, 'laugh', 6)
+m.fb(1436, 'calm', 8); m.fb(1462, 'startle', 4); m.fb(1480, 'alarm', 6); m.fb(1505, 'joy', 6); m.fb(1530, 'laugh_big2', 6); m.fb(1560, 'laugh_big', 6)
 m.fb(1600, 'joy', 8); m.fb(1640, 'grin', 8); m.fb(1680, 'warm', 8)
+rest_table(m, 'R', 1700, 0.30, 0.26); rest_table(m, 'L', 1700, 0.30, 0.26)
 # --- B9-B10 (1704-2018): she brings the cake; the smile drains, panic; chair scrapes back (1925)
-for f, le, pi, ya, ti in ((1704, 6, 4, 38, 0), (1740, 6, 6, 30, 0), (1770, 10, 16, 10, 0), (1800, 14, 24, 0, 0), (1830, 16, 28, 0, 0),
+for f, le, pi, ya, ti in ((1704, 6, 4, 38, 0), (1740, 4, 6, 30, 0), (1770, 4, 14, 10, 0), (1800, 6, 22, 0, 0), (1830, 6, 24, 0, 0),
                           (1861, 12, 18, 0, 0), (1880, 6, 10, 0, 0), (1900, 2, 4, 0, -3), (1925, -6, -2, 0, 0), (1950, -4, 2, 4, 3), (1975, -2, 0, -4, 0), (2000, -4, -2, 0, 2)):
     m.body(f, le, pi, ya, ti)
 m.fb(1704, 'grin', 8); m.fb(1745, 'joy', 8); m.fb(1775, 'curious', 6); m.fb(1800, 'puzzled', 6); m.fb(1830, 'freeze', 6)
@@ -175,7 +176,7 @@ for f, le, pi, ya, ti in ((2019, -4, 0, 0, 0), (2035, -8, -4, -14, 0), (2050, -1
 for side, sg in (('R', -1), ('L', 1)):
     m.handL(side, 2028, (0.30, sg * 0.24, 0.98), (0.2, sg * 0.15, 1), (0.9, 0, 0.0), 1.0, 'low'); m.grip(2028, side, 'flat')
     m.handL(side, 2120, (0.30, sg * 0.25, 0.97), (0.2, sg * 0.15, 1), (0.9, 0, 0.0), 1.0, 'low')
-    lap(m, side, 2150)
+    rest_table(m, side, 2150, 0.30, 0.26)
 m.fb(2019, 'refuse', 6); m.fb(2040, 'panic', 6); m.fb(2062, 'refuse', 6); m.fb(2085, 'nervous', 6); m.fb(2110, 'refuse', 6); m.fb(2140, 'nervous2', 8)
 # --- B12-B13 (2154-2334): they laugh; he squirms (nervous smile), sees her hurt
 for f, le, pi, ya, ti in ((2154, -2, 2, 20, 0), (2190, 0, 4, 28, 3), (2222, 2, 6, 32, 0), (2270, 4, 8, 26, -2), (2311, 6, 10, 10, 0), (2334, 8, 14, 0, 0)):
@@ -270,20 +271,22 @@ for side in ('R', 'L'):
     o.grip(200, side, 'pinch')
 # set down (345-410): lean, arms forward + out so the plates land at CL (from his root at (0.40,1.10) facing -Y)
 o.body(200, 2, 2, 0, 0); o.body(345, 4, 6, 0, 0); o.body(380, 22, 18, 0, 0); o.body(410, 24, 20, 0, 0); o.body(440, 10, 8, 0, 0)
-o.body(480, 8, 10, 15, 0); o.body(520, 16, 24, -8, 0); o.body(545, 18, 26, -4, 0); o.body(600, 6, 6, 0, 0)
+o.body(480, 8, 6, 15, 0); o.body(520, 14, 4, -8, 0); o.body(545, 15, 2, -4, 0); o.body(600, 6, 4, 0, 0)
 def rim_palm(plate_c, side, lift=0.0):
     """palm centre on the near (his) rim of a plate, pinching; plate centre world"""
     toward = V((0, 1, 0))                     # the chef stands at +Y
     sgn = 1 if side == 'L' else -1
     side_v = V((1, 0, 0)) * (1 if side == 'L' else -1)
-    return plate_c + toward * 0.165 + side_v * 0.06 + V((0, 0, 0.03 + lift))
+    return plate_c + toward * (0.205 if side == 'L' else 0.195) + side_v * 0.06 + V((0, 0, 0.045 + lift))
 for side, key in (('L', 'W'), ('R', 'M')):
     pc = CL[key]
     o.hand(side, 395, rim_palm(pc, side, 0.05), V((0.0, -1, -0.25)), V((0, 0, -1)) if False else V((-0.2 if side == 'L' else 0.2, 0, -1)), 1.0, 'low')
     o.hand(side, 410, rim_palm(pc, side, 0.0), V((0.0, -1, -0.25)), V((-0.2 if side == 'L' else 0.2, 0, -1)), 1.0, 'low')
     o.grip(410, side, 'pinch'); o.grip(418, side, 'relaxed')
     o.hand(side, 430, rim_palm(pc, side, 0.12) + V((0, 0.12, 0)), V((0.0, -1, -0.4)), V((-0.2 if side == 'L' else 0.2, 0, -1)), 1.0, 'low')
-    o.rest(side, 470)
+    sgo = 1 if side == 'L' else -1
+    o.handL(side, 470, (0.26, sgo * 0.28, TZ + 0.025), (0.9, -sgo * 0.2, -0.1), (0, 0, -1), 1.0, 'low'); o.grip(470, side, 'relaxed')
+    o.handL(side, 700, (0.26, sgo * 0.28, TZ + 0.025), (0.9, -sgo * 0.2, -0.1), (0, 0, -1), 1.0, 'low')
 # carrying hands must sit at the rim positions too: re-key the carry frames so the rim->plate offset is constant
 CARRY_REL = {}
 # lift the WOMAN's cloche with the left hand (pinch on the knob) 750-830, set it down on the counter behind (0.95,0.86)
@@ -295,12 +298,12 @@ knob_hand('L', 740, KNOB(CL['W']) + V((0, 0.05, 0.10))); o.grip(740, 'L', 'relax
 knob_hand('L', 755, KNOB(CL['W'])); o.grip(755, 'L', 'pinch')
 knob_hand('L', 790, KNOB(CL['W']) + V((0.12, 0.10, 0.25)))
 knob_hand('L', 830, KNOB(CLO_W_DOWN)); o.grip(830, 'L', 'pinch'); o.grip(838, 'L', 'relaxed')
-knob_hand('L', 850, KNOB(CLO_W_DOWN) + V((0, 0.05, 0.12))); o.rest('L', 880)
+knob_hand('L', 850, KNOB(CLO_W_DOWN) + V((0, 0.05, 0.12))); o.handL('L', 880, (0.26, 0.28, TZ + 0.025), (0.9, -0.2, -0.1), (0, 0, -1), 1.0, 'low'); o.grip(880, 'L', 'relaxed')
 knob_hand('R', 975, KNOB(CL['M']) + V((0, 0.05, 0.10))); o.grip(975, 'R', 'relaxed')
 knob_hand('R', 988, KNOB(CL['M'])); o.grip(988, 'R', 'pinch')
 knob_hand('R', 1025, KNOB(CL['M']) + V((-0.10, 0.12, 0.28)))
 knob_hand('R', 1070, KNOB(CLO_M_DOWN)); o.grip(1070, 'R', 'pinch'); o.grip(1078, 'R', 'relaxed')
-knob_hand('R', 1090, KNOB(CLO_M_DOWN) + V((0, 0.05, 0.12))); o.rest('R', 1120)
+knob_hand('R', 1090, KNOB(CLO_M_DOWN) + V((0, 0.05, 0.12))); o.handL('R', 1120, (0.26, -0.28, TZ + 0.025), (0.9, 0.2, -0.1), (0, 0, -1), 1.0, 'low'); o.grip(1120, 'R', 'relaxed')
 o.body(740, 14, 16, 8, 0); o.body(790, 10, 10, 10, 0); o.body(830, 14, 14, 18, 0); o.body(880, 6, 6, 0, 0)
 o.body(975, 14, 18, -8, 0); o.body(1025, 8, 8, -8, 0); o.body(1070, 12, 12, -20, 0); o.body(1120, 4, 4, 0, 0); o.body(1200, 4, 8, 10, 0); o.body(1300, 4, 6, -6, 0)
 o.fb(1, 'chef_cold', 8); o.fb(345, 'chef_cold', 8); o.fb(420, 'cold_smile', 8); o.fb(500, 'chef_lean', 8); o.fb(530, 'chef_lean', 4)
@@ -433,8 +436,8 @@ def finalize_all():
         a.finalize(breathe=True)
 finalize_all()
 if not STAGE_ONLY:
-    bake_carry(PLATE_W, 'L', 205, 410, CL['W'])
-    bake_carry(PLATE_M, 'R', 205, 410, CL['M'])
+    bake_carry(PLATE_W, 'L', 2, 410, CL['W'])
+    bake_carry(PLATE_M, 'R', 2, 410, CL['M'])
 else:
     PLATE_W.location = CL['W']; PLATE_M.location = CL['M']
 # cloches: children of the plates until the knob lift, then follow the chef's pinching hand, then rest on the counter
@@ -484,7 +487,7 @@ for k in range(4):
     tn = box('ForkTine', (-0.0066 + 0.0044 * k, 0.025, 0.002), (0.0022, 0.05, 0.003), fm, C_P); tn.parent = FORK
 FORK_REST = PLATE_H + V((0.11, 0.0, 0.03)); FORK_YAW = 90
 key_tf(FORK, 1, loc=FORK_REST + V((0, 0, -20)), rot=(0, 0, math.radians(FORK_YAW)))
-key_tf(FORK, 1769, loc=FORK_REST + V((0, 0, -20))); key_tf(FORK, 1770, loc=FORK_REST)
+key_tf(FORK, 1770, loc=FORK_REST)
 # her offer: right hand pinches the fork off the rim at 2022, holds it out toward him (tines up) 2040-2140, lays it back 2290
 w.hand('R', 2010, FORK_REST + V((0.06, 0.03, 0.08)), V((-1, 0.2, -0.4)), V((0, 0, -1)), 1.0, 'low'); w.grip(2010, 'R', 'relaxed')
 w.hand('R', 2022, FORK_REST + V((0.045, 0.012, 0.025)), V((-1, 0.2, -0.3)), V((0, 0, -1)), 1.0, 'low'); w.grip(2022, 'R', 'pinch')
@@ -494,18 +497,19 @@ w.hand('R', 2140, OFFER + V((0.05, 0.0, -0.02)), V((-0.8, -0.1, 0.5)), V((0, 1, 
 w.hand('R', 2200, OFFER + V((0.08, 0.04, -0.06)), V((-0.8, -0.1, 0.4)), V((0, 1, 0)), 1.0, 'low')
 w.hand('R', 2275, FORK_REST + V((0.045, 0.012, 0.06)), V((-1, 0.2, -0.3)), V((0, 0, -1)), 1.0, 'low')
 w.hand('R', 2290, FORK_REST + V((0.045, 0.012, 0.025)), V((-1, 0.2, -0.3)), V((0, 0, -1)), 1.0, 'low'); w.grip(2290, 'R', 'pinch'); w.grip(2297, 'R', 'relaxed')
-w.hand('R', 2310, FORK_REST + V((0.12, 0.04, 0.12)), V((-1, 0.2, -0.4)), V((0, 0, -1)), 1.0, 'low'); w.rest('R', 2340)
+w.hand('R', 2310, FORK_REST + V((0.12, 0.04, 0.12)), V((-1, 0.2, -0.4)), V((0, 0, -1)), 1.0, 'low')
+w.hand('R', 2340, V((HX + 0.40, 0.50, TZ + 0.03)), V((-1, 0.1, -0.1)), V((0, 0, -1)), 1.0, 'low'); w.grip(2340, 'R', 'relaxed')
 # his pickup (right hand, fist round the handle) 2350, the crumb to the lips 2410-2425, fork down 2470
 m.hand('R', 2338, FORK_REST + V((0.02, -0.08, 0.10)), V((0.3, 1, -0.4)), V((0, 0, -1)), 1.0, 'low'); m.grip(2338, 'R', 'relaxed')
-m.hand('R', 2350, FORK_REST + V((0.0, -0.075, 0.03)), V((0.3, 1, -0.3)), V((0.2, 0, -1)), 1.0, 'low'); m.grip(2350, 'R', 'fist')
+m.hand('R', 2350, FORK_REST + V((0.0, -0.075, 0.048)), V((0.3, 1, -0.3)), V((0.2, 0, -1)), 1.0, 'low'); m.grip(2350, 'R', 'fist')
 m.hand('R', 2378, PLATE_H + V((0.0, -0.20, 0.22)), V((0.1, 1, -0.6)), V((0.3, 0, -1)), 1.0, 'low')
 m.hand('R', 2384, PLATE_H + V((0.0, -0.20, 0.19)), V((0.1, 1, -0.7)), V((0.3, 0, -1)), 1.0, 'low')
 LIPS = lambda f: mA.W(f, 0.17, -0.05, 1.12)
-m.hand('R', 2412, LIPS(2412) + V((0.05, 0.02, -0.12)), V((-0.2, 0.4, 0.6)), V((0.6, 0, 0.2)), 1.0, 'low')
-m.hand('R', 2440, LIPS(2440) + V((0.05, 0.03, -0.14)), V((-0.2, 0.4, 0.6)), V((0.6, 0, 0.2)), 1.0, 'low')
+m.handL('R', 2412, (0.27, -0.07, 1.10), (-0.35, 0.25, 0.75), (0.1, 0.9, 0.2), 1.0, 'low')
+m.handL('R', 2440, (0.29, -0.09, 1.07), (-0.35, 0.25, 0.75), (0.1, 0.9, 0.2), 1.0, 'low')
 m.hand('R', 2475, PLATE_H + V((0.12, -0.12, 0.08)), V((0.1, 1, -0.4)), V((0.3, 0, -1)), 1.0, 'low')
-m.hand('R', 2490, PLATE_H + V((0.12, -0.12, 0.035)), V((0.1, 1, -0.3)), V((0.3, 0, -1)), 1.0, 'low'); m.grip(2490, 'R', 'fist'); m.grip(2498, 'R', 'relaxed')
-lap(m, 'R', 2520)
+m.hand('R', 2490, PLATE_H + V((0.12, -0.12, 0.06)), V((0.1, 1, -0.3)), V((0.3, 0, -1)), 1.0, 'low'); m.grip(2490, 'R', 'fist'); m.grip(2498, 'R', 'relaxed')
+rest_table(m, 'R', 2520, 0.30, 0.26)
 # ---- party hats (WOMAN-B and SECOND, from the time jump) and the officer cap (SECOND, from 2898)
 def head_local(rig, bone, world_pt, f):
     return bone_w(rig, bone, f).inverted() @ V(world_pt)
@@ -625,10 +629,11 @@ for lt in (H_KEY, H_FILL, H_CEIL, H_DUSK): consts(lt.data)
 # ---- the cake baked from the daughter's hands (1700-1769), then resting at PLATE_H (the B4 composition)
 def bake_plate_between(plate, a, f0, f1, landing):
     Mr = bone_w(a.rig, 'RightHand', f1); Ml = bone_w(a.rig, 'LeftHand', f1)
-    mid1 = (Mr.translation + Ml.translation) / 2; off = landing - mid1
+    mid1 = (Mr.translation + Ml.translation) / 2
+    fw1 = yawd(a.at(f1)[3]) @ V((1, 0, 0)); off_l = yawd(a.at(f1)[3]).inverted() @ (landing - mid1)   # offset in her facing frame
     for f in range(f0, f1 + 1):
         Mr = bone_w(a.rig, 'RightHand', f); Ml = bone_w(a.rig, 'LeftHand', f)
-        plate.location = (Mr.translation + Ml.translation) / 2 + off; plate.keyframe_insert('location', frame=f)
+        plate.location = (Mr.translation + Ml.translation) / 2 + yawd(a.at(f)[3]) @ off_l; plate.keyframe_insert('location', frame=f)
     plate.location = landing; plate.keyframe_insert('location', frame=f1 + 1)
     for f in (1, f0 - 1):
         plate.location = V((HX + 6, 3, -5)); plate.keyframe_insert('location', frame=f)
@@ -638,6 +643,13 @@ def bake_plate_between(plate, a, f0, f1, landing):
 # (performances were finalized above; the late hand keys added after finalize are already plain IK/finger keys on the rigs)
 if not STAGE_ONLY:
     bake_plate_between(PLATE_H2, wA, 1700, 1769, PLATE_H)
+    for f in range(1700, 1770):       # the fork rides on the plate rim during the carry
+        sc.frame_set(f); vl.update()
+        FORK.location = PLATE_H2.matrix_world.translation + (FORK_REST - PLATE_H); FORK.keyframe_insert('location', frame=f)
+    key_tf(FORK, 1699, loc=FORK_REST + V((0, 0, -20)))
+    for fc in iter_fcurves(FORK.animation_data.action):
+        for k in fc.keyframe_points:
+            if k.co.x <= 1699: k.interpolation = 'CONSTANT'
 else:
     PLATE_H2.location = PLATE_H
 # fork motion: on the rim 1770-2021, in her pinch 2022-2289, on the rim 2290-2349, in his fist 2350-2489, on the rim after
@@ -726,8 +738,8 @@ abm = mat_basic('AirbagFabric', '#F2F2EE', 0.75); AB.data.materials.append(abm);
 for p_ in AB.data.polygons: p_.use_smooth = True
 sb = AB.modifiers.new('Seam', 'WAVE'); sb.height = 0.006; sb.width = 0.05; sb.speed = 0.0
 AB.location = WHEEL_C + WHEEL_N * 0.05
-key_tf(AB, 2844, scale=(0.02, 0.02, 0.02)); key_tf(AB, 2852, scale=(1.05, 0.75, 0.95)); key_tf(AB, 2858, scale=(1.0, 0.8, 0.95))
-key_tf(AB, 2897, scale=(1.0, 0.8, 0.95)); key_tf(AB, 2898, scale=(0.75, 0.25, 0.65))
+key_tf(AB, 2844, scale=(0.02, 0.02, 0.02)); key_tf(AB, 2852, scale=(0.85, 0.55, 0.80)); key_tf(AB, 2858, scale=(0.80, 0.60, 0.78))
+key_tf(AB, 2897, scale=(0.80, 0.60, 0.78)); key_tf(AB, 2898, scale=(0.65, 0.22, 0.55))
 key_tf(AB, 2844, loc=WHEEL_C + WHEEL_N * 0.02); key_tf(AB, 2852, loc=WHEEL_C + WHEEL_N * 0.20)
 key_tf(AB, 2897, loc=WHEEL_C + WHEEL_N * 0.20); key_tf(AB, 2898, loc=WHEEL_C + WHEEL_N * 0.06 + V((0, 0, -0.06)))
 show_ranges(AB, [(2844, 3510)])
@@ -761,18 +773,20 @@ tb = lathe('TorchBody', [(0, 0), (0.016, 0), (0.016, 0.13), (0.022, 0.15), (0.02
 tl_ = lathe('TorchLens', [(0, 0.181), (0.02, 0.181), (0.0, 0.182)], emit_mat('TorchLens', '#FFF8E6', 30), C_P); tl_.parent = TORCH
 tsp = bpy.data.lights.new('TorchBeam', 'SPOT'); tsp.energy = 0; tsp.spot_size = math.radians(24); tsp.spot_blend = 0.4; tsp.color = srgb('#FFF6E0')
 tso = OBJ.new('TorchBeam', tsp); C_P.objects.link(tso); tso.parent = TORCH; tso.location = (0, 0, 0.19); tso.rotation_euler = (math.radians(180), 0, 0)
-for f, e in ((1, 0), (2959, 0), (2960, 220)): tsp.energy = e; tsp.keyframe_insert('energy', frame=f)
+for f, e in ((1, 0), (2959, 0), (2960, 650)): tsp.energy = e; tsp.keyframe_insert('energy', frame=f)
 consts(tsp)
 # torch in his right fist: aim keyed toward the seat; left hand on the door frame (flat, no grip)
 SEAT_P = V((CX + 1.17 + 0.76, -9.62, 0.47))
 sc.frame_set(2898); vl.update()
 s.handL('R', 2900, (0.32, -0.22, 1.05), (0.6, 0.1, -0.3), (0, 1, 0), 1.0, 'low'); s.grip(2900, 'R', 'fist')
 s.handL('R', 3010, (0.40, -0.18, 1.10), (0.9, 0.1, -0.3), (0, 1, 0), 1.0, 'low')
+s.handL('R', 3012, (0.40, -0.18, 1.10), (0.9, 0.1, -0.3), (0, 1, 0), 1.0, 'low')
+s.handL('L', 3012, (0.20, 0.22, 0.95), (0.2, 0.1, -1), (0, -1, 0), 0.0, 'low')
 s.hand('R', 3060, V((CX + 0.62, -9.78, 1.05)), (SEAT_P - V((CX + 0.62, -9.78, 1.05))).normalized(), V((0, 1, 0)), 1.0, 'low')
 s.hand('R', 3510, V((CX + 0.66, -9.80, 1.02)), (SEAT_P - V((CX + 0.66, -9.80, 1.02))).normalized(), V((0, 1, 0)), 1.0, 'low')
 s.hand('L', 3040, V((CX + 0.56, -9.30, 1.32)), V((0.0, 0.3, 1)), V((1, 0, 0)), 1.0, 'low'); s.grip(3040, 'L', 'flat')
 s.hand('L', 3510, V((CX + 0.56, -9.30, 1.32)), V((0.0, 0.3, 1)), V((1, 0, 0)), 1.0, 'low')
-RC2 = plane('ReceiptSeat', SEAT_P + V((0, 0, 0.004)), (0.055, 0.112), RC_MAT, C_C, rot=(0, 0, -14))
+RC2 = plane('ReceiptSeat', SEAT_P + V((0, 0, 0.004)), (0.078, 0.158), RC_MAT, C_C, rot=(0, 0, -14))
 show_ranges(RC2, [(2898, 3510)])
 # corner flutter: a bend on the receipt keyed with a small rotation wobble
 for f in range(3100, 3511, 20):

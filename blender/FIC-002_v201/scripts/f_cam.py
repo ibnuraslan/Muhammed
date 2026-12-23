@@ -26,20 +26,21 @@ ck(1, 80, (0.36, 0.18, 1.40), MENU_C + V((-0.08, 0.02, 0.02)), 32, 8)
 ck(1, 120, (0.62, 0.78, 1.25), HEAD(mA, 120) * 0.6 + MENU_C * 0.4, 28, 6)
 ck(1, 157, (0.42, 1.02, 1.30), HEAD(mA, 157), 34, 5.6)
 # ---- B2 (158-559): along the counter to the chef entering with the dishes; 3/4 on the set-down; push to his MCU at "die"
-ck(2, 160, (0.30, 0.98, 1.28), HEAD(mA, 160), 34, 5.6)
-ck(2, 200, (-0.30, 0.10, 1.30), V((-1.8, 1.1, 1.25)), 30, 5.6)
+ck(2, 163, (0.30, 0.98, 1.28), HEAD(mA, 160), 34, 5.6)
+ck(2, 185, (-0.30, 0.10, 1.30), V((-1.9, 1.1, 1.30)), 30, 5.6)
 ck(2, 260, (-0.35, 0.05, 1.28), oA.W(260, 0.2, 0, 1.25), 30, 5.6)
-ck(2, 330, (0.05, -0.30, 1.40), oA.W(330, 0.2, 0, 1.2), 28, 5.6)
+ck(2, 330, (0.50, -0.50, 1.48), oA.W(330, 0.2, 0, 1.2), 28, 5.6)
 ck(2, 400, (1.05, -0.55, 1.45), V((0.40, 0.72, 1.00)), 26, 5.6)
-ck(2, 450, (0.70, -0.10, 1.52), HEAD(oA, 450), 32, 5.6)
-ck(2, 520, (0.45, 0.12, 1.50), HEAD(oA, 520), 34, 5.6)
-ck(2, 559, (0.42, 0.16, 1.50), HEAD(oA, 559), 36, 5.6)
+ck(2, 450, (0.70, -0.10, 1.34), HEAD(oA, 450), 32, 5.6)
+ck(2, 520, (0.45, 0.12, 1.30), HEAD(oA, 520), 34, 5.6)
+ck(2, 559, (0.42, 0.16, 1.30), HEAD(oA, 559), 36, 5.6)
 # ---- B3 (560-983): MCU MAIN (smirk, palm), to the WOMAN + tray (cloche lift 755), insert on the soup, her tears, rack to MAIN
-ck(3, 563, (-0.30, 1.02, 1.28), HEAD(mA, 563), 36, 5.6)
+ck(3, 570, (-0.30, 1.02, 1.28), HEAD(mA, 570), 36, 5.6)
 ck(3, 640, (-0.30, 1.02, 1.22), HEAD(mA, 640, 0.0, -0.1), 28, 5.6)
 ck(3, 700, (-0.10, 0.95, 1.26), HEAD(mA, 700), 38, 5.6)
-ck(3, 745, (1.20, 1.00, 1.32), V((0.80, 0.40, 1.00)), 28, 5.6)
-ck(3, 790, (1.30, 1.02, 1.36), V((0.76, 0.42, 1.00)), 26, 6)
+ck(3, 722, (0.45, 0.58, 1.42), V((0.70, 0.10, 1.10)), 26, 5.6)
+ck(3, 748, (1.45, 0.82, 1.28), V((0.80, 0.30, 1.02)), 26, 5.6)
+ck(3, 790, (1.48, 0.80, 1.30), V((0.78, 0.40, 1.00)), 26, 6)
 ck(3, 830, (1.00, 0.80, 1.06), CL['W'] + V((0, 0, 0.06)), 34, 9)
 ck(3, 865, (1.05, 0.82, 1.12), CL['W'] + V((0, -0.1, 0.12)), 32, 8)
 ck(3, 900, (1.18, 0.88, 1.22), HEAD(wA, 900), 40, 5.6)
@@ -47,21 +48,21 @@ ck(3, 945, (1.12, 0.86, 1.22), HEAD(wA, 945), 44, 5.6)
 ck(3, 983, (1.10, 0.92, 1.24), HEAD(mA, 983), 38, 2.8)
 # ---- B4 (984-1163): the cloche lifts (side), then the dive to the top-down composition (cake, rose, sticker, the face-down receipt)
 TOPC = V((-0.05, 0.60, TOPZ))
-ck(4, 986, (0.95, 0.95, 1.22), CL['M'] + V((0, 0, 0.12)), 30, 6)
+ck(4, 992, (0.95, 0.95, 1.22), CL['M'] + V((0, 0, 0.12)), 30, 6)
 ck(4, 1028, (0.55, 0.85, 1.30), CL['M'] + V((0, 0, 0.05)), 30, 7)
 ck(4, 1075, (TOPC.x + 0.02, TOPC.y - 0.08, 1.46), TOPC, 32, 10)
 ck(4, 1110, (TOPC.x + 0.01, TOPC.y - 0.075, 1.42), TOPC, 32, 10)
 ck(4, 1163, (TOPC.x, TOPC.y - 0.07, 1.40), TOPC, 33, 10)
 # ---- B5 (1164-1231): snap-tilt up to a low MCU on the laugh (the slap at 1180 in the lower frame)
-ck(5, 1166, (0.28, 0.80, 1.00), HEAD(mA, 1166, 0.0, -0.18), 26, 5.6)
+ck(5, 1172, (0.28, 0.80, 1.00), HEAD(mA, 1172, 0.0, -0.18), 26, 5.6)
 ck(5, 1231, (0.25, 0.82, 1.02), HEAD(mA, 1231, 0.0, -0.15), 28, 5.6)
 # ---- B6 (1232-1322): CU his finger pushing the plate, tilt up to the grimace
-ck(6, 1234, (0.48, 0.52, 1.06), PLATE_M0 + V((0, 0.02, 0.04)), 32, 9)
+ck(6, 1240, (0.48, 0.52, 1.06), PLATE_M0 + V((0, 0.02, 0.04)), 32, 9)
 ck(6, 1280, (0.46, 0.60, 1.10), PLATE_M0 + V((0, 0.10, 0.04)), 32, 9)
 ck(6, 1322, (0.35, 0.85, 1.22), HEAD(mA, 1322), 36, 5.6)
 # ---- B7 (1323-1435): orbit-wipe round his head; the swap at 1367 (camera close behind his head, hair fills the frame)
 hc_r = HEAD(mA, 1340, 0.0, -0.02)
-for f, ang, r, z in ((1323, 75, 0.55, 1.24), (1335, 40, 0.48, 1.22), (1350, -20, 0.36, 1.20), (1362, -75, 0.24, 1.19), (1366, -88, 0.21, 1.19)):
+for f, ang, r, z in ((1330, 75, 0.55, 1.24), (1335, 40, 0.48, 1.22), (1350, -20, 0.36, 1.20), (1362, -75, 0.24, 1.19), (1366, -88, 0.21, 1.19)):
     ck(7, f, orbit(hc_r, r, ang, z), hc_r, 30, 5.6)
 hc_h = HEAD(mA, 1400, 0.0, -0.02)
 for f, ang, r, z in ((1367, -92, 0.21, 1.19), (1372, -105, 0.24, 1.19), (1390, -140, 0.40, 1.21), (1412, -170, 0.55, 1.24), (1435, -195, 0.68, 1.28)):
@@ -77,30 +78,30 @@ ck(8, 1610, (HX + 0.55, 0.55, 1.45), V((HX + 0.0, 2.53, 2.25)), 22, 5.6)
 ck(8, 1650, (HX + 0.70, 1.05, 1.40), HEAD(mA, 1650), 26, 5.6)
 ck(8, 1703, (HX + 0.55, 0.85, 1.32), HEAD(mA, 1703), 32, 5.6)
 # ---- B9 (1704-1860): follow her in with the cake, then the exact B4 top-down composition
-ck(9, 1706, (HX + 0.0, 0.95, 1.55), wA.W(1706, 0.3, 0, 1.2), 24, 5.6)
+ck(9, 1714, (HX + 0.0, 0.95, 1.55), wA.W(1706, 0.3, 0, 1.2), 24, 5.6)
 ck(9, 1745, (HX - 0.30, 0.85, 1.50), wA.W(1745, 0.35, 0, 1.0), 26, 5.6)
 ck(9, 1772, (HX - 0.10, 0.75, 1.40), PLATE_H + V((0, 0, 0.06)), 28, 8)
-ck(9, 1800, (TOPC.x + HX + 0.02, TOPC.y - 0.16, 1.32), TOPC + V((HX, 0, 0)), 24, 10)
-ck(9, 1860, (TOPC.x + HX, TOPC.y - 0.13, 1.25), TOPC + V((HX, 0, 0)), 25, 10)
+ck(9, 1800, (TOPC.x + HX + 0.02, TOPC.y - 0.08, 1.46), TOPC + V((HX, 0, 0)), 32, 10)
+ck(9, 1860, (TOPC.x + HX, TOPC.y - 0.07, 1.40), TOPC + V((HX, 0, 0)), 33, 10)
 # ---- B10 (1861-2018): from the sticker up to his face, push to an ECU of the panic
-ck(10, 1863, (HX + 0.30, 0.82, 1.05), PLATE_H + V((0.07, -0.09, 0.03)), 32, 6)
+ck(10, 1872, (HX + 0.30, 0.82, 1.05), PLATE_H + V((0.07, -0.09, 0.03)), 32, 6)
 ck(10, 1900, (HX + 0.32, 0.92, 1.22), HEAD(mA, 1900), 34, 4)
 ck(10, 1960, (HX + 0.22, 0.75, 1.22), HEAD(mA, 1960), 44, 4)
 ck(10, 2018, (HX + 0.16, 0.62, 1.22), HEAD(mA, 2018), 52, 4)
 # ---- B11 (2019-2153): MCU over the cake, the fork offered from the right, his palms up
-ck(11, 2021, (HX - 0.40, 0.98, 1.25), HEAD(mA, 2021, 0.0, -0.12), 26, 5.6)
+ck(11, 2030, (HX - 0.40, 0.98, 1.25), HEAD(mA, 2021, 0.0, -0.12), 26, 5.6)
 ck(11, 2100, (HX - 0.34, 0.92, 1.24), HEAD(mA, 2100, 0.0, -0.12), 28, 5.6)
 ck(11, 2153, (HX - 0.30, 0.90, 1.24), HEAD(mA, 2153, 0.0, -0.10), 30, 5.6)
 # ---- B12 (2154-2221): tight on the daughter laughing, whip to SECOND laughing
-ck(12, 2156, (HX + 0.05, 0.72, 1.45), HEAD(wA, 2156), 40, 5.6)
+ck(12, 2160, (HX + 0.05, 0.72, 1.45), HEAD(wA, 2156), 40, 5.6)
 ck(12, 2180, (HX + 0.02, 0.78, 1.47), HEAD(wA, 2180), 42, 5.6)
 ck(12, 2192, (HX + 0.02, 0.80, 1.50), HEAD(sA, 2192), 36, 5.6)
 ck(12, 2221, (HX + 0.0, 0.82, 1.52), HEAD(sA, 2221), 40, 5.6)
 # ---- B13 (2222-2334): CU the daughter, slow push; the fork laid down (2290) at the bottom of frame
-ck(13, 2224, (HX + 0.10, 0.60, 1.36), HEAD(wA, 2224, 0.0, -0.04), 34, 5.6)
+ck(13, 2230, (HX + 0.10, 0.60, 1.36), HEAD(wA, 2224, 0.0, -0.04), 34, 5.6)
 ck(13, 2334, (HX + 0.18, 0.56, 1.36), HEAD(wA, 2334, 0.0, -0.04), 40, 5.6)
 # ---- B14 (2335-2492): CU the pickup, tilt up to the bite
-ck(14, 2337, (HX + 0.42, 0.25, 1.08), PLATE_H + V((0.08, -0.06, 0.05)), 30, 8)
+ck(14, 2342, (HX + 0.42, 0.25, 1.08), PLATE_H + V((0.08, -0.06, 0.05)), 30, 8)
 ck(14, 2380, (HX + 0.40, 0.35, 1.10), PLATE_H + V((0.0, -0.08, 0.06)), 30, 8)
 ck(14, 2410, (HX + 0.36, 0.78, 1.22), HEAD(mA, 2410, 0.0, -0.03), 36, 5.6)
 ck(14, 2492, (HX + 0.30, 0.74, 1.22), HEAD(mA, 2492, 0.0, -0.03), 40, 5.6)
@@ -119,60 +120,59 @@ ck(16, 2673, CAMP + V((0.02, -0.05, 0.0)), HEAD(mA, 2673), 24, 5.6)
 ck(17, 2676, CAMP + V((0.02, -0.05, 0.0)), HEAD(mA, 2676), 24, 5.6)
 ck(17, 2700, CAMP + V((-0.05, -0.10, 0.04)), V((CX + 7.6, 7.45, 3.0)), 30, 5.6)
 ck(17, 2730, CAMP + V((-0.05, -0.10, 0.04)), V((CX + 7.6, 7.45, 3.0)), 32, 5.6)
-ck(17, 2765, CAMP + V((0.02, -0.02, 0.0)), HEAD(mA, 2765, 0.0, 0.0) + V((-0.4, 0.45, 0.0)), 20, 5.6)
-ck(17, 2815, CAMP + V((0.04, -0.02, 0.0)), HEAD(mA, 2815, 0.0, 0.0) + V((-0.4, 0.35, 0.0)), 20, 5.6)
+ck(17, 2765, CAMP + V((0.02, -0.02, 0.0)), HEAD(mA, 2765, 0.0, 0.0) + V((-0.6, 0.10, -0.08)), 18, 5.6)
+ck(17, 2815, CAMP + V((0.04, -0.02, 0.0)), HEAD(mA, 2815, 0.0, 0.0) + V((-0.6, 0.15, -0.08)), 18, 5.6)
 ck(17, 2836, CAMP + V((0.05, -0.02, 0.0)), HEAD(mA, 2836) + V((-0.4, 0.3, -0.12)), 22, 5.6)
 ck(17, 2842, CAMP + V((0.09, -0.02, 0.03)), HEAD(mA, 2842) + V((-0.2, 0.1, -0.12)), 24, 5.6)
 ck(17, 2860, CAMP + V((0.12, -0.02, 0.02)), AB.location * 1.0, 26, 5.6)
 ck(17, 2897, CAMP + V((0.16, -0.02, 0.02)), AB.location * 1.0, 26, 5.6)
 # ---- B18 (2898-3032): LATER: pull back out of the passenger window into the wreck; the officer walks up with his torch
-ck(18, 2898, (CX + 2.75, -9.45, 1.22), V((CX + 1.17, -9.65, 0.85)), 24, 5.6)
+ck(18, 2898, (CX + 3.45, -9.30, 1.30), V((CX + 1.40, -9.65, 0.90)), 24, 5.6)
 ck(18, 2935, (CX + 3.4, -8.9, 1.45), V((CX + 0.8, -9.8, 0.95)), 22, 5.6)
 ck(18, 2970, (CX + 4.6, -7.3, 1.8), V((CX + 0.2, -10.6, 1.0)), 22, 5.6)
 ck(18, 3032, (CX + 4.0, -7.9, 1.9), V((CX + 0.5, -9.9, 1.0)), 24, 5.6)
 # ---- B19 (3033-3234): the torch beam leads a descent onto the receipt (top-down macro, text upright)
-ck(19, 3034, (CX + 3.2, -8.6, 1.75), SEAT_P + V((0, 0, 0.1)), 26, 6)
-ck(19, 3080, (CX + 2.45, -9.40, 1.32), SEAT_P, 26, 8)
+ck(19, 3042, (CX + 3.2, -8.6, 1.75), SEAT_P + V((0, 0, 0.1)), 26, 6)
+ck(19, 3080, (SEAT_P.x + 0.30, SEAT_P.y - 0.30, SEAT_P.z + 0.62), SEAT_P, 28, 9)
 ck(19, 3130, (SEAT_P.x + 0.01, SEAT_P.y - 0.16, SEAT_P.z + 0.42), SEAT_P + V((0, 0.02, 0)), 28, 11)
-ck(19, 3234, (SEAT_P.x + 0.005, SEAT_P.y - 0.13, SEAT_P.z + 0.33), SEAT_P + V((0, 0.025, 0)), 30, 11)
+ck(19, 3234, (SEAT_P.x + 0.005, SEAT_P.y - 0.15, SEAT_P.z + 0.40), SEAT_P + V((0, 0.025, 0)), 30, 11)
 # ---- B20 + tail (3235-3510): tilt down the lines to the footer, push until the white margin fills the frame
-ck(20, 3236, (SEAT_P.x + 0.005, SEAT_P.y - 0.13, SEAT_P.z + 0.32), SEAT_P + V((0, 0.0, 0)), 30, 11)
-ck(20, 3300, (SEAT_P.x + 0.0, SEAT_P.y - 0.12, SEAT_P.z + 0.27), SEAT_P + V((0.002, -0.015, 0)), 32, 12)
-ck(20, 3400, (SEAT_P.x + 0.0, SEAT_P.y - 0.11, SEAT_P.z + 0.22), SEAT_P + V((0.004, -0.03, 0)), 34, 12)
-ck(20, 3510, (SEAT_P.x + 0.0, SEAT_P.y - 0.075, SEAT_P.z + 0.08), SEAT_P + V((0.008, -0.05, 0)), 36, 16)
+ck(20, 3240, (SEAT_P.x + 0.005, SEAT_P.y - 0.15, SEAT_P.z + 0.39), SEAT_P + V((0, 0.0, 0)), 30, 11)
+ck(20, 3300, (SEAT_P.x + 0.0, SEAT_P.y - 0.14, SEAT_P.z + 0.33), SEAT_P + V((0.003, -0.022, 0)), 32, 12)
+ck(20, 3400, (SEAT_P.x + 0.0, SEAT_P.y - 0.13, SEAT_P.z + 0.26), SEAT_P + V((0.008, -0.045, 0)), 34, 12)
+ck(20, 3510, (SEAT_P.x + 0.012, SEAT_P.y - 0.10, SEAT_P.z + 0.10), SEAT_P + V((0.016, -0.072, 0)), 36, 16)
 
 def key_camera():
+    """ONE continuous path over all beats' keys (PCHIP); keys <= 4 frames apart start a new segment (intentional hard reframe)."""
     prev = None; cuts = set()
-    for s_, (a, b) in B.items():
-        ks = sorted(CK[s_], key=lambda k: k[0])
-        if not ks: continue
-        segs = [[ks[0]]]
-        for k in ks[1:]:
-            if k[0] - segs[-1][-1][0] <= 4: segs.append([k])
-            else: segs[-1].append(k)
-        for si, seg in enumerate(segs):
-            f0 = a if si == 0 else seg[0][0]
-            f1 = (segs[si + 1][0][0] - 1) if si + 1 < len(segs) else b
-            if si + 1 < len(segs): cuts.add(f1)
-            fr = [k[0] for k in seg]
-            if len(fr) == 1: fr, seg = [fr[0], fr[0] + 1], [seg[0], seg[0]]
-            ch = [pchip(fr, [k[1][i] for k in seg]) for i in range(3)]
-            ct = [pchip(fr, [k[2][i] for k in seg]) for i in range(3)]
-            cl = pchip(fr, [k[3] for k in seg]); cf = pchip(fr, [k[4] for k in seg])
-            for f in range(f0, f1 + 1):
-                loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
-                e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
-                if prev is not None: e.make_compatible(prev)
-                prev = e
-                cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
-                camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(2.8, cf(f))
-                cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
-                camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
-        cuts.add(b)
+    ks = sorted([k for s_ in CK for k in CK[s_]], key=lambda k: k[0])
+    segs = [[ks[0]]]
+    for k in ks[1:]:
+        if k[0] - segs[-1][-1][0] <= 4: segs.append([k])
+        else: segs[-1].append(k)
+    for si, seg in enumerate(segs):
+        f0 = 1 if si == 0 else seg[0][0]
+        f1 = (segs[si + 1][0][0] - 1) if si + 1 < len(segs) else FEND
+        if si + 1 < len(segs): cuts.add(f1)
+        fr = [k[0] for k in seg]
+        if len(fr) == 1: fr, seg = [fr[0], fr[0] + 1], [seg[0], seg[0]]
+        ch = [pchip(fr, [k[1][i] for k in seg]) for i in range(3)]
+        ct = [pchip(fr, [k[2][i] for k in seg]) for i in range(3)]
+        cl = pchip(fr, [k[3] for k in seg]); cf = pchip(fr, [k[4] for k in seg])
+        for f in range(f0, f1 + 1):
+            loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
+            e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+            if prev is not None: e.make_compatible(prev)
+            prev = e
+            cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
+            camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(2.8, cf(f))
+            cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+            camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
     for idb in (cam, camd):
         for fc in iter_fcurves(idb.animation_data.action):
             for k in fc.keyframe_points:
                 k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
+    print('CAMERA hard reframes at', sorted(cuts))
     return cuts
 CUTS = key_camera()
 sc['cuts'] = sorted(CUTS)

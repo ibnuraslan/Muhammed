@@ -4,6 +4,22 @@ def _has_hide(o_):
     ad = o_.animation_data
     return ad is not None and ad.action is not None and any(fc.data_path == 'hide_render' for fc in iter_fcurves(ad.action))
 _SETR = {'SET_R': (1, 1366), 'SET_H': (1367, 2582), 'SET_C': (2583, 3510)}
+# merge each set's static meshes into one object (fewer objects with keyed visibility = much faster per-frame sync)
+def merge_static(cname):
+    c = bpy.data.collections[cname]
+    obs = [o_ for o_ in sc.objects if c in o_.users_collection and o_.type == 'MESH' and o_.parent is None and not o_.children
+           and o_.animation_data is None and not o_.constraints and o_.pass_index == 0 and not o_.hide_render
+           and not o_.name.startswith(('C_Sky',))]
+    if len(obs) < 2: return
+    bpy.ops.object.select_all(action='DESELECT')
+    for o_ in obs: o_.select_set(True)
+    vl.objects.active = obs[0]
+    bpy.ops.object.convert(target='MESH')          # applies modifiers, makes data single-user
+    bpy.ops.object.join()
+    j = vl.objects.active; j.name = cname + '_MERGED'
+    print('MERGED', cname, len(obs), 'objects ->', len(j.data.polygons), 'faces')
+if not os.environ.get('FM_NOMERGE'):
+    for cn in _SETR: merge_static(cn)
 def _set_of(o_):
     for c_ in o_.users_collection:
         if c_.name in _SETR: return c_.name

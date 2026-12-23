@@ -7,7 +7,7 @@ os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 r.resolution_x = W; r.resolution_y = int(round(W * 16 / 9)); r.resolution_percentage = 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True
-r.use_motion_blur = False; r.threads_mode = 'FIXED'; r.threads = 4; r.use_persistent_data = True
+r.use_motion_blur = False; r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('TS_THREADS', '4')); r.use_persistent_data = True
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 88
 for f in frames:
     sc.frame_set(f); r.filepath = os.path.join(out, 'f%04d.jpg' % f); bpy.ops.render.render(write_still=True)
