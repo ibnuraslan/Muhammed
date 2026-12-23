@@ -130,3 +130,9 @@
 - 667/724 frames rendered; watched frames 1-1333 (0-22.2 s): clean. Loops covered one after the other, swollen pinhole with the
   post tip, whip under the lobe, final peel: stud outlined and pulled out while the back stays, whole back outlined in its pocket.
 - Measured ~36 s/frame; 57 frames left => ETA ~11:00 UTC. Then: last page, NEG/style/clip checks, full_v1.mp4 + 2K + package.
+
+## 11:20 UTC: status 16 (full preview done and watched)
+- All 724 frames rendered (avg ~35 s/frame) and watched start to finish; no open picture faults.
+- Pushed: review/full_v1.mp4 (VO + captions), the 2K upscale (59 MB), the package (md5 77be6361), NEG_TEST.md, README.md.
+- Gates: style_check FAIL 3/5 (contrast 0.155, teal frames 4 %); NL-K luma 129, sd 39, S 0.52 out of target. clip_scan n/a (0 bodies).
+  Package stays ON HOLD. Next: test a stronger-contrast, darker grade on stills; if it passes, full re-render (~7 h) as full_v2.
