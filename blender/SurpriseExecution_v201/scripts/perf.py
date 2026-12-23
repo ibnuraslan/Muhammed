@@ -264,10 +264,8 @@ for k, f in enumerate(range(1296, 1336, 8)):
     handL(MAIN, 'R', f, (0.33, -0.2, 1.28 + (0.03 if k % 2 else 0.0)), (0.9, 0, -0.2), (0, 0, -1), 1.0, 'low')
 grip(MAIN, 1294, 'R', 'point'); grip(MAIN, 1336, 'R', 'relaxed'); side_hands(1345, ('R',))
 # 2v shrug with open palms (1556-1600)
-for f in (1558, 1596):
-    for s_, sg in (('R', -1), ('L', 1)):
-        handL(MAIN, s_, f, (0.30, sg * 0.34, 1.02 + (0.03 if f == 1596 else 0)), (0.8, sg * 0.3, 0.1), (0, 0, 1), 1.0, 'low'); grip(MAIN, f, s_, 'flat')
-side_hands(1606, ('L',))
+# (the two-hand shrug read as an arm across his body with a clawed hand at the lens: dropped; a smug head tilt carries the beat)
+side_hands(1550)
 # 2w points at THU (1612-1660)
 point_at(1614, 'THU', 0.34); point_at(1630, 'THU', 0.46); point_at(1658, 'THU', 0.45); side_hands(1672, ('R',))
 # 2y both index fingers up like a conductor (1725-1764), hands 40+ cm apart

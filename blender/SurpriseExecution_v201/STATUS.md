@@ -96,3 +96,8 @@
   natural tanned skin, modelled by the key; the "surprise" caricature peak lands; no new faults.
 - README drafted. ~1060 frames left × ~10.5 s → **ETA ≈ 22:05 UTC**; then splice check, captions + SFX mix, full watch of the
   assembled preview, final checks on the packed file, 2K upscale, push.
+
+## 19:55 UTC (T+7:25)
+- Watched 891–1646 on build p10: clean except the 2v "shrug" (1551–1603), which read as his near arm crossing his body with a
+  clawed hand at the lens → re-staged as a face beat (smug head tilt, hands at his sides); range re-rendering on build p11.
+- Pass at film frame ~1693 of 3270 (≈ 10–12 s/frame). **ETA ≈ 22:30 UTC** for the last frame, then the full watch + delivery steps.
