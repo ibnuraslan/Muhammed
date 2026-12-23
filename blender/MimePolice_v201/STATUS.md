@@ -131,3 +131,8 @@
   stands on two stacked plastic crates), and WOMAN's card flipping upside down / forearm through it when raised (one fist
   orientation throughout, card always above the hand; hand crops checked at 1080x1920).
 - Re-rendering every affected frame: 572 frames (S3-S7 corner shots, S12), ETA ≈ 22:20 UTC. YOUNG still WIP (229 frames).
+
+## 21:00 UTC (T+8:35)
+- Re-render of the S3-S7 corner shots and S12 in progress: 823 / 1350 frames on disk, ETA ≈ 22:15 UTC. Watched as they land
+  (S3 mime witness, S4a second bribe, S5d cap rain look-up, S6 mayor idea, S6c invisible box): clean.
+- YOUNG: still `wip/` only (20:56). Measured preview speed holds at ~13 s/frame (2x2 workers).
