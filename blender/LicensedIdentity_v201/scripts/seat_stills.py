@@ -15,7 +15,7 @@ for cname in vis.SETS:
             if o.animation_data: o.animation_data_clear()
             o.hide_render = o.hide_viewport = cname != SETN
 r.resolution_x, r.resolution_y = 540, 960; sc.cycles.samples = 8; r.use_motion_blur = False; r.use_compositing = False
-sc.cycles.use_denoising = True; r.image_settings.file_format = 'JPEG'
+sc.cycles.use_denoising = True; r.image_settings.file_format = 'JPEG'; r.use_simplify = True; sc.cycles.texture_limit_render = '1024'
 cam = bpy.data.objects.new('SeatCam', bpy.data.cameras.new('SeatCam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 30
 for job in JOBS:
     rig_n, root_n, f = job.split(':'); f = int(f); sc.frame_set(f)

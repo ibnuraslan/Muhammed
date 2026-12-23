@@ -771,7 +771,9 @@ for g, sideoff, side in ((GD1, -1, 'L'), (GD2, 1, 'L')):
 DBL.stance(5341, OO.x + PADX - 0.3, OO.y - 2.2, 0.0, 160); DBL.legs(5341, 'stand'); arms_down(DBL, 5341)
 # S20: the DOUBLE watches him leave, sits in the visitor chair, EMP (standing) slides a new tablet, he signs (fingertip)
 DBL.stance(5635, OO.x - 4.8, OO.y - 0.30, 0.0, 180); DBL.legs(5635, 'stand'); arms_down(DBL, 5635)
-DBL.stance(5726, OO.x + 0.0, OO.y - 0.92, 0.0, 90); DBL.legs(5726, 'stand'); DBL.legs(5760, 'sit')
+# he stands IN FRONT of the chair, then steps back and sits (standing at the seat position put his shins inside the chair)
+DBL.stance(5726, OO.x + 0.0, OO.y - 0.56, 0.0, 90); DBL.legs(5726, 'stand'); DBL.legs(5736, 'stand')
+DBL.walk(5734, 5758, (OO.x + 0.0, OO.y - 0.56), (OO.x + 0.0, OO.y - 0.92)); DBL.legs(5760, 'sit')
 for f in (5770, 5830):
     for s, sg in (('R', -1), ('L', 1)):
         DBL.handL(s, f, (0.50, sg * 0.22, DZ + 0.015), (1, -sg * 0.15, -0.1), (0, 0, -1), 1.0, 'out'); DBL.grip(f, s, 'relaxed')
@@ -816,10 +818,29 @@ SEATS = [(LEAD, 100, [OB['Stool']], {1}, True), (EMP, 6060, [OB['Stool']], {5956
 cafe = [o for o in C_ST.objects if o.name.startswith('Cafe_chair')]
 cafe.sort(key=lambda o: o.matrix_world.translation.y)
 if len(cafe) >= 2: SEATS += [(LEAD, 1100, [cafe[0]], {1025}, True), (EMP, 1100, [cafe[1]], {1025}, True)]
-SEAT_REPORT = []
+SEAT_REPORT = []; SEAT_POSE = []        # (seat root, first frame of the shot, loc, rot, scale): each shot keeps its own fit
+GASLIFT = ('VisitorChair', 'EmpChair')
 for act, f, objs, sfs, turn in SEATS:
-    try: SEAT_REPORT.append(seatfit.fit(act, f, objs, sfs, turn=turn)); act.finalize()
-    except Exception as e: SEAT_REPORT.append(f'SEATFIT FAIL {act.name} f{f} {e}')
+    try:
+        for o in objs:
+            if o.animation_data: o.animation_data_clear()
+        SEAT_REPORT.append(seatfit.fit(act, f, objs, sfs, turn=turn)); act.finalize()
+        if objs[0].name in GASLIFT: SEAT_REPORT.append(seatfit.lower_gaslift(act, f, objs, sfs, turn)); act.finalize()
+        SEAT_REPORT.append(seatfit.feet_fit(act, f, objs, sfs)); act.finalize()
+        ks = sorted(seatfit.seated_keys(act, sfs)); smp = sorted({f, min(ks) + 4, max(ks) - 2} if ks else {f})
+        SEAT_REPORT.append(seatfit.clear(act, f, objs, smp))
+        SEAT_POSE.append((objs[0], min(sfs), objs[0].location.copy(), objs[0].rotation_euler.copy(), objs[0].scale.copy()))
+    except Exception as e:
+        import traceback; traceback.print_exc(); SEAT_REPORT.append(f'SEATFIT FAIL {act.name} f{f} {e}')
+for o, f0, loc, rot, scl in SEAT_POSE:
+    if o.animation_data: o.animation_data_clear()
+for o, f0, loc, rot, scl in SEAT_POSE:
+    o.location, o.rotation_euler, o.scale = loc, rot, scl
+    for dp in ('location', 'rotation_euler', 'scale'): o.keyframe_insert(dp, frame=f0)
+for o in {p_[0] for p_ in SEAT_POSE}:
+    for fc in iter_fcurves(o.animation_data.action):
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+    SEAT_REPORT.append(f'SEATKEYS {o.name} ' + ' '.join(str(p_[1]) for p_ in SEAT_POSE if p_[0] is o))
 for l_ in SEAT_REPORT: print(l_)
 for fn in DEFER: fn()
 for fn in DEFER_LATE: fn()

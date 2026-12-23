@@ -3,6 +3,8 @@
 C_EX = coll('EXTRAS')
 XR = OB.new('ExtraSrc_ROOT', None); C_CH.objects.link(XR); off = SUPSRC.location.copy(); SUPSRC.parent = XR; SUPSRC.location = off
 for o in SUPMP.values(): o.hide_render = False; o.hide_viewport = False
+# the source support rig must be in the view layer, or the depsgraph never evaluates its pose and every snapshot is the rest pose
+if C_SUPSRC.name not in [c.name for c in sc.collection.children_recursive]: C_CH.children.link(C_SUPSRC)
 XA = mk_actor('xsrc', XR, SUPSRC, OB['Sup_Body'])
 del ACT['xsrc']
 POSES = {}
@@ -33,6 +35,8 @@ for nm, f in PF.items():
     PELV[nm] = (SUPSRC.matrix_world @ SUPSRC.pose.bones['mixamorig:Hips'].head) - V((XR.location.x, XR.location.y, 0))
     POSES[nm] = cast.bake_pose(SUPSRC, [o for o in SUPMP.values() if o.type == 'MESH'], 'Extra_' + nm, A.lib(), decimate=0.22)
 for o in SUPMP.values(): o.hide_render = True; o.hide_viewport = True
+print('EXTRA_POSES', {k: tuple(round(x, 2) for x in v.dimensions) for k, v in POSES.items()}, 'PELV', {k: round(v.z, 2) for k, v in PELV.items()})
+assert len({tuple(round(x, 2) for x in v.dimensions) for v in POSES.values()}) > 3, 'extras snapshots are all the same (rig not evaluated)'
 rx = random.Random(9)
 def extra(pose, loc, yaw, look_i, scale=1.0, sway=True):
     o = A.place(POSES[pose], C_EX, loc, (0, 0, yaw), scale, name=f'X_{pose}')
@@ -93,7 +97,7 @@ for x_ in [o for o in C_EX.objects if o.name.startswith('X_seated')]:
     for fc_owner in (x_,):
         if x_.animation_data: x_.animation_data_clear()
     x_.location.z += dz
-    print('SEATFIT extra', x_.name, 'chair', ch.name, 'dz %+.3f' % dz)
+    vl.update(); print('SEATFIT extra', x_.name, 'chair', ch.name, 'dz %+.3f' % dz, seatfit.clear_static([x_], ch, fwd, 400))
 # booth technicians behind the monitor cart; bank teller + queue; the kid at the arcade cabinet
 extra('talk', LOC(BO, -1.25, 3.45, 0), -70, 1); extra('idle', LOC(BO, -0.15, 3.7, 0), -100, 4)
 extra('idle', LOC(KO, 0.9, 3.65, 0), -90, 6); extra('phone', LOC(KO, -2.6, 0.2, 0), 90, 8); extra('idle', LOC(KO, -1.4, 0.0, 0), 80, 9)

@@ -80,10 +80,112 @@ def fit(act, f, seat_objs, stance_frames, buttock=0.10, back_off=0.03, turn=True
         bpy.context.view_layer.update(); seat, cen, bdir = measure(root, seat_objs)
     low = lowest_body(act.rig, f, Vector((pv.x, pv.y, seat)), 0.20)          # measured skin/cloth under the pelvis, not a fixed bone offset
     dz = (seat + 0.006 - low) if low is not None else (seat + buttock) - pv.z
-    # shift the actor's root z at its stance keys for this seated shot
-    newST = []
-    for (sf, x, y, z, yaw) in act.ST:
-        if sf in stance_frames: z += dz
-        newST.append((sf, x, y, z, yaw))
-    act.ST = newST
+    # raise/lower the HIPS at the seated leg keys of this shot (not the root: standing frames and the sit-down stay on the floor)
+    for k in seated_keys(act, stance_frames):
+        act.LG[k]['_d'] = act.LG[k]['_d'] - dz
     return f'SEATFIT {act.name} f{f} seat {seat:.3f} pelvis {pv.z:.3f} dz {dz:+.3f} turned {turn and bdir.length > 0} moved {d.length:.3f} knee {kd:.2f} front {front:.2f} kshift {knee_shift:.3f}'
+
+def seated_keys(act, stance_frames):
+    f_lo = min(stance_frames); nxt = [x[0] for x in act.ST if x[0] > f_lo]; f_hi = min(nxt) if nxt else 10 ** 6
+    return [k for k in act.LG if f_lo <= k < f_hi and act.LG[k].get('_k') in ('sit', 'stool')]
+def _floor_under(p, skip):
+    sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); o = Vector((p.x, p.y, p.z + 0.6))
+    for _ in range(12):
+        hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, o, Vector((0, 0, -1)), distance=3.0)
+        if not hit: return None
+        if ob.name not in skip and nrm.z > 0.7 and loc.z < p.z + 0.25: return loc.z
+        o = loc - Vector((0, 0, 0.002))
+    return None
+def _feet_low(rig, f):
+    bpy.context.scene.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); low = {}
+    fb = {s: rig.matrix_world @ rig.pose.bones[P + s + 'Foot'].head for s in ('Left', 'Right')}
+    for c in rig.children_recursive:
+        if c.type != 'MESH' or c.hide_render: continue
+        e = c.evaluated_get(dg); me = e.to_mesh(); mw = e.matrix_world
+        for v in me.vertices:
+            q = mw @ v.co
+            for s_, a in fb.items():
+                if (q.xy - a.xy).length < 0.16 and q.z < a.z + 0.02 and (s_ not in low or q.z < low[s_].z): low[s_] = q.copy()
+        e.to_mesh_clear()
+    return low
+def feet_fit(act, f, seat_objs, stance_frames):
+    """feet on the floor: re-angle the thighs (shin kept vertical) so the lowest sole vertex meets the floor under it.
+    Call after fit() + finalize(); then finalize() again."""
+    skip = {c.name for c in act.rig.children_recursive} | {o.name for o in seat_objs} | {c.name for o in seat_objs for c in o.children_recursive}
+    low = _feet_low(act.rig, f); out = []
+    keys = seated_keys(act, stance_frames)
+    if not keys or not low: return f'FEETFIT {act.name} f{f} skipped'
+    for s_, side in (('Left', 0), ('Right', 1)):
+        if s_ not in low: continue
+        fl = _floor_under(low[s_], skip)
+        if fl is None: out.append(f'{s_[0]} nofloor'); continue
+        h = low[s_].z - fl                       # >0 floating, <0 into the floor
+        for k in keys:
+            ul = act.LG[k][s_ + 'UpLeg'][0]; lg = act.LG[k][s_ + 'Leg'][0]
+            c = max(-0.35, min(0.95, math.cos(math.radians(ul)) + h / 0.45)); ul2 = math.degrees(math.acos(c))
+            act.LG[k][s_ + 'UpLeg'] = (ul2, 0, 0); act.LG[k][s_ + 'Leg'] = (lg - (ul2 - ul), 0, 0)
+        out.append(f'{s_[0]} floor {fl:.3f} sole {low[s_].z:.3f} h {h:+.3f}')
+    return f'FEETFIT {act.name} f{f} ' + ' '.join(out)
+def _cross(rig, f, seat_objs, meshes=None):
+    bpy.context.scene.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); vs, fs = [], []
+    for ob in seat_objs:
+        for m in [ob] * (ob.type == 'MESH') + [c for c in ob.children_recursive if c.type == 'MESH']:
+            e = m.evaluated_get(dg); me = e.to_mesh(); off = len(vs)
+            vs += [e.matrix_world @ v.co for v in me.vertices]; fs += [tuple(i + off for i in p.vertices) for p in me.polygons]; e.to_mesh_clear()
+    if not fs: return 0
+    t = BVHTree.FromPolygons(vs, fs); n = 0
+    lo = Vector([min(v[i] for v in vs) for i in range(3)]) - Vector((0.03,) * 3); hi = Vector([max(v[i] for v in vs) for i in range(3)]) + Vector((0.03,) * 3)
+    for c in (meshes if meshes is not None else rig.children_recursive):
+        if c.type != 'MESH' or c.hide_render: continue
+        e = c.evaluated_get(dg); me = e.to_mesh(); pw = [e.matrix_world @ v.co for v in me.vertices]
+        inb = [all(lo[k] <= q[k] <= hi[k] for k in range(3)) for q in pw]
+        for a, b in (tuple(x.vertices) for x in me.edges):
+            if not (inb[a] or inb[b]): continue
+            d = pw[b] - pw[a]; L = d.length
+            if L > 1e-6 and t.ray_cast(pw[a], d / L, L)[0] is not None: n += 1
+        e.to_mesh_clear()
+    return n
+def clear(act, f, seat_objs, frames, step=0.02, max_shift=0.24):
+    """slide the seat straight back (away from the sitter's facing) until no body edge crosses it on the sample frames."""
+    fwd = act.WD(f, (1, 0, 0)); fwd.z = 0; fwd.normalize(); moved = 0.0
+    n0 = n = sum(_cross(act.rig, g, seat_objs) for g in frames)
+    while n > 0 and moved < max_shift:
+        for o in seat_objs:
+            if o.parent in seat_objs: continue
+            o.location -= fwd * step
+        moved += step; bpy.context.view_layer.update(); n = sum(_cross(act.rig, g, seat_objs) for g in frames)
+    return f'SEATCLEAR {act.name} f{f} crossings {n0} -> {n} seat back {moved:.2f}'
+
+def clear_static(meshes, seat, fwd, f, step=0.02, max_shift=0.24):
+    """static sitter (baked extra): move the chair along the sitter's facing (back first, i.e. -fwd) until 0 crossings."""
+    n0 = n = _cross(None, f, [seat], meshes); best = (n, 0.0); moved = 0.0
+    for sgn in (-1, 1):
+        moved = 0.0
+        while n > 0 and moved < max_shift:
+            seat.location += fwd * (step * sgn); moved += step; bpy.context.view_layer.update(); n = _cross(None, f, [seat], meshes)
+        if n == 0: return f'SEATCLEAR static {seat.name} {n0} -> 0 shift {sgn * moved:+.2f}'
+        seat.location -= fwd * (sgn * moved); bpy.context.view_layer.update(); n = n0
+    return f'SEATCLEAR static {seat.name} {n0} -> FAIL'
+
+def feet_h(act, f, seat_objs):
+    """mean height of the soles above the floor under them (None if no floor found)."""
+    skip = {c.name for c in act.rig.children_recursive} | {o.name for o in seat_objs} | {c.name for o in seat_objs for c in o.children_recursive}
+    low = _feet_low(act.rig, f); hs = []
+    for q in low.values():
+        fl = _floor_under(q, skip)
+        if fl is not None: hs.append(q.z - fl)
+    return sum(hs) / len(hs) if hs else None
+def lower_gaslift(act, f, seat_objs, stance_frames, turn):
+    """gas-lift office chair: lower the seat (z-scale about the floor) by the sitter's foot float so the feet reach the floor
+    with level thighs; then re-fit the contact. Returns a report line."""
+    h = feet_h(act, f, seat_objs)
+    if h is None or h < 0.01: return f'GASLIFT {act.name} f{f} none (h {h})'
+    seat, cen, bdir = measure(seat_objs[0], seat_objs)
+    fl = min(v.z for o in seat_objs for v in _mesh_world(o)[0])
+    k = max(0.75, (seat - fl - h) / (seat - fl))
+    for o in seat_objs:
+        if o.parent in seat_objs: continue
+        o.scale.z *= k; o.location.z = fl + (o.location.z - fl) * k
+    bpy.context.view_layer.update()
+    r = fit(act, f, seat_objs, stance_frames, turn=False)
+    return f'GASLIFT {act.name} f{f} feet float {h:.3f} seat x{k:.3f} | ' + r
