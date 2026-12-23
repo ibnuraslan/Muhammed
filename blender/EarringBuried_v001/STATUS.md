@@ -125,3 +125,8 @@
 - 566/724 frames rendered; watched frames 1-1131 (0-18.8 s): clean. S9 rear macro: the lobe swells and reddens, earlobe rim glow
   on "earlobe swells", loops outlined on "gold loops" while the skin starts closing over them.
 - Measured 47 s/frame over the last hour (S9 swollen rear macro is the heaviest shot); 158 frames left => ETA ~11:25 UTC.
+
+## 10:21 UTC: status 15
+- 667/724 frames rendered; watched frames 1-1333 (0-22.2 s): clean. Loops covered one after the other, swollen pinhole with the
+  post tip, whip under the lobe, final peel: stud outlined and pulled out while the back stays, whole back outlined in its pocket.
+- Measured ~36 s/frame; 57 frames left => ETA ~11:00 UTC. Then: last page, NEG/style/clip checks, full_v1.mp4 + 2K + package.
