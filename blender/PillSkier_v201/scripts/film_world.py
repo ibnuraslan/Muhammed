@@ -116,7 +116,7 @@ for k, (off, dist, yy, fg) in enumerate(SQ_DEF):
             c.keyframe_insert('["ghost"]', frame=fg - 12); c.keyframe_insert('["dissolve"]', frame=fg)
             c['ghost'] = 1.0; c.keyframe_insert('["ghost"]', frame=fg)
             c['dissolve'] = 2.4; c.keyframe_insert('["dissolve"]', frame=fg + 22)
-    window(Mq, 1040, 1490)
+    window(Mq, 1043, 1490)
     SQUAD.append(Mq)
 
 # ---------- enemy (b14): 3 dark figures among the trees behind, rifles raised, muzzle flashes
