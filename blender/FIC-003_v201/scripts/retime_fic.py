@@ -39,16 +39,23 @@ for idb in RESAMPLE:
         for i, v in enumerate(vals):
             kp = fc.keyframe_points[i]; kp.co = (i + 1, v); kp.interpolation = 'LINEAR'
         fc.update()
+NC = lambda c: math.ceil(TM.warp(c) - 1e-6)      # first new frame of the shot starting at plan frame c (camera rule above)
+def wclamp(k):
+    own = max([c for c in cuts if c <= k + 1e-6] or [cuts[0]]); nxt = [c for c in cuts if c > k + 1e-6]
+    lo = NC(own) if own > 1 else -1e9; hi = (NC(nxt[0]) - 1) if nxt else 1e9
+    return min(max(TM.warp(k), lo), hi)
 n = 0
 for act in bpy.data.actions:
     if act.name in done: continue
     for fc in iter_fcurves(act):
         for kp in fc.keyframe_points:
-            kp.co.x = TM.warp(kp.co.x); kp.handle_left.x = TM.warp(kp.handle_left.x); kp.handle_right.x = TM.warp(kp.handle_right.x); n += 1
+            x0 = kp.co.x; x1 = wclamp(x0)
+            kp.handle_left.x = x1 + (kp.handle_left.x - x0) * 0.5; kp.handle_right.x = x1 + (kp.handle_right.x - x0) * 0.5
+            kp.co.x = x1; n += 1
         fc.update()
 # motion blur must never sample across a hard cut: for every new cut frame N, any channel whose keys straddle N within
 # 1.5 frames holds its old value until N-0.45 and its new value from there (shutter 0.35 -> frame N samples N-0.175..N+0.175)
-NEWCUTS = sorted({round(TM.warp(c)) for c in cuts if c > 1})
+NEWCUTS = sorted({NC(c) for c in cuts if c > 1})
 held = 0
 for act in bpy.data.actions:
     for fc in iter_fcurves(act):
@@ -67,7 +74,7 @@ for act in bpy.data.actions:
         fc.update()
 print('cut holds', held)
 sc.frame_start, sc.frame_end = 1, TM.END
-sc['SHOT_STARTS_VO'] = [round(TM.warp(c)) for c in cuts]
+sc['SHOT_STARTS_VO'] = [NC(c) for c in cuts]
 se = sc.sequence_editor or sc.sequence_editor_create()
 for s in list(se.strips): se.strips.remove(s)
 se.strips.new_sound('VO', VO, 1, 1)
