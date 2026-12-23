@@ -1,0 +1,60 @@
+"""FIC-004 SFX mix: one synced clip per VISIBLE action (no decorative sounds), under the VO when it exists.
+python3 mix_sfx.py SFX_DIR VO.mp3|none OUT.wav [joins.json]      (cue frames are film frames at 60 fps; CC0 clips, see CREDITS.md)"""
+import sys, subprocess, json, numpy as np
+SR = 48000; DUR = 61.95
+SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+def dec(p, start=0.0, dur=None):
+    cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
+    return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
+def norm(x):
+    pk = np.abs(x).max(); return x / pk if pk > 0 else x
+N = int(DUR * SR) + SR
+mix = np.zeros((N, 2))
+if VO != 'none':
+    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
+def fade(x, fi=0.004, fo=0.06):
+    n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
+    if i: a[:i] = np.linspace(0, 1, i)
+    if o: a[n - o:] = np.linspace(1, 0, o)
+    return x * a[:, None]
+CLIP = {}
+def clip(name, start=0.0, dur=None):
+    k = (name, start, dur)
+    if k not in CLIP: CLIP[k] = fade(norm(dec(f'{SFX}/{name}.mp3', start, dur)))
+    return CLIP[k]
+def cue(frame, name, db, start=0.0, dur=None):
+    x = clip(name, start, dur) * 10 ** (db / 20); i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
+C = []
+JOINS = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else []
+C += [(j - 3, 'whoosh' if k % 2 else 'whoosh2', -24) for k, j in enumerate(JOINS[:-1])]          # camera whips (visible moves)
+# S1-S4 clinic: ad text animates, cards flip, servo arm, meter drain, unit pulse, delete tap/error, cable zip, label beep
+C += [(60, 'ui_pop', -20), (195, 'switch', -20), (250, 'card', -18), (290, 'card', -18), (335, 'card', -17), (345, 'servo', -16, 0.0, 0.7), (360, 'servo', -18, 0.0, 0.7)]
+C += [(f, 'ui_tick', -24) for f in (405, 420, 435, 450, 465)] + [(440, 'whoomp', -20), (556, 'switch', -16), (575, 'error', -14), (650, 'passby2', -18), (700, 'confirm', -16)]
+C += [(489, 'hum', -32, 2.0, 2.6)]
+# S5-S6 lobby: ticket pulled, steps, counter roll ticks, sign, paper press, signature, confirm chime, panel pop
+C += [(796, 'card', -17), (830, 'step', -24), (880, 'ui_tick', -22), (888, 'ui_tick', -22), (896, 'ui_tick', -22), (905, 'confirm', -17), (970, 'ui_pop', -21)]
+C += [(1014, 'paper', -18), (1033, 'leather', -24), (1050, 'signature', -15, 0.2, 1.0), (1110, 'chime', -16), (1185, 'ui_pop', -16), (1200, 'keys', -22)]
+# S7 transfer chair: servo lift, complete chime, leather grip, ghosts rise
+C += [(1278, 'servo', -16, 0.0, 0.7), (1285, 'chime', -16), (1330, 'leather', -18), (1418, 'riser', -26, 0.0, 1.6)]
+# S8-S9 hospital + dream: chair creak, bloom, glass tinkle + banknotes on the panels, panel slide + lock
+C += [(1540, 'creak', -20), (1603, 'whoomp', -17), (1650, 'tinkle', -22), (1675, 'money', -21), (1705, 'passby', -18), (1730, 'whoomp', -20), (1792, 'ui_pop', -20)]
+# S10 memory street: car interior, phone buzz (visible), brakes, flare, keychain on the asphalt
+C += [(1835, 'carint', -20, 5.0, 1.6), (1850, 'ui_pop', -21), (1912, 'brakes', -12, 0.0, 1.0), (1926, 'passby', -15), (1995, 'keys', -21)]
+# S11 card flip + typing ticks
+C += [(2168, 'card', -16), (2172, 'whoosh2', -22)] + [(f, 'ui_tick', -24) for f in range(2280, 2332, 7)] + [(2366, 'whoomp', -18)]
+# S12-S13 hospital: chair creak (jolt), keychain as his palm meets the star, panel pop, stamp, chair scrape as he stands
+C += [(2380, 'creak', -16), (2485, 'keys', -20), (2620, 'keys', -21), (2602, 'ui_pop', -18), (2650, 'paper', -18), (2660, 'creak', -17)]
+# S14 walk/run, door
+C += [(f, 'step' if k % 2 else 'step2', -19) for k, f in enumerate(range(2913, 2952, 14))] + [(f, 'step' if k % 2 else 'step2', -17) for k, f in enumerate(range(2964, 3037, 11))]
+C += [(3044, 'passby2', -17)]
+# S15-S17 penthouse: steps in, stop, chair swivel, display chimes, ring power-up, aura riser
+C += [(f, 'step2', -18) for f in range(3068, 3092, 11)] + [(3094, 'leather', -20), (3172, 'creak', -19)]
+C += [(3300, 'chime', -16), (3312, 'confirm', -18), (3360, 'riser', -16, 0.0, 2.2), (3380, 'step', -20), (3430, 'ui_pop', -18), (3520, 'confirm', -14), (3528, 'riser', -17, 0.0, 2.2)]
+C += [(3360, 'hum', -30, 5.0, 5.8)]
+for c in C: cue(*c)
+mix = np.tanh(mix * 1.1) / np.tanh(1.1)
+pk = np.abs(mix).max(); mix = mix / pk * 0.89 if pk > 0.89 else mix
+pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
+import wave
+w = wave.open(OUT, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
+print('MIX', OUT, len(C), 'cues')
