@@ -2,6 +2,7 @@
 with Image.save so alpha survives), decimate the bark-debris scatter meshes, pack everything, compressed save.
 blender -b film.blend --python package.py -- OUT.blend VO.mp3 TMPDIR"""
 import bpy, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, VO, TMP = a[0], a[1], a[2]
 os.makedirs(TMP, exist_ok=True)
@@ -41,6 +42,30 @@ for me in [m for m in bpy.data.meshes if m.name.startswith(('SmootStand', 'Smoot
 for o in list(bpy.data.objects):
     if o.name.startswith(('PROTO_', 'prop_')) and getattr(o.data, 'users', 2) <= 1 and not o.children:
         print('removed unused prototype', o.name); bpy.data.objects.remove(o)
+# ---- rig keys: the bake has a key on every frame (LINEAR); keep the odd frames (the 30 fps preview renders exactly these),
+# even frames interpolate linearly between them (60 fps final)
+from lib import iter_fcurves
+for o in bpy.data.objects:
+    if o.type != 'ARMATURE' or not o.animation_data or not o.animation_data.action: continue
+    n0 = n1 = 0
+    for fc in iter_fcurves(o.animation_data.action):
+        kp = fc.keyframe_points; n0 += len(kp)
+        rm = [i for i, k in enumerate(kp) if int(round(k.co.x)) % 2 == 0 and k.interpolation == 'LINEAR']
+        for i in reversed(rm): kp.remove(kp[i], fast=True)
+        fc.update(); n1 += len(kp)
+    print('thinned keys', o.name, n0, '->', n1)
+# ---- lighting HDRI: the 1k version of the same pure-sky HDRI (lighting only, the camera sees the gradient)
+for im in list(bpy.data.images):
+    if im.filepath.endswith('_2k.hdr'):
+        p1 = im.filepath.replace('_2k.hdr', '_1k.hdr')
+        if os.path.exists(bpy.path.abspath(p1)): im.filepath = p1; im.reload(); print('hdri ->', p1)
+# ---- duplicate image loads (same file loaded by several materials): remap to one
+byname = {}
+for im in list(bpy.data.images):
+    if im.source != 'FILE': continue
+    key = os.path.basename(im.filepath)
+    if key in byname and byname[key].size[:] == im.size[:]: im.user_remap(byname[key])
+    else: byname[key] = im
 # ---- textures
 seen = {}
 for im in list(bpy.data.images):
@@ -51,6 +76,7 @@ for im in list(bpy.data.images):
     seen[key] = im
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
+    if '_disp_' in name.lower() and im.depth > 32: im.colorspace_settings.name = 'Non-Color'
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
                                             any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
     big = im.size[0] * im.size[1] >= 1024 * 1024

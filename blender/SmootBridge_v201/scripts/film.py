@@ -372,6 +372,8 @@ def a_repaint(f0, dy):     # A on all fours facing -Y (toward the camera side), 
     for j, (ff, x) in enumerate(((f0, 0.80), (f0 + 6, 0.62), (f0 + 12, 0.80), (f0 + 18, 0.62))):
         yk(YA, ff, PS.allfours(h(18, 0, 0)), PR(-90), V((x + 0.2, M350 + 0.35 + 0.69 + dy, 0.5)), {'R': (tool_wrist((x, M350 + 0.35 + dy, 0.004), TIP_BRUSH, draw_rot_y()), V((x + 0.5, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
 for i, f0 in enumerate((1545, 1582, 1618, 1652)): a_repaint(f0, 0.0)
+yk(YA, 1523, PS.allfours(h(10, 0, 0)), PR(-90), V((1.0, M350 + 1.04, 0.5)), {'R': (tool_wrist((0.8, M350 + 0.35, 0.12), TIP_BRUSH, draw_rot_y()), V((1.3, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
+yk(YA, 1536, PS.allfours(h(14, 0, 0)), PR(-90), V((1.0, M350 + 1.04, 0.5)), {'R': (tool_wrist((0.8, M350 + 0.35, 0.10), TIP_BRUSH, draw_rot_y()), V((1.3, M350 + 0.8, 0.6)), draw_rot_y(), 1.0, 1.0)})
 YA.grounds += [(G_ALL, 1531, 1710, 0.0)]
 yk(YA, 1720, PS.stand(), ST(90), V((2.6, -30, 0.95)))
 WA = YA.bake(1, 1730)
