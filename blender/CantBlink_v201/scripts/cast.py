@@ -89,6 +89,8 @@ class Character:
         if kind == 'stand': d = 0.0; ul = (2, 2); lg = (-3, -3); ft = (1, 1)
         elif kind == 'stand_w': d = 0.01; ul = (6, -2); lg = (-8, -2); ft = (2, 1)
         elif kind == 'sit': d = 0.40; ul = (86, 86); lg = (-88, -88); ft = (2, 2)
+        elif kind == 'sit_w': d = 0.40; ul = (94, 94); lg = (-96, -96); ft = (-34, -34)  # WOMAN, exam armchair: thighs level on a seat that rises to the front, toes to the floor
+        elif kind == 'sit_wb': d = 0.40; ul = (94, 94); lg = (-96, -96); ft = (-32, -32)  # WOMAN, bedroom chair
         elif kind == 'sit_low': d = 0.47; ul = (92, 92); lg = (-100, -100); ft = (8, 8)
         elif kind == 'sit_stool': d = 0.24; ul = (70, 74); lg = (-78, -96); ft = (4, 10)
         elif kind == 'lie': d = 0.0; ul = (2, 2); lg = (-4, -4); ft = (-25, -25)

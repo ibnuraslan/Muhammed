@@ -26,7 +26,9 @@ def bounds_xy(root):
     return V((sum(p.x for p in pts) / len(pts), sum(p.y for p in pts) / len(pts), 0)) if pts else V()
 if kursi:
     bpy.context.view_layer.update(); cb = bounds_xy(kursi)
-    kw = kursi.matrix_world.copy(); kw.translation += V((W_BED.x - 0.06 - cb.x, W_BED.y - cb.y, 0)); kursi.matrix_world = kw
+    kw = kursi.matrix_world.copy(); kw.translation += V((W_BED.x - 0.14 - cb.x, W_BED.y - cb.y, 0)); kursi.matrix_world = kw
+    kursi.animation_data_clear()  # static Collada action would override the placement
+    kw = kursi.matrix_world.copy(); kw.translation.z -= 0.025; kursi.matrix_world = kw  # legs end under the opaque floor: seat 0.507 -> 0.482 so her soles reach the floor (SEATING RULE)
 LAPTOP.location = V((81.56, -0.35, 0.822))
 KB.rotation_euler = (0, 0, math.radians(-90))
 LAPTOP.name = 'LaptopNL'
@@ -34,8 +36,14 @@ for o in (LAPTOP,) + tuple(LAPTOP.children_recursive):
     pass
 # school photo (D11 fade) on the bedroom desk is optional dressing: a standing frame
 # ------------------------------------------------------------------ MAIN stances
-M_MON = (19.25, 2.05, 0, -30); M_DESK = (18.62, 1.60, 0, 90); M_OR = (37.85, 0.575, 0, 0); M_STOOL = (19.45, 0.75, 0, 0)
-M_OFFICE = (18.05, 1.78, 0, 90)
+M_MON = (19.25, 2.05, 0, -30); M_DESK = (18.62, 1.60, 0, 90); M_OR = (37.85, 0.575, 0.05, 0); M_STOOL = (19.45, 0.75, 0, 0)
+M_OFFICE = (18.05, 1.78, 0.05, 90)
+# SEATING RULE (measured, Dec 23): seats sized to the bodies so the buttocks rest ON the seat top and the soles on the floor.
+# sit (MAIN): buttocks = hips - 0.132, soles = root z - 0.051; sit (WOMAN): buttocks = hips - 0.106, soles = root z - 0.102.
+for _n, _s in (('EX_stool', 0.621), ('OR_stool', 0.955), ('EX_patient_chair', 0.908), ('EX_desk_chair', 0.978)):
+    if OB.get(_n): OB[_n].scale = (_s, _s, _s)
+# the armchair seat is deeper than her thighs: chair moved back (+X, she faces -X) so her knees clear the front edge
+if OB.get('EX_patient_chair'): OB['EX_patient_chair'].location.x += 0.10
 M.stance(1, *M_MON); M.stance(339, *M_DESK); M.stance(606, *M_OR); M.stance(948, *M_STOOL); M.stance(2099, *M_OFFICE)
 M.legs(1, 'stand'); M.legs(338, 'stand'); M.legs(339, 'stand_w'); M.legs(605, 'stand_w'); M.legs(606, 'sit'); M.legs(947, 'sit')
 M.legs(948, 'sit_stool'); M.legs(2098, 'sit_stool'); M.legs(2099, 'sit'); M.legs(FEND, 'sit')
@@ -119,15 +127,15 @@ for f, e, r in ((1256, 'focus', 6), (1272, 'hopeful', 8), (1288, 'knowing', 6), 
                 (1600, 'proud', 8)):
     M.fb(f, e, r)
 # ---- S22 (2099-2183) years later, his office: sees her post, delight peak, taps the heart on the touchscreen
-seat_hands(M, 2099, fwd=0.42, out=0.16, z=0.74)
+seat_hands(M, 2099, fwd=0.42, out=0.16, z=0.74 - M_OFFICE[2])  # desk-top rest stays at world z 0.74
 M.body(2099, 8, 10, 0); M.body(2115, 9, 8, 2, 2); M.body(2130, 10, 4, 0, 0); M.body(2142, 6, -6, 0, 0); M.body(2155, 16, 6, 4, 0)
 M.body(2170, 10, 2, 0, 0); M.body(2183, 8, 4, 0, 0)
 fing2 = V((0.1, 1, -0.15)).normalized()
-M.hand('R', 2148, M.W(2148, 0.40, -0.16, 0.76), fing2, V((0, 0, -1)), 1.0, 'low'); M.grip(2148, 'R', 'relaxed')
+M.hand('R', 2148, M.W(2148, 0.40, -0.16, 0.76 - M_OFFICE[2]), fing2, V((0, 0, -1)), 1.0, 'low'); M.grip(2148, 'R', 'relaxed')
 M.hand('R', 2156, HEART_BTN - fing2 * 0.13, fing2, V((0, 0, -1)), 1.0, 'low'); M.grip(2154, 'R', 'point')
 M.hand('R', 2160, HEART_BTN - fing2 * 0.102, fing2, V((0, 0, -1)), 1.0, 'low')
 M.hand('R', 2166, HEART_BTN - fing2 * 0.102, fing2, V((0, 0, -1)), 1.0, 'low')
-M.hand('R', 2176, M.W(2176, 0.40, -0.16, 0.76), fing2, V((0, 0, -1)), 1.0, 'low'); M.grip(2178, 'R', 'rest')
+M.hand('R', 2176, M.W(2176, 0.40, -0.16, 0.76 - M_OFFICE[2]), fing2, V((0, 0, -1)), 1.0, 'low'); M.grip(2178, 'R', 'rest')
 for f, e, r in ((2099, 'focus', 6), (2112, 'hopeful', 6), (2126, 'aha', 6), (2134, 'delight_peak', 8), (2150, 'smile_peak', 6), (2166, 'proud', 6), (2178, 'warm', 6)):
     M.fb(f, e, r)
 M.BLINKS = [60, 145, 200, 250, 300, 372, 430, 500, 548, 600, 640, 700, 790, 860, 898, 962, 1020, 1068, 1262, 1330, 1380, 1418, 1470,
@@ -135,11 +143,12 @@ M.BLINKS = [60, 145, 200, 250, 300, 372, 430, 500, 548, 600, 640, 700, 790, 860,
 
 # ------------------------------------------------------------------ WOMAN
 W_TYPE_ROT = float(os.environ.get('W_TYPE_ROT', '1.0'))
-W_CHAIR = (20.80, 0.75, 0, 180); W_LIE = (40.33, 0.575, 0.82, 0, -90); W_CORR0 = (59.25, 0.3, 0, 90)
+BED_LIFT = 0.115  # world targets (keyboard) given in her local frame subtract this
+W_CHAIR = (20.80, 0.75, 0.14, 180); W_LIE = (40.33, 0.575, 0.82, 0, -90); W_CORR0 = (59.25, 0.3, 0, 90)
 if W:
-    W.stance(1, *W_CHAIR); W.stance(606, *W_LIE); W.stance(948, *W_CHAIR); W.stance(1631, *W_CORR0); W.stance(1933, *W_BED, 0)
-    W.legs(1, 'sit'); W.legs(605, 'sit'); W.legs(606, 'lie'); W.legs(947, 'lie'); W.legs(948, 'sit'); W.legs(1630, 'sit')
-    W.legs(1933, 'sit'); W.legs(FEND, 'sit')
+    W.stance(1, *W_CHAIR); W.stance(606, *W_LIE); W.stance(948, *W_CHAIR); W.stance(1631, *W_CORR0); W.stance(1933, W_BED.x, W_BED.y, BED_LIFT, 0)  # bedroom floor top is z 0.022; chair seat 0.507
+    W.legs(1, 'sit_w'); W.legs(605, 'sit_w'); W.legs(606, 'lie'); W.legs(947, 'lie'); W.legs(948, 'sit_w'); W.legs(1630, 'sit_w')
+    W.legs(1933, 'sit_wb'); W.legs(FEND, 'sit_wb')
     # corridor walk: 1631-1705 to y=3.9, stands, 1880-1932 walks on slowly
     W.STANCES.append((1631, 59.25, 0.3, 0, 90, 0)); W.STANCES.append((1705, 59.25, 3.9, 0, 90, 0))
     W.STANCES.append((1880, 59.25, 3.9, 0, 90, 0)); W.STANCES.append((1932, 59.25, 4.75, 0, 90, 0))
@@ -148,7 +157,7 @@ if W:
     # ptosis look: heavy lids before surgery (left heavier), lighter after; blinks complete from that baseline
     W.lid_hold = {1: (0.30, 0.16), 606: (1.0, 1.0), 948: (0.16, 0.10), 1341: (0.04, 0.02), 1631: (0.18, 0.06), 1933: (0.06, 0.03)}
     # S03/S04 exam (1-338): seated, listens; S04 chin up + brows up to see (the real ptosis sign)
-    seat_hands(W, 1); seat_hands(W, 338)
+    seat_hands(W, 1, fwd=0.24, z=0.555); seat_hands(W, 338, fwd=0.24, z=0.555)  # palms resting on her thighs
     W.body(1, 4, 2, 0); W.body(140, 4, -2, -20, 0); W.body(200, 4, -10, -30, 2); W.body(240, 4, 0, 14, 0); W.body(270, 4, -4, 8, -2)
     W.body(281, 3, -6, 4, 0); W.body(296, 2, -16, 2, 3); W.body(312, 2, -20, 0, 4); W.body(326, 2, -14, -4, 2); W.body(338, 3, -10, -2, 0)
     for f, e, r in ((133, 'calm', 6), (170, 'hopeful', 8), (200, 'strain', 8), (230, 'shy', 8), (256, 'hopeful', 8), (281, 'calm', 4),
@@ -159,7 +168,7 @@ if W:
     for f in range(606, 948, 34): W.body(f, 0, 0, 0, 0, 1.5 * math.sin(f / 34))
     W.fb(606, 'calm', 4)
     # follow-up (948-1630): copies his brows (S12), relaxes (S14b), smiles (S15), grins (S17)
-    seat_hands(W, 948); seat_hands(W, 1630)
+    seat_hands(W, 948, fwd=0.24, z=0.555); seat_hands(W, 1630, fwd=0.24, z=0.555)
     W.body(948, 4, 0, 0); W.body(990, 4, -4, 4, 0); W.body(1030, 3, -10, 2, 2); W.body(1052, 3, -12, 0, 2); W.body(1079, 3, -6, 0, 0)
     W.body(1256, 4, -4, 0); W.body(1278, 4, 2, 2, -2); W.body(1300, 4, 4, 0, 0)
     W.body(1341, 4, 0, 0); W.body(1360, 3, -4, 4, 2); W.body(1396, 3, -2, 6, 0); W.body(1397, 3, 0, 0); W.body(1450, 3, -4, -4, 2); W.body(1494, 3, 0, 0)
@@ -182,12 +191,12 @@ if W:
         k = (f - 1933) // 6
         for s, sg in (('R', -1), ('L', 1)):
             bob = 0.012 if (k + (s == 'L')) % 2 == 0 else 0.0
-            W.hand_local(s, f, (0.40, sg * 0.10, 0.865 + bob), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
+            W.hand_local(s, f, (0.40, sg * 0.10, 0.865 - BED_LIFT + bob), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
         if f == 1933: W.grip(f, 'R', 'type'); W.grip(f, 'L', 'type')
-    W.hand_local('R', 2066, (0.33, -0.02, 0.858), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT); W.grip(2062, 'R', 'point')
-    W.hand_local('R', 2074, (0.33, -0.02, 0.850), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
-    W.hand_local('L', 2066, (0.30, 0.16, 0.86), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
-    seat_hands(W, 2110, fwd=0.32, out=0.12, z=0.62); seat_hands(W, FEND, fwd=0.32, out=0.12, z=0.62)
+    W.hand_local('R', 2066, (0.33, -0.02, 0.858 - BED_LIFT), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT); W.grip(2062, 'R', 'point')
+    W.hand_local('R', 2074, (0.33, -0.02, 0.850 - BED_LIFT), (1, 0.1, -0.3), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
+    W.hand_local('L', 2066, (0.30, 0.16, 0.86 - BED_LIFT), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
+    seat_hands(W, 2110, fwd=0.26, out=0.12, z=0.58); seat_hands(W, FEND, fwd=0.26, out=0.12, z=0.58)  # lap, clear of the desk underside
     for f, e, r in ((1933, 'calm', 6), (1960, 'type_focus', 8), (1990, 'hopeful', 6), (2011, 'type_focus', 6), (2035, 'concentrate', 6), (2058, 'hopeful', 6),
                     (2075, 'shy', 8), (2100, 'calm', 6), (2184, 'surprise', 6), (2196, 'halfsmile', 6), (2210, 'smile_w', 6), (2226, 'smile_w2', 8),
                     (2244, 'smile_w', 6), (2258, 'smile_w2', 6)):

@@ -72,3 +72,15 @@
     rise around her face. S24: two lime sling ticks showed through the skin -> sling hidden outside the cutaway shots.
 - Re-render of only those ranges (300 frames) on film_r7 from 20:02 -> ETA ~21:05 UTC, then re-assemble, re-watch the changed
   ranges, checks (style_check, grade, limb check on the final file), package, push.
+
+## 21:50 UTC (T+9:15)
+- First delivery pushed at 21:30 (packed .blend, watched preview, 2K, checks, README).
+- New SEATING RULE (brief commit 23e87173) applied. A seat check on every seated frame found real crossings the old checks
+  missed: the `sit` pose put the soles 5–10 cm under the floor and the buttocks 7–15 cm into the seats (the thin stool discs
+  sat wholly inside MAIN, so the nearest-surface test returned nothing). Fixed with measured values: stools and the office
+  chair resized to the bodies, the armchair and bedroom chair moved back so her knees clear the front edge, characters
+  raised to the seat tops, a WOMAN leg pose with level thighs and toes on the floor, desk/keyboard hand targets kept at
+  their world heights. Now every seat is ≤0.4 cm contact, soles ≤0.4 cm above the floor, 0 body–seat crossings
+  (`scripts/seat_check.py`). Front / 3/4 / side full-res stills per seated set-up are rendering.
+- Next: a low-res pass over every changed shot (her face is now higher in frame), then re-render of all EXAM/OR/BED frames
+  (~760 preview frames, 2 workers × ~28 s → ~3 h), watch, re-check, re-package, push.
