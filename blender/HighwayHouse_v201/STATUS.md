@@ -53,3 +53,11 @@
   refusal (no palm, tear with both halves in his fists), time-lapse (outline on the house, embankment rising, roller laying
   asphalt), porch pat + thumbs-up, traffic flooding in with the red ring, wheels macro, mug on the terrace edge.
 - Rate ≈ 24 s/frame per worker (≈12 s/frame overall). 648 left → **ETA ≈ 15:30 UTC**, then the gap fill, checks and package.
+
+## 14:22 UTC (T+5:32)
+- Preview: 744/1272 valid frames. Watched since 13:15: hook re-render (house glow fixed), S5 walk to the pipe, pipe crouch walk +
+  face in the pipe, dusk on the terrace edge, kitchen opening.
+- Kitchen faces were still pale (key + bulb + window fill too strong at night) and the left hand hovered above the head in
+  "hands on head" → night face key, kitchen bulb (160→70 W), window fill (120→60 W) reduced, hands placed on the hair;
+  checked on test frames 1703/2021; the 169 kitchen frames already rendered were cleared and are rendering from the fixed file.
+- Rate ≈ 24 s/frame per worker (≈12 s overall). 528 left → **ETA ≈ 16:15 UTC**, then gap fill, checks, captions/SFX, package.

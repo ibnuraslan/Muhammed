@@ -193,7 +193,7 @@ sc['cuts'] = sorted(CUTS)
 key_l = OB.new('FaceKey', bpy.data.lights.new('FaceKey', 'AREA')); C_CH.objects.link(key_l); key_l.data.size = 0.9
 key_l.data.color = srgb('#FFE6CC'); key_l.parent = GROOT; key_l.location = (1.3, 0.9, 2.3)
 key_l.rotation_euler = (V((0.1, 0, 1.55)) - V((1.3, 0.9, 2.3))).to_track_quat('-Z', 'Y').to_euler()
-drive(key_l.data, 'energy', '40 + 25*night')
+drive(key_l.data, 'energy', '40 + 0*night')
 rim_l = OB.new('FaceRim', bpy.data.lights.new('FaceRim', 'AREA')); C_CH.objects.link(rim_l); rim_l.data.size = 0.6
 rim_l.data.color = srgb('#BFE4FF'); rim_l.parent = GROOT; rim_l.location = (-1.2, -0.9, 2.1)
 rim_l.rotation_euler = (V((0.0, 0, 1.55)) - V((-1.2, -0.9, 2.1))).to_track_quat('-Z', 'Y').to_euler()
@@ -202,11 +202,11 @@ for l_ in (key_l, rim_l):
     l_.data.cycles.max_bounces = 2 if hasattr(l_.data, 'cycles') else 0
 # kitchen lights: warm bulb, cool window
 kb = OB.new('KitchenBulb', bpy.data.lights.new('KitchenBulb', 'POINT')); C_FX.objects.link(kb); kb.location = K + V((0, 0.15, 1.95))
-kb.data.energy = 160; kb.data.color = srgb('#FFC98A'); kb.data.shadow_soft_size = 0.06
+kb.data.energy = 70; kb.data.color = srgb('#FFC98A'); kb.data.shadow_soft_size = 0.06
 kw = OB.new('KitchenWindow', bpy.data.lights.new('KitchenWindow', 'AREA')); C_FX.objects.link(kw); kw.location = K + V((0, 2.6, 1.6))
-kw.data.size = 1.2; kw.data.energy = 120; kw.data.color = srgb('#8FB8FF'); kw.rotation_euler = (math.radians(90), 0, math.radians(180))
+kw.data.size = 1.2; kw.data.energy = 60; kw.data.color = srgb('#8FB8FF'); kw.rotation_euler = (math.radians(90), 0, math.radians(180))
 kf = OB.new('KitchenFill', bpy.data.lights.new('KitchenFill', 'AREA')); C_FX.objects.link(kf); kf.location = K + V((0.5, -1.8, 2.3))
-kf.data.size = 1.5; kf.data.energy = 45; kf.data.color = srgb('#FFE0C0'); kf.rotation_euler = (V((0, 0.5, 1.0)) - V((0.5, -1.8, 2.3))).to_track_quat('-Z', 'Y').to_euler()
+kf.data.size = 1.5; kf.data.energy = 25; kf.data.color = srgb('#FFE0C0'); kf.rotation_euler = (V((0, 0.5, 1.0)) - V((0.5, -1.8, 2.3))).to_track_quat('-Z', 'Y').to_euler()
 # tunnel: warm strip lights already in the set; add a soft fill at the exit
 # ---------------- render settings (final) + motion blur
 r = sc.render

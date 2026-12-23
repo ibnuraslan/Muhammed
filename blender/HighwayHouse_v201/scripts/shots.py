@@ -312,8 +312,8 @@ for fc in iter_fcurves(PHOTO_PIV.animation_data.action):
         if int(k.co.x) == 1989: k.interpolation = 'CONSTANT'
 for side, sg in (('R', -1), ('L', 1)):
     hand(side, 1990, W(1990, 0.25, sg * 0.25, 0.95), WD(1990, (0.2, 0, -1)), WD(1990, (0, -sg, 0)), 0.0)
-    hand(side, 2003, W(2003, 0.03, sg * 0.13, 1.665), WD(2003, (-0.3, -sg * 0.35, 0.9)), WD(2003, (0, -sg, -0.1)), 1.0, 'high')
-    hand(side, 2060, W(2060, 0.02, sg * 0.13, 1.67), WD(2060, (-0.3, -sg * 0.35, 0.9)), WD(2060, (0, -sg, -0.1)), 1.0, 'high')
+    hand(side, 2003, W(2003, 0.03, sg * 0.112, 1.685 - 0.025 * (sg > 0)), WD(2003, (-0.3, -sg * 0.35, 0.9)), WD(2003, (0, -sg, -0.1)), 1.0, 'high')
+    hand(side, 2060, W(2060, 0.02, sg * 0.112, 1.69 - 0.025 * (sg > 0)), WD(2060, (-0.3, -sg * 0.35, 0.9)), WD(2060, (0, -sg, -0.1)), 1.0, 'high')
     grip(RIGO, 2000, side, 'flat'); grip(RIGO, 2062, side, 'relaxed')
 fb(1990, 'sad_s', 6); fb(2008, 'sad_peak', 6); fb(2040, 'sad_s', 8); fb(2056, 'sigh', 8)
 
