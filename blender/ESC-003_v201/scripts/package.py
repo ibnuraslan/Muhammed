@@ -8,7 +8,7 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 5916
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 4843      # VO timing (retimed)
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -24,6 +24,7 @@ for n in sc.compositing_node_group.nodes:
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (3, 3)
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (4, 4)
 # ---- VO in the sequencer (sound only, for sync reference): exactly one strip
+for snd in bpy.data.sounds: snd.filepath = VO     # the retime pointed it at the director's copy
 if not sc.sequence_editor: sc.sequence_editor_create()
 se = sc.sequence_editor
 try:
@@ -76,7 +77,7 @@ for im in list(bpy.data.images):
     alpha = any(k in name for k in ('leaf', 'leaves', 'logo', 'panel', 'swimmer', 'pill', 'phone_icon'))
     if alpha and max(im.size) > 1600: w0, h0 = im.size; im.scale(1600 * w0 // max(w0, h0), 1600 * h0 // max(w0, h0))
     if 'cheque' in name or 'photo' in name: continue
-    w, h = im.size; cap = 2048 if name.startswith('main_') else 640
+    w, h = im.size; cap = 2048 if name.startswith('main_') else 1024
     if max(w, h) > cap: im.scale(cap * w // max(w, h), cap * h // max(w, h))
     if alpha: continue
     p = os.path.join(TMP, os.path.splitext(os.path.basename(im.filepath) or im.name)[0] + '_pk.jpg')
