@@ -1,8 +1,10 @@
-"""Preview grade match. The final .blend got a stronger NL-K grade (curve + saturation, see package.py) after most preview
+"""Preview grade match (per-channel 1D LUTs: a first 3D-LUT version extrapolated badly in colours the fit frames never
+contained, e.g. the lime counter turned magenta, so the robust monotone 1D fit is used). The final .blend got a stronger NL-K grade (curve + saturation, see package.py) after most preview
 frames were rendered with the earlier grade. This fits a 3D LUT (17^3, display space) from frame pairs rendered with the
 old and the new compositor at identical settings, and applies it to the preview frames so the preview shows the final grade.
 python3 grade_lut.py fit PAIRS_DIR LUT.npy        (PAIRS_DIR has old_NNNN.png / new_NNNN.png)
-python3 grade_lut.py apply LUT.npy IN_DIR OUT_DIR"""
+python3 grade_lut.py apply LUT.npy IN_DIR OUT_DIR
+python3 grade_lut.py fit1d PAIRS_DIR LUT1D.npy ; python3 grade_lut.py apply1d LUT1D.npy IN_DIR OUT_DIR   (used)"""
 import sys, os, glob, numpy as np
 from PIL import Image
 N = 17
@@ -40,5 +42,29 @@ def apply(lutp, ind, outd):
                     out += wgt[..., None] * lut[i0[..., 0] + dx, i0[..., 1] + dy, i0[..., 2] + dz]
         Image.fromarray(np.clip(out * 255 + 0.5, 0, 255).astype(np.uint8)).save(q, quality=93)
     print('APPLIED', outd)
-if sys.argv[1] == 'fit': fit(sys.argv[2], sys.argv[3])
+def fit1d(d, out):
+    acc = np.zeros((3, 256)); cnt = np.zeros((3, 256))
+    for po in sorted(glob.glob(os.path.join(d, 'old_*.png'))):
+        a = np.asarray(Image.open(po).convert('RGB')).reshape(-1, 3); b = np.asarray(Image.open(po.replace('old_', 'new_')).convert('RGB'), np.float64).reshape(-1, 3)
+        for c in range(3):
+            np.add.at(acc[c], a[:, c], b[:, c]); np.add.at(cnt[c], a[:, c], 1)
+    lut = np.zeros((3, 256)); x = np.arange(256)
+    for c in range(3):
+        m = cnt[c] > 20
+        y = np.interp(x, x[m], acc[c][m] / cnt[c][m])
+        y = np.maximum.accumulate(y)                      # monotone
+        y[0] = min(y[0], 0); lut[c] = np.clip(y, 0, 255)
+    np.save(out, lut); print('LUT1D', out)
+def apply1d(lutp, ind, outd):
+    lut = np.load(lutp).astype(np.float64); os.makedirs(outd, exist_ok=True)
+    for p in sorted(glob.glob(os.path.join(ind, 'f*.jpg'))):
+        q = os.path.join(outd, os.path.basename(p))
+        a = np.asarray(Image.open(p).convert('RGB'))
+        o = np.stack([lut[c][a[..., c]] for c in range(3)], -1)
+        Image.fromarray(np.clip(o + 0.5, 0, 255).astype(np.uint8)).save(q, quality=93)
+    print('APPLIED1D', outd)
+cmd = sys.argv[1]
+if cmd == 'fit': fit(sys.argv[2], sys.argv[3])
+elif cmd == 'fit1d': fit1d(sys.argv[2], sys.argv[3])
+elif cmd == 'apply1d': apply1d(sys.argv[2], sys.argv[3], sys.argv[4])
 else: apply(sys.argv[2], sys.argv[3], sys.argv[4])

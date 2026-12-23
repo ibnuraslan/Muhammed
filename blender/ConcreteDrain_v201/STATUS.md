@@ -66,3 +66,15 @@
   JPEG q84 textures, mosquito loose verts removed. Two packaging bugs found by rendering the package and fixed (glTF
   images all named Image_N were deduplicated / written to the same JPEG → wrong textures on houses, palms, barrow).
   5 frames rendered from the package vs the graded preview: mean abs difference 2.5–3.0/255 (5.9 on a noisy rain frame).
+
+## 18:30 UTC (T+6:00): DONE, pushed for director review (NOT client-approved, nothing sent to the client)
+- Full preview watched start to finish (13 contact pages × 96 frames of the final MP4, all 1228 frames).
+- Last fault rounds: B8 held one framing 3.7 s → split into reveal / riser CU / along-the-trunk; f770–779 the right arm
+  dropped behind the body when its IK switched off → hand kept at his side; motion-blur streaks on the frame before four
+  cuts (f779, f1519, f1811, f2047: hands/body streaking toward the next set-up) → keys before a 1-frame switch are held.
+- Grade bug found by rendering the package: a curve point at 0.9→1.0 overshot and **inverted the emissive device hues**
+  (lime counter → magenta, red rings → cyan). Removed; LUT refitted on 16 frame pairs including every device colour.
+- Final numbers: rig limb check **0**, body_prop_cross 0 hand crossings, style_check **PASS 4/5**, luma SD 48.0, package
+  **91.5 MB**. Total measured render: preview ≈ 15 s/frame per worker at 540×960/6 spp (2 workers × 2 threads).
+- Open for the director: pronoun (MAIN pours while the VO says "she"); WOMAN not in the film (her rig never landed);
+  brightness above the NL-K luma target. See README "Known limits".

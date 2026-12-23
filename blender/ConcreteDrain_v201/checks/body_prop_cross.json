@@ -1,0 +1,30 @@
+{
+"visible_frames": [
+341,
+345,
+349,
+353,
+357
+],
+"frames": {
+"341": {
+"mixamorig:LeftUpLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 54
+},
+"345": {
+"mixamorig:LeftUpLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 117,
+"mixamorig:LeftLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 3
+},
+"349": {
+"mixamorig:LeftUpLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 49,
+"mixamorig:LeftLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 68
+},
+"353": {
+"mixamorig:LeftUpLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 41,
+"mixamorig:LeftLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 116
+},
+"357": {
+"mixamorig:LeftUpLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 19,
+"mixamorig:LeftLeg|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 137
+}
+}
+}

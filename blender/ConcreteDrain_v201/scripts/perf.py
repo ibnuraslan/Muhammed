@@ -137,7 +137,8 @@ hand('R', 660, W(660, 0.20, -0.22, 0.95), WD(660, (0.2, 0, -1)), WD(660, (0, 1, 
 hand('R', 680, W(680, 0.30, -0.22, 1.12), WD(680, (0.7, 0.1, 0.4)), WD(680, (0, 1, 0)), 1.0, 'low')
 hand('R', 692, W(692, 0.38, -0.16, 1.28), WD(692, (0.9, 0.15, 0.1)), WD(692, (0, 1, 0)), 1.0, 'low')
 hand('R', 748, W(748, 0.38, -0.155, 1.29), WD(748, (0.9, 0.15, 0.1)), WD(748, (0, 1, 0)), 1.0, 'low')
-hand('R', 770, W(770, 0.20, -0.22, 0.95), WD(770, (0.2, 0, -1)), WD(770, (0, 1, 0)), 0.0)
+hand('R', 770, W(770, 0.06, -0.24, 0.93), WD(770, (0.1, -0.1, -1)), WD(770, (0, 1, 0)), 1.0, 'out')
+hand('R', 779, W(779, 0.05, -0.24, 0.93), WD(779, (0.1, -0.1, -1)), WD(779, (0, 1, 0)), 1.0, 'out')
 grip(RIGO, 660, 'R', 'relaxed'); grip(RIGO, 682, 'R', 'thumbsup'); grip(RIGO, 750, 'R', 'thumbsup'); grip(RIGO, 770, 'R', 'relaxed')
 fb(611, 'proud_s', 8); fb(640, 'smug', 8); fb(668, 'smug', 6); fb(690, 'smug_peak', 6); fb(715, 'smug', 10); fb(745, 'proud_s', 10)
 # ---------------------------------------------------------------- B8-B12 (780-1519): small on top of the section, proud, then (B11-12) unaware
@@ -228,6 +229,21 @@ hold_gaps(RIGO, 40, ['Hips', 'UpLeg', 'Leg"', 'Foot', 'Hand'])
 hold_gaps(RIGO, 40, ['constraints'])
 for side in ('R', 'L'):
     for o in IKT[side][:2]: hold_gaps(o, 40)
+# a key followed by another key one frame later is a hard switch (stance change at a cut): hold it, so motion blur on the
+# frame before the cut never streaks a hand or the body toward the next set-up
+SWITCH = set()
+def hold_switches(idb):
+    ad = getattr(idb, 'animation_data', None)
+    if not ad or not ad.action: return
+    for fc in iter_fcurves(ad.action):
+        kp = fc.keyframe_points
+        for i in range(len(kp) - 1):
+            if kp[i + 1].co.x - kp[i].co.x <= 1.01 and abs(kp[i + 1].co.y - kp[i].co.y) > 1e-4:
+                kp[i].interpolation = 'CONSTANT'; SWITCH.add(int(round(kp[i].co.x)))
+for side in ('R', 'L'):
+    for o in IKT[side][:2]: hold_switches(o)
+hold_switches(RIGO); hold_switches(GROOT)
+print('SWITCH frames', sorted(SWITCH))
 CH.face_beats(BODY, FACE, FEND)
 expl = [50, 160, 300, 420, 500, 600, 650, 740, 860, 1000, 1150, 1300, 1450, 1560, 1650, 1720, 1800, 1880, 1990, 2090, 2190, 2300, 2390]
 allb = sorted(set(expl + [f for f in range(60, FEND, 150) if all(abs(f - e) > 60 for e in expl)]))
