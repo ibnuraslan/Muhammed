@@ -43,3 +43,14 @@
 - Checks so far: cast-rig limb check (every 6th frame, film-wide): 1 hit at f775 (to inspect). body_prop_cross
   (wheelbarrow, stake, grate, box fill, every 4th frame): only the right-fist hits above (fixed) + f357 legs vs the
   lowered barrow while the camera is inside the pipe (not visible).
+
+## 15:35 UTC (T+3:00)
+- Pass 1: ~740/1228 frames; measured ≈ 4 frames/min per worker (≈ 15 s/frame per worker at 2 threads; B1–B4 metaball
+  frames ≈ 20 s). Re-render queue (film2/film3, fixed scripts): 171–371, 393–533, 781–1519 (section), 1813–1961,
+  2031–2069, 2169–2227. **ETA for the complete preview ≈ 17:10 UTC.**
+- New faults found by watching and fixed (in the queue): B5 and B16 face shots had the head pitched down so far the eyes
+  were hidden (pitch reduced, camera lowered: eyes read); the last swat dropped the arm in 7 frames (blurred arm sweep
+  at the frame edge) → arm lowers over 30 frames; swarm device moved onto the swarm shot (it fired after the cut).
+- Grade: style_check on the pass-1 frames = 2/5 (contrast 0.180, highlights 0) and luma SD 45.6. New final grade
+  (stronger S-curve + saturation 1.12) measured on 12 test frames: **style_check 4/5 PASS, luma SD 49.0**. It is applied
+  in `package.py`; the preview frames are matched to it with a fitted 3D LUT (`grade_lut.py`, mean error ≈ 2.5/255).

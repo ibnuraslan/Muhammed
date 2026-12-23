@@ -64,7 +64,7 @@ cur = rl_.outputs['Image']
 DEV = []
 def dev(name, idx, col, ramp): DEV.append((name, idx, col, ramp))
 def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
-dev('concrete', 1, WHITE, on(54, 28))
+dev('concrete', 1, WHITE, on(40, 30))
 dev('drain', 2, RED, on(149, 40))
 dev('yard', 3, LIME, on(199, 30))
 dev('trickle', 4, CYAN, on(389, 110))
@@ -72,7 +72,7 @@ dev('plug', 5, LIME, on(617, 34))
 dev('pipe_sec', 6, CYAN, on(806, 60))
 dev('plug_sec', 7, RED, on(1382, 40))
 dev('flood_yard', 3, BLUE, on(1702, 40))
-dev('swarm', 8, PINK, on(1961, 50))
+dev('swarm', 8, PINK, on(1900, 46))
 dev('notice', 9, RED, on(2143, 34))
 def comp_dev(name, idx, col, ramp):
     global cur
