@@ -99,7 +99,33 @@ SQ_MAT = {'*': ghost_mat('SquadSmock', '#E4E3DC'), 'Main_Footwear': ghost_mat('S
           'PoleTip': ghost_mat('SquadTip', '#3A3A3A'), 'Main_Hair': ghost_mat('SquadHood', '#D8D7D0'), 'Cap_Knit': ghost_mat('SquadHood2', '#D8D7D0'),
           'Main_Skin': ghost_mat('SquadMask', '#3B3934'), 'Main_Trousers': ghost_mat('SquadTrousers', '#8A8D86')}
 SQUAD = []
-SQ_DEF = [(14, 5.5, 0.7, 1401), (26, 9.5, -0.8, 1430), (8, 13.5, 0.4, 1460)]    # (action offset, distance behind, y, ghost frame)
+SQ_DEF = [(26, 9.5, -0.8, 1430), (8, 13.5, 0.4, 1460)]    # (action offset, distance behind, y, ghost frame); SECOND is the nearest (5.5 m)
+# ---------- SECOND (cast rig): the squad mate right behind him, his own double-pole timing, ghost-dissolves at f1401
+import second as _second
+from anim import double_pole as _dp, key_spine as _ks
+S2 = _second.build_second(AS + '/../second/Second_rig.blend', C_CL)
+r2 = S2['root']
+for f in (1040, 1200, 1352):
+    r2.location = (rxB(f) - 5.5, 0.7, 0); r2.keyframe_insert('location', frame=f)
+r2.location = (rxB(1500) - 5.5 - 14, 0.98, 0); r2.keyframe_insert('location', frame=1500)
+for fc in iter_fcurves(r2.animation_data.action):
+    for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+_dp(S2, 1040, 1500, 42, 1054)
+grip(S2['rig'], 1040, 'L', 'pole'); grip(S2['rig'], 1040, 'R', 'pole')
+face_beats(S2['body'], [(1040, 'determined', 8), (1110, 'clench', 8), (1180, 'determined', 8), (1260, 'exhausted', 10), (1360, 'tired', 10), (1395, 'exhausted', 8)], FEND)
+blinks(S2['body'], [1080, 1190, 1310, 1420])
+S2_objs = [S2['root']] + list(S2['root'].children_recursive)
+for o in S2_objs:
+    if o.type == 'MESH':
+        for sl in o.material_slots: _second.ghostify(sl.material)
+        o['ghost'] = 0.0; o['dissolve'] = -0.5
+        o.keyframe_insert('["ghost"]', frame=1389); o.keyframe_insert('["dissolve"]', frame=1401)
+        o['ghost'] = 1.0; o.keyframe_insert('["ghost"]', frame=1401)
+        o['dissolve'] = 2.4; o.keyframe_insert('["dissolve"]', frame=1423)
+        o.visible_shadow = True; o.keyframe_insert('visible_shadow', frame=1400)
+        o.visible_shadow = False; o.keyframe_insert('visible_shadow', frame=1401)
+    if o.type in ('MESH', 'EMPTY', 'ARMATURE'):
+        key_hide(o, 1, True); key_hide(o, 1043, False); key_hide(o, 1490, True)
 for k, (off, dist, yy, fg) in enumerate(SQ_DEF):
     Mq = clone_skier('Squad%d' % k, off)
     override(Mq, SQ_MAT)
@@ -116,6 +142,8 @@ for k, (off, dist, yy, fg) in enumerate(SQ_DEF):
             c.keyframe_insert('["ghost"]', frame=fg - 12); c.keyframe_insert('["dissolve"]', frame=fg)
             c['ghost'] = 1.0; c.keyframe_insert('["ghost"]', frame=fg)
             c['dissolve'] = 2.4; c.keyframe_insert('["dissolve"]', frame=fg + 22)
+            c.visible_shadow = True; c.keyframe_insert('visible_shadow', frame=fg - 1)
+            c.visible_shadow = False; c.keyframe_insert('visible_shadow', frame=fg)
     window(Mq, 1043, 1490)
     SQUAD.append(Mq)
 

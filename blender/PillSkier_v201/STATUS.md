@@ -51,3 +51,17 @@
 - SECOND: branch claude/cast-nl-rigs is now pushed, but READY.md lists only WOMAN and second/ has no rig .blend yet → masked squad/rescuer
   clones stay until SECOND is READY (polling; I'll swap him in when it lands). A direct message to the director session was refused by the
   platform, so this log carries the status.
+
+## 16:55 UTC (T+4:25)
+- Watched every preview frame through f1365 (film_r3). More faults found and fixed since 15:30: b8/b9 giant hand (medium framing), the "30"
+  readout out of frame (now above the palm), b11 palm never reached the mouth (now head-bone sampled, palm to the lips), iris ring off-centre
+  and glowing on the lid, b13 dark low shot with the head cropped (now hip-height full body), enemy shot tiny/empty (tighter lens + push),
+  squad popping in 2 frames early, b16 empty high crane (now a high rear track down the corridor), X-ray one frame past its cut.
+- **SECOND is in**: claude/cast-nl-rigs READY.md marks SECOND READY (limits: arms below shoulder height, open-mouth visemes ≤0.5).
+  `scripts/second.py` appends his rig, recolours the hoodie to an off-white snow smock (hood kept) and the sneakers to dark boots,
+  gives him skis/poles on leg-IK targets, the same double-pole cycle with his own timing, face beats within his limits, and a ghost-dissolve
+  wrapper for "lost the rest of his men" (f1401). He replaces the nearest masked squad clone (2 masked unit members stay further back).
+  Test renders checked (stride, poles in the fists, ghost, dissolve; ghost shadows turned off).
+- A worker was killed by the kernel (out of memory) while I built/tested SECOND next to two render workers; no frames lost.
+- film_r4 (all fixes + SECOND) is now the render file: 563 frames in the fixed ranges deleted and re-rendering, worker 2 starts at f1411.
+  138 frames kept, ~1272 to render at ~15 s/frame overall (4 spp) → **ETA ≈ 22:00 UTC**. Then: watch the re-rendered ranges, checks, package.
