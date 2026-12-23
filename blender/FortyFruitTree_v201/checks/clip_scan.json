@@ -1,0 +1,496 @@
+{
+ "frames": {
+  "121": {
+   "Main_Rig": {
+    "self": 408,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "127": {
+   "Main_Rig": {
+    "self": 417,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "133": {
+   "Main_Rig": {
+    "self": 451,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "139": {
+   "Main_Rig": {
+    "self": 653,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "145": {
+   "Main_Rig": {
+    "self": 772,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "151": {
+   "Main_Rig": {
+    "self": 332,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "169": {
+   "Main_Rig": {
+    "self": 139,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "175": {
+   "Main_Rig": {
+    "self": 65,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "871": {
+   "Main_Rig": {
+    "self": 78,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "877": {
+   "Main_Rig": {
+    "self": 178,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "883": {
+   "Main_Rig": {
+    "self": 292,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "949": {
+   "Main_Rig": {
+    "self": 94,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "955": {
+   "Main_Rig": {
+    "self": 71,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "961": {
+   "Main_Rig": {
+    "self": 74,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "973": {
+   "Main_Rig": {
+    "self": 78,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "979": {
+   "Main_Rig": {
+    "self": 73,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "985": {
+   "Main_Rig": {
+    "self": 68,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "991": {
+   "Main_Rig": {
+    "self": 154,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "997": {
+   "Main_Rig": {
+    "self": 64,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1057": {
+   "Main_Rig": {
+    "self": 91,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1309": {
+   "Main_Rig": {
+    "self": 37,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1315": {
+   "Main_Rig": {
+    "self": 397,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1321": {
+   "Main_Rig": {
+    "self": 411,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1327": {
+   "Main_Rig": {
+    "self": 409,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1333": {
+   "Main_Rig": {
+    "self": 443,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1339": {
+   "Main_Rig": {
+    "self": 420,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1345": {
+   "Main_Rig": {
+    "self": 411,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1351": {
+   "Main_Rig": {
+    "self": 409,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1357": {
+   "Main_Rig": {
+    "self": 409,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1363": {
+   "Main_Rig": {
+    "self": 409,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1369": {
+   "Main_Rig": {
+    "self": 411,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1375": {
+   "Main_Rig": {
+    "self": 411,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1381": {
+   "Main_Rig": {
+    "self": 411,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1387": {
+   "Main_Rig": {
+    "self": 411,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1393": {
+   "Main_Rig": {
+    "self": 409,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1399": {
+   "Main_Rig": {
+    "self": 391,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1957": {
+   "Main_Rig": {
+    "self": 374,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1963": {
+   "Main_Rig": {
+    "self": 429,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1969": {
+   "Main_Rig": {
+    "self": 412,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1975": {
+   "Main_Rig": {
+    "self": 394,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1981": {
+   "Main_Rig": {
+    "self": 400,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1987": {
+   "Main_Rig": {
+    "self": 475,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1993": {
+   "Main_Rig": {
+    "self": 322,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1999": {
+   "Main_Rig": {
+    "self": 401,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2005": {
+   "Main_Rig": {
+    "self": 411,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2167": {
+   "Main_Rig": {
+    "self": 607,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2173": {
+   "Main_Rig": {
+    "self": 607,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2179": {
+   "Main_Rig": {
+    "self": 616,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2185": {
+   "Main_Rig": {
+    "self": 607,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2191": {
+   "Main_Rig": {
+    "self": 614,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2197": {
+   "Main_Rig": {
+    "self": 616,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2203": {
+   "Main_Rig": {
+    "self": 607,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2209": {
+   "Main_Rig": {
+    "self": 604,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2215": {
+   "Main_Rig": {
+    "self": 614,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2221": {
+   "Main_Rig": {
+    "self": 605,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2227": {
+   "Main_Rig": {
+    "self": 608,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2233": {
+   "Main_Rig": {
+    "self": 773,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2239": {
+   "Main_Rig": {
+    "self": 382,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2245": {
+   "Main_Rig": {
+    "self": 393,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2251": {
+   "Main_Rig": {
+    "self": 383,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2257": {
+   "Main_Rig": {
+    "self": 385,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2263": {
+   "Main_Rig": {
+    "self": 162,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2269": {
+   "Main_Rig": {
+    "self": 152,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2275": {
+   "Main_Rig": {
+    "self": 199,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2293": {
+   "Main_Rig": {
+    "self": 11,
+    "clothes": 0,
+    "other": 0
+   }
+  }
+ },
+ "step": 6,
+ "depth_cm": 2.0,
+ "bad_ranges": [
+  [
+   121,
+   151
+  ],
+  [
+   169,
+   175
+  ],
+  [
+   871,
+   883
+  ],
+  [
+   949,
+   997
+  ],
+  [
+   1057,
+   1057
+  ],
+  [
+   1309,
+   1399
+  ],
+  [
+   1957,
+   2005
+  ],
+  [
+   2167,
+   2275
+  ]
+ ],
+ "fps": 60
+}

@@ -25,7 +25,7 @@ All third-party assets are CC0 (public domain). Credit is optional; this list is
 - Qwantani Noon (Pure Sky) HDRI — Greg Zaal, Jarod Guest — CC0 — https://polyhaven.com/a/qwantani_noon_puresky
 - Qwantani Late Afternoon (Pure Sky) HDRI — Greg Zaal, Jarod Guest — CC0 — https://polyhaven.com/a/qwantani_late_afternoon_puresky
 
-## Sound effects in the preview mix (Freesound, CC0)
+## Sound effects in the preview mix (Freesound, CC0; mixed by scripts/mix_sfx.py, not inside the .blend)
 - Cut reed corners with knife.WAV — bassoonrckr — CC0 — https://freesound.org/people/bassoonrckr/sounds/329355/
 - Stick - Whoosh 5 — Sadiquecat — CC0 — https://freesound.org/people/Sadiquecat/sounds/802463/
 - tree shake.wav — zepurple — CC0 — https://freesound.org/people/zepurple/sounds/540278/
@@ -44,4 +44,6 @@ All third-party assets are CC0 (public domain). Credit is optional; this list is
 
 ## Fonts and brand
 - Montserrat ExtraBold (SIL OFL) for captions and the "40" counter.
-- DA KRAS FILMS logo (studio brand file) stamped on the fruit crate.
+- DA KRAS FILMS logo (studio brand file) stamped on the fruit crate (f2161–~2240).
+
+No CC-BY assets are used, so no on-screen credit line is required.

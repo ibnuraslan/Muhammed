@@ -145,3 +145,14 @@
   preview reflects the .blend exactly (no separate post grade).
 - SFX cues updated to the final staging (whips replace the leaf wipes, no palm pat). Workers restarted 03:53 for S18 only
   (95 frames) → **ETA ≈ 04:20 UTC**; checks (clip_scan, limb_check_film) running at low priority.
+
+## 04:45 UTC (T+11:18): preview complete, package pushed (director review pending)
+- All 1173 preview frames rendered (last at 04:16). Watched the assembled preview end to end (14 contact pages, every frame,
+  with captions): every VO phrase has its picture, transitions clean, S18 payoff reads ("40" counter, present gesture, logo crate).
+- Checks: cast-rig arm check 0 hits; clip_scan flags are false positives on this rig (hand-to-head/neck/foot ≥ 0.20 m);
+  pipeline limb_check/body_prop_cross select MPFB rigs only (not applicable); style_check PASS 4/5; grade luma 92 mean /
+  86 median, p2 4.6, p98 195, SD 55, colourfulness 51, S 0.55.
+- Package: `FortyFruitTree_v201_60fps.blend` 71 MB packed (factory-startup load OK, frames 1–2345, VO packed, no libs),
+  re-render vs preview RMSE 1.2–4.2 %; final-settings frame 1301 = **7 min 07 s** on 4 CPU cores (clean).
+  `FortyFruitTree_v201_preview.mp4` (540×960 30 fps, VO + SFX + captions), `FortyFruitTree_v201_2K.mp4` (85 MB).
+- Known limits listed in README.md. Status: ON HOLD until the director reviews. Nothing sent to the client.
