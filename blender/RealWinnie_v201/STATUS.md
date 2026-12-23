@@ -82,3 +82,17 @@
   hips 0.55 m), back clear of the backrest. Body-vs-chair check 0 on every 6th seated frame; front/side/¾ stills checked
   (`checks/seating_front_side_34.jpg`). f2158–2760 re-rendered and re-watched; repackaged (md5 f2f2a79f6200b040f9bc21754b897464, 94.7 MB);
   open check PASS, limb check 0 (chair added), style PASS 4/5, render check f2701 174 s.
+
+## 22:50 UTC: director review of the preview (NOT acceptable; not packaged as final)
+Faults and fixes (build v10, md5 1132d438…):
+1. Grey blank frames at 0:06.75 / 0:19.0 (the steam wipes) → partial steam veil, peak 38 %, the subject stays readable.
+2. 0:00.25–0:03 empty forest/log → after the face close-up the camera stays behind the hunter along his rifle onto the mother bear,
+   then a wider orbit so she reads as a whole bear lying in the snow.
+3. MAIN's cap read as a dark clay blob → no cap (hair only).
+4. Cartoon child → shown only from behind and soft (ride: aimed at the boy's back, focused on Winnie's head at f/2.2; bedroom: focused
+   on the drawing at f/2.2 with the boy soft in the foreground).
+5. Mangled writing hand, melted sleeve, overexposed → medium framing focused on the page, no cuff overlay (short sleeves), study light cut.
+6. Sky-only frame at 0:30.25 → the ride ends on the boy and Winnie, no sky tilt; static washed-out ending → the camera arcs over the page
+   (four moves), end card (Winnie + stamp) only the last 110 frames (1.8 s).
+7. Warm/bright interiors → bedroom and study light −40 % and cooler, interior sky strength 1.6 → 1.15, cooler study walls.
+- Re-rendering f1–240 and f400–2760 (≈1180 preview frames, 2 workers), then watch every frame, new preview, checks, package.

@@ -146,7 +146,7 @@ M_BRICK = pbr('Brick', os.path.join(PH, 'red_brick_03'), 1.0, bump=0.35, coord='
 M_COBBLE = pbr('Cobble', os.path.join(PH, 'cobblestone_floor_01'), 0.3, bump=0.35)
 M_FLOOR = pbr('Floor', os.path.join(PH, 'old_wooden_floor_02'), 0.5, bump=0.3)
 M_WALL6 = pbr('WallTeal', os.path.join(PH, 'painted_plaster_wall'), 0.6, tint='#2FA7A0', tint_fac=0.85, bump=0.25)
-M_WALL7 = pbr('WallCream', os.path.join(PH, 'painted_plaster_wall'), 0.6, tint='#E9C98F', tint_fac=0.7, bump=0.25)
+M_WALL7 = pbr('WallCream', os.path.join(PH, 'painted_plaster_wall'), 0.6, tint='#DCD6C8', tint_fac=0.6, bump=0.25)
 M_TABLE = pbr('TableWood', os.path.join(PH, 'wood_table_001'), 0.8, bump=0.3)
 M_RAIL = mat_basic('RailSteel', '#5A5E66', 0.35, 0.9)
 M_SLEEPER = pbr('Sleeper', os.path.join(PH, 'weathered_planks'), 0.6, tint='#6B4A2E', tint_fac=0.5, bump=0.3)
@@ -472,7 +472,7 @@ for h, t in envs.items():
     drv(mx.inputs['Factor'], ' + '.join(f'(s > {k - 0.5})*(s < {k + 0.5})' for k in ks))
     cur = mx.outputs[2]
 L.new(cur, bg.inputs['Color'])
-drv(bg.inputs['Strength'], '1.0 + 0.6*(s > 5.5) + 0.7*(s > 3.5)*(s < 4.5)')
+drv(bg.inputs['Strength'], '1.0 + 0.15*(s > 5.5) + 0.7*(s > 3.5)*(s < 4.5)')
 # HDRI z-rotation per set (keeps the sun direction plausible)
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.angle = math.radians(2.0)

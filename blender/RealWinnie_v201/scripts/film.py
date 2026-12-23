@@ -855,7 +855,8 @@ DT = sc['DESK_TOP']
 FATH, FATH_M = main_copy('Father')
 M_NAVY = cloth_mat('NavyCuff', '#1F2A44')
 for o in FATH_M:
-    if 'Sleeves' in o.name or 'Shirt' in o.name:
+    if 'Sleeves' in o.name: o.hide_render = True; o.hide_viewport = True; continue   # director: ragged cuff -> short sleeves
+    if 'Shirt' in o.name:
         for sl in o.material_slots: sl.link = 'OBJECT'; sl.material = M_NAVY
 FIK = {}
 for s, S_ in (('R', 'Right'), ('L', 'Left')):
@@ -883,7 +884,7 @@ for f in range(2158, 2392, 6):
     fhand('R', f, PAGE_C + V((0.05, -0.05, 0.035)) + travel + wob + lift, V((0.1, 1, -0.6)), V((-0.6, 0, -1)))
     fhand('L', f, PAGE_C + V((-0.16, 0.02, 0.012)), V((0.3, 1, -0.05)), V((0, 0, -1)))
 grip(FATH, 2158, 'R', 'pinch'); grip(FATH, 2158, 'L', 'flat')
-show_tree([FATH] + FATH_M, [(2158, 2391)])
+show_tree([FATH] + [o for o in FATH_M if 'Sleeves' not in o.name], [(2158, 2391)])
 PEN = relink(OB['pen'], C_FX); PEN.parent = None; pd = PEN.dimensions; PEN.scale = (0.14 / max(pd),) * 3
 setf(2158); hb = FATH.pose.bones[P + 'RightHandIndex2']; hp_ = FATH.matrix_world @ hb.head
 PEN.location = hp_ + V((0, 0.02, -0.03)); PEN.rotation_euler = (r(-55), 0, r(10)); upd()
@@ -960,7 +961,7 @@ for f, z in ((2412, 0.004), (2550, 0.094)):
 show_tree([GH] + GH_M + [GWIN] + GWIN_M, [(2412, 2550)])
 
 # ================================================================== cap + collars (after all copies exist)
-CAPM = fit_cap(CAPO, RIGO, OB['Main_Hair'], 'Main_Cap')
+CAPM = None   # director review: the cap read as a clay blob -> no cap
 # collars on every bear that wears one (from the naming on: B5 on the cub, then Winnie)
 for (arm, nm, s_c, tag_on) in ((CUBP_ARM, 'CollarP', 1.0, True), (WINY_ARM, 'CollarY', 1.0, True), (WINZ_ARM, 'CollarZ', 1.0, True), (WINR_ARM, 'CollarR', 1.0, True)):
     col_, tag_ = collar_for(arm, nm, s_c)
@@ -1006,7 +1007,7 @@ hold_gaps(RIGO, 60, ['Hips', 'UpLeg', 'Leg"', 'Foot'])
 CH.face_beats(BODY, FACE, FEND)
 CH.blinks(BODY, [430, 470, 520, 560, 635, 715, 760, 850, 930, 985, 1040, 1100, 1160, 1212, 1270, 1330, 1440, 1470])
 # MAIN only on screen f415-1482 (plus his copies)
-MAIN_VIS = [RIGO] + [o for o in OB if o.parent == RIGO and o.type == 'MESH' and o.name != 'Main_Footwear'] + [CAPM]
+MAIN_VIS = [RIGO] + [o for o in OB if o.parent == RIGO and o.type == 'MESH' and o.name != 'Main_Footwear']
 for o in MAIN_VIS: show_ranges(o, [(415, 1482)])
 show_tree([HUNT, HUNTB], [(1, 641)])
 
@@ -1100,7 +1101,7 @@ def comp_dev(name, idx, col, ramp):
 for d_ in DEV: comp_dev(*d_)
 # steam wipes at the two set changes (forest -> platform, dock -> zoo): a soft white-out in the compositor
 wv_ = Nc.new('ShaderNodeValue'); wv_.name = 'SteamWipe'
-for f, v in ((1, 0.0), (398, 0.0), (409, 0.92), (416, 0.92), (428, 0.0), (1134, 0.0), (1145, 0.92), (1150, 0.92), (1162, 0.0)):
+for f, v in ((1, 0.0), (400, 0.0), (410, 0.38), (416, 0.38), (426, 0.0), (1136, 0.0), (1145, 0.38), (1150, 0.38), (1160, 0.0)):
     wv_.outputs[0].default_value = v; wv_.outputs[0].keyframe_insert('default_value', frame=f)
 wmx = Nc.new('ShaderNodeMix'); wmx.data_type = 'RGBA'; wmx.name = 'SteamMix'
 Lk.new(wv_.outputs[0], wmx.inputs['Factor']); Lk.new(cur, wmx.inputs[6]); wmx.inputs[7].default_value = (0.93, 0.95, 0.97, 1)
@@ -1126,12 +1127,12 @@ def area(name, loc, tgt, size, energy, col, c=C_FX):
 KEYL = area('MainKey', (1.3, 0.9, 2.3), (0.1, 0, 1.55), 0.9, 45, '#FFE6CC', C_CH); KEYL.parent = GROOT
 RIML = area('MainRim', (-1.2, -0.9, 2.1), (0, 0, 1.55), 0.6, 30, '#BFE4FF', C_CH); RIML.parent = GROOT
 HKEY = area('HuntKey', (0.0, -1.4, 2.0), (0, 0, 1.5), 0.9, 40, '#FFE2C4', C_CH); HKEY.parent = HUNT
-area('BedroomSun', (x6 + 0.5, 3.5, 2.2), (x6 - 0.2, 0.5, 0.8), 1.6, 500, '#FFF0D8', C[6] if False else C_FX)
-area('BedroomFill', (x6 + 1.2, -1.6, 2.4), (x6 - 0.3, 1.0, 0.9), 2.0, 180, '#FFE8D0')
-area('DeskSun', (x7 + 0.4, 3.5, 2.2), (x7, 1.1, DT), 1.6, 520, '#FFEFD5')
-area('DeskFill', (x7 - 1.2, -1.2, 2.3), (x7, 1.0, DT), 1.8, 160, '#FFE2BC')
+area('BedroomSun', (x6 + 0.5, 3.5, 2.2), (x6 - 0.2, 0.5, 0.8), 1.6, 290, '#FFF7EE', C_FX)
+area('BedroomFill', (x6 + 1.2, -1.6, 2.4), (x6 - 0.3, 1.0, 0.9), 2.0, 95, '#EEF2F8')
+area('DeskSun', (x7 + 0.4, 3.5, 2.2), (x7, 1.1, DT), 1.6, 280, '#FFF6EC')
+area('DeskFill', (x7 - 1.2, -1.2, 2.3), (x7, 1.0, DT), 1.8, 85, '#EDF1F7')
 lamp = OB.new('DeskBulb', bpy.data.lights.new('DeskBulb', 'POINT')); C_FX.objects.link(lamp); lamp.location = (x7 - 0.45, 1.45, DT + 0.38)
-lamp.data.energy = 18; lamp.data.color = srgb('#FFC983'); lamp.data.shadow_soft_size = 0.05
+lamp.data.energy = 9; lamp.data.color = srgb('#FFD9A8'); lamp.data.shadow_soft_size = 0.05
 
 # ================================================================== camera: one camera, per-shot PCHIP keys (C32 solver)
 camd = bpy.data.cameras.new('FilmCam'); cam = OB.new('FilmCam', camd); sc.collection.objects.link(cam); sc.camera = cam
@@ -1140,7 +1141,7 @@ for wo in WIPES:
     wo.parent = cam; wo.location = (0, 0, -0.35); wo.rotation_euler = (0, 0, 0); wo.visible_shadow = False
     wo.scale = (0.5, 0.5, 1)
 CK = {s: [] for s in SH}
-def ck(s, f, loc, tgt, lens, fs=8.0): CK[s].append((f, V(loc), V(tgt), lens, fs))
+def ck(s, f, loc, tgt, lens, fs=8.0, foc=None): CK[s].append((f, V(loc), V(tgt), lens, fs, V(foc) if foc is not None else V(tgt)))
 def HB(rig, bone, f, off=(0, 0, 0)):
     setf(f); return (rig.matrix_world @ rig.pose.bones[bone].matrix).translation + V(off)
 def MF(f, up=0.05): return HB(RIGO, P + 'Head', f, (0, 0, up))       # MAIN face
@@ -1151,14 +1152,15 @@ f1 = OF(1)
 ck(1, 1, f1 + V((0.55, 0.05, 0.02)), f1 + V((0, 0.05, -0.02)), 50, 8)
 ck(1, 8, f1 + V((0.50, 0.04, 0.02)), f1 + V((0, 0.05, -0.02)), 52, 8)
 ck(1, 12, f1 + V((0.55, 0.0, 0.08)), f1 + V((0, 0.08, 0.02)), 50, 8)
-ck(1, 22, f1 + V((0.6, -0.15, 0.55)), V((x1 + 1.0, 10, 5.0)), 40, 8)
-ck(1, 40, f1 + V((0.9, -0.3, 0.2)), V((x1 + 1.5, 12, 6.5)), 32, 8)
-ck(1, 60, f1 + V((1.0, -0.4, 0.3)), V((x1 + 4, 16, 10)), 28, 8)
-ck(1, 80, f1 + V((0.9, 0.6, 0.0)), LOGP + V((0, 0, 1.0)), 30, 8)
-ck(1, 94, LOGP + V((0.2, -3.6, 0.7)), LOGP + V((1.6, 1.0, 0.45)), 28, 8)
-# --- B2 low along the log; the cub pops up over the flank; slow arc keeps her eyes high
-ck(2, 95, LOGP + V((0.3, -3.4, 0.7)), LOGP + V((1.6, 1.0, 0.45)), 28, 8)
-ck(2, 170, LOGP + V((2.6, -2.6, 0.75)), LOGP + V((1.8, 1.0, 0.4)), 30, 8)
+MOTH_C = LOGP + V((1.9, 0.8, 0.35))
+ck(1, 22, f1 + V((-0.32, -0.7, 0.12)), MOTH_C, 30, 8)
+ck(1, 45, f1 + V((-0.22, -0.95, 0.08)), MOTH_C, 32, 8)
+ck(1, 70, H1 + V((1.4, 3.2, 1.1)), MOTH_C, 40, 8)
+ck(1, 94, LOGP + V((1.2, -3.0, 1.0)), MOTH_C, 32, 8)
+# --- B2 orbit round the mother (flank, still) at snow level; the cub pops up behind her
+ck(2, 95, LOGP + V((1.15, -2.9, 1.0)), MOTH_C, 32, 8)
+ck(2, 140, LOGP + V((3.2, -2.3, 0.95)), MOTH_C + V((0, 0.2, 0)), 34, 8)
+ck(2, 172, LOGP + V((3.2, -0.7, 0.9)), MOTH_C + V((-0.1, 0.5, 0.05)), 40, 8)
 cubh = BH(CUBF_ARM, 200)
 ck(2, 184, cubh + V((0.6, -1.9, 0.75)), cubh, 40, 8)
 ck(2, 196, cubh + V((0.35, -1.3, 0.5)), cubh, 50, 8)
@@ -1232,41 +1234,44 @@ ck(10, 1345, mid10 + V((-1.45, -0.55, 0.0)), mid10, 40, 5.6)
 ck(10, 1400, mid10 + V((-1.2, -0.9, -0.05)), mid10 + V((0, 0, -0.04)), 40, 5.6)
 ck(10, 1425, mid10 + V((-1.5, -1.3, 0.05)), MF(1425), 36, 5.6)
 ck(10, 1482, V((GX + 0.3, -4.8, 2.1)), V((GX, 0.0, 1.1)), 26, 8)
-# --- B11 inside the enclosure, on her far side (the boy's back): track her walk; arc to the hug; tilt up to the canopy
-for f, o_ in ((1483, (-1.4, 2.5, 1.35)), (1540, (-0.4, 2.1, 1.1)), (1590, (0.6, 1.8, 0.95))):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V(o_), p_ + V((0.0, 0.0, 0.8)), 35, 8)
+# --- B11 inside the enclosure, from behind the boy (his back only): aim at the boy, focus on Winnie's head (the boy soft)
+def KIDP(f): setf(f); return KIDR.matrix_world.translation + V((0, 0, 0.35))
+for f, o_ in ((1483, (-2.4, 0.9, 1.5)), (1540, (-2.1, 0.5, 1.45)), (1590, (-1.9, -0.3, 1.4))):
+    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V(o_), KIDP(f), 35, 2.2, BH(WINR_ARM, f))
 for f in range(1600, 1667, 16):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-0.4, 2.1, 0.95)), p_ + V((0.2, 0.0, 0.75)), 32, 8)
-for f, a_ in ((1690, 100), (1730, 135), (1775, 160)):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((1.8 * math.cos(r(a_)), 1.8 * math.sin(r(a_)), 1.3)), p_ + V((0.1, 0, 0.95)), 35, 8)
+    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-2.0, 0.35, 1.4)), KIDP(f), 34, 2.2, BH(WINR_ARM, f))
+for f, a_ in ((1690, 165), (1730, 185), (1775, 200)):
+    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((1.9 * math.cos(r(a_)), 1.9 * math.sin(r(a_)), 1.45)), KIDP(f), 36, 2.2, BH(WINR_ARM, f))
 setf(1800); p_ = WINR.matrix_world.translation.copy()
-ck(11, 1805, p_ + V((-1.2, 0.9, 1.4)), p_ + V((0.1, 0, 1.0)), 40, 8)
-ck(11, 1845, p_ + V((-1.1, 0.8, 1.6)), p_ + V((0.6, 1.5, 7.0)), 30, 8)
-# --- B12 bedroom: tilt down from the window; behind him toward the drawing; round to the teddy over his shoulder; tag; pull back
+ck(11, 1805, p_ + V((-1.7, -0.5, 1.5)), KIDP(1805), 38, 2.2, BH(WINR_ARM, 1805))
+ck(11, 1845, p_ + V((-1.5, -0.4, 1.45)), KIDP(1845), 40, 2.2, BH(WINR_ARM, 1845))
+# --- B12 bedroom: from the window down to behind him; focus on the drawing and on the teddy's head over his shoulder (the boy soft)
 KB = V((x6 + 1.0, 0.35, 0.0)); DRW = V((x6 + 2.19, 0.35, 1.3))
-ck(12, 1846, V((x6 - 0.6, -1.2, 2.1)), V((x6 - 0.1, 2.1, 1.9)), 26, 8)
-ck(12, 1866, KB + V((-1.5, -0.7, 1.55)), DRW + V((0, 0, -0.1)), 28, 8)
-ck(12, 1900, KB + V((-0.95, -0.35, 1.2)), DRW, 32, 8)
-ck(12, 1950, KB + V((-0.55, -0.15, 1.05)), DRW + V((0, 0, 0.05)), 36, 8)
 setf(2005); tagw = TAG6.matrix_world.translation.copy(); tedw = TB6.matrix_world.translation.copy()
-ck(12, 1985, tedw + V((-0.75, -0.45, 0.2)), tedw + V((0, 0, 0.06)), 40, 8)
-ck(12, 2002, tedw + V((-0.65, -0.35, 0.15)), tedw + V((0, 0, 0.05)), 42, 8)
-ck(12, 2045, tedw + V((-0.6, -0.3, 0.16)), tedw + V((0, 0, 0.05)), 44, 8)
-ck(12, 2080, tedw + V((-0.9, -0.6, 0.3)), tedw + V((0, 0, 0.08)), 36, 8)
-ck(12, 2157, tedw + V((-1.4, -1.0, 0.5)), tedw + V((0.2, 0.2, 0.1)), 30, 8)
+ck(12, 1846, V((x6 - 0.6, -1.2, 2.1)), V((x6 - 0.1, 2.1, 1.9)), 26, 8)
+ck(12, 1866, KB + V((-1.5, -0.7, 1.55)), DRW + V((0, 0, -0.1)), 28, 2.8)
+ck(12, 1900, KB + V((-0.95, -0.35, 1.2)), DRW, 32, 2.2)
+ck(12, 1950, KB + V((-0.75, -0.05, 1.15)), DRW + V((0, 0, 0.05)), 36, 2.2)
+ck(12, 1990, KB + V((-0.9, 0.05, 1.15)), DRW + V((0, 0.1, 0)), 38, 2.2)
+ck(12, 2040, KB + V((-0.95, -0.12, 1.12)), DRW + V((0, -0.05, 0)), 40, 2.2)
+ck(12, 2090, KB + V((-1.1, 0.05, 1.2)), DRW, 36, 2.4)
+ck(12, 2157, KB + V((-1.4, -0.4, 1.35)), DRW, 30, 2.8)
 # --- B13 over his right shoulder-side onto the page and the hands; push to the nib; pan along the line; arc to the teddy
-ck(13, 2158, PAGE_C + V((0.55, -0.15, 0.55)), PAGE_C + V((0, -0.02, 0.03)), 35, 8)
-ck(13, 2216, PAGE_C + V((0.5, -0.05, 0.5)), PAGE_C + V((0.0, -0.03, 0.02)), 40, 8)
-ck(13, 2270, PAGE_C + V((0.45, 0.05, 0.46)), PAGE_C + V((0.03, -0.03, 0.02)), 42, 8)
-ck(13, 2330, PAGE_C + V((0.42, 0.12, 0.45)), PAGE_C + V((0.05, -0.04, 0.02)), 42, 8)
-ck(13, 2391, PAGE_C + V((0.5, -0.35, 0.45)), V((x7 + 0.58, 1.74, DT + 0.14)), 34, 8)
+ck(13, 2158, PAGE_C + V((0.8, -0.3, 0.75)), PAGE_C + V((0, -0.02, 0.03)), 35, 5.6)
+ck(13, 2216, PAGE_C + V((0.72, -0.15, 0.68)), PAGE_C + V((0.0, -0.04, 0.02)), 36, 5.6)
+ck(13, 2270, PAGE_C + V((0.66, 0.02, 0.62)), PAGE_C + V((0.02, -0.05, 0.02)), 38, 5.6)
+ck(13, 2330, PAGE_C + V((0.62, 0.15, 0.6)), PAGE_C + V((0.03, -0.05, 0.02)), 38, 5.6)
+ck(13, 2391, PAGE_C + V((0.55, -0.4, 0.5)), V((x7 + 0.58, 1.74, DT + 0.14)), 34, 8)
 # --- B14 rise with the fluttering pages, arc down to the page (ghost), push onto the underlined "Winnie" and the stamp
 WN = PAGE_C + V((0.05, 0.20, 0.0))
-ck(14, 2392, PAGE_C + V((0.55, -0.1, 0.45)), PAGE_C + V((0.15, 0.1, 0.12)), 32, 8)
-ck(14, 2440, PAGE_C + V((0.25, -0.30, 0.50)), PAGE_C + V((0.05, 0.12, 0.06)), 36, 8)
-ck(14, 2550, PAGE_C + V((0.1, -0.20, 0.45)), PAGE_C + V((0.05, 0.12, 0.02)), 40, 8)
-ck(14, 2620, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
-ck(14, FEND, WN + V((0.03, -0.14, 0.34)), WN + V((0.01, 0, 0)), 42, 8)
+PCN = PAGE_C + V((0.05, 0.12, 0.0))
+ck(14, 2392, PCN + V((0.55, -0.3, 0.45)), PCN + V((0.1, -0.02, 0.1)), 32, 8)
+ck(14, 2440, PCN + V((-0.38, -0.36, 0.42)), PCN + V((0, 0, 0.06)), 36, 8)
+ck(14, 2500, PCN + V((-0.42, 0.08, 0.36)), PCN + V((0, 0, 0.04)), 38, 8)
+ck(14, 2560, PCN + V((0.12, -0.34, 0.5)), PCN + V((0, 0.02, 0)), 38, 8)
+ck(14, 2610, PCN + V((0.3, -0.15, 0.4)), WN + V((0, -0.02, 0)), 40, 8)
+ck(14, 2650, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
+ck(14, FEND, WN + V((-0.03, -0.1, 0.28)), WN + V((0.01, 0, 0)), 44, 8)
 
 def key_camera():
     prev = None; cuts = set()
@@ -1278,13 +1283,14 @@ def key_camera():
         chs = [pchip(fr, [k[1][i] for k in ks]) for i in range(3)]
         cts = [pchip(fr, [k[2][i] for k in ks]) for i in range(3)]
         cl = pchip(fr, [k[3] for k in ks]); cf = pchip(fr, [k[4] for k in ks])
+        cfd = pchip(fr, [(k[5] - k[1]).length for k in ks])
         for f in range(a, b + 1):
             loc = V([c(f) for c in chs]); tgt = V([c(f) for c in cts])
             e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
             if prev is not None: e.make_compatible(prev)
             prev = e
             cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
-            camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(4.0, cf(f))
+            camd.dof.focus_distance = max(0.1, cfd(f)); camd.dof.aperture_fstop = max(2.0, cf(f))
             cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
             camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
         cuts.add(b)
