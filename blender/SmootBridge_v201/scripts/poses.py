@@ -33,13 +33,14 @@ def stand(head=(0, 0, 0), lean=0.0, arms=None):
                  {'Spine': (0, lean * 0.4, 0), 'Spine1': (0, lean * 0.3, 0), 'Spine2': (0, lean * 0.3, 0),
                   'Neck': (hr * 0.4, hp * 0.4, hy * 0.4), 'Head': (hr * 0.6, hp * 0.6, hy * 0.6)})
 
-def kneel1(head=(0, 0, 0)):
-    """right knee down, left foot planted forward, torso upright, hands resting on the left thigh / hanging"""
+def kneel1(head=(0, 0, 0), lean=0.0):
+    """right knee down, left foot planted forward, torso upright (lean>0 bends forward from the hips), hands resting / hanging"""
     hp, hy, hr = head
     return merge(ARMS_RELAX, {
         'RightUpLeg': (0, 5, 0), 'RightLeg': (0, 88, 0), 'RightFoot': (0, 40, 0),
         'LeftUpLeg': (0, -85, 0), 'LeftLeg': (0, 88, 0), 'LeftFoot': (0, -5, 0),
-        'Spine': (0, 6, 0), 'Spine1': (0, 4, 0), 'Spine2': (0, 2, 0),
+        'Hips': (0, lean * 0.5, 0), 'RightUpLeg': (0, 5 - lean * 0.5, 0), 'LeftUpLeg': (0, -85 - lean * 0.5, 0),
+        'Spine': (0, 6 + lean * 0.2, 0), 'Spine1': (0, 4 + lean * 0.2, 0), 'Spine2': (0, 2 + lean * 0.1, 0),
         'LeftArm': (0, -20, 0), 'LeftForeArm': (0, -40, 0), 'RightArm': (0, -8, 0), 'RightForeArm': (0, -18, 0),
         'Neck': (hr * 0.4, hp * 0.4, hy * 0.4), 'Head': (hr * 0.6, hp * 0.6, hy * 0.6)})
 

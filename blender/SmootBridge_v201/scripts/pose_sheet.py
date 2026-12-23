@@ -3,12 +3,14 @@ import bpy, sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Vector
 import hairfix, body as BD, poses as PS
-a = sys.argv[sys.argv.index('--') + 1:]; RIG, OUT = a[0], a[1]; ONLY = a[2].split(',') if len(a) > 2 else None
+a = sys.argv[sys.argv.index('--') + 1:]; RIG, OUT = a[0], a[1]; ONLY = a[2].split(',') if len(a) > 2 and a[2] else None
+COL = a[3] if len(a) > 3 else 'Main'
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-with bpy.data.libraries.load(RIG, link=False) as (s, d): d.collections = ['Main']
-sc = bpy.context.scene; sc.collection.children.link(bpy.data.collections['Main']); hairfix.apply()
-rig = bpy.data.objects['Main_Rig']; B = BD.Body(rig)
+with bpy.data.libraries.load(RIG, link=False) as (s, d): d.collections = [COL]
+sc = bpy.context.scene; sc.collection.children.link(bpy.data.collections[COL])
+if COL == 'Main': hairfix.apply()
+rig = bpy.data.objects[COL + '_Rig']; B = BD.Body(rig)
 w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.55, 0.78, 0.85, 1)
 sun = bpy.data.objects.new('S', bpy.data.lights.new('S', 'SUN')); sc.collection.objects.link(sun); sun.data.energy = 4; sun.rotation_euler = (math.radians(40), 0, math.radians(70))
 bpy.ops.mesh.primitive_plane_add(size=8); gp = bpy.context.object

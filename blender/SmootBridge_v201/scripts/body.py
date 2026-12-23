@@ -30,20 +30,48 @@ class Body:
             self.parent[n] = p.name[len(P):] if p is not None else None
         self.length = {n: rig.data.bones[P + n].length for n in FK_BONES}
 
-    def solve(self, pose, orient, hips):
+    def solve(self, pose, orient, hips, ik=None):
         """pose: bone -> 3x3 relative rotation (body axes); orient: 3x3 whole-body rotation; hips: world pos of the Hips head.
+        ik: {'R'|'L': (wrist_target, pole_point, hand_rot3x3 or None, weight, hand_weight)} analytic 2-bone arm IK, blended.
         Returns world 4x4 matrices of every FK bone (armature space == world, the rig sits at the origin)."""
         W, R = {}, {}
+        ik = ik or {}
+        E_ = {}
         for n in FK_BONES:
             p = self.parent[n]
             Rrel = pose.get(n, Matrix.Identity(3))
             R[n] = (orient if p is None else R[p]) @ Rrel
-            rot = R[n] @ self.rest[n].to_3x3()
             if p is None:
                 head = Vector(hips)
             else:
                 off = self.rest[p].inverted() @ self.rest[n].translation   # rest head in the parent's bone space
                 head = W[p] @ off
+            side = 'R' if n.startswith('Right') else ('L' if n.startswith('Left') else None)
+            if side in ik and n[len('Right' if side == 'R' else 'Left'):] in ('Arm', 'ForeArm', 'Hand'):
+                T, pole, hrot, w, hw = ik[side]
+                S = 'Right' if side == 'R' else 'Left'
+                part = n[len(S):]
+                if part == 'Arm' and w > 0:
+                    l1 = (self.rest[S + 'ForeArm'].translation - self.rest[S + 'Arm'].translation).length
+                    l2 = (self.rest[S + 'Hand'].translation - self.rest[S + 'ForeArm'].translation).length
+                    d = Vector(T) - head; dist = min(max(d.length, abs(l1 - l2) + 1e-4), l1 + l2 - 1e-4)
+                    dn = d.normalized()
+                    a = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)
+                    a = max(-1.0, min(1.0, a)); ang = math.acos(a)
+                    pv = Vector(pole) - head; pv = (pv - pv.dot(dn) * dn)
+                    pv = pv.normalized() if pv.length > 1e-6 else Vector((0, 0, -1))
+                    E = head + dn * (l1 * math.cos(ang)) + pv * (l1 * math.sin(ang))
+                    E_[side] = (E, head + dn * dist)
+                if part in ('Arm', 'ForeArm') and side in E_ and w > 0:
+                    E, Tc = E_[side]
+                    want = (E - head) if part == 'Arm' else (Tc - head)
+                    cur = (R[n] @ self.rest[n].to_3x3()) @ Vector((0, 1, 0))
+                    Rik = cur.rotation_difference(want.normalized()).to_matrix() @ R[n]
+                    R[n] = R[n].to_quaternion().slerp(Rik.to_quaternion(), w).to_matrix()
+                if part == 'Hand' and hrot is not None and hw > 0:
+                    Rik = hrot @ self.rest[n].to_3x3().inverted()
+                    R[n] = R[n].to_quaternion().slerp(Rik.to_quaternion(), hw).to_matrix()
+            rot = R[n] @ self.rest[n].to_3x3()
             M = rot.to_4x4(); M.translation = head; W[n] = M
         return W
 
@@ -109,13 +137,32 @@ def bake(body, keys, f0, f1, locks=(), grounds=(), step=1, report=None):
         qf[n] = qpchip(fr, [k[1].get(n, Matrix.Identity(3)).to_quaternion() for k in keys])
     of = qpchip(fr, [k[2].to_quaternion() for k in keys])
     hf = vpchip(fr, [k[3] for k in keys])
+    from lib import pchip
+    IKF = {}
+    for side in ('R', 'L'):
+        have = [k for k in keys if side in k[1].get('_ik', {})]
+        if not have: continue
+        def spec(k, j):
+            d = k[1].get('_ik', {})
+            if side in d: return d[side]
+            # nearest key that has it, weight 0
+            near = min(have, key=lambda h: abs(h[0] - k[0]))[1]['_ik'][side]
+            return (near[0], near[1], near[2], 0.0, 0.0)
+        sp = [spec(k, j) for j, k in enumerate(keys)]
+        tf = vpchip(fr, [Vector(x[0]) for x in sp]); pf = vpchip(fr, [Vector(x[1]) for x in sp])
+        wf = pchip(fr, [x[3] for x in sp]) if len(fr) > 1 else (lambda f, v=sp[0][3]: v)
+        hwf = pchip(fr, [x[4] if x[2] is not None else 0.0 for x in sp]) if len(fr) > 1 else (lambda f, v=sp[0][4]: v)
+        hq = qpchip(fr, [(x[2] if x[2] is not None else Matrix.Identity(3)).to_quaternion() for x in sp])
+        IKF[side] = (tf, pf, wf, hq, hwf)
+    def ik_at(f):
+        return {s_: (v[0](f), v[1](f), v[3](f).to_matrix(), max(0.0, min(1.0, v[2](f))), max(0.0, min(1.0, v[4](f)))) for s_, v in IKF.items()}
     held = {}
     corr_prev = Vector()
     out = {}
     for f in range(f0, f1 + 1, step):
         pose = {n: qf[n](f).to_matrix() for n in FK_BONES}
-        orient = of(f).to_matrix(); hips = hf(f)
-        W = body.solve(pose, orient, hips)
+        orient = of(f).to_matrix(); hips = hf(f); ikf = ik_at(f)
+        W = body.solve(pose, orient, hips, ikf)
         corr = Vector()
         act = [l for l in locks if l[1] <= f <= l[2]]
         if act:
@@ -133,7 +180,7 @@ def bake(body, keys, f0, f1, locks=(), grounds=(), step=1, report=None):
                 corr.z += z - zmin
         corr_prev = corr
         hips2 = hips + corr
-        W = body.solve(pose, orient, hips2)
+        W = body.solve(pose, orient, hips2, ikf)
         B = body.basis(W)
         for n in FK_BONES:
             pb = rig.pose.bones[P + n]; pb.rotation_mode = 'QUATERNION'
