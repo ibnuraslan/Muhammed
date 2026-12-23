@@ -41,8 +41,8 @@ the fishing boat's bow (DA KRAS FILMS name board), a life ring on a rope; he gra
 | Watched every frame (12 contact pages of all 1165 preview frames, captions on) + per-batch sheets during the render | done; faults fixed and re-rendered (STATUS.md) |
 | Cast-rig limb check (arm vs torso / other arm / legs, body vs props, every 6th frame) | **0 arm-in-body hits**. Remaining flags: life ring (torus false positive, checked in a side render), f2233 (one kneel→stand transition frame in a wide shot), f1273/1279 (4 vertices of a foot vs the shark's fin, off screen in a face close-up) |
 | clip_scan / limb_check / body_prop_cross (pipeline, MPFB-era) | not applicable: they look for MPFB bone names and find no character on this Mixamo rig (same as C27); replaced by the cast-rig check above |
-| style_check.py | PASS (see `checks/style_check.txt`) |
-| NL-K grade (above the caption band) | see `checks/grade_metrics.txt` |
+| style_check.py (on the preview MP4) | **PASS 5/5** (sat 0.55, vivid 0.51, contrast 0.23, highlights 0.4 %, brightness 0.42, cool sky 100 %) |
+| NL-K grade (preview MP4, above the caption band, every 2nd frame) | luma median 123 (target 90–120; F5 fail >125), p2 17.8, p98 205, SD 50.5, clip 0 %, colourfulness 61, **HSV S 0.55 (target 0.30–0.48)**, V 0.58 |
 
 ## Known limits (honest list for the director)
 1. Faces: the MAIN rig's 22 shape keys carry the acting; in some backlit close-ups (S28, S32) the face is darker than ideal.
@@ -52,4 +52,6 @@ the fishing boat's bow (DA KRAS FILMS name board), a life ring on a rope; he gra
 5. Shark: rigid model with keyed thrash; no jaw animation (the "snap" is a body lunge + SFX).
 6. Sky: the camera sees the tinted CC0 pure-sky HDRI (NL-S: no flat gradients); measured top ≈ #36A9B7, close to but not exactly the old #2CD3D9
    target (AgX cannot output that value).
-7. Casting vs history: the real castaway (Poon Lim) was a young Chinese steward; MAIN is mandated and the VO names no one.
+7. Grade: median luma (123) and saturation (0.55) are a little above the NL-K targets (inside the fail lines). A compositor tweak
+   (saturation 0.9, exposure −0.2) would fix it but was not applied, so the package stays identical to the watched preview.
+8. Casting vs history: the real castaway (Poon Lim) was a young Chinese steward; MAIN is mandated and the VO names no one.

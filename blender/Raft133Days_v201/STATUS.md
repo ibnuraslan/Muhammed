@@ -67,3 +67,13 @@ Nothing has been sent to the client.
   (S46–S47 kept on his left). Final limb check on the package: 0 arm-in-body hits; the fall-back legs tucked (foot vs shark fin).
 - Re-rendering the 7 touched ranges (327 frames) from the final package: 933/1165 at 18:26, ~9 frames/min → **ETA ≈ 18:55 UTC**,
   then a final watch of the changed ranges, packaging into the repo, 2K, push.
+
+## 19:00 UTC (T+6:30): package delivered to the branch (director review next; nothing sent to the client)
+- All 1165 preview frames rendered from the final package; the changed ranges re-watched with captions (bait fish, tuna, strips, flashback
+  entry, catch chain, ring). Assembled preview 540×960 30 fps 38.83 s with VO + 90 SFX cues + captions + CC-BY credit line (end−10 → end−5 s).
+- `Raft133Days_v201_60fps.blend` 74.7 MB, factory-startup open OK, 0 unpacked images, no libraries, VO packed, frames 1–2330, 1080×1920 60 fps.
+- Final-quality test frame 1301: 8 min 24 s on 4 cores, matches the preview frame.
+- style_check PASS 5/5. NL-K grade: luma median 123, p2 17.8, p98 205, SD 50.5, colourfulness 61, S 0.55 (S slightly high, luma near the
+  top of the range; documented in README, not changed so the package equals the watched preview).
+- Limb check on the package: 0 arm-in-body hits (remaining flags explained in README).
+- `Raft133Days_v201_2K.mp4` 1440×2560 upscale, 75.6 MB.

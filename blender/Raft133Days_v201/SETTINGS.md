@@ -15,6 +15,12 @@
 | Output | PNG 8-bit RGB → `//render/Raft133Days_####.png` |
 | Camera | `FilmCam` (one camera, keyed every frame) |
 
+## Measured render time
+- Final settings, 1080×1920, 96 spp adaptive, frame 1301 (tin close-up, raft, sea, MAIN): **8 min 24 s on a 4-core cloud CPU** (with a video
+  encode running in parallel). Full film 2330 frames ≈ 300–330 CPU-hours at that rate (a GPU farm node is typically 10–30× faster).
+  The frame was compared with the preview frame: same image (sampling noise only).
+- Preview (540×960, 5 spp + OIDN, light paths 3/1/1/2, motion blur): ≈14 s per frame per 2-thread worker, 2 workers.
+
 ## Audio and captions (not inside the render)
 The VO is in the sequencer for sync reference only. The finished mix (VO + 90 SFX cues on visible actions + a low sea bed) is built by
 `scripts/mix_sfx.py`; captions in the client's fixed style plus the CC-BY credit line (end−10 s → end−5 s) by `scripts/captions.py`,

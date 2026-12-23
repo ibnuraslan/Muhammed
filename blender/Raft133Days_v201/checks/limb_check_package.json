@@ -1,0 +1,79 @@
+{
+ "step": 6,
+ "frames_checked": 389,
+ "hits": {
+  "1249": {
+   "body>Sea_Object_15.001": 55
+  },
+  "1261": {
+   "body>Sea_Object_15.001": 55
+  },
+  "1273": {
+   "body>Sea_Object_15.001": 4
+  },
+  "1279": {
+   "body>Sea_Object_15.001": 10
+  },
+  "2233": {
+   "body>Raft_Raft_0": 89
+  },
+  "2263": {
+   "body>RingHeld": 1960
+  },
+  "2269": {
+   "body>RingHeld": 1939
+  },
+  "2275": {
+   "body>RingHeld": 1914
+  },
+  "2281": {
+   "body>RingHeld": 1893
+  },
+  "2287": {
+   "body>RingHeld": 1874
+  },
+  "2293": {
+   "body>RingHeld": 1867
+  },
+  "2299": {
+   "body>RingHeld": 1866
+  },
+  "2305": {
+   "body>RingHeld": 1866
+  },
+  "2311": {
+   "body>RingHeld": 1866
+  },
+  "2317": {
+   "body>RingHeld": 1866
+  },
+  "2323": {
+   "body>RingHeld": 1866
+  },
+  "2329": {
+   "body>RingHeld": 1866
+  }
+ },
+ "ranges": [
+  [
+   1249,
+   1249
+  ],
+  [
+   1261,
+   1261
+  ],
+  [
+   1273,
+   1279
+  ],
+  [
+   2233,
+   2233
+  ],
+  [
+   2263,
+   2329
+  ]
+ ]
+}
