@@ -33,7 +33,7 @@ stance(1347, -0.12, -0.62, 0, 'stand')               # S30-S31 the tin overhead,
 stance(1452, 0.0, 0.2, -30, 'kneel')                 # S32 eating (shark strips on the line behind)
 stance(1503, 0.0, 0.0, -90, 'stand', z=SHIP_DECK_Z)  # S33-S35 flashback on the ship deck, at the rail (facing -Y, the sea side)
 stance(1646, 0.05, 0.05, 30, 'heels')                # S36-S38 alone on the raft
-stance(1826, 0.18, -1.0, 150, 'kneel')                # S39-S41 by the line (present)
+stance(1826, -0.22, -1.18, 90, 'stand')                # S39-S41 by the line (present)
 stance(2019, 0.05, 0.0, 30, 'heels')                 # S42 time-lapse (poses jump)
 stance(2031, 0.1, -0.3, 0, 'kneel'); stance(2043, -0.2, 0.3, 180, 'stand'); stance(2055, 0.0, 0.0, 90, 'heels'); stance(2067, 0.15, 0.1, -40, 'kneel')
 stance(2078, 0.05, 0.0, 20, 'heels')                 # S43 counter

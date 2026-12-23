@@ -51,3 +51,10 @@ Nothing has been sent to the client.
   devices during whips (every device now ends before the next whip), S36 top-down raft too small (crane 7 m), S38 item sweep (speckle + blurry
   log close-ups → the four items laid out together, one slow push).
 - CREDITS.md and SETTINGS.md written; credit line names all 11 CC-BY authors.
+
+## 17:25 UTC (T+4:53)
+- Preview: 942/1165 frames; rate 8–9 frames/min (≈7 s/frame overall) → remaining 223 frames, **ETA ≈ 17:52 UTC**.
+- More faults found by watching and fixed (ranges re-rendered from the updated package): S12 haul read as kneeling in the water (a wave crest
+  over the deck → keyed local sea dip under the raft for that shot only, camera higher), S13 knife beat was a full-frame tuna (wider, higher),
+  S15 showed only his back at the line (camera moved to the sea side of the line, facing him), S39–S41 catch chain was empty sky
+  (closer two-item framing, MAIN beside the line), S38 outline speckle on the whip out (device shortened).

@@ -18,6 +18,30 @@ vl.layer_collection.children['LIB'].exclude = False
 C_CH = coll('CHAR'); C_FX = coll('FX'); C_DEV = coll('DEVICES')
 RR = bpy.data.objects['RaftRig']
 for _n in ('Ocean', 'SeaFar', 'Deep'): bpy.data.objects[_n].cycles.use_motion_blur = False
+# local sea dip under the raft (keyed on only where a wave crest washed over the deck: S12)
+_oc = bpy.data.objects['Ocean']; _md = _oc.modifiers.new('RaftDip', 'NODES'); _ng = bpy.data.node_groups.new('RaftDip', 'GeometryNodeTree'); _md.node_group = _ng
+_ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+_ng.interface.new_socket('Strength', in_out='INPUT', socket_type='NodeSocketFloat')
+_ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+_N = _ng.nodes; _L = _ng.links; _gi = _N.new('NodeGroupInput'); _go = _N.new('NodeGroupOutput')
+_oi = _N.new('GeometryNodeObjectInfo'); _oi.inputs['Object'].default_value = RR; _oi.transform_space = 'RELATIVE'
+_pos = _N.new('GeometryNodeInputPosition'); _sx = _N.new('ShaderNodeSeparateXYZ'); _L.new(_pos.outputs[0], _sx.inputs[0])
+_so = _N.new('ShaderNodeSeparateXYZ'); _L.new(_oi.outputs['Location'], _so.inputs[0])
+_dx = _N.new('ShaderNodeMath'); _dx.operation = 'SUBTRACT'; _L.new(_sx.outputs['X'], _dx.inputs[0]); _L.new(_so.outputs['X'], _dx.inputs[1])
+_dy = _N.new('ShaderNodeMath'); _dy.operation = 'SUBTRACT'; _L.new(_sx.outputs['Y'], _dy.inputs[0]); _L.new(_so.outputs['Y'], _dy.inputs[1])
+_cm = _N.new('ShaderNodeCombineXYZ'); _L.new(_dx.outputs[0], _cm.inputs['X']); _L.new(_dy.outputs[0], _cm.inputs['Y'])
+_ln = _N.new('ShaderNodeVectorMath'); _ln.operation = 'LENGTH'; _L.new(_cm.outputs[0], _ln.inputs[0])
+_mr = _N.new('ShaderNodeMapRange'); _mr.interpolation_type = 'SMOOTHSTEP'; _L.new(_ln.outputs['Value'], _mr.inputs['Value'])
+_mr.inputs['From Min'].default_value = 1.6; _mr.inputs['From Max'].default_value = 3.2; _mr.inputs['To Min'].default_value = -0.22; _mr.inputs['To Max'].default_value = 0.0
+_mu = _N.new('ShaderNodeMath'); _mu.operation = 'MULTIPLY'; _L.new(_mr.outputs['Result'], _mu.inputs[0]); _L.new(_gi.outputs['Strength'], _mu.inputs[1])
+_of = _N.new('ShaderNodeCombineXYZ'); _L.new(_mu.outputs[0], _of.inputs['Z'])
+_sp = _N.new('GeometryNodeSetPosition'); _L.new(_gi.outputs['Geometry'], _sp.inputs['Geometry']); _L.new(_of.outputs[0], _sp.inputs['Offset'])
+_L.new(_sp.outputs[0], _go.inputs[0])
+for _f, _v in ((1, 0.0), (498, 0.0), (499, 1.0), (540, 1.0), (541, 0.0)):
+    gn_key(_oc, 'Strength', _f, _v, mod='RaftDip')
+for _fc in iter_fcurves(_oc.animation_data.action):
+    if 'RaftDip' in _fc.data_path:
+        for _k in _fc.keyframe_points: _k.interpolation = 'CONSTANT'
 SH = {}   # shot id -> (f0, f1)
 for sid, a, b in [(1, 1, 47), (2, 47, 86), (3, 86, 127), (4, 127, 181), (5, 181, 225), (6, 225, 275), (7, 275, 309), (8, 309, 348),
                   (9, 348, 410), (10, 410, 452), (11, 452, 499), (12, 499, 536), (13, 536, 589), (14, 589, 643), (15, 643, 705),
