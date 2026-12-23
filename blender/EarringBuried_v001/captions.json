@@ -1,11 +1,149 @@
-{"fps":60,"frame_start":1,"frame_end":1413,"source":"reference caption on-times, BREAKDOWN.md s1 (no client VO yet)",
-"chunks":[
-["the back",0.00],["of your earring",0.50],["can get",1.00],["buried inside",1.50],["your earlobe",2.25],
-["even though it's",3.25],["much wider",3.75],["than the hole",4.25],
-["you see",5.50],["if you",6.00],["slide it",6.25],["too far",6.75],["up the post",7.25],
-["it pinches",8.25],["your earlobe",8.75],["between the back",9.25],["and the stud",10.00],
-["and over time",11.00],["that pressure",12.00],["can break",12.50],["the skin",13.00],
-["letting the back",14.00],["sink in",14.50],
-["as your",15.75],["earlobe swells",16.00],["it can cover",17.00],["the two",17.50],["gold loops",18.00],["on the back",18.50],
-["and when you",19.50],["take the",19.75],["stud out",20.00],["the whole back",21.00],["can stay buried",21.75],["under your skin",22.50]
-],"end":23.55}
+{
+ "fps": 60,
+ "frame_start": 1,
+ "frame_end": 1448,
+ "source": "client VO word timings (faster-whisper small.en, vo/EarringBuried_VO.words.json)",
+ "chunks": [
+  [
+   "the back",
+   0.0
+  ],
+  [
+   "of your earring",
+   0.36
+  ],
+  [
+   "can get",
+   1.04
+  ],
+  [
+   "buried inside",
+   1.4
+  ],
+  [
+   "your earlobe",
+   2.38
+  ],
+  [
+   "even though it's",
+   3.46
+  ],
+  [
+   "much wider",
+   3.92
+  ],
+  [
+   "than the hole",
+   4.56
+  ],
+  [
+   "you see",
+   5.72
+  ],
+  [
+   "if you",
+   6.14
+  ],
+  [
+   "slide it",
+   6.5
+  ],
+  [
+   "too far",
+   6.88
+  ],
+  [
+   "up the post",
+   7.38
+  ],
+  [
+   "it pinches",
+   8.28
+  ],
+  [
+   "your earlobe",
+   8.82
+  ],
+  [
+   "between the back",
+   9.58
+  ],
+  [
+   "and the stud",
+   10.32
+  ],
+  [
+   "and over time",
+   11.44
+  ],
+  [
+   "that pressure",
+   12.38
+  ],
+  [
+   "can break",
+   12.92
+  ],
+  [
+   "the skin",
+   13.44
+  ],
+  [
+   "letting the back",
+   14.3
+  ],
+  [
+   "sink in",
+   14.86
+  ],
+  [
+   "as your",
+   16.02
+  ],
+  [
+   "earlobe swells",
+   16.32
+  ],
+  [
+   "it can cover",
+   17.42
+  ],
+  [
+   "the two",
+   18.02
+  ],
+  [
+   "gold loops",
+   18.46
+  ],
+  [
+   "on the back",
+   19.02
+  ],
+  [
+   "and when you",
+   20.02
+  ],
+  [
+   "take the",
+   20.38
+  ],
+  [
+   "stud out",
+   20.64
+  ],
+  [
+   "the whole back",
+   21.5
+  ],
+  [
+   "can stay buried",
+   22.22
+  ],
+  [
+   "under your skin",
+   23.08
+  ]
+ ],
+ "end": 24.11
+}

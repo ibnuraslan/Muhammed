@@ -1,12 +1,14 @@
 # EarringBuried v001: timing (60 fps, film frames)
 
-No client VO yet. The film is timed to the competitor reel's caption on-times (BREAKDOWN.md s1), using the client's
+RETIMED to the client VO (vo/EarringBuried_VO.mp3, 24.11 s) with retime_to_vo.py and vo/anchors.json (caption-chunk starts ->
+spoken word starts from vo/EarringBuried_VO.words.json). The tables below are the ORIGINAL (pre-VO) timeline; the retimed
+outline frames are in the last table. Originally timed to the competitor reel's caption on-times, using the client's
 verbatim script. When the VO arrives: transcribe it, write `anchors.json` mapping each caption start below to the VO word time,
 then run `blender/pipeline/retime_to_vo.py -- anchors.json VO.mp3 out.blend` and update the frame range in SETTINGS.md.
 Everything is keyframe-driven (rig empties, object properties, camera, hair phase), so a retime moves it all;
 there are no Scene Time / particle / Build-modifier clocks (fix_scene_time.py has nothing to fix).
 
-Frame range: 1-1414 (23.55 s).
+Frame range after the VO retime: **1-1448 (24.11 s)**.
 
 ## Sentences
 | # | Sentence | start s | end s | frames |
@@ -96,3 +98,21 @@ Frame range: 1-1414 (23.55 s).
 | loops | 17.95 | 18.65 | 1078-1120 |
 | stud | 20.00 | 20.75 | 1201-1246 |
 | back | 21.00 | 21.80 | 1261-1309 |
+
+## Outline events after the VO retime (film frames, 60 fps)
+| object | word | start | end |
+|---|---|---|---|
+| back | | 6 (0.09 s) | 47 |
+| lobe | | 144 (2.38 s) | 190 |
+| back | | 240 (3.98 s) | 275 |
+| hole | | 278 (4.61 s) | 314 |
+| post | | 444 (7.38 s) | 482 |
+| lobe | | 530 (8.82 s) | 579 |
+| back | | 585 (9.73 s) | 617 |
+| stud | | 620 (10.32 s) | 670 |
+| lobe | | 807 (13.43 s) | 841 |
+| back | | 862 (14.36 s) | 907 |
+| lobe | | 980 (16.32 s) | 1020 |
+| loops | | 1106 (18.42 s) | 1151 |
+| stud | | 1239 (20.63 s) | 1278 |
+| back | | 1291 (21.50 s) | 1337 |

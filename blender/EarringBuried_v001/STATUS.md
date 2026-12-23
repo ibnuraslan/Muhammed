@@ -57,3 +57,15 @@
   still shows the old faulty outline at 2.25-2.9 s).
 - Package pushed for safekeeping: EarringBuried_v001_60fps.blend (md5 36f7aefc..., 24.7 MB) — ON HOLD, not watched in full.
 - Next: client VO (24.11 s) arrived -> word timings, retime, skin/exposure confirm, full preview with VO + captions.
+
+## 00:43 UTC: status 5 (retimed to the client VO; full preview running)
+- VO: vo/EarringBuried_VO.mp3 (24.11 s, from claude/beautiful-ptolemy-c5vrcq a9fd430a). Word timings: faster-whisper small.en
+  -> vo/EarringBuried_VO.words.json (transcript matches the script word for word). vo/anchors.json maps each caption-chunk start
+  to its spoken word; retime_to_vo.py warped all 545 keys; frame range now 1-1448; captions.json rebuilt on the VO timings.
+- Checks on the retimed file: camera_check PASS (longest near-static 0.05 s, no 2 s window without a framing change);
+  clearance_check 0 frames under 1.1 cm; test stills (review/teststills_vo/) show each outline on its word; grade luma 107-120,
+  colourfulness 56-70 (ok), saturation 0.57-0.65 (above 0.48 target, noted).
+- Skin/exposure fix from the director is in this build (exposure -1.2, soft 14 cm key, specular 0.40, skin toward #CC7F5C).
+- Package EarringBuried_v001_60fps.blend (md5 a7cb8d6c..., VO packed) — ON HOLD until watched in full.
+- Full preview 540x960 30 fps (724 frames) started 00:40 UTC from that exact package; measured ~25-35 s/frame => ETA ~06:40 UTC.
+  Then: watch every page, NEG/style_check/clip_scan, review/full_v1.mp4 (VO + captions) and the 2K upscale.
