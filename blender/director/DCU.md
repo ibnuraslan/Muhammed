@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- FIC-004 (fiction, Dec 23 2026): no DCU appearances (client rule: narrated story only). Cast in-story only: MAIN = father (lead, ~76 %), SECOND = millionaire Victor Crowe (suit overlay), OLDER = LETHE technician (lab coat).
