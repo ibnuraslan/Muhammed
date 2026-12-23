@@ -304,7 +304,7 @@ for f, ln, pt, yw, tl in ((2023, -4, 16, 0, 0), (2040, -2, 12, 4, 2), (2060, -2,
 def belly_hands(f, br=0.0):
     for s_, sg in (('R', -1), ('L', 1)):
         handL(MAIN, s_, f, (0.16 + br, sg * 0.085, 1.02), (0.1, -sg * 0.7, 0.55), (-1, 0, 0), 1.0, 'low'); grip(MAIN, f, s_, 'relaxed')
-for s_ in ('R', 'L'): rest(MAIN, s_, 2023)
+belly_hands(2023)        # hands land on his belly at once (an IK blend from rest swung the arm up through the air)
 belly_hands(2048)
 for k, f in enumerate(range(2232, 2272, 6)):
     MAIN.LG[f] = dict(MAIN.LG[2023]); MAIN.LG[f]['RightFoot'] = (-20 + (14 if k % 2 else -4), 0, (8 if k % 2 else -6)); MAIN.LG[f]['_d'] = 0.0

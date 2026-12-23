@@ -106,3 +106,10 @@
 - Watched 1545–2010 on builds p11–p13. Fixed: 2y raised fist at the frame edge (dropped; a nod), 3b camera behind his head (the back of
   his head filled the lower half) → moved off his eye-line. Burns, embers, the "five empty slots" wide and the face beats read.
 - Pass at film frame ~2225 of 3270. ~520 frames left (incl. the re-rendered ranges) × ~10.5 s → **ETA ≈ 22:20 UTC**.
+
+## 21:12 UTC (T+8:42)
+- Watched 2011–2390. Fixed: lying down, his arm swung straight up while the hands blended to his belly (now on the belly at once);
+  the pillow face close-ups showed the eyes as white crescents (closed-lid shapes with the eyeball showing) → those three set-ups
+  (3h, 3k, 4c) are now medium shots from above with the face clearly readable and eyes closed; 4a tilted from the window onto a plain
+  wall (empty frame) → it stays on the window. Ranges re-rendering on build p15.
+- Pass at film frame ~2400 of 3270 (≈10.5 s/frame). **ETA ≈ 22:45 UTC**.
