@@ -27,7 +27,8 @@ for n in sc.compositing_node_group.nodes:
 if not sc.sequence_editor: sc.sequence_editor_create()
 try:
     se = sc.sequence_editor
-    se.strips.new_sound('VO', VO, 1, 1)
+    if not any(getattr(st_, 'type', '') == 'SOUND' for st_ in se.strips_all):
+        se.strips.new_sound('VO', VO, 1, 1)
 except Exception as e: print('VO strip', e)
 # ---- debris scatter meshes: decimate (far ground dressing, 2% of the scatter)
 for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and len(m.polygons) > 20000]:
@@ -37,27 +38,56 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
     n0 = len(me.polygons); me.clear_geometry(); 
     import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
     bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.polygons))
-# ---- textures
+# ---- supporting cast meshes halved (judge / guards are never closer than a medium shot; weights carry through Decimate)
+for on, ratio in (('Judge_Body', 0.5), ('Judge_Robe', 0.5), ('GuardA_Body', 0.5), ('GuardB_Body', 0.5)):
+    o = bpy.data.objects.get(on)
+    if not o or o.data.users != 1: continue
+    n0 = len(o.data.polygons)
+    d = o.modifiers.new('PkgDec', 'DECIMATE'); d.ratio = ratio
+    while o.modifiers[0] != d: bpy.ops.object.modifier_move_up({'object': o}, modifier='PkgDec') if False else o.modifiers.move(len(o.modifiers) - 1, 0)
+    with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
+        bpy.ops.object.modifier_apply(modifier='PkgDec')
+    print('decimated', on, n0, '->', len(o.data.polygons))
+# ---- the two guards share one mesh (object-level material slots keep their own uniform colours)
+import hashlib
+ga, gb = bpy.data.objects.get('GuardA_Body'), bpy.data.objects.get('GuardB_Body')
+if ga and gb and ga.data != gb.data and len(ga.data.vertices) == len(gb.data.vertices):
+    mats = [s_.material for s_ in gb.material_slots]
+    old = gb.data; gb.data = ga.data
+    for i, s_ in enumerate(gb.material_slots):
+        s_.link = 'OBJECT'; s_.material = mats[i]
+    for i, s_ in enumerate(ga.material_slots):
+        m_ = s_.material; s_.link = 'OBJECT'; s_.material = m_
+    if old.users == 0: bpy.data.meshes.remove(old)
+    print('guards share one mesh')
+# ---- textures: dedupe by pixel-file hash (GLB images have no file path), recompress big non-alpha maps (EXR included) to JPEG
+def ihash(im):
+    if im.packed_file: return hashlib.md5(im.packed_file.data).hexdigest()
+    try: return hashlib.md5(open(bpy.path.abspath(im.filepath), 'rb').read()).hexdigest()
+    except Exception: return 'name:' + im.name
 seen = {}
 for im in list(bpy.data.images):
     if im.source != 'FILE' or im.users == 0: continue
-    key = os.path.basename(im.filepath).replace('.001', '')
-    if key in seen and seen[key].size[:] == im.size[:]:
-        im.user_remap(seen[key]); continue
-    seen[key] = im
+    k = ihash(im)
+    if k in seen and seen[k].size[:] == im.size[:]:
+        im.user_remap(seen[k]); print('dedupe', im.name, '->', seen[k].name); continue
+    seen[k] = im
+for im in list(seen.values()):
     name = os.path.basename(im.filepath) or im.name
-    is_hdr = name.lower().endswith('.hdr')
-    has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
-                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
+    low = name.lower()
+    is_hdr = low.endswith('.hdr')
+    has_alpha = 'alpha' in low or (low.endswith('.png') and any(k_ in low for k_ in ('leaf', 'logo')))
     big = im.size[0] * im.size[1] >= 1024 * 1024
-    if is_hdr or has_alpha or not big or 'Main_' in im.name and False:
+    if is_hdr or has_alpha:
         continue
     w, h = im.size
-    if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
-    p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg')
+    if ('normal' in low or 'nor_gl' in low or low.endswith('_rm') or 'rough' in low) and w > 2048: im.scale(2048, 2048)
+    if 'cover' in low and max(w, h) > 512:        # book-cover textures (dozens of them, seen tiny on the shelves)
+        k_ = 512 / max(w, h); im.scale(max(8, int(w * k_)), max(8, int(h * k_)))
+    p = os.path.join(TMP, ''.join(c for c in os.path.splitext(name)[0] if c.isalnum() or c in '_-.') + '_' + str(abs(hash(im.name)) % 100000) + '.jpg')
     cs = im.colorspace_settings.name
     im.file_format = 'JPEG'
-    im.save(filepath=p, quality=90)
+    im.save(filepath=p, quality=88)
     new = bpy.data.images.load(p); new.colorspace_settings.name = cs; new.alpha_mode = 'NONE'
     im.user_remap(new); new.name = im.name + '_j'
 for im in list(bpy.data.images):
