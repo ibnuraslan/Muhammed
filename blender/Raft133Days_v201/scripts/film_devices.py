@@ -33,7 +33,7 @@ dev('bird', 6, LIME, 'outline', on(826, 28))
 dev('shark', 7, RED, 'outline', on(1074, 20))
 dev('container', 8, LIME, 'outline', on(1324, 10))
 dev('ship', 10, RED, 'outline', on(1572, 12, 0.8))
-dev('items', 40, LIME, 'outline', on(1755, 34))
+dev('items', 40, LIME, 'outline', on(1755, 24))
 for k, f0 in enumerate((1893, 1914, 1951, 1983)):
     dev('chain%d' % k, 20 + k, LIME, 'fill', on(f0, 22, 0.8))
 dev('ring', 31, LIME, 'outline', on(2252, 16))

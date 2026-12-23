@@ -160,7 +160,7 @@ LEGS = {
     'kneel1': (-0.40, {'LeftUpLeg': (85, 0, -5), 'LeftLeg': (-85, 0, 0), 'LeftFoot': (0, 0, 0), 'RightUpLeg': (-5, 0, 4), 'RightLeg': (-95, 0, 0), 'RightFoot': (40, 0, 0)}),
     'stand': (0.0, {'LeftUpLeg': (0, 0, 0), 'RightUpLeg': (0, 0, 0), 'LeftLeg': (0, 0, 0), 'RightLeg': (0, 0, 0), 'LeftFoot': (0, 0, 0), 'RightFoot': (0, 0, 0)}),
     'brace': (-0.12, {'LeftUpLeg': (28, 0, -6), 'RightUpLeg': (8, 0, 6), 'LeftLeg': (-40, 0, 0), 'RightLeg': (-22, 0, 0), 'LeftFoot': (10, 0, 0), 'RightFoot': (12, 0, 0)}),
-    'sitback': (-0.78, {'LeftUpLeg': (115, 0, -12), 'RightUpLeg': (115, 0, 12), 'LeftLeg': (-105, 0, 0), 'RightLeg': (-105, 0, 0), 'LeftFoot': (-5, 0, 0), 'RightFoot': (-5, 0, 0)}),
+    'sitback': (-0.78, {'LeftUpLeg': (128, 0, -14), 'RightUpLeg': (128, 0, 14), 'LeftLeg': (-130, 0, 0), 'RightLeg': (-130, 0, 0), 'LeftFoot': (10, 0, 0), 'RightFoot': (10, 0, 0)}),
 }
 LEGBONES = ['LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg', 'LeftFoot', 'RightFoot']
 STANCES = []   # (frame, x, y, yaw, legs, deck_z, interp)

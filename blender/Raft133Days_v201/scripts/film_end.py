@@ -8,7 +8,7 @@ c3 = feather('ChainFeather'); c3.parent = RR; c3.location = on_line(0.60); c3.ro
 c4 = hang_strip_mesh('ChainShark', L=0.34, W=0.05, mat=M_SHSTRIP); c4.parent = RR; c4.location = on_line(0.80); c4.rotation_euler = (0, 0, math.radians(90))
 for k, o in enumerate((c1, c2, c3, c4)):
     set_index(o, 20 + k); show_between(o, 1826, 2019); CH.append(o)
-rest_hands(1826, l_up=0.88, r_up=0.88, fwd=0.06)
+rest_hands(1826)
 bodies([(1826, 0, -14, -40, 2), (1860, 0, -12, -20, -2), (1893, 0, -12, -4, 2), (1930, 0, -12, 14), (1960, 0, -10, 28, -2), (1990, 2, 0, 8), (2019, 2, 2, 0)])
 face(1826, 'determined'); face(1846, 'focus'); face(1866, 'knowing'); face(1890, 'wonder'); face(1912, 'knowing'); face(1934, 'halfsmile')
 face(1956, 'sly'); face(1976, 'knowing'); face(1992, 'proud', 5); face(2006, 'grin')

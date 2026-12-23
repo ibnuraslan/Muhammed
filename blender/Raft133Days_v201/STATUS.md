@@ -58,3 +58,12 @@ Nothing has been sent to the client.
   over the deck → keyed local sea dip under the raft for that shot only, camera higher), S13 knife beat was a full-frame tuna (wider, higher),
   S15 showed only his back at the line (camera moved to the sea side of the line, facing him), S39–S41 catch chain was empty sky
   (closer two-item framing, MAIN beside the line), S38 outline speckle on the whip out (device shortened).
+
+## 18:27 UTC (T+5:55)
+- Main pass finished 17:48; the assembled preview (captions + SFX) was watched frame by frame (12 contact pages, all 1165 frames).
+  That pass found: 3 black frames at the flashback entry (camera inside the ship hull → whip out beside the hull first), murky underwater
+  stretches (bait fish and tuna lifted near the surface), cut strips buried in the logs, a head crop in S14, outline speckle on the S38 whip,
+  the catch chain still mostly sky (MAIN now kneels under the line with the catches round his head), the camera passing through the life ring
+  (S46–S47 kept on his left). Final limb check on the package: 0 arm-in-body hits; the fall-back legs tucked (foot vs shark fin).
+- Re-rendering the 7 touched ranges (327 frames) from the final package: 933/1165 at 18:26, ~9 frames/min → **ETA ≈ 18:55 UTC**,
+  then a final watch of the changed ranges, packaging into the repo, 2K, push.

@@ -33,7 +33,7 @@ stance(1347, -0.12, -0.62, 0, 'stand')               # S30-S31 the tin overhead,
 stance(1452, 0.0, 0.2, -30, 'kneel')                 # S32 eating (shark strips on the line behind)
 stance(1503, 0.0, 0.0, -90, 'stand', z=SHIP_DECK_Z)  # S33-S35 flashback on the ship deck, at the rail (facing -Y, the sea side)
 stance(1646, 0.05, 0.05, 30, 'heels')                # S36-S38 alone on the raft
-stance(1826, -0.22, -1.18, 90, 'stand')                # S39-S41 by the line (present)
+stance(1826, -0.22, 0.0, 0, 'kneel')                # S39-S41 by the line (present)
 stance(2019, 0.05, 0.0, 30, 'heels')                 # S42 time-lapse (poses jump)
 stance(2031, 0.1, -0.3, 0, 'kneel'); stance(2043, -0.2, 0.3, 180, 'stand'); stance(2055, 0.0, 0.0, 90, 'heels'); stance(2067, 0.15, 0.1, -40, 'kneel')
 stance(2078, 0.05, 0.0, 20, 'heels')                 # S43 counter
@@ -121,13 +121,13 @@ key_hide(HOOK, 977, False); key_hide(HOOK, 1200, True)
 LANDA = V3((1.65, -0.40, -0.10))
 key_loc(E_LE, 225, cR2 + V3((0, 0, -0.22))); key_loc(E_LE, 236, cR2 + V3((-0.25, -0.05, -0.30)))
 key_loc(E_LE, 248, cR2 + V3((0.25, 0, 0.05))); key_loc(E_LE, 258, (1.20, -0.32, 0.55)); key_loc(E_LE, 268, LANDA)
-key_loc(E_LE, 290, LANDA + V3((-0.05, 0, -0.32))); key_loc(E_LE, 300, LANDA + V3((-0.08, 0.0, -0.36)))
+key_loc(E_LE, 290, LANDA + V3((-0.05, 0, -0.16))); key_loc(E_LE, 300, LANDA + V3((-0.08, 0.0, -0.18)))
 line_sag(225, 0.0); line_sag(268, -0.05); line_sag(290, -0.02)
 splash('SplashCast', LANDA, 268, n=14, spread=0.15, up=0.6, size=0.010); ripple('RipCast', LANDA + V3((0, 0, 0.02)), 268, 0.22, 30)
 # small fish darts in and bites (296), yanked out (312), dangles
 SF = dup_tree(sfish, 'Bait'); set_index(SF, 3)
 SF.rotation_mode = 'XYZ'
-key_loc(SF, 275, (2.45, -1.05, -0.42), (0, 0, 40)); key_loc(SF, 288, (1.85, -0.62, -0.38), (0, 0, 52)); key_loc(SF, 296, LANDA + V3((-0.07, -0.03, -0.37)), (0, 0, 60))
+key_loc(SF, 275, (2.30, -0.95, -0.24), (0, 0, 40)); key_loc(SF, 288, (1.85, -0.62, -0.22), (0, 0, 52)); key_loc(SF, 296, LANDA + V3((-0.07, -0.03, -0.21)), (0, 0, 60))
 wiggle(SF, 275, 296, axis=2, amp=14, period=8, base=(0, 0, 50))
 # from 296 the fish rides the line end (parent switch via a held copy)
 SF2 = dup_tree(sfish, 'Hooked'); set_index(SF2, 3)
@@ -140,7 +140,7 @@ sfish.location = (0, 0, -50)
 for f, p in ((308, local_pt(308, 0.50, -0.15, 0.95)), (320, local_pt(320, 0.46, -0.26, 1.10)), (335, local_pt(335, 0.44, -0.27, 1.12)),
              (348, local_pt(348, 0.42, -0.25, 1.08)), (380, local_pt(380, 0.42, -0.25, 1.06)), (410, local_pt(410, 0.44, -0.22, 1.04))):
     hand('R', f, p, swing=75, twist=10)
-key_loc(E_LE, 306, LANDA + V3((-0.12, 0, -0.30))); key_loc(E_LE, 312, (1.25, -0.30, 0.25))
+key_loc(E_LE, 306, LANDA + V3((-0.12, 0, -0.14))); key_loc(E_LE, 312, (1.25, -0.30, 0.25))
 sc.frame_set(330); cH = grip_world('R', 330, 'fist')[0]
 key_loc(E_LE, 322, cH + V3((0.08, 0.02, -0.26))); key_loc(E_LE, 334, cH + V3((-0.03, -0.01, -0.29)))
 for f in range(348, 410, 12):
@@ -155,14 +155,14 @@ for f, p in ((426, local_pt(426, 0.55, -0.14, 0.78)), (442, local_pt(442, 0.60, 
     hand('R', f, p, swing=55, twist=10)
 DROPB = V3((0.98, -0.30, -0.10))
 c_ = grip_world('R', 426, 'fist')[0]; key_loc(E_LE, 426, c_ + V3((0.03, 0, -0.28)))
-key_loc(E_LE, 442, DROPB); key_loc(E_LE, 470, DROPB + V3((0.15, -0.1, -0.55))); key_loc(E_LE, 490, DROPB + V3((0.25, -0.15, -0.70)))
+key_loc(E_LE, 442, DROPB); key_loc(E_LE, 470, DROPB + V3((0.15, -0.1, -0.30))); key_loc(E_LE, 490, DROPB + V3((0.25, -0.15, -0.35)))
 splash('SplashBait', DROPB, 442, n=12, spread=0.12, up=0.5, size=0.009); ripple('RipBait', DROPB + V3((0, 0, 0.02)), 442, 0.2, 30)
 bodies([(426, 14, 30, -2), (452, 18, 36, -2), (499, 18, 38, 0)])
 face(426, 'focus'); face(446, 'pursed'); face(462, 'hopeful'); face(480, 'squint'); face(492, 'jawdrop', 4)
 # S11: the big fish (tuna/dorado) rises out of the teal and strikes (490)
 TU = dup_tree(tuna, 'Big'); set_index(TU, 4)
 TU.rotation_mode = 'XYZ'
-key_loc(TU, 452, (1.9, -1.4, -1.7), (-30, 0, 120)); key_loc(TU, 476, (1.45, -0.75, -0.85), (-28, 0, 128)); key_loc(TU, 490, DROPB + V3((0.25, -0.2, -0.7)), (-20, 0, 135))
+key_loc(TU, 452, (1.9, -1.4, -1.0), (-30, 0, 120)); key_loc(TU, 476, (1.45, -0.75, -0.50), (-28, 0, 128)); key_loc(TU, 490, DROPB + V3((0.25, -0.2, -0.38)), (-20, 0, 135))
 wiggle(TU, 452, 490, axis=1, amp=10, period=12, base=(-26, 0, 128))
 splash('SplashStrike', DROPB + V3((0.25, -0.15, 0)), 492, n=24, spread=0.3, up=1.1, size=0.014)
 # S12 haul: both fists on the line, leaning back; the fish breaks the surface and lands on the planks (530)
@@ -172,7 +172,7 @@ for f, pr, pl in ((499, (0.55, -0.15, 0.70), (0.62, -0.02, 0.72)), (508, (0.30, 
     hand('R', f, local_pt(f, *pr), swing=62, twist=10); hand('L', f, local_pt(f, *pl), swing=64, twist=0)
 bodies([(499, 16, 30, -2), (508, -4, 10, -4, 0, -6), (518, -10, 4, -4, 0, 6), (528, -6, 10, -2), (536, 4, 20, 0)])
 TU_DECK = V3((0.48, -0.50, DECK + 0.13))
-key_loc(TU, 499, DROPB + V3((0.22, -0.18, -0.55)), (-20, 0, 135)); key_loc(TU, 512, (1.05, -0.45, 0.25), (0, 40, 160))
+key_loc(TU, 499, DROPB + V3((0.22, -0.18, -0.32)), (-20, 0, 135)); key_loc(TU, 512, (1.05, -0.45, 0.25), (0, 40, 160))
 key_loc(TU, 522, (0.78, -0.48, 0.55), (0, 70, 175)); key_loc(TU, 530, TU_DECK, (0, 90, 180))
 for f in range(499, 530, 2):
     pass
@@ -180,7 +180,7 @@ wiggle(TU, 530, 560, axis=2, amp=12, period=8, base=(0, 90, 180), step=2)
 key_loc(TU, 560, TU_DECK, (0, 90, 180))
 for f in range(499, 531, 3):
     c_ = grip_world('R', min(f, 536), 'fist')[0]
-for f, p in ((499, DROPB + V3((0.22, -0.18, -0.50))), (512, V3((1.05, -0.45, 0.30))), (522, V3((0.80, -0.48, 0.62))), (530, TU_DECK + V3((0.2, 0, 0.05)))):
+for f, p in ((499, DROPB + V3((0.22, -0.18, -0.28))), (512, V3((1.05, -0.45, 0.30))), (522, V3((0.80, -0.48, 0.62))), (530, TU_DECK + V3((0.2, 0, 0.05)))):
     key_loc(E_LE, f, p)
 splash('SplashHaul', V3((1.05, -0.45, -0.10)), 510, n=30, spread=0.35, up=1.3, size=0.015)
 splash('SplashDeck', TU_DECK + V3((0, 0, -0.1)), 530, n=16, spread=0.25, up=0.6, size=0.010)
@@ -212,7 +212,7 @@ for f, p in ((600, FS + V3((-0.15, -0.35, 0.25))), (625, local_pt(625, 0.30, -0.
 knife.location = (0, 0, -50)
 for k, (f, y) in enumerate(((556, 0.20), (566, 0.08), (576, -0.04), (586, -0.16), (596, -0.28))):
     st = strip_mesh('Strip%d' % k); st.parent = RR
-    end = TU_DECK + V3((-0.22 - 0.012 * k, y * 0.8 - 0.02, -0.16))
+    end = V3((TU_DECK.x - 0.24 - 0.012 * k, TU_DECK.y + y * 0.8 - 0.02, DECK + 0.012))
     key_loc(st, f, TU_DECK + V3((-0.02, y * 0.5, -0.05)), (0, 0, 8 * k)); key_loc(st, f + 8, end, (0, 0, -20 + 12 * k))
     show_between(st, f, 700); STRIPS_FISH.append(st); set_index(st, 5)
 face(536, 'focus'); face(554, 'concentrate'); face(570, 'focus'); face(590, 'proud'); face(606, 'knowing', 5); face(622, 'grin')
@@ -255,7 +255,7 @@ blink(716, 770)
 POST_TOP = V3((-0.60, 1.12, 0.12 + 1.55))
 GF = dup_tree(gull_fly, 'Fly'); set_index(GF, 6)
 GF.rotation_mode = 'XYZ'
-for f, p, r in ((811, (2.6, 4.2, 3.4), (0, 0, -150)), (830, (1.2, 2.8, 2.6), (8, 0, -148)), (846, (0.1, 1.6, 2.0), (12, 0, -152)), (856, POST_TOP + V3((0.15, 0.10, 0.12)), (25, 0, -160))):
+for f, p, r in ((811, (1.9, 3.3, 2.8), (0, 0, -150)), (830, (1.1, 2.6, 2.4), (8, 0, -148)), (846, (0.1, 1.6, 2.0), (12, 0, -152)), (856, POST_TOP + V3((0.15, 0.10, 0.12)), (25, 0, -160))):
     key_loc(GF, f, p, r)
 wiggle(GF, 811, 856, axis=1, amp=9, period=30, base=(10, 0, -150))
 show_between(GF, 811, 857)
@@ -314,7 +314,7 @@ blink(1000, 1070)
 # the shark: fin circles (S23), rises and takes the bait (S24, 1078), hauled (S25), slides onto the raft (S26, 1188)
 SK = dup_tree(shark, 'Sea'); set_index(SK, 7); SK.rotation_mode = 'XYZ'
 for f, ang in ((1019, 200), (1040, 235), (1065, 270)):
-    a = math.radians(ang); p = (DROPS.x + 3.2 * math.cos(a) + 2.0, DROPS.y + 3.2 * math.sin(a) + 1.0, -0.50)
+    a = math.radians(ang); p = (DROPS.x + 2.5 * math.cos(a) + 3.5, DROPS.y + 2.5 * math.sin(a) + 0.5, -0.50)
     key_loc(SK, f, p, (0, 0, ang + 90))
 key_loc(SK, 1078, DROPS + V3((0.35, -0.2, -0.45)), (-10, 0, 160))
 wiggle(SK, 1019, 1078, axis=1, amp=5, period=40, base=(0, 0, 200))
