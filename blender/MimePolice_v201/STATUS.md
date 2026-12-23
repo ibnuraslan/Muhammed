@@ -113,3 +113,14 @@
   walks with her card to MAIN (camera pans with her), the crate macro now frames her hand lifting the card, the cards-up shot
   is a 45-52 mm medium from the far lane (the speeding taxi crosses in front).
 - 1016 / 1350 preview frames rendered (all non-YOUNG frames finish ≈19:40). 219 frames wait for YOUNG (still WIP at 19:18).
+
+## 20:00 UTC (T+7:35)
+- All 1115 non-YOUNG preview frames rendered and watched. Last fixes: the S12 taxi-window close-up drifted onto the rear window
+  (camera now keyed every 6 frames with the decelerating taxi; those frames move to the YOUNG batch); the "-50%+" readout
+  was cut by the frame edge in the bow (hidden after f2640, re-rendered).
+- Checks on the current build: rig limb check (multi-actor) clean except the placeholder driver; clip_scan "self" counts are
+  the known MPFB-heuristic false positives on these Mixamo rigs (as on C27), its "other" hits found the cop's palm inside
+  the driver's hand during the note hand-over (f37-145) -> palm lowered under the note; body_prop_cross (cast-rig variant
+  `scripts/bpc_multi.py`, taxi/crate/table/cars/stall/parapet/card) running.
+- YOUNG: still WIP at 19:59. Everything else is ready; on READY: build, YOUNG shot check, ~250 frames (~55 min), full watch,
+  final checks, package (2 parts), push.
