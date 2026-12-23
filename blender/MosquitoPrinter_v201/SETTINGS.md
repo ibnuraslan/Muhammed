@@ -1,0 +1,18 @@
+# SETTINGS: MosquitoPrinter_v201 (C26 "They Built A 3D Printer Using Part Of A Mosquito")
+
+| Setting | Value |
+|---|---|
+| File | `MosquitoPrinter_v201_60fps.blend` (all textures packed, compressed) |
+| Engine | Cycles, CPU or GPU (OptiX/CUDA fine), OIDN denoiser |
+| Resolution | 1080 × 1920 (9:16), 100 % |
+| Frame rate | 60 fps |
+| **Frame range** | **1 – 2190** (36.5 s; the VO ends at f2154, the last 0.6 s holds the DA KRAS FILMS plate) |
+| Samples | 96, adaptive (threshold 0.02), denoise on |
+| Light paths | max 6, diffuse 3, glossy 3, transmission 6, transparent 12, caustics off |
+| Motion blur | on, shutter 0.5, position START (never mixes two set-ups at a hard cut) |
+| Colour | AgX, look Punchy, exposure 0; compositor: highlight rims, Fog Glow, S-curve, saturation 1.10, vignette (compositing ON) |
+| Output | PNG RGB 8-bit, `//render/MosquitoPrinter_####.png` |
+| Audio | `MosquitoPrinter_v201_VO.mp3` (client VO padded to 36.5 s) is in the sequencer for sync reference; mix VO + SFX in the edit |
+| Camera | one camera `FilmCam`, 31 set-ups with hard cuts (keyed every frame) |
+
+Do not change the frame range: the captions, SFX and the credit-line timing (26.5–31.5 s) are built on 1–2190 at 60 fps.
