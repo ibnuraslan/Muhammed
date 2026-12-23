@@ -103,9 +103,10 @@ K(2570, face(2570, Vector((1.1, -1.0, 1.0))), face(2570, Vector((0.3, 0, -0.05))
 K(2622, face(2610, Vector((1.0, -1.7, 1.5))), face(2610, Vector((0.6, 0, -0.1))), 35, 4)
 KT(2623, 2650, lambda f: face(f, Vector((0.32, -0.42, 0.38))), lambda f: face(f), 45, 4.5, 6)
 KT(2651, 2678, lambda f: face(2651, Vector((0.10, -0.22, 0.32))), lambda f: plane_at(f + 3), 75, 4, 6)
-KT(2679, 2717, lambda f: face(f, Vector((0.55, -1.05, 0.30))), lambda f: plane_at(f + 2).lerp(face(f), max(0.0, (f - 2700) / 17)), 26, 4, 6)
-K(2718, LY + Vector((-1.25, 1.45, 0.60)), LY + Vector((-0.6, -6.0, 0.9)), 30, 4, cut=True)
-K(2750, LY + Vector((-1.10, 1.40, 0.70)), LY + Vector((-0.7, -3.5, 0.7)), 30, 4)
+KT(2679, 2717, lambda f: face(f, Vector((0.55, -1.05, 0.30))), lambda f: plane_at(f + 2).lerp(face(f), min(1.0, max(0.0, (f - 2688) / 29))), 26, 4, 6)
+HC = LY + Vector((-0.95, -0.72, 0.62))     # between his raised hand and the rescuer's
+K(2718, HC + Vector((2.6, 0.75, 0.85)), HC + Vector((-0.1, 0.35, -0.05)), 30, 4, cut=True)
+K(2756, HC + Vector((2.2, 0.90, 1.00)), HC + Vector((-0.1, 0.35, 0.05)), 32, 4)
 K(2790, LY + Vector((0.6, 3.6, 2.4)), LY + Vector((-0.8, -2.6, 0.6)), 28, 4)
 K(FEND, LY + Vector((1.2, 4.4, 3.2)), LY + Vector((-0.8, -3.4, 0.8)), 28, 4)
 
