@@ -1,0 +1,72 @@
+"""ESC-004 SFX (visible-source only, CC0 Freesound clips), mixed under the VO when it exists (silent bed until it lands).
+python3 mix_sfx.py SFX_DIR OUT.wav [VO.mp3]      cue frames are film frames at 60 fps (script timing, TIMING.md)"""
+import sys, subprocess, numpy as np, wave
+SR = 48000; FEND = 6889
+SFX, OUT = sys.argv[1], sys.argv[2]; VO = sys.argv[3] if len(sys.argv) > 3 else None
+def dec(p, start=0.0, dur=None):
+    cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
+    return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
+def norm(x):
+    pk = np.abs(x).max(); return x / pk if pk > 0 else x
+N = int(FEND / 60 * SR) + SR
+mix = np.zeros((N, 2))
+if VO:
+    vo = dec(VO); mix[:len(vo)] += vo[:N]
+def fade(x, fi=0.004, fo=0.06):
+    n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
+    if i: a[:i] = np.linspace(0, 1, i)
+    if o: a[n - o:] = np.linspace(1, 0, o)
+    return x * a[:, None]
+CLIP = {}
+def clip(name, start=0.0, dur=None):
+    k = (name, start, dur)
+    if k not in CLIP: CLIP[k] = fade(norm(dec(f'{SFX}/{name}.mp3', start, dur)))
+    return CLIP[k]
+def cue(frame, name, db, start=0.0, dur=None):
+    x = clip(name, start, dur) * 10 ** (db / 20)
+    i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
+def loop(f0, f1, name, db, fade_s=0.3):
+    src = norm(dec(f'{SFX}/{name}.mp3')); i0 = int((f0 - 1) / 60 * SR); i1 = min(N, int((f1 - 1) / 60 * SR)); n = i1 - i0
+    reps = int(np.ceil(n / len(src))) + 1; seg = np.tile(src, (reps, 1))[:n] * 10 ** (db / 20)
+    r_ = min(n // 2, int(fade_s * SR)); env = np.ones(n); env[:r_] = np.linspace(0, 1, r_); env[n - r_:] = np.linspace(1, 0, r_)
+    mix[i0:i1] += seg * env[:, None]
+C = []
+# MAIN's shovel bites (lunar soil B01-B02, filters B05-B06, B12, B16): thrust at 24 % of each cycle, toss swish at 82 %
+for f0, f1, per, kind in ((1, 1130, 76, 'soil'), (2066, 2690, 80, 'filters'), (5106, 5329, 70, 'filters'), (6560, 6889, 76, 'filters')):
+    for c0 in range(f0, f1, per):
+        fb = c0 + int(per * 0.24); ft = c0 + int(per * 0.82)
+        if fb < f1: C.append((fb, 'shovel', -15 if kind == 'soil' else -18))
+        if fb < f1 and kind == 'filters': C.append((fb + 2, 'filters', -24, 0.0, 0.5))
+        if ft < f1: C.append((ft, 'whoosh', -30))
+# the six diggers start (staggered stabs)
+C += [(150 + i * 14 + 18, 'shovel', -25) for i in range(6)]
+# glowing boundary line + corner flags
+C += [(232, 'beep', -24)] + [(300 + 20 * k, 'pop', -24) for k in range(4)]
+# berm grows (soil pouring) and slumps twice
+C += [(800, 'pour', -22, 0.0, 3.0), (920, 'pour', -23, 0.5, 3.0), (1010, 'pour', -24, 1.0, 1.4)]
+C += [(1226, 'dump', -15, 0.0, 2.2), (1236, 'dump', -18, 1.0, 1.8), (1378, 'dump', -15, 0.0, 2.2), (1392, 'dump', -18, 0.5, 1.8), (1400, 'dump', -19, 1.5, 1.5)]
+# holo order card + stamp; iron courses slam in one after another
+C += [(1508, 'beep', -20), (1578, 'stamp', -12)] + [(1680 + 20 * c, 'clank', -14 - c * 0.6) for c in range(10)]
+# camera whips between the sets
+C += [(f, 'whoosh', -19) for f in (2052, 2978, 3718, 4198, 4352, 4736, 5098, 6450)]
+# Earth: chute pouring into the ship, dial needle, launch
+C += [(2723, 'pour', -19, 0.0, 4.4), (2790, 'pour', -21, 0.0, 1.2)] + [(f, 'dial', -24, 0.0, 0.25) for f in range(2560, 2672, 10)]
+loop(2878, 2992, 'thruster', -12)
+# space: the single shuttle loops (engine texture), counter digits ticking (visible counters)
+loop(2991, 3725, 'ship', -26)
+C += [(f, 'tick', -32, 0.0, 0.12) for r in ((570, 730), (1690, 1870), (2400, 2550), (3360, 3620), (3900, 4030), (4380, 4530), (4860, 5000), (5345, 5450), (5880, 6380)) for f in range(r[0], r[1], 8)]
+# fleet wave launch, swarm
+loop(4020, 4206, 'thruster', -14); loop(4206, 4361, 'ship', -24)
+# Moon: arrivals + dumping onto the mountain, the pit dumps, the rising pile
+loop(4362, 4440, 'thruster', -20); C += [(4446, 'dump', -16, 0.0, 3.0), (4520, 'dump', -19, 0.5, 2.5)]
+loop(5106, 5330, 'pour', -20); loop(5345, 5480, 'filters', -24); loop(5848, 6458, 'pour', -21)
+# conveyor hum under every Earth shot (belts visible)
+for a, b in ((2066, 2990), (3726, 4205), (4747, 5105), (6459, 6889)):
+    loop(a, b, 'hum', -34)
+for c in C: cue(*c)
+pk = np.abs(mix).max()
+if pk > 0.98: mix *= 0.98 / pk
+mix = mix[:int(FEND / 60 * SR)]
+with wave.open(OUT, 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
+print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
