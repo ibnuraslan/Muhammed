@@ -240,7 +240,7 @@ for f in range(343, 785, 12):
 for fj, s in ((380, 'L'), (404, 'R'), (440, 'L'), (470, 'R'), (520, 'L'), (560, 'R'), (610, 'L'), (650, 'R'), (700, 'L'), (740, 'R')):
     h = H('S')
     key_arm('S', s, fj - 6, G_LOC[s][:2] + (G_LOC[s][2] * h,))
-    key_arm_w('S', s, fj, glove_hit_wrist('S', s, 'Y', GL['Y'][0 if s == 'L' else 1], fj), Wc('S', fj, (-0.2, 0.7 if s == 'L' else -0.7, 0.9)))
+    key_arm_w('S', s, fj, glove_hit_wrist('S', s, 'Y', GL['Y'][0 if s == 'L' else 1], fj, gap=0.06), Wc('S', fj, (-0.2, 0.7 if s == 'L' else -0.7, 0.9)))
     key_arm('S', s, fj + 9, G_LOC[s][:2] + (G_LOC[s][2] * h,)); spine('S', fj, 15, 10 if s == 'R' else -8); spine('S', fj + 10, 12)
     pose('Y', fj + 2, Neck=(5, -4, 0), Head=(4, -6, 0)); spine('Y', fj + 2, 13, -4); spine('Y', fj + 9, 10)
 guard('Y', 343); guard('Y', 784); guard('S', 784)
@@ -281,6 +281,8 @@ key_arm_w('M', 'R', 742, Wc('M', 742, (0.42, -0.12, 1.52)), Wc('M', 742, (0.0, -
 key_arm_w('M', 'R', 784, Wc('M', 784, (0.43, -0.11, 1.55)), Wc('M', 784, (0.0, -0.6, 1.0))); grip(mrig, 784, 'R', 'point')
 key_arm_w('M', 'L', 742, Wc('M', 742, (0.26, 0.17, CZ + 0.045)), Wc('M', 742, (-0.25, 0.55, 0.9)))
 spine('M', 742, 6, -6)
+key_arm_w('M', 'L', 784, Wc('M', 784, (0.26, 0.17, CZ + 0.045)), Wc('M', 784, (-0.25, 0.55, 0.9)))   # hold before the S05 teleport
+spine('M', 784, 6, -6); look('M', 784, YH(784), tilt=2, extra_pitch=-2)
 
 # ================================================================== S05: fight ended: SECOND celebrates at the ropes, MAIN rushes (785-947)
 for k in ('S', 'O'):
@@ -331,7 +333,7 @@ gL_S = GL['S'][1]
 gm = gL_S.matrix_world; GC = gm @ V((0, 0, 0.17))           # glove body centre (cuff at z=0, fist toward +z)
 sc['GC'] = list(GC)
 # wrist below/behind the glove so the palm wraps its underside
-w_grab = (gm @ V((0, 0, 0.09))) + V((0.0, -0.085, -0.035))
+w_grab = (gm @ V((0, 0, 0.09))) + V((0.0, -0.097, -0.037))
 key_arm_w('M', 'R', 948, Wc('M', 948, (0.12, -0.22, 1.10)), Wc('M', 948, (-0.3, -0.6, 0.8)))
 grip(mrig, 948, 'R', 'flat')
 key_arm_w('M', 'R', 975, w_grab + V((0, -0.06, -0.05)), Wc('M', 975, (-0.2, -0.7, 0.9)))
@@ -417,6 +419,8 @@ key_arm_w('M', 'R', 1411, pt_w + V((0, 0, -0.02)), Wc('M', 1411, (0.0, -0.6, 0.6
 key_arm_w('M', 'R', 1440, Wc('M', 1440, (0.10, -0.22, 0.98)), Wc('M', 1440, (-0.3, -0.6, 0.9))); grip(mrig, 1440, 'R', 'relaxed')
 for f, tl in ((1316, 0), (1350, 4), (1380, -3), (1411, 2), (1480, -2), (1594, 0)):
     look('M', f, GTC, tilt=tl)
+stand('M', 1594)                                                     # hold: the S10 crouch must not leak into S09
+key_arm_w('M', 'R', 1594, Wc('M', 1594, (0.10, -0.22, 0.98)), Wc('M', 1594, (-0.3, -0.6, 0.9))); grip(mrig, 1594, 'R', 'relaxed')
 face(1316, 'grim', 8); face(1340, 'angry', 8); face(1362, 'shout', 8); face(1392, 'vindicated', 10); face(1430, 'grim', 10); face(1500, 'angry', 10)
 BL += [1372, 1460, 1540]
 # magnifier on a stand: post + arm (brushed steel), the lens slides along the arm over the glove 1350-1405
@@ -433,7 +437,7 @@ md = mag.dimensions
 mag.rotation_euler = (0, 0, 0)
 for f, x in ((1316, TABLE_C.x + 0.30), (1350, TABLE_C.x + 0.30), (1405, TABLE_C.x - 0.02), (1594, TABLE_C.x - 0.02)):
     mag.location = (x, TABLE_C.y - 0.10, TT + 0.31); mag.keyframe_insert('location', frame=f)
-for o in (post, pb_, arm_, mag): show_ranges(o, [(1316, 1594)])
+for o in (post, pb_, arm_, mag): show_ranges(o, [(1316, 1488)])   # the magnifier is put away after the hole macro (it blocked his face)
 # lamp switches on at 1322 (visible bulb + light)
 ll = OB['DeskLampLight']
 for f, e in ((1, 0.0), (1321, 0.0), (1323, 45.0), (FEND, 45.0)):
@@ -457,7 +461,7 @@ mag.animation_data_clear()
 for f, x, y in ((1316, TABLE_C.x + 0.30, TABLE_C.y - 0.10), (1350, TABLE_C.x + 0.30, TABLE_C.y - 0.10), (1405, HC_.x, HC_.y), (1594, HC_.x, HC_.y)):
     mag.location = (x, y, TT + 0.42); mag.keyframe_insert('location', frame=f)
 for f in (1316, 1594): mag.keyframe_insert('rotation_euler', frame=f)
-show_ranges(mag, [(1316, 1594)])
+show_ranges(mag, [(1316, 1488)])
 
 # ================================================================== S08 / S13: the nowhere-stage glove (turntable), ghost of a normal glove, cutaway
 GN = load_glove(f'{GLB}/gloveL.glb', 'GloveNow', C_PROP, '#7A1424', val_mul=0.42, hue_shift=-0.025)
@@ -585,10 +589,10 @@ def spray(f0, origin, direction, n=18, speed=1.0, slow=1.0, name='Sw'):
             d.location = V(origin) + dv * t + V((0, 0, -4.9 * t * t)); d.keyframe_insert('location', frame=f0 + j)
         d.scale = (1, 1, 1.6); show_ranges(d, [(max(1, f0), f0 + dur)])
 sc.frame_set(1); o1 = head_w('Y', 1, fwd=0.07, up=0.04, side=0.09)
-spray(1, o1 + V((0.0, -0.03, 0.0)), (0.4, -1.0, 0.3), 12, 1.1, 4.0, 'SwA')
+# (sweat spray removed: the drops read as white beads on the face in the preview; simplify rule)  spray(1, o1 + V((0.0, -0.03, 0.0)), (0.4, -1.0, 0.3), 12, 1.1, 4.0, 'SwA')
 sc.frame_set(196); o2 = head_w('Y', 196, fwd=0.07, up=0.04, side=0.09)
-spray(196, o2 + V((0.0, -0.03, 0.0)), (0.4, -1.0, 0.3), 14, 1.2, 3.3, 'SwB')
-spray(170, head_w('Y', 170, fwd=0.07, up=0.04, side=0.09), (0.4, -1.0, 0.3), 12, 1.0, 1.0, 'SwC')
+# (sweat spray removed: the drops read as white beads on the face in the preview; simplify rule)  spray(196, o2 + V((0.0, -0.03, 0.0)), (0.4, -1.0, 0.3), 14, 1.2, 3.3, 'SwB')
+# (sweat spray removed: the drops read as white beads on the face in the preview; simplify rule)  spray(170, head_w('Y', 170, fwd=0.07, up=0.04, side=0.09), (0.4, -1.0, 0.3), 12, 1.0, 1.0, 'SwC')
 # bruise: purple-blue swelling tint on YOUNG's left cheek/eye (object-space mask round an empty on his head bone)
 br = OB.new('BruiseCtr', None); C_CH.objects.link(br); br.parent = yrig; br.parent_type = 'BONE'; br.parent_bone = P + 'Head'
 br.matrix_parent_inverse = Matrix.Identity(4)

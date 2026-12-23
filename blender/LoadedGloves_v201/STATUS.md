@@ -39,3 +39,17 @@
 - **Preview render started 13:49**: 540x960, every 2nd frame (1413 frames), 6 spp + OIDN, motion blur, 2 workers x 2 threads.
   Measured 26-35 s/frame per worker (a glove-vs-body check runs alongside at low priority) -> ~15 s/frame overall ->
   **ETA ~19:50 UTC**. Watching frames as they land; fixes are re-rendered by range and spliced.
+
+## 14:40 UTC (T+2:10)
+- Watching rendered frames found and fixed (film rebuilt twice, workers restarted, affected frames cleared and re-rendering):
+  sweat drops reading as white beads on the son's face in the hook (spray removed, simplify rule); S09 f1490-1594 the father's
+  head cut by the frame edge, then the S10 crouch interpolating back into S09 (he sank behind the table) and the magnifier lens
+  across his face (reframed, hold keys before every teleport, magnifier put away after the hole macro); S04 end left-arm drift
+  before the S05 teleport (hold key).
+- Checks so far (on the film file, every 3rd/6th frame):
+  - glove_check (gloves vs other bodies/gloves, frames 1-1145): punch-on-guard depth at f610/649 fixed (gap 0.06); the grab
+    had 13-21 fingertip verts 1.5-2 cm into the glove -> hand moved out 1.2 cm. Re-check after the render.
+  - rig_limb_check per character: MAIN 0 hits on screen. YOUNG/SECOND/OLDER report 26-40 arm-vs-torso/legs probe hits on
+    many frames, but the unposed rest mesh already scores 37-95 (`checks/rest_young.json`, `rest_second.json`): the Tripo
+    jacket/hoodie sleeves are sculpted into the torso. A baseline of the clothing, not animation; the hands/arms are checked by eye.
+- Render rate ~13 s/frame overall when nothing else runs; 30/1413 frames valid after the restarts -> ETA ~20:00 UTC.

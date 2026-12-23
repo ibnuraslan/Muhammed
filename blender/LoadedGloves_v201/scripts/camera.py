@@ -75,8 +75,9 @@ ck(9, 1435, MAGC + V((0.01, -0.22, 0.34)), MAGC + V((0, 0, -0.25)), 44, 8)
 sc.frame_set(1440); HW_ = HOLES[1][0].matrix_world.translation.copy()
 ck(9, 1437, HW_ + V((0.0, -0.13, 0.31)), HW_, 50, 11)
 ck(9, 1488, HW_ + V((0.0, -0.11, 0.28)), HW_, 52, 11)
-ck(9, 1490, TABLE_C + V((-0.62, -0.78, TT + 0.32 - TABLE_C.z)), GTC + V((0, 0, 0.06)), 42, 5.6)
-ck(9, 1594, TABLE_C + V((-0.52, -0.70, TT + 0.30 - TABLE_C.z)), GTC + V((0, 0, 0.08)), 46, 5.6)
+# low in front of the table: the glove (holes up) in the lower frame, the father's whole face above it (no crop)
+ck(9, 1490, V((TABLE_C.x + 0.10, TABLE_C.y - 0.70, TT + 0.20)), GTC + V((0, 0.30, 0.42)), 30, 5.6)
+ck(9, 1594, V((TABLE_C.x + 0.02, TABLE_C.y - 0.62, TT + 0.22)), GTC + V((0, 0.30, 0.44)), 32, 5.6)
 # ---- S10: orbit round the corner stool, push in to the son's bruised eye
 for i, f in enumerate(range(1595, 1692, 16)):
     a = math.radians(15 + i * 7)
