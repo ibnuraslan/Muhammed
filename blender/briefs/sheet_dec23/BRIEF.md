@@ -1,5 +1,6 @@
 # Content-sheet films (client sheet, Dec 23 2026): shared brief
 Scripts (verbatim from the client's sheet) are in SCRIPTS.md next to this file. FIC-001 is LicensedIdentity (already being rebuilt), so skip it.
+TRUE WTF films (WTF-002..012): the scripts are in WTF_SCRIPTS.md next to this file; same rules.
 Films: SUR-001, FIC-002, FIC-003, FIC-004, FIC-005, ESC-001, ESC-002, ESC-003, ESC-004, ESC-005.
 NOTE ESC-004: the script text is about digging on the Moon, not cigarettes (sheet mismatch). Use the SCRIPT text as written, and flag it in STATUS.md.
 
