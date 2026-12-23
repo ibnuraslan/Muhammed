@@ -113,3 +113,8 @@
 - Files: SmootBridge_v201_60fps.blend, SmootBridge_v201_preview.mp4 (540×960 30 fps, VO + SFX + captions, 47.0 s),
   SmootBridge_v201_2K.mp4 (1440×2560, 79 MB), VO, README (checks + known limits), SETTINGS, CREDITS, scripts, checks.
 - Status: **ON HOLD until the director reviews**. Nothing has been sent to the client. No paid renders, no Tripo credits spent.
+
+## 20:41 UTC: director's SEATING RULE (CAST_AND_BRIEF.md, commit 23e87173)
+- Not applicable to C29: no character sits in any frame. They stand, kneel, crawl on all fours, lie prone or lean on the railing,
+  and the film has no chairs, sofas, stools or benches. One bench prototype was imported but never placed, and the package step
+  removes it. No re-render needed. (A direct reply to the director session was refused by the platform, so it is logged here.)
