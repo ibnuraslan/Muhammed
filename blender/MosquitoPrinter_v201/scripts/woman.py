@@ -71,7 +71,7 @@ if WRIG_BLEND and os.path.exists(WRIG_BLEND):
     wbody(1661, 6, 8, -4, 0); wbody(1668, 12, 10, -6, 0); wbody(1690, 10, 16, -4, 0); wbody(1700, 10, 4, -30, 0); wbody(1712, 10, 8, -34, 3); wbody(1740, 8, 6, -30, 2)
     wdown(1661); wdown(1740)
     wfb(1661, 'curious', 4); wfb(1668, 'wonder', 6); wfb(1690, 'grin', 6); wfb(1712, 'proud', 8)
-    wstance(1741, *PARK)
+    wstance(1700, *PARK)              # out of the 11b face shot (her hair merged with his chin behind him)
     # 13c (2100-2190): left of the printer: smiles, nods on "printer" (2141) with a small open palm toward it
     wstance(2096, 0.40, 0.00, -15)
     wbody(2100, 4, 6, 30, 0); wbody(2120, 4, 8, 20, 0); wbody(2141, 5, 18, 24, 0); wbody(2150, 5, 4, 24, 0); wbody(2165, 4, 6, -10, 4); wbody(2190, 4, 4, -8, 3)

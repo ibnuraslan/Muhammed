@@ -106,3 +106,13 @@
 - EXR pass 983/1095. Fixed during the pass: 9b ink column skewed by a taper deform (removed; clean front now), S9b tube rim
   shimmered on the transparent cut walls (dropped), 13b opening expression read angry (now curious → wonder). SFX mix updated for
   the new cuts (64 cues). ETA ≈ 22:35 UTC, then the full watch, assembly, style gate, packing, push.
+
+## 22:38 UTC (T+10:08): EXR pass complete; full watch of the assembled preview
+- All 1095 frames rendered (22:32), converted with the film's view settings, assembled with VO + SFX + captions: 540×960, 30 fps, 36.5 s.
+- Watched all 11 contact pages (every frame, with captions). Faults found and being re-rendered (94 frames):
+  - 11b face shot (f1701–1739): WOMAN's hair right behind MAIN's chin (merging heads) → she steps out of that shot.
+  - S12 (f1871–1939): a mosquito leg swept past the lens as a dark blur → camera path kept further from the legs.
+  - 13c (f2101–2189): MAIN cut by the right frame edge → two-shot recentred (checked on test frames).
+  - Credit line too long for 540 px (clipped at both edges) → shortened (364 px wide), captions rebuilt.
+- Everything else on the pages passes: hands with arms, no limbs through bodies/props, faces readable, no blank/blurred stretches,
+  no holds over 2 s without motion, captions one line in the fixed style.

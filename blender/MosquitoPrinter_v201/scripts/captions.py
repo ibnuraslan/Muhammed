@@ -51,7 +51,7 @@ def draw(W, H, txt, path):
     return x1 - x0 + 2 * sw
 
 FEND_S = float(os.environ.get('FILM_END_S', '36.5'))
-CREDIT = "3d models: sketchfab creators (cc by 4.0) + poly haven (cc0), full list in the description"
+CREDIT = "3d models cc by 4.0 + cc0 · credits in the description"
 def draw_credit(W, H, path):
     k = H / 960.0; font = ImageFont.truetype(FP, round(H * 0.0135))
     tmp = ImageDraw.Draw(Image.new("L", (1, 1))); x0, y0, x1, y1 = tmp.textbbox((0, 0), CREDIT, font=font)
