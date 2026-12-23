@@ -135,7 +135,7 @@ box('C_Platform', (5.6, 2.6, 0.45), (0, 7.7, 0.225), M['plank'], CR, 0.01)
 box('C_PlatStep', (2.0, 0.35, 0.22), (2.2, 6.25, 0.11), M['plank'], CR, 0.008)
 BENCH_TOP = 1.40
 box('C_BenchFront', (4.4, 0.12, BENCH_TOP - 0.06), (0, 6.42, (BENCH_TOP - 0.06) / 2), M['plank'], CR, 0.008)
-for x in (-2.15, -1.05, 0.0, 1.05, 2.15):
+for x in (-2.15, -1.05, 1.05, 2.15):
     box('C_BenchPanel', (0.16 if abs(x) > 2 else 0.1, 0.06, BENCH_TOP - 0.2), (x, 6.35, (BENCH_TOP - 0.06) / 2), M['plank'], CR, 0.01)
 box('C_BenchMould', (4.5, 0.18, 0.08), (0, 6.42, 0.06), M['plank'], CR, 0.01)
 box('C_BenchTop', (4.6, 0.82, 0.06), (0, 6.78, BENCH_TOP - 0.03), M['plank'], CR, 0.012)

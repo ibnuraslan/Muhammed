@@ -8,8 +8,11 @@ from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, STEP = a[0], int(a[1]); PROPS = a[2].split(',') if len(a) > 2 and a[2] else []
+BODY = a[3] if len(a) > 3 else 'Main_Body'
+OTHERS = a[4].split(',') if len(a) > 4 and a[4] else []      # other characters' bodies: this body's arms must stay outside them
+F0, F1 = (int(a[5]), int(a[6])) if len(a) > 6 else (None, None)
 sc = bpy.context.scene; cam = sc.camera
-body = bpy.data.objects['Main_Body']
+body = bpy.data.objects[BODY]
 P = 'mixamorig:'
 def region(name):
     n = name.replace(P, '')
@@ -28,12 +31,13 @@ def bvh_of(idx, verts, faces):
     vs = [verts[i] for i in range(len(verts))]
     fs = [f for f in faces if all(vreg[i] in idx for i in f)]
     return BVHTree.FromPolygons(vs, fs) if fs else None
-hits = {}; frames = list(range(sc.frame_start, sc.frame_end + 1, STEP))
+hits = {}; frames = list(range(F0 or sc.frame_start, (F1 or sc.frame_end) + 1, STEP))
 for f in frames:
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
     ev = body.evaluated_get(dg); me = ev.to_mesh()
     mw = body.matrix_world; verts = [mw @ v.co for v in me.vertices]; faces = [tuple(p.vertices) for p in me.polygons]
     ev.to_mesh_clear()
+    if body.hide_render or (body.animation_data and False): continue
     vis = [v for v in verts[::50] if 0 < world_to_camera_view(sc, cam, v).z and 0 <= world_to_camera_view(sc, cam, v).x <= 1 and 0 <= world_to_camera_view(sc, cam, v).y <= 1]
     if not vis or body.hide_render: continue
     T = {'torso': bvh_of({'torso'}, verts, faces), 'legs': bvh_of({'legs'}, verts, faces),
@@ -49,14 +53,15 @@ for f in frames:
                 loc, nrm, idx, d = t.find_nearest(p, 0.06)
                 if loc is not None and (p - loc).dot(nrm) < -0.02: n += 1
             if n > 3: res[f'{side}>{tname}'] = n
-    for pn in PROPS:
+    for pn in PROPS + OTHERS:
         o = bpy.data.objects.get(pn)
         if not o or o.hide_render or o.type != 'MESH': continue
         oe = o.evaluated_get(dg); pm = oe.to_mesh(); pv = [o.matrix_world @ v.co for v in pm.vertices]
         t = BVHTree.FromPolygons(pv, [tuple(p.vertices) for p in pm.polygons]); oe.to_mesh_clear()
         n = 0
+        regs = ('L_arm', 'R_arm') if pn in OTHERS else ('L_arm', 'R_arm', 'legs', 'torso')
         for i in range(0, len(verts), 3):
-            if vreg[i] not in ('L_arm', 'R_arm', 'legs', 'torso'): continue
+            if vreg[i] not in regs: continue
             loc, nrm, idx, d = t.find_nearest(verts[i], 0.06)
             if loc is not None and (verts[i] - loc).dot(nrm) < -0.02: n += 1
         if n > 3: res[f'body>{pn}'] = n

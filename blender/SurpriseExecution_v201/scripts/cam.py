@@ -1,7 +1,7 @@
 # exec'd from perf.py: the one camera (75 set-ups from the plan, PCHIP inside a set-up, a held key on the last frame of every
 # set-up, blurred whips at the joins), DOF on the subject, the window sun shaft, compositor devices + NL-K grade, render
 # settings, VO strip, save.
-camd = bpy.data.cameras.new('FilmCam'); cam = OB.new('FilmCam', camd); sc.collection.objects.link(cam); sc.camera = cam
+camd = bpy.data.cameras.new('FilmCam'); cam = OB.new('FilmCam', camd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'
 camd.sensor_fit = 'AUTO'; camd.sensor_width = 36; camd.clip_start = 0.02; camd.clip_end = 300
 camd.dof.use_dof = True
 # fast evaluation: armature only (meshes off) while sampling bone positions
@@ -47,14 +47,14 @@ S(1, 40, [pk(1, BLK + V((0.14, -0.33, 0.05)), BLK + V((0, 0, 0.0)), 50, 7), pk(8
           pk(40, BLK + V((0.11, -0.27, 0.045)), BLK, 52, 7)], 0, 28)
 S(41, 84, [fk(MAIN, 41, 0.95, 14, 0.02, 45), fk(MAIN, 84, 0.50, 8, 0.0, 48)], -28, 0)
 JF = lambda f: FACE(JUDGE, f)
-S(85, 130, [pk(85, (0.24, CHAIR_Y - 0.25, 1.30), JF(85) + V((0, 0, -0.15)), 115, 4), pk(130, (0.10, CHAIR_Y - 0.25, 1.24), JF(130) + V((0, 0, -0.15)), 120, 4)], 0, 0)
-S(131, 176, [pk(131, (0.35, 5.0, 1.62), (0.0, 8.45, 2.12), 30, 5.6), pk(176, (0.30, 5.35, 1.66), (0.0, 8.45, 2.15), 36, 5.6)], 0, 0)
+S(85, 130, [pk(85, (0.45, 4.85, 1.40), JF(85) + V((0, 0, -0.12)), 48, 4), pk(130, (-0.30, 5.05, 1.42), JF(130) + V((0, 0, -0.10)), 52, 4)], 0, 0)
+S(131, 176, [pk(131, (0.30, 5.45, 1.75), (0.0, 8.3, 2.30), 30, 5.6), pk(176, (0.25, 5.85, 1.82), (0.0, 8.3, 2.35), 36, 5.6)], 0, 0)
 S(177, 228, [fk(MAIN, 177, 0.55, -26, 0.0, 55), fk(MAIN, 228, 0.52, 6, 0.0, 55)], 0, 24)
 S(229, 280, [pk(229, (-0.75, 5.55, 1.72), JF(229) + V((0.08, 0, -0.12)), 48, 4), pk(280, (-0.62, 5.70, 1.74), JF(280) + V((0.08, 0, -0.1)), 78, 4)], -24, 0)
 HR = lambda f: (BWP(MAIN, 'RightHand', f, 0.5) + BWP(MAIN, 'LeftHand', f, 0.5)) / 2
 S(281, 332, [fk(MAIN, 281, 0.62, 20, -0.02, 48), fk(MAIN, 332, 0.58, -8, -0.02, 50)], 0, 0)
 S(333, 380, [pk(333, (0.55, 5.45, 1.62), JF(333) + V((0, 0, -0.2)), 52, 4), pk(380, (-0.35, 5.45, 1.64), JF(380) + V((0, 0, -0.2)), 55, 4)], 0, 0)
-S(381, 434, [pk(381, (-0.75, 7.38, 2.36), (-0.75, 8.45, 2.22), 34, 8), pk(434, (0.75, 7.38, 2.36), (0.75, 8.45, 2.22), 34, 8)], 0, 0)
+S(381, 434, [pk(381, (-0.80, 7.25, 2.58), (-0.80, 8.3, 2.47), 32, 8), pk(434, (0.80, 7.25, 2.58), (0.80, 8.3, 2.47), 32, 8)], 0, 0)
 S(435, 480, [fk(MAIN, 435, 0.78, 0, 0.0, 50), fk(MAIN, 480, 0.36, 0, 0.0, 52)], 0, 26)
 S(481, 526, [pk(481, BLK + V((0.12, -0.33, 0.05)), BLK, 50, 7), pk(490, BLK + V((0.12, -0.33, 0.05)), BLK, 50, 7),
              pk(492, BLK + V((0.124, -0.336, 0.056)), BLK + V((0.003, 0, 0.004)), 50, 7), pk(494, BLK + V((0.12, -0.33, 0.05)), BLK, 50, 7),
@@ -168,12 +168,12 @@ for f0, f1, ks, _, _ in SETUPS:
     cl = pchip(fr, [k[3] for k in ks]); cf = pchip(fr, [k[4] for k in ks])
     for f in range(f0, f1 + 1):
         loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
-        e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
-        if prev_e is not None: e.make_compatible(prev_e)
-        prev_e = e
-        cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
+        q = (tgt - loc).to_track_quat('-Z', 'Y')
+        if prev_e is not None and q.dot(prev_e) < 0: q.negate()      # quaternion hemisphere continuity (no euler flips / blur spins)
+        prev_e = q
+        cam.location = loc; cam.rotation_quaternion = q; camd.lens = cl(f)
         camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(2.0, cf(f))
-        cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+        cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
         camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
     CUTS.add(f1)
 for idb in (cam, camd):
@@ -217,7 +217,7 @@ cur = rl_.outputs['Image']
 DEV = []
 def dev(name, idx, col, ramp): DEV.append((name, idx, col, ramp))
 def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
-dev('gavel', 1, LIME, on(2, 22))
+dev('gavel', 1, LIME, on(14, 18))
 dev('week_q', 30, RED, on(386, 32))
 dev('thu_night', 14, CYAN, on(728, 30))
 dev('fri_alarm', 15, RED, on(986, 30))

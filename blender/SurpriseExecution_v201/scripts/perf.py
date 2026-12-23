@@ -164,10 +164,11 @@ GAV.matrix_basis = GAV_IN_BONE @ GAV.matrix_basis.inverted() @ GAV.matrix_basis 
 JL_REST = lambda f: (W(JUDGE, f, (0.48, 0.22, 0.97)), WD(JUDGE, f, (0.9, 0.1, -0.2)), WD(JUDGE, f, (0, 0, -1)))
 for f in (1, 225, 290, 2790, 2850, FEND):
     hand(JUDGE, 'L', f, *JL_REST(f), 1.0, 'out'); grip(JUDGE, f, 'L', 'relaxed')
+# ("one condition"): no raised finger (his fused fingers read as a claw up close); the left palm presses flat on the bench
 for f0 in (229, 2800):
-    for f, lp in ((f0 + 8, (0.44, 0.30, 1.10)), (f0 + 44, (0.45, 0.30, 1.12))):
-        handL(JUDGE, 'L', f, lp, (0.15, -0.05, 1.0), (1.0, 0.0, 0.0), 1.0, 'out')
-    grip(JUDGE, f0 + 4, 'L', 'relaxed'); grip(JUDGE, f0 + 8, 'L', 'point'); grip(JUDGE, f0 + 44, 'L', 'point'); grip(JUDGE, f0 + 58, 'L', 'relaxed')
+    for f, dz in ((f0 + 6, 0.05), (f0 + 14, 0.0), (f0 + 44, 0.0)):
+        p_, fi_, pn_ = JL_REST(f); hand(JUDGE, 'L', f, p_ + V((0, 0, dz)), fi_, pn_, 1.0, 'out')
+    grip(JUDGE, f0 + 6, 'L', 'flat'); grip(JUDGE, f0 + 50, 'L', 'relaxed')
 # judge's body: looks down at the prisoner; leans in on "sometime", nods with the strikes
 for f, ln, pt, yw, tl in ((1, 6, 8, 0, 0), (8, 9, 12, 0, 0), (40, 6, 6, 4, 2), (85, 8, 4, 0, 0), (100, 14, 6, -3, 0), (130, 12, 5, 0, -2),
                           (229, 8, 3, 6, 2), (280, 8, 5, 0, 0), (333, 10, 6, -4, 0), (380, 11, 5, 0, 2), (480, 8, 6, 0, 0), (490, 12, 12, 0, 0),

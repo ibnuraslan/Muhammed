@@ -355,7 +355,7 @@ PUFF.show_instancer_for_render = False
 # ---- court: week strip MON-FRI pops above the bench (1d, f141-156), then flips to red "?" (1i 388-412), hides at 527
 WEEK = []
 for i, d in enumerate(('MON', 'TUE', 'WED', 'THU', 'FRI')):
-    piv = OB.new('Week_' + d, None); C_DEV.objects.link(piv); piv.location = ((i - 2) * 0.42, 8.6, 2.0)
+    piv = OB.new('Week_' + d, None); C_DEV.objects.link(piv); piv.location = ((i - 2) * 0.42, 8.3, 2.47)
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(0.34, 0.02, 0.48), verts=bm.verts)
     me = bpy.data.meshes.new('wk'); bm.to_mesh(me); bm.free()
     cm = bpy.data.materials.new('WeekCard_' + d); cm.use_nodes = True; Pw = cm.node_tree.nodes['Principled BSDF']
@@ -376,7 +376,6 @@ for i, d in enumerate(('MON', 'TUE', 'WED', 'THU', 'FRI')):
     for o in (piv, card, t, q): show_ranges(o, [(f_in, 526)])
     WEEK.append(piv)
 # the week strip floats in front of the panelling, under the seal: pull it out from the wall
-for p in WEEK: p.location.y = 8.45
 for p in WEEK:
     for fc in iter_fcurves(p.animation_data.action):
         if fc.data_path == 'location': pass

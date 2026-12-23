@@ -40,3 +40,13 @@
 - **Preview render started 13:52**: 540×960, every 2nd frame (30 fps), 5 spp + OIDN, motion blur, 1 worker × 4 threads (two
   workers do not fit in memory: 6.6–7.4 GB each). Measured **9–11 s/frame** on the court → 1635 frames → **ETA ≈ 18:45 UTC**.
   Frames are watched in chunks as they land; fixes are re-rendered by range and spliced.
+
+## 15:00 UTC (T+2:30)
+- Preview pass running (worker restarted twice on fixed builds; finished frames are kept, only affected frames cleared):
+  - court: judge shot moved close (MCU from the bench front, the nameplate reads), the centre bench post that cut the nameplate
+    removed, the week strip raised above the judge's chair (it hid behind it), gavel outline starts after the strike;
+  - the judge's "one condition" finger dropped (his fused fingers read as a claw up close): his palm presses on the bench instead;
+  - **camera Euler flips** found by a scan (11 frames: 44, 45, 207, 212, 312, 455, 476, 1737, 1742, 1990, 2021): the camera now keys
+    quaternions with hemisphere continuity, so no motion-blur spin can happen; those frames re-render.
+- Watched frames 1–300 (contact pages): clean after the fixes above.
+- Measured 12.0 s/frame render (14.7 s wall incl. load/compositor) → ~1500 frames left → **ETA ≈ 21:15 UTC** for the full pass.
