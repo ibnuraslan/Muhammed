@@ -1,7 +1,6 @@
 # Raft133Days_v201: C23 "He Survived 133 Days At Sea By Turning Everything Into Bait" (Batch 3 next-level rebuild)
 
 **Status: FINAL (client-approved, relayed by the director session, Dec 23 2026). No further changes.**
-NOT client-approved. Director review first. Nothing has been sent to the client.**
 
 ## Files
 - `Raft133Days_v201_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2330, everything packed incl. the VO strip). See `SETTINGS.md`.
