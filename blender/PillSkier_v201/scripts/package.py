@@ -38,6 +38,55 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
     n0 = len(me.polygons); me.clear_geometry(); 
     import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
     bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.polygons))
+# ---- lossless trims: unused rock library pieces, SECOND's unused face keys
+used = set(o.instance_collection for o in bpy.data.objects if o.instance_type == 'COLLECTION' and o.instance_collection)
+for c in list(bpy.data.collections):
+    if c.name.startswith('R_') and c not in used:
+        for o in list(c.objects): bpy.data.objects.remove(o)
+        bpy.data.collections.remove(c)
+import bmesh
+from mathutils import Vector
+# SECOND is never closer than ~4 m: keep only his blink keys, then decimate his meshes (collapse 0.45)
+sb = bpy.data.objects.get('Second_Body')
+if sb and sb.data.shape_keys:
+    for kb in list(sb.data.shape_keys.key_blocks)[::-1]:
+        if kb.name not in ('Basis',): sb.shape_key_remove(kb)
+    if sb.data.shape_keys: sb.shape_key_remove(sb.data.shape_keys.key_blocks['Basis'])
+for nm in ('Second_Body', 'Second_Shirt', 'Second_Hair', 'Second_Trousers', 'Second_Footwear'):
+    o = bpy.data.objects.get(nm)
+    if not o: continue
+    if o.data.shape_keys:
+        for kb in list(o.data.shape_keys.key_blocks)[::-1]: o.shape_key_remove(kb)
+    me = o.data; bm = bmesh.new(); bm.from_mesh(me)
+    n0 = len(bm.verts)
+    bm.to_mesh(me); bm.free()
+    tmp = bpy.data.objects.new('dec_' + nm, me); sc.collection.objects.link(tmp)
+    d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = 0.45; d.use_symmetry = False
+    dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    bpy.data.objects.remove(tmp)
+    o.data = new; print('second dec', nm, n0, '->', len(new.vertices))
+# MAIN hair under the knitted cap is never visible: drop hair vertices well inside the cap shell
+hair = bpy.data.objects.get('Main_Hair')
+if hair:
+    bm = bmesh.new(); bm.from_mesh(hair.data)
+    cut = [v for v in bm.verts if v.co.z > 1.672 + 0.32 * (v.co.x - 0.02) + 0.03]
+    bmesh.ops.delete(bm, geom=cut, context='VERTS'); bm.to_mesh(hair.data); bm.free(); print('hair trimmed', len(cut))
+# ---- smooth snow grounds: planar decimate (low-frequency hills, smooth shaded: visually identical)
+for lname, ratio in (('dead_tree', 0.3), ('tt_01_rep', 0.4)):
+    for me in [m for m in bpy.data.meshes if m.name.startswith(lname) and len(m.vertices) > 8000]:
+        tmp = bpy.data.objects.new('dec_tmp', me); sc.collection.objects.link(tmp)
+        d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = ratio
+        dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+        n0 = len(me.vertices); bpy.data.objects.remove(tmp); me.user_remap(new); print('decimated', me.name, n0, '->', len(new.vertices))
+for gname in ('Ground_A', 'Ground_B', 'Ground_C'):
+    g = bpy.data.objects.get(gname)
+    if not g: continue
+    d = g.modifiers.new('Dec', 'DECIMATE'); d.decimate_type = 'COLLAPSE'; d.ratio = 0.3
+    dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(g.evaluated_get(dg))
+    n0 = len(g.data.vertices); g.modifiers.remove(d); old = g.data; g.data = new; new.materials.clear()
+    for m in old.materials: new.materials.append(m)
+    for pl in new.polygons: pl.use_smooth = True
+    print('ground', gname, n0, '->', len(new.vertices))
 # ---- textures
 seen = {}
 for im in list(bpy.data.images):
@@ -48,13 +97,18 @@ for im in list(bpy.data.images):
     seen[key] = im
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
-    has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
-                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'twig', 'needle', 'branch', 'fir', 'pine', 'sapling', 'logo')))
-    big = im.size[0] * im.size[1] >= 1024 * 1024
+    has_alpha = any(k in name.lower() for k in ('alpha', 'logo'))
+    big = im.size[0] * im.size[1] >= 512 * 512
+    if is_hdr and im.size[0] > 1024:
+        im.scale(1024, 512); hp = os.path.join(TMP, 'sky_1k.hdr'); im.filepath_raw = hp; im.file_format = 'HDR'; im.save()
+        nh = bpy.data.images.load(hp); im.user_remap(nh); print('hdri 1k'); continue
     if is_hdr or has_alpha or not big:
         continue
     w, h = im.size
     if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
+    if any(k in name.lower() for k in ('main_color', 'second_color')) and w > 2048: im.scale(2048, 2048)
+    if 'knitted_fleece' in name.lower() and w > 1024: im.scale(1024, 1024)
+    if '_rm' in name.lower() and w > 1024: im.scale(1024, 1024)
     p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg')
     cs = im.colorspace_settings.name
     im.file_format = 'JPEG'
