@@ -125,7 +125,7 @@ rest_table(m, 'R', 730, 0.33, 0.21)
 m.fb(560, 'smirk', 8); m.fb(590, 'scoff', 6); m.fb(625, 'smirk2', 8); m.fb(660, 'smirk', 8); m.fb(705, 'knowing', 8); m.fb(760, 'smirk', 8)
 m.fb(820, 'curious', 8); m.fb(870, 'freeze', 6); m.fb(905, 'eyeswide', 8); m.fb(945, 'worried' if 'worried' in CH.EXPR else 'nervous', 8)
 # --- B4-B6 (984-1322): the cake; laugh + right palm slaps the counter (1180); right index pushes the plate away (1245-1290)
-for f, le, pi, ya, ti in ((984, 10, 8, 0, 0), (1020, 18, 30, 0, 0), (1080, 20, 34, 4, 0), (1140, 14, 20, 0, 0), (1164, -6, -20, 0, 4),
+for f, le, pi, ya, ti in ((984, 6, 6, 0, 0), (1020, 4, 10, 0, 0), (1080, 2, 12, 4, 0), (1140, 4, 10, 0, 0), (1164, -6, -20, 0, 4),
                           (1176, 2, -6, 0, -3), (1186, -8, -24, 0, 5), (1198, 0, -8, 0, -3), (1212, -4, -14, 0, 3), (1232, 8, 10, 0, 0),
                           (1260, 10, 14, -8, 0), (1300, 6, 6, -14, -3)):
     m.body(f, le, pi, ya, ti)
@@ -685,17 +685,16 @@ if VOLVO is not None:
     pts = [o_.matrix_world @ V(c) for o_ in VOLVO_MESHES for c in o_.bound_box]
     vc = V([(min(p[i] for p in pts) + max(p[i] for p in pts)) / 2 for i in range(3)]); vc.z = 0
     VCTL.location = vc; vl.update()
-    mw_ = VOLVO.matrix_world.copy(); VOLVO.parent = VCTL; VOLVO.matrix_world = mw_
-    VOLVO.matrix_parent_inverse = VCTL.matrix_world.inverted()
+    VOLVO.parent = VCTL; VOLVO.matrix_parent_inverse = VCTL.matrix_world.inverted()
     # path: (x, y, heading) where heading 0 = nose +X (asset nose -Y => yaw +90)
     IMPACT = V((CX + 0.52 - 2.25 * 0.82, -9.70 + 2.25 * 0.57, 0))
-    path = [(2600, CX - 40, -3.2, 0), (2780, CX - 14, -3.6, -5), (2815, CX - 6.5, -5.2, -22), (2836, IMPACT.x, IMPACT.y, -35)]
+    path = [(2600, CX - 45, -5.5, 0), (2700, CX - 30, -5.5, 0), (2780, CX - 11, -6.0, -5), (2815, CX - 5.0, -7.0, -18), (2836, IMPACT.x, IMPACT.y, -35)]
     for f, x, y, hd in path: key_tf(VCTL, f, loc=(x, y, 0), rot=(0, 0, math.radians(hd + 90)))
     key_tf(VCTL, 2860, loc=IMPACT + V((0.15, -0.10, 0)), rot=(0, 0, math.radians(-31 + 90)))
     key_tf(VCTL, 2898, loc=IMPACT + V((0.25, -0.15, 0)), rot=(0, 0, math.radians(-30 + 90)))
     key_tf(VCTL, 1, loc=(CX - 40, -3.2, 0), rot=(0, 0, math.radians(90)))
     # headlights: two emissive discs + a spot (visible as growing glow in his window)
-    hlm = emit_mat('Headlamp', '#FFF6DD', 40)
+    hlm = emit_mat('Headlamp', '#FFF6DD', 120)
     for sgn in (-1, 1):
         hl = lathe('Headlamp%d' % (sgn + 1), [(0, 0), (0.09, 0), (0.09, 0.01), (0, 0.012)], hlm, C_C)
         hl.parent = VCTL; hl.location = (sgn * 0.62, -2.30, 0.62); hl.rotation_euler = (math.radians(90), 0, 0); hl.visible_shadow = False

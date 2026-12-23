@@ -12,3 +12,18 @@
 - Assets: Poly Haven CC0 (31 models, 9 textures, 4 HDRIs) and Sketchfab CC-BY via the Objaverse mirror (15 models: soup,
   cakes, Volvo, traffic lights, police car, balloons, party hat, glassware, candle holder, place setting, pendant lamp).
 - No render timing measured yet. Next: sets (restaurant, living room, car + intersection, wreck) → test stills.
+
+## 21:45 UTC (T+1:40)
+- Sets built (`scripts/sets.py`): teal chef's-counter restaurant (marble counter, brass, pendants, wine shelves, warm kitchen pass, dining
+  tables with candles, booths, plants, frames, sconces); blue party room (banner, string lights, balloons, sofa, red-runner table,
+  window, door + wall switch); night junction (VAZ with full interior = MAIN's car, red Volvo, traffic lights, lit facades, streetlights,
+  dusk sky dome). The Pachira asset (3 plants, 6.9 m wide) blocked shots and was replaced.
+- Film builds end to end in ~6.5 min (`scripts/film.py` → f_setup, f_perf, f_dev, f_cam): 4 actors (MAIN, WOMAN A→B, OLDER, SECOND
+  guest→officer), baked prop carries (plates/cloches from the chef's hands, the cake from the daughter's hands, the fork pinch/fist),
+  11 outline devices, one camera (20 beats, PCHIP keys, orbit-wipe at 1367, whip at 2575–2583, time jump on the airbag at 2898).
+- 4 test-sheet rounds (216 px) fixed: hook framing (logo upright over his shoulder), giant plant blocker, rose buried in the cake,
+  top-down text rotated (degenerate up vector), party wide shot from behind, white-on-white cake (runner now red), blotchy grey hair,
+  fork hand inside the cake, Volvo 50 m away (double parent inverse), headlamps on the car's side, car camera behind his head.
+- SFX: the studio CC0 sfx_library (Freesound API refused by the proxy after a burst); 61 cues + 3 beds, visible sources only.
+- Captions: 50 chunks (1–4 words, fixed client style) from the provisional timing; CC-BY credit line 48.49–53.49 s.
+- Preview pass 1 starting now (540×960, odd frames, 6 spp, 2 workers × 2 threads). Speed not measured yet.
