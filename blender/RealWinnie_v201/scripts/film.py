@@ -519,7 +519,9 @@ hand('R', 540, NOTE_P + V((0.0, 0.0, 0.11)), WD(540, (1, 0.1, -0.2)), WD(540, (0
 hand('R', 552, NOTE_P + V((0.02, 0.0, 0.035)), WD(552, (1, 0.1, -0.05)), WD(552, (0, 0, -1)), 1.0, 'out')
 hand('R', 572, NOTE_P + V((-0.03, 0.0, 0.035)), WD(572, (1, 0.1, -0.05)), WD(572, (0, 0, -1)), 1.0, 'out')
 hand('R', 590, NOTE_P + V((0.0, 0.0, 0.16)), WD(590, (1, 0, -0.3)), WD(590, (0, 0, -1)), 1.0, 'out')
-rest('R', 610); rest('L', 641)
+for f in (540, 590):   # NATURAL POSTURE: crouched, the free left hand rests on his knee (a standing rest target folded the arm up)
+    hand('L', f, W(f, 0.42, 0.16, 0.56), WD(f, (1, 0, -0.5)), WD(f, (0, 0, -1)), 1.0, 'out')
+rest('R', 610); rest('L', 612); rest('L', 641)
 grip(RIGO, 526, 'R', 'relaxed'); grip(RIGO, 540, 'R', 'flat'); grip(RIGO, 590, 'R', 'flat'); grip(RIGO, 606, 'R', 'relaxed')
 # B5: crouched, hands resting on his knees (no contact with the cub)
 for f in (652, 743):
@@ -1272,7 +1274,7 @@ ck(14, 2500, PCN + V((-0.42, 0.08, 0.36)), PCN + V((0, 0, 0.04)), 38, 8)
 ck(14, 2560, PCN + V((0.12, -0.34, 0.5)), PCN + V((0, 0.02, 0)), 38, 8)
 ck(14, 2610, PCN + V((0.3, -0.15, 0.4)), WN + V((0, -0.02, 0)), 40, 8)
 ck(14, 2650, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
-ck(14, FEND, WN + V((-0.03, -0.1, 0.28)), WN + V((0.01, 0, 0)), 44, 8)
+ck(14, FEND, WN + V((0.027, -0.18, 0.378)), WN + V((0.005, 0, 0)), 43, 8)   # gentle push only: 'Winnie' + the stamp stay whole in frame
 
 def key_camera():
     prev = None; cuts = set()

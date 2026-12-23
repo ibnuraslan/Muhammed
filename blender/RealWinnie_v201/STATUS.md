@@ -105,3 +105,13 @@ Faults and fixes (build v10, md5 1132d438…):
 - Watched new frames 1–69 and 241–537. Fault found: the hook camera went behind his LEFT shoulder (his head hid the mother) and
   then passed through his raised arm (f51–55). Fixed in `film.py` (build v13): camera over his RIGHT shoulder, the mother clear past
   his head, the move goes outside his arm. f13–240 re-render from v13; everything else is unchanged from v12.
+
+## 00:10 UTC: posture stills, two more faults fixed
+- Posture stills (front/side/¾, `checks/posture_*.jpg`): the hunter's B3a pose is a natural standing bend. MAIN's crate squat (B4)
+  had his free LEFT arm folded up over his shoulder (a standing rest target while crouched; off camera, but a posture fault) →
+  left hand now rests on his knee as in B5/B8 (build v14). Re-rendering f527–641.
+- End card (f2735–2760): the push cut the stamp at the right edge and "Winnie" at the left → gentle dolly along the 2650 framing;
+  projected check keeps both whole to the last frame (build v15). Re-rendering f2651–2760.
+- Checks on the v14 package: open PASS, seat check 0, cast-rig limb check 0 (460 frames). v15 package building.
+- Preview display curve: frames 353–399 were the only ones rendered without the curve; it is now baked in, and the assembly no longer
+  applies it a second time (every frame gets it exactly once).
