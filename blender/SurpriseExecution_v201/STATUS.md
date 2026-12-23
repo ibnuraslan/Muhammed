@@ -71,3 +71,11 @@
   - The guards' own arm-vs-hip hits are constant in their rest pose (the baggy hoodie cuffs overlap the hips): false positives.
 - Watched 527–715 with the new grade (teal reads, faces modelled). MAIN's seated "finger up" now in front of his shoulder.
 - Worker on build p6 since 16:20; 358/1635 frames done (court + early cell). Measured 14.7 s/frame wall → **ETA ≈ 21:40 UTC**.
+
+## 17:35 UTC (T+5:05)
+- Watched 716–1170. Fixed: the 2i "eyes ECU" was a blurred nose (now a normal face CU), the FRI alarm shot was a card filling the
+  frame (now FRI + THU on the board), lime/red card states were too faint (emission ×3), and **MAIN's face went dark whenever he faced
+  the board** (all cell lights were behind him): a keyed warm key + cool fill from the board side, on only while he faces it
+  (f945–2022), checked on test frames.
+- Worker restarted on build p9; frames 951–2030 cleared and re-rendering. 499/1635 frames valid.
+  At 14.7 s/frame → **ETA ≈ 22:10 UTC**. Each fix only re-renders its own range.

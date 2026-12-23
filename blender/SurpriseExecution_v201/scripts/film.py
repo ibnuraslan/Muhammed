@@ -126,6 +126,14 @@ CELL_KEY = area('Cell_Key', (30.9, 1.1, 2.3), (29.9, 3.0, 1.2), 1.1, 230, '#FFE4
 area('Cell_KeyL', (28.9, 1.2, 2.2), (30.0, 3.0, 1.0), 0.9, 120, '#FFE9D6')
 for f, e in ((1, 230), (2272, 230), (2330, 150), (FEND, 150)):
     CELL_KEY.data.energy = e; CELL_KEY.data.keyframe_insert('energy', frame=f)
+BOARD_KEY = area('Cell_BoardKey', (30.35, 3.55, 2.35), (29.85, 2.55, 1.62), 1.0, 0, '#FFE6CC')     # faces him while he faces the board
+BOARD_FILL = area('Cell_BoardFill', (29.2, 3.5, 1.4), (29.85, 2.55, 1.6), 0.8, 0, '#DDF6FF')
+for f, e, e2 in ((1, 0, 0), (944, 0, 0), (946, 190, 70), (2022, 190, 70), (2023, 0, 0)):
+    BOARD_KEY.data.energy = e; BOARD_KEY.data.keyframe_insert('energy', frame=f)
+    BOARD_FILL.data.energy = e2; BOARD_FILL.data.keyframe_insert('energy', frame=f)
+for l_ in (BOARD_KEY, BOARD_FILL):
+    for fc in iter_fcurves(l_.data.animation_data.action):
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 area('Cor_Spill', (30.0, -1.3, 2.9), (30.0, -1.3, 0.0), 2.0, 80, '#F2F7FF')
 for x in (19.5, 24.5, 30.0, 35.5, 40.5):
     area('Cor_Strip', (x, -1.3, 2.88), (x, -1.3, 0.0), 1.2, 150, '#EEF6FF', 'RECTANGLE', 0.3)
@@ -195,18 +203,18 @@ for d in CARDS: card_key(d, 1, 0.0, BASE, -1.0)
 for i, d in enumerate(CARDS):
     f0 = 590 + 6 * i; card_key(d, f0 - 1, 0.0); card_key(d, f0 + 3, 2.6); card_key(d, f0 + 8, 1.4)
 # 2e THU "Thursday night": navy moon band f732 (band object), cyan rim (compositor); 2f lime fill FRI f796..1093
-card_key('FRI', 790, 1.4, BASE); card_key('FRI', 798, 1.8, LIME); card_key('FRI', 975, 1.8, LIME)
+card_key('FRI', 790, 1.4, BASE); card_key('FRI', 798, 5.0, LIME); card_key('FRI', 975, 5.0, LIME)
 # 2j red alarm on FRI 981-1030 (the card trembles), then red until it shatters at 1133
-card_key('FRI', 983, 1.8, LIME); card_key('FRI', 990, 2.4, RED); card_key('FRI', 1133, 2.4, RED)
+card_key('FRI', 983, 5.0, LIME); card_key('FRI', 990, 5.0, RED); card_key('FRI', 1133, 5.0, RED)
 # THU: lime 1448-1600 ("the only option"), burns 1618-1650 (peak 1646)
-card_key('THU', 1442, 1.4, BASE); card_key('THU', 1450, 1.8, LIME); card_key('THU', 1610, 1.8, LIME)
+card_key('THU', 1442, 1.4, BASE); card_key('THU', 1450, 5.0, LIME); card_key('THU', 1610, 5.0, LIME)
 card_key('THU', 1612, burn=-1.0); card_key('THU', 1650, burn=1.2)
 # WED 1825, TUE 1855, MON 1910 burn (28 f each)
 for d, f in (('WED', 1812), ('TUE', 1846), ('MON', 1900)):
     card_key(d, f, burn=-1.0); card_key(d, f + 28, burn=1.2)
 # WED re-forms 3041-3075 (reverse burn), glows cyan, then the stamp turns it red-cyan
 card_key('WED', 3040, 1.4, BASE, 1.2); card_key('WED', 3076, 1.8, BASE, -1.0); card_key('WED', 3185, 1.6, BASE)
-card_key('WED', 3192, 2.2, '#FF6B5A'); card_key('WED', 3230, 1.8, '#FF9A88'); card_key('WED', FEND, 1.8, '#5FE6F2')
+card_key('WED', 3192, 4.0, '#FF6B5A'); card_key('WED', 3230, 2.6, '#FF9A88'); card_key('WED', FEND, 1.8, '#5FE6F2')
 for d in CARDS:
     for fc in iter_fcurves(CMAT[d].node_tree.animation_data.action):
         for k in fc.keyframe_points: k.interpolation = 'LINEAR'
