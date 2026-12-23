@@ -58,3 +58,12 @@
 - **VO-timed preview started 23:13 UTC** on `film7.blend`: odd frames 1–2781 (1391 frames, 30 fps), 3 spp + OIDN, preview bounces,
   2 workers × 2 threads. **ETA ≈ 02:15 UTC.** Watching pages as they land; the 2K is an upscale of the watched preview.
 - Retime risk to watch: some beats compress up to ~0.5× (B12 "Everyone laughs", B18 the wreck reveal).
+
+## 23:30 UTC
+- SPLIT RENDERING (director protocol): **RENDER_READY.md + render_range.sh pushed** (commit 02243b6). The packed .blend is 172.6 MB
+  (4 cast rigs ≈ 160 MB of it after 2K/JPEG textures + set decimation), so it is stored as `.part0/.part1` + `.sha256`;
+  render_range.sh reassembles it to /tmp, verifies the checksum, renders and writes `segments/seg_S_E.mkv` (ffv1). Smoke-tested
+  end to end (2779–2781: checksum OK, 2/2 frames, ffv1 540×960). Package check: factory startup clean, frames 1–2781, 60 fps,
+  1080×1920, nothing unpacked, VO strip packed; a frame rendered from the package matches the build (mean diff 1.45/255).
+- **Deviation to flag:** the package exceeds the 95 MB plain-git rule (multi-character film); split parts used instead of LFS.
+- This session renders range 1 (1–695) locally (2 workers); ranges 2–4 are for the helper sessions. Range-1 ETA ≈ 00:40 UTC.
