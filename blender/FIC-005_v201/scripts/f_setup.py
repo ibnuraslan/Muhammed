@@ -142,4 +142,6 @@ t = N.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(os.path.jo
 mp_ = N.new('ShaderNodeMapping'); tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Generated'], mp_.inputs['Vector']); L.new(mp_.outputs[0], t.inputs[0])
 L.new(t.outputs[0], N['Background'].inputs[0]); N['Background'].inputs[1].default_value = 1.0
 WROT = mp_.inputs['Rotation']
+for o in bpy.data.collections['LIB'].all_objects:   # asset-library masters (instances are placed copies)
+    o.hide_render = True; o.hide_viewport = True; o.location = (0, 0, -200)
 print('SETUP_DONE', len(EXTRAS), 'visitors')

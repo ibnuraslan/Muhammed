@@ -70,14 +70,14 @@ L_.blink(1430)
 L_.stance(1510, 8.60, 3.62, 0, 90); idle(L_, 1510); L_.body(1510, lean=10, pitch=12); L_.fb(1510, 'eyeswide', 6); L_.fb(1600, 'panic', 10)
 L_.body(1700, lean=2, pitch=4, yaw=4); L_.fb(1700, 'horror', 8); L_.body(1740, lean=-3, pitch=-2, yaw=-4); L_.blink(1560, 1690)
 # S8 (1779-1980): scoops the shirt (cup grips on its sides), runs out, back lot: drops it in the barrel, lighter, flame burst
-L_.stance(1779, 8.60, 4.02, 0, 90); idle(L_, 1779); L_.body(1779, lean=6, pitch=10)
+L_.stance(1779, 8.60, 3.93, 0, 90); idle(L_, 1779); L_.body(1779, lean=6, pitch=10)
 TEE_C = V((8.60, 4.82, 0.998))
 for side, sg in (('R', -1), ('L', 1)):
-    L_.handL(side, 1800, (0.82, sg * 0.19, 1.03), (1, 0, -0.2), (0, -sg, 0), pk='out'); L_.grip(1800, side, 'cup')
-    L_.handL(side, 1812, (0.82, sg * 0.19, 1.03), (1, 0, -0.2), (0, -sg, 0), pk='out')
+    L_.handL(side, 1800, (0.89, sg * 0.19, 1.03), (1, 0, -0.2), (0, -sg, 0), pk='out'); L_.grip(1800, side, 'cup')
+    L_.handL(side, 1812, (0.89, sg * 0.19, 1.03), (1, 0, -0.2), (0, -sg, 0), pk='out')
     L_.handL(side, 1832, (0.32, sg * 0.19, 1.16), (1, 0, 0.1), (0, -sg, 0), pk='low')
     L_.handL(side, 1852, (0.30, sg * 0.19, 1.15), (1, 0, 0.1), (0, -sg, 0), pk='low')
-L_.body(1800, lean=28, pitch=14); L_.body(1832, lean=4, pitch=8); L_.body(1846, lean=6, yaw=40); L_.fb(1800, 'panic2', 6); L_.fb(1840, 'horror', 6)
+L_.body(1800, lean=32, pitch=14); L_.body(1832, lean=4, pitch=8); L_.body(1846, lean=6, yaw=40); L_.fb(1800, 'panic2', 6); L_.fb(1840, 'horror', 6)
 # back lot: out of the door, run to the barrel (13.9,-2.0)
 walkto(L_, 1862, 1900, (12.55, -3.65), (13.22, -2.05), 60, kind='stride', sps=2.6)
 for side, sg in (('R', -1), ('L', 1)):
@@ -168,8 +168,8 @@ CUR.fb(3116, 'calm', 8); CUR.fb(3250, 'cold_smile', 10); CUR.fb(3460, 'knowing',
 # ================= PARAMEDICS
 MED.stance(1, *FAR, 0, 0)
 MED.stance(2993, 7.92, 1.24, 0, 90); MED.legs(2993, 'stand'); idle(MED, 2993); MED.body(2993, lean=18, pitch=20)
-MED.handL('R', 3010, (0.36, -0.02, 1.08), (0.6, 0.3, -0.6), (0, 0, -1), pk='out'); MED.grip(3010, 'R', 'pinch')
-MED.handL('R', 3030, (0.36, -0.02, 1.08), (0.6, 0.3, -0.6), (0, 0, -1), pk='out')
+MED.handL('R', 3010, (0.28, -0.02, 1.10), (0.6, 0.3, -0.6), (0, 0, -1), pk='out'); MED.grip(3010, 'R', 'pinch')
+MED.handL('R', 3030, (0.28, -0.02, 1.10), (0.6, 0.3, -0.6), (0, 0, -1), pk='out')
 MED.handL('R', 3062, (0.30, -0.18, 1.30), (0.6, 0.2, 0.3), (0, 0.4, -1), pk='out')
 MED.handL('R', 3110, (0.30, -0.20, 1.32), (0.6, 0.2, 0.3), (0, 0.4, -1), pk='out')
 MED.handL('L', 3010, (0.34, 0.16, 1.02), (0.7, -0.2, -0.6), (0, 0, -1), pk='low'); MED.grip(3010, 'L', 'flat')
@@ -237,7 +237,7 @@ lflame = PR.card('LighterFlame', (0, 0, 0), 0.025, 0.05, PR.fire_mat('LFlameM', 
 follow_pts(lflame, 1938, 1950, lambda f: grasp(RIGO, 'R', f) + V((0, 0, 0.045)))
 PR.vis(lflame, [(1938, 1950)], FEND)
 # cut tee: drawn out by the paramedic's right hand 3012-3115
-tc_ = P['tee_cut']; keyloc(tc_, 3000, V((7.75, 1.63, 1.12)))
+tc_ = P['tee_cut']; keyloc(tc_, 3000, V((7.75, 1.52, 1.13)))
 follow_pts(tc_, 3012, 3115, lambda f: grasp(SRIG, 'R', f) + V((0, 0, -0.07)))
 PR.vis(tc_, [(2993, 3115)], FEND)
 # final tee on the display board, carried by the curator, then left in the empty case
@@ -294,7 +294,7 @@ for o in [H['trophy']] + [x for x in OB if x.name.startswith('TrophyHandle')]:
 DEV = []
 def dev(name, c, w, h, rot, f0, f1, col='#3FE0FF'):
     o = PR.outline(name, c, w, h, C_FX, rot=rot, col=col); PR.pop(o, f0, f1, FEND); DEV.append(o); return o
-dev('HL_Phone', H['phone'].location + V((0, 0, 0)), 0.2, 0.3, (90, 0, 90), 336, 420)
+dev('HL_Phone', H['phone'].location + V((0.02, 0, 0)), 0.12, 0.22, (90, 0, 90), 336, 420)
 dev('HL_News', H['news'].location + V((0, -0.06, 0.12)), 0.5, 0.16, (55, 0, 0), 470, 620)
 dev('HL_Plaque', OB['TrophyPlaque'].matrix_world.translation + V((0, -0.01, 0)), 0.2, 0.11, (90, 0, 0), 760, 846)
 dev('HL_Patch', TEE_C + V((0.06, -0.05, 0.03)), 0.12, 0.1, (0, 0, 90), 1560, 1630, col='#FF3B3B')
@@ -381,4 +381,6 @@ dh.rotation_euler = (0, 0, math.radians(-100)); dh.keyframe_insert('rotation_eul
 for fc in iter_fcurves(dh.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 A.place(A.ph('wooden_crate_01', size=0.35), H['CL'], (12.75, -4.2, 0), rot=(0, 0, 15))   # the wedge crate
+for o in bpy.data.collections['LIB'].all_objects:
+    o.hide_render = True; o.hide_viewport = True; o.location = (0, 0, -200)
 print('PERF_DONE')

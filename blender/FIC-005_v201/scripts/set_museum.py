@@ -24,8 +24,9 @@ def glass_mat(name, frosted=False, tint='#EAF6FA'):
         if n.type == 'BSDF_PRINCIPLED': N.remove(n)
     tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (*srgb(tint), 1)
     gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.25 if frosted else 0.03
-    fr = N.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value = 0.12
-    mx = N.new('ShaderNodeMixShader'); L.new(fr.outputs['Fresnel'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2])
+    fr = N.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value = 0.05
+    fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'; fm.inputs[1].default_value = 0.5; L.new(fr.outputs['Fresnel'], fm.inputs[0])
+    mx = N.new('ShaderNodeMixShader'); L.new(fm.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(gl.outputs[0], mx.inputs[2])
     out = mx
     if frosted:
         df = N.new('ShaderNodeBsdfDiffuse'); df.inputs['Color'].default_value = (*srgb('#EEF3F4'), 1)
@@ -159,7 +160,7 @@ def build(UI, BRAND, ROOT='MUSEUM'):
     scr = plane('PhoneScreen', (0, 0, 0), (0.068, 0.152), M['phone_screen'], C, rot=(90, 0, 0)); scr.parent = ph; scr.location = (0, -0.0064, 0)
     stand = lathe('PhoneStand', [(0.0, 0.0), (0.09, 0.0), (0.09, 0.012), (0.03, 0.02), (0.012, 0.05), (0.0, 0.05)], M['steel'], C, loc=vp['c'] + V((0, 0, vp['top_z'])))
     ph.location = vp['c'] + V((0, 0, vp['top_z'] + 0.05 + 0.08)); ph.rotation_euler = (math.radians(-8), 0, math.radians(90))
-    holo = plane('PhoneHolo', vp['c'] + V((0, 0, vp['top_z'] + 0.36)), (0.22, 0.22), img_mat('HoloM', os.path.join(UI, 'holo.png'), emit=4.0, alpha=True), C, rot=(90, 0, 90))
+    holo = plane('PhoneHolo', vp['c'] + V((0, 0, vp['top_z'] + 0.34)), (0.13, 0.13), img_mat('HoloM', os.path.join(UI, 'holo.png'), emit=4.0, alpha=True), C, rot=(90, 0, 90))
     H['phone'] = ph; H['phone_v'] = vp; H['holo'] = holo
     # newspaper on an angled stand
     vn = vitrine('News', (-3.0, 3.2, 0), C, plinth=(0.8, 0.8, 1.0), glass=(0.72, 0.72, 0.42), label='lab_news', yaw=-90)
