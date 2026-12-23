@@ -2,7 +2,6 @@
 import bpy, sys, os, time
 a = sys.argv[sys.argv.index('--') + 1:]; out, spp = a[0], int(a[1])
 fr = [f for r in a[2].split(',') for f in range(int(r.split('-')[0]), int(r.split('-')[1]) + 1) if f % 2 == 1]
-sc.cycles.transparent_max_bounces = 8
 os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100

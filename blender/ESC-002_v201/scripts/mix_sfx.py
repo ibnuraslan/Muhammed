@@ -3,13 +3,22 @@ python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav     (cue frames are film frames at 60 
 import sys, subprocess, numpy as np, wave
 SR = 48000
 SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+# cue frames are written in the build (plan) timeline; ANCHORS (optional 4th arg) warps them onto the client VO like the picture
+import json
+AN = [(a, b) for a, b, _ in json.load(open(sys.argv[4]))["anchors"]] if len(sys.argv) > 4 else None
+def WF(x):
+    if not AN: return x
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
-vo = dec(VO) if VO != "none" else np.zeros((int(52.0 * SR), 2))
-N = len(vo) + SR
+vo = dec(VO)
+N = max(len(vo) + SR, int(46.2 * SR))   # at least the film length (2742 f = 45.7 s) + margin
 mix = np.zeros((N, 2))
 mix[:len(vo)] += vo
 def fade(x, fi=0.004, fo=0.05):
@@ -23,10 +32,11 @@ def clip(name, start=0.0, dur=None):
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     x = clip(name, start, dur) * 10 ** (db / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
-    i = int((frame - 1) / 60 * SR)
+    i = int((WF(frame) - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 def bed(f0, f1, name, db, fi=0.25, fo=0.4):
     """looped bed under a visible source from film frame f0 to f1"""
+    f0, f1 = WF(f0), WF(f1)
     x = norm(dec(f'{SFX}/{name}.mp3')); n = int((f1 - f0) / 60 * SR)
     x = np.tile(x, (int(np.ceil(n / len(x))) + 1, 1))[:n] * 10 ** (db / 20)
     a = np.ones(n); i_ = min(n, int(fi * SR)); o_ = min(n, int(fo * SR)); a[:i_] = np.linspace(0, 1, i_); a[n - o_:] = np.linspace(1, 0, o_)
@@ -61,7 +71,7 @@ C += [(f, 'tick', -28) for f in (690, 700, 710, 720, 730, 740, 750, 770, 2510, 2
 for c in C: cue(*c)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:len(vo) + SR // 2]
+mix = mix[:int(2742 / 60 * SR) + SR // 10]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

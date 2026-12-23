@@ -17,10 +17,10 @@ def spoken(t):                                    # lowercase, as spoken: drop s
     return re.sub(r"[.,;:!?\u2014]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
 CHUNKS = """take all the|steel produced|around the world|in one year|melt it down|and stretch it|into a wire only|one centimeter thick|
-you'd end up with|roughly 3 billion|kilometers of wire|but instead of making|one giant line|cut it into|equal pieces|and give one piece|to every person|on earth|
+you'd end up with|roughly three billion|kilometers of wire|but instead of making|one giant line|cut it into|equal pieces|and give one piece|to every person|on earth|
 each person would get|around 360 meters|of steel wire|that's enough for|every single person|on the planet|to take their|own piece|and wrap it around|an entire|football field|
 now take just|one centimeter|from every person's wire|and connect those|tiny pieces together|that alone would|stretch for more than|80,000 kilometers|
-enough to circle|earth twice|and everyone would|still have almost|their entire 360-meter|piece left"""
+enough to circle|earth twice|and everyone would|still have almost|their entire 360|meter piece left"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
@@ -51,7 +51,7 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
-END = 3120 / 60.0
+END = 2742 / 60.0
 CREDIT = ["Golf cart model CC BY 4.0: maxdragonn (Sketchfab)", "Earth textures CC BY 4.0: Solar System Scope"]
 for W, H in ((540, 960), (1440, 2560)):  # noqa
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
