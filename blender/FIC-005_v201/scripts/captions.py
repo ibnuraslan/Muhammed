@@ -7,7 +7,7 @@ import json, sys, os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
 CREDIT = open(sys.argv[3]).read().strip() if len(sys.argv) > 3 else ''
-END = 59.5
+END = 52.3
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = [list(w) for w in json.load(open(WJ))]          # [start, end, word]
 def spoken(t):

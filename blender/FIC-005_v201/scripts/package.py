@@ -2,6 +2,7 @@
 with Image.save so alpha survives), decimate the bark-debris scatter meshes, pack everything, compressed save.
 blender -b film.blend --python package.py -- OUT.blend VO.mp3 TMPDIR"""
 import bpy, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, VO, TMP = a[0], a[1], a[2]
 os.makedirs(TMP, exist_ok=True)
@@ -32,6 +33,63 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
     n0 = len(me.polygons); me.clear_geometry(); 
     import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
     bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.polygons))
+# ---- SLIM: drop never-rendered source copies (support-rig source, WOMAN source; the visitors are baked meshes) and the
+# runners' face shape keys (background, never in a face shot)
+for o in list(bpy.data.objects):
+    if o.name.startswith(('Sup_', 'Woman_')) and o.type in ('MESH', 'ARMATURE', 'EMPTY'):
+        bpy.data.objects.remove(o, do_unlink=True)
+for o in bpy.data.objects:
+    if o.type == 'MESH' and o.name.startswith(('Run1_', 'Run2_', 'Med2_')) and o.data.shape_keys:
+        o.shape_key_clear()
+# runners + second medic: one shared mesh set (looks are per-object attributes)
+for pre in ('Run2_', 'Med2_'):
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.name.startswith(pre):
+            src = bpy.data.objects.get('Run1_' + o.name[len(pre):])
+            if src and src.type == 'MESH' and len(src.data.vertices) == len(o.data.vertices): o.data = src.data
+def decimate_mesh(me, ratio):
+    tmp = bpy.data.objects.new('dec_tmp', me); sc.collection.objects.link(tmp)
+    d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = ratio
+    dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    n0 = len(me.vertices); import bmesh as _b; bm = _b.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
+    bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.vertices))
+done = set()
+for o in bpy.data.objects:
+    if o.type != 'MESH' or o.data in done: continue
+    me = o.data; nv = len(me.vertices)
+    if o.name.startswith('Visitor') and nv > 20000: decimate_mesh(me, 0.33); done.add(me)
+    elif not any(o.name.startswith(p_) for p_ in ('Main_', 'Older_', 'Second_', 'Run1_', 'Run2_', 'Med2_')) and nv > 120000 and not me.shape_keys:
+        decimate_mesh(me, 120000 / nv); done.add(me)
+# lossless: drop shape keys that are never animated above 0 (and not the Basis / corrective keys)
+from hlib import iter_fcurves
+for o in bpy.data.objects:
+    k = o.data.shape_keys if o.type == 'MESH' else None
+    if not k or k.users > 1: continue
+    used = set()
+    if k.animation_data and k.animation_data.action:
+        for fc in iter_fcurves(k.animation_data.action):
+            if any(abs(kp.co.y) > 1e-4 for kp in fc.keyframe_points): used.add(fc.data_path.split('"')[1])
+    for kb in list(k.key_blocks)[1:]:
+        if kb.name in used or kb.name.startswith('shoulder_corr') or kb.mute: continue
+        if kb.driver_add if False else False: pass
+        if k.animation_data and any(d.data_path.find(kb.name) >= 0 for d in (k.animation_data.drivers or [])): continue
+        o.shape_key_remove(kb)
+# background runners / second medic: decimate their shared meshes (armature off while evaluating; weights kept)
+for o in bpy.data.objects:
+    if o.type == 'MESH' and o.name.startswith('Run1_') and o.data not in done and len(o.data.vertices) > 8000:
+        mods = [(m_, m_.show_viewport) for m_ in o.modifiers]
+        for m_, _v in mods: m_.show_viewport = False
+        d = o.modifiers.new('DecR', 'DECIMATE'); d.ratio = 0.4
+        dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+        o.modifiers.remove(d)
+        for m_, v_ in mods: m_.show_viewport = v_
+        old = o.data; n0 = len(old.vertices)
+        for u in [x for x in bpy.data.objects if x.data == old]: u.data = new
+        done.add(new); print('decimated runner', o.name, n0, '->', len(new.vertices))
+# corrective smooth binds don't survive the decimation: drop them on the shared runner meshes
+for o in bpy.data.objects:
+    if o.type == 'MESH' and o.name.startswith(('Run1_', 'Run2_', 'Med2_')):
+        for m_ in [m_ for m_ in o.modifiers if m_.type == 'CORRECTIVE_SMOOTH']: o.modifiers.remove(m_)
 # ---- textures
 seen = {}
 for im in list(bpy.data.images):
@@ -43,12 +101,12 @@ for im in list(bpy.data.images):
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
-                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
-    big = im.size[0] * im.size[1] >= 1024 * 1024
+                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo', 'holo', 'decal', 'stitch', 'plant')))
+    big = im.size[0] * im.size[1] >= 512 * 512
     if is_hdr or has_alpha or not big:
         continue
     w, h = im.size
-    if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
+    if w > 2048: im.scale(2048, 2048 * h // w)
     p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg')
     cs = im.colorspace_settings.name
     im.file_format = 'JPEG'

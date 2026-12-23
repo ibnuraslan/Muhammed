@@ -8,16 +8,24 @@ def dec(p, start=0.0, dur=None):
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
-N = int(FEND / 60 * SR) + SR
-mix = np.zeros((N, 2))
-if VO:
-    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
 def fade(x, fi=0.006, fo=0.12):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
     if o: a[n - o:] = np.linspace(1, 0, o)
     return x * a[:, None]
+import json as _j, os as _o
+ANCH = None
+_ap = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'anchors_vo.json')
+if VO and _o.path.exists(_ap):
+    _c = _j.load(open(_ap)); ANCH = [(o, n) for o, n, t in _c['anchors']]; FEND = _c['end']
+def warp(x):
+    if not ANCH: return x
+    if x <= ANCH[0][0]: return ANCH[0][1] + (x - ANCH[0][0])
+    for (a0, b0), (a1, b1) in zip(ANCH, ANCH[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return ANCH[-1][1] + (x - ANCH[-1][0])
 def cue(frame, name, db, start=0.0, dur=None, loop=False):
+    frame = max(1, warp(frame))
     x = norm(dec(f'{SFX}/{name}.mp3', start))
     if dur:
         n = int(dur * SR)
@@ -25,6 +33,10 @@ def cue(frame, name, db, start=0.0, dur=None, loop=False):
         x = x[:n]
     x = fade(x) * 10 ** (db / 20)
     i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
+N = int(FEND / 60 * SR) + SR
+mix = np.zeros((N, 2))
+if VO:
+    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
 import json
 JOINS = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else []
 for k, j in enumerate(JOINS[:-1]): cue(j - 3, 'whoosh' if k % 2 else 'whoosh2', -28)
