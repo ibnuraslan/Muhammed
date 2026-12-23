@@ -1,4 +1,4 @@
-"""(from C27, adapted) Package for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
+"""(from C27/C32, adapted for ESC-002) Package for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
 with Image.save so alpha survives), decimate the bark-debris scatter meshes, pack everything, compressed save.
 blender -b film.blend --python package.py -- OUT.blend VO.mp3 TMPDIR"""
 import bpy, sys, os
@@ -8,15 +8,15 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2543
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 3120
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
-sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
+sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 16
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/HighwayHouse_'
+r.filepath = '//render/ESC002_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
@@ -80,10 +80,11 @@ for im in list(bpy.data.images):
     if 'qwantani_dusk' in name and im.size[0] > 1024:      # night sky: blurred behind the streaks, 1k is enough
         im.scale(1024, 512); continue
     if name.endswith('.hdr') or name.endswith('.exr') and 'nor' not in name and 'rough' not in name and 'disp' not in name: continue
+    if os.sep + 'labels' + os.sep in bpy.path.abspath(im.filepath): continue   # compositor number labels: RGBA, keep as PNG
     alpha = any(k in name for k in ('leaf', 'leaves', 'logo'))
     if alpha and max(im.size) > 512: im.scale(512, 512) or (im.alpha_mode != 'NONE' and im.depth in (32, 64, 128) and 'cheque' in name)
     if 'cheque' in name or 'photo' in name: continue
-    w, h = im.size; cap = 2048 if name.startswith('main_') else 640
+    w, h = im.size; cap = 2048 if (name.startswith('main_') or 'earth' in name or 'stars' in name) else (1024 if 'cart_tex' in name else 640)
     if max(w, h) > cap: im.scale(cap * w // max(w, h), cap * h // max(w, h))
     if alpha: continue
     p = os.path.join(TMP, os.path.splitext(os.path.basename(im.filepath) or im.name)[0] + '_pk.jpg')
