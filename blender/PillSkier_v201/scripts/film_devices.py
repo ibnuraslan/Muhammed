@@ -1,4 +1,5 @@
 # exec'd by film_world.py: highlight devices (one per beat), sky day->night->day, grade.
+CNT2S_LOC = (0.32, -0.12, 1.70)
 FONT = bpy.data.fonts.load(REPO + '/blender/assets/fonts/Montserrat-ExtraBold.ttf')
 LIME, CYAN, RED = '#B8FF3A', '#5FF2FF', '#FF3B3B'
 
@@ -125,13 +126,14 @@ for k, v in enumerate(vals1):
     ramp_vis([t_], f0, f1); CNT.append(t_)
 vals2 = list(range(60, 251, 5))
 anchor2 = bpy.data.objects.new('CounterAnchor2', None); C_DEV.objects.link(anchor2); anchor2.parent = root; anchor2.location = (0.7, -1.0, 2.3)
-for k, v in enumerate(vals2):
-    t_ = text_obj('Mi_b%02d' % k, '%d mi' % v, LIME, 0.40 if v < 250 else 0.52, anchor2)
-    f0 = 1908 + k * 2; f1 = f0 + 2 if v < 250 else 2066
+anchor2s = bpy.data.objects.new('CounterAnchor2s', None); C_DEV.objects.link(anchor2s); anchor2s.parent = root; anchor2s.location = CNT2S_LOC
+for k, v in enumerate(vals2):          # counts beside his face during the close-up (f1908-1990)
+    t_ = text_obj('Mi_b%02d' % k, '%d mi' % v, LIME, 0.06, anchor2s)
+    f0 = 1908 + k * 2; f1 = f0 + 2 if v < 250 else 1991
     ramp_vis([t_], f0, f1); CNT.append(t_)
-    if v == 250:
-        t_.scale = (1, 1, 1); t_.keyframe_insert('scale', frame=f0)
-        t_.scale = (1.25, 1.25, 1.25); t_.keyframe_insert('scale', frame=1986); t_.scale = (1, 1, 1); t_.keyframe_insert('scale', frame=1996)
+t_ = text_obj('Mi_250', '250 mi', LIME, 0.52, anchor2)      # big payoff on the pull-back
+ramp_vis([t_], 1991, 2066); CNT.append(t_)
+t_.scale = (1.25, 1.25, 1.25); t_.keyframe_insert('scale', frame=1991); t_.scale = (1, 1, 1); t_.keyframe_insert('scale', frame=2001)
 # D8 lime ring around him on the empty plateau (b22 "completely isolated")
 lr = ring('IsoRing', 1.6, 0.03, LIME, 6.0); lr.parent = root; lr.location = (0, 0, 0.04)
 pop_scale(lr, 1707, 1771)
