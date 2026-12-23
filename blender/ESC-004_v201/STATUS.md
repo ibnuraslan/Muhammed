@@ -40,3 +40,12 @@ written (brief instruction). The client should confirm the title, or send the in
   speckled filter curtains under 2x ships that rise with the pile), launch follow ending on empty sky.
 - **Preview v2 started 21:33 UTC**: 540×960, every 2nd frame (30 fps), 4 spp + OIDN, no motion blur, 2 workers × 2 threads,
   ~4.6 s/frame overall → 3445 frames, **ETA ≈ 02:00 UTC**. Rig limb check running at low priority.
+
+## 22:40 UTC (T+2:35)
+- Rig limb check (cast-rig, every 6th frame): arm vs torso / legs / other arm = 0, except f2767 (right arm swept across while
+  the wave IK faded in) -> fixed (target held at the wave pose). "Hand inside shovel" flags on every grip frame were traced to
+  the probe's normal test on the imported shovel (fist centres measured exactly on the shaft axis); grips judged visually.
+- Watched preview v3 f1-300: fixed the black scoop (a leftover second material slot + an unlit soil clump), diggers facing
+  away and raising their arms (biped axes measured: corrected), an empty camera slide (f133-155), and the invisible
+  boundary line from altitude (now a 4 m glowing ribbon). B16 dig now starts at the set jump (no shovel pop).
+- **Preview v4 started 22:37 UTC** (changed ranges only; 207 unchanged frames kept). ETA ≈ 02:40 UTC.

@@ -193,6 +193,7 @@ cx = sum(c.x for c in band) / len(band); cy = sum(c.y for c in band) / len(band)
 tipv = min(me.vertices, key=lambda v: v.co.z).co
 for v in me.vertices:
     v.co = V(((v.co.x - cx) * s, (v.co.y - cy) * s, (v.co.z - z0) * s))
+bm_ = bmesh.new(); bm_.from_mesh(me); bmesh.ops.recalc_face_normals(bm_, faces=bm_.faces[:]); bm_.to_mesh(me); bm_.free()
 me.update()
 SHOV['shaft_xy_at_tip'] = ((tipv.x - cx) * s, (tipv.y - cy) * s)
 # clean materials (no rust/grime): wood shaft + painted steel blade by height
@@ -207,9 +208,10 @@ mm = N.new('ShaderNodeMath'); mm.operation = 'SUBTRACT'; mm.inputs[0].default_va
 mr = N.new('ShaderNodeMath'); mr.operation = 'MULTIPLY_ADD'; L.new(mm.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = 0.0; mr.inputs[2].default_value = 0.0
 L.new(mr.outputs[0], Pp.inputs['Metallic']); Pp.inputs['Roughness'].default_value = 0.42; Pp.inputs['Coat Weight'].default_value = 0.3
 SHOV.data.materials.append(m)
-for p in SHOV.data.polygons: p.use_smooth = True
+for p in SHOV.data.polygons: p.use_smooth = True; p.material_index = 0   # the GLB had 2 slots: index 1 rendered black
 SHOV.rotation_mode = 'QUATERNION'
 SHOV.pass_index = 2
+C_CH.objects.link(SHOV)   # also lit by the face fill (light linking): the scoop side never goes black
 
 # ====================================================================== filters (one hero object, instanced everywhere)
 def filter_obj():
@@ -537,7 +539,9 @@ expl = [130, 420, 760, 1180, 1330, 1450, 1620, 1820, 2150, 2400, 2600, 2800, 380
 CH.blinks(BODY, sorted(set(expl + [f for f in range(70, FEND, 190) if all(abs(f - e) > 60 for e in expl)])))
 
 # soil / filter clumps on the blade (lift -> toss), thrown forward, then hidden
-M_SOIL = bpy.data.materials['RegolithDug']
+M_SOIL = bpy.data.materials['Regolith'].copy(); M_SOIL.name = 'SoilClump'
+for n_ in M_SOIL.node_tree.nodes:
+    if n_.type == 'HUE_SAT': n_.inputs['Value'].default_value = 1.35
 def clump(kind, name):
     if kind == 'soil':
         bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.09)
@@ -553,6 +557,7 @@ def clump(kind, name):
     gn_scatter(name, o, 9000, 3, 1.0)
     return o
 CLUMPS = {'soil': clump('soil', 'SoilClump'), 'filters': clump('filters', 'FilterClump')}
+for o_ in CLUMPS.values(): C_CH.objects.link(o_)
 for kind, o in CLUMPS.items():
     o.rotation_mode = 'QUATERNION'; vis = []
     for f0, f1, per, k in DIGS:
@@ -601,9 +606,10 @@ DIGGERS = []
 def biped_pose(arm_obj, f, ph):
     """simple two-hand digging pose on the 3ds Max biped: arms down-forward (never T-pose), spine bob"""
     s = math.sin(ph * 2 * math.pi)
-    pose = {'Bip001 Spine_03': (0, 0, -12 - 10 * s), 'Bip001 Spine1_04': (0, 0, -6 - 6 * s),
-            'Bip001 L UpperArm_010': (0, -62, -40 - 10 * s), 'Bip001 R UpperArm_021': (0, 62, -40 - 10 * s),
-            'Bip001 L Forearm_011': (0, 0, -55 + 10 * s), 'Bip001 R Forearm_022': (0, 0, -55 + 10 * s)}
+    # measured on this biped: upper-arm local Z swings the arm forward, local Y lowers it (L +, R -)
+    pose = {'Bip001 Spine_03': (0, 0, 8 + 8 * s), 'Bip001 Spine1_04': (0, 0, 4 + 5 * s),
+            'Bip001 L UpperArm_010': (0, 64, 38 + 10 * s), 'Bip001 R UpperArm_021': (0, -64, 38 + 10 * s),
+            'Bip001 L Forearm_011': (0, 0, 40 - 12 * s), 'Bip001 R Forearm_022': (0, 0, 40 - 12 * s)}
     for bn, e in pose.items():
         if bn not in arm_obj.pose.bones: continue
         pb = arm_obj.pose.bones[bn]; pb.rotation_mode = 'XYZ'
@@ -625,7 +631,7 @@ for i, (x, y) in enumerate(DPOS):
             for md in c.modifiers:
                 if md.type == 'ARMATURE' and md.object in amap: md.object = amap[md.object]
         arm = amap[DARM]
-    r.location = (x, y, 0.0); r.rotation_euler = (0, 0, math.radians(180 + rnd.uniform(-12, 12)))
+    r.location = (x, y, 0.0); r.rotation_euler = (0, 0, math.radians(rnd.uniform(-12, 12)))   # the model faces -Y natively (towards the apron cameras)
     DIGGERS.append((r, arm))
     # dig bob, phase offset; enter at f150-230 (rise from a kneel) and sink with the floor
     ph0 = rnd.random()
@@ -670,10 +676,13 @@ for n in list(Nl):
     if n.type == 'BSDF_PRINCIPLED': Nl.remove(n)
 em = Nl.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb('#33E6FF'), 1); em.inputs['Strength'].default_value = 6.0
 M_LINE.node_tree.links.new(em.outputs[0], Nl['Material Output'].inputs[0])
-cu = bpy.data.curves.new('BoundaryLine', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.3; cu.bevel_resolution = 1
+prof = bpy.data.curves.new('LineProfile', 'CURVE'); prof.dimensions = '2D'; sp0 = prof.splines.new('POLY'); sp0.points.add(1)
+sp0.points[0].co = (-2.0, 0, 0, 1); sp0.points[1].co = (2.0, 0, 0, 1)
+PROF = OB.new('LineProfile', prof); bpy.data.collections['LIB'].objects.link(PROF)
+cu = bpy.data.curves.new('BoundaryLine', 'CURVE'); cu.dimensions = '3D'; cu.bevel_mode = 'OBJECT'; cu.bevel_object = PROF; cu.twist_mode = 'Z_UP'
 sp_ = cu.splines.new('POLY'); corners = [(0, -PIT), (PIT, -PIT), (PIT, PIT), (-PIT, PIT), (-PIT, -PIT), (0, -PIT)]
 sp_.points.add(len(corners) - 1)
-for i, (x, y) in enumerate(corners): sp_.points[i].co = (x, y, 0.08, 1)
+for i, (x, y) in enumerate(corners): sp_.points[i].co = (x, y, 0.06, 1)
 LINE = OB.new('BoundaryLine', cu); C_FX.objects.link(LINE); cu.materials.append(M_LINE); LINE.pass_index = 5
 cu.bevel_factor_mapping_end = 'SPLINE'
 keys(cu, 'bevel_factor_end', [(1, 0.0), (232, 0.0), (360, 1.0)], 'LINEAR')
@@ -1123,8 +1132,9 @@ ck(1, W(1, 1.55, -1.45, 0.6), W(1, 0.4, -0.3, 0.98), 24)
 ck(40, W(40, 1.75, -1.5, 0.65), W(40, 0.35, -0.25, 1.05), 24)
 ck(85, W(85, 1.45, -0.6, 1.15), face(85, 1.45), 28)
 ck(125, W(125, 1.6, -0.25, 1.15), face(125, 1.5), 30)
-ck(160, V((-2.0, -501.6, 1.5)), V((-6.0, -497.0, 0.9)), 24)
-ck(215, V((-7.5, -502.0, 1.7)), V((-10.0, -497.0, 0.9)), 24)
+ck(143, W(143, 2.0, 1.9, 1.35), V((-3.4, -497.2, 1.1)), 26)
+ck(165, V((-4.0, -501.4, 1.6)), V((-6.2, -497.2, 1.0)), 24)
+ck(215, V((-8.6, -501.6, 1.7)), V((-10.0, -497.0, 0.9)), 24)
 ck(255, V((-9.0, -505.0, 4.5)), V((-2.0, -480.0, 0.0)), 22)
 ck(300, V((-20.0, -560.0, 70.0)), V((0.0, -380.0, 0.0)), 20)
 ck(345, V((-150.0, -780.0, 420.0)), V((0.0, -60.0, 0.0)), 22)
