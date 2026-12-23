@@ -69,3 +69,12 @@
 - Package EarringBuried_v001_60fps.blend (md5 a7cb8d6c..., VO packed) — ON HOLD until watched in full.
 - Full preview 540x960 30 fps (724 frames) started 00:40 UTC from that exact package; measured ~25-35 s/frame => ETA ~06:40 UTC.
   Then: watch every page, NEG/style_check/clip_scan, review/full_v1.mp4 (VO + captions) and the 2K upscale.
+
+## 01:57 UTC: status 6
+- 00:50 container restart stopped the render at 30 frames; resumed from the same package (no frames lost beyond the last one).
+- Watched preview frames 1-233 (pages A/B): sink + iris seal + earlobe rim glow clean; whips under the lobe clean.
+  Fault found at 3.60-3.73 s (f217-225): the section's epidermis rim tube and the cap edge showed as a thin line on the uncut skin
+  before/ahead of the peel. Fixed: the rim tube now uses the skin's wipe mask (peel keyed on Section too), the dermis cap sits just
+  behind the cut plane (top face nudged down), section objects appear a few frames into the wipe. Verified on test stills.
+- Render switched to the fixed package (md5 40f19870...) at 01:55 UTC; frames 1-203 kept (they precede the first section and are
+  unaffected), frames from 205 re-rendered. Measured 30-35 s/frame (rear macros up to 38 s); 622 frames left => ETA ~07:45 UTC.

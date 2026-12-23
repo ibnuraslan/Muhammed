@@ -511,6 +511,17 @@ def sec_material(name, col, col2=None, rough=0.45, sss=0.0):
     b.inputs['Subsurface Weight'].default_value = sss; b.inputs['Subsurface Scale'].default_value = 0.002
     return m
 EPI = sec_material('Epidermis', '#F4B8A0')
+def _epi_mask():
+    # the rim tube shows only where the skin has been wiped away (same wipe as the skin shader; 'peel' keyed on Section)
+    nt = EPI.node_tree; g = G(nt); b = nt.nodes['Principled BSDF']; out = nt.nodes['Material Output']
+    tc = g.node('ShaderNodeTexCoord'); q = X(g, tc.outputs['Object'], True) - tuple(Lm)
+    WD = (ZB + A).normalized()
+    wc = vf(g, 'DOT_PRODUCT', q, tuple(WD))
+    edge = objattr(g, 'peel') * 0.13 - 0.065
+    show = f(g, 'LESS_THAN', wc, edge + 0.0006)
+    tr = g.node('ShaderNodeBsdfTransparent'); mx = g.node('ShaderNodeMixShader'); show._feed(mx.inputs[0])
+    g.link(tr.outputs[0], mx.inputs[1]); g.link(b.outputs[0], mx.inputs[2]); g.link(mx.outputs[0], out.inputs[0])
+_epi_mask()
 def dermis_material():
     m, nt = mat('Dermis'); g = G(nt); b = nt.nodes['Principled BSDF']
     pocket = geoattr(g, 'pocket')
@@ -559,7 +570,10 @@ def build_section_group():
     g.link(sg.outputs['Selection'], stn.inputs['Geometry']); pk._feed(stn.inputs['Value'])
     sm = g.node('GeometryNodeSetMaterial'); sm.inputs['Material'].default_value = DER
     g.link(stn.outputs[0], sm.inputs['Geometry'])
-    tr = g.node('GeometryNodeTransform'); g.link(sm.outputs[0], tr.inputs[0]); tr.inputs['Translation'].default_value = tuple(Np * 0.00002)
+    tr = g.node('GeometryNodeSetPosition'); g.link(sm.outputs[0], tr.inputs[0])
+    Pz = X(g, g.node('GeometryNodeInputPosition').outputs[0], True) - tuple(Lm)
+    topf = f(g, 'LESS_THAN', f(g, 'ABSOLUTE', vf(g, 'DOT_PRODUCT', Pz, tuple(ZB)) - BOX_HI), 2e-6)
+    (X(g, tuple(Np * -0.00003), True) + X(g, tuple(ZB * -0.00005), True) * topf)._feed(tr.inputs['Offset'])
     g.link(tr.outputs[0], join.inputs[0])
     # epidermis rim: tube along the cut contour (boolean intersection edges)
     se = g.node('GeometryNodeSeparateGeometry', domain='EDGE'); g.link(mb.outputs['Mesh'], se.inputs['Geometry'])

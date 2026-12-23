@@ -98,8 +98,10 @@ H['peel'] = 0.0
 peel_pts = [(0.0, 0.0), (3.40, 0.0), (3.75, 1.0), (4.85, 1.0), (5.20, 0.0), (11.0, 0.0), (11.4, 1.0), (15.3, 1.0), (15.7, 0.0),
             (19.5, 0.0), (19.85, 1.0), (23.6, 1.0)]
 track(H, '["peel"]', -1, peel_pts)
+ob['Section']['peel'] = 0.0
+track(ob['Section'], '["peel"]', -1, peel_pts)
 SECTION = [ob['Section'], ob['Lobules'], ob['Vessels']]
-wins = [(3.38, 5.25), (10.98, 15.75), (19.48, 99)]
+wins = [(3.45, 5.17), (11.05, 15.65), (19.55, 99)]
 def vis_key(o, t, hidden):
     o.hide_render = hidden; o.hide_viewport = hidden
     o.keyframe_insert('hide_render', frame=F(t)); o.keyframe_insert('hide_viewport', frame=F(t))
