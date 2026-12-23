@@ -1,8 +1,17 @@
-"""ESC-004 SFX (visible-source only, CC0 Freesound clips), mixed under the VO when it exists (silent bed until it lands).
-python3 mix_sfx.py SFX_DIR OUT.wav [VO.mp3]      cue frames are film frames at 60 fps (script timing, TIMING.md)"""
+"""ESC-004 SFX (visible-source only, CC0 Freesound clips), mixed under the VO.
+python3 mix_sfx.py SFX_DIR OUT.wav VO.mp3 ANCHORS.json   cue frames are written in script timing (TIMING.md) and warped
+through the same anchors as the film (retime_to_vo.py)"""
 import sys, subprocess, numpy as np, wave
 SR = 48000; FEND = 6889
 SFX, OUT = sys.argv[1], sys.argv[2]; VO = sys.argv[3] if len(sys.argv) > 3 else None
+import json
+AN = [(a[0], a[1]) for a in json.load(open(sys.argv[4]))['anchors']] if len(sys.argv) > 4 else [(1, 1), (6889, 6889)]
+FEND = json.load(open(sys.argv[4]))['end'] if len(sys.argv) > 4 else FEND
+def warp(x):
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
@@ -24,9 +33,9 @@ def clip(name, start=0.0, dur=None):
     return CLIP[k]
 def cue(frame, name, db, start=0.0, dur=None):
     x = clip(name, start, dur) * 10 ** (db / 20)
-    i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
+    i = int((warp(frame) - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 def loop(f0, f1, name, db, fade_s=0.3):
-    src = norm(dec(f'{SFX}/{name}.mp3')); i0 = int((f0 - 1) / 60 * SR); i1 = min(N, int((f1 - 1) / 60 * SR)); n = i1 - i0
+    src = norm(dec(f'{SFX}/{name}.mp3')); i0 = int((warp(f0) - 1) / 60 * SR); i1 = min(N, int((warp(f1) - 1) / 60 * SR)); n = i1 - i0
     reps = int(np.ceil(n / len(src))) + 1; seg = np.tile(src, (reps, 1))[:n] * 10 ** (db / 20)
     r_ = min(n // 2, int(fade_s * SR)); env = np.ones(n); env[:r_] = np.linspace(0, 1, r_); env[n - r_:] = np.linspace(1, 0, r_)
     mix[i0:i1] += seg * env[:, None]

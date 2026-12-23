@@ -57,3 +57,14 @@ written (brief instruction). The client should confirm the title, or send the in
   then the odd frames in between if time allows.
 - Fixed since 22:40: fleet ships ×3 with the "1,700 t" stencil and the DA KRAS FILMS logo on the camera side (readable
   ~2 s), new B09 camera, Moon crater relief.
+
+## 23:15 UTC (T+3:10): the client VO landed
+- `ESC-004_v201_VO.mp3` (99.24 s, speech ends 98.84 s, from claude/beautiful-ptolemy-c5vrcq @93d117d9). Transcribed with
+  faster-whisper (`vo.words.json`): it matches the script (Moon pit + cigarette filters; "manage" for "managed").
+- Retimed: `scripts/anchors.py` aligns script words to VO words (286/289 matched) → 31 sentence start/end anchors
+  (`ESC-004.anchors.json`) → `pipeline/retime_to_vo.py` warped 234,646 keys. **Frame range now 1–6037** (VO + 1.76 s logo tail).
+  Overall 0.876×; sentences B01/B07/B15/B16 play at 0.66–0.72× (brisker dig cycle, ~0.9 s). No Scene Time nodes in the film.
+- Captions rebuilt from the VO words (98 chunks); the SFX cues are warped through the same anchors (357 cues).
+- The previous preview (script timing) is void. **VO preview started 23:08 UTC**: every 4th frame first (15 fps,
+  1510 frames, 4 workers, ~5 s/frame → ≈01:15 UTC), then the in-between frames for 30 fps.
+- Could not message the director session (cross-session messaging is not permitted from this session).

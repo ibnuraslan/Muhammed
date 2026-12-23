@@ -52,7 +52,7 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
-END = 6889 / 60.0
+END = float(sys.argv[3]) / 60.0 if len(sys.argv) > 3 else 6037 / 60.0   # film end frame (VO-timed)
 CREDIT = ["3D models CC BY 4.0 (Sketchfab): tediuminteractive, FDU_oficial, IvanPetrov,", "Danil Mishatkin, ElectroNick. Earth texture: Solar System Scope (CC BY 4.0)"]
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)

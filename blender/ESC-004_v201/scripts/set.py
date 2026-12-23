@@ -382,9 +382,10 @@ Lm.new(tcm.outputs['Object'], mpm.inputs['Vector']); Lm.new(mpm.outputs[0], tmo.
 vo_m = Nm.new('ShaderNodeTexVoronoi'); vo_m.inputs['Scale'].default_value = 0.6; Lm.new(tcm.outputs['Object'], vo_m.inputs['Vector'])
 nz_m = Nm.new('ShaderNodeTexNoise'); nz_m.inputs['Scale'].default_value = 0.05; nz_m.inputs['Detail'].default_value = 6; Lm.new(tcm.outputs['Object'], nz_m.inputs['Vector'])
 cr_m = Nm.new('ShaderNodeValToRGB'); Lm.new(nz_m.outputs['Fac'], cr_m.inputs['Fac'])
-cr_m.color_ramp.elements[0].position = 0.35; cr_m.color_ramp.elements[0].color = (*srgb('#6F6A66'), 1); cr_m.color_ramp.elements[1].position = 0.65; cr_m.color_ramp.elements[1].color = (*srgb('#D8D4CE'), 1)
+cr_m.color_ramp.elements[0].position = 0.35; cr_m.color_ramp.elements[0].color = (*srgb('#B8B2AA'), 1); cr_m.color_ramp.elements[1].position = 0.65; cr_m.color_ramp.elements[1].color = (*srgb('#FFFFFF'), 1)
 mx_m = Nm.new('ShaderNodeMix'); mx_m.data_type = 'RGBA'; mx_m.blend_type = 'MULTIPLY'; mx_m.inputs['Factor'].default_value = 1.0
-Lm.new(cr_m.outputs['Color'], mx_m.inputs[6]); Lm.new(tmo.outputs['Color'], mx_m.inputs[7]); Lm.new(mx_m.outputs[2], Nm['Principled BSDF'].inputs['Base Color'])
+Lm.new(cr_m.outputs['Color'], mx_m.inputs[6]); Lm.new(tmo.outputs['Color'], mx_m.inputs[7]); hs_m = Nm.new('ShaderNodeHueSaturation'); hs_m.inputs['Value'].default_value = 1.8; Lm.new(mx_m.outputs[2], hs_m.inputs['Color'])
+Lm.new(hs_m.outputs['Color'], Nm['Principled BSDF'].inputs['Base Color']); Nm['Principled BSDF'].inputs['Roughness'].default_value = 0.85
 bp_m = Nm.new('ShaderNodeBump'); bp_m.inputs['Strength'].default_value = 0.35; bp_m.inputs['Distance'].default_value = 0.4
 Lm.new(vo_m.outputs['Distance'], bp_m.inputs['Height']); Lm.new(bp_m.outputs['Normal'], Nm['Principled BSDF'].inputs['Normal'])
 SPACE_MOON = uv_sphere('SpaceMoon', 38.0, C_SPACE, m_moonball, SP + Vector((70, 30, 240)))
