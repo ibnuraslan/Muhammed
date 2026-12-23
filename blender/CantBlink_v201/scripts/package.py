@@ -62,9 +62,10 @@ seen = {}
 for im in list(bpy.data.images):
     if im.source != 'FILE' or im.users == 0: continue
     key = os.path.basename(im.filepath).replace('.001', '')
-    if key in seen and seen[key].size[:] == im.size[:]:
+    # embedded (GLB/Collada) images have no file name: never merge them (that swapped the bedroom textures)
+    if key and key in seen and seen[key].size[:] == im.size[:]:
         im.user_remap(seen[key]); continue
-    seen[key] = im
+    if key: seen[key] = im
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
