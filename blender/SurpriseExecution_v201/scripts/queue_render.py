@@ -4,6 +4,8 @@ import bpy, sys, os, time
 a = sys.argv[sys.argv.index('--') + 1:]; out = a[0]; step = int(a[1]); spp = int(a[2]); off = float(a[3])
 os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
+try: sc.cycles.texture_limit_render = '2048'      # preview memory (4 characters with 4K PBR)
+except Exception: pass
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8

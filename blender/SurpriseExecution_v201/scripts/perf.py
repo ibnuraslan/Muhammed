@@ -80,6 +80,7 @@ SB = OB['SoundBlock']; SB.location = (-0.36, 6.9, BENCH_TOP + 0.0175)        # o
 BLOCK_TOP = V((SB.location.x, SB.location.y, BENCH_TOP + 0.035))
 # the gavel: one baked mesh, handle along its longest axis
 gimp = OB['GavelImport']
+for o_ in [o_ for o_ in gimp.children_recursive if 'Wood_02' in o_.name]: bpy.data.objects.remove(o_, do_unlink=True)   # the model's own base (we use our block)
 GAV = bake_root(gimp, C_FX, 'Gavel'); GAV.pass_index = 1
 gv = [v.co for v in GAV.data.vertices]
 ext = [max(p[i] for p in gv) - min(p[i] for p in gv) for i in range(3)]
@@ -89,7 +90,7 @@ def xsec(c0, c1): return [p for p in gv if c0 <= p[ax] <= c1]
 end_lo = xsec(lo_, lo_ + 0.04 * (hi_ - lo_)); end_hi = xsec(hi_ - 0.04 * (hi_ - lo_), hi_)
 def spread(ps):
     o_ = [i for i in range(3) if i != ax]; return sum(max(p[i] for p in ps) - min(p[i] for p in ps) for i in o_) if ps else 0
-head_hi = spread(end_hi) > spread(end_lo)
+head_hi = spread(end_hi) > spread(end_lo)     # the head end is the wider slice (checked numerically)
 # head axis = the larger perpendicular extent near the head end
 hs = end_hi if head_hi else end_lo
 hcand = [i for i in range(3) if i != ax]
@@ -164,7 +165,7 @@ JL_REST = lambda f: (W(JUDGE, f, (0.48, 0.22, 0.97)), WD(JUDGE, f, (0.9, 0.1, -0
 for f in (1, 225, 290, 2790, 2850, FEND):
     hand(JUDGE, 'L', f, *JL_REST(f), 1.0, 'out'); grip(JUDGE, f, 'L', 'relaxed')
 for f0 in (229, 2800):
-    for f, lp in ((f0 + 8, (0.32, 0.24, 1.22)), (f0 + 44, (0.33, 0.24, 1.24))):
+    for f, lp in ((f0 + 8, (0.44, 0.30, 1.10)), (f0 + 44, (0.45, 0.30, 1.12))):
         handL(JUDGE, 'L', f, lp, (0.15, -0.05, 1.0), (1.0, 0.0, 0.0), 1.0, 'out')
     grip(JUDGE, f0 + 4, 'L', 'relaxed'); grip(JUDGE, f0 + 8, 'L', 'point'); grip(JUDGE, f0 + 44, 'L', 'point'); grip(JUDGE, f0 + 58, 'L', 'relaxed')
 # judge's body: looks down at the prisoner; leans in on "sometime", nods with the strikes
@@ -269,14 +270,13 @@ side_hands(1606, ('L',))
 # 2w points at THU (1612-1660)
 point_at(1614, 'THU', 0.34); point_at(1630, 'THU', 0.46); point_at(1658, 'THU', 0.45); side_hands(1672, ('R',))
 # 2y both index fingers up like a conductor (1725-1764), hands 40+ cm apart
-for f in (1727, 1745, 1762):
-    for s_, sg in (('R', -1), ('L', 1)):
-        handL(MAIN, s_, f, (0.30, sg * 0.30, 1.40 + (0.04 if f == 1745 else 0)), (0.1, sg * 0.1, 1.0), (1, 0, 0), 1.0, 'out'); grip(MAIN, f, s_, 'point')
+for f in (1727, 1745, 1762):      # one index finger up beside his head ("same logic"), the other hand at his side
+    handL(MAIN, 'R', f, (0.18, -0.24, 1.36 + (0.03 if f == 1745 else 0)), (0.05, 0.0, 1.0), (1.0, 0.2, 0.0), 1.0, 'out'); grip(MAIN, f, 'R', 'point')
 side_hands(1778)
 # 3d open arms "ta-da" (1935-1972), elbows bent
-for f in (1937, 1970):
+for f in (1937, 1952, 1970):
     for s_, sg in (('R', -1), ('L', 1)):
-        handL(MAIN, s_, f, (0.22, sg * 0.56, 1.30), (0.2, sg * 0.8, 0.5), (0.9, 0, 0.3), 1.0, 'out'); grip(MAIN, f, s_, 'flat')
+        handL(MAIN, s_, f, (0.30, sg * 0.30, 1.58 + (0.04 if f == 1952 else 0)), (0.05, sg * 0.1, 1.0), (0.9, 0, 0.2), 1.0, 'out'); grip(MAIN, f, s_, 'fist')
 side_hands(1990)
 for f, ln, pt, yw, tl, tw in ((980, 2, -12, 0, 0, 0), (1031, 2, -8, 0, 0, 0), (1040, 2, 4, 0, 0, 0), (1049, 2, -8, 0, 0, 0), (1058, 2, 4, 0, 0, 0),
                               (1063, -2, -12, -6, 2, -6), (1094, -2, -14, 4, 0, 8), (1127, 4, -12, 10, 0, 12), (1141, 0, -6, 0, 0, 0), (1165, -3, -10, 0, 4, 0),
@@ -294,7 +294,7 @@ for f, n_ in ((980, 'sly'), (996, 'think'), (1012, 'brows_up'), (1031, 'brows_up
               (1955, 'happy_s'), (1977, 'smug'), (1994, 'soft_smile'), (2010, 'smug')):
     fb(f, n_, 6)
 # ---- LYING on the cot (2023-2504): head on the pillow at -X, face up. Root rotation (0,-90,0): up -> -X, forward -> +Z.
-HIPW = V((29.82, COT_C.y, MAT_TOP + 0.10))
+HIPW = V((29.70, COT_C.y, MAT_TOP + 0.10))
 def lie_root(f, interp='CONSTANT'):
     R = Euler((0, math.radians(-90), 0), 'XYZ').to_matrix()
     loc = HIPW - R @ V((0, 0, 0.92)); rkey(MAIN, f, loc, (0, -90, 0), interp)

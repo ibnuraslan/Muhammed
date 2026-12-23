@@ -1,8 +1,10 @@
 """SFX for every visible action (LESSONS Dec 16), CC0 Freesound clips, mixed under the client's VO.
-python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav     (cue frames are film frames at 60 fps)"""
+python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav WHIPS.json     (cue frames are film frames at 60 fps)"""
 import sys, subprocess, numpy as np, wave
 SR = 48000
 SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+import json as _j
+WHIPS = _j.load(open(sys.argv[4])) if len(sys.argv) > 4 else []
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
@@ -26,30 +28,45 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
-# S01 knife strokes in the bark, S02 leaves as the camera passes
-C += [(f, 'knife', -14) for f in (3, 14, 25, 36)] + [(f, 'knife', -15) for f in (45, 52, 59, 65)] + [(100, 'rustle', -24)]
-# S03 the bud slides in, whip to the peach tree; S04 whip, pointing gesture
-C += [(186, 'knife', -22), (210, 'knife', -23), (228, 'pat', -24), (252, 'whoosh', -17), (333, 'whoosh', -17), (402, 'cloth', -22)]
-# S05 tape stretched round the branch, the bud flushes green; S06 veins fuse
-C += [(463, 'tape', -17, 0.3, 1.9), (521, 'pop', -16), (596, 'shimmer', -21, 0.0, 2.6), (626, 'pop2', -18)]
-# S07 the bud cracks, leaves unfurl, blossoms pop
-C += [(746, 'pop', -18), (770, 'rustle', -26), (830, 'pop2', -22), (838, 'pop2', -23), (846, 'pop2', -22)]
-# S08 whips + two more cuts; S09 whip, insert, growth, cherries
-C += [(884, 'whoosh', -17), (938, 'whoosh', -17), (944, 'knife', -14), (952, 'knife', -15), (963, 'whoosh', -17), (969, 'knife', -14), (977, 'knife', -15)]
-C += [(1004, 'whoosh', -17), (1015, 'knife', -23), (1050, 'rustle', -25), (1066, 'pop2', -22), (1072, 'pop2', -22), (1086, 'pop', -19), (1093, 'pop', -19)]
-# S10 three whip-lands; S11 staggered blossom bursts in the canopy
-C += [(1144, 'whoosh', -17), (1185, 'whoosh', -17), (1224, 'whoosh', -17), (1232, 'rustle', -26)]
-C += [(f, 'pop2', -22) for f in (1276, 1286, 1296, 1306, 1316)] + [(1300, 'rustle', -25)]
-# S12 sap pulses glow down the trunk; S13 soil edge + roots light up; S14 leaf wipe
-C += [(1372, 'shimmer', -22, 0.0, 3.0), (1400, 'creak', -26, 0.5, 1.6), (1530, 'crumble', -19), (1545, 'shimmer', -20, 0.0, 3.5), (1600, 'shimmer', -24, 1.0, 2.0)]
-C += [(182, 'whoosh', -17), (459, 'whoosh', -17), (1256, 'whoosh', -17)]
-# S15 lateral fruit track with whips; S16 whip, cupping the peach rustles the branch
-C += [(1786, 'whoosh', -17), (1816, 'whoosh', -18), (1846, 'whoosh', -18), (1876, 'whoosh', -18), (1908, 'whoosh', -17), (1958, 'rustle', -24), (1985, 'creak', -27, 2.0, 1.2)]
-# S17 tape band, leaves falling; S18 whip, present gesture, counter glow, palm on the trunk
-C += [(2010, 'whoosh', -17), (2026, 'tape', -18, 0.3, 1.8), (2055, 'rustle', -27), (2158, 'whoosh', -17), (2232, 'cloth', -20), (2236, 'shimmer', -24, 0.0, 1.6)]
+# visible-source cues only (LESSONS: no decorative SFX). Frames are film frames at 60 fps.
+G = lambda f, db=-9: (f, 'gavel', db, 0.0, 0.45)
+# COURT: gavel slams (hook f8, #2 f490, tap f2888), table taps, chair creak, card pops on the week strip, card flips
+C += [G(8, -7), G(490, -7), (2888, 'gavel', -14, 0.0, 0.35)]
+C += [(f, 'tap', -20, 1.2 + 0.4 * k, 0.25) for k, f in enumerate((288, 300, 312, 324))]
+C += [(440, 'creak', -20, 0.0, 1.0)]
+C += [(141 + 3 * i, 'flick', -24) for i in range(5)] + [(388 + 6 * i, 'flick', -21) for i in range(5)]
+# CELL: he drops onto the cot, cards ignite (zap per card), card trembles, FRI shatter + shards land, THU/WED/TUE/MON burn,
+# he lies back, foot wiggle (slide), wakes + sits up (springs), guards' boots, cell door clang, sleeve grabs, footsteps
+C += [(530, 'springs', -16, 0.0, 1.2), (545, 'cloth', -22)]
+C += [(590 + 6 * i, 'fizz', -26) for i in range(5)]
+C += [(732, 'fizz', -27), (1397, 'fizz', -27), (796, 'shimmer', -26, 0.0, 1.0), (1448, 'shimmer', -26, 0.0, 1.0)]
+C += [(990, 'rattle', -22, 0.5, 1.4), (895, 'springs', -18, 1.0, 1.0), (900, 'cloth', -22)]
+C += [(1133, 'shatter', -11), (1150, 'tinkle', -20, 1.0, 1.2), (1162, 'tinkle', -24, 2.0, 0.8)]
+C += [(1127, 'cloth', -24), (1165, 'cloth', -22), (1560, 'cloth', -24), (1725, 'cloth', -24), (1937, 'cloth', -22)]
+for f in (1618, 1814, 1848, 1902):
+    C += [(f, 'fire', -18, 0.3, 1.2), (f + 8, 'crackle', -20, 0.0, 1.6)]
+C += [(1670, 'crackle', -26, 2.0, 1.4)]
+C += [(2024, 'springs', -18, 0.3, 1.2), (2048, 'pillow', -22), (2085, 'cloth', -26)]
+C += [(2240, 'slide', -24, 0.2, 0.35), (2256, 'slide', -24, 1.0, 0.35)]
+C += [(2427 + 9 * k, 'steps', -15 - (k % 2), 0.2 * (k % 4), 0.35) for k in range(4)]
+C += [(2466, 'clang', -9, 0.0, 2.5)]
+C += [(2476 + 12 * k, 'steps', -16, 0.25 * (k % 4), 0.35) for k in range(7)]
+C += [(2507, 'springs', -15, 0.0, 1.2), (2512, 'cloth', -20), (2572, 'grab', -14), (2576, 'grab', -15), (2582, 'springs', -18, 2.0, 1.0)]
+# escort footsteps (both walks), on the plants of the walk cycle (~1.7-1.8 steps/s)
+f = 2606
+while f < 3155:
+    if not (2796 <= f <= 2950 or 3041 <= f <= 3080 or 3116 <= f <= 3152):    # only while the walk is on screen
+        C.append((f, 'steps', -17, 0.25 * ((f // 17) % 4), 0.3))
+    f += 34 if f < 2725 else 33
+C += [(3155, 'steps', -15, 0.5, 0.35)]
+# re-form shimmer, sparks converging, stamp slam + card rattle
+C += [(2900, 'twinkle', -22), (3041, 'shimmer', -20, 0.0, 1.6), (3060, 'twinkle', -24)]
+C += [(3189, 'stamp', -6), (3190, 'gavel', -16, 0.0, 0.3), (3195, 'rattle', -22, 0.8, 0.6), (3240, 'twinkle', -28)]
+# whips at the joins (the camera move itself is visible)
+for wf in WHIPS: C.append((wf, 'whoosh' if wf % 2 else 'whoosh2', -19))
 for c in C: cue(*c)
 bed = norm(dec(f'{SFX}/bed.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-mix += fade(bed, 1.0, 1.5) * 10 ** (-31 / 20)
+mix += fade(bed, 1.0, 1.5) * 10 ** (-34 / 20)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
 mix = mix[:len(vo) + SR // 2]

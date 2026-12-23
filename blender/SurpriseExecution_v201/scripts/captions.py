@@ -16,12 +16,13 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """he cut a small|opening into|the branch of|a plum tree|and inserted a bud|taken from|a peach tree|because the trees|
-were closely related|the peach bud|didn't die|instead it fused|with the plum tree|and began growing|as one of|its own branches|
-so he repeated|the process|he added buds|and branches from|cherries almonds|peaches plums|and other|related fruits|
-every new branch|continued using|the same trunk|and the same|root system|underneath the ground|eventually one tree|
-was growing dozens|of completely|different varieties|at the same time|and after years|of grafting|a single tree|was able to|
-produce around|40 different fruits"""
+CHUNKS = """the judge told him|he would be executed|sometime the|following week|but there was|one condition|the day had to|
+be a complete surprise|so the prisoner|started thinking|if he survived|until thursday night|then friday would be|the only day left|
+which meant he|would know|the execution|was coming|so friday couldn't|be the day|but once friday|was impossible|surviving until|
+wednesday night|would mean thursday|was the only option|that meant thursday|was impossible too|using the same logic|he worked backward|
+through the entire week|until there were|no possible days left|he became|completely convinced|that the execution|couldn't happen|
+then on|wednesday morning|guards suddenly|entered his cell|and took him away|he was|genuinely shocked|and that was|exactly why|
+the judge's condition|still worked|by proving|to himself|that the execution|was impossible|he had made it|surprising again"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
@@ -56,7 +57,7 @@ for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
     ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
-    assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
+    assert max(ws) <= 0.86 * W, [(w_, c_[2]) for w_, c_ in zip(ws, caps) if w_ > 0.86 * W]                        # one line, never touching the edges
     pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):

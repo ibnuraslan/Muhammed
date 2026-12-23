@@ -69,11 +69,16 @@ def guard(tag, hexc):
     src = P.inputs['Base Color'].links[0].from_socket
     sh = N.new('ShaderNodeSeparateColor'); sh.mode = 'HSV'; L.new(src, sh.inputs[0])
     # mask: saturated red hues (the hoodie), not skin (skin hue ~0.05, lower saturation)
-    h1 = N.new('ShaderNodeMath'); h1.operation = 'LESS_THAN'; h1.inputs[1].default_value = 0.035; L.new(sh.outputs[0], h1.inputs[0])
+    h1 = N.new('ShaderNodeMath'); h1.operation = 'LESS_THAN'; h1.inputs[1].default_value = 0.025; L.new(sh.outputs[0], h1.inputs[0])
     h2 = N.new('ShaderNodeMath'); h2.operation = 'GREATER_THAN'; h2.inputs[1].default_value = 0.94; L.new(sh.outputs[0], h2.inputs[0])
     hh = N.new('ShaderNodeMath'); hh.operation = 'MAXIMUM'; L.new(h1.outputs[0], hh.inputs[0]); L.new(h2.outputs[0], hh.inputs[1])
-    ss = N.new('ShaderNodeMapRange'); L.new(sh.outputs[1], ss.inputs['Value']); ss.inputs['From Min'].default_value = 0.5; ss.inputs['From Max'].default_value = 0.65
-    mk = N.new('ShaderNodeMath'); mk.operation = 'MULTIPLY'; L.new(hh.outputs[0], mk.inputs[0]); L.new(ss.outputs['Result'], mk.inputs[1])
+    ss = N.new('ShaderNodeMapRange'); L.new(sh.outputs[1], ss.inputs['Value']); ss.inputs['From Min'].default_value = 0.6; ss.inputs['From Max'].default_value = 0.72
+    mk0 = N.new('ShaderNodeMath'); mk0.operation = 'MULTIPLY'; L.new(hh.outputs[0], mk0.inputs[0]); L.new(ss.outputs['Result'], mk0.inputs[1])
+    tcz = N.new('ShaderNodeTexCoord'); sxz = N.new('ShaderNodeSeparateXYZ'); L.new(tcz.outputs['Object'], sxz.inputs[0])
+    lowz = N.new('ShaderNodeMath'); lowz.operation = 'LESS_THAN'; lowz.inputs[1].default_value = 1.50; L.new(sxz.outputs['Z'], lowz.inputs[0])
+    back = N.new('ShaderNodeMath'); back.operation = 'LESS_THAN'; back.inputs[1].default_value = -0.02; L.new(sxz.outputs['X'], back.inputs[0])
+    zone = N.new('ShaderNodeMath'); zone.operation = 'MAXIMUM'; L.new(lowz.outputs[0], zone.inputs[0]); L.new(back.outputs[0], zone.inputs[1])
+    mk = N.new('ShaderNodeMath'); mk.operation = 'MULTIPLY'; L.new(mk0.outputs[0], mk.inputs[0]); L.new(zone.outputs[0], mk.inputs[1])
     # navy: keep the fabric's value detail
     vv = N.new('ShaderNodeMapRange'); L.new(sh.outputs[2], vv.inputs['Value']); vv.inputs['To Min'].default_value = 0.35; vv.inputs['To Max'].default_value = 1.6
     col = N.new('ShaderNodeMix'); col.data_type = 'RGBA'; col.blend_type = 'MULTIPLY'; col.inputs['Factor'].default_value = 1.0
@@ -94,7 +99,7 @@ for a in ACTORS:
 
 # ================================================================== world + lights
 w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True
-bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (*srgb('#9CC9D4'), 1); bg.inputs['Strength'].default_value = 0.25
+bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (*srgb('#9CC9D4'), 1); bg.inputs['Strength'].default_value = 0.12
 def area(name, loc, tgt, size, energy, col='#FFFFFF', shape='SQUARE', sy=None):
     l = OB.new(name, bpy.data.lights.new(name, 'AREA')); C_LT.objects.link(l); l.data.size = size; l.data.energy = energy
     l.data.color = srgb(col); l.location = loc; l.rotation_euler = (V(tgt) - V(loc)).to_track_quat('-Z', 'Y').to_euler()
@@ -105,8 +110,8 @@ def point(name, loc, energy, col='#FFFFFF', r=0.05):
     l.data.color = srgb(col); l.data.shadow_soft_size = r; return l
 # courtroom: three windows (warm daylight from the left), cool ceiling fill, warm bench practical
 for y in (0.5, 3.5, 6.5):
-    area('C_WinLight', (-4.7, y, 2.4), (0, y + 1.0, 1.0), 1.4, 650, '#FFE9CF', 'RECTANGLE', 2.0)
-area('C_Fill', (1.5, 3.0, 4.0), (0, 4.0, 0.8), 4.0, 420, '#DCEBFF')
+    area('C_WinLight', (-4.7, y, 2.4), (0, y + 1.0, 1.0), 1.4, 420, '#FFE9CF', 'RECTANGLE', 2.0)
+area('C_Fill', (1.5, 3.0, 4.0), (0, 4.0, 0.8), 4.0, 230, '#DCEBFF')
 area('C_JudgeKey', (-1.6, 5.0, 2.6), (0, 7.4, 1.6), 1.2, 260, '#FFE2C4')
 area('C_DefKey', (-1.4, 3.6, 2.2), (0, 1.6, 1.1), 1.0, 170, '#FFE2C4')
 area('C_DefRim', (1.6, 0.2, 2.0), (0, 1.6, 1.2), 0.8, 120, '#BFE4FF')
@@ -116,15 +121,17 @@ sun.data.angle = math.radians(1.5)
 sdir = V((1.4, 1.96, -0.55)).normalized(); sun.rotation_euler = (-sdir).to_track_quat('Z', 'Y').to_euler()
 for f, e, col in ((1, 3.0, '#DDEBFF'), (2272, 3.0, '#DDEBFF'), (2330, 7.5, '#FFC98A'), (FEND, 7.5, '#FFC98A')):
     sun.data.energy = e; sun.data.color = srgb(col); sun.data.keyframe_insert('energy', frame=f); sun.data.keyframe_insert('color', frame=f)
-area('Cell_Ceil', (30.0, 2.0, 2.92), (30.0, 2.0, 0.0), 1.6, 260, '#EAF4FF')
+area('Cell_Ceil', (30.0, 2.0, 2.92), (30.0, 2.0, 0.0), 1.6, 120, '#EAF4FF')
 CELL_KEY = area('Cell_Key', (30.9, 1.1, 2.3), (29.9, 3.0, 1.2), 1.1, 230, '#FFE4C8')
 area('Cell_KeyL', (28.9, 1.2, 2.2), (30.0, 3.0, 1.0), 0.9, 120, '#FFE9D6')
 for f, e in ((1, 230), (2272, 230), (2330, 150), (FEND, 150)):
     CELL_KEY.data.energy = e; CELL_KEY.data.keyframe_insert('energy', frame=f)
-area('Cor_Spill', (30.0, -1.3, 2.9), (30.0, -1.3, 0.0), 2.0, 160, '#F2F7FF')
+area('Cor_Spill', (30.0, -1.3, 2.9), (30.0, -1.3, 0.0), 2.0, 80, '#F2F7FF')
 for x in (19.5, 24.5, 30.0, 35.5, 40.5):
-    area('Cor_Strip', (x, -1.3, 2.88), (x, -1.3, 0.0), 1.2, 260, '#EEF6FF', 'RECTANGLE', 0.3)
-area('Cor_FaceKey', (26.5, -2.2, 2.0), (24.0, -1.0, 1.6), 1.0, 0, '#FFE4C8')   # energy keyed in perf (walk-away faces)
+    area('Cor_Strip', (x, -1.3, 2.88), (x, -1.3, 0.0), 1.2, 150, '#EEF6FF', 'RECTANGLE', 0.3)
+area('Cor_FaceKey', (26.5, -2.2, 2.0), (24.0, -1.0, 1.6), 1.0, 0, '#FFE4C8')
+area('Cor_MarchKey', (30.6, -2.0, 2.0), (32.6, -1.3, 1.5), 1.2, 260, '#FFE4C8')
+area('Cor_MarchFill', (30.6, -0.4, 1.6), (32.6, -1.3, 1.5), 1.0, 120, '#DDEBFF')   # energy keyed in perf (walk-away faces)
 
 # ================================================================== the calendar devices
 CARDS = {d: OB['Card_' + d] for d in ('MON', 'TUE', 'WED', 'THU', 'FRI')}
@@ -134,9 +141,9 @@ def card_mat(d):
     """cyan-lit card face: base paper + emission (keyed colour/strength) + burn mask (noise threshold, orange edge, transparent)."""
     m = bpy.data.materials.new('CardMat_' + d); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     N.remove(N['Principled BSDF']); out = N['Material Output']
-    P = N.new('ShaderNodeBsdfPrincipled'); P.name = 'CardP'; P.inputs['Base Color'].default_value = (*srgb('#EAF7FA'), 1); P.inputs['Roughness'].default_value = 0.45
+    P = N.new('ShaderNodeBsdfPrincipled'); P.name = 'CardP'; P.inputs['Base Color'].default_value = (*srgb('#3FB6C8'), 1); P.inputs['Roughness'].default_value = 0.45
     P.inputs['Emission Strength'].default_value = 1.0
-    ec = N.new('ShaderNodeRGB'); ec.name = 'EmitCol'; ec.outputs[0].default_value = (*srgb('#7FE6F2'), 1)
+    ec = N.new('ShaderNodeRGB'); ec.name = 'EmitCol'; ec.outputs[0].default_value = (*srgb('#22CFE6'), 1)
     es = N.new('ShaderNodeValue'); es.name = 'EmitStr'; es.outputs[0].default_value = 0.0
     em = N.new('ShaderNodeMath'); em.operation = 'MULTIPLY'; L.new(es.outputs[0], em.inputs[0]); em.inputs[1].default_value = 1.0
     L.new(ec.outputs[0], P.inputs['Emission Color']); L.new(em.outputs[0], P.inputs['Emission Strength'])
@@ -165,7 +172,7 @@ def ink_mat(d, base):
     """card text: same burn mask (object space of the card via a copy of the card's coords is not possible on a child),
     so the text simply shares the Burn value through a driver and dissolves on the same threshold."""
     m = card_mat(d + '_ink'); N = m.node_tree.nodes
-    N['CardP'].inputs['Base Color'].default_value = (*srgb('#0B1F2E'), 1)
+    N['CardP'].inputs['Base Color'].default_value = (*srgb('#061018'), 1); N['EmitStr'].outputs[0].default_value = 0.0
     return m
 CMAT = {}
 for d, o in CARDS.items():
@@ -182,24 +189,24 @@ def card_key(d, f, emit=None, col=None, burn=None):
     if emit is not None: N['EmitStr'].outputs[0].default_value = emit; N['EmitStr'].outputs[0].keyframe_insert('default_value', frame=f)
     if col is not None: N['EmitCol'].outputs[0].default_value = (*srgb(col), 1); N['EmitCol'].outputs[0].keyframe_insert('default_value', frame=f)
     if burn is not None: N['Burn'].outputs[0].default_value = burn; N['Burn'].outputs[0].keyframe_insert('default_value', frame=f)
-BASE = '#7FE6F2'
+BASE = '#22CFE6'
 for d in CARDS: card_key(d, 1, 0.0, BASE, -1.0)
 # 2b: cards ignite MON->FRI (f590..614)
 for i, d in enumerate(CARDS):
-    f0 = 590 + 6 * i; card_key(d, f0 - 1, 0.0); card_key(d, f0 + 3, 4.5); card_key(d, f0 + 8, 2.6)
+    f0 = 590 + 6 * i; card_key(d, f0 - 1, 0.0); card_key(d, f0 + 3, 2.6); card_key(d, f0 + 8, 1.4)
 # 2e THU "Thursday night": navy moon band f732 (band object), cyan rim (compositor); 2f lime fill FRI f796..1093
-card_key('FRI', 790, 2.6, BASE); card_key('FRI', 798, 3.6, LIME); card_key('FRI', 975, 3.6, LIME)
+card_key('FRI', 790, 1.4, BASE); card_key('FRI', 798, 1.8, LIME); card_key('FRI', 975, 1.8, LIME)
 # 2j red alarm on FRI 981-1030 (the card trembles), then red until it shatters at 1133
-card_key('FRI', 983, 3.6, LIME); card_key('FRI', 990, 4.5, RED); card_key('FRI', 1133, 4.5, RED)
+card_key('FRI', 983, 1.8, LIME); card_key('FRI', 990, 2.4, RED); card_key('FRI', 1133, 2.4, RED)
 # THU: lime 1448-1600 ("the only option"), burns 1618-1650 (peak 1646)
-card_key('THU', 1442, 2.6, BASE); card_key('THU', 1450, 3.6, LIME); card_key('THU', 1610, 3.6, LIME)
+card_key('THU', 1442, 1.4, BASE); card_key('THU', 1450, 1.8, LIME); card_key('THU', 1610, 1.8, LIME)
 card_key('THU', 1612, burn=-1.0); card_key('THU', 1650, burn=1.2)
 # WED 1825, TUE 1855, MON 1910 burn (28 f each)
 for d, f in (('WED', 1812), ('TUE', 1846), ('MON', 1900)):
     card_key(d, f, burn=-1.0); card_key(d, f + 28, burn=1.2)
 # WED re-forms 3041-3075 (reverse burn), glows cyan, then the stamp turns it red-cyan
-card_key('WED', 3040, 2.6, BASE, 1.2); card_key('WED', 3076, 3.2, BASE, -1.0); card_key('WED', 3185, 3.0, BASE)
-card_key('WED', 3192, 4.2, '#FF6B5A'); card_key('WED', 3230, 3.4, '#FFB0A0'); card_key('WED', FEND, 3.4, '#9FF2FA')
+card_key('WED', 3040, 1.4, BASE, 1.2); card_key('WED', 3076, 1.8, BASE, -1.0); card_key('WED', 3185, 1.6, BASE)
+card_key('WED', 3192, 2.2, '#FF6B5A'); card_key('WED', 3230, 1.8, '#FF9A88'); card_key('WED', FEND, 1.8, '#5FE6F2')
 for d in CARDS:
     for fc in iter_fcurves(CMAT[d].node_tree.animation_data.action):
         for k in fc.keyframe_points: k.interpolation = 'LINEAR'
@@ -352,7 +359,7 @@ for i, d in enumerate(('MON', 'TUE', 'WED', 'THU', 'FRI')):
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bmesh.ops.scale(bm, vec=(0.34, 0.02, 0.48), verts=bm.verts)
     me = bpy.data.meshes.new('wk'); bm.to_mesh(me); bm.free()
     cm = bpy.data.materials.new('WeekCard_' + d); cm.use_nodes = True; Pw = cm.node_tree.nodes['Principled BSDF']
-    Pw.inputs['Base Color'].default_value = (*srgb('#E9F8FB'), 1); Pw.inputs['Emission Color'].default_value = (*srgb('#7FE6F2'), 1); Pw.inputs['Emission Strength'].default_value = 2.4
+    Pw.inputs['Base Color'].default_value = (*srgb('#BDEFF5'), 1); Pw.inputs['Emission Color'].default_value = (*srgb('#22CFE6'), 1); Pw.inputs['Emission Strength'].default_value = 1.3
     me.materials.append(cm); card = OB.new('WeekCard_' + d, me); C_DEV.objects.link(card); card.parent = piv; card.pass_index = 30
     t = OB.new('WeekText_' + d, bpy.data.curves.new('wt', 'FONT')); C_DEV.objects.link(t); t.data.body = d; t.data.font = FONT; t.data.size = 0.1
     t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.extrude = 0.003; t.data.materials.append(mat_basic('WeekInk', '#0B1F2E', 0.5))
