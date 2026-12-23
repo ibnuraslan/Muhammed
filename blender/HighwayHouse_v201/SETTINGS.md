@@ -10,7 +10,7 @@
 | Samples | 96, adaptive (threshold 0.02), OpenImageDenoise |
 | Light paths | max 6, diffuse 3, glossy 3, transparent 12 |
 | Motion blur | on, shutter 0.5, position START (camera held on every cut frame, so no frame mixes two set-ups) |
-| Colour | AgX, look "AgX - Medium High Contrast", exposure +0.78 |
+| Colour | AgX, look "AgX - Medium High Contrast", exposure +0.85 |
 | Compositor | on (highlight outlines by object index, fog glow on emissives, S-curve, saturation 1.08, vignette); compositor device CPU |
 | Output | PNG 8-bit RGB → `//render/HighwayHouse_####.png` |
 | Camera | `FilmCam` (one camera, keyed every frame as quaternions) |
@@ -28,8 +28,8 @@
   `assemble_preview.sh` at 1440 or 1080 width with the same captions and mix.
 
 ## Test frames (packed file vs preview)
-- f1, f201, f651, f1401, f1761, f2401 re-rendered from the packed file at 540×960: RMSE 0.6–1.9 % against the preview
+- f81, f651, f1401, f1761, f2021, f2465 re-rendered from the packed file (factory startup) at 540×960: RMSE 0.7–2.0 % against the preview
   (sampling noise + texture recompression only).
 
 ## Logo
-- DA KRAS FILMS on the truck trailer: hook truck on the night deck (f1–121) and the kitchen truck in the window (≈f1700–1830).
+- DA KRAS FILMS text on both truck trailers (hook truck on the night deck f1–121, kitchen truck passing the window ≈f1700–1830). At these framings it is not readable; no dedicated logo shot.

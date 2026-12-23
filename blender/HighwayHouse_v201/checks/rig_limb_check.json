@@ -1,0 +1,15 @@
+{
+ "step": 6,
+ "frames_checked": 424,
+ "hits": {
+  "1051": {
+   "body>PipeFloor": 5
+  }
+ },
+ "ranges": [
+  [
+   1051,
+   1051
+  ]
+ ]
+}

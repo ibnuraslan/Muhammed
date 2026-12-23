@@ -1,0 +1,713 @@
+{
+"visible_frames": [
+295,
+301,
+307,
+313,
+319,
+325,
+331,
+337,
+343,
+349,
+355,
+361,
+367,
+373,
+379,
+385,
+391,
+433,
+439,
+445,
+451,
+457,
+463,
+469,
+475,
+1015,
+1021,
+1027,
+1033,
+1039,
+1045,
+1051,
+1057,
+1135,
+1141,
+1651,
+1657,
+1663,
+1669,
+1675,
+1681,
+1687,
+2071,
+2077,
+2101,
+2107,
+2119,
+2125,
+2131,
+2137,
+2155,
+2161
+],
+"frames": {
+"295": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"301": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"307": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"313": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"319": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"325": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"331": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"337": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"343": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"349": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"355": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"361": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"367": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"373": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"379": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"385": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"391": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"397": {
+"mixamorig:RightHandRing1|Cheque|off": 27,
+"mixamorig:RightHandPinky3|Cheque|off": 249
+},
+"403": {
+"mixamorig:RightHandRing1|Cheque|off": 27,
+"mixamorig:RightHandPinky3|Cheque|off": 249
+},
+"409": {
+"mixamorig:RightHandRing1|Cheque|off": 27,
+"mixamorig:RightHandPinky3|Cheque|off": 249
+},
+"415": {
+"mixamorig:RightHandRing1|Cheque|off": 27,
+"mixamorig:RightHandPinky3|Cheque|off": 249
+},
+"421": {
+"mixamorig:RightHandRing1|Cheque|off": 27,
+"mixamorig:RightHandPinky3|Cheque|off": 249
+},
+"427": {
+"mixamorig:RightHandRing1|Cheque|off": 27,
+"mixamorig:RightHandPinky3|Cheque|off": 249
+},
+"433": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"439": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"445": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"451": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"457": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"463": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"469": {
+"mixamorig:RightHandRing1|Cheque|VIS": 27,
+"mixamorig:RightHandPinky3|Cheque|VIS": 249
+},
+"475": {
+"mixamorig:RightHand|Cheque|VIS": 288,
+"mixamorig:RightHandRing3|Cheque|VIS": 150,
+"mixamorig:RightHandRing2|Cheque|VIS": 23,
+"mixamorig:RightHandMiddle3|Cheque|VIS": 106,
+"mixamorig:RightHandMiddle2|Cheque|VIS": 82,
+"mixamorig:LeftHand|Cheque|VIS": 328
+},
+"1015": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 170,
+"mixamorig:RightFoot|PipeFloor|VIS": 187,
+"mixamorig:LeftFoot|PipeFloor|VIS": 197,
+"mixamorig:LeftToeBase|PipeFloor|VIS": 99
+},
+"1021": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 138,
+"mixamorig:RightFoot|PipeFloor|VIS": 47,
+"mixamorig:LeftFoot|PipeFloor|VIS": 57
+},
+"1027": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 64
+},
+"1033": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 36
+},
+"1039": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 112,
+"mixamorig:RightFoot|PipeFloor|VIS": 1
+},
+"1045": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 157,
+"mixamorig:RightFoot|PipeFloor|VIS": 110,
+"mixamorig:LeftFoot|PipeFloor|VIS": 200,
+"mixamorig:LeftToeBase|PipeFloor|VIS": 15
+},
+"1051": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 155,
+"mixamorig:RightFoot|PipeFloor|VIS": 254,
+"mixamorig:LeftFoot|PipeFloor|VIS": 233,
+"mixamorig:LeftToeBase|PipeFloor|VIS": 110
+},
+"1057": {
+"mixamorig:LeftToeBase|PipeFloor|off": 204,
+"mixamorig:RightToeBase|PipeFloor|off": 126,
+"mixamorig:RightFoot|PipeFloor|off": 195,
+"mixamorig:RightFoot|PipeFloor|VIS": 35,
+"mixamorig:LeftFoot|PipeFloor|off": 42,
+"mixamorig:LeftFoot|PipeFloor|VIS": 119
+},
+"1063": {
+"mixamorig:LeftToeBase|PipeFloor|off": 130,
+"mixamorig:RightFoot|PipeFloor|off": 150,
+"mixamorig:LeftFoot|PipeFloor|off": 43
+},
+"1069": {
+"mixamorig:LeftToeBase|PipeFloor|off": 50
+},
+"1081": {
+"mixamorig:LeftToeBase|PipeFloor|off": 82
+},
+"1087": {
+"mixamorig:LeftToeBase|PipeFloor|off": 135,
+"mixamorig:RightFoot|PipeFloor|off": 212,
+"mixamorig:RightToeBase|PipeFloor|off": 32,
+"mixamorig:LeftFoot|PipeFloor|off": 62
+},
+"1093": {
+"mixamorig:RightToeBase|PipeFloor|off": 118,
+"mixamorig:RightFoot|PipeFloor|off": 215,
+"mixamorig:LeftToeBase|PipeFloor|off": 230,
+"mixamorig:LeftFoot|PipeFloor|off": 215
+},
+"1099": {
+"mixamorig:RightToeBase|PipeFloor|off": 179,
+"mixamorig:RightFoot|PipeFloor|off": 222,
+"mixamorig:LeftFoot|PipeFloor|off": 187,
+"mixamorig:LeftToeBase|PipeFloor|off": 109
+},
+"1105": {
+"mixamorig:RightToeBase|PipeFloor|off": 180,
+"mixamorig:RightFoot|PipeFloor|off": 220,
+"mixamorig:LeftFoot|PipeFloor|off": 187,
+"mixamorig:LeftToeBase|PipeFloor|off": 122
+},
+"1111": {
+"mixamorig:RightToeBase|PipeFloor|off": 146,
+"mixamorig:RightFoot|PipeFloor|off": 63,
+"mixamorig:LeftFoot|PipeFloor|off": 105
+},
+"1117": {
+"mixamorig:RightToeBase|PipeFloor|off": 81
+},
+"1123": {
+"mixamorig:RightToeBase|PipeFloor|off": 36
+},
+"1129": {
+"mixamorig:RightToeBase|PipeFloor|off": 102
+},
+"1135": {
+"mixamorig:RightToeBase|PipeFloor|VIS": 149,
+"mixamorig:RightFoot|PipeFloor|VIS": 99,
+"mixamorig:LeftFoot|PipeFloor|VIS": 168
+},
+"1141": {
+"mixamorig:RightFoot|PipeFloor|VIS": 199,
+"mixamorig:LeftFoot|PipeFloor|VIS": 105
+},
+"1651": {
+"mixamorig:RightHandPinky3|painted_wooden_table|VIS": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|VIS": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|VIS": 809,
+"mixamorig:Spine|painted_wooden_chair_02|VIS": 270,
+"mixamorig:Hips|painted_wooden_chair_02|VIS": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|VIS": 722
+},
+"1657": {
+"mixamorig:RightHandPinky3|painted_wooden_table|VIS": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|VIS": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|VIS": 809,
+"mixamorig:Spine|painted_wooden_chair_02|VIS": 270,
+"mixamorig:Hips|painted_wooden_chair_02|VIS": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|VIS": 722
+},
+"1663": {
+"mixamorig:RightHandPinky3|painted_wooden_table|VIS": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|VIS": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|VIS": 809,
+"mixamorig:Spine|painted_wooden_chair_02|VIS": 270,
+"mixamorig:Hips|painted_wooden_chair_02|VIS": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|VIS": 722
+},
+"1669": {
+"mixamorig:RightHandPinky3|painted_wooden_table|VIS": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|VIS": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|VIS": 809,
+"mixamorig:Spine|painted_wooden_chair_02|VIS": 270,
+"mixamorig:Hips|painted_wooden_chair_02|VIS": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|VIS": 722
+},
+"1675": {
+"mixamorig:RightHandPinky3|painted_wooden_table|VIS": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|VIS": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|VIS": 809,
+"mixamorig:Spine|painted_wooden_chair_02|VIS": 270,
+"mixamorig:Hips|painted_wooden_chair_02|VIS": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|VIS": 722
+},
+"1681": {
+"mixamorig:RightHandPinky3|painted_wooden_table|VIS": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|VIS": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|VIS": 809,
+"mixamorig:Spine|painted_wooden_chair_02|VIS": 270,
+"mixamorig:Hips|painted_wooden_chair_02|VIS": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|VIS": 722
+},
+"1687": {
+"mixamorig:RightHandPinky3|painted_wooden_table|VIS": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|VIS": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|VIS": 809,
+"mixamorig:Spine|painted_wooden_chair_02|VIS": 270,
+"mixamorig:Hips|painted_wooden_chair_02|VIS": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|VIS": 722
+},
+"1693": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 270,
+"mixamorig:Hips|painted_wooden_chair_02|off": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1699": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 270,
+"mixamorig:Hips|painted_wooden_chair_02|off": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1705": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1711": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 215,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1717": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 216,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1723": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 810,
+"mixamorig:Spine|painted_wooden_chair_02|off": 268,
+"mixamorig:Hips|painted_wooden_chair_02|off": 216,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1729": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 810,
+"mixamorig:Spine|painted_wooden_chair_02|off": 268,
+"mixamorig:Hips|painted_wooden_chair_02|off": 211,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 725
+},
+"1735": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 808,
+"mixamorig:Spine|painted_wooden_chair_02|off": 268,
+"mixamorig:Hips|painted_wooden_chair_02|off": 208,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 725
+},
+"1741": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 808,
+"mixamorig:Spine|painted_wooden_chair_02|off": 268,
+"mixamorig:Hips|painted_wooden_chair_02|off": 209,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 725
+},
+"1747": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 79,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 91,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 25,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 810,
+"mixamorig:Spine|painted_wooden_chair_02|off": 268,
+"mixamorig:Hips|painted_wooden_chair_02|off": 211,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 723
+},
+"1753": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 77,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 810,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 216,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1759": {
+"mixamorig:RightHandRing3|painted_wooden_table|off": 67,
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 57,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1765": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 68,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 77,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 810,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 215,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1771": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 81,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 812,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 215,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1777": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 215,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1783": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 808,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 215,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1789": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1795": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 813,
+"mixamorig:Spine|painted_wooden_chair_02|off": 270,
+"mixamorig:Hips|painted_wooden_chair_02|off": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1801": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 805,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 218,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 720
+},
+"1807": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 799,
+"mixamorig:Spine|painted_wooden_chair_02|off": 268,
+"mixamorig:Hips|painted_wooden_chair_02|off": 217,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 724
+},
+"1813": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 801,
+"mixamorig:Spine|painted_wooden_chair_02|off": 266,
+"mixamorig:Hips|painted_wooden_chair_02|off": 212,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 728
+},
+"1819": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 799,
+"mixamorig:Spine|painted_wooden_chair_02|off": 270,
+"mixamorig:Hips|painted_wooden_chair_02|off": 212,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 727
+},
+"1825": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 85,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 88,
+"mixamorig:RightHandMiddle3|painted_wooden_table|off": 32,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 800,
+"mixamorig:Spine|painted_wooden_chair_02|off": 270,
+"mixamorig:Hips|painted_wooden_chair_02|off": 210,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 728
+},
+"1831": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 800,
+"mixamorig:Spine|painted_wooden_chair_02|off": 271,
+"mixamorig:Hips|painted_wooden_chair_02|off": 210,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 728
+},
+"1837": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 799,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 212,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 727
+},
+"1843": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 799,
+"mixamorig:Spine|painted_wooden_chair_02|off": 264,
+"mixamorig:Hips|painted_wooden_chair_02|off": 215,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 724
+},
+"1849": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 802,
+"mixamorig:Spine|painted_wooden_chair_02|off": 268,
+"mixamorig:Hips|painted_wooden_chair_02|off": 218,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 723
+},
+"1855": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 802,
+"mixamorig:Spine|painted_wooden_chair_02|off": 267,
+"mixamorig:Hips|painted_wooden_chair_02|off": 218,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 721
+},
+"1861": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 805,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 218,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 721
+},
+"1867": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 805,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 218,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 721
+},
+"1873": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 805,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 218,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 721
+},
+"1879": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 809,
+"mixamorig:Spine|painted_wooden_chair_02|off": 269,
+"mixamorig:Hips|painted_wooden_chair_02|off": 216,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 721
+},
+"1885": {
+"mixamorig:RightHandPinky3|painted_wooden_table|off": 76,
+"mixamorig:RightHandRing3|painted_wooden_table|off": 84,
+"mixamorig:RightUpLeg|painted_wooden_chair_02|off": 813,
+"mixamorig:Spine|painted_wooden_chair_02|off": 270,
+"mixamorig:Hips|painted_wooden_chair_02|off": 214,
+"mixamorig:LeftUpLeg|painted_wooden_chair_02|off": 722
+},
+"1993": {
+"mixamorig:LeftHandRing2|painted_wooden_table|off": 54,
+"mixamorig:LeftHandRing3|painted_wooden_table|off": 10
+},
+"2071": {
+"mixamorig:LeftHand|cardboard_box_01.001|VIS": 179,
+"mixamorig:LeftForeArmTwist|cardboard_box_01.001|VIS": 46,
+"mixamorig:LeftHandRing3|cardboard_box_01.001|VIS": 106,
+"mixamorig:LeftHandMiddle1|cardboard_box_01.001|VIS": 40,
+"mixamorig:LeftHandRing2|cardboard_box_01.001|VIS": 24,
+"mixamorig:LeftHandRing1|cardboard_box_01.001|VIS": 38
+},
+"2077": {
+"mixamorig:LeftHandRing2|cardboard_box_01.001|VIS": 12,
+"mixamorig:LeftHandRing3|cardboard_box_01.001|VIS": 71
+},
+"2101": {
+"mixamorig:RightHand|cardboard_box_01.001|VIS": 247,
+"mixamorig:RightForeArmTwist|cardboard_box_01.001|VIS": 100,
+"mixamorig:RightHandRing1|cardboard_box_01.001|VIS": 88,
+"mixamorig:RightHandMiddle1|cardboard_box_01.001|VIS": 106,
+"mixamorig:RightHandPinky3|cardboard_box_01.001|VIS": 101,
+"mixamorig:RightHandRing3|cardboard_box_01.001|VIS": 26,
+"mixamorig:RightHandThumb1|cardboard_box_01.001|VIS": 15,
+"mixamorig:RightHandMiddle2|cardboard_box_01.001|VIS": 106,
+"mixamorig:RightHandIndex1|cardboard_box_01.001|VIS": 3,
+"mixamorig:RightHandIndex2|cardboard_box_01.001|VIS": 82,
+"mixamorig:LeftHand|cardboard_box_01.001|VIS": 223,
+"mixamorig:LeftHandMiddle3|cardboard_box_01.001|VIS": 86,
+"mixamorig:LeftHandMiddle2|cardboard_box_01.001|VIS": 29,
+"mixamorig:LeftHandRing3|cardboard_box_01.001|VIS": 21,
+"mixamorig:LeftHandRing2|cardboard_box_01.001|VIS": 15,
+"mixamorig:LeftHandMiddle1|cardboard_box_01.001|VIS": 25,
+"mixamorig:LeftHandRing1|cardboard_box_01.001|VIS": 12
+},
+"2107": {
+"mixamorig:LeftHandMiddle2|cardboard_box_01.001|VIS": 10,
+"mixamorig:LeftHand|cardboard_box_01.001|VIS": 204,
+"mixamorig:LeftHandIndex1|cardboard_box_01.001|VIS": 49,
+"mixamorig:LeftHandThumb1|cardboard_box_01.001|VIS": 7,
+"mixamorig:LeftForeArmTwist|cardboard_box_01.001|VIS": 19
+},
+"2119": {
+"mixamorig:LeftHandMiddle1|cardboard_box_01.001|VIS": 119,
+"mixamorig:LeftHandIndex1|cardboard_box_01.001|VIS": 49,
+"mixamorig:LeftHandMiddle2|cardboard_box_01.001|VIS": 12,
+"mixamorig:LeftHandRing3|cardboard_box_01.001|VIS": 21,
+"mixamorig:LeftHandRing2|cardboard_box_01.001|VIS": 43,
+"mixamorig:LeftHandRing1|cardboard_box_01.001|VIS": 4,
+"mixamorig:LeftHand|cardboard_box_01.001|VIS": 88
+},
+"2125": {
+"mixamorig:RightHandPinky3|cardboard_box_01.001|VIS": 56,
+"mixamorig:LeftHand|cardboard_box_01.001|VIS": 217,
+"mixamorig:LeftForeArmTwist|cardboard_box_01.001|VIS": 156,
+"mixamorig:LeftHandIndex1|cardboard_box_01.001|VIS": 2
+},
+"2131": {
+"mixamorig:RightForeArmTwist|cardboard_box_01.001|VIS": 163,
+"mixamorig:RightHand|cardboard_box_01.001|VIS": 5,
+"mixamorig:RightHandPinky3|cardboard_box_01.001|VIS": 91,
+"mixamorig:RightHandRing3|cardboard_box_01.001|VIS": 102,
+"mixamorig:RightHandMiddle3|cardboard_box_01.001|VIS": 14,
+"mixamorig:LeftHandRing3|cardboard_box_01.001|VIS": 110,
+"mixamorig:LeftHandRing1|cardboard_box_01.001|VIS": 178,
+"mixamorig:LeftHand|cardboard_box_01.001|VIS": 75,
+"mixamorig:LeftHandRing2|cardboard_box_01.001|VIS": 34
+},
+"2137": {
+"mixamorig:RightHandRing1|cardboard_box_01.001|VIS": 35,
+"mixamorig:RightHandMiddle1|cardboard_box_01.001|VIS": 60,
+"mixamorig:RightHand|cardboard_box_01.001|VIS": 23,
+"mixamorig:RightHandPinky3|cardboard_box_01.001|VIS": 18,
+"mixamorig:RightHandIndex1|cardboard_box_01.001|VIS": 96,
+"mixamorig:RightHandRing3|cardboard_box_01.001|VIS": 76,
+"mixamorig:RightHandMiddle2|cardboard_box_01.001|VIS": 56,
+"mixamorig:RightHandMiddle3|cardboard_box_01.001|VIS": 37
+},
+"2155": {
+"mixamorig:RightHand|cardboard_box_01.001|VIS": 173,
+"mixamorig:RightHandThumb1|cardboard_box_01.001|VIS": 38,
+"mixamorig:RightUpLeg|cardboard_box_01.001|VIS": 297,
+"mixamorig:Spine|cardboard_box_01.001|VIS": 145,
+"mixamorig:LeftUpLeg|cardboard_box_01.001|VIS": 223
+},
+"2161": {
+"mixamorig:RightHand|cardboard_box_01.001|VIS": 254,
+"mixamorig:RightHandIndex1|cardboard_box_01.001|VIS": 26,
+"mixamorig:RightForeArmTwist|cardboard_box_01.001|VIS": 163,
+"mixamorig:RightForeArm|cardboard_box_01.001|VIS": 11,
+"mixamorig:RightHandPinky3|cardboard_box_01.001|VIS": 24,
+"mixamorig:LeftHand|cardboard_box_01.001|VIS": 242,
+"mixamorig:LeftHandMiddle3|cardboard_box_01.001|VIS": 72,
+"mixamorig:LeftHandMiddle2|cardboard_box_01.001|VIS": 42,
+"mixamorig:LeftHandMiddle1|cardboard_box_01.001|VIS": 50,
+"mixamorig:LeftHandRing1|cardboard_box_01.001|VIS": 4,
+"mixamorig:LeftHandIndex1|cardboard_box_01.001|VIS": 5
+}
+}
+}

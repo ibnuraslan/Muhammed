@@ -107,3 +107,10 @@
 
 ## 21:53 UTC
 - Final re-render: 1059/1272 frames (≈12 s/frame overall) → **ETA ≈ 22:40 UTC**; then assembly, last watch pass, checks, push.
+
+## 22:45 UTC: final preview complete, package pushed (director review pending)
+- Final clean render finished 22:28 (1272/1272, ≈12 s/frame overall). Assembled with VO + SFX + captions + CC-BY credit line;
+  2K upscale 84 MB. All 26 contact pages watched: no regressions; faces read; the ending keeps him visible and lit by day.
+- Grade (424 frames): luma 102, p2 21, p98 211, SD 48.7, colourfulness 47, S 0.32 → all NL-K targets met. style_check PASS 5/5.
+- Packed file 94 MB; 6 frames rendered from it match the preview (RMSE 0.7–2.0 %). Known limits are listed in README.md.
+- Nothing was sent to the client.
