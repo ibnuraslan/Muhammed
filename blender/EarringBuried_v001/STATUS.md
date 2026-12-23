@@ -120,3 +120,8 @@
 - 496/724 frames rendered; watched frames 1-991 (0-16.5 s): clean. S8: back outlined on "letting the back" and sinking into
   the dermis in the section (fat lobules give way), peel closes, whip under the lobe into the S9 rear macro.
 - Measured 38 s/frame over the last hour (rear macro section is the slow part); 228 frames left => ETA ~10:55 UTC.
+
+## 09:26 UTC: status 14
+- 566/724 frames rendered; watched frames 1-1131 (0-18.8 s): clean. S9 rear macro: the lobe swells and reddens, earlobe rim glow
+  on "earlobe swells", loops outlined on "gold loops" while the skin starts closing over them.
+- Measured 47 s/frame over the last hour (S9 swollen rear macro is the heaviest shot); 158 frames left => ETA ~11:25 UTC.
