@@ -271,7 +271,10 @@ CARDS = [card_obj(f'Card{i}') for i in range(10)]
 CRATE = OB.new('CardCrate', OB['Lib_Crate'].data.copy()); C_PROPS.objects.link(CRATE)
 _bm = bmesh.new(); _bm.from_mesh(CRATE.data); _zt = max(v.co.z for v in _bm.verts)
 bmesh.ops.delete(_bm, geom=[f for f in _bm.faces if f.calc_center_median().z > _zt - 0.035], context='FACES'); _bm.to_mesh(CRATE.data); _bm.free()
-TABLE = OB.new('MayorTable', OB['Lib_Cafe'].data); C_PROPS.objects.link(TABLE)
+TABLE = OB.new('MayorTable', OB['Lib_PCrate'].data); C_PROPS.objects.link(TABLE)      # two stacked plastic crates as a stand
+TABLE2 = OB.new('MayorTable2', OB['Lib_PCrate'].data); C_PROPS.objects.link(TABLE2)
+_pv = [v.co for v in OB['Lib_PCrate'].data.vertices]; PCH = max(v.z for v in _pv) - min(v.z for v in _pv)
+print('PCRATE height', PCH)
 def dims_of(o):
     vs = [v.co for v in o.data.vertices]; return V([max(v[i] for v in vs) - min(v[i] for v in vs) for i in range(3)])
 print('CRATE', dims_of(CRATE), 'TABLE', dims_of(TABLE), 'CAP', cap_dim)

@@ -124,3 +124,10 @@
   `scripts/bpc_multi.py`, taxi/crate/table/cars/stall/parapet/card) running.
 - YOUNG: still WIP at 19:59. Everything else is ready; on READY: build, YOUNG shot check, ~250 frames (~55 min), full watch,
   final checks, package (2 parts), push.
+
+## 20:15 UTC (T+7:50)
+- body_prop_cross (cast-rig variant) found 3 real crossings, all fixed: MAIN's foot inside the fruit stall at his corner
+  (corner moved 0.8 m west; S3-S7 cameras follow), the mayor's thighs through the cafe table set's chairs (the card crate now
+  stands on two stacked plastic crates), and WOMAN's card flipping upside down / forearm through it when raised (one fist
+  orientation throughout, card always above the hand; hand crops checked at 1080x1920).
+- Re-rendering every affected frame: 572 frames (S3-S7 corner shots, S12), ETA ≈ 22:20 UTC. YOUNG still WIP (229 frames).
