@@ -66,3 +66,19 @@
 - Preview fixes made while watching: hook now opens close on MAIN's face + chest logo and pulls back to the jet; the
   generations walk follows MAIN (face to the lens while the six numbered stands rise behind him; floor slots added);
   the flap barrier stays open to the end (the gate never stops).
+
+## 23:40 UTC: VO retime + split rendering
+- VO (93d117d9) fetched and transcribed (faster-whisper small.en): **184/184 words match the script** (only "2.5" is split
+  into two tokens by the transcriber). VO 60.53 s, speech 0.00–60.16 s.
+- Retimed with `pipeline/retime_to_vo.py` on 21 anchors (sentence starts + the key beats: 5 billion, 2.5 million km, the
+  button press, 160 years, 100 gates, walk/cycle/sail/fly, "reaching security"); anchors in `ESC-005_v201.anchors.json`.
+  Local speed 0.69–1.35× wherever a character moves (the 1.43–1.47× stretch is the camera-only fly-back with MAIN
+  standing). Camera segment joins forced CONSTANT so every join stays a one-frame hidden cut after the warp.
+  New range **1–3647**. Captions rebuilt from the VO words (64 chunks); SFX cues mapped through the same anchors.
+- Split rendering per CAST_AND_BRIEF d05f9ff1: packed build pushed as `pack/…part_00..02` (+ sha256), `render_range.sh`,
+  `RENDER_READY.md`. Packed file checked with --factory-startup (8 test frames across the film, all assets present).
+- This session renders **range 1 (f1–911)** now: 10.8 s/frame → ETA ≈ 00:55 UTC. Hand/limb check (all 6 rigs, every
+  10th frame) running alongside.
+- Package size: 250 MB packed (4 full cast rigs with face keys + baked crowd). Getting under 95 MB would need geometry
+  decimation, i.e. a file different from the one being watched, so the delivered .blend will go up as one Git LFS file
+  instead (LFS is set up in this repo). Flagged for the director.

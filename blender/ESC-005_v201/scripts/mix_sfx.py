@@ -2,10 +2,19 @@
 CC0 Freesound clips under the VO. Until the VO lands, VO = silence (or a guide track if given).
 python3 mix_sfx.py SFX_DIR CUES.json OUT.wav [VO.mp3]       (cue frames are film frames at 60 fps; CUES.json from dump_cues.py)"""
 import sys, json, subprocess, numpy as np, wave
-SR = 48000; FPS = 60; FEND = 4270
+SR = 48000; FPS = 60; FEND = 3647
 SFX, CJ, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 VO = sys.argv[4] if len(sys.argv) > 4 else None
 cj = json.load(open(CJ))
+# every cue below is written in the script-timed (pre-retime) frames; map them through the VO retime anchors
+import os
+AJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ESC-005_v201.anchors.json')
+AN = [(a, b) for a, b, _ in json.load(open(AJ))['anchors']]
+def warp(x):
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
@@ -28,7 +37,7 @@ def clip(name, start=0.0, dur=None):
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     x = clip(name, start, dur) * 10 ** (db / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
-    i = int((frame - 1) / FPS * SR); j = min(N, i + len(x))
+    i = int((warp(frame) - 1) / FPS * SR); j = min(N, i + len(x))
     if 0 <= i < N: mix[i:j] += x[:j - i]
 STEP = [(3.59, 0.42), (4.97, 0.42), (8.74, 0.42)]
 def steps(frames, db, ranges):
@@ -71,7 +80,7 @@ def bed(name, ranges, db):
     b = norm(dec(f'{SFX}/{name}.mp3')); reps = int(np.ceil(N / len(b))) + 1; b = np.tile(b, (reps, 1))[:N]
     env = np.zeros(N)
     for fa, fb in ranges:
-        i0 = int((fa - 1) / FPS * SR); i1 = min(N, int((fb - 1) / FPS * SR)); r_ = int(0.2 * SR)
+        i0 = int((warp(fa) - 1) / FPS * SR); i1 = min(N, int((warp(fb) - 1) / FPS * SR)); r_ = int(0.2 * SR)
         seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_)
         env[i0:i1] = np.maximum(env[i0:i1], seg)
     return b * env[:, None]

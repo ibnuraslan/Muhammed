@@ -17,7 +17,7 @@ def spoken(t):                                    # lowercase, as spoken: drop s
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
 CHUNKS = """if every passenger|who boarded a|commercial flight|around the world|in a single year|had to go through|one airport|security line|
-more than 5 billion|passengers would|be waiting|even if everyone|stood extremely|close together|the queue would stretch|for around 2.5|million kilometers|
+more than five billion|passengers would|be waiting|even if everyone|stood extremely|close together|the queue would stretch|for around 2.5|million kilometers|
 now open just|one security gate|and let one|passenger through|every second|without ever stopping|that single gate|would have to|keep running for|
 more than 160 years|in that time|a pregnant woman|could give birth|her child could|grow up and have|another child|then that child|could do the same|
 for roughly|six generations|if we opened|100 security gates|and ran them|24 hours a day|even then|the person at|the very back|would still|be waiting|
@@ -53,7 +53,7 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
-END = 4270 / 60.0
+END = 3647 / 60.0
 CREDIT = ["3D models CC BY 4.0 (Sketchfab): Mauro3D, Alan Zimmerman, masterjack20,", "CvO, scailman, ioannapnl, Arline Tjandra, massive-graphisme"]
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
