@@ -202,13 +202,13 @@ print('ROOTS', len(ROOTS))
 # root pulses rising into the trunk (two waves)
 for k in range(5):
     pts, rad = ROOTS[k * 3 % len(ROOTS)]
-    wp = [CX + Vector((p.x, SEC_Y - 0.02, p.z)) for p in pts][::-1] + [CX + Vector((0.0, SEC_Y - 0.02, 0.6))]
+    wp = [CX + Vector((p.x, SEC_Y - 0.02, p.z)) for p in pts][::-1] + [CX + Vector((0.0, SEC_Y - 0.02, -0.04))]
     cu = bpy.data.curves.new('RootPulse%d' % k, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.012
     sp = cu.splines.new('POLY'); sp.points.add(len(wp) - 1)
     for j, p in enumerate(wp): sp.points[j].co = (*p, 1)
     po = bpy.data.objects.new('RootPulse%d' % k, cu); C_RT.objects.link(po); cu.materials.append(M_CYAN)
     cu.bevel_factor_mapping_start = 'SPLINE'; cu.bevel_factor_mapping_end = 'SPLINE'
-    key_hide(po, 1, True); key_hide(po, 1586, False); key_hide(po, 1662, True)
+    key_hide(po, 1, True); key_hide(po, 1586, False); key_hide(po, 1656, True)
     for f, a in ((1588 + k * 7, 0.0), (1650 + k * 5, 1.0)):
         cu.bevel_factor_start = max(0.0, a - 0.15); cu.bevel_factor_end = max(0.0001, a); cu.keyframe_insert('bevel_factor_start', frame=f); cu.keyframe_insert('bevel_factor_end', frame=f)
 

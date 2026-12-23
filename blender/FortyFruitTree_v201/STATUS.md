@@ -88,3 +88,14 @@
   f1173–1461 (S10–S12), f1527–1579 (S13 start) = 387 frames, 12.9 s, 540×960 30 fps, with the VO+SFX mix slice and
   the fixed-style captions for each run (sync holds inside each run; the cuts between runs are gaps, not edits).
 - Not a delivery: not yet watched as one film, S05–S09 and S13 end–S18 still rendering (ETA ≈ 02:25 UTC). Render keeps running.
+
+## 00:05 UTC (T+6:38)
+- Workers alive since 23:01 (keep-alive task running). Rate 25.2 s/frame per worker → 12.6 s/frame overall.
+- Watched the 199 frames rendered since 23:22 (S04 end, S05 tape, S06 cross-section, S12 trunk ring, S13 roots, S14 start).
+  Faults found and fixed:
+  - Leaf lens-wipes (S03 f185, S05 f462, S11 f1259, S14 f1722, S15 f1789, S17 f2013) rendered as a translucent ghost
+    (double exposure) → all converted to blurred whips.
+  - S13→S14 f1650–1673: root pulses rose above ground as white streaks in front of the trunk → stop at ground, hidden at f1656.
+  - S14 f1700–1745: branches crossed the lens + a flat lime ring floating edge-on → camera re-routed clear, ring removed.
+  - S06 vein fusion checked at f615/630/660/700: the cambium ring + radial fusion lines glow as planned (no change).
+- Workers restarted 00:05 on the fixed file; 113 affected frames cleared. 498/1173 valid, 675 left → **ETA ≈ 02:30 UTC**.

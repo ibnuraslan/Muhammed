@@ -25,7 +25,6 @@ ring('Ring_Peach', SH1['fruits'][1].location, Vector((0.1, -1, -0.3)), 0.05, LIM
 _pk = max(PEACHES, key=lambda o: -(o.location - Vector((0.6, -1.4, 1.5))).length)
 ring('Ring_PeachTree', _pk.location, (Vector((0.6, -1.4, 1.5)) - _pk.location).normalized(), 0.09, LIME, 274, 330, 0.005)
 ring('Ring_Trunk', Vector((0.02, 0.03, 0.36)), Vector((0, 0, 1)), 0.38, CYAN, 1478, 1522, 0.006)
-ring('Ring_Trunk2', Vector((0.07, 0.18, 1.25)), Vector((0, 0, 1)), 0.34, LIME, 1680, 1716, 0.006)
 ring('Ring_Fork', FORK_C, Vector((0, -1, 0.25)), 0.16, CYAN, 1936, 1985, 0.003)
 # dotted cyan arc "closely related": from the peach bud to the plum cluster, with a small leaf icon at the top
 a0 = BUD.matrix_world.translation + N1 * 0.01; a1 = PLUMS[2].location
