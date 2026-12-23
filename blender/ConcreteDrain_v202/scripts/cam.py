@@ -28,9 +28,8 @@ ck(3, 246, (2.3, -4.6, 2.2), FACE(246, 1.0) + V((0, 1.2, 0.2)), 22, 5.6)
 # ---- B4 (247-372): dive into the opening, turn to the pipe mouth (ring at 276), then inside the pipe facing back as the concrete fills to the lens
 ck(4, 247, (0.05, 0.42, 1.15), V((0.0, 0.55, -0.6)), 24, 8)
 ck(4, 256, (0.30, 0.42, 0.30), V((0.05, 0.75, -1.2)), 22, 8)
-ck(4, 264, (0.44, 0.40, -0.80), V((-0.05, 1.5, -1.0)), 22, 8)
-ck(4, 279, (0.40, 0.48, -0.95), V((-0.05, 1.6, -1.0)), 26, 8)
-ck(4, 282, (SX + 1.25, -3.6, -0.85), V((SX + 1.0, 0.0, -1.05)), 26, 8)   # cross-section: the concrete fills her riser and seals the pipe
+ck(4, 262, (0.40, 0.42, -0.60), V((-0.05, 1.3, -1.0)), 22, 8)
+ck(4, 265, (SX + 1.25, -3.6, -0.85), V((SX + 1.0, 0.0, -1.05)), 26, 8)   # cut to the cross-section before the dark pipe mouth (director fault 1)   # cross-section: the concrete fills her riser and seals the pipe
 ck(4, 372, (SX + 1.05, -3.0, -1.0), V((SX + 1.0, 0.0, -1.20)), 28, 8)
 # ---- B5 (373-534): his feet by the plug (no face on "She"), MCU face, CU trickle into the box, face again
 ck(5, 373, (0.55, -0.35, 0.42), V((0.45, 1.2, 0.25)), 30, 8)

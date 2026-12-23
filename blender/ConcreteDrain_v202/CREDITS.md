@@ -1,7 +1,8 @@
-# CREDITS: ConcreteDrain_v201 (C22 "She Poured Concrete Into A Storm Drain")
+# CREDITS: ConcreteDrain_v202 (C22 "She Poured Concrete Into A Storm Drain")
 
-## Character
-- MAIN: Tripo model 01a29ec3 (studio's own Tripo account), rigged in Blender for C27 FortyFruitTree_v201 (Mixamo skeleton, 22 face keys); hair/moustache shading fix from C32 HighwayHouse_v201. Reused unchanged.
+## Characters
+- WOMAN (the homeowner): Tripo model 01a2a2e3-fbbd (studio's own Tripo account), rigged in Blender by the cast session (branch claude/cast-nl-rigs, `blender/characters/cast_nl/woman/`). Reused unchanged.
+- MAIN (her neighbour): Tripo model 01a29ec3 (studio's own Tripo account), rigged in Blender for C27 FortyFruitTree_v201 (Mixamo skeleton, 22 face keys); hair/moustache shading fix from C32 HighwayHouse_v201. Reused unchanged.
 
 ## Sketchfab models, CC BY 4.0 (credit required: video description + the 5 s on-screen credit line)
 - "Wheelbarrow" by Dave.Maak (https://sketchfab.com/Dave.Maak) — CC BY 4.0 — https://sketchfab.com/3d-models/0fd3dd1da381468c86d3bbe50a4db27b — used as wheelbarrow

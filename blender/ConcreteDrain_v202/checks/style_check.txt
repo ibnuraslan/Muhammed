@@ -1,0 +1,8 @@
+/home/user/Muhammed/blender/ConcreteDrain_v202/ConcreteDrain_v202_preview.mp4
+  pass mean saturation: 0.464 (reference ≥ 0.3)
+  pass share of vivid pixels (sat>0.5): 0.452 (reference ≥ 0.15)
+  pass contrast (luma std): 0.185 (reference ≥ 0.185)
+  pass share of bright highlights (luma>0.85): 0.003 (reference ≥ 0.003)
+  pass mean brightness: 0.425 (reference ≥ 0.3)
+  pass frames with cool sky/teal-blue present: 90% (reference ≥ 25%, median 59%)
+  => PASS (5/5 style metrics; 10/12 reference videos score 4-5/5, our rejected C32 scored 0/5)

@@ -1,0 +1,405 @@
+{
+"visible_frames": [
+17,
+21,
+25,
+29,
+33,
+37,
+173,
+177,
+181,
+185,
+189,
+193,
+197,
+201,
+205,
+209,
+213,
+217,
+221,
+225,
+229,
+233,
+237,
+241,
+245
+],
+"frames": {
+"17": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 76,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 20
+},
+"21": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 72,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 25,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 67
+},
+"25": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 61,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 40,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 43
+},
+"29": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 79,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 53,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 51
+},
+"33": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 102,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 39,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 62
+},
+"37": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 91,
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 88,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 106,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 19
+},
+"41": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 182,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 125
+},
+"45": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 211,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 118
+},
+"49": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 204,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 96
+},
+"53": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 193,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 2,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 95
+},
+"57": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 199,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 3,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 93
+},
+"61": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 208,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 6,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 93
+},
+"65": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 192,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 6,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 96
+},
+"69": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 193,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 7,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 96
+},
+"73": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 196,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 7,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 89
+},
+"77": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 188,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 9,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 84
+},
+"81": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 191,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 9,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 90
+},
+"85": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 189,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 12,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 88
+},
+"89": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 190,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 12,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 90
+},
+"93": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 198,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 15,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 87
+},
+"97": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 206,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 15,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 84
+},
+"101": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 200,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 15,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 84
+},
+"105": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 184,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 12,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 84
+},
+"109": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 186,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 11,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 93
+},
+"113": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 197,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 11,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 88
+},
+"117": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 175,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 11,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 88
+},
+"121": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 184,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 12,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 87
+},
+"125": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 183,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 12,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 80
+},
+"129": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 184,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 14,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 76
+},
+"133": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 168,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 20,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 79
+},
+"137": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 163,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 18,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 77
+},
+"141": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 170,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 24,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 66
+},
+"145": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 174,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 19,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 71
+},
+"149": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 168,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 16,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 80
+},
+"153": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 175,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 19,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 83
+},
+"157": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 169,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 25,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 78
+},
+"161": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 175,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 25,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 83
+},
+"165": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 182,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 29,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 83
+},
+"169": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 171,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 27,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 81
+},
+"173": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 172,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 29,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 85
+},
+"177": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 159,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 26,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 93
+},
+"181": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 164,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 31,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 94
+},
+"185": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 156,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 33,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 92
+},
+"189": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 162,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 28,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 85
+},
+"193": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 161,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 26,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 82
+},
+"197": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 180,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 21,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 76
+},
+"201": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 168,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 20,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 68
+},
+"205": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 172,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 17,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 69
+},
+"209": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 168,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 17,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 69
+},
+"213": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 190,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 18,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 72
+},
+"217": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 191,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 15,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 75
+},
+"221": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 184,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 15,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 75
+},
+"225": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 186,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 15,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 71
+},
+"229": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 191,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 17,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 73
+},
+"233": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 169,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 19,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 68
+},
+"237": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 164,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 25,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 66
+},
+"241": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 165,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 26,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 67
+},
+"245": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 169,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 24,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|VIS": 68
+},
+"249": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 181,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 25,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 73
+},
+"253": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 184,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 26,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 72
+},
+"257": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 174,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 27,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 83
+},
+"261": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 175,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 27,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 80
+},
+"265": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 162,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 25,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 86
+},
+"269": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 165,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 26,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 90
+},
+"273": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 154,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 32,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 88
+},
+"277": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 167,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 31,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 100
+},
+"281": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 201,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 22,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 97
+},
+"285": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 191,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 21,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 99
+},
+"289": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 202,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 11,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 103
+},
+"293": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 213,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 102
+},
+"297": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 190,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 107
+},
+"301": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 178,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 106,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 16
+},
+"305": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 98,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 51,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 81
+},
+"309": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 88,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 34,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 41
+},
+"313": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 73,
+"mixamorig:LeftForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 49,
+"mixamorig:LeftForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 57
+},
+"317": {
+"mixamorig:RightForeArm|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 87,
+"mixamorig:RightForeArmTwist|Cube.004_Baked_Cube.004_Bake1_baked_0|off": 17
+}
+}
+}

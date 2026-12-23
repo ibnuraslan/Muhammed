@@ -40,3 +40,12 @@
 - Package built from the final scripts: **89.2 MB** (two rigs pushed it to 120 MB; fixed by deduplicating repeated glTF
   meshes/images, dropping unused Poly Haven LOD leftovers and never-animated face keys, character maps at 2k, prop data maps
   at 512). The package-vs-preview frame comparison runs after the preview completes.
+
+## 23:20 UTC: DONE, pushed for director review (NOT client-approved, nothing sent to the client)
+- Full v202 preview rendered (all 1228 frames from the final scripts; the 54 frames that show MAIN's house in the background
+  re-rendered after the house fix) and watched start to finish (13 contact pages). Preview + 2K + packed .blend (89.2 MB) pushed.
+- Last fixes: f262–281 dark pipe-mouth frames → cut to the cross-section at f265 (2 dark frames remain at f259–261).
+- Checks: limb check MAIN 0 / WOMAN 0; grade luma 114.9, p2 10.8, SD 48.9, style 4/5; package vs preview 1.1–3.6/255.
+  body_prop_cross: WOMAN's wrists at the barrow grips (known limit 6).
+- NATURAL POSTURE RULE checked: no kneeling/low poses in C22. SPLIT RENDERING: not needed for this preview (already fully
+  rendered here); `scripts/range_render.py` renders any range from the packed file if the final render is split.

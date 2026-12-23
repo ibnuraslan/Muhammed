@@ -337,13 +337,13 @@ M_SEAL = concrete_mat('ConcreteSeal'); key_dry(M_SEAL, [(1, 0.0), (340, 0.0), (3
 SEAL_R = water_slab('SealRiser', SX - 0.27, SX + 0.27, -1.0, 0.0, M_SEAL, 0.006, 0.28)
 SEAL_R.data.transform(Matrix.Translation((0, 0, 0)))
 SEAL_R.location = (0, 0, -0.05)                                   # mesh z in [-1, 0] -> scale z grows downward from the top
-for f, h in ((282, 0.02), (300, 0.75), (318, -0.05 - (TRUNK_Z + 0.40))):   # stops at the trunk crown (no overlap: overlapping slabs rendered black)
+for f, h in ((265, 0.02), (292, 0.75), (318, -0.05 - (TRUNK_Z + 0.40))):   # stops at the trunk crown (no overlap: overlapping slabs rendered black)
     SEAL_R.scale = (1, 1, h); SEAL_R.keyframe_insert('scale', frame=f)
 SEAL_T = water_slab('SealTrunk', 0.0, 1.0, TRUNK_Z - 0.40, TRUNK_Z + 0.40, M_SEAL, 0.006, 0.42)
 SEAL_T.location = (SX - 0.27, 0, 0)
 for f, w in ((310, 0.001), (330, 1.6), (352, 2.87)):
     SEAL_T.scale = (w, 1, 1); SEAL_T.keyframe_insert('scale', frame=f)
-for o in (SEAL_R, SEAL_T): show_ranges(o, [(282, 372)])
+for o in (SEAL_R, SEAL_T): show_ranges(o, [(265, 372)])
 show_ranges(SEAL_T, [(310, 372)])
 # back-up (B12): upstream trunk fills to the crown, water rises up risers -24 and -12 toward the street
 BACK_T = water_slab('BackupTrunk', SX - 30, SX - 0.02, TRUNK_Z - 0.40, TRUNK_Z + 0.40, M_FLOW, 0.006, 0.42)
