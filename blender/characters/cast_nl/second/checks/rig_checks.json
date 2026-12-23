@@ -1,0 +1,269 @@
+{
+ "prefix": "Second",
+ "bones": 66,
+ "deform_bones": 59,
+ "face_keys": [
+  "blink_L",
+  "blink_R",
+  "eyes_wide",
+  "brows_up",
+  "brows_down",
+  "brows_angry",
+  "brows_sad",
+  "smile",
+  "smile_L",
+  "smile_R",
+  "frown",
+  "vis_A",
+  "vis_E",
+  "vis_O",
+  "vis_M",
+  "happy",
+  "sad",
+  "angry",
+  "surprised",
+  "stubborn",
+  "annoyed",
+  "regret",
+  "shoulder_corr_L",
+  "shoulder_corr_R"
+ ],
+ "ik": {
+  "Left": [
+   "IK"
+  ],
+  "Right": [
+   "IK"
+  ]
+ },
+ "grip_sockets": [
+  "GripL",
+  "GripR"
+ ],
+ "finger_presets": [
+  "relaxed",
+  "fist",
+  "pinch",
+  "cup",
+  "flat",
+  "thumbpress",
+  "point",
+  "wrap_grip"
+ ],
+ "unweighted_verts": {
+  "Second_Body": 0,
+  "Second_Eye_L": 0,
+  "Second_Eye_R": 0,
+  "Second_Footwear": 0,
+  "Second_Hair": 0,
+  "Second_MouthBag": 0,
+  "Second_Shirt": 0,
+  "Second_Trousers": 0
+ },
+ "poses": {
+  "T-pose": {
+   "Body": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_L": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_R": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Footwear": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Hair": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "MouthBag": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Shirt": {
+    "stretched_edges": 307,
+    "flung_verts": 0
+   },
+   "Trousers": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   }
+  },
+  "arms up": {
+   "Body": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_L": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_R": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Footwear": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Hair": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "MouthBag": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Shirt": {
+    "stretched_edges": 833,
+    "flung_verts": 0
+   },
+   "Trousers": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   }
+  },
+  "squat": {
+   "Body": {
+    "stretched_edges": 2,
+    "flung_verts": 0
+   },
+   "Eye_L": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_R": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Footwear": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Hair": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "MouthBag": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Shirt": {
+    "stretched_edges": 911,
+    "flung_verts": 0
+   },
+   "Trousers": {
+    "stretched_edges": 781,
+    "flung_verts": 0
+   }
+  },
+  "torso+head turn": {
+   "Body": {
+    "stretched_edges": 4,
+    "flung_verts": 0
+   },
+   "Eye_L": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_R": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Footwear": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Hair": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "MouthBag": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Shirt": {
+    "stretched_edges": 111,
+    "flung_verts": 0
+   },
+   "Trousers": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   }
+  },
+  "elbows+fists+wrist roll": {
+   "Body": {
+    "stretched_edges": 13,
+    "flung_verts": 0
+   },
+   "Eye_L": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_R": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Footwear": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Hair": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "MouthBag": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Shirt": {
+    "stretched_edges": 183,
+    "flung_verts": 0
+   },
+   "Trousers": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   }
+  },
+  "walk": {
+   "Body": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_L": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Eye_R": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Footwear": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Hair": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "MouthBag": {
+    "stretched_edges": 0,
+    "flung_verts": 0
+   },
+   "Shirt": {
+    "stretched_edges": 53,
+    "flung_verts": 0
+   },
+   "Trousers": {
+    "stretched_edges": 258,
+    "flung_verts": 0
+   }
+  }
+ }
+}

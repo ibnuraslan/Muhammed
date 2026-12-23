@@ -82,16 +82,22 @@
  },
  "recolour": [
   {
-   "name": "hoodie maroon #7A1F24",
+   "name": "hoodie maroon (albedo #5E171B, reads ~#7A1F24 lit)",
    "object": "Shirt",
    "target_lin": [
-    0.195,
-    0.0137,
-    0.0176
+    0.111,
+    0.0086,
+    0.0116
    ],
    "src_value": "auto",
    "s_lo": 0.3,
    "s_hi": 0.45
   }
- ]
+ ],
+ "crotch_w": 0.06,
+ "crotch_z": [
+  -0.26,
+  -0.1
+ ],
+ "hide_teeth": true
 }

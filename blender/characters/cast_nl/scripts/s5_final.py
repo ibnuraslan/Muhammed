@@ -116,6 +116,13 @@ for s_ in ('L', 'R'):
             sub[z_, tgt] = 1.0
         W[rows] = sub
         log('regate', kind + s_, 'rows', len(rows), 'with foreign weight', int((bad > 1e-3).sum()), 'emptied', int(z_.sum()))
+# face above the neck: Head (and the jaw field later) only, never the spine/shoulders/neck
+hzs = Hd(nm('Neck'))[2] + cfg.get('chin_split_above_neck', 0.05)
+fz = ss(hzs - 0.025, hzs + 0.03, co[:, 2])
+rows = np.nonzero(sel('head') & (fz > 0))[0]
+oth = [j for j in range(len(names)) if j != gi[nm('Head')]]
+mv = W[np.ix_(rows, oth)].sum(1) * fz[rows]; W[np.ix_(rows, oth)] *= (1 - fz[rows])[:, None]; W[rows, gi[nm('Head')]] += mv
+log('regate face above neck: rows', len(rows), 'with non-head weight', int((mv > 1e-3).sum()))
 # torso garment: never forearm / hand / finger weights
 rows = np.nonzero(sel('shirt'))[0]
 badc = [gi[x] for x in names if any(t in x for t in ('ForeArm', 'Hand'))]

@@ -118,6 +118,12 @@ for s, side in (('L', 'Left'), ('R', 'Right')):
         bmesh.ops.recalc_face_normals(bm, faces=list(set(nf) | {f for e in comp for f in e.link_faces}))
         nf_tot += len(nf)
     log(s, 'hand un-fused from body/legs: edges', len(hc), 'fill faces', nf_tot)
+# chin / jaw fused to a collar or hood: split head skin from garments above the neck joint (+5 cm)
+nkz = arm.data.bones['mixamorig:Neck'].head_local.z + cfg.get('chin_split_above_neck', 0.05)
+HEADP_ = set(SEM['head']); GAR_ = set(SEM['shirt'])
+cc = [e for e in bm.edges if len(e.link_faces) == 2 and min(v.co.z for v in e.verts) > nkz and (
+      (e.link_faces[0][pl] in HEADP_ and e.link_faces[1][pl] in GAR_) or (e.link_faces[1][pl] in HEADP_ and e.link_faces[0][pl] in GAR_))]
+if cc: bmesh.ops.split_edges(bm, edges=cc); log('head split from collar/hood above z %.3f: edges' % nkz, len(cc))
 # tiny disconnected islands left by the splits take the label of the nearest face of a big component
 bm.faces.ensure_lookup_table()
 comp = -np.ones(len(bm.faces), int); sizes = []
