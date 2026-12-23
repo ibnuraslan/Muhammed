@@ -136,3 +136,11 @@
 - Re-render of the S3-S7 corner shots and S12 in progress: 823 / 1350 frames on disk, ETA ≈ 22:15 UTC. Watched as they land
   (S3 mime witness, S4a second bribe, S5d cap rain look-up, S6 mayor idea, S6c invisible box): clean.
 - YOUNG: still `wip/` only (20:56). Measured preview speed holds at ~13 s/frame (2x2 workers).
+
+## 22:05 UTC (T+9:40)
+- **All 1121 non-YOUNG preview frames are final** (S3-S7 + S12 re-rendered after the prop fixes; the mayor's idea close-up
+  eased so his cap is never cut). One render pass lost two workers to the container memory limit (4 Blender workers with
+  5 rigs each); stale lock files from killed workers had silently skipped 12 frames — found and rendered. Max 2-3 workers now.
+- For a full-length director review cut, the 229 driver frames are being rendered with the PLACEHOLDER driver (MAIN-rig copy
+  in a cream shirt) into a separate folder; they are never for delivery and get replaced when YOUNG is READY.
+- YOUNG: still `wip/` only at 22:06.

@@ -93,8 +93,8 @@ cnt.rotation_euler = (V((0, 0, 0)) - _z).to_track_quat('-Z', 'Y').to_euler(); cn
 # ---------------- S6 mayor arc, idea macro, whip down to MAIN's invisible box
 ckf(6, 919, OLDER, 1.30, 45, az=-20, el=-0.08, fs=4)
 ckf(6, 966, OLDER, 1.15, 48, az=-10, el=-0.06, fs=4)
-ckf(6, 969, OLDER, 0.75, 52, az=-18, el=0.0, fs=2.8, tdz=0.02)
-ckf(6, 1019, OLDER, 0.68, 55, az=-12, el=0.0, fs=2.8, tdz=0.04)
+ckf(6, 969, OLDER, 0.92, 50, az=-18, el=0.03, fs=2.8, tdz=0.0)
+ckf(6, 1019, OLDER, 0.86, 52, az=-12, el=0.04, fs=2.8, tdz=0.0)
 mb = HP(MAIN, 1050)
 ck(6, 1021, mb + V((0.6, -2.6, 0.2)), mb + V((0, 0, -0.35)), 35, 4)
 ck(6, 1060, mb + V((-0.4, -2.4, 0.1)), mb + V((0, 0, -0.35)), 35, 4)
