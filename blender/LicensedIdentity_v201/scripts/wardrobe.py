@@ -89,7 +89,7 @@ def _suit_jacket(m):
     c1 = N.new('ShaderNodeMix'); c1.data_type = 'RGBA'; L.new(lapel, c1.inputs['Factor'])
     L.new(fold.outputs[2], c1.inputs[6]); c1.inputs[7].default_value = (*srgb('#1E2024'), 1)
     c2 = N.new('ShaderNodeMix'); c2.data_type = 'RGBA'; L.new(inV, c2.inputs['Factor'])
-    L.new(c1.outputs[2], c2.inputs[6]); c2.inputs[7].default_value = (*srgb('#ECEEF0'), 1)
+    L.new(c1.outputs[2], c2.inputs[6]); c2.inputs[7].default_value = (*srgb('#C7D2DB'), 1)
     c3 = N.new('ShaderNodeMix'); c3.data_type = 'RGBA'; L.new(tie, c3.inputs['Factor'])
     L.new(c2.outputs[2], c3.inputs[6]); c3.inputs[7].default_value = (*srgb('#101114'), 1)
     L.new(c3.outputs[2], P.inputs['Base Color'])

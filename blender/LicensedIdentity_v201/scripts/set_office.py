@@ -191,8 +191,7 @@ def build(O, ui, font_path, brand_dir=None):
     # ---------------- elevator in the back wall at x = EX (doors face +Y); thumb pad at x = PADX
     EY = Y0
     try:
-        ev = A.glb('elevator', size=2.6, axis='z')
-        cab = A.place(ev, C, L(EX, Y0 - 1.05, 0), (0, 0, 0), name='ElevatorCab')
+        cab = None
     except Exception as e: print('elevator', e); cab = None
     box('ElevatorPortal_L', L(EX - 0.78, Y0 + 0.02, 1.25), (0.3, 0.08, 2.5), steel, C, 0.004)
     box('ElevatorPortal_R', L(EX + 0.78, Y0 + 0.02, 1.25), (0.3, 0.08, 2.5), steel, C, 0.004)

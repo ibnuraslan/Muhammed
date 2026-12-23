@@ -35,7 +35,7 @@ APT['lscreen'].hide_render = True
 LAP.location = LOC(AO, 0, 0.62, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))
 # pad + EMP monitor atlases on the office set
 PADS = PR._screen_plane('Pad_Screen', 0.12, 0.2, 0.0, U('atlas_pad.png'), C_PROP, 2.5, 3)
-PADS.location = LOC(OO, OFF['PADX'], OFF['Y0'] + 0.054, 1.25); PADS.rotation_euler = (math.radians(90), 0, 0)
+PADS.location = LOC(OO, OFF['PADX'], OFF['Y0'] + 0.054, 1.25); PADS.rotation_euler = (math.radians(90), 0, math.radians(180))
 # ---------------- helper: face / hand points
 P_ = 'mixamorig:'
 sc.frame_set(1); vl.update()
@@ -93,11 +93,11 @@ def cam_near(deg):
     return best[1]
 FLASH_EV = []
 for k, f in enumerate(FLASHES):
-    FLASH_EV.append((f, cam_near([35, -40, 80, -85, 20, -20, 120, -125, 60, -60][k % 10] + (k // 10) * 7)))
+    FLASH_EV.append((f, cam_near([35, -40, 70, -65, 15, -15, 50, -55, 25, -30][k % 10] + (k // 10) * 7)))
 def key_flash(i, f, peak=1.0):
     piv, fr, lt = CAMS[i]
     for ff, v in ((f - 1, 0.0), (f, peak), (f + 2, peak * 0.8), (f + 6, 0.0)):
-        fr['flash'] = v; fr.keyframe_insert('["flash"]', frame=ff); lt.data.energy = 45.0 * v; lt.data.keyframe_insert('energy', frame=ff)
+        fr['flash'] = v; fr.keyframe_insert('["flash"]', frame=ff); lt.data.energy = 260.0 * v; lt.data.keyframe_insert('energy', frame=ff)
 for f, i in FLASH_EV: key_flash(i, f)
 # acting: nervous base, squints on bright flashes, surprised f110, happy f236, smile_L f280; head turns toward flashes
 fseq(LEAD, 1, 316, 'nervous', 18)
@@ -134,7 +134,7 @@ HOLOS = []
 hb = EYES(LEAD, 1) + V((-0.03, 0, -0.04))
 for k in range(12):
     f0 = FLASHES[3 + k * 2] if 3 + k * 2 < len(FLASHES) else 250 + k
-    a = math.radians(k * 137.5 + 20); r0, r1 = 0.42, 0.75 + 0.1 * (k % 3); z = hb.z + (-0.25 + 0.5 * ((k * 0.37) % 1.0))
+    a = math.radians(115 + (k * 61.0) % 130); r0, r1 = 0.40, 0.62 + 0.08 * (k % 3); z = hb.z + (-0.25 + 0.5 * ((k * 0.37) % 1.0))
     o = A.place(HOLO_SRC, C_DEV, hb, (0, 0, 0), name=f'Holo{k}'); o['holo'] = 0.0; o.visible_shadow = False
     yaw_ = math.degrees(a) + 180 + rnd.uniform(-40, 40)
     for f, r, s, h in ((f0 - 1, r0, 0.01, 0.0), (f0, r0, 0.7, 1.0), (f0 + 6, r0 + 0.08, 1.05, 1.0), (f0 + 10, r0 + 0.12, 1.0, 1.0), (316, r1, 1.0, 0.85)):
@@ -148,8 +148,8 @@ E_ = eyes_of(LEAD)
 ck(1, rel(E_, (0.40, 0.13, -0.03)), rel(E_, (0, 0.0, -0.02)), 85, 2.8)
 ck(38, rel(E_, (0.31, 0.10, -0.02)), rel(E_, (0, 0.01, -0.02)), 85, 2.8)
 iL = FLASH_EV[3][1]; CL = CAMS[iL][0]
-ck(41, obj_at(CL, (0.42, -0.10, 0.06)), obj_at(CL, (0, 0, 0.04)), 60, 4)        # macro on a rig camera firing
-ck(78, obj_at(CL, (0.40, 0.12, 0.08)), obj_at(CL, (0, 0, 0.05)), 60, 4)
+ck(41, obj_at(CL, (-0.28, 0.10, 0.10)), rel(E_, (0, 0, -0.03)), 50, 4)        # over a rig camera + flash (soft fg) onto his face
+ck(78, obj_at(CL, (-0.26, -0.08, 0.12)), rel(E_, (0, 0, -0.03)), 52, 4)
 ck(81, rel(E_, (0.95, -0.42, -0.28)), rel(E_, (0, 0, -0.08)), 50, 2.8)
 ck(124, rel(E_, (0.92, 0.30, -0.22)), rel(E_, (0, 0, -0.08)), 52, 2.8)
 ck(126, lambda f: LOC(BO, 0.80, -0.78, 0.48), lambda f: LOC(BO, 0.0, -0.02, 0.66), 32, 4)    # fists on the stool edge + knees
@@ -512,7 +512,7 @@ emp_rest(2503); emp_rest(2740)
 head_drift(EMP, 2503, 3529, (0, 6, 0, 0), (2, 4, 2), 26, 41, lean=6); fseq(EMP, 2503, 3529, 'calm', 24)
 # S11: shoves the door (f2516), strides to the desk, palms slap the desk f2637
 LEAD.stance(2503, OO.x - 7.35, OO.y - 0.1, 0.0, 0); LEAD.legs(2503, 'stand')
-LEAD.handL('R', 2508, (0.35, -0.2, 1.2), (0.3, 0, 1), (1, 0, 0), 1.0, 'out'); LEAD.grip(2508, 'R', 'flat')
+arms_down(LEAD, 2503); LEAD.handL('R', 2508, (0.35, -0.2, 1.2), (0.3, 0, 1), (1, 0, 0), 1.0, 'out'); LEAD.grip(2508, 'R', 'flat')
 LEAD.handL('R', 2516, (0.45, -0.15, 1.25), (0.2, 0, 1), (1, 0, 0), 1.0, 'out'); LEAD.grip(2516, 'R', 'flat')
 LEAD.stance(2546, OO.x - 3.6, OO.y - 0.35, 0.0, -5)
 LEAD.walk(2546, 2628, (OO.x - 3.6, OO.y - 0.35), (OO.x - 0.05, OO.y - 0.80)); LEAD.walk_cycle(2546, 2628, 'stride', 2.3)
@@ -610,6 +610,7 @@ def _d_scan():
     sc.frame_set(3661); vl.update()
     MhS = GD1.rig.matrix_world @ GD1.rig.pose.bones[P_ + 'RightHand'].matrix
     SCAN.matrix_world = MhS @ Matrix.Translation(V((0.0, 0.07, -0.025))) @ Euler((math.radians(-90), 0, 0)).to_matrix().to_4x4()
+    SCAN.keyframe_insert('location', frame=3660); SCAN.keyframe_insert('rotation_euler', frame=3660)
     follow(SCAN, GD1.rig, 'RightHand', 3661, 5300, step=2)
     show_ranges(SCAN, [(3661, 5300)]); [show_ranges(c, [(3661, 5300)]) for c in SCAN.children]
 DEFER_LATE = [_d_scan]
@@ -716,8 +717,8 @@ DBL.stance(4840, EXw + 0.05, OO.y - 2.25, 0.0, 0)
 DBL.stance(4991, OO.x + PADX - 0.02, OO.y - 2.42, 0.0, -90); DBL.legs(4991, 'stand')
 arms_down(DBL, 4661); arms_down(DBL, 4795)
 for f in (4806, 4820, 4834, 4846):      # buttoning the jacket (both hands pinch at the waist button)
-    DBL.handL('R', f, (0.17, -0.03, 1.05), (0.2, 0.9, 0.2), (-1, 0, 0), 1.0, 'low'); DBL.grip(f, 'R', 'pinch')
-    DBL.handL('L', f, (0.17, 0.05, 1.07), (0.2, -0.9, 0.2), (-1, 0, 0), 1.0, 'low'); DBL.grip(f, 'L', 'pinch')
+    DBL.handL('R', f, (0.19, -0.075, 1.04), (0.3, 0.8, 0.2), (-1, 0, 0), 1.0, 'low'); DBL.grip(f, 'R', 'pinch')
+    DBL.handL('L', f, (0.19, 0.085, 1.07), (0.3, -0.8, 0.2), (-1, 0, 0), 1.0, 'low'); DBL.grip(f, 'L', 'pinch')
 arms_down(DBL, 4860)
 DBL.body(4661, 2, -6, 0, 0); DBL.body(4800, 6, 14, 0, 0); DBL.body(4850, 0, -2, 0, 0); DBL.body(4880, 0, -6, 12, 0); DBL.body(4910, 0, -4, 18, 0)
 fseq(DBL, 4661, 5955, 'cold', 18, seed=3)
@@ -754,8 +755,8 @@ LEAD.stance(5320, D0.x, D0.y, 0.0, 330 - 360)
 LEAD.walk(5345, 5600, (D0.x, D0.y), (D1.x, D1.y)); LEAD.walk_cycle(5345, 5600, 'back', 1.8)
 LEAD.stance(5345, D0.x, D0.y, 0.0, -10); LEAD.stance(5601, D1.x, D1.y, 0.0, -10); LEAD.legs(5601, 'stand')
 for f in range(5345, 5634, 12):
-    LEAD.handL('R', f, (0.50 + 0.04 * math.sin(f * 0.2), -0.20, 1.40 + 0.03 * math.sin(f * 0.13)), (1, 0.05, 0.1), (0, 0.3, -1), 1.0, 'out'); LEAD.grip(f, 'R', 'flat')
-    LEAD.handL('L', f, (0.02, 0.26, 0.95), (0.2, 0.1, -1), (0, -1, 0), 1.0, 'back'); LEAD.grip(f, 'L', 'relaxed')
+    LEAD.handL('R', f, (0.48 + 0.04 * math.sin(f * 0.2), -0.16, 1.36 + 0.03 * math.sin(f * 0.13)), (1, 0.05, 0.1), (0, 0.3, -1), 1.0, 'low'); LEAD.grip(f, 'R', 'flat')
+    LEAD.handL('L', f, (0.10, 0.22, 0.90), (0.25, 0.05, -1), (0, -1, 0), 1.0, 'low'); LEAD.grip(f, 'L', 'relaxed')
 LEAD.body(5345, -8, -6, 0, 0); LEAD.body(5400, -10, -8, 6, 3); LEAD.body(5488, -12, -14, 0, 0); LEAD.body(5540, -10, -8, -6, -3); LEAD.body(5600, -8, -6, 0, 0)
 fseq(LEAD, 5341, 5634, 'sad', 14); LEAD.fb(5376, 'angry_peak', 5); LEAD.fb(5488, 'scream', 5); LEAD.fb(5520, 'despair', 6); LEAD.fb(5544, 'scream', 5); LEAD.fb(5590, 'despair', 6)
 for g, sideoff, side in ((GD1, -1, 'L'), (GD2, 1, 'L')):
@@ -806,6 +807,25 @@ for k, rr_ in RANGES.items():
 for a in ACT.values(): a.finalize()
 for fn in DEFER: fn()
 for fn in DEFER_LATE: fn()
+capm = mat_basic('GuardCap', '#141B2E', rough=0.6); lensm = mat_basic('GuardShades', '#050505', rough=0.08, metal=0.3)
+for g in (GD1, GD2):
+    f0 = 3653; sc.frame_set(f0); vl.update()
+    Mh = g.rig.matrix_world @ g.rig.pose.bones[P_ + 'Head'].matrix; e = Mh @ EYE_REL; fwd = g.WD(f0, (1, 0, 0)); yaw = math.atan2(fwd.y, fwd.x)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.105, depth=0.09); cap = bpy.context.active_object; cap.name = g.name + '_Cap'; link_to(cap, C_CH)
+    cap.data.materials.append(capm); bevel_all(cap, 0.02, 3)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.12, depth=0.008); br = bpy.context.active_object; br.name = g.name + '_Brim'; link_to(br, C_CH)
+    br.data.materials.append(capm); br.parent = cap; br.location = (0.06, 0, -0.042); br.scale = (0.85, 0.75, 1)
+    cap.location = e + fwd * -0.015 + V((0, 0, 0.115)); cap.rotation_euler = (0, 0, yaw)
+    gl_ = A.place(A.ph('round_spectacles', size=0.14), C_CH, e + fwd * 0.075 + V((0, 0, -0.01)), (0, 0, math.degrees(yaw) + 90), name=g.name + '_Shades')
+    for o_ in (cap, gl_):
+        child_of(o_, g.rig, 'Head', f0)
+        show_ranges(o_, [(3530, 5634)])
+    for s_ in gl_.material_slots: s_.material = lensm
+fw = bpy.data.materials.get('Sup_Footwear')
+if fw:
+    Pf = fw.node_tree.nodes['Principled BSDF']; src = Pf.inputs['Base Color'].links[0].from_socket
+    mx_ = fw.node_tree.nodes.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; mx_.blend_type = 'MULTIPLY'; mx_.inputs['Factor'].default_value = 1.0
+    fw.node_tree.links.new(src, mx_.inputs[6]); mx_.inputs[7].default_value = (0.08, 0.08, 0.09, 1); fw.node_tree.links.new(mx_.outputs[2], Pf.inputs['Base Color'])
 print('PERF_DONE')
 # =====================================================================================================================
 # extra set dressing tied to the story: logo flight case in the booth, elevator floor indicator, EMP monitor swap
@@ -816,7 +836,7 @@ if CASE0:
     CASE0.rotation_euler = (0, 0, math.atan2(_dd.y, _dd.x) + math.radians(90))
     if LOGO: LOGO.parent = CASE0; LOGO.location = (0, -0.2775, 0.02); LOGO.rotation_euler = (math.radians(90), 0, 0)
 ELI = PR._screen_plane('ElevatorFloor', 0.36, 0.12, 0.0, U('elev_atlas.png'), C_PROP, 3.0, 13)
-ELI.location = OL(EXo, Y0o + 0.075, 2.62); ELI.rotation_euler = (math.radians(90), 0, 0)
+ELI.location = OL(EXo, Y0o + 0.075, 2.62); ELI.rotation_euler = (math.radians(90), 0, math.radians(180))
 PR.set_atlas(ELI, 1, 12, 13)
 for k, f in enumerate(range(4640, 4704, 6)): PR.set_atlas(ELI, f, k, 13)
 PR.set_atlas(ELI, 4704, 12, 13)
@@ -893,21 +913,21 @@ ck(2841, rel(eyes_of(LEAD), (0.28, 0.62, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.0
 ck(2890, rel(eyes_of(LEAD), (0.18, 0.55, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 58, 2.8)
 ck(2891, TD((0.0, -0.18, 0.36)), TD((0, 0.0, 0)), 40, 8)
 ck(2960, TD((0.0, -0.13, 0.30)), TD((0, 0.01, 0)), 42, 8)
-ck(2961, TD((0.15, -0.20, 0.20)), TD((-0.03, 0.06, 0)), 45, 8)
-ck(3030, TD((0.12, -0.16, 0.18)), TD((-0.03, 0.05, 0)), 48, 8)
-ck(3031, TD((-0.14, -0.30, 0.12)), TD((-0.02, 0.02, 0)), 45, 8)
-ck(3080, TD((-0.10, -0.26, 0.11)), TD((-0.02, 0.02, 0)), 48, 8)
-ck(3081, TD((0.05, -0.12, 0.13)), TD((-0.03, -0.02, 0)), 55, 11)
-ck(3150, TD((0.03, -0.10, 0.11)), TD((-0.03, -0.02, 0)), 58, 11)
+ck(2961, TD((0.18, -0.26, 0.26)), TD((-0.03, 0.04, 0)), 45, 16)
+ck(3030, TD((0.15, -0.22, 0.24)), TD((-0.03, 0.04, 0)), 48, 16)
+ck(3031, TD((-0.12, -0.34, 0.20)), TD((-0.02, 0.01, 0)), 45, 16)
+ck(3080, TD((-0.09, -0.30, 0.19)), TD((-0.02, 0.01, 0)), 48, 16)
+ck(3081, TD((0.06, -0.18, 0.20)), TD((-0.02, -0.02, 0)), 50, 16)
+ck(3150, TD((0.05, -0.15, 0.18)), TD((-0.02, -0.02, 0)), 52, 16)
 ck(3151, rel(eyes_of(LEAD), (-0.30, 0.55, -0.08)), rel(eyes_of(LEAD), (0, 0, -0.03)), 60, 2.8)
 ck(3180, rel(eyes_of(LEAD), (-0.22, 0.48, -0.07)), rel(eyes_of(LEAD), (0, 0, -0.03)), 62, 2.8)
-ck(3181, TD((0.0, -0.17, 0.16)), TD((-0.01, -0.06, 0)), 50, 8)
-ck(3240, TD((0.0, -0.13, 0.13)), TD((-0.01, -0.06, 0)), 52, 8)
+ck(3181, TD((0.0, -0.22, 0.24)), TD((-0.01, -0.05, 0)), 48, 16)
+ck(3240, TD((0.0, -0.18, 0.21)), TD((-0.01, -0.05, 0)), 50, 16)
 # ---- S13
 ck(3241, lambda f: OL(0.50, -0.45, 1.02), TD((0, 0, 0)), 32, 4)
 ck(3285, lambda f: OL(0.45, -0.55, 1.10), TD((0, 0, 0)), 32, 4)
-ck(3286, lambda f: OL(0.55, 0.55, 0.85), lambda f: OL(0.0, -0.45, 1.40), 24, 4)
-ck(3330, lambda f: OL(0.45, 0.50, 0.95), lambda f: OL(0.0, -0.45, 1.45), 24, 4)
+ck(3286, lambda f: OL(-0.60, 0.30, 0.90), lambda f: OL(0.0, -0.45, 1.40), 24, 4)
+ck(3330, lambda f: OL(-0.50, 0.25, 0.98), lambda f: OL(0.0, -0.45, 1.45), 24, 4)
 ck(3331, rel(eyes_of(LEAD), (0.30, 0.62, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.03)), 52, 2.8)
 ck(3375, rel(eyes_of(LEAD), (0.20, 0.55, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 55, 2.8)
 ck(3376, lambda f: OL(0.95, 0.15, DZ - 0.22), lambda f: OL(0.35, 0.58, DZ - 0.08), 35, 5.6)
@@ -923,8 +943,8 @@ ck(3571, lambda f: OL(-3.4, -0.15, 0.25), lambda f: GD1.W(f, 0, 0, 0.35), 24, 4)
 ck(3615, lambda f: OL(-3.1, -0.20, 0.30), lambda f: GD1.W(f, 0, 0, 0.45), 24, 4)
 ck(3616, rel(eyes_of(LEAD), (-0.70, 0.22, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.03)), 50, 2.8)
 ck(3660, rel(eyes_of(LEAD), (-0.58, 0.15, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 55, 2.8)
-ck(3661, lambda f: OL(-1.0, -1.30, 1.25), hand_of(GD1, 'R', (0, 0, 0.06)), 40, 4)
-ck(3705, lambda f: OL(-0.95, -1.25, 1.30), hand_of(GD1, 'R', (0, 0, 0.08)), 42, 4)
+ck(3661, lambda f: OL(-1.05, -1.25, 1.05), hand_of(GD1, 'R', (0, 0, 0.06)), 50, 2.8)
+ck(3705, lambda f: OL(-1.00, -1.22, 1.08), hand_of(GD1, 'R', (0, 0, 0.08)), 52, 2.8)
 ck(3706, obj_at(SCAN, (0.0, 0.12, -0.28)), rel(eyes_of(LEAD), (0, 0, 0)), 35, 4)
 ck(3750, obj_at(SCAN, (0.0, 0.12, -0.24)), rel(eyes_of(LEAD), (0, 0, 0)), 38, 4)
 ck(3751, rel(eyes_of(LEAD), (-0.22, 0.07, 0.0)), rel(eyes_of(LEAD), (0, 0.03, 0)), 85, 4)
@@ -975,10 +995,10 @@ ck(4996, lambda f: PADP + V((0.48, 0.38, 0.10)), lambda f: PADP + V((0, 0.05, 0)
 ck(5040, lambda f: PADP + V((0.40, 0.33, 0.08)), lambda f: PADP + V((0, 0.05, 0)), 42, 5.6)
 ck(5041, FRONT(LEAD, (0.55, 0.10, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 52, 2.8)
 ck(5085, FRONT(LEAD, (0.48, 0.08, -0.04)), rel(eyes_of(LEAD), (0, 0, -0.03)), 55, 2.8)
-ck(5086, obj_at(EMS, (0, 0, 0.42)), obj_at(EMS), 45, 8)
-ck(5125, obj_at(EMS, (0, 0, 0.32)), obj_at(EMS), 48, 8)
-ck(5126, lambda f: GD1.W(f, 0.45, -0.75, 1.35), hand_of(GD1, 'R', (0, 0, 0.06)), 40, 4)
-ck(5170, lambda f: GD1.W(f, 0.50, -0.70, 1.38), hand_of(GD1, 'R', (0, 0, 0.08)), 42, 4)
+ck(5086, lambda f: OL(0.82, 0.70, 1.22), obj_at(EMS), 45, 8)
+ck(5125, lambda f: OL(0.70, 0.66, 1.18), obj_at(EMS), 50, 8)
+ck(5126, lambda f: GD1.W(f, 0.45, -0.75, 1.10), hand_of(GD1, 'R', (0, 0, 0.06)), 50, 2.8)
+ck(5170, lambda f: GD1.W(f, 0.50, -0.70, 1.12), hand_of(GD1, 'R', (0, 0, 0.08)), 52, 2.8)
 ck(5171, obj_at(SCAN, (0.0, 0.12, -0.28)), rel(eyes_of(DBL), (0, 0, 0)), 35, 4)
 ck(5215, obj_at(SCAN, (0.0, 0.12, -0.24)), rel(eyes_of(DBL), (0, 0, 0)), 38, 4)
 ck(5216, lambda f: LEAD.W(f, -0.50, -0.22, 1.70), rel(eyes_of(DBL), (0, 0, 0.20)), 40, 2.8)
@@ -986,8 +1006,8 @@ ck(5290, lambda f: LEAD.W(f, -0.40, -0.18, 1.70), rel(eyes_of(DBL), (0, 0, 0.18)
 ck(5291, FRONT(LEAD, (0.55, 0.12, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.04)), 50, 2.8)
 ck(5340, FRONT(LEAD, (0.48, 0.10, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.04)), 52, 2.8)
 # ---- S19
-ck(5341, lambda f: LEAD.W(f, -0.75, 0.50, 1.45), lambda f: LEAD.W(f, -0.1, 0.22, 1.35), 40, 4)
-ck(5385, lambda f: LEAD.W(f, -0.70, 0.48, 1.45), lambda f: LEAD.W(f, -0.1, 0.22, 1.35), 40, 4)
+ck(5341, lambda f: LEAD.W(f, -0.35, 0.85, 1.45), lambda f: LEAD.W(f, -0.08, 0.20, 1.32), 40, 4)
+ck(5385, lambda f: LEAD.W(f, -0.30, 0.80, 1.45), lambda f: LEAD.W(f, -0.08, 0.20, 1.32), 40, 4)
 ck(5386, lambda f: OL(1.2, -2.05, 0.55), lambda f: LEAD.W(f, 0, 0, 1.3), 26, 4)
 ck(5430, lambda f: OL(1.1, -2.00, 0.60), lambda f: LEAD.W(f, 0, 0, 1.3), 28, 4)
 ck(5431, lambda f: LEAD.W(f, 1.05, -0.12, 1.45), hand_of(LEAD, 'R'), 30, 4)

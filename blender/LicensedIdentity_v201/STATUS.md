@@ -59,3 +59,22 @@
 - Speed investigation (540×960, 6 spp, office): ~18 s/frame. Persistent data, motion blur, set visibility and corrective smooth were each tested and are not the bottleneck. Sampling itself is ~1.5 M rays/s on this CPU.
 - Memory: an office frame peaks at ~13 GB of the ~14 GB limit, so one render process at a time.
 - **Preview ETA:** ~3057 frames × ~15 s ≈ 12.7 h on one 4-thread process. It starts as soon as the office half of this sheet is reviewed and the next build is in.
+
+## 16:25 UTC (T+4:40)
+- **Preview render started 15:38** on build 4: 540×960, odd frames (30 fps), 6 spp + OIDN, motion blur, one 4-thread process per set range.
+  - Measured: booth **17.5 s/frame**, street ~11.5 s, office ~18 s.
+  - 3057 frames ≈ 13 h → full pass **ETA ≈ 04:40 UTC**. Changed ranges are re-rendered and spliced as fixes land.
+- Test-sheet round 3 (121 framings) fixed:
+  - scanner prop: its placement was overwritten by the frame-1 key, so it sat 100 m under the floor;
+  - pad screen and elevator floor numbers mirrored;
+  - elevator cab model blocked the doorway (removed);
+  - guards now wear caps + dark glasses (never read as the lead's face); black shoes;
+  - drag pose (no flung arm); buttoning hands no longer overlap;
+  - two black framings (camera inside a body/chair) re-aimed;
+  - permission rows at f/16 so FACE/VOICE/FINGERPRINTS/NAME read;
+  - WANTED panel ends with the lid.
+- Watching the preview as it renders. Booth f1–131 checked and fixed in the scripts (next build):
+  - the flashes barely lit his face: now 6× stronger, from cameras in front of him;
+  - the rig-camera macro was a dark abstract blur: now over a rig camera onto his face;
+  - holo copies crossed in front of his face: now only behind and beside him;
+  - a white tooth sliver flickered in the parted lips: removed.

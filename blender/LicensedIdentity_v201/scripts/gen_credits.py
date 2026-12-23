@@ -2,7 +2,7 @@
 import json, sys, re, os
 sfm, sfx, out_md, out_line = sys.argv[1], sys.argv[2], sys.argv[-2], sys.argv[-1]
 USED = ['nikon', 'ringlight', 'softbox', 'camrig', 'flightcase', 'bench_desk', 'officechair', 'officechair2', 'monitor', 'curvedmon', 'monstera', 'plant2',
-        'pothos', 'plant7', 'elevator', 'facade_brno', 'facade_berlin', 'facade_scan', 'storefront', 'storefront_haight', 'billboard', 'volvo', 'oldsmobile',
+        'pothos', 'plant7', 'facade_brno', 'facade_berlin', 'facade_scan', 'storefront', 'storefront_haight', 'billboard', 'volvo', 'oldsmobile',
         'vaz', 'cctv', 'atm', 'arcade']
 C = json.load(open(sfm))
 L = ['# CREDITS: LicensedIdentity_v201', '', '## Character',

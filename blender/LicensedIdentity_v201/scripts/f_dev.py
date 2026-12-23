@@ -61,7 +61,7 @@ panel('PanelMatch', 'panel_match.png', 0.36, 0.094, MPpos, 1912, 1955, face_fn=t
 LSv = lambda d: (lambda f, d=V(d): (sc.frame_set(f), LAPS.matrix_world @ d)[1])
 LSr = lambda f: (sc.frame_set(f), LAPS.matrix_world.to_euler())[1]
 panel('PanelViral', 'panel_viral.png', 0.16, 0.038, LSv((0.0, 0.06, 0.006)), 2105, 2154, 3.5, face_fn=LSr)
-panel('PanelWanted', 'panel_wanted.png', 0.14, 0.042, LSv((0.05, 0.05, 0.006)), 2454, 2502, 3.5, face_fn=LSr)
+panel('PanelWanted', 'panel_wanted.png', 0.14, 0.042, LSv((0.05, 0.05, 0.006)), 2454, 2483, 3.5, face_fn=LSr)
 # waveform (same voice) floating up from the DOUBLE's mouth, f4955-4995
 WF = plane_uv('Waveform', 0.12, 0.12, C_DEV); mw_ = img_mat('Waveform_m', U('icon_voice.png'), emit=6.0); Nw_ = mw_.node_tree.nodes
 mw_.node_tree.links.new(Nw_['IMG'].outputs['Alpha'], Nw_['Principled BSDF'].inputs['Alpha']); WF.data.materials.append(mw_); WF.visible_shadow = False

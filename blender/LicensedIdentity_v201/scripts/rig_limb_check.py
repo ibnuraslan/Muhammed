@@ -9,7 +9,7 @@ from bpy_extras.object_utils import world_to_camera_view
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, STEP = a[0], int(a[1]); PROPS = a[2].split(',') if len(a) > 2 and a[2] else []
 sc = bpy.context.scene; cam = sc.camera
-body = bpy.data.objects['Main_Body']
+body = bpy.data.objects[a[3] if len(a) > 3 else 'Main_Body']
 P = 'mixamorig:'
 def region(name):
     n = name.replace(P, '')
@@ -29,6 +29,7 @@ def bvh_of(idx, verts, faces):
     fs = [f for f in faces if all(vreg[i] in idx for i in f)]
     return BVHTree.FromPolygons(vs, fs) if fs else None
 hits = {}; frames = list(range(sc.frame_start, sc.frame_end + 1, STEP))
+if len(a) > 4: frames = [f for r in a[4].split(',') for f in range(int(r.split('-')[0]), int(r.split('-')[1]) + 1, STEP)]
 for f in frames:
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
     ev = body.evaluated_get(dg); me = ev.to_mesh()
