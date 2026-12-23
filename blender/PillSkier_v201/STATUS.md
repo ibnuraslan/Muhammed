@@ -33,3 +33,21 @@
   motion-blur straddling camera jumps (run ends now CONSTANT), snowman-like blast mist, camera inside a fir, face crops on push-ins.
 - Captions (49 chunks, fixed style) and SFX (153 CC0 Freesound cues, every one on a visible source; wind bed) are built.
 - Next: last test round, then the 540×960 preview render (2 workers). Render speed at 216×384 6 spp: ~6 s/frame/worker; preview rate TBD.
+
+## 15:30 UTC (T+3:00)
+- Preview render (540×960, every 2nd frame = 30 fps, motion blur, OIDN) on film_r3: 279/1410 frames. Measured 30–40 s/frame per worker at 6 spp
+  on the camp close-ups, so the remaining frames run at 4 spp: ~26 s/frame per worker = ~13 s/frame overall → **ETA ≈ 19:20 UTC**.
+- Watched every rendered frame (f1–557) on contact pages. Faults found and fixed in the scripts (queued for one batched re-render of the
+  changed ranges after the main pass):
+  - f81–99 dark rock in front of the wide-shot lens → camp rocks kept out of the camera corridor (set rebuilt; frames ≥ f41 re-rendered).
+  - f161–209 lid outline rendered as a filled lime blob (thin object) → tin-body outline only.
+  - logo fully readable only f71–149 (1.3 s) → the wide arrives by f60 and holds to f152 (≥1.5 s); camera aimed higher (dark strip f81–99).
+  - b4 f211–278 eye CU cropped the forehead/cap → full-face CU.
+  - b5 f279–367 boot stamp: one boot, big black shadow area, camera grazing his trousers on the rise → re-staged from behind-right, clear arc.
+  - b8 f467–567 giant hand filling the frame + fingertips through the tin wall → reach raised/back (fingertips on the tablets inside the rim),
+    medium framing.
+  Re-render queue: f41–119, 211–279, 279–367, 368–567.
+- Limb check (cast-rig, every 6th frame, on film_r1): 0 hits in 470 frames. Final run on the packed file pending.
+- SECOND: branch claude/cast-nl-rigs is now pushed, but READY.md lists only WOMAN and second/ has no rig .blend yet → masked squad/rescuer
+  clones stay until SECOND is READY (polling; I'll swap him in when it lands). A direct message to the director session was refused by the
+  platform, so this log carries the status.
