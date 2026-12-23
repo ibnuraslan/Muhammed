@@ -42,7 +42,7 @@ CAM = bpy.data.objects.new('FilmCam', bpy.data.cameras.new('FilmCam')); sc.colle
 OL_T = [props.outline(tin, LIME, 0.0025, C_DEV)]
 ramp_vis(OL_T, 159, 211)
 OL_T2 = [props.outline(tin2, LIME, 0.0025, C_DEV)]
-ramp_vis(OL_T2, 2337, 2401)
+ramp_vis(OL_T2, 2380, 2430)
 # D8 ring on the single pinched pill (b8 "a single pill")
 rp = ring('PillRing', 0.012, 0.0009, LIME); rp.parent = pinch_t; rp.location = (0, 0, 0); rp.rotation_euler = (0, 0, 0)
 pop_scale(rp, 527, 567)
