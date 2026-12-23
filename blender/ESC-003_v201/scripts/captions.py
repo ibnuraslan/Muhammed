@@ -7,10 +7,10 @@ import json, sys, os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
-words = json.load(open(WJ))
+words = [[a + 0.3, b + 0.3, w] for a, b, w in json.load(open(WJ))]     # VO strip starts at f19 (0.30 s)
 mw = []
 for w in words:                                   # merge transcript splits like "$200" ",000"
-    if mw and w[2].startswith(','): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
+    if mw and (w[2].startswith(',') or (w[2][:1] == '.' and w[2][1:2].isdigit())): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
     else: mw.append(list(w))
 words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
@@ -58,7 +58,7 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
-END = 5916 / 60.0
+END = 4843 / 60.0
 CREDIT = ["3D models CC BY 4.0 (Sketchfab): NanoRay, Harry van Alst, novusod, Funky, own.guest,", "Alt, Spellkaze, Albn, RedC130. Textures/HDRI: Poly Haven (CC0). SFX: Freesound (CC0)"]
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)

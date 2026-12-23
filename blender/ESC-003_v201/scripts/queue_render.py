@@ -8,7 +8,7 @@ r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.denoising_prefilter = 'FAST'
 c = sc.cycles; c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 2; c.transparent_max_bounces = 6; c.caustics_reflective = False; c.caustics_refractive = False
-r.use_persistent_data = True; r.use_motion_blur = True; r.compositor_device = 'CPU'
+r.use_persistent_data = True; r.use_motion_blur = False; r.compositor_device = 'CPU'   # preview: no motion blur (package keeps it)
 for n in sc.compositing_node_group.nodes:
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 4
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (2, 2)

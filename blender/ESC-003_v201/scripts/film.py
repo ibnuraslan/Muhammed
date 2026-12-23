@@ -86,7 +86,7 @@ def body(f, lean=0.0, pitch=0.0, yaw=0.0, tilt=0.0, twist=0.0):
                'Neck': (pitch * 0.4, yaw * 0.4, tilt * 0.4), 'Head': (pitch * 0.6, yaw * 0.6, tilt * 0.6)}
 def legs(f, kind, phase=0.0, lift=None):
     if kind == 'stand': d = 0.0; ul = (2, 2); lg = (-3, -3); ft = (1, 1)
-    elif kind == 'sit': d = 0.44; ul = (84, 84); lg = (-80, -80); ft = (-4, -4)
+    elif kind == 'sit': d = 0.44; ul = (78, 78); lg = (-28, -28); ft = (-38, -38)    # boat: thighs on the tube, shins forward, feet flat on the floor (0.28 m)
     elif kind == 'crouch': d = 0.40; ul = (78, 78); lg = (-118, -118); ft = (40, 40)
     elif kind == 'kneel': d = 0.43; ul = (8, 8); lg = (-92, -92); ft = (-30, -30)
     elif kind == 'walk':
@@ -95,6 +95,7 @@ def legs(f, kind, phase=0.0, lift=None):
     ul = list(ul); lg = list(lg); ft = list(ft)
     if lift == 'L': ul[0] += 38; lg[0] -= 55; ft[0] += 10; d += 0.01
     if lift == 'R': ul[1] += 38; lg[1] -= 55; ft[1] += 10; d += 0.01
+    if lift == 'stompR': ul[1] += 26; lg[1] -= 4; ft[1] += 6; d += 0.04
     LEGS[f] = {'LeftUpLeg': (ul[0], 0, 0), 'RightUpLeg': (ul[1], 0, 0), 'LeftLeg': (lg[0], 0, 0), 'RightLeg': (lg[1], 0, 0),
                'LeftFoot': (ft[0], 0, 0), 'RightFoot': (ft[1], 0, 0), '_d': d}
 def walk_cycle(f0, f1, steps_per_s=1.9):
@@ -107,7 +108,7 @@ def arm_target(f, kind, sd):
     if kind == 'hips':    return W(f, 0.02, sg * 0.21, 0.98 - d), WD(f, (0.35, 0, -1)), WD(f, (0, -sg, 0)), 'out'
     if kind == 'balance': return W(f, 0.12, sg * 0.62, 1.08 - d), WD(f, (0.2, sg, -0.3)), V((0, 0, -1)), 'out'
     if kind == 'shrug':   return W(f, 0.32, sg * 0.32, 1.02 - d), WD(f, (0.7, sg * 0.5, 0.1)), V((0, 0, 1)), 'out'
-    if kind == 'lap':     return W(f, 0.30, sg * 0.13, 0.60), WD(f, (1, 0, -0.25)), V((0, 0, -1)), 'low'
+    if kind == 'lap':     return W(f, 0.30, sg * 0.13, 0.535), WD(f, (1, 0, -0.25)), V((0, 0, -1)), 'low'
     if kind == 'gunwale': return W(f, 0.05, sg * 0.50, 0.50), WD(f, (0.4, sg * 0.6, -0.3)), V((0, 0, -1)), 'out'
 def arms(f, kind='hang', side='both', kind2=None, t=0.0):
     for sd in (('R', 'L') if side == 'both' else ({'Left': 'L', 'Right': 'R'}.get(side, side),)):
@@ -150,7 +151,7 @@ STOOP_TOP = 1.75 + 0.15
 stance(1, E.x - 0.9, E.y - 5.45, DECK, -86)                        # S0/S1 the ESB deck, faces the camera (south)
 stance(232, 3.0, -8.95, 0.15, 95)                                 # S1 end: by his stoop, faces the street (+Y), hidden swap in the dive
 stance(425, 3.0, -8.95, 0.15, 95, 'LINEAR'); stance(458, 3.45, -7.75, 0.15, 92)     # S2 two steps to the curb by the drain
-stance(845, 3.45, -7.75, 0.15, 92, 'LINEAR'); stance(868, 3.5, -6.0, 0.02, -90)    # S3 steps down into the gutter, kneels facing the curb
+stance(845, 3.45, -7.75, 0.15, 92, 'LINEAR'); stance(868, 3.62, -5.95, 0.02, -90)    # S3 steps down into the gutter, kneels facing the curb
 stance(1300, WIN_X + 0.95, WT.y + 0.4, 500.05, 180)               # S4/S5 the wall walkway (hidden at 1.2 km)
 stance(1730, 1.25, -11.55, STOOP_TOP, 90)                         # S6 top of his stoop (hidden in the whip-dive)
 BOAT_HOME = V((1.2, -5.15, 0.0))
@@ -184,7 +185,7 @@ for f in range(1700, FEND + 1, 2):
 set_interp(BOAT, 'LINEAR')
 show_ranges(BOAT, [(2150, FEND)])
 for o in BOAT.children_recursive: show_ranges(o, [(2150, FEND)])
-SEAT_HIPS = V((-0.60, 0.75, 0.17))    # on the south tube, feet on the floor (floor 0.17 m above the keel), facing inboard (+X)
+SEAT_HIPS = V((-0.60, 0.75, 0.185))    # on the south tube, feet on the floor (floor 0.17 m above the keel), facing inboard (+X)
 def seat_world(f):
     return boat_M(f) @ SEAT_HIPS
 for f in range(2150, 5520, 2):
@@ -216,21 +217,10 @@ grip(RIGO, 478, 'R', 'relaxed'); grip(RIGO, 492, 'R', 'point'); grip(RIGO, 556, 
 grip(RIGO, 1, 'L', 'relaxed'); grip(RIGO, 1, 'R', 'relaxed')
 fb(443, 'focus'); fb(500, 'talk_A', 6); fb(530, 'eyeswide', 6); fb(590, 'worried', 8); fb(700, 'talk_O', 6); fb(780, 'worried', 8)
 # S3: into the gutter, kneels, SLAPS the orange seal mat flat on the grate with both palms (880), presses, sits back, stands
-legs(846, 'walk', 0.0); legs(856, 'walk', 1.6); legs(866, 'stand'); legs(878, 'kneel'); legs(990, 'kneel'); legs(1010, 'stand'); legs(1214, 'stand')
-body(866, 4, 10, 0, 0); body(876, 30, 26, 0, 0); body(884, 58, 22, 0, 0); body(905, 56, 20, 0, 0); body(960, 50, 4, 0, 0); body(990, 20, 0, 0, 0); body(1010, 4, 0, 0, 0)
-MAT_C = DRAIN + V((0, 0, 0.035))
-for sd, dy in (('R', -0.22), ('L', 0.22)):
-    pc = lambda f, h: V((MAT_C.x + dy * (-1 if sd == 'R' else -1) * 0 + (dy), MAT_C.y + 0.05, MAT_C.z + h))
-    # facing -Y: his right is -X... palms left/right of the drain centre along X
-    hx = -0.2 if sd == 'R' else 0.2
-    hand(sd, 866, W(866, 0.2, (-0.22 if sd == 'R' else 0.22), 0.9), WD(866, (0.2, 0, -1)), WD(866, (0, (1 if sd == 'R' else -1), 0)), 0.0)
-    hand(sd, 874, V((MAT_C.x + hx, MAT_C.y + 0.12, MAT_C.z + 0.42)), V((0, -1, -0.25)), V((0, 0, -1)), 1.0, 'back')
-    hand(sd, 880, V((MAT_C.x + hx, MAT_C.y + 0.08, MAT_C.z + 0.012)), V((0, -1, 0)), V((0, 0, -1)), 1.0, 'back')
-    hand(sd, 960, V((MAT_C.x + hx, MAT_C.y + 0.08, MAT_C.z + 0.012)), V((0, -1, 0)), V((0, 0, -1)), 1.0, 'back')
-    hand(sd, 978, V((MAT_C.x + hx * 1.3, MAT_C.y + 0.35, MAT_C.z + 0.5)), V((0, -0.6, -0.8)), V((0, 0.3, -1)), 1.0, 'back')
-    rest(sd, 992)
-    grip(RIGO, 872, sd, 'flat'); grip(RIGO, 976, sd, 'flat'); grip(RIGO, 994, sd, 'relaxed')
-arms(992, 'hang')
+legs(846, 'walk', 0.0); legs(856, 'walk', 1.6); legs(866, 'stand'); legs(872, 'stand', lift='R'); legs(880, 'stand', lift='stompR'); legs(900, 'stand', lift='stompR'); legs(906, 'stand', lift='R'); legs(914, 'stand', lift='stompR'); legs(960, 'stand', lift='stompR'); legs(980, 'stand'); legs(1214, 'stand')
+body(866, 4, 14, 0, 0); body(874, 8, 30, 0, 0); body(880, 10, 34, 0, 0); body(905, 8, 30, 0, 0); body(914, 10, 34, 0, 0); body(960, 6, 20, 0, 0); body(990, 2, 0, 0, 0); body(1010, 2, 0, 0, 0)
+arms(860, 'hang'); arms(872, 'hips'); arms(985, 'hips')
+arms(1000, 'hang')
 fb(860, 'determined', 8); fb(878, 'effort', 4); fb(900, 'determined', 8); fb(990, 'proud', 8)
 # S4 wall walkway: palms on the parapet top, looks over the city (1500-1640)
 legs(1300, 'stand'); legs(1714, 'stand')
@@ -295,7 +285,7 @@ body(5520, 2, 6, 0, 0); body(5590, 2, 10, -40, 0); body(5640, 2, 10, 40, 0); bod
 fb(5532, 'neutral'); fb(5590, 'awe', 8); fb(5650, 'worried', 8); fb(5712, 'grimace', 4); fb(5790, 'resigned', 8); fb(5850, 'shrug_face', 8)
 
 # seated arms: follow the boat every 4 frames (lap <-> resting on the tube, blended over 24 frames)
-SEAT_ARMS = [(2150, 'lap'), (2290, 'gunwale'), (2490, 'lap'), (2690, 'gunwale'), (2990, 'lap')]
+SEAT_ARMS = [(2150, 'lap')]
 def seat_mode(f):
     cur = SEAT_ARMS[0][1]
     for k, (f0, m) in enumerate(SEAT_ARMS):

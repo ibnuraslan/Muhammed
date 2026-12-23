@@ -16,3 +16,22 @@
   the S4 wall-vs-ESB comparison (now from above the ESB with the wall rising behind it), static 7 s pool hold (now moving), deck halo.
 - **Preview render started 21:24** (540x960, every 2nd frame = 30 fps, 4 spp + OIDN, motion blur, 2 workers x 2 threads).
   Measured ~7-9 s/frame per worker at this size on test frames -> ~2958 frames -> ETA ~03:30-04:30 UTC.
+
+## 23:20 UTC: VO arrived, retimed, new rules applied, preview restarted
+- VO `blender/director/vo/ESC-003_VO.mp3` (79.57 s, commit 93d117d9) transcribed (faster-whisper): **matches SCRIPTS.md word for word**
+  ("one and a half" is spoken as "1.5"). Could not send this confirmation to the director session (cross-session messaging is
+  blocked from this session), so it is recorded here.
+- Retimed with `scripts/make_anchors.py` -> `scripts/anchors.json` (34 anchors: sentence starts + key words, smoothed so every segment
+  plays at 0.63-1.26x) and `pipeline/retime_to_vo.py`. VO strip starts at f19 (0.30 s pre-roll keeps the frame-1 hook). Range **1-4843**.
+  SFX cues and captions use the same warp / the VO word times.
+- SEATING RULE: the boat seat failed (feet 13-16 cm through the hull floor, a hand pose pushing into the tube). Fixed: seated legs re-posed
+  (thighs on the tube top 0.57 m, feet on the 0.28 m floor), tube-rest hand pose removed (hands on thighs). Checked in front, side, 3/4 and
+  top stills at 540x960.
+- NATURAL POSTURE RULE: the S3 kneel at the drain is gone; he now stands and stamps the seal mat flat with his right foot, hands on hips
+  (front/side/3/4 stills checked).
+- First preview pass (old timing) found and fixed: camera skimming the ESB facade in the rewind, camera dropping through the taxis on landing,
+  oversized cyan dash slabs and an invisible trickle in S2. The limb check (793 frames) had 1 hit (f1711, parapet), which looked clean in a
+  side still (open-mesh false positive).
+- **Preview render restarted 23:13 UTC on the retimed file**: 540x960, 30 fps (2422 frames), 2 spp + OIDN (side-by-side against 4 spp + motion
+  blur: no visible difference), no motion blur in the preview (the package keeps it), 2 workers x 2 threads. ~3.8 s/frame overall
+  -> **ETA ~02:05 UTC**, then watch every page, fix, captions + SFX, package + 2K, push (deadline ~03:05).

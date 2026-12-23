@@ -3,8 +3,21 @@ lands, under silence for the scratch preview). python3 mix_sfx.py SFX_DIR [VO.mp
 Only sources visible on screen at that moment: the sea lapping, the drain, the rubber mat slap, the hatch, the wall grinding up,
 the button, footsteps, the boat, pats, the panel/pool pops, camera whooshes. No narration-illustrating sounds."""
 import sys, subprocess, numpy as np, wave
-SR = 48000; FEND = 5916
+SR = 48000
 SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+import json, os
+ANC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anchors.json')
+CFG = json.load(open(ANC)) if len(sys.argv) > 4 and sys.argv[4] == '--vo-timing' else None
+FEND = CFG['end'] if CFG else 5916
+def warp(x):
+    # cue frames are written in the plan's (scratch) timeline; map them onto the VO timeline with the same anchors as the .blend
+    if not CFG: return x
+    AN = [(a, b) for a, b, _ in CFG['anchors']]
+    if x <= AN[0][0]: return AN[0][1] + (x - AN[0][0])
+    for (a0, b0), (a1, b1) in zip(AN, AN[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return AN[-1][1] + (x - AN[-1][0])
+VO_START = (CFG['pre'] - 1) / 60.0 if CFG else 0.0
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
@@ -13,7 +26,7 @@ def norm(x):
 N = int(FEND / 60 * SR) + SR
 mix = np.zeros((N, 2))
 if VO != '-':
-    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
+    vo = dec(VO); i0 = int(VO_START * SR); mix[i0:min(N, i0 + len(vo))] += vo[:N - i0]
 def fade(x, fi=0.004, fo=0.06):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
@@ -27,7 +40,7 @@ def clip(name, start=0.0, dur=None):
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     x = clip(name, start, dur) * 10 ** (db / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
-    i = int((frame - 1) / 60 * SR); j = min(N, i + len(x))
+    i = int((warp(frame) - 1) / 60 * SR); j = min(N, i + len(x))
     if i < N: mix[i:j] += x[:j - i]
 C = []
 WH = lambda *fs: [(f, 'whoosh', -20) for f in fs]
@@ -66,8 +79,8 @@ for c in C: cue(*c)
 # lapping bed only while the sea is on screen
 bed = norm(dec(f'{SFX}/lap.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
 env = np.zeros(N)
-for (fa, fb, db) in ((1, 330, -32), (1780, FEND, -32)):
-    i0 = int((fa - 1) / 60 * SR); i1 = min(N, int((fb - 1) / 60 * SR)); r_ = int(0.3 * SR)
+for (fa, fb, db) in ((1, 330, -32), (1780, 5916, -32)):
+    i0 = int((warp(fa) - 1) / 60 * SR); i1 = min(N, int((warp(fb) - 1) / 60 * SR)); r_ = int(0.3 * SR)
     seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = np.maximum(env[i0:i1], seg)
 mix += bed * env[:, None]
 pk = np.abs(mix).max()
