@@ -49,3 +49,4 @@
   body_prop_cross: WOMAN's wrists at the barrow grips (known limit 6).
 - NATURAL POSTURE RULE checked: no kneeling/low poses in C22. SPLIT RENDERING: not needed for this preview (already fully
   rendered here); `scripts/range_render.py` renders any range from the packed file if the final render is split.
+- SEATING RULE (commit 23e87173) checked: no seated frames in C22 (no chairs, sofas or stools; nobody sits).
