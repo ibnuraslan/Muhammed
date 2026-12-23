@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- PillSkier C30 (Dec 23 2026): no DCU appearances (client rule: narrated story only). MAIN = the skiing soldier (lead).
