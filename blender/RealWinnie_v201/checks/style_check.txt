@@ -1,5 +1,5 @@
 RealWinnie_v201_preview.mp4
-  pass mean saturation: 0.507 (reference ≥ 0.3)
+  pass mean saturation: 0.508 (reference ≥ 0.3)
   pass share of vivid pixels (sat>0.5): 0.485 (reference ≥ 0.15)
   pass contrast (luma std): 0.193 (reference ≥ 0.185)
   pass share of bright highlights (luma>0.85): 0.009 (reference ≥ 0.003)

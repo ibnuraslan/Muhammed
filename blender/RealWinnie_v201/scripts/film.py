@@ -864,7 +864,9 @@ for s, S_ in (('R', 'Right'), ('L', 'Left')):
     hb = FATH.pose.bones[P + S_ + 'Hand']; cr = hb.constraints.new('COPY_ROTATION'); cr.target = tgt
     FIK[s] = (tgt, pol, ik, cr)
 FS = V((x7, 0.88, 0.0))           # seated, facing +Y toward the desk
-FATH.location = FS + V((0, 0, -0.42)); FATH.rotation_euler = (0, 0, r(90))
+FATH.location = FS + V((0, 0, -0.37)); FATH.rotation_euler = (0, 0, r(90))
+# SEATING RULE: the chair faces the desk like him (backrest behind him, checked in front/side/3-4 stills), seat centre under his pelvis, back clear of the backrest
+CH7 = OB['Chair7']; CH7.rotation_mode = 'XYZ'; CH7.rotation_euler = (0, 0, r(180)); CH7.location = (x7, FS.y + 0.03, CH7.location.z)
 key_pose(FATH, 2158, {'LeftUpLeg': (86, 0, 0), 'RightUpLeg': (86, 0, 0), 'LeftLeg': (-88, 0, 0), 'RightLeg': (-88, 0, 0), 'Spine': (6, 0, 0), 'Spine1': (8, 0, 0), 'Head': (22, 0, 0)})
 PAGE_C = V((x7 + 0.02, 1.42, DT + 0.002))
 def fhand(side, f, palm_c, fingers, palm):

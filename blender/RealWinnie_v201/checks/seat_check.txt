@@ -1,0 +1,1 @@
+SEATCHK {} frames 39 hips [1800.0, 0.85, 0.55]

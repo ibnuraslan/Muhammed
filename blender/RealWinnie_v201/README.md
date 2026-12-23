@@ -39,12 +39,12 @@ desk, pen, rifle from C28 v101), `sketch.png`, `Caveat.ttf`. `main_rig.blend` = 
 |---|---|
 | Watched every preview frame (contact pages of all 1380 rendered frames, every changed range re-watched after each fix) | done; every fault found is listed with its fix in STATUS.md |
 | `style/style_check.py` on the preview | **PASS 4/5** (saturation 0.47, vivid 0.40, contrast ≥0.185 after the display curve, highlights, brightness ≥0.30; cool-blue 17 % is the one low metric) |
-| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard) | **0 hits** on the final build (`checks/rig_limb_check_v8.json`); the earlier build had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
+| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard) | **0 hits** on the final build (`checks/rig_limb_check_v9.json`, chair included); the earlier build had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
 | `pipeline/body_prop_cross.py` | 0 visible crossings |
 | `pipeline/limb_check.py` | finds no MPFB rig in this film (Mixamo/landmark rigs): not applicable; replaced by the cast-rig limb check |
 | `pipeline/clip_scan.py` | only "self" hits on the fused Tripo meshes (known false positives of the MPFB group heuristics, see C27 v201); no clothes/other hits |
 | Open check (`--factory-startup`): libraries, packing, fonts, VO, camera, resolution, fps, range, output, drivers | **PASS** (`checks/open_check.txt`): 0 libraries, all images/fonts/VO packed, FilmCam, 1080×1920 @100 %, 60 fps, 1–2760, PNG to `//render/`, all drivers simple expressions |
-| Render check: 3 full-res frames from the packed file (f1, f1301, f2701) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_*.jpg`). Measured 379 s / 175 s / 161 s per frame on 4 shared container CPU threads (the forest hook is the heaviest set) |
+| Render check: 3 full-res frames from the packed file (f1, f1301, f2701) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_*.jpg`). Measured 379 s / 175 s / 174 s per frame on 4 shared container CPU threads (the forest hook is the heaviest set) |
 | Packed size | 94.7 MB (md5 in SETTINGS/STATUS) |
 
 Render check: PASS

@@ -70,7 +70,15 @@
   re-check 0 hits; style gate FAIL 3/5 (contrast) → display S-curve in the view settings and the identical curve in the preview → PASS 4/5;
   packed file 311 MB → 94.7 MB (JPEG maps, unused library rigs and loose vertices removed, background meshes decimated, bear clips thinned);
   the render check then showed facets on the hunter's face from the decimation → custom normals dropped, smooth shading, re-checked at full res.
-- Package: `RealWinnie_v201_60fps.blend` 94.7 MB, md5 8ff45b06af90cf5c30b33545296fda99. Open check PASS, render check PASS (f1 379 s,
+- Package: `RealWinnie_v201_60fps.blend` 94.7 MB, md5 f2f2a79f6200b040f9bc21754b897464. Open check PASS, render check PASS (f1 379 s,
   f1301 175 s, f2701 161 s on 4 shared threads). Preview 540×960 30 fps (46.0 s) + 2K (64 MB) with VO, SFX and captions.
 - Open items for the director: see README "Known limits" (hunter has no face keys, pen grip, child asset, ending is a push not a dissolve,
   render cost of the forest).
+
+## 21:15 UTC: SEATING RULE (director message, brief commit 23e87173)
+- The only seated set-up is the father at the desk (f2158–2391). Found: his chair faced the wrong way (glTF quaternion rotation mode had
+  ignored the turn) and its seat was 0.5 m behind his pelvis (he sat on air; hidden by the hands-only framing, but a rule failure).
+- Fixed in `film.py` (build v9): chair turned to face the desk, seat centred under his pelvis, him raised 5 cm onto the seat (seat 0.45 m,
+  hips 0.55 m), back clear of the backrest. Body-vs-chair check 0 on every 6th seated frame; front/side/¾ stills checked
+  (`checks/seating_front_side_34.jpg`). f2158–2760 re-rendered and re-watched; repackaged (md5 f2f2a79f6200b040f9bc21754b897464, 94.7 MB);
+  open check PASS, limb check 0 (chair added), style PASS 4/5, render check f2701 174 s.
