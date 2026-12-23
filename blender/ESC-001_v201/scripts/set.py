@@ -147,7 +147,7 @@ box('RoofOut', (X1 - X0 + 12, Y1 - Y0 + 12, 0.3), (0, 0, HH + 0.45), M_WALL_OUT)
 # skirting stripe, steel columns, ceiling light panels
 for nm, sz, lc in (('StripeS', (X1 - X0, 0.02, 0.35), (0, Y0 + 0.01, 0.6)), ('StripeE', (0.02, Y1 - Y0, 0.35), (X1 - 0.01, 0, 0.6))):
     box(nm, sz, lc, M_YELLOW)
-for x in (-6.0, 6.0, 18.0):
+for x in (-2.5, 6.0, 18.0):
     for y in (-13.6, 13.6):
         box(f'Col_{x}_{y}', (0.35, 0.35, HH), (x, y, HH / 2), M_STEEL, bev=0.02)
 for i, x in enumerate(range(-16, 20, 6)):

@@ -121,10 +121,10 @@ blink = [(1990 + 10 * k, 1995 + 10 * k) for k in range(5)]
 for o in [rd] + cr_r: show_ranges(o, [(1950, 1989)] + blink + [(2040, 3289)])
 for o in [rdg] + ck_r: show_ranges(o, [(3290, 3499)])
 # ---------------------------------------------------------------- scale readout (B05) "2,000,000 t"
-counter('ScaleCount', SC_LCD.location + V((-0.012, 0, 0)), (-1, 0, 0), 0.30, M_LCD_TXT, '', ',000 t', roll(738, 795, 0, 2000), C_SET)
+counter('ScaleCount', SC_LCD.location + V((-0.012, 0, 0)), (-1, 0, 0), 0.30, M_LCD_TXT, '', ',000 t', roll(738, 795, 0, 2000), C_SET, [(690, 846)])
 # ---------------------------------------------------------------- yard paint "100,000 TRUCKS" (B07) on the asphalt
-t100 = text_obj('Paint100k', '100,000', 9.0, V((DXC, Y1 + 25.0, 0.012)), (0, 0, 0), M_INK, C_YARD)
-tlab = text_obj('PaintTrucks', 'TRUCKS', 3.2, V((DXC, Y1 + 18.5, 0.012)), (0, 0, 0), M_INK, C_YARD)
+t100 = text_obj('Paint100k', '100,000', 6.0, V((DXC, Y1 + 25.0, 0.012)), (0, 0, 0), M_INK, C_YARD)
+tlab = text_obj('PaintTrucks', 'TRUCKS', 2.4, V((DXC, Y1 + 18.5, 0.012)), (0, 0, 0), M_INK, C_YARD)
 for o in (t100, tlab): show_ranges(o, [(990, 1320)])
 for o in C_GRID.objects: show_ranges(o, [(840, 1320)])
 # ---------------------------------------------------------------- the desk timer (B14) 0:05 -> 0:00, again for each sheet
@@ -151,9 +151,11 @@ for o in [fr_] + fck: show_ranges(o, [(3290, FEND)])
 cday = [(1, 1)] + [(3020 + round(k * 130 / 23) + 4, k + 2) for k in range(22)]
 counter('CalDay', CAL_P + V((0.05, 0, 3.05)), (1, 0, 0), 2.0, mat_basic('CalNum', '#1F2A30', 0.5), '', '', cday, C_CAL)
 text_obj('CalDays', 'DAYS', 0.55, CAL_P + V((0.05, 0, 1.7)), (math.pi / 2, 0, math.pi / 2), mat_basic('CalNum2', '#D8332F', 0.5), C_CAL)
-for k, pg in enumerate(CAL_PG):
-    f0 = 3020 + round(k * 130 / 23)
-    show_ranges(pg, [(f0 - 2, f0 + 7)])
+for k, pg in enumerate(CAL_PG): show_ranges(pg, [(FEND + 5, FEND + 6)])      # no page flaps (they swept the lens); the number pops each day
+CD = OB['CalDay']
+for f_, n_ in cday[1:]:
+    for ff, s_ in ((f_ - 1, 1.0), (f_ + 1, 1.15), (f_ + 4, 1.0)):
+        CD.scale = (s_,) * 3; CD.keyframe_insert('scale', frame=ff)
 # ---------------------------------------------------------------- floor map pins + flags pop on their words
 pop(PIN_DC, 1488, 8); pop(FLAG_DC, 1500, 9)
 pop(PIN_MIA, 1784, 8); pop(FLAG_MIA, 1790, 9)
@@ -181,7 +183,7 @@ idx(list(C_GRID.objects), 6)
 idx([c_ for o in (PIN_DC, PIN_MIA) for c_ in o.children_recursive], 7)
 idx([o for o in C_RS.objects], 8)
 idx([OB['YearPanel'], OB['YearCount']], 9)
-idx([CAL_BOARD] + CAL_PG, 10)
+idx([CAL_BOARD], 10)
 idx(MTS[:3], 11)
 idx([OB['ClockMin'], OB['ClockHour']], 12)
 ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ng

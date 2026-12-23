@@ -155,7 +155,7 @@ def rdesk(f): hand('R', f, R_DESK, V((-1, -0.15, 0)), V((0, 0, -1)), 1.0, 'seat'
 # B01: finger mid-tap on the trackpad, eyes widen at 45
 for f, lf in ((1, 0.0), (6, 0.008), (10, 0.0), (60, 0.0), (100, 0.0)): trackpad_hand(f, lf)
 grip(1, 'R', 'point'); ldesk(1); ldesk(110); grip(1, 'L', 'flat')
-body(1, 12, 6, 0, 0); body(30, 12, 8, 2, 0); body(44, 10, 4, 0, 0); body(70, 10, 8, -4, 1); body(100, 9, 4, 6, 0)
+body(1, 10, -4, 0, 0); body(30, 10, -2, 2, 0); body(44, 8, -6, 0, 0); body(70, 10, 8, -4, 1); body(100, 9, 4, 6, 0)
 fb(1, 'focus', 4); fb(22, 'concentrate', 8); fb(42, 'eyeswide', 5); fb(60, 'surprise_peak', 6); fb(84, 'eyeswide', 8); fb(100, 'frown_s', 8)
 # B02: looks up at the wall map ahead, points at it, then leans toward the printer (his right, -yaw)
 body(118, 6, -14, 0, 0); body(140, 2, -26, 4, 0); body(175, 0, -30, -6, 2); body(210, 0, -28, 10, -2); body(250, 4, -10, -30, 0)
@@ -331,7 +331,7 @@ grip(3584, 'R', 'flat'); grip(3584, 'L', 'flat')
 fb(3471, 'dread', 6); fb(3510, 'eyeswide', 8); fb(3550, 'surprise_peak', 6); fb(3590, 'jaw_drop', 8); fb(3640, 'dread', 8); fb(3690, 'surprise_peak', 8); fb(3730, 'defeated', 8)
 # ================================================================== B23 + tail: back at the desk, slumped; reply untouched; frame-1 look
 legs(3773, 'sit'); rest('R', 3772); rest('L', 3772)
-body(3773, 26, 30, 0, 0); body(3810, 30, 36, 0, 4); body(3850, 28, 30, -4, 0); body(3880, 18, 20, 0, 0); body(3906, 14, 18, 0, 0); body(3940, 14, 20, 0, 0); body(FEND, 14, 18, 0, 0)
+body(3773, 26, 30, 0, 0); body(3810, 30, 36, 0, 4); body(3850, 28, 30, -4, 0); body(3880, 18, 20, 0, 0); body(3906, 12, 4, 0, 0); body(3940, 10, -2, 0, 0); body(FEND, 10, -4, 0, 0)
 # forearms resting on the desk edge (slump), then the finger back to the trackpad
 hand('R', 3773, V((-18.38, 0.20, DT + 0.03)), V((-0.8, -0.6, 0)), V((0, 0, -1)), 1.0, 'seat')
 hand('L', 3773, V((-18.38, -0.20, DT + 0.03)), V((-0.8, 0.6, 0)), V((0, 0, -1)), 1.0, 'seat')

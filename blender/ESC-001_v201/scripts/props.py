@@ -44,7 +44,8 @@ scr = plane('LaptopScreen', 0.30, 0.19, (0.0075, 0, 0.12), M_SCR, coll_=C_PROP, 
 scr.visible_shadow = False
 LAPTOP_SET = [o for o in C_PROP.objects if o.name.startswith(('Laptop', 'Trackpad', 'LidPivot'))]
 # router on the cabinet behind him: box + antennas + 4 LEDs facing -X (the hook camera looks +X across the desk)
-RT = V((-16.42, 0.42, ROUTER_Z))
+box('RouterTable', (0.42, 0.42, 0.98), V((-16.85, 0.30, 0.49)), M_WOOD, coll_=C_PROP, bev=0.01)
+RT = V((-16.85, 0.30, 0.98))
 box('Router', (0.17, 0.26, 0.045), RT + V((0, 0, 0.0225)), mat_basic('RouterBody', '#F2F3F0', 0.3), coll_=C_PROP, bev=0.006)
 for k, dy in enumerate((-0.09, 0.09)):
     a = cyl(f'RouterAnt{k}', 0.006, 0.16, RT + V((0.06, dy, 0.12)), mat_basic('AntBlack', '#22272A', 0.4), coll_=C_PROP, seg=8)
@@ -69,7 +70,7 @@ show_ranges(fc_a, [(1, 251)]); show_ranges(fc_b, [(252, 2040), (3773, FEND)]); s
 FLAP_P = OB.new('FlapPivot', None); C_PROP.objects.link(FLAP_P); FLAP_P.location = FC_P + V((0.058, 0, 0.066))
 flap = box('FlipFlap', (0.004, 0.2, 0.055), (0, 0, 0.0275), M_DARK, coll_=C_PROP); flap.parent = FLAP_P
 keyv(FLAP_P, 'rotation_euler', [(1, (0, 0, 0)), (246, (0, 0, 0)), (256, (0, math.radians(180), 0))])
-show_ranges(flap, [(240, 258)])
+show_ranges(flap, [(246, 256)])
 # lamp + notebook moved onto the desk corner (set.py put them roughly): fix their pivots
 for o in OB:
     if o.name == 'desk_lamp_arm_01_PIV': o.location = V((-18.82, 0.56, DT)); o.rotation_euler = (0, 0, math.radians(-120))
@@ -239,10 +240,10 @@ def path_at(s):
             t = (s - acc) / l; p = pts[i].lerp(pts[i + 1], t); d = (pts[i + 1] - pts[i]).normalized(); return p, d
         acc += l
     return pts[-1], (pts[-1] - pts[-2]).normalized()
-MINI_S = 1 / 150.0; SP = 0.105
+MINI_S = 1 / 70.0; SP = 0.22
 S_END = L_I95 - 0.55                           # "almost" Miami: the line stops ~0.55 m short of the pin
 def head(f):
-    ks = [(1316, 0.6), (1427, 1.0), (1627, 1.5), (1700, 1.5 + (S_END - 1.5) * 0.45), (1790, S_END)]
+    ks = [(1316, 1.0), (1427, 1.4), (1627, 2.0), (1700, 2.0 + (S_END - 2.0) * 0.45), (1790, S_END)]
     if f <= ks[0][0]: return ks[0][1]
     for (fa, sa), (fb, sb) in zip(ks, ks[1:]):
         if f <= fb: return sa + (sb - sa) * (f - fa) / (fb - fa)
@@ -264,9 +265,11 @@ for i in range(NMINI):
     set_interp(o, 'LINEAR')
     show_ranges(o, [(first or 1800, 2060)])
 # glowing yellow trail along the line (bevel end keyed to the head)
-cu = bpy.data.curves.new('Trail', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.022; cu.bevel_resolution = 2
+cu = bpy.data.curves.new('Trail', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.011; cu.bevel_resolution = 2
 sp_ = cu.splines.new('POLY'); sp_.points.add(len(pts) - 1)
-for i, p in enumerate(pts): sp_.points[i].co = (p.x, p.y, 0.02, 1)
+for i, p in enumerate(pts):
+    dd = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized(); nn = V((-dd.y, dd.x, 0))
+    q = p + nn * 0.06; sp_.points[i].co = (q.x, q.y, 0.012, 1)
 cu.use_fill_caps = True
 TRAIL = OB.new('Trail', cu); C_MAP.objects.link(TRAIL); cu.materials.append(emit_mat('TrailGlow', '#FFD43A', 5.0)); TRAIL.visible_shadow = False
 for f in list(range(1640, 1800, 4)) + [1800]:
@@ -338,17 +341,17 @@ for o in OB:
 # dust: a grey noise film over the desk, printer and feeder; webs in three corners (alpha keyed 2440-2630, gone by 2700)
 M_DUST = bpy.data.materials.new('Dust'); M_DUST.use_nodes = True; M_DUST.blend_method = 'BLEND' if hasattr(M_DUST, 'blend_method') else None
 Nd = M_DUST.node_tree.nodes; Ld = M_DUST.node_tree.links; Pd = Nd['Principled BSDF']
-nz = Nd.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 60.0; nz.inputs['Detail'].default_value = 8
+nz = Nd.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 160.0; nz.inputs['Detail'].default_value = 8
 crd = Nd.new('ShaderNodeValToRGB'); crd.color_ramp.elements[0].position = 0.35; crd.color_ramp.elements[1].position = 0.7
 Ld.new(nz.outputs['Fac'], crd.inputs['Fac'])
 DUSTV = Nd.new('ShaderNodeValue'); DUSTV.name = 'DustAmt'
 mlt = Nd.new('ShaderNodeMath'); mlt.operation = 'MULTIPLY'; Ld.new(crd.outputs['Color'], mlt.inputs[0]); Ld.new(DUSTV.outputs[0], mlt.inputs[1])
 Pd.inputs['Base Color'].default_value = (*srgb('#B9B2A6'), 1); Pd.inputs['Roughness'].default_value = 1.0
 Ld.new(mlt.outputs[0], Pd.inputs['Alpha'])
-for f, v in ((1, 0.0), (2440, 0.0), (2630, 0.95), (2660, 0.95), (2700, 0.0)):
+for f, v in ((1, 0.0), (2440, 0.0), (2630, 0.6), (2660, 0.6), (2700, 0.0)):
     DUSTV.outputs[0].default_value = v; DUSTV.outputs[0].keyframe_insert('default_value', frame=f)
 C_DUST = coll('DUST')
-for nm, w_, h_, lc in (('DustDesk', 0.56, 1.30, DESK + V((0, 0, DT + 0.0012))), ('DustPrinter', 0.62, 1.10, V((PRINTER_P.x, PRINTER_P.y, 1.302))),
+for nm, w_, h_, lc in (('DustPrinter', 0.62, 1.10, V((PRINTER_P.x, PRINTER_P.y, 1.302))),
                        ('DustFeeder', 0.26, 0.30, FEED_P + V((0, 0, 0.262))), ('DustCab', 0.5, 1.2, V((-16.35, 0.55, ROUTER_Z + 0.001)))):
     d_ = plane(nm, w_, h_, lc, M_DUST, coll_=C_DUST); d_.visible_shadow = False
 # cobweb texture (PIL-free: drawn with a procedural radial/ring mask in the shader)
@@ -404,7 +407,7 @@ for k in range(23):
     piv = OB.new(f'CalPagePiv{k}', None); C_CAL.objects.link(piv); piv.location = CAL_P + V((0.06 + 0.002 * (23 - k), 0, 4.35))
     pg = box(f'CalPage{k}', (0.004, 3.2, 3.3), (0, 0, -1.65), mat_basic('CalPage', '#FBF8F0', 0.6), coll_=C_CAL); pg.parent = piv
     f0 = 3020 + round(k * 130 / 23)
-    keyv(piv, 'rotation_euler', [(1, (0, 0, 0)), (f0, (0, 0, 0)), (f0 + 7, (0, math.radians(-170), 0))])
+    keyv(piv, 'rotation_euler', [(1, (0, math.radians(-35), 0)), (f0, (0, math.radians(-35), 0)), (f0 + 3, (0, math.radians(-190), 0))])
     show_ranges(pg, [(2800, f0 + 7)])
     CAL_PG.append(pg)
 PODIUM_P = V((-22.9, 2.4, 0.0))
