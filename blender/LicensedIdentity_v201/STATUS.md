@@ -130,3 +130,30 @@
   - fix: seatfit and the extras fit now put the *measured lowest body vertex* under the pelvis on the seat top (+6 mm).
 - Next: build 11 → seat_cross must report 0 → stills again → re-render every range with a seated person (booth 1–316, office 317–703, café 1025–1250, 1631→end).
 - Measured: booth ~20 s, office ~18 s, street ~11 s per frame. Re-render ≈ 5700 frames, odd frames only ≈ 2850 × ~16 s → **ETA ≈ 10:00 UTC** (Dec 24) for the full preview.
+
+## 22:40 UTC (T+10:53): SEATING RULE fixed in build 14 → full preview re-render started
+Faults found and fixed in builds 11–14:
+- **Contact:** the body sat 4–6 cm into every seat. The fit now puts the measured lowest body vertex under the pelvis on the seat top.
+- **Hip slide:** the hips slid down 10 cm through the booth shot, because the leg drop interpolated from the stool pose to the next sit pose 300 frames later. Static leg poses now HOLD until the next key.
+- **Feet in the air:** feet floated 7.5 cm on the office chairs and sat 6 cm into the café pavement.
+  - The thighs are re-angled until the soles meet the raycast floor.
+  - The gas-lift office chairs are lowered (×0.85), so thighs stay level.
+- **Shins through the seat front** (sofa, chairs): a clearance loop slides the seat back until 0 crossings.
+- **Shared visitor chair:** the double's fit moved the chair the lead uses. Every seat is now keyed per shot (constant interpolation).
+- **Double sitting down:** he stood at the seated position, so his shins were inside the chair. He now stands in front of it and steps back as he sits.
+- **Extras (big, beyond seating):** the extras' source rig was in no collection, so it was never evaluated. All 76 extras were rest-pose clones: office "seated" workers standing inside chairs, a rally crowd not holding placards. Now fixed: real seated / cheer / sign / phone / talk poses, plus an assert in the build. Each seated extra's chair slides back until its backrest clears the back.
+
+Checks:
+- seat_cross (body edges against seat meshes, every 6 frames, sit-down transitions included) on build 13: **0 crossings** for:
+  - booth stool (lead, stranger);
+  - visitor chair (lead, double);
+  - employee chair;
+  - café chairs (both);
+  - apartment sofa (both shots).
+- Build 14 is being re-checked now, including the seated extras.
+- Front/side/3-4 stills checked by eye for every seated set-up (booth, office ×4 including the double's sit-down, café ×2, sofa ×2): pelvis on the seat, backrest behind, feet on the floor.
+
+Render:
+- Every range re-renders from build 14: the extras changed everywhere and the seat fits changed in all seated ranges.
+- Queue: booth → office S2 → street → apartment → bank → rally → apartment → office → booth, 540×960, 6 spp, odd frames.
+- Measured earlier: booth ~20 s, office ~18 s, street ~11 s per frame. 3057 frames × ~15.5 s ≈ 13 h → **ETA ≈ 12:00 UTC Dec 24**, then SFX, captions, assembly and checks (~1 h).
