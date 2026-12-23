@@ -10,8 +10,8 @@ for im in list(bpy.data.images):
     if im.source != 'FILE' or im.size[0] == 0: continue
     name = os.path.splitext(os.path.basename(im.filepath or im.name))[0].replace('.', '_')
     w, h = im.size
-    ui = name.startswith(('atlas_', 'ad_', 'panel_', 'hud_', 'phone_', 'tablet_', 'laptop_', 'licence', 'passport', 'billboard', 'game', 'emp_', 'elev', 'icon_', 'plus_', 'placard', 'banner', 'whiteboard', 'city', 'DaKras', 'pad_'))
-    lim = max(LIM, 2048) if name.startswith('Main_') else LIM
+    ui = name.startswith(('ad_', 'card_', 'meter_', 'console_', 'label_', 'kiosk_', 'serving', 'price_', 'ticket', 'invoice', 'contract_', 'transfer_', 'wristband', 'band_mia', 'drawing_dad', 'phone_market', 'plate', 'walk', 'dcard_', 'erased', 'display_', 'forged', 'shopsign', 'lethe_sign', 'suite_sign', 'crosswalk', 'victor', 'replay', 'bedside', 'canister_label', 'DaKras'))
+    lim = max(LIM, 2048) if name.startswith(('Main_', 'Second_')) else LIM
     if ui: lim = 1e9
     is_float = im.is_float or (im.filepath or '').lower().endswith(('.exr', '.hdr'))
     if (im.filepath or '').lower().endswith('.hdr'): continue

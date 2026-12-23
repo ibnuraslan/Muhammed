@@ -51,3 +51,22 @@
   - **POV interior:** it was too dark; now it is lighter, with a fill light.
 - Style gate: raw frames scored 1/5 (saturation 0.13 vs ≥0.30). The compositor saturation went to ×1.9, but that turned skin red, so it is now ×1.4 with a stronger contrast curve. It will be measured on the full preview.
 - Next: build 5, then quick checks, then the full preview render (540×960, 30 fps, 6 spp).
+
+## 23:30 UTC Dec 23: VO ARRIVED. Retimed; preview rendering (note to director: send_message from this session was refused by the platform, so I'm answering here)
+- VO `blender/director/vo/FIC-004_VO.mp3` (commit 93d117d9) checked by transcript (faster-whisper): **it matches the script word for word**.
+  144 tokens (the transcript joins "executives—anyone"), speech 0.00–52.08 s, file 52.35 s. Copied to `FIC-004_v201_VO.mp3`; word timings in `review/FIC-004_VO.words.json`.
+- Retimed build 6 to the VO with `pipeline/retime_to_vo.py`. The anchors are every sentence start (`review/FIC-004.anchors.json`), and `fix_scene_time.py` found 0 raw-clock sources.
+  - New range f1–3216 (52.08 s + 1.5 s logo tail).
+  - Section speeds run 0.71–1.26×. The VO is 15% faster than the script timing, and shots 10–13 play about 30% faster.
+- Build 6 fixes before the render:
+  - grade saturation ×1.2 (×1.4 had turned skin orange-red);
+  - more saturated clinic walls;
+  - the GUILT close-up re-aimed (the outlined word was cut at the frame edge);
+  - the stylus now rests on a raised cradle (the counter hits at f1025–1145 in the old timeline are gone).
+- Checks on build 5:
+  - cast-rig arm check (Mixamo): **0 arm/body hits** on MAIN and SECOND. Prop hits are flat-plane false positives (ticket) plus the counter (fixed above).
+  - clip_scan "self" ranges come from the same Tripo-rig false positives C27 documented.
+  - pipeline limb_check and body_prop_cross select MPFB rigs only, so they don't apply.
+- **Preview render (540×960, 30 fps, 6 spp, motion blur) started 23:25 UTC.** Measured about 14 s/frame effective (2 processes × 2 threads; one 4-thread process measured the same).
+  1,608 frames → **ETA ≈ 05:45 UTC** for the full pass, then the watched assembly with VO, SFX and captions, the 2K upscale and the package.
+  This misses the 4 h deadline. I won't lower samples, drop motion blur or skip watching to hit it.

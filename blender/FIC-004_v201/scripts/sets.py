@@ -193,7 +193,7 @@ def clinic(O, UI, FONT):
     def L(x, y, z=0.0): return O + V((x, y, z))
     ZC = 3.2
     floor = pbr('ClinicFloor', os.path.join(A.PH, 'marble_tiles'), scale=0.35, coord='Object', tint='#E8F2F2', tint_fac=0.4, rough_mul=0.6)
-    wall = pbr('ClinicWall', os.path.join(A.PH, 'painted_plaster_wall'), scale=0.5, coord='Object', tint='#BFE3E4', tint_fac=0.8)
+    wall = pbr('ClinicWall', os.path.join(A.PH, 'painted_plaster_wall'), scale=0.5, coord='Object', tint='#8ED5D9', tint_fac=0.85)
     wallw = pbr('ClinicWallW', os.path.join(A.PH, 'painted_plaster_wall'), scale=0.5, coord='Object', tint='#F4F7F7', tint_fac=0.7)
     ceil = mat_basic('ClinicCeil', '#F3F6F6', rough=0.8)
     # lobby x[-7,0] y[-3.2,3.2]; procedure room x[0,7]

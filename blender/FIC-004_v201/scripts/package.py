@@ -1,6 +1,6 @@
 """Package for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
 with Image.save so alpha survives), decimate the bark-debris scatter meshes, pack everything, compressed save.
-blender -b film.blend --python package.py -- OUT.blend VO.mp3 TMPDIR"""
+blender -b film.blend --python package.py -- OUT.blend VO.mp3|none TMPDIR   (run slim.py first)"""
 import bpy, sys, os
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, VO, TMP = a[0], a[1], a[2]
@@ -8,7 +8,7 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2345
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 3715
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -16,7 +16,7 @@ sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounc
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/FortyFruitTree_'
+r.filepath = '//render/FIC-004_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
@@ -27,7 +27,7 @@ for n in sc.compositing_node_group.nodes:
 if not sc.sequence_editor: sc.sequence_editor_create()
 try:
     se = sc.sequence_editor
-    se.strips.new_sound('VO', VO, 1, 1)
+    if VO != 'none' and os.path.exists(VO): se.strips.new_sound('VO', VO, 1, 1)
 except Exception as e: print('VO strip', e)
 # ---- debris scatter meshes: decimate (far ground dressing, 2% of the scatter)
 for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and len(m.polygons) > 20000]:
@@ -46,6 +46,7 @@ for im in list(bpy.data.images):
         im.user_remap(seen[key]); continue
     seen[key] = im
     name = os.path.basename(im.filepath) or im.name
+    if not name.lower().endswith(('.png', '.jpg', '.jpeg', '.hdr', '.exr', '.tga', '.webp')): name += '.png'
     is_hdr = name.lower().endswith('.hdr')
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
                                             any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))

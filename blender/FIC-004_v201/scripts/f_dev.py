@@ -98,7 +98,7 @@ def rkey(inp, ranges, v_in, v_out):
     for a, b in ranges:
         inp.default_value = v_out; inp.keyframe_insert('default_value', frame=a - 1); inp.default_value = v_in; inp.keyframe_insert('default_value', frame=a)
         inp.keyframe_insert('default_value', frame=b); inp.default_value = v_out; inp.keyframe_insert('default_value', frame=b + 1)
-rkey(sat, MEMR, 1.0, 1.4)
+rkey(sat, MEMR, 1.0, 1.2)
 cur = hs.outputs['Image']
 tint = N.new('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; Lk.new(cur, tint.inputs[6]); tint.inputs[7].default_value = (*srgb('#BFF4FF'), 1)
 rkey(tint.inputs['Factor'], MEMR, 0.8, 0.0)

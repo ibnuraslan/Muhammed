@@ -121,8 +121,8 @@ ck(60, at_eyes(DAD, 0.52, -0.42, 0.0), eyes_of(DAD), 52, 2.8)
 ck(110, at_eyes(DAD, 0.30, -0.62, 0.02), eyes_of(DAD), 50, 2.8)
 ck(111, at_eyes(DAD, -0.32, -0.40, 0.06, 140), CL['ad_c'] + V((0, 0, 0.05)), 40, 5.6)       # over his shoulder onto the ad
 ck(170, at_eyes(DAD, -0.22, -0.36, 0.05, 170), CL['ad_c'] + V((0, 0, 0.08)), 42, 5.6)
-ck(171, CL['ad_c'] + V((-1.25, 0.22, -0.06)), CL['ad_c'] + V((0, 0.30, -0.08)), 40, 8)            # the word GUILT outlined
-ck(242, CL['ad_c'] + V((-0.95, 0.26, -0.06)), CL['ad_c'] + V((0, 0.30, -0.08)), 40, 8)
+ck(171, CL['ad_c'] + V((-1.3, 0.36, -0.06)), CL['ad_c'] + V((0, 0.42, -0.08)), 38, 8)            # the word GUILT outlined
+ck(242, CL['ad_c'] + V((-1.0, 0.4, -0.06)), CL['ad_c'] + V((0, 0.42, -0.08)), 38, 8)
 # =====================================================================================================
 # SHOT 2  f243-488  cards, Victor in the source chair, motorised headset lowers, meter drains, red unit to the canister
 states(CL['cards'], [(1, 'card_0.png'), (250, 'card_1.png'), (290, 'card_2.png'), (335, 'card_3.png')])
@@ -220,6 +220,8 @@ def tab_pt(u, v): return TM @ V(((u - 0.5) * 0.28, -0.012, (0.5 - v) * 0.38))   
 SIG0, SIG1 = tab_pt(0.18, 0.80), tab_pt(0.62, 0.79)
 TAB_N = (TM.to_3x3() @ V((0, -1, 0))).normalized()                                  # screen normal (toward the user)
 STY.location = tab_pt(0.5, 1.14) + TAB_N * 0.01 + V((0, 0, -0.03)); STY.rotation_euler = (0, math.radians(90), math.radians(12))
+_cz = 1.03 + 0.04; STY.location.z = _cz + 0.006
+_cr = S.box('StylusCradle', V((STY.location.x, STY.location.y, 1.03 + 0.02)), (0.16, 0.035, 0.04), mat_basic('CradleTeal', '#2B9DA3', rough=0.35), C_PROP, 0.006); _cr.rotation_euler.z = math.radians(12)
 DAD.body(1006, lean=12, pitch=22, yaw=-4); DAD.body(1060, lean=14, pitch=26, yaw=-8); DAD.body(1110, lean=10, pitch=16, yaw=-2)
 DAD.body(1150, lean=6, pitch=2, yaw=0); DAD.body(1185, lean=4, pitch=-4, yaw=2, tilt=4); DAD.body(1273, lean=4, pitch=-2, yaw=0)
 # left palm flat on the invoice (fingers forward = -Y), from 1012 to 1273
