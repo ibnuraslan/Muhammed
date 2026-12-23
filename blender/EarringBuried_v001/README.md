@@ -1,4 +1,4 @@
-# EarringBuried v001 (status: ON HOLD — style gate 3/5, see NEG_TEST.md)
+# EarringBuried v001 (status: FINAL v1 — client order; style gate 3/5 noted in NEG_TEST.md)
 
 Vertical macro explainer, 1080x1920, 60 fps, Cycles, one continuous camera, retimed to the client VO (24.11 s, frames 1-1448).
 Script: the competitor's original script, verbatim (client decision). Plan: blender/director/plans/EarringBuried_PLAN.md.

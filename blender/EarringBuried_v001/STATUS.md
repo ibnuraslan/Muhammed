@@ -136,3 +136,11 @@
 - Pushed: review/full_v1.mp4 (VO + captions), the 2K upscale (59 MB), the package (md5 77be6361), NEG_TEST.md, README.md.
 - Gates: style_check FAIL 3/5 (contrast 0.155, teal frames 4 %); NL-K luma 129, sd 39, S 0.52 out of target. clip_scan n/a (0 bodies).
   Package stays ON HOLD. Next: test a stronger-contrast, darker grade on stills; if it passes, full re-render (~7 h) as full_v2.
+
+## 12:45 UTC: FINAL v1 (client order: v2 cancelled)
+- Version 1 is final. v2 grade/back/skin tests were stopped; no v2 changes were kept (scripts reverted to the v1 source) and
+  nothing was re-rendered.
+- Final deliverables on this branch: EarringBuried_v001_60fps.blend (md5 77be6361..., 1080x1920 60 fps, frames 1-1448,
+  VO + texture packed), review/full_v1.mp4 (540x960 30 fps, VO + captions, watched start to finish),
+  review/EarringBuried_v001_2K_upscale_1440x2560_30fps.mp4 (59 MB), SETTINGS/CREDITS/README/TIMING/NEG_TEST.
+- Open notes carried with the final: style_check 3/5 (contrast, teal presence), NL-K luma/sd/saturation out of target, no logo.
