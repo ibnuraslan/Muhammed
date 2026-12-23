@@ -90,7 +90,12 @@ def build(O, ui):
     # cafe terrace x 17..23 (tables, chairs, parasols, planters)
     try:
         tset = A.ph('outdoor_table_chair_set_01', size=1.6)
-        for k, x in enumerate((17.5, 20.0, 22.5)): A.place(tset, C, L(x, 5.9, 0.12), (0, 0, R.uniform(-20, 20)), name=f'CafeSet{k}')
+        for k, x in enumerate((17.5, 22.5)): A.place(tset, C, L(x, 5.9, 0.12), (0, 0, R.uniform(-20, 20)), name=f'CafeSet{k}')
+        parts = A.ph('outdoor_table_chair_set_01', join=False)
+        for p_ in parts:
+            o_ = p_.copy(); o_.data = p_.data; C.objects.link(o_); o_.hide_render = False; o_.hide_viewport = False
+            o_.matrix_world = Matrix.Translation(L(20.0, 5.9, 0.12)) @ Matrix.Scale(0.94, 4) @ p_.matrix_world
+            o_.name = 'Cafe_' + p_.name.split('_')[-2] + p_.name.split('_')[-1]
     except Exception as e: print('cafe', e)
     can = mat_basic('Parasol', '#E7E1D3', rough=0.8); pole = mat_basic('ParasolPole', '#2A2A2A', rough=0.4, metal=0.6)
     for k, x in enumerate((17.5, 22.5)):

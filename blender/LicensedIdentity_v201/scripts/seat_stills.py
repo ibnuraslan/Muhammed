@@ -1,0 +1,27 @@
+"""SEATING RULE stills: front / side / 3-4 view of each seated set-up.  blender -b film.blend --python seat_stills.py -- OUT SET RIG:ROOT:FRAME ..."""
+import bpy, sys, os, math
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vis
+A = sys.argv[sys.argv.index('--') + 1:]; OUT, SETN, JOBS = A[0], A[1], A[2:]
+os.makedirs(OUT, exist_ok=True)
+sc = bpy.context.scene; r = sc.render
+for cname in vis.SETS:
+    c = bpy.data.collections.get(cname)
+    if c:
+        for o in list(c.all_objects):
+            if o is None: continue
+            if o.type == 'LIGHT' and o.data and o.data.type == 'SUN': continue
+            if o.animation_data: o.animation_data_clear()
+            o.hide_render = o.hide_viewport = cname != SETN
+r.resolution_x, r.resolution_y = 540, 960; sc.cycles.samples = 8; r.use_motion_blur = False; r.use_compositing = False
+sc.cycles.use_denoising = True; r.image_settings.file_format = 'JPEG'
+cam = bpy.data.objects.new('SeatCam', bpy.data.cameras.new('SeatCam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 30
+for job in JOBS:
+    rig_n, root_n, f = job.split(':'); f = int(f); sc.frame_set(f)
+    rig = bpy.data.objects[rig_n]; root = bpy.data.objects[root_n]
+    pv = rig.matrix_world @ rig.pose.bones['mixamorig:Hips'].head
+    yaw = root.matrix_world.to_euler().z; fwd = Vector((math.cos(yaw), math.sin(yaw), 0)); left = Vector((-fwd.y, fwd.x, 0))
+    for nm, d in (('front', fwd), ('side', left), ('34', (fwd + left).normalized())):
+        cam.location = pv + d * 2.0 + Vector((0, 0, 0.25)); cam.rotation_euler = (pv + Vector((0, 0, 0.1)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        r.filepath = os.path.join(OUT, f'seat_{rig_n}_{f}_{nm}.jpg'); bpy.ops.render.render(write_still=True)

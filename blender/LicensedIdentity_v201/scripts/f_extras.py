@@ -27,8 +27,10 @@ for nm, f in PF.items():
             XA.handL(s, f, (0.42, sg * 0.16, 0.76), (1, -sg * 0.1, -0.2), (0, 0, -1), 1.0, 'out'); XA.grip(f, s, 'relaxed')
     XA.body(f, 10 if nm == 'seated' else 2, -24 if nm == 'look_up' else (8 if nm == 'seated' else 0), 0, 0)
 XA.finalize(breathe=False)
+PELV = {}
 for nm, f in PF.items():
     sc.frame_set(f); vl.update()
+    PELV[nm] = (SUPSRC.matrix_world @ SUPSRC.pose.bones['mixamorig:Hips'].head) - V((XR.location.x, XR.location.y, 0))
     POSES[nm] = cast.bake_pose(SUPSRC, [o for o in SUPMP.values() if o.type == 'MESH'], 'Extra_' + nm, A.lib(), decimate=0.22)
 for o in SUPMP.values(): o.hide_render = True; o.hide_viewport = True
 rx = random.Random(9)
@@ -63,6 +65,29 @@ for i, (x, y, yaw, pose) in enumerate(((-6, 6.4, -90, 'talk'), (-5.3, 6.6, 90, '
 for i, (x, y) in enumerate(((-4.6, 1.55), (-2.6, 1.55), (0.6, 1.55), (2.6, 1.55), (4.6, 1.55), (0.6, 4.4), (2.6, 4.4))):
     extra('seated', LOC(OO, x + rx.uniform(-0.2, 0.2), y + 0.0, 0.0), 90 + rx.uniform(-10, 10), i + 7)
 extra('talk', LOC(OO, -1.4, 3.6, 0), -150, 2); extra('idle', LOC(OO, -0.9, 3.9, 0), 20, 5)
+# SEATING RULE: every seated extra sits on a chair (nearest desk chair turned to face him, seat centre under the pelvis)
+import seatfit
+chairs = [o for o in C_OFF.objects if o.name.startswith('Chair') and o.type == 'MESH']
+used = set()
+for x_ in [o for o in C_EX.objects if o.name.startswith('X_seated')]:
+    sc.frame_set(1); vl.update()
+    pv = x_.matrix_world @ PELV['seated']
+    cands = [c for c in chairs if c not in used]
+    if not cands: break
+    ch = min(cands, key=lambda c: (c.matrix_world.translation.xy - pv.xy).length); used.add(ch)
+    seat, cen, bdir = seatfit.measure(ch)
+    fwd = V((math.cos(x_.rotation_euler.z), math.sin(x_.rotation_euler.z), 0))
+    if bdir.length > 0:
+        a_ = math.atan2(-fwd.y, -fwd.x) - math.atan2(bdir.y, bdir.x)
+        ch.matrix_world = Matrix.Translation(cen) @ Matrix.Rotation(a_, 4, 'Z') @ Matrix.Translation(-cen) @ ch.matrix_world; vl.update()
+        seat, cen, bdir = seatfit.measure(ch)
+    ch.location += V((pv.x - cen.x, pv.y - cen.y, 0)) - fwd * 0.03; vl.update()
+    seat, cen, bdir = seatfit.measure(ch)
+    dz = seat + 0.10 - pv.z
+    for fc_owner in (x_,):
+        if x_.animation_data: x_.animation_data_clear()
+    x_.location.z += dz
+    print('SEATFIT extra', x_.name, 'chair', ch.name, 'dz %+.3f' % dz)
 # booth technicians behind the monitor cart; bank teller + queue; the kid at the arcade cabinet
 extra('talk', LOC(BO, -1.25, 3.45, 0), -70, 1); extra('idle', LOC(BO, -0.15, 3.7, 0), -100, 4)
 extra('idle', LOC(KO, 0.9, 3.65, 0), -90, 6); extra('phone', LOC(KO, -2.6, 0.2, 0), 90, 8); extra('idle', LOC(KO, -1.4, 0.0, 0), 80, 9)

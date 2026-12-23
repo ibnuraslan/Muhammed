@@ -43,7 +43,7 @@ def build(O, ui):
     def ph(aid, size, loc, rz=0, axis='max', rx=0):
         try: P.append(A.place(A.ph(aid, size=size, axis=axis), C, L(*loc), (rx, 0, rz), name='Apt_' + aid)); return P[-1]
         except Exception as e: print('apt prop', aid, e)
-    ph('sofa_02', 2.1, (0, 1.45, 0), 180)
+    ph('sofa_02', 2.1, (0, 1.55, 0), 0)
     ph('throw_pillows_01', 0.5, (-0.6, 1.55, 0.45), 190); ph('throw_pillows_01', 0.5, (0.7, 1.55, 0.45), 160)
     ph('modern_coffee_table_02', 1.1, (0, 0.35, 0), 0)
     ph('wooden_bookshelf_worn', 1.9, (-2.75, 1.8, 0), 90, axis='z')

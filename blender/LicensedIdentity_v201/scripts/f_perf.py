@@ -808,6 +808,19 @@ for k, rr_ in RANGES.items():
     for o in MESHES[k]: show_ranges(o, rr_)
 # ---------------- bake all actors
 for a in ACT.values(): a.finalize()
+import seatfit
+SEATS = [(LEAD, 100, [OB['Stool']], {1}, True), (EMP, 6060, [OB['Stool']], {5956}, False),
+         (LEAD, 400, [OB['VisitorChair']], {317}, True), (DBL, 5800, [OB['VisitorChair']], {5726}, False),
+         (EMP, 400, [OB['EmpChair']], {317}, True), (EMP, 2600, [OB['EmpChair']], {2503}, False),
+         (LEAD, 1700, [OB['Apt_sofa_02']], {1631}, True)]
+cafe = [o for o in C_ST.objects if o.name.startswith('Cafe_chair')]
+cafe.sort(key=lambda o: o.matrix_world.translation.y)
+if len(cafe) >= 2: SEATS += [(LEAD, 1100, [cafe[0]], {1025}, True), (EMP, 1100, [cafe[1]], {1025}, True)]
+SEAT_REPORT = []
+for act, f, objs, sfs, turn in SEATS:
+    try: SEAT_REPORT.append(seatfit.fit(act, f, objs, sfs, turn=turn)); act.finalize()
+    except Exception as e: SEAT_REPORT.append(f'SEATFIT FAIL {act.name} f{f} {e}')
+for l_ in SEAT_REPORT: print(l_)
 for fn in DEFER: fn()
 for fn in DEFER_LATE: fn()
 capm = mat_basic('GuardCap', '#141B2E', rough=0.6); lensm = mat_basic('GuardShades', '#050505', rough=0.08, metal=0.3)
