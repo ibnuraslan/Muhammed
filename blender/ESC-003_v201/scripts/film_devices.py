@@ -183,7 +183,7 @@ ring('SealRing', DRAIN + V((0, 0, 0.05)), 0.9, LIME, 882, 930, 0.025, 10.0)
 # manhole gets a seal disc too
 bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=40, radius1=0.56, radius2=0.56, depth=0.02)
 me = bpy.data.meshes.new('ManholeSeal'); bm.to_mesh(me); bm.free(); me.materials.append(M_SEAL)
-MS = OB.new('ManholeSeal', me); C_FX.objects.link(MS); MS.location = (9.0, -2.0, 0.02); pop(MS, 905, 6)
+MS = OB.new('ManholeSeal', me); C_FX.objects.link(MS); MS.location = (9.0, -2.0, 0.05); pop(MS, 905, 6)
 # city-wide: orange glowing seal discs pop in a ripple outward from his drain (exaggerated 9 m icons at intersections)
 M_SEALG = emat('SealGlow', '#FF8A2A', 5.0)
 base = bpy.data.meshes.new('SealDisc'); bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=9.0, radius2=9.0, depth=0.3)

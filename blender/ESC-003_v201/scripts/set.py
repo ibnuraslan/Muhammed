@@ -348,7 +348,7 @@ bus, _ = prop(f'{GLB}/bus.glb', 'Bus', 12.2, 'x', (40, 5.0, 0.0), math.radians(1
 for k, (x, y, rz) in enumerate(((-29.0, 8.6, math.radians(90)), (-61.0, -8.6, math.radians(270)))):
     prop(f'{GLB}/tlight2.glb', f'TrafficLight{k}', 5.4, 'z', (x, y, SW_H), rz)
 prop(f'{GLB}/hydrant.glb', 'Hydrant', 0.8, 'z', (-4.2, -8.0, SW_H), math.radians(10))
-prop(f'{GLB}/manhole.glb', 'Manhole', 0.95, 'x', (9.0, -2.0, -0.01), 0.0)
+prop(f'{GLB}/manhole.glb', 'Manhole', 0.95, 'x', (9.0, -2.0, 0.022), 0.0)    # on top of the asphalt (road top z 0.02)
 prop(f'{GLB}/barrier.glb', 'BarrierA', 2.0, 'y', (-24, -7.9, SW_H), math.radians(90)) if False else None
 # storm drain: a slotted grate in the gutter by the curb at x=3.5 (procedural, cast iron)
 M_IRON = mat_basic('CastIron', '#2B2E31', 0.45, 0.7)
