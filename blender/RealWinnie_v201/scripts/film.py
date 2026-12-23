@@ -1154,9 +1154,9 @@ ck(1, 1, f1 + V((0.55, 0.05, 0.02)), f1 + V((0, 0.05, -0.02)), 50, 8)
 ck(1, 8, f1 + V((0.50, 0.04, 0.02)), f1 + V((0, 0.05, -0.02)), 52, 8)
 ck(1, 12, f1 + V((0.55, 0.0, 0.08)), f1 + V((0, 0.08, 0.02)), 50, 8)
 MOTH_C = LOGP + V((1.9, 0.8, 0.35))
-ck(1, 22, f1 + V((-0.32, -0.7, 0.12)), MOTH_C, 30, 8)
-ck(1, 45, f1 + V((-0.22, -0.95, 0.08)), MOTH_C, 32, 8)
-ck(1, 70, H1 + V((1.4, 3.2, 1.1)), MOTH_C, 40, 8)
+ck(1, 22, f1 + V((0.45, -0.75, 0.12)), MOTH_C, 30, 8)      # over his RIGHT shoulder: head + rifle frame-left, the mother clear
+ck(1, 45, f1 + V((0.55, -1.0, 0.10)), MOTH_C, 32, 8)
+ck(1, 70, H1 + V((1.9, 3.0, 1.1)), MOTH_C, 40, 8)           # passes outside his right arm (>0.8 m), never through him
 ck(1, 94, LOGP + V((1.2, -3.0, 1.0)), MOTH_C, 32, 8)
 # --- B2 orbit round the mother (flank, still) at snow level; the cub pops up behind her
 ck(2, 95, LOGP + V((1.15, -2.9, 1.0)), MOTH_C, 32, 8)

@@ -96,3 +96,12 @@ Faults and fixes (build v10, md5 1132d438…):
    (four moves), end card (Winnie + stamp) only the last 110 frames (1.8 s).
 7. Warm/bright interiors → bedroom and study light −40 % and cooler, interior sky strength 1.6 → 1.15, cooler study walls.
 - Re-rendering f1–240 and f400–2760 (≈1180 preview frames, 2 workers), then watch every frame, new preview, checks, package.
+
+## 23:45 UTC: natural-posture rule, split rendering, hook re-staged
+- NATURAL POSTURE (brief 2369d772): the hunter's kneel (B3a) replaced by a standing hip-bend over the cub; camera lowered so his face reads.
+  MAIN's crate squat kept (a real squat, heels down).
+- SPLIT RENDERING (brief d05f9ff1): packed preview-ready build v12 + `render_range.sh` + `RENDER_READY.md` pushed (23:28). No helper
+  segments on the branch yet, so all ranges are queued here (2 workers, 2 threads each).
+- Watched new frames 1–69 and 241–537. Fault found: the hook camera went behind his LEFT shoulder (his head hid the mother) and
+  then passed through his raised arm (f51–55). Fixed in `film.py` (build v13): camera over his RIGHT shoulder, the mother clear past
+  his head, the move goes outside his arm. f13–240 re-render from v13; everything else is unchanged from v12.
