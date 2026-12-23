@@ -63,9 +63,8 @@ for k in range(4):
 FC_P = V((-18.80, 0.36, DT))
 box('FlipClock', (0.11, 0.24, 0.13), FC_P + V((0, 0, 0.065)), M_DARK, coll_=C_PROP, bev=0.008)
 M_FCTXT = mat_basic('FlipTxt', '#F4F1E8', 0.4, emit=0.3)
-fc_a = text_obj('FlipClockA', '23:59', 0.055, FC_P + V((0.057, 0, 0.066)), (math.pi / 2, 0, math.pi / 2), M_FCTXT, C_PROP)
-fc_b = text_obj('FlipClockB', '1 DAY', 0.05, FC_P + V((0.057, 0, 0.066)), (math.pi / 2, 0, math.pi / 2), mat_basic('FlipTxtY', '#F2C230', 0.4, emit=0.6), C_PROP)
-box('FlipClockSplit', (0.002, 0.22, 0.003), FC_P + V((0.056, 0, 0.066)), mat_basic('Split', '#0B0E10', 0.5), coll_=C_PROP)
+fc_a = text_obj('FlipClockA', '23:59', 0.062, FC_P + V((0.062, 0, 0.070)), (math.pi / 2, 0, math.pi / 2), M_FCTXT, C_PROP)
+fc_b = text_obj('FlipClockB', '1 DAY', 0.056, FC_P + V((0.062, 0, 0.070)), (math.pi / 2, 0, math.pi / 2), mat_basic('FlipTxtY', '#F2C230', 0.4, emit=0.6), C_PROP)
 show_ranges(fc_a, [(1, 251)]); show_ranges(fc_b, [(252, 2040), (3773, FEND)]); show_ranges(fc_a, [(1, 251)])
 FLAP_P = OB.new('FlapPivot', None); C_PROP.objects.link(FLAP_P); FLAP_P.location = FC_P + V((0.058, 0, 0.066))
 flap = box('FlipFlap', (0.004, 0.2, 0.055), (0, 0, 0.0275), M_DARK, coll_=C_PROP); flap.parent = FLAP_P

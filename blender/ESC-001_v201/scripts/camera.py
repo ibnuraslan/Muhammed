@@ -27,8 +27,8 @@ ck(1, 62, F1 + V((-0.62, -0.26, 0.05)), FACE_P(62) + V((0, 0.08, 0)), 42, 5.6)  
 ck(1, 82, V((-18.25, -0.85, 1.34)), FACE_P(82) + V((-0.25, 0, -0.12)), 34, 5.6)            # round his left side (open air)
 ck(1, 100, V((-17.58, -0.42, 1.47)), LAP_P + V((-0.12, 0, 0.13)), 40, 8)                    # over his shoulder: the red-X screen
 ck(1, 112, V((-17.50, -0.30, 1.50)), LAP_P + V((-0.13, 0, 0.14)), 42, 8)
-ck(1, 118, V((-17.30, -0.05, 1.95)), V((-19.4, 0.0, 1.8)), 30, 8)                         # up and over his head (clear by 0.5 m)
-ck(1, 128, V((-17.15, 0.62, 1.85)), V((-19.4, 0.1, 1.75)), 26, 8)          # pull back over his shoulder to the wall map
+ck(1, 121, V((-17.42, -0.22, 2.10)), LAP_P + V((-0.13, 0, 0.14)), 34, 8)                   # rise straight up (head stays below the lens)
+ck(1, 132, V((-17.15, 0.62, 1.90)), V((-19.4, 0.1, 1.75)), 26, 8)                          # then pan to the wall map          # pull back over his shoulder to the wall map
 ck(1, 160, V((-16.75, 0.95, 1.85)), V((-19.6, 0.1, 1.9)), 22, 8)          # map + envelope streams + him
 ck(1, 196, V((-16.90, 1.60, 1.60)), V((-18.40, 0.70, 1.15)), 26, 8)          # streams into the printer, MAIN in frame
 ck(1, 228, V((-18.32, 0.60, 0.95)), FC_P + V((0.05, 0, 0.066)), 48, 11)      # flip clock macro ("1 DAY" at 252)
@@ -86,8 +86,8 @@ ck(3, 1827, V((WX1 + 0.9, WY1 - 1.4, 2.3)), (V((WX1, WY1, 0.6)) + MIA_P) / 2, 26
 MB = V((WX1, WY1, 0)); UB = (MB - V((BOARD_P.x, BOARD_P.y, 0))).normalized(); PB = V((-UB.y, UB.x, 0))
 ck(3, 1851, MB + UB * 3.0 + PB * 0.35 + V((0, 0, 1.45)), FACE_P(1851), 32, 5.6)       # push in on the board line, he turns to the lens
 ck(3, 1930, MB + UB * 1.8 + PB * 0.35 + V((0, 0, 1.40)), FACE_P(1930), 40, 5.6)
-ck(3, 1965, MB + UB * 1.7 + PB * 0.45 + V((0, 0, 1.22)), BOARD_P + V((0, 0, -0.6)), 45, 8)   # rack to the TALLY behind him
-ck(3, 2005, MB + UB * 1.5 + PB * 0.55 + V((0, 0, 1.20)), BOARD_P + V((0, 0, -0.6)), 50, 8)
+ck(3, 1965, MB + UB * 1.7 + PB * 0.30 + V((0, 0, 1.22)), BOARD_P + V((0, 0, -0.6)), 35, 8)   # rack to the TALLY behind him
+ck(3, 2005, MB + UB * 1.5 + PB * 0.30 + V((0, 0, 1.20)), BOARD_P + V((0, 0, -0.6)), 38, 8)
 ck(3, 2040, MB + UB * 1.4 + PB * 0.40 + V((0, 0, 1.40)), FACE_P(2029), 44, 5.6)
 # ---------------------------------------------------------------- S4: the lone reader -> stands -> the field -> calendar -> podium
 ck(4, 2041, V((-19.35, 1.10, 1.50)), CHEST(2060) + V((0.0, 0, 0.18)), 28, 5.6)       # front 3/4 (desk-wall gap)
