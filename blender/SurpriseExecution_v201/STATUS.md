@@ -120,3 +120,11 @@
   both guards whole, hands on MAIN's arms), and in 5a the 30 mm lens cut the guards' heads at the frame edges so they read as
   headless (5a/5g now 21–24 mm, all three whole).
 - Pass on build p17; 1369/1635 frames valid. **ETA ≈ 23:00 UTC** (incl. re-renders), then assembly + final watch + checks + package.
+
+## 23:40 UTC (T+11:10): preview complete and watched, package pushed (director review pending)
+- All 1635 preview frames rendered and watched (contact pages of every frame; every fixed range re-watched). Late fixes:
+  5f/5k look-backs showed an all-white eye from the far side (camera moved to the side he looks to); **NATURAL POSTURE / SEATING
+  rules applied**: no kneeling in this film; seat check found the judge sunk 1,585 verts into his chair and his forearms in the bench
+  top → raised onto the seat, fist lifted; re-check 0. MAIN's seats (court chair, cot) 0.
+- Final: style_check PASS 4/5; grade luma 91 / p2 17 / p98 193 / SD 51 / colourfulness 49; packed 91.4 MB (render-checked against the
+  preview); 2K 55 MB. Nothing sent to the client.

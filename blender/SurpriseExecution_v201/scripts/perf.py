@@ -75,7 +75,7 @@ CH.EXPR.update({
 # ================================================================== JUDGE (seated behind the bench, facing -Y)
 JR = (0.0, 7.55, 0.45)
 rkey(JUDGE, 1, JR, (0, 0, -90))
-legs(JUDGE, 1, 'sit', d=0.30)
+legs(JUDGE, 1, 'sit', d=0.16)      # pelvis ON the seat (seat check: d=0.30 sank 1,585 verts into it)
 SB = OB['SoundBlock']; SB.location = (-0.36, 6.9, BENCH_TOP + 0.0175)        # on his right (-X), within reach
 BLOCK_TOP = V((SB.location.x, SB.location.y, BENCH_TOP + 0.035))
 # the gavel: one baked mesh, handle along its longest axis
@@ -129,7 +129,7 @@ def key_hand_matrix(a, side, f, Bw, pk='low'):
     ik.influence = 1.0; ik.keyframe_insert('influence', frame=f); cr.influence = 1.0; cr.keyframe_insert('influence', frame=f)
 for c in list(JRIG.pose.bones[P_ + 'RightForeArm'].constraints): pass
 # IK tail = the wrist (forearm tail) = the hand bone head: the target sits at the bone head, rotation copied to the hand
-HANDLE_DIR = V((0.30, 1.0, 0.12)).normalized()     # from the head back toward his fist (toward the judge, up a little)
+HANDLE_DIR = V((0.30, 1.0, 0.40)).normalized()   # fist lifted clear of the bench top (seat/bench check)     # from the head back toward his fist (toward the judge, up a little)
 def slam(f_imp, rise=10, up=0.30):
     """raise -> strike the block at f_imp -> small rebound -> rest on the block"""
     for df, dz, tilt in ((-rise - 8, 0.06, 0.0), (-rise, up, 0.55), (-3, 0.10, 0.2), (0, 0.0, 0.0), (3, 0.025, 0.0), (7, 0.0, 0.0)):
@@ -161,7 +161,7 @@ GAV.matrix_parent_inverse = Matrix.Identity(4)
 GAV.matrix_basis = GAV_IN_BONE @ GAV.matrix_basis.inverted() @ GAV.matrix_basis if False else GAV_IN_BONE
 # (Child Of with identity inverse: world = bone_world @ basis -> basis = mesh->bone transform)
 # left hand: on the bench at rest, the "one condition" finger 229-280 and 2796-2840
-JL_REST = lambda f: (W(JUDGE, f, (0.48, 0.22, 0.97)), WD(JUDGE, f, (0.9, 0.1, -0.2)), WD(JUDGE, f, (0, 0, -1)))
+JL_REST = lambda f: (W(JUDGE, f, (0.50, 0.24, 1.03)), WD(JUDGE, f, (0.9, 0.1, -0.2)), WD(JUDGE, f, (0, 0, -1)))
 for f in (1, 225, 290, 2790, 2850, FEND):
     hand(JUDGE, 'L', f, *JL_REST(f), 1.0, 'out'); grip(JUDGE, f, 'L', 'relaxed')
 # ("one condition"): no raised finger (his fused fingers read as a claw up close); the left palm presses flat on the bench

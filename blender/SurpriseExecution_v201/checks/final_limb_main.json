@@ -1,0 +1,174 @@
+{
+ "step": 6,
+ "frames_checked": 545,
+ "hits": {
+  "2023": {
+   "body>Cot_Pillow": 1036
+  },
+  "2029": {
+   "body>Cot_Pillow": 993
+  },
+  "2035": {
+   "body>Cot_Pillow": 885
+  },
+  "2041": {
+   "body>Cot_Pillow": 850
+  },
+  "2047": {
+   "body>Cot_Pillow": 850
+  },
+  "2053": {
+   "body>Cot_Pillow": 857
+  },
+  "2059": {
+   "body>Cot_Pillow": 869
+  },
+  "2065": {
+   "body>Cot_Pillow": 847
+  },
+  "2071": {
+   "body>Cot_Pillow": 832
+  },
+  "2077": {
+   "body>Cot_Pillow": 836
+  },
+  "2083": {
+   "body>Cot_Pillow": 835
+  },
+  "2089": {
+   "body>Cot_Pillow": 835
+  },
+  "2095": {
+   "body>Cot_Pillow": 831
+  },
+  "2101": {
+   "body>Cot_Pillow": 830
+  },
+  "2107": {
+   "body>Cot_Pillow": 825
+  },
+  "2113": {
+   "body>Cot_Pillow": 821
+  },
+  "2119": {
+   "body>Cot_Pillow": 814
+  },
+  "2125": {
+   "body>Cot_Pillow": 811
+  },
+  "2131": {
+   "body>Cot_Pillow": 811
+  },
+  "2137": {
+   "body>Cot_Pillow": 804
+  },
+  "2143": {
+   "body>Cot_Pillow": 794
+  },
+  "2149": {
+   "body>Cot_Pillow": 777
+  },
+  "2155": {
+   "body>Cot_Pillow": 754
+  },
+  "2161": {
+   "body>Cot_Pillow": 749
+  },
+  "2167": {
+   "body>Cot_Pillow": 755
+  },
+  "2173": {
+   "body>Cot_Pillow": 772
+  },
+  "2179": {
+   "body>Cot_Pillow": 796
+  },
+  "2185": {
+   "body>Cot_Pillow": 824
+  },
+  "2233": {
+   "body>Cot_Pillow": 837
+  },
+  "2239": {
+   "body>Cot_Pillow": 836
+  },
+  "2245": {
+   "body>Cot_Pillow": 836
+  },
+  "2251": {
+   "body>Cot_Pillow": 832
+  },
+  "2257": {
+   "body>Cot_Pillow": 830
+  },
+  "2263": {
+   "body>Cot_Pillow": 830
+  },
+  "2269": {
+   "body>Cot_Pillow": 829
+  },
+  "2275": {
+   "body>Cot_Pillow": 828
+  },
+  "2281": {
+   "body>Cot_Pillow": 825
+  },
+  "2287": {
+   "body>Cot_Pillow": 821
+  },
+  "2293": {
+   "body>Cot_Pillow": 817
+  },
+  "2299": {
+   "body>Cot_Pillow": 817
+  },
+  "2305": {
+   "body>Cot_Pillow": 816
+  },
+  "2311": {
+   "body>Cot_Pillow": 818
+  },
+  "2317": {
+   "body>Cot_Pillow": 827
+  },
+  "2401": {
+   "body>Cot_Pillow": 884
+  },
+  "2407": {
+   "body>Cot_Pillow": 834
+  },
+  "2413": {
+   "body>Cot_Pillow": 822
+  },
+  "2419": {
+   "body>Cot_Pillow": 824
+  },
+  "2425": {
+   "body>Cot_Pillow": 833
+  },
+  "2509": {
+   "body>Cot_Mattress": 15
+  },
+  "2515": {
+   "body>Cot_Mattress": 272
+  }
+ },
+ "ranges": [
+  [
+   2023,
+   2185
+  ],
+  [
+   2233,
+   2317
+  ],
+  [
+   2401,
+   2425
+  ],
+  [
+   2509,
+   2515
+  ]
+ ]
+}
