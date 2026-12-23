@@ -374,8 +374,8 @@ for fc in iter_fcurves(HUNT.animation_data.action):
             if 330 <= k.co.x < 414: k.interpolation = 'LINEAR'
 # head acting on the guilty close-up (no face keys on this rig): looks down at the cub, a slow shake, a sigh, eyes up
 _hb = HUNT.pose.bones['head']; _nb = HUNT.pose.bones['neck']
-for f, hv, nv in ((241, (14, 0, 0), (0, 0, 0)), (256, (26, 6, -4), (6, 0, 0)), (269, (30, -8, 6), (8, 0, 0)), (282, (24, 10, -4), (6, 0, 0)),
-                  (296, (32, -6, 3), (10, 0, 0)), (312, (12, 4, 0), (2, 0, 0)), (330, (16, 0, 0), (0, 0, 0))):
+for f, hv, nv in ((241, (6, 0, 0), (0, 0, 0)), (256, (12, 8, -5), (2, 0, 0)), (269, (14, -9, 7), (3, 0, 0)), (282, (8, 11, -4), (2, 0, 0)),
+                  (296, (15, -7, 4), (3, 0, 0)), (312, (2, 4, 0), (0, 0, 0)), (330, (6, 0, 0), (0, 0, 0))):
     _hb.rotation_euler = [r(a) for a in hv]; _hb.keyframe_insert('rotation_euler', frame=f)
     _nb.rotation_euler = [r(a) for a in nv]; _nb.keyframe_insert('rotation_euler', frame=f)
 RIFLE = relink(OB['rifle'], C_CH); RIFLE.parent = None
@@ -501,8 +501,8 @@ show_tree([CUBP] + CUBP_M, [(415, 743)])
 MS = V((x2 + 1.75, -1.0, 0.0))
 stance(1, x2 + 40, 60, -30, 0)                       # off set during S1
 stance(415, MS.x, MS.y, 0.0, 200)
-stance(526, CRATE_C.x + 0.62, CRATE_C.y + 0.12, 0.0, 180)
-stance(642, CRATE_C.x + 0.62, CRATE_C.y + 0.02, 0.0, 180)
+stance(526, CRATE_C.x + 0.80, CRATE_C.y + 0.12, 0.0, 180)
+stance(642, CRATE_C.x + 0.78, CRATE_C.y + 0.02, 0.0, 180)
 legs(1, 'stand'); legs(415, 'stand'); legs(526, 'stand'); legs(540, 'crouch'); legs(590, 'crouch'); legs(612, 'stand'); legs(642, 'stand'); legs(652, 'crouch'); legs(743, 'crouch')
 body(415, 2, 4, -55, 0, -20); body(436, 2, 2, -48, 0, -18); body(448, 2, 0, 0, 2, 0); body(463, 3, 2, 8, 6, 0); body(490, 2, 0, 4, -3, 0); body(525, 3, 4, 2, 0, 0)
 body(526, 8, 18, 0, 0, 0); body(545, 22, 24, -4, 0, 0); body(560, 24, 26, -4, 0, 0); body(590, 14, 10, 0, 0, 0); body(615, 2, -2, 0, 3, 0); body(641, 2, 0, 4, 0, 0)
@@ -512,7 +512,7 @@ fb(526, 'focus', 8); fb(575, 'soft_smile', 8); fb(605, 'grin', 6); fb(628, 'prou
 fb(642, 'soft_smile', 6); fb(656, 'surprise_s', 6); fb(668, 'laugh', 6); fb(688, 'say_win', 4); fb(699, 'say_nie', 4); fb(712, 'grin', 6); fb(730, 'proud_s', 8)
 rest('R', 415); rest('L', 415); grip(RIGO, 1, 'R', 'relaxed'); grip(RIGO, 1, 'L', 'relaxed')
 # B4: the $20 note lies on the crate lid; his flat right hand presses it toward the hunter, then lifts off (fallback staging, no hand-over)
-NOTE_P = V((CRATE_C.x + 0.12, CRATE_C.y + 0.16, CRATE_TOP + 0.002))
+NOTE_P = V((CRATE_C.x + 0.27, CRATE_C.y + 0.14, CRATE_TOP + 0.002))
 rest('R', 526); rest('L', 526)
 hand('R', 540, NOTE_P + V((0.0, 0.0, 0.11)), WD(540, (1, 0.1, -0.2)), WD(540, (0, 0, -1)), 1.0, 'out')
 hand('R', 552, NOTE_P + V((0.02, 0.0, 0.035)), WD(552, (1, 0.1, -0.05)), WD(552, (0, 0, -1)), 1.0, 'out')
@@ -580,7 +580,7 @@ def main_copy(name):
             elif getattr(cn, 'target', None) is RIGO: cn.target = rg
     ms = []
     for o in MAIN_MESHES:
-        if o.hide_render: continue
+        if o.hide_render or o.name == 'Main_Footwear': continue
         o2 = o.copy(); C_CH.objects.link(o2); o2.parent = rg; o2.name = name + '_' + o.name
         for m in o2.modifiers:
             if m.type == 'ARMATURE': m.object = rg
@@ -906,7 +906,7 @@ UNDER = ink_text('PageUnderline', '______', 0.03, PAGE_C + V((0.005, 0.205, 0.00
 loose = []
 for i in range(3):
     lp = plane_obj(f'Loose{i}', 0.21, 0.297, bpy.data.materials.get('Paper') or mat_basic('Paper', '#F7EEDC', 0.6), C_FX)
-    p0 = PAGE_C + V((-0.05 + i * 0.03, 0.1 - i * 0.01, 0.004 + i * 0.002)); r0 = (0, 0, r(8 - 6 * i))
+    p0 = PAGE_C + V((0.27 + i * 0.03, 0.12 - i * 0.01, 0.004 + i * 0.002)); r0 = (0, 0, r(8 - 6 * i))
     lp.location = p0; lp.rotation_euler = r0; lp.keyframe_insert('location', frame=2392); lp.keyframe_insert('rotation_euler', frame=2392)
     lp.location = p0 + V((0.25 + i * 0.12, 0.05 - i * 0.04, 0.22 + i * 0.07)); lp.rotation_euler = (r(40 + 15 * i), r(-25 - 10 * i), r(30 * i))
     lp.keyframe_insert('location', frame=2425); lp.keyframe_insert('rotation_euler', frame=2425)
@@ -1004,7 +1004,7 @@ hold_gaps(RIGO, 60, ['Hips', 'UpLeg', 'Leg"', 'Foot'])
 CH.face_beats(BODY, FACE, FEND)
 CH.blinks(BODY, [430, 470, 520, 560, 635, 715, 760, 850, 930, 985, 1040, 1100, 1160, 1212, 1270, 1330, 1440, 1470])
 # MAIN only on screen f415-1482 (plus his copies)
-MAIN_VIS = [RIGO] + [o for o in OB if o.parent == RIGO and o.type == 'MESH'] + [CAPM]
+MAIN_VIS = [RIGO] + [o for o in OB if o.parent == RIGO and o.type == 'MESH' and o.name != 'Main_Footwear'] + [CAPM]
 for o in MAIN_VIS: show_ranges(o, [(415, 1482)])
 show_tree([HUNT, HUNTB], [(1, 641)])
 
@@ -1180,8 +1180,8 @@ ck(31, 500, W(500, 0.75, -0.55, 1.62), MF(500), 42, 4)
 ck(31, 525, W(525, 0.85, -0.45, 1.60), MF(525), 45, 4)
 # --- B4 down to the note on the crate, the flat hand; tilt up the sleeve to his grin on "soldier"
 ck(4, 526, CRATE_C + V((0.5, -1.3, 1.3)), NOTE_P + V((0, 0, 0.05)), 30, 8)
-ck(4, 545, NOTE_P + V((0.15, -0.7, 0.42)), NOTE_P + V((0, 0, 0.04)), 40, 8)
-ck(4, 590, NOTE_P + V((0.1, -0.65, 0.48)), NOTE_P + V((0, 0, 0.08)), 42, 8)
+ck(4, 545, NOTE_P + V((0.05, -1.35, 0.75)), NOTE_P + V((0.0, 0.05, 0.12)), 32, 8)
+ck(4, 590, NOTE_P + V((0.15, -1.25, 0.7)), NOTE_P + V((0.02, 0.05, 0.14)), 34, 8)
 ck(4, 600, W(600, 0.9, -0.5, 1.25), W(600, 0.0, -0.2, 1.2), 38, 5.6)
 ck(4, 615, W(615, 0.8, -0.35, 1.62), MF(615), 45, 4)
 ck(4, 641, W(641, 0.75, -0.30, 1.62), MF(641), 48, 4)
@@ -1217,8 +1217,9 @@ ck(8, 1149, wyh + V((0.6, -2.4, 1.5)), wyh + V((0.3, 0.6, 0.4)), 28, 8)
 # --- B9 tilt down from the sign to the gate; arc to his face between two bars
 ck(9, 1150, V((GX + 0.4, GY - 6.0, 3.0)), V((GX, GY, 3.5)), 26, 8)
 ck(9, 1185, V((GX + 0.6, GY - 5.0, 1.9)), V((GX, GY + 1.0, 1.0)), 26, 8)
-ck(9, 1210, MF(1215) + V((-1.05, -0.55, 0.0)), MF(1215), 40, 4)
-ck(9, 1242, MF(1240) + V((-0.85, -0.85, 0.02)), MF(1240), 44, 4)
+ck(9, 1200, V((GX - 0.7, GY - 1.2, 1.6)), MF(1205), 34, 5.6)
+ck(9, 1214, MF(1215) + V((-0.95, 1.0, 0.0)), MF(1215), 40, 4)
+ck(9, 1242, MF(1240) + V((-0.75, 1.1, 0.02)), MF(1240), 44, 4)
 # --- B10 push between the hats to Winnie; whip to his face; orbit across the nuzzle; pull back to reveal the visitors
 wz = BH(WINZ_ARM, 1290)
 ck(10, 1243, V((GX + 0.2, -3.9, 1.65)), wz, 30, 8)

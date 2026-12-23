@@ -53,3 +53,13 @@
   - the steam-wipe card never rendered (set changes read as hard cuts) → compositor steam white-out at f398–428 and f1134–1162.
   - bollard orbit passed through MAIN's back (f1081–1087) → orbit kept on the water side.
 - Render: 2 workers × 2 threads, 9–19 s/frame per worker (forest heaviest). Remaining ≈ 900 preview frames → **ETA ≈ 17:15 UTC**.
+
+## 16:25 UTC (T+3:55)
+- More faults found by watching and fixed (build v6, md5 84e58f7b…):
+  - his grey slides showed in every full-body shot (the visibility keys un-hid the hidden footwear) → footwear stays hidden; boots overlay only.
+  - the cub's sale crate read as an open box / showed stencil letters → the cub now sits on a closed vintage suitcase (no text); he kneels
+    beside it, clear of it, and his flat hand presses the $20 note; camera from the front (the knee and the cub no longer block the lens).
+  - the handwritten "Christopher" was hidden under the loose pages → pages moved aside before they flutter.
+  - hunter's head dropped so far the cap hid his face → softer head acting; gate close-up now from inside the open half of the gate.
+- Final re-render from v6 of every changed range (f241–330, 415–1482, 2158–2760; 880 preview frames), 2 workers. **ETA ≈ 17:30 UTC.**
+  Unchanged ranges (f1–240, 331–414, 1483–2157) were rendered from earlier builds whose content there is identical.

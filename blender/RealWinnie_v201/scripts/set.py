@@ -287,7 +287,7 @@ CAP = glb('cap', 0.27, coll_=C_LIB); BED = glb('bed', 2.05, coll_=C_LIB); INK = 
 BOOK2 = glb('books', 0.32, coll_=C_LIB); WIN = glb('window', 1.6, coll_=C_LIB); DLAMP = glb('desklamp', 0.48, axis='z', coll_=C_LIB)
 TENT = glb('tent', 4.2, coll_=C_LIB); FLAGP = glb('flagpole', 7.0, axis='z', coll_=C_LIB); ROPE = glb('rope', 0.55, coll_=C_LIB)
 IRONF = glb('fence', 2.4, coll_=C_LIB); TED = glb('teddy', 0.62, coll_=C_LIB)
-SALE_CRATE = join_copies(CRATEPH, 'SaleCrate', C2); _d = dims(SALE_CRATE); _s = 0.62 / max(_d.x, _d.y); SALE_CRATE.scale = (_s,) * 3; bpy.context.view_layer.update(); SALE_CRATE.location = (x2 + 0.9, -1.2, 0); SALE_CRATE.rotation_euler = (0, 0, math.radians(192)); bpy.context.view_layer.update(); SALE_CRATE.location.z -= min((SALE_CRATE.matrix_world @ V(c)).z for c in SALE_CRATE.bound_box)        # the cub sits on it in B4/B5
+SALE_CRATE = join_copies([SU2], 'SaleCrate', C2); _d = dims(SALE_CRATE); _s = 0.9 / max(_d.x, _d.y); SALE_CRATE.scale = (_s,) * 3; bpy.context.view_layer.update(); SALE_CRATE.location = (x2 + 0.9, -1.2, 0); SALE_CRATE.rotation_euler = (0, 0, math.radians(100)); bpy.context.view_layer.update(); SALE_CRATE.location.z -= min((SALE_CRATE.matrix_world @ V(c)).z for c in SALE_CRATE.bound_box)
 bpy.context.view_layer.update(); sc['SALE_CRATE'] = list(SALE_CRATE.location) + [SALE_CRATE.dimensions.z]
 for i, (dx, dy, o, rz) in enumerate(((3.2, 1.6, CR, 30), (3.9, 1.9, CR2, 5), (3.5, 2.5, CR, -20), (-3.5, 1.8, SU, 80), (-3.0, 2.2, SU2, 10),
                                       (-4.2, 1.4, BRL, 0), (6.5, 1.0, CR, 45), (-7.5, 2.0, CR2, 0), (8.6, 2.2, SU, 20), (-1.8, 2.4, SU2, -35))):
