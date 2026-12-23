@@ -100,3 +100,7 @@
 ## 20:13 UTC
 - Final re-render: 519/1272 frames (≈24 s/frame per worker, ≈12 s overall) → **ETA ≈ 22:45 UTC**. New frames watched
   (refusal, tear, dusk terrace, kitchen opening): clean.
+
+## 21:05 UTC
+- Final re-render: 792/1272 frames (≈24 s/frame per worker, ≈12 s overall) → **ETA ≈ 22:40 UTC**. Watched the new frames
+  (time-lapse, empty road + look-up, dish rattle, photo fall, crouch pickup): clean.
