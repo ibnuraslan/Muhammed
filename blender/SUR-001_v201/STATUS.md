@@ -54,3 +54,9 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Split render per the director protocol: `render_range.sh` + `RENDER_READY.md` pushed. Range 1 (f1–937) rendering here since 23:23,
   measured 12–14 s/frame (4 threads) → ETA ≈ 01:05 UTC. Captions rebuilt from the VO transcript (65 chunks + CC-BY line at end−10…end−5 s),
   SFX re-cued through the anchors (108 cues, visible sources only), `scripts/assemble_segments.sh` ready for the 540 preview and the 2K.
+
+## 23:58 UTC (T+3:53)
+- Range 1 (f1–937): 130/469 frames, ~12–14 s/frame (4 threads) → ETA ≈ 01:15 UTC. No helper segments on the branch yet.
+- Watched range-1 frames 1–259 (S1 hook, S2): hook, yellow knife rim (f13–75), eye ring pop (f97–117) clean. Fault: the S2 cross-section
+  sticker panel sat behind MAIN's head (parented 0.7 m in front of the camera, his face is closer) → panel moved to 0.25 m (same size on
+  screen). Frames f171–313 re-rendering from the fixed build (spliced into range 1 before encoding). Helper ranges 2–4 are unaffected.
