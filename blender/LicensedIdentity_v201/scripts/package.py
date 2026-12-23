@@ -8,15 +8,15 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2345
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 6113
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
-sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/FortyFruitTree_'
+r.filepath = '//render/LicensedIdentity_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
@@ -62,6 +62,13 @@ for im in list(bpy.data.images):
     im.user_remap(new); new.name = im.name + '_j'
 for im in list(bpy.data.images):
     if im.users == 0: bpy.data.images.remove(im)
+# images whose source file is gone (unused leftovers of library assets) would block pack_all: remap to neutral grey and log
+grey = None
+for im in list(bpy.data.images):
+    if im.source == 'FILE' and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath)):
+        if grey is None:
+            grey = bpy.data.images.new('MissingGrey', 4, 4); grey.generated_color = (0.5, 0.5, 0.5, 1)
+        print('MISSING_IMAGE', im.name, im.users); im.user_remap(grey); bpy.data.images.remove(im)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 bpy.ops.file.pack_all()
 try: sc.sequence_editor.strips_all

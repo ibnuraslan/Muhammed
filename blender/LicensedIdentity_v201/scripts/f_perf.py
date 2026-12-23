@@ -841,6 +841,17 @@ for o in {p_[0] for p_ in SEAT_POSE}:
     for fc in iter_fcurves(o.animation_data.action):
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
     SEAT_REPORT.append(f'SEATKEYS {o.name} ' + ' '.join(str(p_[1]) for p_ in SEAT_POSE if p_[0] is o))
+# the double stands in front of the visitor chair (5726-5745): the chair waits 30 cm back and rolls under him as he sits
+VCH_ = OB['VisitorChair']; sc.frame_set(5800); vl.update(); seated_loc = VCH_.location.copy()
+fwdD = DBL.WD(5800, (1, 0, 0)); fwdD.z = 0; fwdD.normalize(); back_loc = seated_loc - fwdD * 0.30
+# S11-S19 (2503-5725): the lead STANDS where he sat in S2, so the chair is rolled aside (it stood inside his legs)
+sc.frame_set(400); vl.update(); park_loc = VCH_.location.copy() + V((1.15, -0.55, 0))
+VCH_.location = park_loc; VCH_.keyframe_insert('location', frame=2503)
+for f_, l_ in ((5726, back_loc), (5746, back_loc), (5758, seated_loc)):
+    VCH_.location = l_; VCH_.keyframe_insert('location', frame=f_)
+for fc in iter_fcurves(VCH_.animation_data.action):
+    if fc.data_path == 'location':
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR' if int(kp.co.x) == 5746 else 'CONSTANT'
 for l_ in SEAT_REPORT: print(l_)
 for fn in DEFER: fn()
 for fn in DEFER_LATE: fn()
