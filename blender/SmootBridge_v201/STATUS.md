@@ -12,3 +12,20 @@
 - **YOUNG rig not available yet**: `claude/cast-nl-rigs` doesn't exist on the remote. Per the brief, I build the set and MAIN's shots first
   and pull YOUNG when `blender/characters/cast_nl/READY.md` lands.
 - Next: bridge set, then the MAIN acting and camera. No render timing measured yet.
+
+## 13:50 UTC (T+1:20)
+- YOUNG: the Tripo export (01a2a2e3, already exported, no credits spent) downloaded. Fallback rig built (`scripts/rig_young.py`):
+  MAIN's Mixamo skeleton fitted by landmarks + skin weights transferred by nearest surface. The pose sheet (kneel, all fours, prone,
+  push-up, walk) deforms cleanly. YOUNG B = navy jacket / bottle-green recolour. It will be replaced if the cast session's rig lands.
+- Set (`scripts/set.py`): bridge deck, granite curb, teal railings + balusters, lamp posts, expansion joints, drains, bollards, river,
+  stone piers, brick riverside rows, glass skyline, the generic Art-Deco tower (442.7 m = 260.4 smoots), sailboats, traffic (4 lanes).
+- Animation system: `scripts/body.py` is a full-body FK solver with analytic 2-bone arm IK and contact locks (feet, palms), baked
+  every frame. Pose library `scripts/poses.py` (stand, kneel, all fours, prone on forearms, push-up, walk).
+- Film (`scripts/film.py` → `film_props.py` → `film_devices.py` → `film_camera.py`, rebuilds in ~55 s): all 19 set-ups of the plan,
+  with highlight devices (outlines, rings, measure/dimension lines, glowing curb numbers), HUD counters, the logo paint can
+  (S10 + S19), the map world with flopping Smoots, the stack of 260 + 1 leg, and the frame-1 / final palm-slap loop.
+- 4 test-sheet rounds (48 + 44 + 33 + 9 frames) fixed: palm slap unreachable and on the wrong side, A sliding in the wide, camera
+  inside hair / an arm / the bridge deck (black frames), stack base inside the deck (moved to the far-bank promenade), lamp
+  posts in the S09 track, MAIN out of frame in the speed ramp, counter text order, map camera not on the route, phone tap hidden.
+- **Preview render started 13:48**: 540×960, every 2nd frame (30 fps), 5 spp + OIDN, motion blur, 2 workers × 2 threads.
+  Measured **15 s/frame per worker = 7.5 s/frame overall**; 1410 frames → **ETA ≈ 16:55 UTC**. Next: captions, SFX, checks.
