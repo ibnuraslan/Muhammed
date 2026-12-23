@@ -167,6 +167,32 @@ _n['Principled BSDF'].inputs['Sheen Weight'].default_value = 0.5
 # ================================================================== cars
 LIB_TAXI = OB['Lib_Taxi']; W_ = {k: OB['Lib_TaxiWheel_' + k] for k in ('FL', 'FR', 'RL', 'RR')}
 TAXI = OB.new('Taxi', LIB_TAXI.data); C_CARS.objects.link(TAXI)
+# steering wheel up 5 cm (its rim sat on the seated driver's lap): the wheel island = faces linked to the face above (0.6, 0.32, 0.5)
+import bmesh as _bm
+from mathutils.bvhtree import BVHTree as _BVH
+_b = _bm.new(); _b.from_mesh(LIB_TAXI.data); _b.faces.ensure_lookup_table()
+_seed = [f for f in _b.faces if 0.51 <= f.calc_center_median().x <= 0.68 and 0.17 <= f.calc_center_median().y <= 0.47 and 0.84 <= f.calc_center_median().z <= 0.92]
+print('WHEEL_SEED', len(_seed))
+_done = set(); _move = set()
+for _sf in _seed:
+    if _sf.index in _done: continue
+    _seen = set(); _st = [_sf]
+    while _st:
+        _f = _st.pop()
+        if _f.index in _seen: continue
+        _seen.add(_f.index)
+        for _e in _f.edges:
+            for _g in _e.link_faces:
+                if _g.index not in _seen: _st.append(_g)
+    _done |= _seen
+    _vs = {v for k in _seen for v in _b.faces[k].verts}
+    _x = [v.co.x for v in _vs]; _z = [v.co.z for v in _vs]
+    _ok = len(_seen) < 2000 and min(_x) > 0.40 and max(_x) < 0.80 and min(_z) > 0.78 and max(_z) < 1.20
+    print('WHEEL_ISL', len(_seen), round(min(_x), 2), round(max(_x), 2), round(min(_z), 2), round(max(_z), 2), _ok)
+    if _ok: _move |= _vs
+for v in _move: v.co.z += 0.05
+_b.to_mesh(LIB_TAXI.data); print('WHEEL_RAISED verts', len(_move))
+_b.free()
 TAXI_W = {}
 for k, w in W_.items():
     o = OB.new('TaxiWheel_' + k, w.data); C_CARS.objects.link(o); o.parent = TAXI; o.location = w.location; TAXI_W[k] = o

@@ -34,13 +34,15 @@ BMW.location = (-17.5, -3.05, 0.0); BMW.rotation_euler = (0, 0, 0)
 YOUNG.root.parent = TAXI
 for s in ('R', 'L'):
     YOUNG.T[s][0].parent = TAXI; YOUNG.T[s][1].parent = TAXI
-SEAT = (0.20, 0.33)
-YOUNG.STANCES = []; YOUNG.stance(1, SEAT[0], SEAT[1], 0, z=0.15)
+SEAT = (0.37, 0.40)
+YOUNG.STANCES = []; YOUNG.stance(1, SEAT[0], SEAT[1], 0, z=0.441)
 YOUNG.legs(1, 'sit'); YOUNG.body(1, 4, 0, 0)
 # car seat: thighs on the cushion, shins slanted forward to the pedals (feet stay on the cab floor, never under the car)
-YOUNG.LEGS[1].update({'LeftUpLeg': (95, 0, 0), 'RightUpLeg': (95, 0, 0), 'LeftLeg': (-55, 0, 0), 'RightLeg': (-55, 0, 0),
+YOUNG.LEGS[1].update({'LeftUpLeg': (80, 0, 0), 'RightUpLeg': (80, 0, 0), 'LeftLeg': (-66, 0, 0), 'RightLeg': (-66, 0, 0),
                       'LeftFoot': (-25, 0, 0), 'RightFoot': (-25, 0, 0)})
-WHEEL_C = V((0.56, 0.33, 0.98))
+# the stand-in body is too tall for this cab (head through the roof): scale 0.78 about the root -> head clears the headliner
+YOUNG.root.scale = (0.78, 0.78, 0.78)
+WHEEL_C = V((0.56, 0.33, 1.03))       # wheel raised 5 cm in film.py
 def y_wheel(side, f):
     sg = 1 if side == 'L' else -1
     YOUNG.hand(side, f, WHEEL_C + V((0.02, sg * 0.15, 0.03)), (0.25, 0, 1), (1, -sg * 0.3, 0), pk='low')
@@ -67,6 +69,8 @@ YOUNG.body(1390, 10, -4, 15, 0); YOUNG.body(1420, 14, -6, 20, 3); YOUNG.body(146
 YOUNG.fb(1396, 'angry_peak', 6); YOUNG.fb(1424, 'shout', 6); YOUNG.fb(1446, 'angry_s', 8); YOUNG.blink(1440, 1490)
 y_wheel('R', 1460); YOUNG.grip(1460, 'R', 'fist')
 YOUNG.fb(1900, 'laugh', 8); YOUNG.fb(1935, 'laugh', 6); YOUNG.fb(1970, 'smile', 8); YOUNG.body(1900, 8, -6, 60, 4); YOUNG.body(1960, 6, 4, 55, -3); YOUNG.blink(1950)
+YOUNG.hand('L', 1880, V((0.42, 0.80, 1.12)), (1, 0.1, 0), (0, 1, -0.3), pk='out')   # arm out over the sill, never through the door
+YOUNG.hand('L', 1897, V((0.40, 0.98, 1.10)), (1, 0.1, 0), (0, 1, -0.3), pk='out')
 YOUNG.hand('L', 1925, V((0.40, 0.93, 1.02)), (1, 0.1, 0), (0, 1, -0.3), pk='out'); YOUNG.grip(1925, 'L', 'flat')    # slaps the door sill
 YOUNG.hand('L', 1932, V((0.40, 0.95, 1.06)), (1, 0.1, 0), (0, 1, -0.3), pk='out'); y_wheel('L', 2010)
 y_wheel('R', 2190); y_wheel('L', 2190)

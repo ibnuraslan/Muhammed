@@ -164,3 +164,13 @@
   rig is READY it plugs into `rigs.json` and the faceless override switches off by itself (`camera.py`).
 - Rendering the 225 driver frames (2 workers, measured 17–23 s/frame per worker → ETA ≈ 23:55). Package built: 164.3 MB.
 - Final 1080×1920 96 spp: measured 410.7 s/frame on 4 CPU threads (frame 841).
+
+## 23:56 UTC (T+11:31) — SEATING RULE applied to the driver
+- body_prop_cross on the driver vs the taxi found him sitting THROUGH the bench (hips inside the backrest, thighs in the
+  cushion, feet through the floor and visible under the car, knees in the steering wheel, head in the headliner). Mapped
+  the cab (cushion top z 0.68, backrest face x 0.24, roof 1.51, floor 0.33, door panel y 0.66) and re-seated him:
+  pelvis on the cushion, back clear of the backrest, shins slanted to the pedals, the stand-in scaled 0.78 to fit the cab,
+  steering wheel raised 5 cm, seat moved toward the door so his arm still reaches the cop. Left arm now exits over the
+  sill before the door slap. Frame 1393: 0 crossings; full-film run at step 8 (before the last two tweaks): 0 except the
+  door-slap arm, fixed and re-checked (0). Front / side / 3-4 cut-away stills checked by eye.
+- Re-rendering the 225 driver frames now (2 workers, ETA ≈ 00:30); final full-film seat check running alongside.
