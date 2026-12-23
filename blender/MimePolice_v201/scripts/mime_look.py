@@ -83,24 +83,25 @@ def apply(rig, prefix='Main_'):
         c = sum(pts, Vector()) / len(pts); eyes.append(c)
     face, glove, mark, lip = [], [], [], []
     hand_b = {n for n in names if 'Hand' in n}
-    mouth_z = min(e.z for e in eyes) - 0.075
+    mouth_z = min(e.z for e in eyes) - 0.077
+    cy = (eyes[0].y + eyes[1].y) / 2
+    def seg_d(py, pz, y0, z0, z1):
+        zz = min(max(pz, z0), z1); return math.hypot(py - y0, pz - zz)
     for v, d in zip(body.data.vertices, dom):
         p = mw @ v.co
-        # face paint: everything above the neck band
         t = (p.z - 1.455) / 0.035; face.append(max(0.0, min(1.0, t)))
         glove.append(1.0 if d in hand_b else 0.0)
-        mk = 0.0
-        for c in eyes:
-            if p.x > c.x - 0.04:   # front of the face only (rig faces +X)
-                dy = abs(p.y - c.y); dz = p.z - c.z
-                # thin vertical tear-drop marks: above (brow) and below the eye
-                if dy < 0.0045 and (0.018 < dz < 0.040 or -0.042 < dz < -0.017): mk = 1.0
-        mark.append(mk)
-        lp = 0.0
-        if p.x > eyes[0].x - 0.02 and abs(p.y - (eyes[0].y + eyes[1].y) / 2) < 0.024 and abs(p.z - mouth_z) < 0.006: lp = 1.0
-        lip.append(lp)
+        dm = 1.0
+        if p.x > eyes[0].x - 0.045:      # front of the face only (rig faces +X)
+            for c in eyes:
+                dm = min(dm, seg_d(p.y, p.z, c.y, c.z + 0.020, c.z + 0.036), seg_d(p.y, p.z, c.y, c.z - 0.040, c.z - 0.019))
+        mark.append(dm)
+        dl = 1.0
+        if p.x > eyes[0].x - 0.02:
+            dl = math.hypot(max(0.0, abs(p.y - cy) - 0.020), (p.z - mouth_z) * 1.6)
+        lip.append(dl)
     _attr(body, 'facepaint', face); _attr(body, 'glove', glove); _attr(body, 'mimemark', mark); _attr(body, 'lipline', lip)
-    print('MIME masks: face', sum(1 for x in face if x > 0.5), 'glove', int(sum(glove)), 'marks', int(sum(mark)), 'lip', int(sum(lip)))
+    print('MIME masks: face', sum(1 for x in face if x > 0.5), 'glove', int(sum(glove)), 'marks', sum(1 for x in mark if x < 0.004), 'lip', sum(1 for x in lip if x < 0.005))
 
     m = bpy.data.materials[prefix + 'Skin']; N = m.node_tree.nodes; L = m.node_tree.links; P = N['Principled BSDF']
     src = P.inputs['Base Color'].links[0].from_socket
@@ -114,10 +115,14 @@ def apply(rig, prefix='Main_'):
     wcol = N.new('ShaderNodeMix'); wcol.data_type = 'RGBA'; wcol.blend_type = 'MULTIPLY'; wcol.inputs['Factor'].default_value = 1.0
     wcol.inputs[6].default_value = WHITE; L.new(tint.outputs['Result'], wcol.inputs[7])
     c1 = _mix(N, L, f1.outputs[0], src, wcol.outputs[2])
-    a_mk = N.new('ShaderNodeAttribute'); a_mk.attribute_name = 'mimemark'
-    c2 = _mix(N, L, a_mk.outputs['Fac'], c1, BLACK)
-    a_lp = N.new('ShaderNodeAttribute'); a_lp.attribute_name = 'lipline'
-    c3 = _mix(N, L, a_lp.outputs['Fac'], c2, LIP)
+    def band(attr, r0, r1):
+        a = N.new('ShaderNodeAttribute'); a.attribute_name = attr
+        mr_ = N.new('ShaderNodeMapRange'); mr_.interpolation_type = 'SMOOTHSTEP'; L.new(a.outputs['Fac'], mr_.inputs['Value'])
+        mr_.inputs['From Min'].default_value = r0; mr_.inputs['From Max'].default_value = r1
+        mr_.inputs['To Min'].default_value = 1.0; mr_.inputs['To Max'].default_value = 0.0
+        return mr_.outputs['Result']
+    c2 = _mix(N, L, band('mimemark', 0.0026, 0.0036), c1, BLACK)
+    c3 = _mix(N, L, band('lipline', 0.0035, 0.0050), c2, LIP)
     # sleeves on the forearms (stripes) and gloves
     a_arm = N.new('ShaderNodeAttribute'); a_arm.attribute_name = 'arm_flag'
     st = _stripes_node(N, L)
@@ -147,8 +152,59 @@ def apply(rig, prefix='Main_'):
     L.new(scol, mul.inputs[6]); L.new(fold.outputs['Result'], mul.inputs[7])
     L.new(mul.outputs[2], P.inputs['Base Color'])
     # ---------------- trousers + shoes black (texture shading kept)
-    for ob, val, hue_sat in ((trou, 0.16, 0.0), (foot, 0.12, 0.0)):
+    for ob, val, hue_sat in ((trou, 0.055, 0.0), (foot, 0.05, 0.0)):
         m = bpy.data.materials[ob.active_material.name]; N = m.node_tree.nodes; L = m.node_tree.links; P = N['Principled BSDF']
         hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = hue_sat; hs.inputs['Value'].default_value = val
         L.new(N['TEX_color'].outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], P.inputs['Base Color'])
     return body
+
+def add_beret(rig, glb_unused, coll, prefix='Main_'):
+    """black wool beret, sculpted (puffed crown + band + tiny stalk), sized to the hair slice it sits on,
+    parented to the head bone, band touching the hair, tilted to his left. (The Sketchfab beret was a hollow shell.)"""
+    import bmesh, mathutils
+    hair = bpy.data.objects[prefix + 'Hair']
+    inv = rig.matrix_world.inverted() @ hair.matrix_world
+    hp = [inv @ v.co for v in hair.data.vertices]
+    top = max(p.z for p in hp)
+    z0 = top - 0.055
+    sl = [p for p in hp if abs(p.z - z0) < 0.006]
+    cx = (max(p.x for p in sl) + min(p.x for p in sl)) / 2; cy = (max(p.y for p in sl) + min(p.y for p in sl)) / 2
+    rx = (max(p.x for p in sl) - min(p.x for p in sl)) / 2; ry = (max(p.y for p in sl) - min(p.y for p in sl)) / 2
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=32, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co
+        r = math.hypot(x, y)
+        # crown: wide soft disc, flatter underside, gathered toward the band
+        if z >= 0: v.co = Vector((x * 1.02, y * 1.02, z * 0.42))
+        else: v.co = Vector((x * (0.62 + 0.40 * (1 + z)), y * (0.62 + 0.40 * (1 + z)), z * 0.16))
+        # soft wool lumps
+        v.co.z += 0.03 * math.sin(3 * math.atan2(y, x)) * r
+    me = bpy.data.meshes.new('Mime_Beret'); bm.to_mesh(me); bm.free()
+    b = bpy.data.objects.new('Mime_Beret', me); coll.objects.link(b)
+    # scale: crown ~1.45x the head slice, band = slice size
+    S = mathutils.Matrix.Diagonal((rx * 1.36, ry * 1.46, 0.115, 1))
+    me.transform(S)
+    zmin = min(v.co.z for v in me.vertices)
+    for v in me.vertices: v.co.z -= zmin
+    # band (ring touching the hair) + stalk
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=False, segments=64, radius1=1.0, radius2=1.0, depth=1.0)
+    for v in bm.verts: v.co = Vector((v.co.x * rx * 1.04, v.co.y * ry * 1.04, (v.co.z + 0.5) * 0.022 - 0.004))
+    me2 = bpy.data.meshes.new('tmp'); bm.to_mesh(me2); bm.free()
+    bm = bmesh.new(); bm.from_mesh(me); bm.from_mesh(me2); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(me2)
+    for poly in me.polygons: poly.use_smooth = True
+    sub = b.modifiers.new('Sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
+    m = bpy.data.materials.new('BeretWool'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; p = N['Principled BSDF']
+    p.inputs['Base Color'].default_value = (0.02, 0.02, 0.025, 1); p.inputs['Roughness'].default_value = 0.9
+    p.inputs['Sheen Weight'].default_value = 0.35; p.inputs['Sheen Roughness'].default_value = 0.5
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 4
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.0006
+    L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], p.inputs['Normal'])
+    me.materials.append(m)
+    b.parent = rig; b.parent_type = 'BONE'; b.parent_bone = 'mixamorig:Head'
+    bpy.context.view_layer.update()
+    b.matrix_world = rig.matrix_world @ mathutils.Matrix.Translation((cx - 0.008, cy + 0.004, z0)) @ \
+        mathutils.Euler((math.radians(-11), math.radians(-5), 0), 'XYZ').to_matrix().to_4x4()
+    b['band_r'] = (rx, ry)
+    return b
