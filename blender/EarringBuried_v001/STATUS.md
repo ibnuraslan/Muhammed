@@ -78,3 +78,10 @@
   behind the cut plane (top face nudged down), section objects appear a few frames into the wipe. Verified on test stills.
 - Render switched to the fixed package (md5 40f19870...) at 01:55 UTC; frames 1-203 kept (they precede the first section and are
   unaffected), frames from 205 re-rendered. Measured 30-35 s/frame (rear macros up to 38 s); 622 frames left => ETA ~07:45 UTC.
+
+## 02:52 UTC: status 7
+- Watched preview frames 201-411 (0-6.85 s now watched): S3 section clean (back outlined on "much wider", hole outlined on
+  "than the hole", peel open/close), S4 rear 3/4 back sliding up the post clean.
+- Minor notes for the fix pass: a very faint cut line on the skin during the wipe (f221-225) and for ~0.1 s after the peel closes
+  (f321-325); the S3 section framing is a slow push for ~2.8 s (camera_check passes, but it is close to the 2 s framing rule).
+- Measured 32 s/frame over the last hour; 518 frames left => ETA ~07:25 UTC.
