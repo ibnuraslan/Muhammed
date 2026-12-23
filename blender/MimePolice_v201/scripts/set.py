@@ -310,7 +310,7 @@ def building(x0, w, side, h, mat, shop=True, idx=0):
         aw.location = (x0 + w / 2, yf + face * 0.06, 3.25); aw.rotation_euler = (0, 0, 0 if side > 0 else math.pi)
         bd = box(f'SignBoard_{side}_{idx}', (min(w * 0.6, 3.6), 0.06, 0.55), (x0 + w / 2, yf + face * 0.06, 3.95), M_SIGNBD[idx % 4], bev=0.015)
         tx = text_obj(f'SignTxt_{side}_{idx}', SHOPS[idx % len(SHOPS)], 0.30, M_SIGNTXT[0 if idx % 4 != 1 else 1])
-        tx.location = (x0 + w / 2, yf + face * 0.10, 3.95); tx.rotation_euler = (math.radians(90), 0, 0 if side < 0 else math.pi)
+        tx.location = (x0 + w / 2, yf + face * 0.10, 3.95); tx.rotation_euler = (math.radians(90), 0, 0 if side > 0 else math.pi)
     return body
 
 L_FLOWER = L_PLANT
@@ -374,7 +374,7 @@ pole = box('FlagPole', (0.05, 0.05, 2.6), (-9.0, 7.0, 12.3 + 1.3), M_IRON, bev=0
 M_FLAG = awning_mat('FlagMat', '#F1C42E', '#2E5DB4')
 fl = awning('Flag', 1.2, depth=0.8, drop=0.0, mat=M_FLAG); fl.location = (-8.4, 7.0, 13.4); fl.rotation_euler = (math.radians(90), 0, math.radians(90))
 text_obj('CHSign', 'PALACIO MUNICIPAL', 0.42, M_SIGNTXT[1]).location = (-9.0, 7.2, 3.5)
-OB['CHSign'].rotation_euler = (math.radians(90), 0, math.pi)
+OB['CHSign'].rotation_euler = (math.radians(90), 0, 0)
 
 # ================================================================= street furniture
 TL = inst(L_TL, 'TrafficLight', (-3.4, -4.45, 0.15), math.radians(180), 1.0)       # arm over the +X lane, facing incoming traffic

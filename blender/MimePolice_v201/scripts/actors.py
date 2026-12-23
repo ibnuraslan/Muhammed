@@ -83,7 +83,8 @@ class Actor:
             self.T[s] = (tgt, pole, ik, cr)
 
     # ------------------------------------------------ placement
-    def stance(self, f, x, y, yaw, z=0.0): self.STANCES.append((f, x, y, z, yaw))
+    def stance(self, f, x, y, yaw, z=0.0):
+        self.STANCES = [st for st in self.STANCES if st[0] != f]; self.STANCES.append((f, x, y, z, yaw))
     def walk(self, f0, f1, p0, p1, yaw=None, steps_per_s=1.9, kind='walk', stride=1.0):
         """linear root move p0->p1 over f0..f1 with a leg cycle; yaw defaults to the travel direction."""
         if yaw is None: yaw = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))

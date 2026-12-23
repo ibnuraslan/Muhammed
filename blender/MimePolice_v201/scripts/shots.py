@@ -28,7 +28,7 @@ BEETLE.rotation_mode = 'XYZ'
 for f, x in ((1540, 8.0), (1580, -5.6), (1600, -6.2), (1681, -6.2)):
     BEETLE.location = (x, 2.0, 0); BEETLE.rotation_euler = (0, 0, BEETLE_ROT + math.radians(180)); BEETLE.keyframe_insert('location', frame=f); BEETLE.keyframe_insert('rotation_euler', frame=f)
 show_ranges(BEETLE, [(1540, 1681)])
-BMW.location = (-12.5, -3.05, 0.0); BMW.rotation_euler = (0, 0, 0)
+BMW.location = (-17.5, -3.05, 0.0); BMW.rotation_euler = (0, 0, 0)
 
 # ================================================================== YOUNG: the taxi driver, sits in the taxi (carrier = taxi)
 YOUNG.root.parent = TAXI
@@ -94,7 +94,7 @@ SECOND.hand('R', 276, SECOND.W(276, 0.35, -0.35, 1.25), SECOND.WD(276, (0.6, 0.6
 SECOND.hand('R', 290, SECOND.W(290, 0.15, -0.55, 1.20), SECOND.WD(290, (0.2, 0.6, 0.7)), SECOND.WD(290, (0.4, 1, 0)), pk='low')
 SECOND.rest('R', 320)
 # S4a: by the parked BMW, fanning a second bribe (3 notes) in both hands; S5b on the zebra: shock, cap fling
-SECOND.stance(374, -12.2, -1.55, -95); SECOND.legs(374, 'stand'); SECOND.body(374, 10, 14, 0)
+SECOND.stance(374, -17.2, -1.55, -95); SECOND.legs(374, 'stand'); SECOND.body(374, 10, 14, 0)
 SECOND.hand('R', 374, SECOND.W(374, 0.38, -0.12, 1.12), SECOND.WD(374, (0.2, 0.4, 0.9)), SECOND.WD(374, (-1, 0, 0)), pk='low'); SECOND.grip(374, 'R', 'pinch')
 SECOND.hand('L', 374, SECOND.W(374, 0.36, 0.14, 1.08), SECOND.WD(374, (0.2, -0.3, 0.9)), SECOND.WD(374, (-1, 0, 0)), pk='low'); SECOND.grip(374, 'L', 'cup')
 SECOND.hand('R', 420, SECOND.W(420, 0.38, -0.06, 1.14), SECOND.WD(420, (0.2, 0.6, 0.8)), SECOND.WD(420, (-1, 0, 0)), pk='low')
@@ -224,7 +224,7 @@ MAIN.stance(1381, -0.6, -2.0, 180, z=0.0); MAIN.legs(1381, 'standwide')
 for f in range(1445, 1500, 10):
     k = (f - 1445) // 10
     for s, sg in (('R', -1), ('L', 1)):
-        MAIN.hand_local(s, f, (0.42, sg * (0.17 + (0.03 if k % 2 else -0.02)), 1.12 + (0.06 * sg if k % 2 else -0.06 * sg)), (0.1, sg * 0.2, 1), (1, 0, 0), pk='low'); MAIN.grip(f, s, 'fist')
+        MAIN.hand_local(s, f, (0.42, sg * (0.17 + (0.03 if k % 2 else -0.02)), 1.12 + (0.06 * sg if k % 2 else -0.06 * sg)), (0.1, sg * 0.2, 1), (1, 0, 0), pk='low'); MAIN.grip(f, s, 'cup')
 MAIN.rest('R', 1381); MAIN.rest('L', 1381)
 for f in (1458, 1478):
     MAIN.hand_local('R', f, (0.44, 0.0, 1.10), (0.2, 0, 1), (1, 0, -0.3), pk='low'); MAIN.grip(f, 'R', 'flat')

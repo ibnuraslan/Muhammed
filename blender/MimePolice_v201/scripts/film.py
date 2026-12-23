@@ -179,7 +179,7 @@ for m in LIB_TAXI.data.materials:
             p.inputs['Base Color'].default_value = (*srgb('#F5B800'), 1); p.inputs['Coat Weight'].default_value = 0.8; p.inputs['Roughness'].default_value = 0.25
 BEETLE = OB.new('Beetle', OB['Lib_Beetle'].data); C_CARS.objects.link(BEETLE)
 BMW = OB.new('BMWParked', OB['Lib_BMW'].data); C_CARS.objects.link(BMW)
-BMW.location = (-14.0, -3.0, 0.0); BMW.rotation_euler = (0, 0, 0)          # parked at the south kerb (the S4 second bribe)
+BMW.location = (-17.5, -3.05, 0.0); BMW.rotation_euler = (0, 0, 0)          # parked at the south kerb (the S4 second bribe)
 BEETLE_LEN = 4.0
 # beetle forward axis: imported along y -> make it face -X (it drives -X in the +Y lane)
 bv = [v.co for v in BEETLE.data.vertices]

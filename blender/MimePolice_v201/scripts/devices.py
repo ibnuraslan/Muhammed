@@ -44,7 +44,7 @@ for k, (x, y) in enumerate(pins):
 # ---------------- D8 lime ring snaps round MAIN on the corner (S6c, "different" f1021)
 ring('MainRing', V((MC[0] - 0.2, MC[1] - 0.2, 0.16)), (0, 0, 1), 0.62, LIME, 1021, 1046, minor=0.018, strength=8.0)
 # ---------------- D7 red X over the ticket pad in the caps (S8a, "tickets" f1225)
-M_X = emit_mat('RedX', '#FF2A2A', 9.0)
+M_X = emit_mat('RedX', '#E81E1E', 3.5)
 for k, a in enumerate((45, -45)):
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=(0.30, 0.035, 0.008), verts=bm.verts)
     me = bpy.data.meshes.new('XBar'); bm.to_mesh(me); bm.free(); me.materials.append(M_X)
@@ -126,7 +126,7 @@ for f in range(2590, FEND + 1, 2):
     cnt2.keyframe_insert(f'modifiers["GN"].properties.inputs.{cids2["Count"]}.value', frame=f)
 for fcu in iter_fcurves(cnt2.animation_data.action):
     for k in fcu.keyframe_points: k.interpolation = 'CONSTANT'
-cnt2.location = (0.05, -2.2, 1.55); cnt2.rotation_euler = (math.radians(90), 0, math.radians(90))
+cnt2.location = (0.30, -3.15, 2.0); cnt2.rotation_euler = (math.radians(90), 0, math.radians(90))
 show_ranges(cnt2, [(2598, FEND)])
 # the last bar glows lime once it is under half (f2600+): its own material with keyed emission
 M_BAR = mat_basic('BarLime', '#F4F4EE', 0.45)
@@ -191,7 +191,7 @@ try:
 except Exception as e: print('glare', e)
 cur = gl.outputs['Image']
 cv = N.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lk.new(cur, cv.inputs['Image'])
-c = cv.mapping.curves[3]; c.points[0].location = (0.0, 0.0); c.points[1].location = (1.0, 1.0)
+c = cv.mapping.curves[3]; c.points[0].location = (0.0, 0.022); c.points[1].location = (1.0, 1.0)
 c.points.new(0.06, 0.045); c.points.new(0.25, 0.20); c.points.new(0.75, 0.82); cv.mapping.update()
 hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image']); hs.inputs['Saturation'].default_value = 1.06
 el = N.new('CompositorNodeEllipseMask'); el.inputs['Size'].default_value = (0.95, 0.85)

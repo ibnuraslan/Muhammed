@@ -28,3 +28,16 @@
   MAIN-rig placeholders with costume recolours so staging/cameras can be finished; they will be swapped for the real cast rigs
   when READY.md lands. Nothing is rendered for delivery with placeholders.
 - No final s/frame measured yet; staging stills render at ~1 s/frame (180x320, 4 spp).
+
+## 14:15 UTC (T+1:50)
+- Two more staging rounds fixed: duplicate frame-1 stances (the cop was parked off-set in S1-S3, leaving a floating arm),
+  S2 hand-over macro now shows both hands + the note with the taxi behind, S7a/S8c/S9c/S12d/S13 camera paths moved out of the
+  taxi, buildings and the parked car; card crate opened; chart framing shows the bar staircase; readout above the last bar.
+- **Mirrored text found and fixed**: the north-side shop signs and "PALACIO MUNICIPAL" were mirrored (rotation sign). All
+  frames rendered before the fix were discarded.
+- Grade on 11 representative preview frames: luma 97 (90-120), p2 6.5 (lifted the black point a little), p98 201, SD 58,
+  colourfulness 51, S 0.42; style_check PASS 4/5 (bright highlights 0.002 is the low metric).
+- **Measured preview speed: ~8 s/frame at 4 threads (540x960, 6 spp + OIDN, motion blur), ~12 s/frame overall with 2x2
+  workers in practice -> full 1350-frame preview ≈ 4.5 h of CPU.**
+- Preview render started 14:13 on the 416 frames that show no placeholder character (frustum test `who_in_frame.py`):
+  ETA ≈ 15:40 UTC. The remaining ~930 frames wait for the cast rigs (cast session still rigging WOMAN at 13:05).

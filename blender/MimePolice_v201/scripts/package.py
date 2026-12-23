@@ -8,7 +8,7 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2345
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 2700
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -16,7 +16,7 @@ sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounc
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/FortyFruitTree_'
+r.filepath = '//render/MimePolice_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
@@ -29,18 +29,17 @@ try:
     se = sc.sequence_editor
     se.strips.new_sound('VO', VO, 1, 1)
 except Exception as e: print('VO strip', e)
-# ---- debris scatter meshes: decimate (far ground dressing, 2% of the scatter)
-for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and len(m.polygons) > 20000]:
-    tmp = bpy.data.objects.new('dec_tmp', me); sc.collection.objects.link(tmp)
-    d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = 0.2
-    dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
-    n0 = len(me.polygons); me.clear_geometry(); 
-    import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
-    bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.polygons))
 # ---- textures
 seen = {}
+import re
 for im in list(bpy.data.images):
-    if im.source != 'FILE' or im.users == 0: continue
+    if im.users == 0: continue
+    if im.packed_file and not im.filepath:        # packed cast textures: dedupe by name base + size
+        import hashlib
+        key = hashlib.md5(im.packed_file.data).hexdigest()     # identical bytes only (never merges two characters)
+        if key in seen: im.user_remap(seen[key]); continue
+        seen[key] = im; continue
+    if im.source != 'FILE': continue
     key = os.path.basename(im.filepath).replace('.001', '')
     if key in seen and seen[key].size[:] == im.size[:]:
         im.user_remap(seen[key]); continue
@@ -48,7 +47,7 @@ for im in list(bpy.data.images):
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
-                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
+                                            any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'logo', 'decal', 'chart', 'card', 'plant')))
     big = im.size[0] * im.size[1] >= 1024 * 1024
     if is_hdr or has_alpha or not big:
         continue
