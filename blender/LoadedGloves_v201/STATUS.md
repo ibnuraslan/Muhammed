@@ -78,3 +78,9 @@
   push-in, so motion blur swept a full turn. Camera keying now converts each key closest to the previous one; f1715 re-rendering.
 - S10/S11 son close-up/eye macro holds ~3 s on a slow push-in with head moves (no face keys on the supporting cast): noted.
 - 454/1413 preview frames valid; ~13 s/frame overall -> ETA ~21:00 UTC.
+
+## 18:33 UTC (hourly)
+- S11 fixes: the crouched father looked at the floor in the son's blurred POV (look-at assumed standing head height; now he looks up
+  into his son's eyes); the S11 pull-back clipped the son's forehead (re-aimed); the laid-down gloves macro moved back.
+- Watched since the last entry: S02 (clean after the restage), S03 apron 3/4, S04 push-in (suspicion builds), S11 eye macro and POV: clean.
+- 603/1413 preview frames valid; measured 13-16 s/frame overall (2 workers x 2 threads, 6 spp) -> ETA ~21:45 UTC.

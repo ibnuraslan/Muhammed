@@ -400,8 +400,11 @@ for f in (1595, 1700, 1815, 2114):
     key_arm_w('M', 'R', f, Wc('M', f, (0.26, -0.18, 0.52)), Wc('M', f, (0.2, -0.6, 0.3)))
     grip(mrig, f, 'L', 'relaxed'); grip(mrig, f, 'R', 'relaxed')
 YF = lambda f: Wc('Y', f, (0.1, 0, 1.1))
-for f, tl in ((1595, 3), (1650, -4), (1720, 5), (1790, -2), (1860, 4), (1960, -5), (2040, 3), (2100, 0)):
+for f, tl in ((1595, 3), (1650, -4), (1720, 5), (1790, -2)):
     look('M', f, YF(f), tilt=tl)
+# S11: crouched (head ~1.1 m lower than the standing height look() assumes): he looks up into his son's eyes (the POV shot)
+for f, tl in ((1860, 4), (1890, 2), (1960, -4), (2004, 2), (2040, 3), (2100, 0)):
+    look('M', f, Wc('Y', f, (0.1, 0, 1.25)), tilt=tl, extra_pitch=-34)
 face(1595, 'worried', 10); face(1640, 'grief', 14); face(1700, 'sad', 12); face(1760, 'tender', 12); face(1820, 'grief', 12)
 face(1900, 'sad', 10); face(1990, 'grief', 14); face(2050, 'grim', 12); face(2090, 'tender', 10)
 BL += [1620, 1690, 1770, 1850, 1930, 2020, 2080]
