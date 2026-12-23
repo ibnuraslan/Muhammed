@@ -225,7 +225,7 @@ for j in range(0):   # v201: the comment bubbles rendered blank and crossed her 
 for _n in ('EX_tablet', 'EX_tablet_screen', 'EX_tablet_stand', 'EX_tablet_post', 'TabLoop'):
     _o = OB.get(_n)
     if _o:
-        for _f, _h in ((1, False), (2099, True), (2184, False)): key_hide(_o, _f, _h)
+        for _f, _h in ((1, False), (2099, True)): key_hide(_o, _f, _h)  # stays hidden: the exam room is never on screen after 2183
 # Share button ring on the laptop screen (S21, "shared" f2011): rounded lime frame on the lid, in front of the screen
 cu = bpy.data.curves.new('ShareRing', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0016; cu.bevel_resolution = 2
 sp = cu.splines.new('POLY'); sp.points.add(47); sp.use_cyclic_u = True
