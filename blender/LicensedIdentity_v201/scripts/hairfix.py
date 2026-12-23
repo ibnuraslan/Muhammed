@@ -20,10 +20,10 @@ def fix_hair():
     # strands run front-to-back (rig faces +X): stretch the noise along X
     st, nz = _strands(N, L, tc.outputs['Object'], (6.0, 420.0, 300.0))
     # roughness 0.30-0.62
-    rr = N.new('ShaderNodeMapRange'); L.new(st, rr.inputs['Value']); rr.inputs['To Min'].default_value = 0.30; rr.inputs['To Max'].default_value = 0.62
+    rr = N.new('ShaderNodeMapRange'); L.new(st, rr.inputs['Value']); rr.inputs['To Min'].default_value = 0.42; rr.inputs['To Max'].default_value = 0.72
     L.new(rr.outputs['Result'], P.inputs['Roughness'])
     # colour: base texture x 0.72..1.25 strand variation, slightly lighter tips
-    cm = N.new('ShaderNodeMapRange'); L.new(st, cm.inputs['Value']); cm.inputs['To Min'].default_value = 0.72; cm.inputs['To Max'].default_value = 1.28
+    cm = N.new('ShaderNodeMapRange'); L.new(st, cm.inputs['Value']); cm.inputs['To Min'].default_value = 0.55; cm.inputs['To Max'].default_value = 1.0
     mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
     L.new(N['TEX_color'].outputs['Color'], mul.inputs[6]); L.new(cm.outputs['Result'], mul.inputs[7])
     L.new(mul.outputs[2], P.inputs['Base Color'])
@@ -35,8 +35,8 @@ def fix_hair():
     for l in list(L):
         if l.to_node == P and l.to_socket.name == 'Metallic': L.remove(l)
     P.inputs['Coat Weight'].default_value = 0.0
-    P.inputs['Sheen Weight'].default_value = 0.35; P.inputs['Sheen Roughness'].default_value = 0.4
-    P.inputs['Specular IOR Level'].default_value = 0.55
+    P.inputs['Sheen Weight'].default_value = 0.12; P.inputs['Sheen Roughness'].default_value = 0.5
+    P.inputs['Specular IOR Level'].default_value = 0.32
 
 def fix_moustache():
     m = bpy.data.materials['Main_Skin']; N = m.node_tree.nodes; L = m.node_tree.links
@@ -67,7 +67,18 @@ def fix_moustache():
     src = P.inputs['Base Color'].links[0].from_socket
     L.new(src, mul.inputs[6]); L.new(mixf.outputs[0], mul.inputs[7]); L.new(mul.outputs[2], P.inputs['Base Color'])
     # skin realism: SSS + roughness variation (NL skin recipe)
-    P.inputs['Subsurface Weight'].default_value = 0.2
+    # pores + micro roughness (kills the waxy read in close-ups)
+    pn = N.new('ShaderNodeTexNoise'); pn.inputs['Scale'].default_value = 2600.0; pn.inputs['Detail'].default_value = 3; pn.inputs['Roughness'].default_value = 0.7
+    L.new(tc.outputs['Object'], pn.inputs['Vector'])
+    vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 1400.0; L.new(tc.outputs['Object'], vo.inputs['Vector'])
+    mixp = N.new('ShaderNodeMath'); mixp.operation = 'MULTIPLY_ADD'; L.new(vo.outputs['Distance'], mixp.inputs[0]); mixp.inputs[1].default_value = 0.6; L.new(pn.outputs['Fac'], mixp.inputs[2])
+    bp2 = N.new('ShaderNodeBump'); bp2.inputs['Strength'].default_value = 0.22; bp2.inputs['Distance'].default_value = 0.0006
+    L.new(mixp.outputs[0], bp2.inputs['Height']); L.new(bp.outputs['Normal'], bp2.inputs['Normal']); L.new(bp2.outputs['Normal'], P.inputs['Normal'])
+    rv = N.new('ShaderNodeMapRange'); L.new(pn.outputs['Fac'], rv.inputs['Value']); rv.inputs['To Min'].default_value = 0.36; rv.inputs['To Max'].default_value = 0.58
+    for l in list(P.inputs['Roughness'].links): L.remove(l)
+    L.new(rv.outputs['Result'], P.inputs['Roughness'])
+    P.inputs['Specular IOR Level'].default_value = 0.45
+    P.inputs['Subsurface Weight'].default_value = 0.28
     P.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.2); P.inputs['Subsurface Scale'].default_value = 0.008
 
 def apply():

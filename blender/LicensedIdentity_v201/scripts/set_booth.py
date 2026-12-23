@@ -8,7 +8,7 @@ from hlib import coll, srgb, mat_basic, emit_mat, pbr, bevel_all, link_to
 import assets as A
 
 R = random.Random(11)
-HEAD_Z = 1.24     # seated head height (stool seat 0.66)
+HEAD_Z = 1.36     # seated eye-line height (stool seat 0.66, measured on the posed rig)
 
 def _tube_curve(name, pts_list, radius, mat, coll_, cyclic=False, res=6):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 2
@@ -106,6 +106,7 @@ def build(O=Vector((0, 0, 0)), brand_dir=None):
     C = coll('SET_BOOTH')
     H = O + Vector((0, 0, HEAD_Z))
     alu = mat_basic('BrushedAlu', '#B9BDC2', rough=0.28, metal=1.0)
+    truss = mat_basic('BlackTruss', '#1B1C1F', rough=0.3, metal=0.85)
     blackmetal = mat_basic('BlackPowder', '#141517', rough=0.42, metal=0.2)
     # floor: black epoxy with micro roughness variation (glossy reflections of every light)
     fl = A.PH and pbr('BoothFloor', os.path.join(A.PH, 'concrete_floor_02'), scale=0.35, tint='#1A1B1E', tint_fac=0.92, rough_mul=0.32, coord='Object')
@@ -117,19 +118,19 @@ def build(O=Vector((0, 0, 0)), brand_dir=None):
         a = k / 10 * 2 * math.pi
         drape(f'Drape{k}', O + Vector((5.4 * math.cos(a), 5.4 * math.sin(a), 0)), 3.6, 5.5, math.degrees(a) + 90, vel, C)
     # capture rig: two rings + overhead half-arc, 6 posts
-    truss_ring('RingLow', O, 1.55, 0.92, alu, C)
-    truss_ring('RingHigh', O, 1.55, 1.72, alu, C)
-    truss_ring('ArcTop', O + Vector((0, 0, 0)), 1.55, 2.48, alu, C, segs=48)
+    truss_ring('RingLow', O, 1.55, 0.92, truss, C)
+    truss_ring('RingHigh', O, 1.55, 1.72, truss, C)
+    truss_ring('ArcTop', O + Vector((0, 0, 0)), 1.55, 2.48, truss, C, segs=48)
     for k in range(6):
         a = math.radians(30 + 60 * k)
-        truss_post(f'Post{k}', O + Vector((1.55 * math.cos(a), 1.55 * math.sin(a), 0)), 2.62, alu, C)
+        truss_post(f'Post{k}', O + Vector((1.55 * math.cos(a), 1.55 * math.sin(a), 0)), 2.62, truss, C)
     # overhead studio grid (dark), with a few hanging fixtures
     for y in (-3.0, 0.0, 3.0):
         _tube_curve(f'Grid{y}', [[(O.x - 6, O.y + y, 4.6), (O.x + 6, O.y + y, 4.6)]], 0.03, blackmetal, C)
     for x in (-3.0, 0.0, 3.0):
         _tube_curve(f'GridX{x}', [[(O.x + x, O.y - 6, 4.62), (O.x + x, O.y + 6, 4.62)]], 0.03, blackmetal, C)
     # DSLRs + speedlights on the rings, all aimed at the head
-    try: cam_src = A.glb('dslr', size=0.15, axis='max', decimate=12000)
+    try: cam_src = A.glb('nikon', size=0.19, axis='max', decimate=14000)
     except Exception as e: print('dslr missing', e); cam_src = None
     fm = flash_mat()
     bpy.ops.mesh.primitive_cube_add(size=1); fh = bpy.context.active_object; fh.name = 'LIB_Speedlight'
@@ -138,7 +139,9 @@ def build(O=Vector((0, 0, 0)), brand_dir=None):
     bpy.ops.mesh.primitive_cube_add(size=1); fd = bpy.context.active_object; fd.name = 'LIB_SpeedlightFront'
     fd.scale = (0.004, 0.068, 0.038); bpy.ops.object.transform_apply(scale=True); link_to(fd, A.lib()); fd.data.materials.append(fm); bevel_all(fd, 0.002)
     CAMS = []
-    for ring_z, n, off in ((0.92 + 0.16, 14, 0), (1.72 + 0.16, 14, 12.86)):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.004, segments=10, ring_count=6); tally = bpy.context.active_object; tally.name = 'LIB_Tally'
+    link_to(tally, A.lib()); tally.data.materials.append(led_mat('TallyRed', '#FF2A1A', 40.0))
+    for ring_z, n, off in ((0.92 + 0.16, 16, 0), (1.72 + 0.16, 16, 11.25), (2.48 - 0.2, 12, 5.0)):
         for i in range(n):
             a = math.radians(off + i * 360 / n)
             if abs(math.degrees(a) % 360 - 180) < 22: continue          # gap behind the sitter for the camera move-in
@@ -153,6 +156,7 @@ def build(O=Vector((0, 0, 0)), brand_dir=None):
             lt = bpy.data.objects.new(f'FlashLight{len(CAMS)}', bpy.data.lights.new(f'FlashLight{len(CAMS)}', 'AREA')); C.objects.link(lt)
             lt.parent = piv; lt.location = (0.03, 0, 0.09); lt.rotation_euler = (0, math.radians(-90), 0)
             lt.data.size = 0.07; lt.data.energy = 0.0; lt.data.color = (1.0, 0.97, 0.92); lt.data['spread_fix'] = 1
+            tl = A.place(tally, C, (0.0, 0.05, 0.035), name=f'Tally{len(CAMS)}'); tl.parent = piv
             CAMS.append((piv, s2, lt))
     # LED ring lights on stands (4) + key/fill area lights that do the real work
     led = led_mat('LEDRing', '#FFF4E8', 6.0)
@@ -173,11 +177,28 @@ def build(O=Vector((0, 0, 0)), brand_dir=None):
         l = bpy.data.objects.new(nm, bpy.data.lights.new(nm, 'AREA')); C.objects.link(l); l.location = loc
         l.data.energy = e; l.data.size = size; l.data.color = srgb(col); l.data.shape = shape
         l.rotation_euler = (Vector(tgt or H) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return l
-    area('BoothKey', O + Vector((1.9, 0.9, 1.55)), 120, 0.55, '#FFEBD6')
-    area('BoothFill', O + Vector((1.8, -1.4, 1.0)), 18, 1.0, '#DCE8FF')
-    area('BoothRimL', O + Vector((-1.6, 1.5, 2.1)), 160, 0.6, '#7FE3FF')
-    area('BoothRimR', O + Vector((-1.4, -1.7, 2.0)), 130, 0.6, '#7FE3FF')
-    area('BoothTop', O + Vector((0, 0, 3.6)), 40, 1.2, '#CFE6FF')
+    area('BoothKey', O + Vector((0.7, 1.45, 1.70)), 75, 0.35, '#FFE6CF')          # side key (modelling), camera-left
+    area('BoothFill', O + Vector((1.6, -1.2, 1.1)), 1.2, 1.2, '#D6E4FF')
+    area('BoothRimL', O + Vector((-1.3, 1.3, 2.0)), 140, 0.5, '#6FE0FF')
+    area('BoothRimR', O + Vector((-1.2, -1.4, 1.9)), 120, 0.5, '#6FE0FF')
+    # LED ring key: an emissive torus 1.15 m in front of the face (ring catchlights in both eyes)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.24, minor_radius=0.012, major_segments=64, minor_segments=8)
+    rk = bpy.context.active_object; rk.name = 'RingKeyLED'; link_to(rk, C); rk.data.materials.append(led_mat('RingKey', '#FFF2E4', 2.5))
+    rk.location = H + Vector((1.15, 0.0, 0.08)); rk.rotation_euler = (0, math.radians(90), 0)
+    rk.visible_camera = False                      # lights the face and shows in the eyes, never blocks the lens
+    # cool wash on the drapes from floor spots (background never pure black)
+    for k in range(6):
+        a = math.radians(20 + 60 * k); p = O + Vector((4.6 * math.cos(a), 4.6 * math.sin(a), 0.15))
+        sp = bpy.data.objects.new(f'DrapeWash{k}', bpy.data.lights.new(f'DrapeWash{k}', 'SPOT')); C.objects.link(sp)
+        sp.location = p; sp.data.energy = 220; sp.data.spot_size = math.radians(55); sp.data.spot_blend = 0.8
+        sp.data.color = srgb('#2FA6C8' if k % 2 else '#3B6FD0')
+        sp.rotation_euler = (O + Vector((5.4 * math.cos(a), 5.4 * math.sin(a), 3.2)) - p).to_track_quat('-Z', 'Y').to_euler()
+    # vertical LED bars on the inside of every post (cool), part of the capture rig
+    bar = led_mat('LEDBar', '#E8F4FF', 9.0)
+    for k in range(6):
+        a = math.radians(30 + 60 * k)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.018, depth=1.9, location=O + Vector((1.36 * math.cos(a), 1.36 * math.sin(a), 1.35)))
+        b_ = bpy.context.active_object; b_.name = f'LEDBar{k}'; link_to(b_, C); b_.data.materials.append(bar)
     # flight cases with the logo
     case_mat = mat_basic('CaseBlack', '#1A1A1C', rough=0.55)
     try:

@@ -26,7 +26,7 @@ def _tint(m, hexc, fac=1.0, value=None, rough=None):
     # folds = texture luminance normalised around 1
     mr = N.new('ShaderNodeMapRange'); L.new(bw.outputs[0], mr.inputs['Value'])
     mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 0.55
-    mr.inputs['To Min'].default_value = 0.55; mr.inputs['To Max'].default_value = 1.15
+    mr.inputs['To Min'].default_value = 0.80; mr.inputs['To Max'].default_value = 1.08
     mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
     mx.inputs[6].default_value = (*srgb(hexc), 1); L.new(mr.outputs['Result'], mx.inputs[7])
     L.new(mx.outputs[2], P.inputs['Base Color'])
@@ -37,7 +37,14 @@ def _tint(m, hexc, fac=1.0, value=None, rough=None):
     P.inputs['Metallic'].default_value = 0.0
     return mx
 
+def teeth(prefix='Main_'):
+    for n in ('TeethUpper_mat', 'TeethLower_mat'):
+        m = bpy.data.materials.get(prefix + n)
+        if m:
+            P = m.node_tree.nodes['Principled BSDF']; P.inputs['Base Color'].default_value = (*srgb('#C9BFAE'), 1); P.inputs['Roughness'].default_value = 0.35
+
 def lead(prefix='Main_'):
+    teeth(prefix)
     _shirtswap(bpy.data.materials[prefix + 'Shirt'], '#C9961E')
     _tint(bpy.data.materials[prefix + 'Trousers'], '#E9E2D2', rough=0.8)        # off-white chinos
 

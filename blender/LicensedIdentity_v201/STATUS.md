@@ -11,3 +11,21 @@
   black shoes, glossy slicked hair. LEAD: mustard tee, off-white chinos, grey slides.
 - Assets downloading: Poly Haven CC0 (≈70 models, 22 textures, 7 HDRIs), Sketchfab CC-BY/CC0 via the Objaverse mirror (40 models).
 - Next: booth + office sets → 4 test stills to `review/sets/` → remaining sets → film. No render timing measured yet.
+
+## 13:50 UTC (T+2:05)
+- Sets built from free assets (all in `scripts/set_*.py`):
+  - Booth: black truss capture rig, 44 DSLRs + speedlights, LED bars, ring lights, softboxes, velvet drapes with a cool wash, epoxy floor, flight cases (logo case), cables, monitor cart.
+  - Office: herringbone parquet, oak ceiling baffles, 17 desk clusters with monitors, chairs, plants, a glass meeting room with ECHOSELF on frosted glass, the screen wall of his ads, the elevator + thumb pad, a lobby, a city view.
+  - Street: scanned facades, storefronts, the arcade window with cabinets, a café terrace, the AURA billboard, parked/moving cars, lamps, trees, hydrants.
+  - Apartment: teal plaster, painted brick, sofa, bookshelf, string lights, kitchenette, window with an exterior brick face.
+  - Bank: marble, teller counter + glass, stanchions, chandelier, ATM, CCTV.
+  - Rally: plaza, stage, banners, placards.
+- 4 test stills in `review/sets/`:
+  - `01` booth macro (1080, older booth light);
+  - `02` booth rig wide (540 test);
+  - `03` office MCU (1080);
+  - `04` office wide (1080).
+  The booth light and skin pores have since been reworked; final booth stills will come from the film file.
+- UI/ad/document textures generated (61 files: ads with his portrait, tablet contract + permission rows, phone pay counter, bank app, licence, passport, FINDFACE grid, police bulletin, verdict panels, CCTV/phone HUDs).
+- Film script written (`film.py` → f_setup, f_perf (21 shots), f_extras, f_cam (112 framings), f_dev, f_final). The first full build is running.
+- No render timing yet. Next: the build → test sheets of every framing → fixes → preview render (540×960, 30 fps).
