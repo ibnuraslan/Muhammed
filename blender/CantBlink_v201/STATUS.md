@@ -8,3 +8,13 @@
   (to be upgraded: skin detail, cross-section layers, pink slot / lime sling / cyan frontalis colour code).
 - WOMAN rig: claude/cast-nl-rigs not pushed yet. Building sets/eye/MAIN shots first; WOMAN GLB (existing export, no credits) downloaded as fallback.
 - Blender 5.2.2 installed in this container. No render timing yet.
+
+## 14:10 UTC (T+1:35)
+- Eye macro rebuilt (`scripts/eye_nl.py` on `eye_base.py`): photoreal skin, anatomical brow height, smooth socket, clean cutaway
+  window (no x-ray), pink missing-muscle slot + cyan ghost levator (D1), lime growing sling with chevrons, cyan frontalis.
+- Sets (`scripts/set_build.py`): eye stage, exam room (30+ props), OR (CC-BY table/lamps, tool cart + steel dish + sling coil,
+  vitals monitor, IV, carts), school corridor (CC-BY lockers, notice board, doors, extinguisher, end window), bedroom (CC-BY).
+- WOMAN rigged in this session from the Tripo export (no credits): `scripts/rig_woman/` (189k verts, 22 face keys, sheets checked).
+- Film pipeline: `film.py` -> `shots.py` (all 25 shots, both characters) -> `eye_anim.py` (macro + devices + grade) -> `camera.py`.
+- First test strip (MAIN-only build) watched: rings too large for the macro, cap read as teal hair, coil faint -> fixed.
+- Next: WOMAN test strip, fixes, SFX, captions, then the 540x960 preview render. No preview timing measured yet.
