@@ -174,3 +174,6 @@
   sill before the door slap. Frame 1393: 0 crossings; full-film run at step 8 (before the last two tweaks): 0 except the
   door-slap arm, fixed and re-checked (0). Front / side / 3-4 cut-away stills checked by eye.
 - Re-rendering the 225 driver frames now (2 workers, ETA ≈ 00:30); final full-film seat check running alongside.
+- 23:57 Director message said YOUNG is READY. Checked the source: `claude/cast-nl-rigs` head 1f16b95 (16:23 UTC), READY.md
+  still lists YOUNG **NOT READY** (jacket fused to jeans, tears); only `wip/Young_rig_WIP.blend` exists. Not switching; the
+  stand-in stays. A reply to the director was refused by the platform, so it is recorded here.
