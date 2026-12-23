@@ -49,6 +49,8 @@ def _dup(o, name, coll_, mat):
     n = o.copy(); n.data = o.data.copy(); n.name = name; coll_.objects.link(n)
     if n.data.shape_keys:
         n.shape_key_clear()
+    for md in list(n.modifiers):
+        if md.type == 'CORRECTIVE_SMOOTH': n.modifiers.remove(md)
     n.data.materials.clear(); n.data.materials.append(mat)
     for poly in n.data.polygons: poly.material_index = 0
     n.parent = o.parent; n.matrix_world = o.matrix_world.copy()
@@ -162,7 +164,7 @@ def build(rig, body, shirt, trousers, footwear, coll_):
     bpy.ops.object.shade_smooth()
     ring = bpy.context.active_object; ring.name = 'Suit_NeckRing'; ring.data.materials.append(metal); link_to(ring, coll_)
     ring.scale = (1.0, 1.08, 1.0); place_world(ring, 'Spine2', ring.location.copy())
-    bpy.ops.mesh.primitive_cone_add(radius1=0.20, radius2=0.122, depth=0.075, vertices=96, location=(neck.x + 0.005, neck.y, neck.z - 0.058))
+    bpy.ops.mesh.primitive_cone_add(radius1=0.25, radius2=0.122, depth=0.11, vertices=96, location=(neck.x + 0.005, neck.y, neck.z - 0.075))
     bpy.ops.object.shade_smooth()
     col = bpy.context.active_object; col.name = 'Suit_NeckCollar'; col.data.materials.append(fab); link_to(col, coll_)
     col.scale = (1.0, 1.08, 1.0); place_world(col, 'Spine2', col.location.copy())

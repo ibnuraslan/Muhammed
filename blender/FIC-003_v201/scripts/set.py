@@ -228,7 +228,7 @@ def soil_mat():
     mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (0.35, 0.35, 0.35); L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs[0], soil_img.inputs['Vector'])
     ps = pr('#8A5A36', 0.9); hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Value'].default_value = 1.3; L.new(soil_img.outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], ps.inputs['Base Color'])
     pg = pr('#5DAE34', 0.8)
-    mr = N.new('ShaderNodeMapRange'); L.new(ad.outputs[0], mr.inputs['Value']); mr.inputs['From Min'].default_value = -0.9; mr.inputs['From Max'].default_value = -0.6
+    mr = N.new('ShaderNodeMapRange'); L.new(ad.outputs[0], mr.inputs['Value']); mr.inputs['From Min'].default_value = -0.45; mr.inputs['From Max'].default_value = -0.28
     mix = N.new('ShaderNodeMixShader'); L.new(mr.outputs['Result'], mix.inputs[0]); L.new(ps.outputs[0], mix.inputs[1]); L.new(pg.outputs[0], mix.inputs[2])
     L.new(mix.outputs[0], out.inputs[0]); return m
 M_SIDE = soil_mat()
@@ -398,21 +398,21 @@ def make_lot(name, kind, pos, yaw, siding, car_kind, mb_col, seed, R=13.0, spin=
 # the suburb (beyond the station, seen from MAIN on the -Y side). A = first house (pastel blue), B = second (yellow-orange)
 lot_defs = [
     ('LotA', 'h1', V((70.0, -28.0, 8.0)), '#9CC7E8', 'sedan', MAILBOX_COLS[0]),
-    ('LotB', 'h4', V((92.0, -2.0, -4.0)), '#F2B35A', 'pickup', MAILBOX_COLS[1]),
+    ('LotB', 'h4', V((92.0, -2.0, -4.0)), '#F2B35A', 'olds', MAILBOX_COLS[1]),
     ('LotC', 'h4', V((128.0, 22.0, 10.0)), '#E9A0A8', 'olds', MAILBOX_COLS[3]),
     ('LotD', 'h1', V((150.0, -34.0, -8.0)), '#FFFFFF', 'sedan', MAILBOX_COLS[2]),
-    ('LotE', 'h4', V((100.0, 40.0, 18.0)), '#B9A6E0', 'pickup', MAILBOX_COLS[0]),
+    ('LotE', 'h4', V((100.0, 40.0, 18.0)), '#B9A6E0', 'olds', MAILBOX_COLS[0]),
     ('LotF', 'h1', V((160.0, 60.0, 0.0)), '#FFFFFF', 'olds', MAILBOX_COLS[4]),
     ('LotG', 'h4', V((70.0, 110.0, -6.0)), '#A8D8B9', 'sedan', MAILBOX_COLS[1]),
     ('LotH', 'h4', V((140.0, 112.0, 14.0)), '#F5D76E', None, MAILBOX_COLS[2]),
-    ('LotI', 'h1', V((185.0, 15.0, 6.0)), '#FFFFFF', 'pickup', MAILBOX_COLS[3]),
+    ('LotI', 'h1', V((185.0, 15.0, 6.0)), '#FFFFFF', 'sedan', MAILBOX_COLS[3]),
 ]
 for k, (nm, kind, pos, sid, ck, mbc) in enumerate(lot_defs):
     yaw = math.atan2(-pos.y, -pos.x) + rnd.uniform(-0.35, 0.35)
     make_lot(nm, kind, pos, yaw, sid, ck, mbc, 100 + k)
 
 # ------------------------------------------------------------------ the MINT house (entered) + interior
-mint_piv, mint_house, mint_ms = make_lot('LotMint', 'h4', MINT, MINT_YAW, '#9EE3CF', 'sedan', MAILBOX_COLS[0], 77, coll_=C_MINT)
+mint_piv, mint_house, mint_ms = make_lot('LotMint', 'h4', MINT, MINT_YAW, '#9EE3CF', None, MAILBOX_COLS[0], 77, coll_=C_MINT)
 # hinged front door replaces the model's door (Cube_40_2): door plane y 1.70-2.65, z 0.42-2.52 at x 2.43 (house-local)
 for o in mint_ms:
     if o.name.startswith('Cube_40_2'):
@@ -523,18 +523,21 @@ def iplace(asset, loc, rz, s=1.0, name=None):
 # dining (+Y half, near the back): table centre (-2.6, 1.3)
 iplace('dining_table', (-2.6, 1.35, FZ), math.radians(90), 1.0, 'DiningTable')
 for k, (dx, dy, rz) in enumerate(((-0.75, 0.0, -90), (0.75, 0.0, 90), (0.0, -0.95, 0), (0.0, 0.95, 180))):
+    if k == 1: continue          # MAIN floats at this side of the table
     iplace('dining_chair_02', (-2.6 + dx, 1.35 + dy, FZ), math.radians(rz + 90), 1.0, 'Chair%d' % k)
 sc['TABLE'] = [-2.6, 1.35, FZ]
 # lighting fixtures, sofa / TV corner (-Y half): sofa against the back, TV on a cabinet by the front-left
 iplace('Sofa_01', (-3.9, -1.2, FZ), math.radians(90), 1.0, 'Sofa')
 iplace('ArmChair_01', (-1.6, -2.15, FZ), math.radians(40), 1.0, 'ArmChair')
 iplace('CoffeeTable_01', (-2.5, -1.15, FZ), math.radians(90), 1.0, 'CoffeeTable')
-iplace('modern_wooden_cabinet', (0.9, -2.45, FZ), math.radians(0), 1.0, 'TVCabinet')
+_r, _obs = iplace('modern_wooden_cabinet', (0.9, -2.45, FZ), math.radians(0), 1.0, 'TVCabinet')
+for _o in _obs:
+    if _o.type == 'MESH' and max(_o.dimensions) > 4.0:
+        _o.hide_render = True; _o.hide_viewport = True; _o.name = 'HIDDEN_' + _o.name
 iplace('potted_plant_01', (2.9, -2.35, FZ), 0.3, 1.0, 'PlantA')
 iplace('potted_plant_04', (-4.6, 2.35, FZ), 0.0, 1.0, 'PlantB')
-iplace('modern_ceiling_lamp_01', (-2.6, 1.35, CZ), 0.0, 1.0, 'CeilLamp')
+iplace('modern_ceiling_lamp_01', (-2.6, 1.35, CZ - 1.18), 0.0, 1.0, 'CeilLamp')
 iplace('painted_wooden_cabinet', (-1.0, 2.45, FZ), math.radians(180), 1.0, 'Sideboard')
-iplace('book_encyclopedia_set_01', (-0.7, -2.5, FZ + 1.0), 0.0, 1.0, 'Books')
 
 # dinner: pot centre, 4 plates with buns/apples, jug
 TZ = FZ + 0.76

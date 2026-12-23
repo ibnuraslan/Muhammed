@@ -13,17 +13,14 @@ for w in words:                                   # merge transcript splits like
     if mw and w[2].startswith(','): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
     else: mw.append(list(w))
 words = mw
-def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
-    return re.sub(r"[.,;:!?]+$", "", t).lower()
+def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation and quotes
+    return re.sub(r"[.,;:!?\u201c\u201d]+", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """she poured|wet concrete|directly into|a storm drain|beside her yard|and completely|sealed the pipe|she believed|the drain was|washing away|her property and|causing sinkholes|
-so blocking it|seemed like|the easiest solution|but the pipe|wasn't only|carrying water|away from|her house|it was part|of the neighborhood|drainage system|sending rainwater|
-underground toward|a nearby pond|once the|concrete hardened|that water had|nowhere to go|it began|collecting in|the street|flooding nearby|yards and sidewalks|while the standing|
-water attracted|huge swarms|of mosquitoes|officials eventually|ordered her|to reopen|the drain|or pay a|$300 fine|for every day|it remained blocked"""
+CHUNKS = """during a routine|space mission|an astronaut sees|something impossible|drifting beyond|the station|a suburban house|then another|soon an entire|neighborhood|floats silently|in orbit|lawns cars|mailboxes|everything perfectly|intact|he enters|one house|dinner is|still warm|a television|is playing|a news broadcast|from 1997|family photos|show people|reported missing|decades ago|then he notices|something worse|on the wall|is a framed|photograph|of his own family|taken tomorrow|he rushes back|toward the station|but through|the window|he watches|the station disappear|in its place|another house|slowly materializes|his childhood home|the front door opens|and his mother|who died years ago|steps outside|and says|you took longer|than the others"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
-    assert 2 <= n <= 4 and " ".join(spoken(w[2]) for w in c) == ph, (ph, [w[2] for w in c])
+    assert 1 <= n <= 4 and " ".join(spoken(w[2]) for w in c) == ph, (ph, [w[2] for w in c])
     chunks.append(c)
 assert i == len(words), (i, len(words))
 caps = []

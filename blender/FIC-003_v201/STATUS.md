@@ -22,3 +22,19 @@
 - Photo textures rendered from our cast (YOUNG/OLDER/SECOND headshots → vintage prints; family photo = MAIN + YOUNG in front
   of the yellow home, "JUL 15" stamp), cuff display "JUL 14", 1997 TV news + ticker, MISSING tags. `review/tex.jpg`.
 - Next: film.py (MAIN performance, camera, devices), then the preview render.
+
+## 21:35 UTC (T+1:30 since the brief) — clock check: the "20:30" and "22:10" headings above were estimates written
+## ahead of real time; they were actually pushed at ~20:20 and ~20:58 UTC.
+- film.py (MAIN performance, mother, props, devices) + cam.py (19 shots, one camera baked per frame) build in ~75 s.
+- Three test-sheet rounds (review/tf1_a, tf1_b, tf3) fixed: visible helmet LED band across the face (removed; face key
+  light kept, invisible to glossy rays); head pitched down so the face read as hair (pitch reduced, face cameras keyed to
+  his eye line); cuff ECU camera inside the helmet (move cut: simplify rule); outline hulls filling objects (Solidify
+  inner shell -> single displaced shell; planes excluded); TV 5 m in the air (cabinet helper mesh counted -> raycast top);
+  car shot missing the car + pickups standing on end (pickups replaced); mint car blocking the window view (removed);
+  mullion filling the Sh14 telephoto (window frame hidden f2353-2532); MISSING tags hidden in the sideboard (moved above
+  the frames); family photo frame facing the wall; routes through the dining table/chairs (re-routed south of the table,
+  chair 1 removed); ceiling lamp through the ceiling; pull-out clipping the house corner.
+- Captions (52 chunks, client fixed style) from synthetic script timings (no VO yet); SFX mix (16 CC0 Freesound clips +
+  synthetic room tone, visible sources only; exterior vacuum events silent).
+- **Preview pass 1 started 21:26 UTC**: 540x960, every 2nd frame, 8 spp + OIDN, motion blur, 2 workers x 2 threads.
+  Measured ~23 s/frame per worker (~5.2 frames/min combined) -> 1666 frames -> **ETA ~02:50 UTC**.
