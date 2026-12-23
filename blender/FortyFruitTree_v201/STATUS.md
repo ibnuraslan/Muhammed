@@ -119,7 +119,7 @@
   - S14 awe face now reads (eyes visible, mouth open, then a smile).
 - Workers restarted 01:56; f939–1007 and f1673–1789 cleared. 787/1173 valid, 386 left → **ETA ≈ 03:45 UTC**.
 
-## 03:02 UTC (T+9:35)
+## 02:55 UTC (T+9:28)
 - Container restarted again at 02:42 (workers + keep-alive relaunched at 02:42; frames verified intact).
 - 988 frames had rendered by 02:52; recent rate 32.8 s/frame per worker (≈16.4 s/frame overall).
 - Watched the 201 new frames (S08 side-medium cuts: clean; S09 cherry growth + red outline: clean; S14 awe face: reads;
@@ -128,4 +128,5 @@
     camera jump. Camera keys are now held (constant) on the frame before every jump and motion blur samples from the frame
     start, so no frame mixes both sides of a jump. Verified at f1525/1527 and f1673/1675.
   - S09 pinch hand too large → same wider macro as S03.
-- Workers restarted 03:01 on the fixed file; ±3 frames around all 25 camera jumps + f1005–1051 cleared.
+- Workers restarted 02:55 on the fixed file; ±3 frames around all 25 camera jumps + f1005–1051 cleared (99 frames).
+  900/1173 valid, 273 left × ~16 s → **ETA ≈ 04:10 UTC**.
