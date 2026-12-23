@@ -34,3 +34,9 @@
   Limb check on the render file: 7 frames (fist into the cart roof; right arm carried over a stance jump) → fixed, re-check 0.
 - Workers switched to the fixed file at 21:53; affected rendered frames cleared. ≈1500 frames left at ≈9 s → **ETA ≈ 01:45 UTC**.
 - Packaging trial: 40 MB packed, factory-startup load OK, no libraries, nothing unpacked, frames 1–3120, scratch VO strip packed.
+
+## 22:40 UTC (T+2:35)
+- More review fixes from the contact pages: the pool close-up read as pink marble → its own molten material (dark crust,
+  orange→amber, lower emission); MAIN's shirt bleached white in the corner-flag beat (he faces straight into the sun there) →
+  face key and sun eased down for that beat only. Workers switched to the fixed file at 22:37; f121–329 and f1701–1805 cleared.
+  ≈1430 frames left at ≈9 s → **ETA ≈ 02:00 UTC**.

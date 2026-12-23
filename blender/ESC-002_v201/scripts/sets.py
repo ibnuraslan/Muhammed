@@ -154,7 +154,12 @@ TR_Y = 1.0; TR_Z = 0.62
 tr_out = box('TroughBody', (6.4, 0.9, 0.62), (3.3, TR_Y, 0.31), M_REFR, C_MILL, 0.04)
 box('TroughRimN', (6.4, 0.12, 0.12), (3.3, TR_Y + 0.45, 0.66), M_TEAL2, C_MILL, 0.01)
 box('TroughRimS', (6.4, 0.12, 0.12), (3.3, TR_Y - 0.45, 0.66), M_TEAL2, C_MILL, 0.01)
-pool = box('Pool', (6.2, 0.66, 0.02), (3.3, TR_Y, TR_Z), M_MOLTEN, C_MILL)
+M_POOL = molten('PoolMolten', 2.6, 3.0)    # the pool close-up: dark crust veins over orange -> yellow (reads hot, not pink)
+_cr = [n for n in M_POOL.node_tree.nodes if n.type == 'VALTORGB'][0].color_ramp
+_cr.elements[0].position = 0.42; _cr.elements[0].color = (*srgb('#6E1804'), 1)
+_e = _cr.elements.new(0.55); _e.color = (*srgb('#FF5E0E'), 1)
+_cr.elements[-1].position = 0.85; _cr.elements[-1].color = (*srgb('#FFB040'), 1)
+pool = box('Pool', (6.2, 0.66, 0.02), (3.3, TR_Y, TR_Z), M_POOL, C_MILL)
 # pour stream: a bezier tube from the lip (keyed in film.py via the pivot) to the pool
 POUR_TOP = LADLE_P + Matrix.Rotation(math.radians(40), 3, 'X') @ V((0, -1.47, 1.20)); POUR_BOT = V((1.5, TR_Y, TR_Z))
 pour = curve_obj('PourStream', [POUR_TOP, POUR_TOP + V((0, -0.12, -0.25)), (POUR_TOP + POUR_BOT) / 2 + V((0, 0.0, 0)), POUR_BOT], 0.09, M_POUR, C_MILL, kind='BEZIER')

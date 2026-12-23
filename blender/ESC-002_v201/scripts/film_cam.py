@@ -157,6 +157,11 @@ key_l.rotation_euler = (V((0.1, 0, 1.55)) - V((1.3, -0.9, 2.3))).to_track_quat('
 rim_l = OB.new('FaceRim', bpy.data.lights.new('FaceRim', 'AREA')); C_CH.objects.link(rim_l); rim_l.data.size = 0.6
 rim_l.data.color = srgb('#BFE4FF'); rim_l.parent = GROOT; rim_l.location = (-1.2, 0.9, 2.1)
 rim_l.rotation_euler = (V((0.0, 0, 1.55)) - V((-1.2, 0.9, 2.1))).to_track_quat('-Z', 'Y').to_euler(); rim_l.data.energy = 14
+# the corner-flag beat faces straight into the sun: the key would bleach the shirt there, so it drops for that stance only
+for f, e in ((1, 16), (1699, 16), (1700, 4), (1805, 4), (1806, 16)):
+    key_l.data.energy = e; key_l.data.keyframe_insert('energy', frame=f)
+for fc in iter_fcurves(key_l.data.animation_data.action):
+    for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 # ---------------- render settings (final) + motion blur
 r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100

@@ -55,7 +55,11 @@ drive(mixw.inputs['Factor'], 'default_value', 'space')
 drive(bg.inputs['Strength'], 'default_value', '1.1*(1-space) + 0.6*space')
 sun = OB.new('Sun', bpy.data.lights.new('Sun', 'SUN')); sc.collection.objects.link(sun)
 sun.data.angle = math.radians(1.5); sun.data.color = srgb('#FFF1DC')
-drive(sun.data, 'energy', '4.6*(1-space) + 5.0*space')
+sc['sunk'] = 1.0   # sun multiplier: eased down only where MAIN faces straight into the sun (the corner-flag beat)
+for f, v in ((1, 1.0), (1699, 1.0), (1700, 0.55), (1805, 0.55), (1806, 1.0)):
+    sc['sunk'] = v; sc.keyframe_insert('["sunk"]', frame=f)
+fcs = drive(sun.data, 'energy', '(4.6*(1-space) + 5.0*space)*sunk')
+v2 = fcs.driver.variables.new(); v2.name = 'sunk'; v2.targets[0].id_type = 'SCENE'; v2.targets[0].id = sc; v2.targets[0].data_path = '["sunk"]'
 # sun per place: mill (skylight sun from the left), space A (lights the face toward the camera), stadium, space B
 SUNK = [(1, 52, -115), (J_SPACE1, 12, -70), (J_STAD1, 48, -125), (J_SPACE2, 10, -40), (J_STAD2, 48, -125)]
 for f, elev, az in SUNK:

@@ -8,7 +8,7 @@ for f, a in ((1, 34), (40, 40), (150, 41), (330, 41)):
 POUR = OB['PourStream']
 for f, b in ((1, 0.075), (40, 0.10), (330, 0.10)):
     POUR.data.bevel_depth = b; POUR.data.keyframe_insert('bevel_depth', frame=f)
-for m_, sp in ((bpy.data.materials['Pour'], 0.12), (bpy.data.materials['Molten'], 0.012), (bpy.data.materials['HotRod'], 0.05)):
+for m_, sp in ((bpy.data.materials['Pour'], 0.12), (bpy.data.materials['Molten'], 0.012), (bpy.data.materials['PoolMolten'], 0.02), (bpy.data.materials['HotRod'], 0.05)):
     nz = m_.node_tree.nodes['Bubble']
     nz.inputs['W'].default_value = 0.0; nz.inputs['W'].keyframe_insert('default_value', frame=1)
     nz.inputs['W'].default_value = sp * FEND; nz.inputs['W'].keyframe_insert('default_value', frame=FEND)
