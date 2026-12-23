@@ -37,3 +37,20 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   (`checks/limb_*.json`).
 - Package trial: 94.6 MB packed (scan meshes welded + decimated, never-used shape keys removed, textures capped/JPEG), under 95 MB.
 - Render restarted 22:31 UTC: 52/2651 frames valid, 4 workers × 1 thread, ~63 s/frame per worker (≈15.8 s/frame overall) → **ETA ≈ 10:00 UTC Dec 24**.
+
+## 23:25 UTC (T+3:20): VO arrived, retimed, split render
+- VO fetched (`blender/director/vo/SUR-001_VO.mp3`, commit 93d117d9), transcribed (faster-whisper small.en): 182 words, 0.00–59.30 s.
+  **It matches the script word for word up to "...and he could still move his arms and legs." The last two script lines are NOT in the
+  recording** ("The knife had passed straight through his eye and deep into his brain... without taking away his ability to talk, think,
+  or move."). A reply to the director session was refused by the platform, so this is flagged here and in RENDER_READY.md.
+- Retimed with `pipeline/retime_to_vo.py` (anchors = each beat's first word in the VO, `timing/SUR-001.anchors.json`): f1–3745
+  (62.4 s). S17 is now a 2.8 s tail; the S17 ghost-knife callback (it illustrated the missing lines) is removed (`scripts/post_retime.py`).
+  Portal stills re-rendered at the warped switch frames (portal 1: f1410/1411, portal 2 out: f1941/1942, ward: f2808/2809).
+- Fixes from the retimed sheet: the scan's own wall TV stood in front of our ward monitor (hidden); the S16 feet shot showed only blanket
+  (blanket shortened + a foot-of-bed angle); DA KRAS FILMS print added on MAIN's ward gown (reads across the chest in the last ~2 s
+  close-up) — the gantry logo in S6 is small.
+- Seating / natural posture rules: not applicable (nobody sits or kneels; MAIN lies on the table/bed, contact checked from the side).
+- Packed `SUR-001_v201_60fps.blend` 94.7 MB (factory-startup load OK, 0 libraries, all images + VO packed, f1–3745, 1080×1920 60 fps).
+- Split render per the director protocol: `render_range.sh` + `RENDER_READY.md` pushed. Range 1 (f1–937) rendering here since 23:23,
+  measured 12–14 s/frame (4 threads) → ETA ≈ 01:05 UTC. Captions rebuilt from the VO transcript (65 chunks + CC-BY line at end−10…end−5 s),
+  SFX re-cued through the anchors (108 cues, visible sources only), `scripts/assemble_segments.sh` ready for the 540 preview and the 2K.

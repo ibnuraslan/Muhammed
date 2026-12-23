@@ -3,6 +3,15 @@ python3 mix_sfx.py SFX_DIR VO.mp3|none OUT.wav [FEND]   (cue frames are film fra
 import sys, os, subprocess, numpy as np, wave
 SR = 48000
 SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; FEND = int(sys.argv[4]) if len(sys.argv) > 4 else 5301
+ANCH = sys.argv[5] if len(sys.argv) > 5 else None          # retime anchors: cue frames are warped like the keyframes
+import json
+if ANCH:
+    _an = [(o, n if n is not None else 1 + round(t * 60)) for o, n, t in json.load(open(ANCH))['anchors']]
+def warp(x):
+    if not ANCH: return x
+    for (a0, b0), (a1, b1) in zip(_an, _an[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return _an[-1][1] + (x - _an[-1][0])
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
@@ -25,12 +34,12 @@ def clip(name, start=0.0, dur=None):
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     x = clip(name, start, dur) * 10 ** (db / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
-    i = int((frame - 1) / 60 * SR); j = min(N, i + len(x))
+    i = int((warp(frame) - 1) / 60 * SR); j = min(N, i + len(x))
     if i < N: mix[i:j] += x[:j - i]
 C = []
 # vitals monitor beep (the monitor is on screen in the OR) and the ward monitor beep, every 50 f
 C += [(f, 'beep', -30) for f in range(120, 1750, 50)] + [(f, 'beep', -31) for f in range(2540, 3520, 50)]
-C += [(f, 'beep', -31) for f in range(3600, 5280, 50)]
+C += [(f, 'beep', -31) for f in range(3600, 4800, 72)]
 # cloth on visible moves: head shift, gesture, nods, arm lift, reach/withdraw, ward head turn, arm lift, feet, thumbs-up
 C += [(f, 'cloth', -26) for f in (40, 540, 660, 690, 1610, 1700, 3700, 4200, 4560, 5155)] + [(f, 'cloth2', -27) for f in (560, 760, 815, 4070, 4330, 4605, 4700)]
 # UI pops on visible devices: sticker panel in/out, eye ring, brain regions on the ward monitor

@@ -23,8 +23,7 @@ the slightest movement|could slice|the artery open|inside his skull|so surgeons 
 to the blood vessels|beside it|then they began|sliding the knife|backwards through|the exact path|it had entered|millimeter by|millimeter|
 because if the blade|shifted sideways|even once|it could cut|into the artery|eventually the entire|knife was pulled free|then the doctors|
 had to wait|because surviving|the surgery didn't|mean his brain|still worked|but the next morning|he opened his eyes|he could speak|normally|
-he could understand|everything around him|and he could still|move his arms|and legs|the knife had passed|straight through|his eye|and deep into|
-his brain|without taking away|his ability to|talk think or move"""
+he could understand|everything around him|and he could still|move his arms|and legs"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
@@ -66,5 +65,19 @@ for W, H in ((540, 960), (1440, 2560)):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
+# CC-BY credit line (client rule): small, centred under the captions, shown 5 s from (end - 10 s) to (end - 5 s)
+END_S = float(os.environ.get('FILM_END_S', '62.4'))
+CREDIT = ('3D models CC BY 4.0 (Sketchfab): The Center for Digital Humanities UArizona, Somar52, foxart3d, Oldmode, Yu, FrankJohansson')
+for W, H in ((540, 960), (1440, 2560)):
+    k = H / 960.0; font = ImageFont.truetype(FP, max(8, round(H * 0.0125)))
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
+    if x1 - x0 > 0.94 * W:
+        font = ImageFont.truetype(FP, max(7, int(round(H * 0.0125) * 0.94 * W / (x1 - x0)))); x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
+    d.text(((W - (x1 - x0)) / 2 - x0, H * 0.905), CREDIT, font=font, fill=(255, 255, 255, 235), stroke_width=max(1, round(k)), stroke_fill=(20, 20, 20, 220))
+    n = len(caps) + 1; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
+    f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
+    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END_S - 10:.3f},{END_S - 5:.3f})'[v{n}]"
+    open(f, 'w').write(g)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
 print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)
