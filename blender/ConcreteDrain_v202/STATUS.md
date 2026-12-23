@@ -29,3 +29,8 @@
   - The camera catchlight glinted on the wet concrete in the box/section dive (f247–371) → switched off there (re-queued).
   - The street-water rings blew up into white discs at the close inlet shot (f1551–1599) → removed.
 - ETA for the full preview ≈ 22:15 UTC.
+
+## 21:15 UTC
+- 718/1228 preview frames rendered (≈ 6 frames/min overall with the re-queues). Pages watched so far: B1–B7 (WOMAN pours,
+  MAIN's head-shake insert and background presence), the section, B13–B15 at MAIN's own flooded house next door: clean.
+- ETA for the full preview ≈ 22:40 UTC, then the full watch, package, checks and push.
