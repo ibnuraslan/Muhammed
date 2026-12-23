@@ -39,7 +39,7 @@ def visor_mat():
     tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.97, 0.985, 1.0, 1)
     gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.04; gl.inputs['Color'].default_value = (0.85, 0.92, 1.0, 1)
     fr = N.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value = 0.18
-    mr = N.new('ShaderNodeMapRange'); L.new(fr.outputs['Fresnel'], mr.inputs['Value']); mr.inputs['To Min'].default_value = 0.03; mr.inputs['To Max'].default_value = 0.55
+    mr = N.new('ShaderNodeMapRange'); L.new(fr.outputs['Fresnel'], mr.inputs['Value']); mr.inputs['To Min'].default_value = 0.008; mr.inputs['To Max'].default_value = 0.45
     mix = N.new('ShaderNodeMixShader'); L.new(mr.outputs['Result'], mix.inputs[0]); L.new(tr.outputs[0], mix.inputs[1]); L.new(gl.outputs[0], mix.inputs[2])
     L.new(mix.outputs[0], N['Material Output'].inputs[0])
     m.blend_method = 'BLEND' if hasattr(m, 'blend_method') else None
@@ -54,8 +54,30 @@ def _dup(o, name, coll_, mat):
     n.parent = o.parent; n.matrix_world = o.matrix_world.copy()
     return n
 
+def _clean(o, zmax=None):
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0004)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=0.0002)
+    if zmax is not None:
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > zmax], context='VERTS')
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    # drop tiny islands (< 30 faces)
+    seen = set(); kill = []
+    for f in bm.faces:
+        if f in seen: continue
+        isl = []; st = [f]; seen.add(f)
+        while st:
+            g = st.pop(); isl.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h not in seen: seen.add(h); st.append(h)
+        if len(isl) < 30: kill += isl
+    bmesh.ops.delete(bm, geom=kill, context='FACES')
+    bm.normal_update(); bm.to_mesh(o.data); bm.free()
+    o.data.shade_smooth() if hasattr(o.data, 'shade_smooth') else None
+
 def _inflate(o, amount, vgroup=None, mid=0.0):
-    sw = o.modifiers.new('SuitSolid', 'SOLIDIFY'); sw.thickness = 0.003; sw.offset = 1.0; sw.use_even_offset = True
     d = o.modifiers.new('SuitPuff', 'DISPLACE'); d.direction = 'NORMAL'; d.strength = amount; d.mid_level = mid
     if vgroup: d.vertex_group = vgroup
     # put displace + solidify after the armature
@@ -88,15 +110,17 @@ def _arm_mask(body):
 def build(rig, body, shirt, trousers, footwear, coll_):
     fab = suit_fabric(); glove = suit_fabric('Suit_Glove', '#D9DBDE'); boot = suit_fabric('Suit_Boot', '#CFCFCC')
     parts = []
-    s = _dup(shirt, 'Suit_Torso', coll_, fab); _inflate(s, 0.030); parts.append(s)
-    t = _dup(trousers, 'Suit_Legs', coll_, fab); _inflate(t, 0.024); parts.append(t)
-    f = _dup(footwear, 'Suit_Boots', coll_, boot); _inflate(f, 0.020); parts.append(f)
+    bpy.context.view_layer.update()
+    neck_z = (rig.matrix_world @ rig.pose.bones[P + 'Neck'].head).z
+    s = _dup(shirt, 'Suit_Torso', coll_, fab); _clean(s, zmax=(s.matrix_world.inverted() @ Vector((0, 0, neck_z - 0.035))).z); _inflate(s, 0.030); parts.append(s)
+    t = _dup(trousers, 'Suit_Legs', coll_, fab); _clean(t); _inflate(t, 0.024); parts.append(t)
+    f = _dup(footwear, 'Suit_Boots', coll_, boot); _clean(f); _inflate(f, 0.020); parts.append(f)
     # arms + gloves from the body skin
     a = _dup(body, 'Suit_Arms', coll_, fab)
     arm_v = _arm_mask(a)
     bm = bmesh.new(); bm.from_mesh(a.data); keep = set(arm_v)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index not in keep], context='VERTS'); bm.to_mesh(a.data); bm.free()
-    _inflate(a, 0.020, 'SuitPuffW'); parts.append(a)
+    _clean(a); _inflate(a, 0.020, 'SuitPuffW'); parts.append(a)
     # glove material on the hand area (by hand-bone weight -> the puff weight < 0.6)
     a.data.materials.append(glove)
     gi = a.vertex_groups['SuitPuffW'].index
@@ -134,11 +158,13 @@ def build(rig, body, shirt, trousers, footwear, coll_):
     red = mat_basic('Suit_Red', '#C8282B', rough=0.45)
     dark = mat_basic('Suit_Dark', '#2A2D33', rough=0.5)
     # neck ring
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.118, minor_radius=0.022, major_segments=64, minor_segments=16, location=(neck.x + 0.005, neck.y, neck.z - 0.005))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.118, minor_radius=0.022, major_segments=96, minor_segments=24, location=(neck.x + 0.005, neck.y, neck.z - 0.005))
+    bpy.ops.object.shade_smooth()
     ring = bpy.context.active_object; ring.name = 'Suit_NeckRing'; ring.data.materials.append(metal); link_to(ring, coll_)
     ring.scale = (1.0, 1.08, 1.0); place_world(ring, 'Spine2', ring.location.copy())
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.125, depth=0.03, vertices=64, location=(neck.x + 0.005, neck.y, neck.z - 0.028))
-    col = bpy.context.active_object; col.name = 'Suit_NeckCollar'; col.data.materials.append(blue); link_to(col, coll_)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.20, radius2=0.122, depth=0.075, vertices=96, location=(neck.x + 0.005, neck.y, neck.z - 0.058))
+    bpy.ops.object.shade_smooth()
+    col = bpy.context.active_object; col.name = 'Suit_NeckCollar'; col.data.materials.append(fab); link_to(col, coll_)
     col.scale = (1.0, 1.08, 1.0); place_world(col, 'Spine2', col.location.copy())
     # bubble helmet (on the neck ring, i.e. Spine2: the head turns inside it)
     hc = Vector((head.x + 0.012, head.y, head.z + 0.085))
@@ -156,6 +182,13 @@ def build(rig, body, shirt, trousers, footwear, coll_):
     bp = bpy.context.active_object; bp.name = 'Suit_Pack'; bp.scale = (0.17, 0.40, 0.50); link_to(bp, coll_)
     bpy.ops.object.transform_apply(scale=True); bv = bp.modifiers.new('B', 'BEVEL'); bv.width = 0.045; bv.segments = 4
     bp.data.materials.append(fab); place_world(bp, 'Spine2', bp.location.copy())
+    for k, (dz, sz, mt) in enumerate(((0.21, (0.19, 0.36, 0.07), glove), (-0.20, (0.19, 0.30, 0.10), glove), (0.0, (0.03, 0.30, 0.22), dark))):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(sp2.x - 0.24 - (0.09 if k == 2 else 0.0), sp2.y, sp2.z - 0.05 + dz))
+        q = bpy.context.active_object; q.name = 'Suit_PackPart%d' % k; q.scale = sz; link_to(q, coll_)
+        bpy.ops.object.transform_apply(scale=True); bv = q.modifiers.new('B', 'BEVEL'); bv.width = 0.012; bv.segments = 3
+        q.data.materials.append(mt); place_world(q, 'Spine2', q.location.copy())
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.30, vertices=24, location=(sp2.x - 0.12, sp2.y + 0.17, sp2.z + 0.03), rotation=(math.radians(20), 0, 0))
+    hs = bpy.context.active_object; hs.name = 'Suit_Hose'; hs.data.materials.append(blue); link_to(hs, coll_); place_world(hs, 'Spine2', hs.location.copy())
     # chest unit
     bpy.ops.mesh.primitive_cube_add(size=1, location=(sp2.x + 0.20, sp2.y, sp2.z - 0.10))
     cu = bpy.context.active_object; cu.name = 'Suit_Chest'; cu.scale = (0.07, 0.24, 0.12); link_to(cu, coll_)

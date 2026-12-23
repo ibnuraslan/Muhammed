@@ -9,3 +9,16 @@
 - Assets: Poly Haven CC0 (interior props, textures, HDRI), Sketchfab CC-BY via the Objaverse mirror (ISS, houses, cars,
   mailboxes, CRT TV), Earth = NASA Blue Marble (public domain).
 - Building first: the EVA suit overlay on MAIN (top build risk #1). No render timing measured yet.
+
+## 22:10 UTC (T+2:05)
+- EVA suit overlay on MAIN works (`scripts/suit.py`): inflated copies of his tee/trousers/shoes + arm/hand skin bound to his
+  armature (follow every pose), white ripstop fabric, metal neck ring + collar, clear bubble helmet (transparent + rim-only
+  gloss, no shadows: the face reads), detailed backpack, chest unit, wrist cuffs. Test sheet: `review/suit_sheet.jpg`.
+- Sets built (`scripts/set.py`, ~80 s): NASA Blue Marble Earth + clouds + atmosphere rim, stars, sun; CC-BY ISS + hero
+  module (MLI, handrails); 9 floating suburban lots + the MINT house (hollowed ground floor = real teal interior: dining
+  table with pot/plates/food, sofa, armchair, TV cabinet, sideboard, plants, rug; picture window looks at the station);
+  the CHILDHOOD home (house5 recoloured yellow, new teal door, porch light, warm hall, porch key light). Station dissolve and
+  home build-up are shader node groups keyed by scene props (no Scene Time). `review/set_sheet.jpg`.
+- Photo textures rendered from our cast (YOUNG/OLDER/SECOND headshots → vintage prints; family photo = MAIN + YOUNG in front
+  of the yellow home, "JUL 15" stamp), cuff display "JUL 14", 1997 TV news + ticker, MISSING tags. `review/tex.jpg`.
+- Next: film.py (MAIN performance, camera, devices), then the preview render.

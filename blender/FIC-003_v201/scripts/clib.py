@@ -62,7 +62,7 @@ def pbr(name, folder, scale=1.0, tint=None, tint_fac=0.0, rough_mul=1.0, bump=1.
         if non_color: t.image.colorspace_settings.name = 'Non-Color'
         if coord != 'UV': t.projection = 'BOX'; t.projection_blend = 0.25
         L.new(mp.outputs[0], t.inputs['Vector']); return t
-    d = img('diff', False); n = img('nor_gl', True); r = img('rough', True)
+    d = img('diff', False) or img('col_1', False) or img('col', False); n = img('nor_gl', True); r = img('rough', True)
     col = d.outputs['Color']
     if tint:
         mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = tint_fac
