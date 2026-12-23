@@ -149,14 +149,14 @@ pt_ = M_TRICKLE.node_tree.nodes['Principled BSDF']; pt_.inputs['Base Color'].def
 pt_.inputs['Roughness'].default_value = 0.05; pt_.inputs['Coat Weight'].default_value = 0.5
 TR0 = V((-14.0, -6.78, 0.026))
 bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.translate(bm, vec=(0.5, 0, 0), verts=bm.verts)
-bmesh.ops.scale(bm, vec=(1.0, 0.26, 0.012), verts=bm.verts)
+bmesh.ops.scale(bm, vec=(1.0, 0.42, 0.02), verts=bm.verts)
 me = bpy.data.meshes.new('Trickle'); bm.to_mesh(me); bm.free(); me.materials.append(M_TRICKLE)
 TRK = OB.new('Trickle', me); C_FX.objects.link(TRK); TRK.location = TR0
 for f, sx in ((420, 0.01), (443, 0.5), (520, DRAIN.x - TR0.x + 0.3), (880, DRAIN.x - TR0.x + 0.3)):
     TRK.scale = (sx, 1, 1); TRK.keyframe_insert('scale', frame=f)
 show_ranges(TRK, [(420, 1000)])
 M_DASH = emat('EscapeDash', CYAN, 6.0)
-def dash_line(name, p0, p1, f0, spacing=4.0, f_out=860, width=0.6):
+def dash_line(name, p0, p1, f0, spacing=4.0, f_out=860, width=0.32):
     d = (p1 - p0); n = int(d.length / spacing); u = d.normalized(); yaw = math.atan2(u.y, u.x)
     for k in range(n):
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=(spacing * 0.5, width, 0.03), verts=bm.verts)
@@ -164,9 +164,9 @@ def dash_line(name, p0, p1, f0, spacing=4.0, f_out=860, width=0.6):
         o = OB.new(f'{name}{k:03d}', me); C_DEV.objects.link(o); o.location = p0 + u * (k * spacing); o.rotation_euler = (0, 0, yaw); no_shadow(o)
         pop(o, f0 + int(k * 0.35), 5, f_out=f_out + int(k * 0.1), over=1.3)
 HUD_X = E.x - 1700 - 40
-dash_line('DashDrain', V((DRAIN.x, -6.6, 0.05)), V((HUD_X, -6.6, 0.05)), 525)
-dash_line('DashSewer', V((9.0, -2.0, 0.05)), V((HUD_X, -2.0, 0.05)), 580)
-dash_line('DashSubway', V((SUB.x, 7.5, 0.05)), V((HUD_X, 7.5, 0.05)), 645)
+dash_line('DashDrain', V((DRAIN.x - 7.0, -6.6, 0.05)), V((HUD_X, -6.6, 0.05)), 525)
+dash_line('DashSewer', V((2.0, -2.0, 0.05)), V((HUD_X, -2.0, 0.05)), 580)
+dash_line('DashSubway', V((SUB.x - 7.0, 7.5, 0.05)), V((HUD_X, 7.5, 0.05)), 645)
 # glowing outfall at the Hudson end (a cyan ring on the river edge)
 ring('OutfallRing', V((HUD_X, 0, 0.3)), 14.0, CYAN, 770, 860, 0.8, 8.0)
 
