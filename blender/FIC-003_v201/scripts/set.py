@@ -63,7 +63,7 @@ def img_node(N, path, non_color=False):
     t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path, check_existing=True)
     if non_color: t.image.colorspace_settings.name = 'Non-Color'
     return t
-bpy.ops.mesh.primitive_uv_sphere_add(radius=EARTH_R, segments=256, ring_count=128, location=EARTH_C)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=EARTH_R, segments=160, ring_count=80, location=EARTH_C)
 earth = bpy.context.active_object; earth.name = 'Earth'; link_to(earth, C_SPACE); bpy.ops.object.shade_smooth()
 earth.rotation_euler = (math.radians(12), math.radians(-28), math.radians(150))
 m = bpy.data.materials.new('EarthMat'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; Pb = N['Principled BSDF']
@@ -78,7 +78,7 @@ orr.inputs['To Min'].default_value = 0.85; orr.inputs['To Max'].default_value = 
 Pb.inputs['Specular IOR Level'].default_value = 0.35
 earth.data.materials.append(m)
 # clouds
-bpy.ops.mesh.primitive_uv_sphere_add(radius=EARTH_R * 1.0025, segments=256, ring_count=128, location=EARTH_C)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=EARTH_R * 1.0025, segments=160, ring_count=80, location=EARTH_C)
 cl = bpy.context.active_object; cl.name = 'EarthClouds'; link_to(cl, C_SPACE); bpy.ops.object.shade_smooth(); cl.rotation_euler = earth.rotation_euler
 m = bpy.data.materials.new('CloudMat'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; Pb = N['Principled BSDF']
 tc = N.new('ShaderNodeTexCoord'); ci = img_node(N, f'{AS}/earth/fair_clouds_4k.png', True); L.new(tc.outputs['UV'], ci.inputs['Vector'])
@@ -87,7 +87,7 @@ Pb.inputs['Base Color'].default_value = (0.62, 0.64, 0.68, 1); Pb.inputs['Roughn
 cr = N.new('ShaderNodeMapRange'); L.new(bw.outputs[0], cr.inputs['Value']); cr.inputs['From Min'].default_value = 0.08; cr.inputs['To Max'].default_value = 0.95
 L.new(cr.outputs['Result'], Pb.inputs['Alpha']); cl.data.materials.append(m); cl.visible_shadow = False
 # atmosphere rim: transparent facing, blue emission at grazing
-bpy.ops.mesh.primitive_uv_sphere_add(radius=EARTH_R * 1.016, segments=256, ring_count=128, location=EARTH_C)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=EARTH_R * 1.016, segments=160, ring_count=80, location=EARTH_C)
 at = bpy.context.active_object; at.name = 'Atmosphere'; link_to(at, C_SPACE); bpy.ops.object.shade_smooth()
 m = bpy.data.materials.new('AtmoMat'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
 for n in list(N):
@@ -399,13 +399,13 @@ def make_lot(name, kind, pos, yaw, siding, car_kind, mb_col, seed, R=13.0, spin=
 lot_defs = [
     ('LotA', 'h1', V((70.0, -28.0, 8.0)), '#9CC7E8', 'sedan', MAILBOX_COLS[0]),
     ('LotB', 'h4', V((92.0, -2.0, -4.0)), '#F2B35A', 'olds', MAILBOX_COLS[1]),
-    ('LotC', 'h4', V((128.0, 22.0, 10.0)), '#E9A0A8', 'olds', MAILBOX_COLS[3]),
-    ('LotD', 'h1', V((150.0, -34.0, -8.0)), '#FFFFFF', 'sedan', MAILBOX_COLS[2]),
+    ('LotC', 'h4', V((128.0, 22.0, 10.0)), '#E9A0A8', None, MAILBOX_COLS[3]),
+    ('LotD', 'h1', V((150.0, -34.0, -8.0)), '#FFFFFF', None, MAILBOX_COLS[2]),
     ('LotE', 'h4', V((100.0, 40.0, 18.0)), '#B9A6E0', 'olds', MAILBOX_COLS[0]),
-    ('LotF', 'h1', V((160.0, 60.0, 0.0)), '#FFFFFF', 'olds', MAILBOX_COLS[4]),
-    ('LotG', 'h4', V((70.0, 110.0, -6.0)), '#A8D8B9', 'sedan', MAILBOX_COLS[1]),
+    ('LotF', 'h1', V((160.0, 60.0, 0.0)), '#FFFFFF', None, MAILBOX_COLS[4]),
+    ('LotG', 'h4', V((70.0, 110.0, -6.0)), '#A8D8B9', None, MAILBOX_COLS[1]),
     ('LotH', 'h4', V((140.0, 112.0, 14.0)), '#F5D76E', None, MAILBOX_COLS[2]),
-    ('LotI', 'h1', V((185.0, 15.0, 6.0)), '#FFFFFF', 'sedan', MAILBOX_COLS[3]),
+    ('LotI', 'h1', V((185.0, 15.0, 6.0)), '#FFFFFF', None, MAILBOX_COLS[3]),
 ]
 for k, (nm, kind, pos, sid, ck, mbc) in enumerate(lot_defs):
     yaw = math.atan2(-pos.y, -pos.x) + rnd.uniform(-0.35, 0.35)
@@ -534,7 +534,6 @@ _r, _obs = iplace('modern_wooden_cabinet', (0.9, -2.45, FZ), math.radians(0), 1.
 for _o in _obs:
     if _o.type == 'MESH' and max(_o.dimensions) > 4.0:
         _o.hide_render = True; _o.hide_viewport = True; _o.name = 'HIDDEN_' + _o.name
-iplace('potted_plant_01', (2.9, -2.35, FZ), 0.3, 1.0, 'PlantA')
 iplace('potted_plant_04', (-4.6, 2.35, FZ), 0.0, 1.0, 'PlantB')
 iplace('modern_ceiling_lamp_01', (-2.6, 1.35, CZ - 1.18), 0.0, 1.0, 'CeilLamp')
 iplace('painted_wooden_cabinet', (-1.0, 2.45, FZ), math.radians(180), 1.0, 'Sideboard')

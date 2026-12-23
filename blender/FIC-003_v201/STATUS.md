@@ -38,3 +38,17 @@
   synthetic room tone, visible sources only; exterior vacuum events silent).
 - **Preview pass 1 started 21:26 UTC**: 540x960, every 2nd frame, 8 spp + OIDN, motion blur, 2 workers x 2 threads.
   Measured ~23 s/frame per worker (~5.2 frames/min combined) -> 1666 frames -> **ETA ~02:50 UTC**.
+
+## 22:07 UTC
+- Package built and size-fixed: **91.6 MB** (EXR data maps -> JPEG, shared-mesh outline hulls, unused grass lib removed, far-lot
+  cars dropped, MAIN's hidden under-suit clothes removed, body normal maps 2k, JPEG q82). The preview now renders **from the
+  packed file** (restarted 21:40 UTC; ~23-28 s/frame per worker, 2 workers; ETA ~03:15 UTC incl. checks).
+- Checks on the package: limb check (MAIN arms vs torso/legs/each other + hands vs the door, every 6th frame) -> 6 hit
+  frames: f577-595 (IK targets gliding to the next set-up across a camera-cut teleport), f955 (suit vs the opened door),
+  f2005 (arms crossing in the spin). New furniture check (suit layers + mother vs every interior prop/wall, every 8th frame)
+  -> visible hits f945-953 (doorway), f1049-1073 (knees at the table edge), f2105-2129 (front wall; to be verified by eye).
+  All fixed in the scripts (relaxed-arm keys on both sides of every teleport, extra key mid-spin, door opens to 95°, path
+  centred in the doorway, MAIN moved back from the table with less hip flex).
+- Watching pass 1: hook f1-95 read as a downward stare at a fist on his chest; re-staged (arm raised to his left, open hand,
+  eye-level 24 mm camera, Earth in the lower frame). Test: review/hook_v2.jpg. Changed ranges will be re-rendered from the
+  rebuilt package and spliced (frame-diff check that nothing else changed).

@@ -4,7 +4,7 @@ import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
-LINES = ["3D models (Sketchfab, CC BY 4.0): Dave.Maak, novusod, Kishikov, Surya,", "UPWARD, alban, Libau Media, 0x00019913, Blender3D"]
+LINES = ["3D models (Sketchfab, CC BY 4.0): Content House Studios, novusod, Kishikov,", "mbuannoart, Blender3D, Libau Media, Barbo, rhcreations. Earth: NASA (PD)"]
 for W, H in ((540, 960), (1440, 2560)):
     k = H / 960.0; font = ImageFont.truetype(FP, round(H * 0.0135))
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh = Image.new("L", (W, H), 0)

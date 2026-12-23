@@ -96,21 +96,21 @@ fpose(1); fpose(600)
 # cuff read: left forearm raised in front of the chest, wrist toward his face; head pitched down
 def cuff_pose(f, up=0.0):
     loc = M0; yw = Y0
-    ik(f, 'L', W(loc, yw, (0.30, 0.06, 0.36 + up)), W(loc, yw, (0.05, 0.60, -0.10)))
+    ik(f, 'L', W(loc, yw, (0.34, 0.20, 0.40 + up)), W(loc, yw, (0.02, 0.72, -0.20)))
 for f in (1, 60, 110, 150, 200):
     cuff_pose(f, 0.0 if f < 150 else 0.02)
 ik(1, 'R', W(M0, Y0, (0.24, -0.26, -0.07)), W(M0, Y0, (-0.35, -0.55, 0.25))); ik(200, 'R', W(M0, Y0, (0.26, -0.27, -0.05)), W(M0, Y0, (-0.35, -0.55, 0.25)))
-pk(1, Neck=(6, 0, 0), Head=(7, -6, 0)); pk(110, Neck=(7, 0, 0), Head=(8, -6, 0)); pk(150, Neck=(6, 0, 0), Head=(6, -4, 0))
+pk(1, Neck=(3, 0, 0), Head=(4, -6, 0)); pk(110, Neck=(4, 0, 0), Head=(5, -6, 0)); pk(150, Neck=(3, 0, 0), Head=(3, -4, 0))
 pk(205, Neck=(4, 6, 0), Head=(2, 10, 0))               # lifts his head, eyes right
 pk(240, Neck=(-2, 14, 0), Head=(-4, 24, 0))            # "impossible": turns right toward the house
 pk(262, Neck=(-3, 22, 0), Head=(-5, 32, 0)); pk(354, Neck=(-3, 24, 0), Head=(-5, 34, 0))
 pk(230, Spine1=(4, 8, 0), Spine2=(2, 8, 0)); pk(354, Spine1=(4, 12, 0), Spine2=(2, 12, 0))
 # arm lowers after the read (f210-250), both relaxed
-for f, side, lz in ((215, 'L', 0.20), (250, 'L', -0.04)):
+for f, side, lz in ((215, 'L', 0.28), (250, 'L', -0.04)):
     ik(f, side, W(M0, Y0 + 3, (0.24, 0.27, lz)), W(M0, Y0, (-0.35, 0.55, 0.25)))
 arms_relax(354, M0 + V((0.05, 0.06, 0.02)), Y0 + 18); arms_relax(513, M0 + V((0.14, 0.16, 0.0)), Y0 + 36, spread=0.03)
 pk(444, Neck=(-2, 18, 0), Head=(-3, 22, 0)); pk(470, Neck=(-2, 26, 0), Head=(-3, 34, 0)); pk(513, Neck=(-1, 26, 0), Head=(-2, 32, 0))
-gp(1, 'L', 'relaxed'); gp(1, 'R', 'relaxed')
+gp(1, 'L', 'flat'); gp(200, 'L', 'flat'); gp(240, 'L', 'relaxed'); gp(1, 'R', 'relaxed')
 FACEB += [(1, 'neutral', 6), (60, 'focus', 14), (170, 'neutral', 10), (200, 'focus', 10), (232, 'awe', 10), (300, 'awe_smile', 18),
           (360, 'awe', 12), (460, 'awe', 8), (520, 'awe_smile', 16)]
 BLINKS += [40, 130, 186, 330, 410, 490]
@@ -121,7 +121,7 @@ def HW(x, y, z): return HL @ V((x, y, z))
 D0 = HW(3.30, 2.20, 0.45 + HIP_H + 0.16)                  # floating just off the porch, facing the door
 rk(601, HW(6.5, 3.6, 2.3), MY + 25, mode='C')
 rk(800, HW(5.0, 2.9, 1.9), MY + 15); rk(846, HW(3.65, 2.25, 0.45 + HIP_H + 0.22), MY + 4)
-rk(880, D0, MY); rk(925, HW(2.95, 2.18, 0.45 + HIP_H + 0.16), MY); rk(960, HW(2.30, 2.12, 0.45 + HIP_H + 0.14), MY)
+rk(880, D0, MY); rk(925, HW(2.95, 2.175, 0.45 + HIP_H + 0.16), MY); rk(960, HW(2.30, 2.175, 0.45 + HIP_H + 0.14), MY)
 fpose(601); fpose(960, LeftUpLeg=(18, 0, -4), RightUpLeg=(10, 0, 4))
 arms_relax(601, HW(6.5, 3.6, 2.3), MY + 25); arms_relax(846, HW(3.65, 2.25, 0.45 + HIP_H + 0.22), MY + 4)
 # right palm flat on the door (outer face x = 2.4625 + 0.012), pushes it open as the door swings (hinge y=1.70, +Z = inward)
@@ -131,7 +131,7 @@ def door_pt(f, ang_deg, y, z):
     a = math.radians(ang_deg); r = y - 1.70
     p = V((2.44 + 0.0345 * math.cos(a) - r * math.sin(a), 1.70 + r * math.cos(a) + 0.0345 * math.sin(a), z))
     return HL @ p
-DOOR_K = [(847, 0.0), (880, 0.0), (900, 22.0), (925, 62.0), (950, 84.0), (3331, 84.0)]
+DOOR_K = [(847, 0.0), (880, 0.0), (900, 22.0), (925, 64.0), (948, 95.0), (3331, 95.0)]
 for f, side_ in ((862, None),):
     pass
 ik(850, 'R', W(D0, MY, (0.22, -0.26, -0.05)), W(D0, MY, (-0.35, -0.6, 0.2)))
@@ -139,7 +139,7 @@ ik(868, 'R', door_pt(868, 0, 2.30, 1.55), W(D0, MY, (-0.2, -0.7, 0.0)))
 ik(880, 'R', door_pt(880, 0, 2.30, 1.55), W(D0, MY, (-0.2, -0.7, 0.0)))
 ik(900, 'R', door_pt(900, 22, 2.30, 1.55), W(D0, MY, (-0.2, -0.7, 0.0)))
 ik(915, 'R', W(HW(2.95, 2.18, 0.45 + HIP_H + 0.16), MY, (0.32, -0.24, 0.10)), W(D0, MY, (-0.3, -0.7, 0.1)))
-arms_relax(945, HW(2.6, 2.15, 0.45 + HIP_H + 0.15), MY)
+arms_relax(945, HW(2.6, 2.175, 0.45 + HIP_H + 0.15), MY, spread=-0.04); arms_relax(960, HW(2.30, 2.175, 0.45 + HIP_H + 0.14), MY, spread=-0.04)
 ik(850, 'L', W(D0, MY, (0.20, 0.27, -0.06)), W(D0, MY, (-0.35, 0.55, 0.25)))
 gp(850, 'R', 'relaxed'); gp(866, 'R', 'flat'); gp(912, 'R', 'flat'); gp(930, 'R', 'relaxed')
 pk(847, Neck=(2, 0, 0), Head=(4, 0, 0)); pk(872, Neck=(6, 0, 0), Head=(6, 0, 0)); pk(905, Neck=(-2, 0, 0), Head=(-4, 4, 0))
@@ -152,9 +152,9 @@ HZB = 1.70
 TBL = V(sc['TABLE']); POT = V(sc['POT'])
 # Sh6 dinner: he floats at the table end, leaning in over the pot (table long axis along house X? leaning from +X side)
 I6 = HW(-1.45, 1.35, HZ); Y6 = math.degrees(MINT_YAW) + 180.0
-rk(961, HW(-1.15, 1.30, HZ + 0.05), Y6, 4, mode='C'); rk(1030, HW(-1.40, 1.35, HZ - 0.02), Y6, 14); rk(1074, HW(-1.45, 1.30, HZ - 0.02), Y6 + 8, 14)
-fpose(961); fpose(1074)
-arms_relax(961, HW(-1.15, 1.30, HZ + 0.05), Y6, lz=-0.02); arms_relax(1074, HW(-1.45, 1.30, HZ - 0.02), Y6 + 8, lz=0.0)
+rk(961, HW(-1.10, 1.30, HZ + 0.05), Y6, 4, mode='C'); rk(1030, HW(-1.27, 1.35, HZ), Y6, 12); rk(1074, HW(-1.30, 1.30, HZ), Y6 + 8, 12)
+fpose(961, LeftUpLeg=(10, 0, -4), RightUpLeg=(6, 0, 4)); fpose(1074, LeftUpLeg=(10, 0, -4), RightUpLeg=(6, 0, 4))
+arms_relax(961, HW(-1.10, 1.30, HZ + 0.05), Y6, lz=-0.02); arms_relax(1074, HW(-1.30, 1.30, HZ), Y6 + 8, lz=0.0)
 pk(961, Neck=(5, 0, 0), Head=(5, 0, 0)); pk(1010, Neck=(7, 0, 0), Head=(8, 3, 0)); pk(1060, Neck=(4, 0, 0), Head=(3, -10, 0))
 FACEB += [(961, 'focus', 8), (990, 'disbelief', 12), (1040, 'dread', 14)]
 BLINKS += [1000, 1050]
@@ -205,7 +205,7 @@ YW = math.degrees(MINT_YAW)                                 # facing house +X (t
 rk(1975, HW(-4.05, 0.62, HZB), YBK + 2, 3, mode='C'); rk(1995, HW(-3.75, 0.20, HZB), YBK + 90, 6); rk(2012, HW(-3.55, -0.2, HZB), YW + 10, 22)
 rk(2060, HW(-1.0, -0.22, HZB - 0.05), YW + 4, 30); rk(2100, HW(1.4, -0.55, HZ + 0.06), YW, 24); rk(2130, HW(2.55, -0.70, HZ + 0.02), YW, 8)
 fpose(1975); pk(2012, LeftUpLeg=(4, 0, -4), RightUpLeg=(0, 0, 4), LeftLeg=(-18, 0, 0), RightLeg=(-12, 0, 0)); pk(2100, LeftUpLeg=(6, 0, -4), RightUpLeg=(2, 0, 4), LeftLeg=(-20, 0, 0), RightLeg=(-14, 0, 0)); fpose(2130)
-arms_relax(1975, HW(-4.05, 0.62, HZB), YBK + 2)
+arms_relax(1975, HW(-4.05, 0.62, HZB), YBK + 2); arms_relax(1995, HW(-3.75, 0.20, HZB), YBK + 90)
 for f, loc, yw, pit in ((2012, HW(-3.55, -0.2, HZB), YW + 10, 22), (2060, HW(-1.0, -0.22, HZB - 0.05), YW + 4, 30), (2100, HW(1.4, -0.55, HZ + 0.06), YW, 24)):
     ik(f, 'L', W(loc, yw, (0.42, 0.24, 0.25)), W(loc, yw, (0.0, 0.6, -0.3))); ik(f, 'R', W(loc, yw, (0.42, -0.24, 0.25)), W(loc, yw, (0.0, -0.6, -0.3)))
 pk(1975, Neck=(-6, 0, 0), Head=(-8, 0, 0)); pk(2012, Neck=(-14, 0, 0), Head=(-12, 0, 0)); pk(2100, Neck=(-12, 0, 0), Head=(-10, 0, 0))
@@ -231,6 +231,16 @@ pk(2360, Neck=(-10, 0, 0), Head=(-14, 0, 0)); pk(2500, Neck=(-8, 0, 0), Head=(-1
 FACEB += [(2365, 'awe', 12), (2480, 'disbelief', 14), (2545, 'grief', 18), (2840, 'grief', 6), (2862, 'mom', 6), (2885, 'grief', 10)]
 BLINKS += [2420, 2600, 2870, 3000, 3200]
 
+def _fill_teleports():
+    ks = sorted(ROOTK, key=lambda k: k[0]); have = {(k[0], k[1]) for k in IKK}
+    for i, k in enumerate(ks):
+        if k[5] != 'C' or i == 0: continue
+        fc = k[0]; prev = ks[i - 1]
+        if (fc - 1, 'L') not in have: arms_relax(fc - 1, prev[1], prev[2])
+        if (fc, 'L') not in have: arms_relax(fc, k[1], k[2])
+        for s_ in ('L', 'R'):
+            have.add((fc - 1, s_)); have.add((fc, s_))
+_fill_teleports()
 # ---------------------------------------------------------------- bake MAIN root (per frame, PCHIP within S runs)
 EXTRA = {'disbelief': {'surprised': 0.6, 'brows_up': 0.55, 'eyes_wide': 0.35},
          'dread': {'brows_sad': 0.55, 'brows_down': 0.2, 'eyes_wide': 0.35, 'frown': 0.2},
@@ -546,11 +556,11 @@ def outline(name, objs, thick, hexc, f_on, f_off, strength=10.0):
         if o.type != 'MESH' or o.hide_render: continue
         dims = o.dimensions
         if max(dims) < 0.03 or len(o.data.polygons) < 8: continue
-        c = o.copy(); c.data = o.data.copy(); c.name = 'OL_' + name + '_' + o.name; C_FX.objects.link(c)
-        c.parent = o.parent; c.matrix_parent_inverse = o.matrix_parent_inverse.copy(); c.matrix_world = o.matrix_world.copy()
-        if c.data.shape_keys: c.shape_key_clear()
-        c.data.materials.clear(); c.data.materials.append(m)
-        for pl in c.data.polygons: pl.material_index = 0
+        c = o.copy(); c.name = 'OL_' + name + '_' + o.name; C_FX.objects.link(c)      # mesh data SHARED (size), materials per object
+        c.parent = o.parent; c.parent_type = o.parent_type; c.parent_bone = o.parent_bone
+        c.matrix_parent_inverse = o.matrix_parent_inverse.copy(); c.matrix_world = o.matrix_world.copy()
+        if len(c.material_slots) == 0: continue
+        for sl in c.material_slots: sl.link = 'OBJECT'; sl.material = m
         for md in list(c.modifiers):
             if md.type in ('BOOLEAN', 'PARTICLE_SYSTEM'): c.modifiers.remove(md)
         sm = c.modifiers.new('OL', 'DISPLACE'); sm.direction = 'NORMAL'; sm.strength = thick; sm.mid_level = 0.0
