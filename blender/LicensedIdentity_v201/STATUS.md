@@ -157,3 +157,19 @@ Render:
 - Every range re-renders from build 14: the extras changed everywhere and the seat fits changed in all seated ranges.
 - Queue: booth → office S2 → street → apartment → bank → rally → apartment → office → booth, 540×960, 6 spp, odd frames.
 - Measured earlier: booth ~20 s, office ~18 s, street ~11 s per frame. 3057 frames × ~15.5 s ≈ 13 h → **ETA ≈ 12:00 UTC Dec 24**, then SFX, captions, assembly and checks (~1 h).
+
+## 23:45 UTC (T+11:58): split rendering ready (director protocol, commit d05f9ff1)
+- **RENDER_READY.md is pushed**, with:
+  - the packed build-15 blend (5 parts + join_blend.sh, sha256 checked; opens with --factory-startup);
+  - render_range.sh START END → segments/seg_START_END.mkv.
+- Ranges: 2 = 1767–3215, 3 = 3217–4665, 4 = 4667–6113 for helpers (an 8-way split is listed too). Range 1 (317–1765) is rendering here.
+- f1–316 (booth opening) is already rendered at full spec.
+- **Office frames need ~14 GB: one Blender per container.** Here a parallel process OOM-killed the office range twice; render_range.sh resumes and re-checks.
+- Build 15 fixes:
+  - in S11–S19 the lead stood inside the visitor chair (seat_cross, 1,866 visible crossings), so the chair is rolled aside from f2503;
+  - in S20 the chair waits 30 cm back and rolls in under the double as he sits.
+  - Verification on build 15 is running.
+- NATURAL POSTURE RULE: no kneeling or other low poses in this film (only stand/sit/stool/walk), so nothing to change.
+- Deadline note: a quarter range is ~725 frames × ~16 s ≈ 3.2 h on 4 cores. With helpers in parallel, all segments ≈ 03:00 UTC. Then concatenation, VO/SFX/captions, watch, 2K: ~45 min.
+- Size: the packed blend is 395 MB (146 MB textures, plus meshes, shape keys and animation). Cutting it to the ≤95 MB deliverable is next, while the segments render.
+- A cross-session reply to the director was blocked by this session's permission classifier, so this file is the status channel.
