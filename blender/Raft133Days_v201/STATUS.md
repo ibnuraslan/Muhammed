@@ -43,3 +43,11 @@ Nothing has been sent to the client.
 - Watched so far (contact sheets): f1–260 and f1165–1310. S04 bend was unreadable (wire hidden behind fingers/torch) → thicker wire,
   camera from his left; f1–225 will be re-rendered from the updated package after the main pass.
 - Grade on the frames so far (NL-K, above the caption band): luma 108, p2 11, p98 210, SD 61, clip 0 %, colourfulness 59, S 0.49. style_check 5/5.
+
+## 16:05 UTC (T+3:33)
+- Preview: 483/1165 frames, 9 frames/min (≈6.7 s/frame overall, 2 workers × 2 threads) → **ETA ≈ 17:20 UTC**.
+- Watched as they landed: f1–420, f1165–1900. Fixed and queued for re-render from the updated package: S07 (empty water + sun glint, bait fish
+  unreadable → closer camera from the other side, ripples dimmed), S08 (face without the fish → wider side framing), lime speckle on outline
+  devices during whips (every device now ends before the next whip), S36 top-down raft too small (crane 7 m), S38 item sweep (speckle + blurry
+  log close-ups → the four items laid out together, one slow push).
+- CREDITS.md and SETTINGS.md written; credit line names all 11 CC-BY authors.

@@ -115,12 +115,17 @@ bodies([(1646, 8, 14, 0), (1675, 6, 4, 30, 4), (1706, 6, 0, -30, -4), (1730, 8, 
 face(1646, 'despair'); face(1668, 'lost'); face(1690, 'sad'); face(1710, 'lost'); face(1724, 'wonder'); face(1738, 'lost')
 blink(1700, 1745)
 # ---- S38: the four things he has, on the planks; ends on his face (despair -> swallow -> jaw set)
-TIN_D2 = dup_tree(tin, 'Deck2'); TIN_D2.parent = RR; TIN_D2.location = V3((0.42, -0.85, DECK)); TIN_D2.rotation_euler = (0, 0, math.radians(-15))
+TIN_D2 = dup_tree(tin, 'Deck2'); TIN_D2.parent = RR; TIN_D2.rotation_euler = (0, 0, math.radians(-15))
+TIN_D2.location = local_pt(1646, 0.62, -0.24, DECK); TIN_D2.keyframe_insert('location', frame=1646)
+TIN_D2.location = V3((0.42, -0.85, DECK)); TIN_D2.keyframe_insert('location', frame=1826)
+for fc in iter_fcurves(TIN_D2.animation_data.action):
+    if fc.data_path == 'location':
+        for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 show_between(TIN_D2, FB1, 2244); set_index(TIN_D2, 8)
 for o_, f_ in ((TORCH_DECK, 222), (KN_DECK, 640)):
     o_.keyframe_insert('location', frame=f_); o_.keyframe_insert('rotation_euler', frame=f_)
-TORCH_DECK.location = local_pt(1646, 0.40, 0.10, DECK + 0.0135); TORCH_DECK.keyframe_insert('location', frame=1646)
-KN_DECK.location = local_pt(1646, 0.38, -0.12, DECK + 0.02); KN_DECK.rotation_euler = (0, 0, math.radians(70))
+TORCH_DECK.location = local_pt(1646, 0.55, 0.30, DECK + 0.0135); TORCH_DECK.keyframe_insert('location', frame=1646)
+KN_DECK.location = local_pt(1646, 0.56, 0.05, DECK + 0.02); KN_DECK.rotation_euler = (0, 0, math.radians(75))
 KN_DECK.keyframe_insert('location', frame=1646); KN_DECK.keyframe_insert('rotation_euler', frame=1646)
 for o_ in (TORCH_DECK, KN_DECK):
     for fc in iter_fcurves(o_.animation_data.action):

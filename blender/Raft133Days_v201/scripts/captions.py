@@ -59,7 +59,7 @@ for W, H in ((540, 960), (1440, 2560)):
     assert max(ws) <= 0.86 * W, max(ws)
     # CC-BY credit line (client rule): small, centred under the captions, shown from end-10 s to end-5 s only
     CR1 = "3D models (CC BY 4.0): donnichols, Sibience, GoldenZtuff, Dayvable, Bwinji Shamutete,"
-    CR2 = "AndrejKrebs, hungry_drifter, masterjack20, Every 3D, Finley Searle (Sketchfab)"
+    CR2 = "AndrejKrebs, hungry_drifter, masterjack20, Every 3D, Finley Searle, Ryan Chaney"
     w1 = draw(W, H, CR1, os.path.join(d, f"c_{len(caps) + 1:02d}.png"), size=0.0102, top=0.876)
     w2 = draw(W, H, CR2, os.path.join(d, f"c_{len(caps) + 2:02d}.png"), size=0.0102, top=0.890)
     assert max(w1, w2) <= 0.92 * W, (w1, w2)                        # one line, never touching the edges

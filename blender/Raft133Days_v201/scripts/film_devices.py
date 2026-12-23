@@ -24,19 +24,19 @@ def dev(name, idx, col, kind, ramp): DEV.append((name, idx, col, kind, ramp))
 def on(f, hold=36, peak=1.0, r=6): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
 dev('spring', 1, LIME, 'outline', on(30, 40))
 dev('hook', 1, LIME, 'outline', on(178, 34))
-dev('smallfish', 3, LIME, 'outline', on(286, 40))
-dev('bait', 3, LIME, 'outline', on(428, 20))
-dev('bigfish', 4, LIME, 'outline', on(484, 40))
+dev('smallfish', 3, LIME, 'outline', on(284, 14))
+dev('bait', 3, LIME, 'outline', on(428, 12))
+dev('bigfish', 4, LIME, 'outline', on(480, 7))
 dev('strips', 5, LIME, 'fill', on(596, 34, 0.8))
 dev('strips_sun', 5, LIME, 'outline', on(705, 30, 0.7))
-dev('bird', 6, LIME, 'outline', on(826, 40))
-dev('shark', 7, RED, 'outline', on(1062, 38))
-dev('container', 8, LIME, 'outline', on(1330, 34))
-dev('ship', 10, RED, 'outline', on(1558, 34, 0.8))
+dev('bird', 6, LIME, 'outline', on(826, 28))
+dev('shark', 7, RED, 'outline', on(1074, 20))
+dev('container', 8, LIME, 'outline', on(1324, 10))
+dev('ship', 10, RED, 'outline', on(1572, 12, 0.8))
 dev('items', 40, LIME, 'outline', on(1755, 50))
 for k, f0 in enumerate((1893, 1914, 1951, 1983)):
     dev('chain%d' % k, 20 + k, LIME, 'fill', on(f0, 22, 0.8))
-dev('ring', 31, LIME, 'outline', on(2238, 30))
+dev('ring', 31, LIME, 'outline', on(2252, 16))
 def comp_dev(name, idx, col, kind, ramp):
     global cur
     idm = N.new('CompositorNodeIDMask'); idm.name = 'IDM_' + name

@@ -1,0 +1,24 @@
+# SETTINGS: Raft133Days_v201 (C23 "He Survived 133 Days At Sea By Turning Everything Into Bait")
+
+| Setting | Value |
+|---|---|
+| File | `Raft133Days_v201_60fps.blend` (everything packed incl. the VO strip; opens with factory startup, no external libraries) |
+| Resolution | 1080 × 1920, 100 % |
+| Frame rate | 60 fps |
+| **Frame range** | **1 – 2330** (38.83 s; VO speech ends at 38.26 s ≈ f2297) |
+| Engine | Cycles, CPU or GPU |
+| Samples | 96, adaptive (threshold 0.02), OpenImageDenoise |
+| Light paths | max 6, diffuse 3, glossy 3, transparent 12 |
+| Motion blur | on, shutter 0.5 (the sea objects have object motion blur off: render time) |
+| Colour | AgX, look "AgX - Medium High Contrast", exposure 0 |
+| Compositor | on (highlight outlines/fills by object index, fog glow on emissives, S-curve, vignette); compositor device CPU |
+| Output | PNG 8-bit RGB → `//render/Raft133Days_####.png` |
+| Camera | `FilmCam` (one camera, keyed every frame) |
+
+## Audio and captions (not inside the render)
+The VO is in the sequencer for sync reference only. The finished mix (VO + 90 SFX cues on visible actions + a low sea bed) is built by
+`scripts/mix_sfx.py`; captions in the client's fixed style plus the CC-BY credit line (end−10 s → end−5 s) by `scripts/captions.py`,
+composited by `scripts/assemble_preview.sh`. For the final: render the PNG frames, then run `assemble_preview.sh` at 1440 or 1080 width.
+
+## Preview settings (what the preview MP4 was rendered with)
+540 × 960, every 2nd frame (30 fps), 5 spp + OIDN, light paths 3/1/1/2, motion blur on (`scripts/queue_render.py`).

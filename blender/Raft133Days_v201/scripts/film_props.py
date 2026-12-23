@@ -189,7 +189,7 @@ def splash(name, loc, f0, n=26, spread=0.35, up=1.3, dur=26, size=0.012, seed=0)
         key_hide(d, 1, True); key_hide(d, f0 - 1, True); key_hide(d, f0, False); key_hide(d, f0 + fd + 1, True)
     return par
 
-M_RIP = emit_mat('Ripple', '#E6FBFF', 0.25)
+M_RIP = emit_mat('Ripple', '#E6FBFF', 0.07)
 def ripple(name, loc, f0, r1=0.6, dur=40):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.003
     sp = cu.splines.new('POLY'); sp.points.add(48); sp.use_cyclic_u = True
