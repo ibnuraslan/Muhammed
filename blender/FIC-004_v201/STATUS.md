@@ -34,3 +34,20 @@
   - the final 2-shot was re-composed (display right, logo left on the glass, Victor's shoulder in the foreground).
 - Captions (53 chunks, 2-4 words, client style) built from the script timing. SFX: 26 CC0 / in-house clips, about 90 cues on visible actions.
 - Next: test sheet round 2 (first/middle/last frame of every framing), then fixes, then the preview render. No render timing measured yet.
+
+## 00:05 UTC Dec 24 (T+4:00)
+- Test sheet round 2 (159 frames: first, middle and last of each framing) and two verification rounds found and fixed:
+  - **State planes:** copies shared one animation action, so the screen and panel states hid each other (tablet screen and memory panel went invisible).
+  - **Outline shader:** it filled the glass canister pink (the canister outline is dropped; the glow carries it).
+  - **Black frames, fixed:**
+    - camera inside the console stand (f648);
+    - camera inside the tower (f3035, run camera now on the street side);
+    - camera inside the hospital bed (f2490);
+    - camera inside his body at the ticket pinch.
+  - **Dream panels:** they showed their backs; now they face him.
+  - **Road backpack:** it stood upright out of frame; now it lies by the star.
+  - **Arm fling:** his arm flung out during the hospital-to-street jump (idle keys added on both sides).
+  - **Bloom:** the transition is shortened to 0.25 s.
+  - **POV interior:** it was too dark; now it is lighter, with a fill light.
+- Style gate: raw frames scored 1/5 (saturation 0.13 vs ≥0.30). The compositor saturation went to ×1.9, but that turned skin red, so it is now ×1.4 with a stronger contrast curve. It will be measured on the full preview.
+- Next: build 5, then quick checks, then the full preview render (540×960, 30 fps, 6 spp).

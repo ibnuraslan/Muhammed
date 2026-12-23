@@ -96,7 +96,7 @@ class Actor:
     def pole(self, side, f, kind='low'):
         sg = -1 if side == 'R' else 1
         return {'low': self.W(f, -0.35, sg * 0.75, 0.85), 'out': self.W(f, 0.1, sg * 1.0, 1.2), 'high': self.W(f, 0.25, sg * 0.95, 1.9),
-                'front': self.W(f, 0.6, sg * 0.6, 1.0), 'back': self.W(f, -0.6, sg * 0.5, 1.0), 'down': self.W(f, 0.0, sg * 0.5, 0.2)}[kind]
+                'front': self.W(f, 0.6, sg * 0.6, 1.0), 'back': self.W(f, -0.6, sg * 0.28, 1.0), 'down': self.W(f, 0.0, sg * 0.5, 0.2)}[kind]
     def hand(self, side, f, palm_c, fingers, palm, infl=1.0, pk='low'):
         M = self.handM(side, fingers, palm); CH.key_ik(self.ikt, side, f, self.wrist_for(palm_c, M, side), eul(M), self.pole(side, f, pk), infl)
     def handL(self, side, f, lc, lf, lp, infl=1.0, pk='low'):

@@ -87,7 +87,7 @@ def outline(o, col, coll_, thick=0.006, strength=12.0, name=None):
     m = bpy.data.materials.new(oc.name + '_m'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     N.remove(N['Principled BSDF']); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*srgb(col), 1); e.inputs[1].default_value = strength
     tr = N.new('ShaderNodeBsdfTransparent'); gm = N.new('ShaderNodeNewGeometry'); mx = N.new('ShaderNodeMixShader')
-    L.new(gm.outputs['Backfacing'], mx.inputs[0]); L.new(e.outputs[0], mx.inputs[1]); L.new(tr.outputs[0], mx.inputs[2])
+    L.new(gm.outputs['Backfacing'], mx.inputs[0]); L.new(e.outputs[0], mx.inputs[2]); L.new(tr.outputs[0], mx.inputs[1])
     L.new(mx.outputs[0], N['Material Output'].inputs['Surface'])
     oc.data = o.data.copy(); oc.data.materials.clear(); oc.data.materials.append(m); oc.data.materials.append(m)
     oc.visible_shadow = False; oc.hide_render = True
@@ -408,7 +408,7 @@ def street(O, UI, FONT):
     plate = plane_uv('Plate', 0.52, 0.11, C); plate.data.materials.append(img_mat('PlateM', UI + '/plate.png', 0.6, 0.3)); P['plate'] = plate
     # backpack lying on the zebra stripes + its own star keychain lying beside it (separate copies, never on screen with the hospital ones)
     bp = glb(C, 'frogpack', 0.42, L(0.4, -1.4, 0.0), 0, axis='z', name='RoadBackpack')
-    if bp: yellow_pack(bp); bp.rotation_euler = (math.radians(90), 0, math.radians(35)); bp.location = L(0.6, -1.3, 0.12)
+    if bp: yellow_pack(bp); bp.rotation_euler = (math.radians(-90), 0, math.radians(35)); bp.location = L(0.75, -1.15, 0.17)
     P['road_bp'] = bp
     gold = bpy.data.materials.get('StarGold') or mat_basic('StarGold', '#FFC21E', rough=0.18, metal=1.0, coat=0.6)
     piv = bpy.data.objects.new('RoadStarPivot', None); C.objects.link(piv); piv.location = L(0.25, -1.55, 0.13); P['road_star_pivot'] = piv

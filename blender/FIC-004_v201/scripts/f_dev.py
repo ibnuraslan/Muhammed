@@ -24,9 +24,8 @@ def ol(o, col, ranges, thick=0.006, st=12.0):
     x = S.outline(o, col, C_DEV, thick, st); x.parent = o.parent
     if o.parent: x.matrix_parent_inverse = o.matrix_parent_inverse.copy(); x.location = o.location; x.rotation_euler = o.rotation_euler; x.scale = o.scale
     show_ranges(x, ranges); return x
-ol(CL['canister'], RED, [(498, 552)], 0.007, 10.0)
-ol(HO['star'], LIME, [(2538, 2595), (1520, 1540)], 0.004, 16.0)
-ol(ST['road_star'], LIME, [(1988, 2036)], 0.004, 16.0)
+ol(HO['star'], LIME, [(2538, 2595), (1520, 1540)], 0.0025, 16.0)
+ol(ST['road_star'], LIME, [(1988, 2036)], 0.0025, 16.0)
 ol(HO['backpack'], LIME, [(1520, 1532)], 0.006, 6.0) if False else None
 # crime panel borders pulse red as each passes the camera
 for k, nm in enumerate(('PanelCash_bd_m', 'PanelWill_bd_m', 'PanelShop_bd_m')):
@@ -90,7 +89,7 @@ except Exception as e: print('glare', e)
 cur = gl.outputs['Image']
 cv = N.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lk.new(cur, cv.inputs['Image'])
 c = cv.mapping.curves[3]; c.points[0].location = (0.0, 0.0); c.points[1].location = (1.0, 1.0)
-c.points.new(0.06, 0.04); c.points.new(0.25, 0.21); c.points.new(0.75, 0.82); cv.mapping.update()
+c.points.new(0.06, 0.03); c.points.new(0.25, 0.18); c.points.new(0.75, 0.86); cv.mapping.update()
 hs = N.new('CompositorNodeHueSat'); hs.name = 'Sat'; Lk.new(cv.outputs['Image'], hs.inputs['Image'])
 MEMR = [(1615, 1834), (1835, 2119), (2120, 2371)]
 sat = hs.inputs['Saturation']
@@ -99,7 +98,7 @@ def rkey(inp, ranges, v_in, v_out):
     for a, b in ranges:
         inp.default_value = v_out; inp.keyframe_insert('default_value', frame=a - 1); inp.default_value = v_in; inp.keyframe_insert('default_value', frame=a)
         inp.keyframe_insert('default_value', frame=b); inp.default_value = v_out; inp.keyframe_insert('default_value', frame=b + 1)
-rkey(sat, MEMR, 0.62, 1.08)
+rkey(sat, MEMR, 1.0, 1.4)
 cur = hs.outputs['Image']
 tint = N.new('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; Lk.new(cur, tint.inputs[6]); tint.inputs[7].default_value = (*srgb('#BFF4FF'), 1)
 rkey(tint.inputs['Factor'], MEMR, 0.8, 0.0)
@@ -110,7 +109,7 @@ cur = lift.outputs[2]
 # bright transitions (never black): bloom into the dream, the flare, bloom out of the dream
 fl = N.new('ShaderNodeMix'); fl.data_type = 'RGBA'; fl.blend_type = 'MIX'; Lk.new(cur, fl.inputs[6]); fl.inputs[7].default_value = (*srgb('#E9FFFF'), 1)
 ff = fl.inputs['Factor']
-for f, v in ((1, 0), (1600, 0), (1608, 0.85), (1612, 0.9), (1620, 0), (1922, 0), (1928, 0.92), (1933, 0.9), (1940, 0), (2362, 0), (2368, 0.85), (2374, 0.6), (2380, 0)):
+for f, v in ((1, 0), (1602, 0), (1607, 0.8), (1611, 0.8), (1616, 0), (1922, 0), (1928, 0.92), (1933, 0.9), (1940, 0), (2362, 0), (2368, 0.85), (2374, 0.6), (2380, 0)):
     ff.default_value = v; ff.keyframe_insert('default_value', frame=f)
 cur = fl.outputs[2]
 el = N.new('CompositorNodeEllipseMask'); el.inputs['Size'].default_value = (0.95, 0.85)

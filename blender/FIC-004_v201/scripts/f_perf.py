@@ -62,6 +62,7 @@ def states(m, seq, end=FEND):
             S.swap_img(m, U(img)); o = base
         else:
             o = base.copy(); o.data = base.data.copy(); m2 = m.copy(); S.swap_img(m2, U(img)); o.data.materials[0] = m2
+            if o.animation_data: o.animation_data_clear()
             for c in base.users_collection: c.objects.link(o)
             o.location = base.location + V((0, 0, 0)); o.name = base.name + f'_s{i}'
         show_ranges(o, [(fa if i else 1, fb)]); outs.append(o)
@@ -160,8 +161,8 @@ pulse = CL['cable_pulse'].outputs[0]
 ev_key(pulse, 1, -0.3); ev_key(pulse, 650, -0.2); ev_key(pulse, 700, 1.2); ev_key(pulse, 701, -0.3)
 for f in range(702, 760, 18): ev_key(pulse, f, -0.2); ev_key(pulse, f + 14, 1.2); ev_key(pulse, f + 15, -0.3)
 states(CL['RcpChair_label'], [(1, 'label_recipient_off.png'), (700, 'label_recipient_on.png')])
-ck(647, W1(2.55, -0.05, 0.35), W1(3.1, -0.45, 0.05), 28, 8)
-ck(690, W1(2.25, -0.85, 0.42), W1(2.95, -1.3, 0.5), 30, 8)
+ck(647, W1(3.95, -0.25, 0.65), W1(3.0, -0.7, 0.1), 28, 8)
+ck(690, W1(3.85, -0.95, 0.75), W1(2.95, -1.3, 0.5), 30, 8)
 ck(691, CL['RcpChair_label_c'] + V((-0.9, 0.18, -0.15)), CL['RcpChair_label_c'], 40, 8)
 ck(758, CL['RcpChair_label_c'] + V((-0.62, 0.12, -0.1)), CL['RcpChair_label_c'], 44, 8)
 # =====================================================================================================
@@ -198,7 +199,7 @@ DAD.blink(780, 860, 945)
 ck(759, W1(1.3, 1.6, 1.45), W1(-0.5, 1.4, 1.4), 26, 8)                                    # backs out through the glass
 ck(800, W1(-0.9, 1.1, 1.6), W1(-4.0, -2.2, 1.3), 24, 8)
 ck(806, W1(-1.6, 0.6, 1.55), W1(-4.4, -2.4, 1.25), 26, 8)
-ck(807, W1(-4.05, -2.18, 1.42), tkp + V((0.08, 0.05, 0.0)), 38, 8)                             # pinch on the ticket (hand side)
+ck(807, W1(-5.35, -2.15, 1.5), tkp + V((0.05, 0.05, 0.0)), 32, 8)                             # pinch on the ticket (hand side)
 ck(840, at_eyes(DAD, 0.60, -0.35, -0.05), eyes_of(DAD, (0, 0, -0.08)), 40, 4)
 ck(868, at_eyes(DAD, 0.55, -0.32, -0.02), eyes_of(DAD, (0, 0, -0.05)), 42, 4)
 ck(869, CL['price_c'] + V((-0.35, 1.6, -0.45)), CL['price_c'], 36, 8)                          # whip up to the price board
@@ -298,7 +299,7 @@ for f in (1535, 1590): DAD.blink(f)
 kb = FBODY.data.shape_keys.key_blocks
 for f, v in ((1560, 0.0), (1572, 0.85), (1614, 0.85), (1616, 0.0)):              # eyes closed while dozing
     for k_ in ('blink_L', 'blink_R'): kb[k_].value = v; kb[k_].keyframe_insert('value', frame=f)
-ck(1520, HO['star_c'] + V((-0.45, -0.5, 0.3)), HO['star_c'] + V((0, 0, 0.05)), 34, 8)                                 # backpack + star in the foreground
+ck(1520, HO['star_c'] + V((-0.6, -0.32, 0.22)), HO['star_c'] + V((0.1, -0.2, 0.15)), 30, 8)                                 # backpack + star in the foreground
 ck(1560, HO['star_c'] + V((-0.35, 0.25, 0.45)), eyes_of(DAD, (0, 0, 0.05)), 36, 5.6)
 ck(1614, W2(-0.95, -0.38, 1.25), eyes_of(DAD, (0, 0, 0.12)), 50, 4)
 DAD.legs(1615, 'stand'); DAD.legs(1834, 'stand')
@@ -313,7 +314,7 @@ for k, (nm, a0, z) in enumerate((('panel_cash', 30, 1.55), ('panel_will', 150, 1
     pnl = DR[nm]
     for f in range(1600, 1840, 12):
         a = math.radians(a0 + (f - 1600) * 0.9); r = 2.3
-        pnl.location = W5(r * math.cos(a), r * math.sin(a), z + 0.08 * math.sin(f / 23 + k)); pnl.rotation_euler = (0, 0, a + math.pi / 2)
+        pnl.location = W5(r * math.cos(a), r * math.sin(a), z + 0.08 * math.sin(f / 23 + k)); pnl.rotation_euler = (0, 0, math.atan2(-math.cos(a), math.sin(a)))
         pnl.keyframe_insert('location', frame=f); pnl.keyframe_insert('rotation_euler', frame=f)
 ck(1615, W5(-2.1, -1.6, 1.7), W5(0, 0, 1.25), 26, 5.6)
 ck(1660, W5(-1.2, -2.5, 1.6), W5(0, 0, 1.3), 28, 5.6)
@@ -321,9 +322,9 @@ ck(1699, W5(0.6, -2.4, 1.55), W5(0, 0, 1.35), 30, 5.6)
 # =====================================================================================================
 # SHOT 9  f1700-1834  the crosswalk panel slides in and stops; lime outline; push through it
 MEM = DR['panel_mem']; MEMB = DR['mem_border'].node_tree.nodes['E'].inputs['Strength']
-for f, p in ((1, W5(4.5, 1.0, 1.55)), (1700, W5(4.5, 1.0, 1.55)), (1712, W5(1.6, 0.9, 1.55)), (1730, W5(1.05, 0.55, 1.55)), (1834, W5(1.0, 0.5, 1.56))):
+for f, p in ((1, W5(4.5, 2.2, 1.55)), (1700, W5(4.5, 2.2, 1.55)), (1712, W5(1.6, 0.9, 1.55)), (1730, W5(1.05, 0.55, 1.55)), (1834, W5(1.0, 0.5, 1.56))):
     MEM.location = p; MEM.keyframe_insert('location', frame=f)
-MEM.rotation_euler = (0, 0, math.radians(90 + 30))           # faces DAD (front = -Y local -> toward -X+... )
+MEM.rotation_euler = (0, 0, math.atan2(-1.0, 0.5))           # faces DAD (front = -Y local -> toward -X+... )
 DAD.stance(1700, *W5(0, 0)[:2], 0, 25)
 DAD.body(1700, lean=0, pitch=0, yaw=0); DAD.body(1720, lean=4, pitch=2, yaw=4); DAD.body(1760, lean=12, pitch=4, yaw=6); DAD.body(1800, lean=14, pitch=2, yaw=4)
 DAD.fb(1700, 'confused', 6); DAD.fb(1720, 'squint', 8); DAD.fb(1760, 'focus', 8); DAD.fb(1800, 'eyeswide', 6); DAD.fb(1815, 'panic', 8)
@@ -345,7 +346,8 @@ for f, x in ((1835, -34.0), (1880, -21.0), (1905, -12.5), (1918, -8.6), (1928, -
 for fc in iter_fcurves(POV.animation_data.action):
     for k_ in fc.keyframe_points: k_.interpolation = 'BEZIER'
 # interior: dash, wheel rim (bottom of frame), phone on its mount, A-pillars, glossy black hood
-dark = mat_basic('DashLeather', '#2A2626', rough=0.55); blackg = mat_basic('HoodBlack', '#0F1114', rough=0.12, coat=1.0)
+dark = mat_basic('DashLeather', '#8A7C70', rough=0.55); blackg = mat_basic('HoodBlack', '#2C3440', rough=0.12, coat=1.0)
+_pl = S.area('POVFill', (0, 0, 0), (1, 0, 0), 120, 1.0, '#FFF3E4', C_PROP); _pl.parent = POV; _pl.location = (0.1, 0, 1.6); _pl.rotation_euler = (0, math.radians(-60), 0)
 def podd(name, loc, size, mat, bev=0.02):
     b = S.box(name, (0, 0, 0), size, mat, C_PROP, bev); b.parent = POV; b.location = loc; return b
 podd('Dash', (0.62, 0, 0.88), (0.42, 1.6, 0.12), dark)
@@ -354,7 +356,7 @@ for s_ in (-1, 1):
     ap = podd(f'APillar{s_}', (0.75, s_ * 0.78, 1.32), (0.08, 0.08, 0.75), dark, 0.02); ap.rotation_euler = (0, math.radians(-38), 0)
 podd('Roofline', (0.48, 0, 1.62), (0.2, 1.6, 0.05), dark, 0.01)
 bpy.ops.mesh.primitive_torus_add(major_radius=0.19, minor_radius=0.018, location=(0, 0, 0)); whl = bpy.context.active_object; whl.name = 'Wheel'; link_to(whl, C_PROP)
-whl.data.materials.append(dark); whl.parent = POV; whl.location = (0.42, 0.37, 0.98); whl.rotation_euler = (0, math.radians(-65), 0)
+whl.data.materials.append(dark); whl.parent = POV; whl.location = (0.40, 0.37, 0.93); whl.scale = (0.85, 0.85, 0.85); whl.rotation_euler = (0, math.radians(-65), 0)
 ph_ = podd('Phone', (0.52, 0.06, 1.02), (0.012, 0.075, 0.15), mat_basic('PhoneBody', '#15171A', rough=0.2), 0.006); ph_.rotation_euler = (0, math.radians(-20), 0)
 phs = S.plane_uv('PhoneScreen', 0.068, 0.14, C_PROP); phs.data.materials.append(S.img_mat('PhoneScreenM', U('phone_market.png'), 2.2)); phs.parent = ph_
 phs.location = (-0.0065, 0, 0); phs.rotation_euler = (0, 0, math.radians(-90))
@@ -372,11 +374,14 @@ ck(1898, lambda f: drv(f), lambda f: POV.matrix_world @ V((0.52, 0.06, 1.07)), 3
 ck(1904, lambda f: drv(f), lambda f: drv(f, (6, -0.2, -0.45)), 22, 8)                          # snap up: crossing + WALK
 ck(1936, lambda f: drv(f, (0.0, 0, 0.02)), lambda f: drv(f, (6, -0.3, -0.55)), 22, 8)
 RBP = ST['road_bp']; RSP = ST['road_star_pivot']; RST = ST['road_star']
+RBP.location = W3(0.5, -1.22, 0.3); RBP.rotation_euler = (0, math.radians(90), math.radians(30)); vl.update()
+_bz = min((RBP.matrix_world @ V(b)).z for b in RBP.bound_box); RBP.location.z -= _bz - 0.002
+for _o in (RBP, RST): show_ranges(_o, [(1937, 2119)])
 for f in range(1937, 2120, 6):
     RSP.rotation_euler = (0, math.radians(14 * math.sin((f - 1937) / 9.0) * math.exp(-(f - 1937) / 120)), 0); RSP.keyframe_insert('rotation_euler', frame=f)
-ck(1937, W3(1.6, -2.4, 0.22), W3(0.35, -1.45, 0.12), 32, 11)                                     # low on the asphalt, push to the backpack
-ck(2000, W3(1.05, -2.0, 0.2), W3(0.3, -1.5, 0.12), 36, 11)
-ck(2036, W3(0.85, -1.92, 0.22), W3(0.28, -1.53, 0.12), 40, 11)
+ck(1937, W3(1.25, -2.35, 0.38), W3(0.3, -1.5, 0.08), 36, 11)                                     # low on the asphalt, push to the backpack
+ck(2000, W3(0.95, -2.15, 0.34), W3(0.27, -1.53, 0.08), 40, 11)
+ck(2036, W3(0.78, -2.05, 0.32), W3(0.26, -1.55, 0.08), 44, 11)
 # =====================================================================================================
 # SHOT 11  f2037-2119 crane up from the plate; f2120-2371 dream: card flips -> SOURCE: VICTOR CROWE, PAID, RECIPIENT
 ck(2037, W3(-1.5, -2.6, 0.45), W3(-2.65, -1.9, 0.45), 34, 11)                                    # plate CROWE 1
@@ -433,12 +438,12 @@ for f, v in ((2372, 0.85), (2378, 0.0)):
     for k_ in ('blink_L', 'blink_R'): kb[k_].value = v; kb[k_].keyframe_insert('value', frame=f)
 ck(2372, at_eyes(DAD, 0.85, 0.35, 0.05, 2385), eyes_of(DAD), 40, 4)
 ck(2429, at_eyes(DAD, 0.80, 0.30, 0.04, 2425), eyes_of(DAD), 42, 4)
-ck(2430, starw + V((-0.05, -0.55, 0.12)), starw, 50, 11)                                           # match-move: star in the same screen spot
-ck(2470, starw + V((-0.02, -0.5, 0.1)), starw, 52, 11)
-ck(2471, starw + V((0.32, -0.42, 0.06)), starw + V((0, 0, -0.02)), 45, 11)                         # 2-shot: star sharp, his face behind
-ck(2519, starw + V((0.34, -0.38, 0.08)), starw, 48, 11)
-ck(2520, starw + V((0.55, -0.45, 0.25)), eyes_of(DAD), 38, 4)                                       # rack to his face
-ck(2595, starw + V((0.6, -0.42, 0.28)), eyes_of(DAD), 40, 4)
+ck(2430, starw + V((-0.5, -0.32, 0.1)), starw, 50, 11)                                           # match-move: star in the same screen spot
+ck(2470, starw + V((-0.46, -0.3, 0.1)), starw, 52, 11)
+ck(2471, starw + V((-0.55, -0.35, 0.15)), starw + V((0, 0, -0.02)), 45, 11)                         # 2-shot: star sharp, his face behind
+ck(2519, starw + V((-0.52, -0.33, 0.16)), starw, 48, 11)
+ck(2520, starw + V((-0.6, -0.45, 0.5)), eyes_of(DAD), 34, 4)                                       # rack to his face
+ck(2595, starw + V((-0.62, -0.5, 0.55)), eyes_of(DAD), 36, 4)
 # =====================================================================================================
 # SHOT 13  f2596-2908  the replay panel; the PAID stamp; he stands, rage builds
 states(HO['clip_m'], [(1, 'invoice.png'), (2650, 'invoice_paid.png')])
@@ -476,7 +481,7 @@ ck(2908, at_eyes(DAD, 0.45, -0.20, 0.0, 2890), eyes_of(DAD), 56, 2.8)
 # =====================================================================================================
 # SHOT 14  f2909-3065  strides out -> street run -> revolving door
 DAD.walk_cycle(2909, 2952, 'walk', 2.2)
-DAD.legs(2953, 'stand'); DAD.walk_cycle(2960, 3036, 'stride', 2.8); DAD.legs(3037, 'stand'); DAD.legs(3065, 'stand')
+idle(DAD, 2952); idle(DAD, 2960); DAD.legs(2953, 'stand'); DAD.walk_cycle(2960, 3036, 'stride', 2.8); DAD.legs(3037, 'stand'); DAD.legs(3065, 'stand')
 for f in range(2909, 2953, 10): DAD.body(f, lean=10, pitch=0, yaw=0, twist=6 * math.sin(f / 5.0))
 for f in range(2960, 3037, 8): DAD.body(f, lean=16, pitch=-4, yaw=0, twist=10 * math.sin(f / 4.0))
 DAD.body(3040, lean=10, pitch=-2, yaw=-10); DAD.body(3065, lean=8, pitch=0)
@@ -495,11 +500,11 @@ keyv(DOOR, 'rotation_euler', 1, (0, 0, 0)); keyv(DOOR, 'rotation_euler', 3043, (
 DAD.fb(2909, 'angry_s', 6); DAD.fb(2950, 'stubborn_peak', 8); DAD.fb(2990, 'angry_peak', 8); DAD.fb(3030, 'shout', 6)
 ck(2909, W2(-2.55, -1.55, 1.05), eyes_of(DAD, (0, 0, -0.35)), 28, 4)                              # hip-height follow toward camera
 ck(2952, W2(-2.7, -1.6, 1.05), eyes_of(DAD, (0, 0, -0.35)), 30, 4)
-ck(2953, lambda f: DAD.W(f, 0.2, 2.1, 1.2) + V((0, 0, 0)), eyes_of(DAD, (0, 0, -0.25)), 30, 4)      # side tracking along the run
-ck(3000, lambda f: DAD.W(f, 0.5, 2.2, 1.25), eyes_of(DAD, (0, 0, -0.25)), 30, 4)
-ck(3036, lambda f: DAD.W(f, 0.9, 2.0, 1.3), eyes_of(DAD, (0, 0, -0.2)), 30, 4)
-ck(3037, ST['door_bar'] + V((-1.4, -1.6, 0.5)), ST['door_bar'] + V((0, 0, 0.3)), 30, 5.6)          # the door glass wipes the lens
-ck(3065, ST['door_bar'] + V((-0.6, -0.7, 0.45)), ST['door_bar'] + V((0.3, 0.3, 0.4)), 30, 5.6)
+ck(2953, lambda f: DAD.W(f, 0.2, -2.1, 1.2), eyes_of(DAD, (0, 0, -0.25)), 30, 4)      # side tracking along the run
+ck(3000, lambda f: DAD.W(f, 0.5, -2.2, 1.25), eyes_of(DAD, (0, 0, -0.25)), 30, 4)
+ck(3036, lambda f: DAD.W(f, 0.9, -2.0, 1.3), eyes_of(DAD, (0, 0, -0.2)), 30, 4)
+ck(3037, ST['door_bar'] + V((-1.9, -2.6, 0.55)), ST['door_bar'] + V((0, 0, 0.25)), 28, 5.6)          # the door glass wipes the lens
+ck(3065, ST['door_bar'] + V((-1.5, -2.1, 0.6)), ST['door_bar'] + V((0.1, 0.1, 0.3)), 28, 5.6)
 # =====================================================================================================
 # SHOT 15  f3066-3267  bursts in, stops on the ring, points; Victor swivels and smiles
 CHV = PE['chair']
