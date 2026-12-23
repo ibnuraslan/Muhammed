@@ -16,7 +16,7 @@ and shots first and pulls the rig when it lands (watch blender/characters/cast_n
 ## MAIN CHARACTER RULE (client): MAIN appears in EVERY film in a real on-screen role (see LESSONS_LEARNED.md)
 | Film | MAIN's role | Supporting |
 |---|---|---|
-| C22 ConcreteDrain | homeowner who pours the concrete (lead) | WOMAN = neighbour |
+| C22 ConcreteDrain | NEIGHBOUR who watches, floods, swats mosquitoes, reacts (25–35% screen) | WOMAN = the homeowner (the VO says "she") |
 | C23 Raft133Days | castaway (lead) | (none) |
 | C24 SurpriseExecution | prisoner (lead) | OLDER = judge, SECOND = guard |
 | C25 CantBlink | surgeon who builds the sling (on screen throughout) | WOMAN = patient |
@@ -51,3 +51,5 @@ Free local CPU renders are pre-approved; no paid renders; no secrets; no long fo
 Commits end with:
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XfwPSmLbHQF2WV66wM8mt5
+
+RULE: match the cast to the VO pronouns (she/he) and the story. MAIN takes the lead only when the VO allows it; otherwise he gets a visible supporting role.
