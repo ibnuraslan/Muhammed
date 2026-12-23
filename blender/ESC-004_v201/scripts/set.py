@@ -267,8 +267,8 @@ def uv_sphere(name, r, coll_, mat, loc, seg=96):
     o = bpy.context.active_object; o.name = name; link_to(o, coll_); o.data.materials.append(mat)
     for p in o.data.polygons: p.use_smooth = True
     return o
-el = math.radians(28); dist = 100000.0
-SKYEARTH = uv_sphere('SkyEarth', 9500.0, C_MOON, M_EARTH, (0, dist * math.cos(el), dist * math.sin(el)))
+el = math.radians(28); az = math.radians(18); dist = 100000.0   # north, 18 deg toward east (in the hook framing from frame 1)
+SKYEARTH = uv_sphere('SkyEarth', 9500.0, C_MOON, M_EARTH, (dist * math.cos(el) * math.sin(az), dist * math.cos(el) * math.cos(az), dist * math.sin(el)))
 SKYEARTH.rotation_euler = (math.radians(20), 0, math.radians(200))
 SKYEARTH.visible_shadow = False; SKYEARTH.visible_diffuse = False; SKYEARTH.visible_glossy = False
 
@@ -377,10 +377,10 @@ SPACE_EARTH.rotation_euler = (math.radians(15), 0, math.radians(120))
 m_moonball = bpy.data.materials.new('MoonBall'); m_moonball.use_nodes = True
 Nm = m_moonball.node_tree.nodes; Lm = m_moonball.node_tree.links
 tmo = img_node(Nm, _tex(os.path.join(PH, 'moon_meteor_01'), 'diff'))
-tcm = Nm.new('ShaderNodeTexCoord'); mpm = Nm.new('ShaderNodeMapping'); mpm.inputs['Scale'].default_value = (0.04, 0.04, 0.04)
-Lm.new(tcm.outputs['Object'], mpm.inputs['Vector']); Lm.new(mpm.outputs[0], tmo.inputs['Vector']); tmo.projection = 'SPHERE'
+tcm = Nm.new('ShaderNodeTexCoord'); mpm = Nm.new('ShaderNodeMapping'); mpm.inputs['Scale'].default_value = (0.03, 0.03, 0.03)
+Lm.new(tcm.outputs['Object'], mpm.inputs['Vector']); Lm.new(mpm.outputs[0], tmo.inputs['Vector']); tmo.projection = 'BOX'; tmo.projection_blend = 0.4
 Lm.new(tmo.outputs['Color'], Nm['Principled BSDF'].inputs['Base Color'])
-SPACE_MOON = uv_sphere('SpaceMoon', 38.0, C_SPACE, m_moonball, SP + Vector((230, 90, 30)))
+SPACE_MOON = uv_sphere('SpaceMoon', 38.0, C_SPACE, m_moonball, SP + Vector((70, 30, 240)))
 SPACE_MOON.visible_shadow = False; SPACE_EARTH.visible_shadow = False
 
 # ======================= world + sun =======================

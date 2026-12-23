@@ -6,9 +6,9 @@ os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
-r.use_persistent_data = True; r.use_motion_blur = True; r.compositor_device = 'CPU'
-for n in sc.compositing_node_group.nodes:
+sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
+r.use_persistent_data = True; r.use_motion_blur = False   # preview: no motion blur (the package keeps it on)
+for n in (sc.compositing_node_group.nodes if sc.compositing_node_group else []):
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 3
     if n.name.startswith('MBL_'): n.inputs['Size'].default_value = (max(1, round(4 * 0.5)),) * 2
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (2, 2)

@@ -49,7 +49,9 @@ def ranges_visible(o, rr):
         o.keyframe_insert('hide_render', frame=max(1, a)); o.keyframe_insert('hide_viewport', frame=max(1, a))
         o.hide_render = True; o.hide_viewport = True
         o.keyframe_insert('hide_render', frame=b + 1); o.keyframe_insert('hide_viewport', frame=b + 1)
-    key_const(o)
+    for fc in iter_fcurves(o.animation_data.action):
+        if fc.data_path in ('hide_render', 'hide_viewport'):
+            for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 def vis_tree(o, rr):
     ranges_visible(o, rr)
     for c in o.children_recursive:
@@ -143,7 +145,7 @@ bm.to_mesh(HELM.data); bm.free()
 HELM.visible_shadow = False
 M_WHITE = mat_basic('SuitWhite', '#F2F3F5', rough=0.45)
 M_GREY = mat_basic('SuitGrey', '#8E99A6', rough=0.4, metal=0.3)
-bpy.ops.mesh.primitive_torus_add(major_radius=0.125, minor_radius=0.02, location=neck_b + V((0.0, 0, 0.0)))
+bpy.ops.mesh.primitive_torus_add(major_radius=0.125, minor_radius=0.02, location=neck_b + V((-0.01, 0, -0.04)))
 COLLAR = bpy.context.active_object; COLLAR.name = 'HelmetCollar'; link_to(COLLAR, C_CH); COLLAR.data.materials.append(M_WHITE)
 COLLAR.scale = (1.05, 1.2, 0.6)
 SP2 = rig.pose.bones[P + 'Spine2']; S2M = rig.matrix_world @ SP2.matrix
@@ -202,8 +204,8 @@ mc = N.new('ShaderNodeMix'); mc.data_type = 'RGBA'; L.new(cr.outputs[0], mc.inpu
 mc.inputs[6].default_value = (*srgb('#3D7FD0'), 1); mc.inputs[7].default_value = (*srgb('#C58A45'), 1)
 L.new(mc.outputs[2], Pp.inputs['Base Color'])
 mm = N.new('ShaderNodeMath'); mm.operation = 'SUBTRACT'; mm.inputs[0].default_value = 1.0; L.new(cr.outputs[0], mm.inputs[1])
-mr = N.new('ShaderNodeMath'); mr.operation = 'MULTIPLY_ADD'; L.new(mm.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = 0.5; mr.inputs[2].default_value = 0.0
-L.new(mr.outputs[0], Pp.inputs['Metallic']); Pp.inputs['Roughness'].default_value = 0.38
+mr = N.new('ShaderNodeMath'); mr.operation = 'MULTIPLY_ADD'; L.new(mm.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = 0.0; mr.inputs[2].default_value = 0.0
+L.new(mr.outputs[0], Pp.inputs['Metallic']); Pp.inputs['Roughness'].default_value = 0.42; Pp.inputs['Coat Weight'].default_value = 0.3
 SHOV.data.materials.append(m)
 for p in SHOV.data.polygons: p.use_smooth = True
 SHOV.rotation_mode = 'QUATERNION'
@@ -294,7 +296,8 @@ for fc in iter_fcurves(root.animation_data.action):
         k.interpolation = 'LINEAR' if (nxt and nxt - k.co.x <= 4) else 'CONSTANT'
 # helmet + backpack only on the Moon
 moon_char = [(1, J_TO_EARTH1 - 1), (J_TO_MOON1, J_TO_EARTH3 - 1), (J_TO_MOON2, J_TO_EARTH4 - 1)]
-for o in (HELM, COLLAR, PACK): ranges_visible(o, moon_char)
+for o in (HELM, PACK): ranges_visible(o, moon_char)
+ranges_visible(COLLAR, [(FEND + 5, FEND + 6)])
 
 # ====================================================================== body FK, legs, face
 BPOSE = {}; LEGS = {}; FACE = []
@@ -344,12 +347,14 @@ def pole(f, side):
     return W(f, -0.30, sg * 0.85, 0.75)
 
 # ---------------- dig cycle (char-local: x fwd, y left, z up). R = right (top) hand, u = tip->top unit, roll = blade dump
-DIG = [  # (phase, R local, u local (unnormalised), roll deg, hip drop, lean, head pitch)  shaft line in front of the body centre
-    (0.00, (0.30, -0.13, 1.00), (-0.42, -0.03, 1.0), 0, 0.08, 26, -6),
-    (0.24, (0.40, -0.11, 0.82), (-0.30, -0.02, 1.0), 0, 0.22, 46, -18),
-    (0.44, (0.30, -0.14, 0.88), (-0.62, -0.04, 1.0), 0, 0.20, 40, -14),
-    (0.64, (0.28, -0.16, 1.00), (-0.92, -0.05, 1.0), 0, 0.12, 30, -8),
-    (0.82, (0.34, -0.13, 1.12), (-1.10, -0.04, 1.0), 75, 0.05, 16, -2),
+DIG = [  # (phase, R local, u local (unnormalised), roll deg, hip drop, lean, head pitch)
+    # R solved offline (scripts/solve_dig.py) so both wrists stay <= 0.46 m from the shoulders (arm 0.53 m) with the hands
+    # 0.30 m apart; z includes +0.7 x hip drop (the hands come down with the hips at bake time)
+    (0.00, (0.24, 0.02, 1.186), (-0.42, -0.03, 1.0), 0, 0.08, 26, -6),
+    (0.24, (0.27, 0.00, 1.094), (-0.30, -0.02, 1.0), 0, 0.22, 46, -18),
+    (0.44, (0.24, 0.02, 1.100), (-0.62, -0.04, 1.0), 0, 0.20, 40, -14),
+    (0.64, (0.24, 0.01, 1.164), (-0.92, -0.05, 1.0), 0, 0.12, 30, -8),
+    (0.82, (0.24, 0.02, 1.265), (-1.10, -0.04, 1.0), 75, 0.05, 16, -2),
 ]
 REST_SHOVEL = (0.18, -0.30, 0.92), (-0.12, -0.10, 1.0)   # carried at the side, blade on the ground (not used for hands)
 def dig_sample(t):
@@ -390,7 +395,7 @@ def hands_on_shaft(f, tip, uw, lean):
 
 # ====================================================================== MAIN's performance by beat
 # B01-B02: digging (continuous from frame 1), B03 stops to watch the slump, B04 order card
-dig(1, 1130, 76)
+dig(-17, 1130, 76)
 body(1140, 6, 4, 0); body(1200, 4, -6, -8); body(1236, -6, -10, -4, 0, 0); body(1300, -4, -8, 6); body(1380, -8, -12, -6); body(1420, 0, 0, -18); body(1440, 0, 0, 16); body(1460, 0, 2, -10)
 body(1500, 2, -4, 20); body(1560, 2, -8, 26); body(1600, 4, 6, 18); body(1660, 0, -18, -40); body(1760, 0, -22, -46); body(1900, 0, -26, -40); body(2007, 0, -20, -30)
 legs(1140, 0.03); legs(2007, 0.03)
@@ -447,15 +452,7 @@ for f0, f1, per, kind in DIGS:
         shL = rig.matrix_world @ rig.pose.bones[P + 'LeftArm'].head; shR = rig.matrix_world @ rig.pose.bones[P + 'RightArm'].head
         x, y, z, yaw = stance_at(f); Minv = yawM(yaw).inverted(); base = V((x, y, z))
         best = None
-        def wrist_of(sl):
-            gp = tip + uw * sl; R_ = fist_R('L', uw, (gp - shL).normalized()); return gp - R_ @ CF['L']
-        for k in range(0, 26):
-            sl = GRIP_R - 0.22 - k * 0.02
-            gp = tip + uw * sl; loc = Minv @ (gp - base)
-            ok = (wrist_of(sl) - shL).length <= 0.48 and loc.x >= 0.28
-            if ok: best = sl
-        if best is None:
-            best = min((GRIP_R - 0.22 - k * 0.02 for k in range(26)), key=lambda sl: (wrist_of(sl) - shL).length)
+        best = GRIP_R - 0.30
         if prev_sl is not None: best = prev_sl + max(-0.03, min(0.03, best - prev_sl))
         prev_sl = best
         key_shovel(f, tip, uw, n)
@@ -828,10 +825,10 @@ for fc in iter_fcurves(M_STREAM.node_tree.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'LINEAR'
 ranges_visible(CHUTE, [(J_TO_EARTH1, J_TO_SPACE1 - 1)]); ranges_visible(STRM, [(2700, 2862)])
 # ---- space diorama: the one-ship loop (B08) + the swarm (B09 end)
-EARTH_C = SP; MOON_C = SP + V((230.0, 90.0, 30.0))
+EARTH_C = SP; MOON_C = SP + V((70.0, 30.0, 240.0))
 def loop_point(t):
     """ellipse between the two globes (t 0..1), slightly above the plane"""
-    a = (MOON_C - EARTH_C); c = (EARTH_C + MOON_C) / 2; L_ = a.length; ax = a.normalized(); up = V((0, 0, 1)); sd = ax.cross(up).normalized()
+    a = (MOON_C - EARTH_C); c = (EARTH_C + MOON_C) / 2; L_ = a.length; ax = a.normalized(); up = V((0, -1, 0)); sd = ax.cross(up).normalized()
     return c + ax * math.cos(2 * math.pi * t) * (L_ / 2 + 2) + sd * math.sin(2 * math.pi * t) * 55 + up * math.sin(2 * math.pi * t) * 8
 cu = bpy.data.curves.new('LoopPath', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.35
 sp_ = cu.splines.new('POLY'); sp_.points.add(119)
@@ -845,6 +842,15 @@ for f in range(J_TO_SPACE1, J_TO_EARTH2, 2):
     SSHIP.location = p; SSHIP.rotation_euler = (q - p).to_track_quat('Y', 'Z').to_euler()
     SSHIP.keyframe_insert('location', frame=f); SSHIP.keyframe_insert('rotation_euler', frame=f)
 ranges_visible(SSHIP, [(J_TO_SPACE1, J_TO_EARTH2 - 1)])
+SWARM = []
+for i in range(40):
+    o = ship_inst('Swarm%02d' % i, SHIP_SM, C_FX); o.scale = (1.3, 1.3, 1.3); SWARM.append(o)
+    for f in range(J_TO_SPACE2, J_TO_MOON1, 2):
+        t = ((f - J_TO_SPACE2) / 150.0 + i / 40.0) % 1.0
+        p = loop_point(t); q = loop_point(t + 0.01)
+        o.location = p; o.rotation_euler = (q - p).to_track_quat('Y', 'Z').to_euler()
+        o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
+    ranges_visible(o, [(J_TO_SPACE2, J_TO_MOON1 - 1)])
 # ---- fleet: 40 x 25 instances (GN grid) with a wave launch keyed by a "Launch" value
 FLEET = OB.new('Fleet', bpy.data.meshes.new('FleetPts')); C_FX.objects.link(FLEET); FLEET.location = FLEET0
 ng = bpy.data.node_groups.new('FleetGN', 'GeometryNodeTree')
@@ -938,9 +944,13 @@ tcq = Nq.new('ShaderNodeTexCoord'); vq = Nq.new('ShaderNodeTexVoronoi'); vq.inpu
 crq = Nq.new('ShaderNodeValToRGB'); Lq.new(vq.outputs['Color'], crq.inputs['Fac']); crq.color_ramp.interpolation = 'CONSTANT'
 crq.color_ramp.elements[0].color = (*srgb('#D9893B'), 1); crq.color_ramp.elements[1].position = 0.55; crq.color_ramp.elements[1].color = (*srgb('#F6F2EA'), 1)
 Lq.new(crq.outputs['Color'], Pq.inputs['Base Color']); Pq.inputs['Roughness'].default_value = 0.8
+nq = Nq.new('ShaderNodeTexNoise'); nq.inputs['Scale'].default_value = 0.08; nq.inputs['Detail'].default_value = 4; Lq.new(tcq.outputs['Object'], nq.inputs['Vector'])
+rq = Nq.new('ShaderNodeMapRange'); rq.inputs['From Min'].default_value = 0.42; rq.inputs['From Max'].default_value = 0.62; Lq.new(nq.outputs['Fac'], rq.inputs['Value'])
+trq = Nq.new('ShaderNodeBsdfTransparent'); mq = Nq.new('ShaderNodeMixShader'); Lq.new(rq.outputs['Result'], mq.inputs[0])
+Lq.new(trq.outputs[0], mq.inputs[1]); Lq.new(Pq.outputs[0], mq.inputs[2]); Lq.new(mq.outputs[0], Nq['Material Output'].inputs[0])
 def dump_ship(name, loc, rr, stream_len):
-    o = ship_inst(name, SHIP_BIG, C_FX); o.location = loc; o.rotation_euler = (0, 0, rnd.uniform(0, 6.28))
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=14.0, radius2=7.0, depth=stream_len)
+    o = ship_inst(name, SHIP_BIG, C_FX); o.location = loc; o.rotation_euler = (0, 0, rnd.uniform(0, 6.28)); o.scale = (2.0, 2.0, 2.0)
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=26.0, radius2=12.0, depth=stream_len)
     s = bpy.context.active_object; s.name = name + '_Stream'; link_to(s, C_FX); s.data.materials.append(M_FALL); s.visible_shadow = False
     s.location = loc + V((0, 0, -stream_len / 2 - 2))
     ranges_visible(o, rr); ranges_visible(s, rr); DUMPS.append((o, s)); return o, s
@@ -950,7 +960,9 @@ for k, (x, y) in enumerate(((1150, -200), (1380, 120), (1250, -380))):     # B10
         o.location.z = z; o.keyframe_insert('location', index=2, frame=f); s.location.z = z - 162; s.keyframe_insert('location', index=2, frame=f)
     keys(s, 'scale', [(4430, (1, 1, 0.01)), (4446, (1, 1, 1.0))], 'BEZIER')
 for k, (x, y) in enumerate(((-200, 120), (150, -60), (260, 300), (-320, -250), (40, 380))):     # B12 + B15 dumps over the pit
-    o, s = dump_ship('DumpShip%d' % k, V((x, y, 470.0)), [(J_TO_MOON2, 5329), (5848, J_TO_EARTH4 - 1)], 465)
+    o, s = dump_ship('DumpShip%d' % k, V((x, y, 150.0)), [(J_TO_MOON2, 5329), (5848, J_TO_EARTH4 - 1)], 140)
+    for f, z in ((J_TO_MOON2, 150.0), (5848, 150.0), (5870, 153.0), (6380, 300 * 0.93 + 150.0), (6448, 306 * 0.93 + 150.0)):
+        o.location.z = z; o.keyframe_insert('location', index=2, frame=f); s.location.z = z - 72; s.keyframe_insert('location', index=2, frame=f)
 # ====================================================================== Earth yard: belts with moving filters, work heap, new heap, sign
 for bo in [o for o in OB if o.name.startswith('Belt') and o.type == 'EMPTY']:
     L_ = bo['length']; h = bo['height']
@@ -1161,20 +1173,22 @@ ck(2723, PADC + V((24.0, -26.0, 14.0)), (CH0 + CH1) / 2, 24)
 ck(2770, PADC + V((12.0, -22.0, 6.0)), W(2770, 0, 0, 1.4), 26)
 ck(2830, W(2830, 3.2, -1.4, 1.5), face(2830, 1.5), 28)
 ck(2880, PADC + V((22.0, -30.0, 2.0)), PADC + V((0, 0, 6)), 22)
-ck(2930, PADC + V((26.0, -34.0, 6.0)), PADC + V((0, 0, 34)), 22)
-ck(2975, PADC + V((30.0, -36.0, 20.0)), PADC + V((0, 0, 220)), 22)
-ck(2990, PADC + V((30.0, -36.0, 24.0)), PADC + V((0, 300, 800)), 22)
+ck(2930, PADC + V((16.0, -18.0, 22.0)), PADC + V((0, 0, 31)), 24)
+ck(2960, PADC + V((18.0, -20.0, 96.0)), PADC + V((0, 0, 111)), 24)
+ck(2984, PADC + V((20.0, -22.0, 205.0)), PADC + V((0, 0, 228)), 24)
+ck(2990, PADC + V((20.0, -22.0, 222.0)), PADC + V((0, 120, 420)), 24)
 # ---- B08 space: settle on the wide, chase the ship, swing to the Moon, push to the ship, pull out, orbit, push
 def ship_p(f): return loop_point((f - J_TO_SPACE1) / 66.0)
-ck(J_TO_SPACE1, SP + V((120.0, -560.0, 160.0)), (EARTH_C + MOON_C) / 2, 24, jump=True)
-ck(3060, SP + V((140.0, -520.0, 120.0)), (EARTH_C + MOON_C) / 2, 24)
-ck(3150, SP + V((60.0, -260.0, 60.0)), EARTH_C + V((90, 0, 0)), 24)
-ck(3240, SP + V((300.0, -200.0, 70.0)), MOON_C, 26)
-ck(3330, SP + V((220.0, -160.0, 40.0)), (EARTH_C + MOON_C) / 2, 24)
-ck(3420, SP + V((170.0, -640.0, 220.0)), (EARTH_C + MOON_C) / 2, 22)
-ck(3540, SP + V((-80.0, -560.0, 140.0)), (EARTH_C + MOON_C) / 2, 22)
-ck(3640, SP + V((40.0, -460.0, 110.0)), (EARTH_C + MOON_C) / 2 + V((0, 0, 20)), 24)
-ck(3725, SP + V((60.0, -420.0, 100.0)), (EARTH_C + MOON_C) / 2 + V((0, 0, 20)), 26)
+MID = (EARTH_C + MOON_C) / 2
+ck(J_TO_SPACE1, MID + V((70.0, -270.0, -50.0)), MID, 22, jump=True)
+ck(3060, MID + V((40.0, -235.0, -30.0)), MID, 22)
+ck(3150, MID + V((-90.0, -200.0, -70.0)), MID + V((0, 0, -20)), 22)
+ck(3240, MOON_C + V((70.0, -120.0, -10.0)), MOON_C + V((0, 0, -15)), 24)
+ck(3330, MID + V((100.0, -170.0, 10.0)), MID, 22)
+ck(3420, MID + V((10.0, -300.0, 40.0)), MID, 22)
+ck(3540, MID + V((-120.0, -230.0, 0.0)), MID, 22)
+ck(3640, MID + V((-50.0, -200.0, 0.0)), MID + V((0, 0, 10)), 24)
+ck(3725, MID + V((-35.0, -185.0, 0.0)), MID + V((0, 0, 10)), 26)
 # ---- B09 Earth fleet: low on the hero hull (stencil) with MAIN, pull out along the row, rise high, wave launch, follow up; space swarm
 ck(J_TO_EARTH2, FLEET0 + V((-22.0, -34.0, 2.0)), FLEET0 + V((0.0, 0.0, 6.0)), 24, jump=True)
 ck(3790, FLEET0 + V((-12.0, -30.0, 3.0)), FLEET0 + V((0.0, 0.0, 8.0)), 26)
@@ -1184,9 +1198,9 @@ ck(4000, FLEET0 + V((-200.0, -420.0, 380.0)), FLEET0 + V((585.0, 360.0, 0.0)), 2
 ck(4080, FLEET0 + V((-160.0, -460.0, 420.0)), FLEET0 + V((585.0, 360.0, 60.0)), 22)
 ck(4150, FLEET0 + V((-120.0, -480.0, 480.0)), FLEET0 + V((585.0, 360.0, 260.0)), 22)
 ck(4205, FLEET0 + V((-110.0, -490.0, 500.0)), FLEET0 + V((585.0, 360.0, 600.0)), 22)
-ck(J_TO_SPACE2, SP + V((-60.0, -380.0, 120.0)), (EARTH_C + MOON_C) / 2, 22, jump=True)
-ck(4290, SP + V((40.0, -420.0, 140.0)), (EARTH_C + MOON_C) / 2 + V((40, 0, 0)), 22)
-ck(4361, SP + V((160.0, -380.0, 110.0)), MOON_C, 24)
+ck(J_TO_SPACE2, MID + V((-70.0, -260.0, -40.0)), MID, 22, jump=True)
+ck(4290, MID + V((40.0, -230.0, 0.0)), MID, 22)
+ck(4361, MOON_C + V((50.0, -130.0, 10.0)), MOON_C, 24)
 # ---- B10 Moon: ships descending beyond the east wall, the mountain builds, orbit to MAIN on the wall top
 ck(J_TO_MOON1, V((600.0, -900.0, 700.0)), V((1250.0, -100.0, 420.0)), 22, jump=True)
 ck(4440, V((640.0, -700.0, 560.0)), V((1300.0, -60.0, 250.0)), 22)
@@ -1195,7 +1209,7 @@ ck(4590, WT + V((-4.0, -2.0, 1.3)), face(4590), 26)
 ck(4661, WT + V((-3.0, -1.5, 1.1)), face(4661), 30)
 # ---- B11 low on MAIN looking up (north), whip up to Earth, the yard refills, orbit the new heap, push to the counter
 ck(4700, WT + V((-1.6, 2.2, 0.9)), face(4700, 1.7), 28)
-ck(4744, WT + V((0.9, -2.0, 1.2)), WT + V((0.9, -2.0, 1.2)) + V((0, 0.883, 0.47)) * 1000, 26)
+ck(4744, WT + V((0.9, -2.0, 1.2)), WT + V((0.9, -2.0, 1.2)) + (OB['SkyEarth'].location - WT).normalized() * 1000, 26)
 ck(J_TO_EARTH3, EY + V((-40.0, -40.0, 160.0)), EY + V((0.0, 150.0, 30.0)), 22, jump=True)
 ck(4860, EY + V((-30.0, 30.0, 60.0)), EY + V((0.0, 150.0, 8.0)), 22)
 ck(4980, EY + V((60.0, 70.0, 40.0)), EY + V((0.0, 150.0, 8.0)), 22)

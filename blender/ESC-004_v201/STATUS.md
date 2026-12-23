@@ -28,3 +28,15 @@ written (brief instruction). The client should confirm the title, or send the in
   framing, stream "poles", hand close-ups: left hand off the shaft (arm 0.53 m; fixed with a deeper lean + reach search).
 - Measured preview cost: ~5.5 s/frame at 540×960, 4 spp + OIDN, 4 threads.
 - SFX: 357 visible-source cues (CC0 Freesound) in `scripts/mix_sfx.py`; captions auto-chunked (99 chunks, fixed style).
+
+## 21:35 UTC (T+1:30)
+- Hand close-ups (`checks/` at packaging): both fists on the shaft in every dig phase. The dig keys are now solved offline
+  (`scripts/solve_dig.py`: wrists <= 0.46 m from the shoulders, hands 0.30 m apart, blade tip to the ground on the bite);
+  measured on the rig: IK targets reached exactly (left hand = target at f19/f35).
+- First preview pass (v1) stopped after ~250 frames: review found a visibility-helper bug that made every keyed channel
+  constant (counters stepping, launch/pile/mountain jumping), plus: hook opened before the bite and without Earth, collar
+  ring read as a white "U" on the chest (removed), black blade interior (metal reflecting space), tiny static space wide
+  (Moon now above Earth, 9-step camera chain), missing B09 swarm (40 ships added), dump streams reading as posts (now
+  speckled filter curtains under 2x ships that rise with the pile), launch follow ending on empty sky.
+- **Preview v2 started 21:33 UTC**: 540×960, every 2nd frame (30 fps), 4 spp + OIDN, no motion blur, 2 workers × 2 threads,
+  ~4.6 s/frame overall → 3445 frames, **ETA ≈ 02:00 UTC**. Rig limb check running at low priority.

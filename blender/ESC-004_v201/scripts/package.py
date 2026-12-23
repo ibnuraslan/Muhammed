@@ -1,6 +1,6 @@
 """(from C27, adapted) Package for RenderStreet: final render settings, recompress big non-alpha textures to JPEG (alpha maps stay PNG, saved
 with Image.save so alpha survives), decimate the bark-debris scatter meshes, pack everything, compressed save.
-blender -b film.blend --python package.py -- OUT.blend VO.mp3 TMPDIR"""
+blender -b film.blend --python package.py -- OUT.blend VO.mp3|none TMPDIR"""
 import bpy, sys, os
 a = sys.argv[sys.argv.index('--') + 1:]
 OUT, VO, TMP = a[0], a[1], a[2]
@@ -8,7 +8,7 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 2543
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 6889
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -16,7 +16,7 @@ sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounc
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/HighwayHouse_'
+r.filepath = '//render/ESC004_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
@@ -30,19 +30,11 @@ try:
     strips = list(se.strips_all)
 except Exception:
     strips = list(se.sequences_all)
-if not any(st.type == 'SOUND' for st in strips):
+if VO != 'none' and os.path.exists(VO) and not any(st.type == 'SOUND' for st in strips):
     try: se.strips.new_sound('VO', VO, 1, 1)
     except Exception as e: print('VO strip', e)
 for snd in list(bpy.data.sounds):
     if snd.users == 0: bpy.data.sounds.remove(snd)
-# ---- the developer is only ever a forearm + hand: drop his hidden meshes and his face shape keys
-dev = bpy.data.collections.get('Developer')
-if dev:
-    for o in list(dev.objects):
-        if o.type == 'MESH' and any(k in o.name for k in ('Hair', 'Eye', 'Teeth', 'Tongue', 'MouthBag', 'Trousers', 'Footwear', 'Shirt')):
-            bpy.data.objects.remove(o, do_unlink=True)
-        elif o.type == 'MESH' and o.data.shape_keys:
-            o.shape_key_clear()
 # ---- heavy far meshes: decimate (machines and traffic cars are never seen closer than a few metres)
 import bmesh
 for me in [m for m in bpy.data.meshes if len(m.vertices) > 25000 and not m.name.startswith('Main_')]:
@@ -83,7 +75,7 @@ for im in list(bpy.data.images):
     alpha = any(k in name for k in ('leaf', 'leaves', 'logo'))
     if alpha and max(im.size) > 512: im.scale(512, 512) or (im.alpha_mode != 'NONE' and im.depth in (32, 64, 128) and 'cheque' in name)
     if 'cheque' in name or 'photo' in name: continue
-    w, h = im.size; cap = 2048 if name.startswith('main_') else 640
+    w, h = im.size; cap = 2048 if (name.startswith('main_') or '2k_' in name) else (1024 if 'moon' in name or 'concrete' in name else 640)
     if max(w, h) > cap: im.scale(cap * w // max(w, h), cap * h // max(w, h))
     if alpha: continue
     p = os.path.join(TMP, os.path.splitext(os.path.basename(im.filepath) or im.name)[0] + '_pk.jpg')
