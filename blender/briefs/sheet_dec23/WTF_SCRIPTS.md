@@ -1,5 +1,5 @@
 # TRUE WTF scripts (client, pasted Dec 24 2026). The VOs were mapped in recording order (the lengths fit). Confirm each by ear.
-VO file: blender/director/vo/<ID>_VO.mp3. WTF-012 has NO VO yet: plan and build it, and time it at 2.7 words/s until the VO arrives.
+VO file: blender/director/vo/<ID>_VO.mp3. CORRECTION (client): the 23:27:51 recording is WTF-012. WTF-011 has NO VO yet.
 
 ## WTF-004: A Seed Actually Sprouted Inside His Eye
 A tree branch struck his eye while he was fishing, so he rinsed it with water, removed a small piece of bark, and thought nothing more of it.
