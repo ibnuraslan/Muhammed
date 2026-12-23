@@ -49,3 +49,11 @@
   f/32 on the under-lobe whip. Test stills (review/teststills_2330/, f1/f49/f61/f751): luma 109-125, no clipping, pores
   visible in the rear macro, lobe no longer white. Skin samples #B98968 (side) / #B05F39 (rear macro).
 - Full preview restarted 23:33 UTC from package md5 4b9676ea..., same 540x960 30 fps 8 spp; ~23-30 s/frame => ETA ~05:00 UTC.
+
+## 00:36 UTC: status 4 (render stopped by client order; VO received)
+- Preview render stopped at 104 frames (film 1-207). Watched pages 1-2: clean except the earlobe outline in the rear macro
+  (f137-175: shell intersecting the crater + filled wedge at the frame edge). Fixed: the earlobe outline is now a silhouette rim
+  glow in the skin shader (no geometry); test stills in review/teststills_lobe_rim/. review/partial_now.mp4 updated (frames 1-207,
+  still shows the old faulty outline at 2.25-2.9 s).
+- Package pushed for safekeeping: EarringBuried_v001_60fps.blend (md5 36f7aefc..., 24.7 MB) — ON HOLD, not watched in full.
+- Next: client VO (24.11 s) arrived -> word timings, retime, skin/exposure confirm, full preview with VO + captions.

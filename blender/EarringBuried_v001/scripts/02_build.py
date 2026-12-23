@@ -289,7 +289,17 @@ def skin_material():
     tr = g.node('ShaderNodeBsdfTransparent')
     mx3 = g.node('ShaderNodeMixShader'); gone._feed(mx3.inputs[0])
     g.link(mx2.outputs[0], mx3.inputs[1]); g.link(tr.outputs[0], mx3.inputs[2])
-    g.link(mx3.outputs[0], out.inputs[0])
+    # earlobe outline: yellow silhouette rim glow on the lobe, keyed by object property 'lglow' (no extra geometry)
+    lw = g.node('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+    rimf = smooth(g, 0.72, 0.93, X(g, lw.outputs['Facing'], False)) * clamp01(g, lobe * 3.0 - 1.5) * objattr(g, 'lglow')
+    eml = g.node('ShaderNodeEmission'); eml.inputs[0].default_value = (1.0, 0.62, 0.0, 1); eml.inputs[1].default_value = 1.6
+    adds = g.node('ShaderNodeAddShader'); g.link(mx3.outputs[0], adds.inputs[0])
+    mxe = g.node('ShaderNodeMixShader'); rimf._feed(mxe.inputs[0])
+    blk = g.node('ShaderNodeBsdfTransparent'); blk.inputs[0].default_value = (0, 0, 0, 1)
+    hold = g.node('ShaderNodeMixShader'); hold.inputs[0].default_value = 0.0
+    g.link(eml.outputs[0], mxe.inputs[2]); g.link(blk.outputs[0], mxe.inputs[1])
+    g.link(mxe.outputs[0], adds.inputs[1])
+    g.link(adds.outputs[0], out.inputs[0])
     return m
 SKIN = skin_material()
 # hair cards of the Tripo mesh keep its own texture: split materials by texture darkness is unreliable, so the
@@ -316,7 +326,7 @@ def head_material():
     g.link(ad.outputs[0], bs.inputs['Subsurface Weight'])
 head_material()
 H.data.materials.clear(); H.data.materials.append(SKIN)
-H['peel'] = 0.0; H['halo'] = 0.0
+H['peel'] = 0.0; H['halo'] = 0.0; H['lglow'] = 0.0
 
 def gold_material(name, tint='#F2B544', rough=0.16):
     m, nt = mat(name); g = G(nt)

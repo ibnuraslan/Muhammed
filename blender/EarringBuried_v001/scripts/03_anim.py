@@ -111,7 +111,7 @@ for o in SECTION:
     set_interp(o, 'CONSTANT', only='hide')
 
 # ------------------------------------------------------------------ outlines: 3-frame pop, hold, 8-frame fade
-GROUPS = {'back': ['BackPlate', 'BackLoops'], 'loops': ['BackLoops'], 'lobe': ['LobeHull'], 'hole': ['HoleHull'],
+GROUPS = {'back': ['BackPlate', 'BackLoops'], 'loops': ['BackLoops'], 'lobe': ['Head'], 'hole': ['HoleHull'],
           'post': ['StudPost'], 'stud': ['StudSetting', 'StudGem']}
 EVENTS = [('back', 0.12, 0.80), ('lobe', 2.25, 2.95), ('back', 3.80, 4.25), ('hole', 4.30, 4.95), ('post', 7.25, 7.95),
           ('lobe', 8.75, 9.30), ('back', 9.40, 9.95), ('stud', 10.0, 10.75), ('lobe', 13.0, 13.65), ('back', 14.05, 14.75),
@@ -121,10 +121,11 @@ for o in ob:
         o['glow'] = 0.0; o.keyframe_insert('["glow"]', frame=1)
 for grp, t0, t1 in EVENTS:
     for name in GROUPS[grp]:
-        o = ob[name]
+        o = ob[name]; pn = 'lglow' if name == 'Head' else 'glow'
         for fr_, v in ((F(t0) - 1, 0.0), (F(t0) + 2, 1.0), (F(t1) - 8, 1.0), (F(t1), 0.0)):
-            o['glow'] = v; o.keyframe_insert('["glow"]', frame=fr_)
-for nm in ('LobeHull', 'HoleHull'):
+            o[pn] = v; o.keyframe_insert(f'["{pn}"]', frame=fr_)
+ob['LobeHull'].hide_render = True; ob['LobeHull'].hide_viewport = True
+for nm in ('HoleHull',):
     o = ob[nm]; vis_key(o, 0.0, True)
     for grp, t0, t1 in EVENTS:
         if nm in GROUPS[grp]: vis_key(o, t0 - 0.05, False); vis_key(o, t1 + 0.05, True)
