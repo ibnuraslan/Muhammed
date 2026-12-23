@@ -1,0 +1,178 @@
+# exec'd from devices.py: the one camera. Per-shot key lists (frame, location, target, lens, f-stop), PCHIP inside a segment,
+# hard reframes (keys <= 4 frames apart) split a shot and hold (CONSTANT), so the camera never travels through geometry and
+# motion blur never mixes two set-ups. Positions are computed from the animated characters (faces, hands) at each key.
+camd = bpy.data.cameras.new('FilmCam'); cam = OB.new('FilmCam', camd); sc.collection.objects.link(cam); sc.camera = cam
+camd.sensor_fit = 'AUTO'; camd.sensor_width = 36; camd.clip_start = 0.02; camd.clip_end = 400
+camd.dof.use_dof = True
+CK = {s: [] for s in SH}
+def ck(s, f, loc, tgt, lens, fs=2.8):
+    CK[s].append((f, V(loc), V(tgt), lens, fs))
+def FACE(k, f): return head_w(k, f, fwd=0.07, up=0.09)
+def FR(k, f, lx, ly, lz):
+    """offset from k's face in k's root frame (x = where he faces, y = his left)"""
+    _, x, y, z, yaw = loc_of(k, f); c, s_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    return FACE(k, f) + V((c * lx - s_ * ly, s_ * lx + c * ly, lz))
+MID = lambda f: (FACE('Y', f) + FACE('S', f)) / 2
+# ---- S01: the hook (glove on the son's face, slow motion), medium, whip to SECOND, the combo arc
+ck(1, 1, FR('Y', 1, 0.62, 0.52, 0.04), FR('Y', 1, 0.0, 0.05, -0.01), 42, 8)
+ck(1, 22, FR('Y', 22, 0.44, 0.70, 0.05), FR('Y', 22, 0.0, 0.03, 0.0), 41, 8)
+ck(1, 40, FR('Y', 40, 0.48, 0.76, 0.06), FR('Y', 40, 0.0, 0.0, 0.0), 40, 8)
+ck(1, 41, (0.10, -1.55, 2.25), MID(50) + V((0, 0, -0.12)), 30, 5.6)
+ck(1, 66, (0.00, -1.45, 2.28), MID(66) + V((0, 0, -0.12)), 31, 5.6)
+ck(1, 67, FACE('S', 67) + V((0.22, -0.80, 0.0)), FACE('S', 67), 40, 4)
+ck(1, 116, FACE('S', 116) + V((0.26, -0.74, 0.02)), FACE('S', 116), 44, 4)
+ck(1, 117, (-0.55, -1.35, 2.35), MID(130) + V((0, 0, -0.10)), 28, 5.6)
+ck(1, 150, (-0.05, -1.45, 2.40), MID(150) + V((0, 0, -0.10)), 28, 5.6)
+ck(1, 180, (0.45, -1.30, 2.38), MID(180) + V((0, 0, -0.10)), 29, 5.6)
+# ---- S02: push along the glove's path into the son's face (slow-mo hook f196), then a slow orbit on his face (bruise blooms)
+ck(2, 181, FR('S', 181, -0.40, -0.36, 0.06), FACE('Y', 196), 38, 5.6)
+ck(2, 196, FR('S', 196, 0.10, -0.58, 0.08), FACE('Y', 196), 44, 5.6)
+ck(2, 236, FR('S', 236, 0.20, -0.62, 0.08), FACE('Y', 236), 48, 5.6)
+ck(2, 238, FR('Y', 262, 0.62, 0.52, 0.05), FACE('Y', 262), 46, 5.6)
+ck(2, 300, FR('Y', 300, 0.55, 0.64, 0.06), FACE('Y', 300), 48, 5.6)
+ck(2, 342, FR('Y', 342, 0.46, 0.75, 0.07), FACE('Y', 342), 50, 5.6)
+# ---- S03: over the ring to the father at the ropes, then on the apron, 3/4 front of his face
+ck(3, 343, (0.30, -1.25, 2.38), FACE('M', 360), 58, 4)
+ck(3, 430, (0.10, -1.40, 2.33), FACE('M', 430), 62, 4)
+ck(3, 432, FR('M', 432, 0.40, 0.28, -0.04), FACE('M', 432) + V((0, 0, -0.08)), 36, 2.8)
+ck(3, 526, FR('M', 526, 0.44, 0.40, 0.0), FACE('M', 526) + V((0, 0, -0.10)), 32, 2.8)
+# ---- S04: push in on his eyes, over his shoulder to the son, bruise macro, back to the father pointing
+ck(4, 527, FR('M', 527, 0.42, 0.22, 0.0), FACE('M', 527), 46, 2.8)
+ck(4, 604, FR('M', 604, 0.30, 0.10, 0.0), FACE('M', 604), 55, 2.8)
+ck(4, 606, FR('M', 606, -0.32, -0.30, 0.20), FACE('Y', 620), 72, 4)
+ck(4, 648, FR('M', 648, -0.30, -0.28, 0.21), FACE('Y', 648), 78, 4)
+ck(4, 650, FR('Y', 650, 0.44, 0.36, 0.03), FR('Y', 650, 0.03, 0.06, 0.0), 55, 8)
+ck(4, 719, FR('Y', 719, 0.38, 0.30, 0.03), FR('Y', 719, 0.03, 0.06, 0.0), 60, 8)
+ck(4, 721, FR('M', 721, 0.42, 0.30, -0.04), FACE('M', 721) + V((0, 0, -0.12)), 34, 2.8)
+ck(4, 784, FR('M', 784, 0.50, 0.44, 0.0), FACE('M', 784) + V((0, 0, -0.14)), 30, 2.8)
+# ---- S05: the winner celebrates (from the floor), then tracking the father's rush at chest height
+ck(5, 785, (1.45, -5.30, 1.72), Wc('S', 800, (0, 0, 1.75)), 30, 4)
+ck(5, 890, (1.10, -5.10, 1.80), Wc('S', 890, (0, 0, 1.75)), 32, 4)
+def Wm(f, l):
+    sc.frame_set(f); return mroot.matrix_world @ V(l)
+for f in list(range(892, 948, 8)) + [947]:
+    ck(5, f, Wm(f, (0.55, -1.15, 1.48)), Wm(f, (0.18, 0.0, 1.42)), 34, 2.8)
+# ---- S06-S07: the grab (from the hand side), the squeeze, whip up to his face
+GCv = V(sc['GC'])
+ck(6, 948, GCv + V((0.78, -0.62, -0.12)), GCv + V((0, -0.08, -0.08)), 38, 8)
+ck(6, 1056, GCv + V((0.62, -0.52, -0.10)), GCv + V((0, -0.08, -0.08)), 42, 8)
+ck(7, 1057, GCv + V((0.44, -0.36, -0.07)), GCv + V((0, -0.05, -0.06)), 48, 9)
+ck(7, 1099, GCv + V((0.40, -0.33, -0.07)), GCv + V((0, -0.05, -0.06)), 50, 9)
+ck(7, 1101, FR('M', 1101, 0.50, -0.14, -0.08), FACE('M', 1101), 40, 2.8)
+ck(7, 1145, FR('M', 1145, 0.44, -0.10, -0.07), FACE('M', 1145), 44, 2.8)
+# ---- S08: the nowhere stage, slow orbit of the glove on its turntable (ghost of a normal glove inflates round it)
+Cg = V((NW.x, NW.y, TZ + 0.15))
+for f in range(1146, 1316, 17):
+    a = math.radians(-100 + (f - 1146) / 169.0 * 70)
+    ck(8, f, Cg + V((0.78 * math.cos(a), 0.78 * math.sin(a), 0.20)), Cg, 50, 8)
+ck(8, 1315, Cg + V((0.78 * math.cos(math.radians(-30)), 0.78 * math.sin(math.radians(-30)), 0.20)), Cg, 50, 8)
+# ---- S09: officials' table (father points), the magnifier, the holes, padding drifting out
+ck(9, 1316, TABLE_C + V((0.40, -1.55, 1.36)), TABLE_C + V((0.0, 0.22, 1.12)), 30, 4)
+ck(9, 1411, TABLE_C + V((0.18, -1.38, 1.30)), TABLE_C + V((0.0, 0.22, 1.10)), 32, 4)
+MAGC = V((TABLE_C.x - 0.02, TABLE_C.y - 0.10, TT + 0.31))
+ck(9, 1413, MAGC + V((0.02, -0.38, 0.46)), GTC, 40, 8)
+ck(9, 1435, MAGC + V((0.01, -0.30, 0.40)), GTC, 44, 8)
+sc.frame_set(1440); HW_ = HOLES[1][0].matrix_world.translation.copy()
+ck(9, 1437, HW_ + V((0.03, -0.14, 0.17)), HW_, 55, 11)
+ck(9, 1488, HW_ + V((0.02, -0.12, 0.15)), HW_, 58, 11)
+ck(9, 1490, TABLE_C + V((-0.62, -0.78, TT + 0.32 - TABLE_C.z)), GTC + V((0, 0, 0.06)), 42, 5.6)
+ck(9, 1594, TABLE_C + V((-0.52, -0.70, TT + 0.30 - TABLE_C.z)), GTC + V((0, 0, 0.08)), 46, 5.6)
+# ---- S10: orbit round the corner stool, push in to the son's bruised eye
+for i, f in enumerate(range(1595, 1692, 16)):
+    a = math.radians(15 + i * 7)
+    ck(10, f, Wc('Y', f, (1.65 * math.cos(a), 1.65 * math.sin(a), 1.30)), Wc('Y', f, (0.18, -0.25, 0.85)), 30, 4)
+ck(10, 1692, Wc('Y', 1692, (1.65 * math.cos(math.radians(57)), 1.65 * math.sin(math.radians(57)), 1.30)), Wc('Y', 1692, (0.18, -0.25, 0.85)), 30, 4)
+ck(10, 1694, FR('Y', 1694, 0.42, 0.16, -0.12), FR('Y', 1694, 0.02, 0.05, -0.02), 48, 5.6)
+ck(10, 1815, FR('Y', 1815, 0.28, 0.12, -0.10), FR('Y', 1815, 0.02, 0.05, -0.02), 55, 5.6)
+# ---- S11: eye macro, his blurred POV of his father, pull back from the gloves lying beside the stool
+ck(11, 1816, FR('Y', 1816, 0.26, 0.12, -0.10), FR('Y', 1816, 0.03, 0.035, -0.02), 55, 8)
+ck(11, 1888, FR('Y', 1888, 0.23, 0.10, -0.09), FR('Y', 1888, 0.03, 0.035, -0.02), 58, 8)
+ck(11, 1890, FR('Y', 1890, 0.17, 0.0, 0.02), FACE('M', 1890), 32, 4)
+ck(11, 2003, FR('Y', 2003, 0.17, 0.0, 0.02), FACE('M', 2003), 34, 4)
+G0 = (GY_OFF[0].location + GY_OFF[1].location) / 2
+ck(11, 2005, G0 + V((0.20, -0.30, 0.25)), G0, 40, 8)
+ck(11, 2060, Wc('Y', 2060, (1.0, 0.95, 0.85)), Wc('Y', 2060, (0.25, 0.25, 0.55)), 30, 5.6)
+ck(11, 2114, Wc('Y', 2114, (1.55, 1.25, 1.25)), Wc('Y', 2114, (0.25, 0.10, 0.70)), 28, 5.6)
+# ---- S12: the cell: truck past the bars, rack to the trainer, handcuff macro, the gloves on the hook + BANNED
+ck(12, 2115, CL + V((-1.15, 0.85, 1.55)), FACE('S', 2120) + V((0, 0, -0.25)), 26, 4)
+ck(12, 2158, CL + V((-0.75, 0.80, 1.50)), FACE('S', 2158) + V((0, 0, -0.20)), 28, 4)
+ck(12, 2160, CL + V((0.15, 1.30, 1.38)), FACE('O', 2160), 40, 2.8)
+ck(12, 2232, CL + V((0.28, 1.40, 1.36)), FACE('O', 2232), 44, 2.8)
+CUF = cuffs.matrix_world.translation.copy()
+ck(12, 2234, CUF + V((0.05, -0.55, 0.45)), CUF, 45, 8)
+ck(12, 2270, CUF + V((0.04, -0.50, 0.41)), CUF, 48, 8)
+HG = HOOK + V((0, 0, -0.32))
+ck(12, 2272, HG + V((0.10, 0.55, 0.05)), HG, 42, 5.6)
+ck(12, 2374, HG + V((0.05, 1.05, 0.10)), HG, 36, 5.6)
+# ---- S13: his face drops (he admits it), the cutaway glove on the nowhere stage, padding out, plaster hardens, glove flies
+ck(13, 2375, FR('S', 2375, 0.58, 0.10, -0.34), FACE('S', 2375), 40, 2.8)
+ck(13, 2446, FR('S', 2446, 0.52, 0.08, -0.42), FACE('S', 2446), 44, 2.8)
+for f in range(2448, 2733, 20):
+    a = math.radians(165 + (f - 2448) / 284.0 * 40)
+    ck(13, f, Cg + V((0.72 * math.cos(a), 0.72 * math.sin(a), 0.16)), Cg + V((0, 0, -0.02)), 50, 8)
+ck(13, 2732, Cg + V((0.72 * math.cos(math.radians(205)), 0.72 * math.sin(math.radians(205)), 0.16)), Cg, 50, 8)
+CAMF = V((NW.x, NW.y - 1.75, TZ + 0.70))
+ck(13, 2734, CAMF, V(sc['FLY0']) + V((0, 0, 0.1)), 40, 5.6)
+ck(13, 2790, CAMF + V((0, 0.05, 0)), V(sc['FLY0']) + V((0.0, -0.9, 0.62)), 40, 5.6)
+ck(13, FEND, CAMF + V((0, 0.05, 0)), V(sc['FLY0']) + V((0.0, -1.55, 0.80)), 40, 5.6)
+
+def key_camera():
+    prev = None; cuts = set()
+    for s, (a, b) in SH.items():
+        ks = sorted(CK[s], key=lambda k: k[0])
+        if not ks: continue
+        segs = [[ks[0]]]
+        for k in ks[1:]:
+            if k[0] - segs[-1][-1][0] <= 4: segs.append([k])
+            else: segs[-1].append(k)
+        for si, seg in enumerate(segs):
+            f0 = a if si == 0 else seg[0][0]
+            f1 = (segs[si + 1][0][0] - 1) if si + 1 < len(segs) else b
+            if si + 1 < len(segs): cuts.add(f1)
+            fr = [k[0] for k in seg]
+            if len(fr) == 1: fr, seg = [fr[0], fr[0] + 1], [seg[0], seg[0]]
+            ch = [pchip(fr, [k[1][i] for k in seg]) for i in range(3)]
+            ct = [pchip(fr, [k[2][i] for k in seg]) for i in range(3)]
+            cl = pchip(fr, [k[3] for k in seg]); cf = pchip(fr, [k[4] for k in seg])
+            for f in range(f0, f1 + 1):
+                loc = V([c(f) for c in ch]); tgt = V([c(f) for c in ct])
+                e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+                if prev is not None: e.make_compatible(prev)
+                prev = e
+                cam.location = loc; cam.rotation_euler = e; camd.lens = cl(f)
+                camd.dof.focus_distance = max(0.1, (tgt - loc).length); camd.dof.aperture_fstop = max(1.8, cf(f))
+                cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+                camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
+        cuts.add(b)
+    for idb in (cam, camd):
+        for fc in iter_fcurves(idb.animation_data.action):
+            for k in fc.keyframe_points:
+                k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
+    return cuts
+CUTS = key_camera()
+sc['cuts'] = sorted(CUTS)
+# face key light that follows the camera (soft, warm, above-left of the lens) + a cool rim on the active subject side
+key_l = OB.new('FaceKey', bpy.data.lights.new('FaceKey', 'AREA')); C_FX.objects.link(key_l); key_l.data.size = 0.8
+key_l.data.color = srgb('#FFE6CC'); key_l.data.energy = 10
+key_l.parent = cam; key_l.location = (-0.55, 0.45, 0.25); key_l.rotation_euler = (math.radians(-8), math.radians(-14), 0)
+key_l.data.cycles.max_bounces = 2 if hasattr(key_l.data, 'cycles') else 0
+key_l.visible_camera = False if hasattr(key_l, 'visible_camera') else None
+# ---------------- render settings (final) + motion blur
+r = sc.render
+r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
+r.fps = 60; sc.frame_start = 1; sc.frame_end = FEND
+sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
+r.use_motion_blur = True; r.motion_blur_shutter = 0.5; r.motion_blur_position = 'START'
+r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'
+r.filepath = '//render/LoadedGloves_####.png'
+if not sc.sequence_editor: sc.sequence_editor_create()
+vo_path = os.path.join(AS, 'C33_VO.mp3')
+if os.path.exists(vo_path):
+    try: sc.sequence_editor.strips.new_sound('VO', vo_path, 1, 1)
+    except Exception:
+        sc.sequence_editor.sequences.new_sound('VO', vo_path, 1, 1)
+sc.frame_set(1)
+bpy.ops.wm.save_as_mainfile(filepath=OUT)
+print('FILM_SAVED', OUT)
