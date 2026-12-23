@@ -173,6 +173,7 @@ body(340, 10, 4, -55, 0, -12); body(380, 10, 10, -48, 2, -10); body(410, 10, 12,
 body(450, 16, 26, 22, 0, 8); body(476, 16, 28, 26, 0, 8); body(500, 10, 10, 6, 0, 0)
 fb(340, 'eyeswide', 6); fb(362, 'awe_smile', 8); fb(392, 'aha', 8); fb(420, 'focus', 8); fb(448, 'determined', 8); fb(476, 'proud_s', 8); fb(500, 'halfsmile', 8)
 ldesk(420)
+hand('L', 428, L_DESK + V((0.02, -0.08, 0.20)), V((-1, 0.1, -0.2)), V((0, 0, -1)), 1.0, 'seat')
 def ream_top(f):
     t = 0.0 if f <= 446 else (1.0 if f >= 474 else ease((f - 446) / 28.0))
     return HR0.lerp(HR1, t) + V((0.02, 0, 0.026 + 0.024))

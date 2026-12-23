@@ -1,0 +1,223 @@
+{
+ "step": 6,
+ "frames_checked": 664,
+ "hits": {
+  "277": {
+   "body>Chair": 31
+  },
+  "283": {
+   "body>Chair": 31
+  },
+  "289": {
+   "body>Chair": 32
+  },
+  "295": {
+   "body>Chair": 31
+  },
+  "301": {
+   "body>Chair": 31
+  },
+  "307": {
+   "body>Chair": 31
+  },
+  "313": {
+   "body>Chair": 31
+  },
+  "361": {
+   "body>Chair": 32
+  },
+  "367": {
+   "body>Chair": 31
+  },
+  "373": {
+   "body>Chair": 31
+  },
+  "379": {
+   "body>Chair": 31
+  },
+  "385": {
+   "body>Chair": 31
+  },
+  "391": {
+   "body>Chair": 30
+  },
+  "397": {
+   "body>Chair": 31
+  },
+  "403": {
+   "body>Chair": 31
+  },
+  "409": {
+   "body>Chair": 31
+  },
+  "415": {
+   "body>Chair": 28
+  },
+  "421": {
+   "body>Chair": 26
+  },
+  "427": {
+   "body>HeroReam": 205,
+   "body>Chair": 24
+  },
+  "433": {
+   "body>Chair": 23
+  },
+  "439": {
+   "body>Chair": 23
+  },
+  "445": {
+   "body>Chair": 23
+  },
+  "451": {
+   "body>Chair": 23
+  },
+  "457": {
+   "body>Chair": 23
+  },
+  "463": {
+   "body>Chair": 23
+  },
+  "469": {
+   "body>Chair": 23
+  },
+  "475": {
+   "body>Chair": 23
+  },
+  "481": {
+   "body>Chair": 23
+  },
+  "487": {
+   "body>Chair": 23
+  },
+  "493": {
+   "body>Chair": 23
+  },
+  "499": {
+   "body>Chair": 25
+  },
+  "505": {
+   "body>Chair": 28
+  },
+  "511": {
+   "body>Chair": 32
+  },
+  "517": {
+   "body>Chair": 30
+  },
+  "523": {
+   "body>Chair": 30
+  },
+  "529": {
+   "body>Chair": 32
+  },
+  "535": {
+   "body>Chair": 32
+  },
+  "541": {
+   "body>Chair": 35
+  },
+  "547": {
+   "body>Chair": 37
+  },
+  "553": {
+   "body>Chair": 39
+  },
+  "559": {
+   "body>Chair": 42
+  },
+  "565": {
+   "body>Chair": 51
+  },
+  "607": {
+   "body>Chair": 56
+  },
+  "613": {
+   "body>Chair": 55
+  },
+  "619": {
+   "body>Chair": 56
+  },
+  "625": {
+   "body>Chair": 56
+  },
+  "631": {
+   "body>Chair": 56
+  },
+  "1183": {
+   "body>PedestalTop": 1245
+  },
+  "1219": {
+   "body>Pedestal": 2181,
+   "body>PedestalTop": 502
+  },
+  "2653": {
+   "body>Chair": 21
+  },
+  "2659": {
+   "body>Chair": 554
+  },
+  "2665": {
+   "body>Chair": 976
+  },
+  "2671": {
+   "body>Chair": 1338
+  },
+  "2677": {
+   "body>Chair": 1637
+  },
+  "2683": {
+   "body>Chair": 1689
+  },
+  "2689": {
+   "body>Chair": 296
+  },
+  "3259": {
+   "body>Podium": 1232
+  },
+  "3301": {
+   "body>PodiumTop": 607
+  },
+  "3337": {
+   "body>PodiumTop": 390
+  }
+ },
+ "ranges": [
+  [
+   277,
+   313
+  ],
+  [
+   361,
+   565
+  ],
+  [
+   607,
+   631
+  ],
+  [
+   1183,
+   1183
+  ],
+  [
+   1219,
+   1219
+  ],
+  [
+   2653,
+   2689
+  ],
+  [
+   3259,
+   3259
+  ],
+  [
+   3301,
+   3301
+  ],
+  [
+   3337,
+   3337
+  ]
+ ]
+}
