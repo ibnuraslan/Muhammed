@@ -218,7 +218,7 @@ def knee_hands(f):
 for f in (527, 545, 566, 650, 700, 890): knee_hands(f)
 # 2b index finger raised beside his head (575-640), no contact
 for f in (578, 600, 636):          # seated: his head is ~0.35 m lower than standing
-    handL(MAIN, 'R', f, (0.20, -0.24, 1.00 + (0.02 if f == 600 else 0)), (0.05, 0.0, 1.0), (1.0, 0.2, 0.0), 1.0, 'out')
+    handL(MAIN, 'R', f, (0.34, -0.30, 0.92 + (0.02 if f == 600 else 0)), (0.05, 0.0, 1.0), (1.0, 0.2, 0.0), 1.0, 'out')   # in front of the shoulder, clear of the head
 grip(MAIN, 575, 'R', 'relaxed'); grip(MAIN, 580, 'R', 'point'); grip(MAIN, 636, 'R', 'point'); grip(MAIN, 652, 'R', 'relaxed')
 # looks up over his left shoulder at the calendar (yaw +) / back to front; nods
 for f, ln, pt, yw, tl, tw in ((527, 6, 8, 0, 0, 0), (545, 4, 2, 0, 0, 0), (571, 2, -10, 10, 4, 0), (600, 2, -16, 18, 6, 0), (621, 0, -20, 45, 4, 14),
@@ -340,8 +340,10 @@ for i, f in enumerate(range(2505, 2546, 4)):
     for k_ in ('LeftLeg', 'RightLeg'): a_[k_] = (-8 - 80 * t, 0, 0)
 rkey(MAIN, 2546, SITHIP - SITQ.to_matrix() @ V((0, 0, 0.92 - 0.36)), tuple(math.degrees(x) for x in SITQ.to_euler('XYZ', _pe)))
 legs(MAIN, 2546, 'sit', d=0.36)
-for s_ in ('R', 'L'): rest(MAIN, s_, 2508)
-handL(MAIN, 'R', 2530, (0.25, -0.24, 0.62), (0.8, 0, -0.5), (0, 0, -1), 0.0, 'low')
+# hands: belly (lying) -> pushing on the mattress beside his hips -> on his knees while seated (never hanging through the cot)
+belly_hands(2506)
+for f in (2540, 2560, 2578): knee_hands(f)
+for s_ in ('R', 'L'): rest(MAIN, s_, 2596); grip(MAIN, 2596, s_, 'relaxed')
 body(MAIN, 2516, 10, -6, 0); body(MAIN, 2544, 6, -8, 0)
 # ---- 4g lifted to standing by the guards (2575-2600), 4h-4j led toward the door (2600-2724)
 SITROOT = SITHIP - SITQ.to_matrix() @ V((0, 0, 0.92 - 0.36))
@@ -453,11 +455,12 @@ for a in ACTORS:
         for md in o.modifiers:
             if md.show_viewport: mute.append(md); md.show_viewport = False
 GRIP0 = 2572
-for f in list(range(GRIP0 - 8, 3190, 2)):
+TELE = (2724, 2725)      # MAIN teleports cell -> corridor here: bake both frames, hold (constant) across
+for f in sorted(set(list(range(GRIP0 - 8, 3190, 2)) + list(TELE))):
     sc.frame_set(f)
     for g, side_main, g_side in ((GA, 'R', 'L'), (GB, 'L', 'R')):
         p, out, fwd = arm_point(f, side_main)
-        palm = p + out * 0.075
+        palm = p + out * (0.10 if f >= 2600 else 0.125)            # on the sleeve surface (limb check: 0.075 sank into it)
         fingers = (fwd.normalized() * 0.8 + V((0, 0, -0.35))).normalized()
         pn = -out
         infl = 0.0 if f < GRIP0 else 1.0
@@ -467,11 +470,18 @@ for f in list(range(GRIP0 - 8, 3190, 2)):
         po.location = palm + out * 0.45 + V((0, 0, -0.35)) - fwd * 0.25
         for o_, pth in ((tgt, 'location'), (tgt, 'rotation_euler'), (po, 'location')): o_.keyframe_insert(pth, frame=f)
         ik.influence = infl; cr.influence = infl; ik.keyframe_insert('influence', frame=f); cr.keyframe_insert('influence', frame=f)
+for g in (GA, GB):
+    for s_ in ('R', 'L'):
+        for o_ in g.IK[s_][:2]:
+            if o_.animation_data and o_.animation_data.action:
+                for fc in iter_fcurves(o_.animation_data.action):
+                    for k in fc.keyframe_points:
+                        if int(round(k.co.x)) == TELE[0]: k.interpolation = 'CONSTANT'
 for g, gs in ((GA, 'L'), (GB, 'R')):
     grip(g, GRIP0 - 6, gs, 'relaxed'); grip(g, GRIP0, gs, 'cup'); grip(g, FEND, gs, 'cup')
 for md in mute: md.show_viewport = True
 # guards follow MAIN as he rises/walks: roots keyed at his side every 4 frames from 2575
-for f in range(2575, FEND + 1, 4):
+for f in sorted(set(list(range(2575, FEND + 1, 4)) + list(TELE))):
     sc.frame_set(f)
     Mr = RM(MAIN, f); fwd = (Mr.to_3x3() @ V((1, 0, 0))); fwd.z = 0; fwd.normalize(); lft = V((0, 0, 1)).cross(fwd)
     yaw = math.degrees(math.atan2(fwd.y, fwd.x))
@@ -485,7 +495,7 @@ for f in range(2575, FEND + 1, 4):
 for g in (GA, GB):
     for fc in iter_fcurves(g.root.animation_data.action):
         for k in fc.keyframe_points:
-            if k.co.x >= 2600: k.interpolation = 'LINEAR'
+            if k.co.x >= 2600: k.interpolation = 'CONSTANT' if int(round(k.co.x)) == TELE[0] else 'LINEAR'
     # the guards walk with MAIN (same cadence); stand while he stands
     walk_cycle(g, 2604, 2724, 1.7, 0.0 if g is GA else math.pi); walk_cycle(g, 2725, COR_STOP, 1.8, 0.0 if g is GA else math.pi)
     g.LG = {f: v for f, v in g.LG.items() if f >= 2604}

@@ -60,3 +60,14 @@
   keyed per-set exposure (court −0.45, cell/corridor −1.80). Test frames now: luma 112, p2 26, SD 54, colourfulness 56.
 - Worker restarted 15:54 on the fixed build; the 227 court frames already watched are kept (court look unchanged), cell frames
   re-render. 1408 frames left × 14.7 s → **ETA ≈ 21:40 UTC**.
+
+## 16:25 UTC (T+3:55)
+- Limb/contact checks run on the build (rig_limb_check.py, extended to all four characters and to the guards' hands vs MAIN):
+  - MAIN's arms hung through the mattress while he sat up (2508–2577; 5,000+ verts) → hands go belly → knees now.
+  - Guards' grip hands sank 2+ cm into MAIN's sleeves during the escort (B ~100 verts every frame) → contact moved to the sleeve
+    surface; re-check: B max 36 verts at single frames during the lift, escort clean.
+  - **The cell→corridor jump (f2724/2725) let the guards' roots and grip targets interpolate across the jump** (they would have flown
+    through 1–3 frames) → hard keys on both frames; verified frame by frame.
+  - The guards' own arm-vs-hip hits are constant in their rest pose (the baggy hoodie cuffs overlap the hips): false positives.
+- Watched 527–715 with the new grade (teal reads, faces modelled). MAIN's seated "finger up" now in front of his shoulder.
+- Worker on build p6 since 16:20; 358/1635 frames done (court + early cell). Measured 14.7 s/frame wall → **ETA ≈ 21:40 UTC**.
