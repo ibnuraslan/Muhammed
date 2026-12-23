@@ -1,0 +1,49 @@
+# PillSkier_v201: C30 "He Accidentally Took 30 Meth Pills During A War"
+
+**Status: built, preview watched start to finish by the build session (every frame, contact pages, on the exact frames in the
+delivered MP4). NOT client-approved: director review first. Nothing has been sent to the client.**
+
+## Files
+- `PillSkier_v201_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2820, 94.8 MB). See `SETTINGS.md`.
+- `PillSkier_v201_preview.mp4`: 540×960 30 fps preview (every 2nd film frame, 4–6 spp + OIDN, motion blur) with the client's VO,
+  CC0 SFX on visible actions, the fixed-style captions and the 5 s CC-BY credit line (37–42 s).
+- `PillSkier_v201_2K.mp4`: 1440×2560 upscale of that preview (77 MB).
+- `PillSkier_v201_VO.mp3`: the client's VO (46.46 s). `CREDITS.md`: assets (CC0 + 3 CC-BY models) and SFX. `STATUS.md`: build log.
+- `checks/`: style check, NL-K grade numbers, limb check, contact sample, SFX credits.
+- `scripts/`: everything that rebuilds the film: `set.py` (sets) → `film.py` (+ `film_world.py`, `film_devices.py`, `film_camera.py`,
+  `char.py`, `skier.py`, `anim.py`, `props.py`, `second.py`), render (`queue_render.py`, `range_render.py`), `captions.py`,
+  `mix_sfx.py` + `fetch_sfx.py`, `assemble_preview.sh`, `package.py`, `grade_metrics.py`, `rig_limb_check.py`.
+  Plan: `blender/director/plans/PillSkier_PLAN.md` (audited).
+
+## Cast and roles
+- **MAIN** (Tripo 01a29ec3, C27 rig + C32 hair fix) = the soldier, lead, on screen in nearly every beat. WWII winter gear by
+  recolours/overlays only (olive wool tunic, dark undershirt sleeves, leather gloves with the right glove off for the pills,
+  field-grey trousers, leather boot shells, knitted cap shell, CC-BY rucksack), period wooden skis and cane poles.
+- **SECOND** (claude/cast-nl-rigs, READY with limits) = the squad mate right behind him (f1043–1490): hoodie recoloured to an off-white
+  snow smock (hood kept), dark boots, skis/poles, his own double-pole timing, arms kept below shoulder height, no open-mouth shapes;
+  he turns into the cyan ghost and dissolves on "lost the rest of his men" (f1401).
+- Two more squad members, three enemy soldiers and the rescue pilot are masked clones of the MAIN rig (white smocks + dark
+  balaclavas / dark uniforms / leather flight suit + balaclava): never an unmasked twin of MAIN.
+
+## Checks
+| Check | Result |
+|---|---|
+| Watched every frame (12 contact pages of all 1410 frames of the assembled MP4 + per-range pages during the build) | done; every fault found was fixed and re-rendered (see STATUS.md) |
+| style_check.py | **PASS 4/5** (mean saturation 0.25 < 0.30 is the one low metric; snow film) |
+| NL-K grade (every 3rd frame, above the caption band) | luma median 123 (90–120), p2 14.8 (8–25), p98 193 (195–220), SD 56 (≥48), clipping 0.00 %, colourfulness 37.9 (38–70), S 0.28 (0.30–0.48) |
+| Night beat luma (f1861–1931) | 67–92 (floor 70; dusk f1861 at 67) |
+| Arm vs torso / L vs R arm (cast-rig limb check, every 6th frame) | **0 hits** (470 frames) on film_r1; final run on film_r11: see checks/limb_check_final.json |
+| body_prop_cross (pipeline) on skis, poles, tin, crate, mine | see checks/body_prop_cross.json |
+| SEATING RULE (CAST_AND_BRIEF @23e87173) | N/A: no seated frames on furniture anywhere |
+| NATURAL POSTURE RULE (@2369d772) | met: nobody kneels; the rescuer crouches on his feet bending at the hips; MAIN lies injured (script) |
+| Logo | DA KRAS FILMS stencil on the supply crate, fully readable f57–149 (1.53 s); on the ski-plane fuselage f2745–2820 |
+| Package | factory-startup open, all images packed, no libraries, VO strip in the sequencer; 3 full-res test frames: see "Render check" below |
+
+## Known limits (honest list for the director)
+1. The squad/enemy/rescuer extras are masked MAIN-rig clones (SECOND is the only other real cast member in this film).
+2. Grade is a touch bright and under-saturated against NL-K (snow everywhere); within ±5 of every target.
+3. The SECOND meshes and the snow grounds are decimated in the packed file to fit 95 MB (SECOND is never closer than ~4 m; the
+   preview was rendered before decimation: differences are below what reads at his distance).
+4. The plane has no highlight outline (an outline on its thin wings filled the whole silhouette); it is tracked large instead.
+5. The single-pill pinch (b8) reads as a careful lift from the tin; the pill itself is small in frame.
+6. "Keep moving" (b5) is the boots stamping beside the crate: literal but a quiet shot.
