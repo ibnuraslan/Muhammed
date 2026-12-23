@@ -15,6 +15,7 @@ def W(f, lx, ly, lz):
     x, y, z, yaw = stance_at(f); return V((x, y, z)) + yawM(yaw) @ V((lx, ly, lz))
 def WD(f, d): return yawM(stance_at(f)[3]) @ V(d)
 ZW = ZL + 0.012                       # sidewalk top
+GRIP_OFF_R = float(os.environ.get('GRIP_OFF_R', '0.04'))
 stance(1, 0.0, 2.08, ZW, -90)         # B1-B4 behind the barrow, facing the street (-Y)
 stance(373, 1.15, 1.95, ZW, -105)     # B5-B6 looking at the eroded edge / the sinkhole (turned a little to his left = +X)
 stance(611, 0.55, 1.90, ZW, -80)      # B7 by the plug, toward the camera
@@ -100,7 +101,8 @@ for side in ('R', 'L'):
         g = wb_world(f, GRIP_L[side])
         sc.frame_set(f); vl.update(); bar_dir = (WB_PIV.matrix_world.to_3x3() @ V((0, 1, 0))).normalized()
         fing = (V((0, 0, -1)) - bar_dir * V((0, 0, -1)).dot(bar_dir)).normalized()
-        hand(side, f, g - med * 0.022 + V((0, 0, 0.012)), fing + med * 0.25, med, 1.0, 'low')
+        off_ = 0.022 if side == 'L' else GRIP_OFF_R
+        hand(side, f, g - med * off_ + V((0, 0, 0.012)), fing + med * 0.25, med, 1.0, 'low')
     grip(RIGO, 1, side, 'fist'); grip(RIGO, 340, side, 'fist'); grip(RIGO, 346, side, 'relaxed')
     rest(side, 350)
 fb(1, 'effort_s', 4); fb(40, 'focus_s', 8); fb(90, 'effort_s', 8); fb(140, 'focus_s', 8); fb(190, 'effort_s', 8); fb(230, 'focus_s', 8)

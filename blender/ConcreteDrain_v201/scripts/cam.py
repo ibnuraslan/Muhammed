@@ -10,7 +10,8 @@ def FACE(f, up=1.66, fwd=0.10): return W(f, fwd, 0, up)
 def GRIPC(f): return (wb_world(f, GRIP_L['R']) + wb_world(f, GRIP_L['L'])) / 2
 def LIPW(f): return wb_world(f, LIP_L)
 # ---- B1 hook (1-68): his fists tip the barrow; concrete slides to the lip. Camera on his left (+X) side, face out of frame
-ck(1, 30, (0.90, 1.25, 1.02), V((0.05, 1.68, 1.02)), 42, 8)
+ck(1, 1, (0.98, 1.30, 1.10), GRIPC(1) * 0.55 + LIPW(1) * 0.45, 36, 8)
+ck(1, 30, (0.92, 1.24, 1.08), GRIPC(30) * 0.55 + LIPW(30) * 0.45, 38, 8)
 ck(1, 56, (0.80, 1.30, 0.98), LIPW(56) + V((0, 0.15, 0.05)), 34, 8)
 ck(1, 68, (0.78, 1.10, 0.92), LIPW(68) + V((0, 0.05, -0.05)), 34, 8)
 # ---- B2 (69-169): low at the box corner; concrete glugs over the lip into the opening; slow 15 deg arc + push
@@ -23,9 +24,9 @@ ck(3, 210, (1.9, -3.0, 1.55), FACE(210, 1.10) + V((0, 0.5, 0)), 24, 5.6)
 ck(3, 246, (2.3, -4.6, 2.2), FACE(246, 1.0) + V((0, 1.2, 0.2)), 22, 5.6)
 # ---- B4 (247-372): dive into the opening, turn to the pipe mouth (ring at 276), then inside the pipe facing back as the concrete fills to the lens
 ck(4, 247, (0.05, 0.42, 1.15), V((0.0, 0.55, -0.6)), 24, 8)
-ck(4, 256, (0.02, 0.48, 0.35), V((0.0, 0.62, -1.2)), 22, 8)
-ck(4, 264, (0.0, 0.42, -0.70), V((0.0, 1.6, -1.0)), 22, 8)
-ck(4, 279, (0.0, 0.72, -0.98), V((0.0, 2.6, -1.0)), 24, 8)
+ck(4, 256, (0.30, 0.42, 0.30), V((0.05, 0.75, -1.2)), 22, 8)
+ck(4, 264, (0.44, 0.40, -0.80), V((-0.05, 1.5, -1.0)), 22, 8)
+ck(4, 279, (0.40, 0.48, -0.95), V((-0.05, 1.6, -1.0)), 26, 8)
 ck(4, 282, (0.0, 2.55, -1.0), V((0.0, 0.5, -1.0)), 22, 8)
 ck(4, 340, (0.0, 5.15, -1.0), V((0.0, 3.0, -1.0)), 24, 8)
 ck(4, 372, (0.0, 5.10, -1.0), V((0.0, 3.0, -1.0)), 26, 8)
@@ -56,7 +57,7 @@ ck(9, 1111, (SX - 22.0, -8.5, -0.6), V((SX - 22.0, 0.0, -1.0)), 22, 8)
 # ---- B10 (1112-1336): ride downstream with the water to the outfall, rise to the pond
 ck(10, 1112, (SX + 4.0, -7.0, -1.2), V((SX + 6.0, 0.0, -1.6)), 24, 8)
 ck(10, 1230, (SX + 36.0, -7.5, -1.2), V((SX + 38.0, 0.0, -1.7)), 24, 8)
-ck(10, 1336, (SX + 44.0, -13.0, 4.0), V((SX + 48.0, 2.0, -1.4)), 24, 8)
+ck(10, 1336, (SX + 45.5, -6.8, 0.2), V((SX + 48.0, 1.5, -1.7)), 26, 8)
 # ---- B11 (1337-1436): whip back to his plug in the trunk
 ck(11, 1337, (SX + 1.6, -5.2, -1.3), V((SX + 1.2, 0.0, -1.6)), 24, 8)
 ck(11, 1436, (SX + 1.3, -4.4, -1.4), V((SX + 1.1, 0.0, -1.65)), 26, 8)
@@ -148,7 +149,7 @@ rim_l.rotation_euler = (V((0.0, 0, 1.55)) - V((-1.2, -0.9, 2.1))).to_track_quat(
 rim_l.data.energy = 30; rim_l.visible_camera = False; rim_l.visible_glossy = False
 # a small fill light on the camera inside the pipe (B4) so the concrete front reads
 cl_ = OB.new('CamFill', bpy.data.lights.new('CamFill', 'POINT')); sc.collection.objects.link(cl_); cl_.parent = cam; cl_.location = (0.05, 0.08, 0.0)
-cl_.data.shadow_soft_size = 0.05; cl_.visible_camera = False
+cl_.data.shadow_soft_size = 0.05; cl_.visible_camera = False; cl_.visible_glossy = False
 for f, e in ((1, 0.0), (279, 0.0), (280, 3.0), (372, 3.0), (373, 0.0)):
     cl_.data.energy = e; cl_.data.keyframe_insert('energy', frame=f)
 for fc in iter_fcurves(cl_.data.animation_data.action):

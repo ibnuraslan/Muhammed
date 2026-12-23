@@ -133,12 +133,12 @@ def metaball(name, res=0.014, thr=0.6):
     o = OB.new(name, mb); C_FX.objects.link(o); mb.materials.append(M_WET); return o, mb
 TRAY, tray_mb = metaball('TrayLoad')
 TRAY.parent = WB_PIV
-for p, r, s in (((0, 0.05, 0.36), 0.20, (1.35, 1.6, 0.55)), ((0, -0.18, 0.40), 0.16, (1.2, 1.3, 0.5)), ((0.06, 0.25, 0.37), 0.13, (1.1, 1.2, 0.5))):
+for p, r, s in (((0, 0.05, 0.45), 0.22, (1.3, 1.6, 0.7)), ((0, -0.18, 0.49), 0.17, (1.2, 1.3, 0.65)), ((0.06, 0.25, 0.46), 0.14, (1.1, 1.2, 0.6))):
     e = tray_mb.elements.new(); e.type = 'ELLIPSOID'; e.co = V(p) - AXLE_L; e.radius = r; e.size_x, e.size_y, e.size_z = s
 # load drains as the pour goes (scale down toward the front lip, keyed on element radii)
 for i, e in enumerate(tray_mb.elements):
     for f, k in ((1, 1.0), (60, 0.95), (180, 0.6), (246, 0.35), (300, 0.12), (330, 0.0)):
-        e.radius = [0.20, 0.16, 0.13][i] * max(0.001, k); e.keyframe_insert('radius', frame=f)
+        e.radius = [0.22, 0.17, 0.14][i] * max(0.001, k); e.keyframe_insert('radius', frame=f)
 show_ranges(TRAY, [(1, 360)])
 STREAM, st_mb = metaball('ConcreteStream', 0.012)
 NS = 64
@@ -198,12 +198,12 @@ cap = bpy.data.meshes.new('PipeFillCap'); bm = bmesh.new(); bmesh.ops.create_uvs
 bm.to_mesh(cap); bm.free(); cap.materials.append(M_WET)
 for p_ in cap.polygons: p_.use_smooth = True
 PCAP = OB.new('PipeFillCap', cap); C_FX.objects.link(PCAP)
-md = PCAP.modifiers.new('Disp', 'DISPLACE'); md.texture = tx; md.strength = 0.03
+md = PCAP.modifiers.new('Disp', 'DISPLACE'); md.texture = tx; md.strength = 0.06
 def pipe_len(f): return 0.02 + 3.4 * min(1.0, max(0.0, (f - 268) / 72.0)) ** 0.8
 for f in range(262, 346, 3):
     L_ = pipe_len(f)
     PFILL.scale = (1, L_, 1); PFILL.keyframe_insert('scale', frame=f)
-    PCAP.location = (0, 1.08 + L_, PIPE_Z); PCAP.scale = (1, 0.55 + 0.25 * math.sin(f * 0.4), 1)
+    PCAP.location = (0, 1.08 + L_, PIPE_Z); PCAP.scale = (1, 0.32 + 0.12 * math.sin(f * 0.4), 1)
     PCAP.keyframe_insert('location', frame=f); PCAP.keyframe_insert('scale', frame=f)
 show_ranges(PFILL, [(262, 372)]); show_ranges(PCAP, [(262, 372)])
 
@@ -433,8 +433,8 @@ print('MOSQ tris', len(MQ_ONE.data.polygons))
 # hero mosquito: scaled up instance that lands on the still water (B15 ECU, f1812-1890)
 HERO_MQ = OB.new('HeroMosquito', None); HERO_MQ.instance_type = 'COLLECTION'; HERO_MQ.instance_collection = C_MQ; C_FX.objects.link(HERO_MQ)
 LAND = V((1.25, 0.95, 0.245 + 0.004))
-for f, p, rz in ((1812, LAND + V((-0.12, -0.06, 0.09)), 30), (1835, LAND + V((-0.05, -0.02, 0.04)), 20), (1852, LAND + V((-0.01, 0, 0.012)), 12),
-                 (1862, LAND, 10), (1890, LAND, 10), (1905, LAND + V((0.02, 0.0, 0.05)), 0), (1925, LAND + V((0.15, 0.1, 0.35)), -20)):
+for f, p, rz in ((1812, LAND + V((-0.035, -0.012, 0.035)), 30), (1830, LAND + V((-0.02, -0.008, 0.02)), 20), (1846, LAND + V((-0.006, 0, 0.008)), 12),
+                 (1856, LAND, 10), (1890, LAND, 10), (1905, LAND + V((0.02, 0.0, 0.05)), 0), (1925, LAND + V((0.15, 0.1, 0.35)), -20)):
     HERO_MQ.location = p; HERO_MQ.rotation_euler = (0, 0, math.radians(rz)); HERO_MQ.scale = (3.0, 3.0, 3.0)
     HERO_MQ.keyframe_insert('location', frame=f); HERO_MQ.keyframe_insert('rotation_euler', frame=f)
 show_ranges(HERO_MQ, [(1812, 1930)])

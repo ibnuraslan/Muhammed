@@ -363,7 +363,7 @@ SX = 300.0
 SEC_TOP = 0.0
 def sec(x): return V((SX + x, 0, 0))
 # soil block: front cut face at y = 0 (camera looks +Y), top at z 0, 4.5 m deep, x -32..36 (pond x 36..50 dug in)
-blk = box('SoilBlock', (SX - 34, 0.0, -4.8), (SX + 60, 14.0, SEC_TOP), M_SOIL, C_SEC, 0.03)
+blk = box('SoilBlock', (SX - 34, 0.0, -9.5), (SX + 60, 14.0, SEC_TOP), M_SOIL, C_SEC, 0.03)
 # topsoil band + grass skin + a sidewalk strip and curb line on top
 box('TopsoilBand', (SX - 34, -0.002, -0.35), (SX + 60, 14.0, -0.02), pbr('Topsoil', f'{PH}/brown_mud', scale=0.5, coord='Object', bright=0.7), C_SEC, 0.01)
 SEC_GRASS = grid('SecGrass', SX - 34, SX + 38.5, 0.0, 14.0, 72, 14, lambda x, y: 0.005, M_GRASS, C_SEC)
@@ -422,7 +422,7 @@ for k, ix in enumerate(INLETS):
     for bo_cu in cuts[1 + k:2 + k]:
         si = bpy.data.objects['SecInlet_%d' % k]; bo_ = si.modifiers.new('Cut', 'BOOLEAN'); bo_.object = bo_cu; bo_.operation = 'DIFFERENCE'; bo_.solver = 'EXACT'
 # clay and sand bands in the cut face (thin facing panels just in front of the soil, with the pipe holes cut too)
-for nm_, z0_, z1_, col_ in (('ClayBand', -1.25, -0.8, '#B5733F'), ('SandBand', -3.9, -3.35, '#D2B27A')):
+for nm_, z0_, z1_, col_ in (('ClayBand', -1.25, -0.8, '#B5733F'), ('SandBand', -3.9, -3.35, '#D2B27A'), ('ClayBand2', -6.2, -5.3, '#9C6A45'), ('RockBand', -8.4, -7.7, '#8A8278')):
     bd = box(nm_, (SX - 34, -0.004, z0_), (SX + 60, 0.02, z1_), pbr(nm_ + 'M', f'{PH}/brown_mud', scale=0.5, coord='Object', bright=2.2, tint=col_, tint_fac=0.7), C_SEC, 0.0)
     for k, cu in enumerate(cuts):
         bo_ = bd.modifiers.new('Cut%d' % k, 'BOOLEAN'); bo_.object = cu; bo_.operation = 'DIFFERENCE'; bo_.solver = 'EXACT'

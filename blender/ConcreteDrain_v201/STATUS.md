@@ -29,3 +29,17 @@
 - **Preview pass 1 started 13:28**: 540×960, every 2nd frame, 6 spp + OIDN, motion blur, 2 workers × 2 threads.
   Measured ≈ 4 s/frame overall (51 frames in 3.5 min) → 1228 frames → **ETA ≈ 15:00 UTC**. Captions (47 chunks,
   fixed style) and the SFX mix (67 CC0 Freesound cues, visible sources only) are ready.
+
+## 14:35 UTC (T+2:00)
+- Preview pass 1 restarted 13:40 after a fix round (deeper section block so no empty void under the cut face, pond
+  re-framed, tray concrete raised into view, hook framing on the fists). Measured **≈ 8 frames/min overall**
+  (2 workers × 2 threads, ≈ 15 s/frame per worker); ~370 of 1228 frames done → full pass + re-renders **ETA ≈ 16:40 UTC**.
+- Watched every rendered page so far; faults found and fixed in the scripts (`film2.blend`), to be re-rendered and spliced:
+  - f1–340: right fist's fingers crossed the handle (body_prop_cross: 6 parts) → palm offset 4 cm → **0 crossings**.
+  - f271–279: camera descended right beside the concrete stream (stream filled the lens, one blown frame) → camera
+    path moved 0.4 m to the side of the stream.
+  - f283–372: pipe concrete front read as a round ball with a light glint → flatter lumpy front, fill light hidden from glossy.
+  - f1813–1835: mosquito ECU opened on empty blurred water for 0.4 s → mosquito in frame from the first frame.
+- Checks so far: cast-rig limb check (every 6th frame, film-wide): 1 hit at f775 (to inspect). body_prop_cross
+  (wheelbarrow, stake, grate, box fill, every 4th frame): only the right-fist hits above (fixed) + f357 legs vs the
+  lowered barrow while the camera is inside the pipe (not visible).
