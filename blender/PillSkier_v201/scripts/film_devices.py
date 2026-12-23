@@ -150,10 +150,10 @@ sun = bpy.data.objects['Sun']; moon = bpy.data.objects['Moon']
 SKY = [  # frame, horizon, top, world strength, light tint, sun energy, sun colour, moon energy
     (1, '#B8D8E0', '#2CD3D9', 0.8, '#FFFFFF', 3.2, '#FFF2DC', 0.0),
     (1838, '#B8D8E0', '#2CD3D9', 0.8, '#FFFFFF', 3.2, '#FFF2DC', 0.0),
-    (1858, '#F3B27A', '#3FA6C8', 0.42, '#FFD9B0', 2.0, '#FFB070', 0.0),
-    (1880, '#4F8FB8', '#1E5A86', 0.45, '#9EC4FF', 0.0, '#FFB070', 2.4),
-    (1955, '#4F8FB8', '#1E5A86', 0.45, '#9EC4FF', 0.0, '#FFB070', 2.4),
-    (1975, '#F2A98A', '#4AA3C4', 0.42, '#FFD2C0', 1.6, '#FFA878', 0.4),
+    (1858, '#F3B27A', '#3FA6C8', 0.6, '#FFD9B0', 2.4, '#FFB070', 0.0),
+    (1880, '#5A9AC2', '#22628E', 0.75, '#A8CBFF', 0.0, '#FFB070', 5.0),
+    (1955, '#5A9AC2', '#22628E', 0.75, '#A8CBFF', 0.0, '#FFB070', 5.0),
+    (1975, '#F2A98A', '#4AA3C4', 0.6, '#FFD2C0', 2.0, '#FFA878', 0.8),
     (2000, '#C4DCE2', '#2CD3D9', 0.75, '#FFFFFF', 3.0, '#FFE8CC', 0.0),
     (2064, '#B8D8E0', '#2CD3D9', 0.8, '#FFFFFF', 3.2, '#FFF2DC', 0.0)]
 for f, hz, top, ws, tint, se, scol, me_ in SKY:
@@ -193,8 +193,14 @@ sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 sc.view_settings.exposure = 0.0
+for f_, x_ in ((1, 0.0), (1852, 0.0), (1874, 0.55), (1960, 0.55), (1990, 0.0)):
+    sc.view_settings.exposure = x_; sc.view_settings.keyframe_insert('exposure', frame=f_)
 fill = bpy.data.objects.new('CamFill', bpy.data.lights.new('CamFill', 'SUN')); sc.collection.objects.link(fill)
 fill.data.energy = 0.7; fill.data.angle = math.radians(40); fill.data.color = (1.0, 0.97, 0.93); fill.parent = CAM
+# moon from the camera side (front-right of his face), extra soft fill through the night
+moon.rotation_euler = Vector((-0.4, 0.75, -0.5)).to_track_quat('-Z', 'Y').to_euler()
+for f_, e_, c_ in ((1, 0.7, (1.0, 0.97, 0.93)), (1850, 0.7, (1.0, 0.97, 0.93)), (1872, 1.6, (0.75, 0.85, 1.0)), (1960, 1.6, (0.75, 0.85, 1.0)), (1990, 0.7, (1.0, 0.97, 0.93))):
+    fill.data.energy = e_; fill.data.color = c_; fill.data.keyframe_insert('energy', frame=f_); fill.data.keyframe_insert('color', frame=f_)
 try:
     fill.data.visible_glossy = False
 except Exception: pass
