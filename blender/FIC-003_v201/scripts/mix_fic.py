@@ -3,7 +3,10 @@ suit breath/creaks while his helmet is on screen, cuff beeps, glove-on-door/glas
 tone and TV hum, porch footsteps, whooshes on fast camera moves. Exterior vacuum events (houses, station dissolve) are silent.
 python3 mix_fic.py SFX_DIR OUT.wav [VO.mp3]     (cue frames = film frames at 60 fps)"""
 import sys, subprocess, numpy as np, wave, os
-SR = 48000; FEND = 3331
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import timemap as TM
+SR = 48000; FEND = TM.END
+W_ = lambda f: TM.warp(f)   # cue frames below are plan frames; mapped onto the VO timeline
 SFX, OUT = sys.argv[1], sys.argv[2]; VO = sys.argv[3] if len(sys.argv) > 3 else None
 def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
@@ -28,14 +31,16 @@ def put(i, x):
     j = min(N, i + len(x));
     if j > i: mix[i:j] += x[:j - i]
 def cue(frame, name, db, start=0.0, dur=None, fi=0.004, fo=0.05):
-    put(int((frame - 1) / 60 * SR), clip(name, start, dur, fi, fo) * 10 ** (db / 20))
+    put(int((W_(frame) - 1) / 60 * SR), clip(name, start, dur, fi, fo) * 10 ** (db / 20))
 def bed(f0, f1, name, db, fi=0.3, fo=0.4, seg=None):
     """loop a clip under [f0, f1]"""
+    f0, f1 = W_(f0), W_(f1)
     src = norm(dec(f'{SFX}/{name}.mp3', 0.0, seg)); n = int((f1 - f0) / 60 * SR)
     reps = int(np.ceil(n / len(src))) + 1; x = np.concatenate([src] * reps)[:n]
     put(int((f0 - 1) / 60 * SR), fade(x, fi, fo) * 10 ** (db / 20))
 def roomtone(f0, f1, db):
     """synthetic room tone: low brown noise, gently filtered (no source clip needed)."""
+    f0, f1 = W_(f0), W_(f1)
     n = int((f1 - f0) / 60 * SR); rng = np.random.default_rng(int(f0))
     w = rng.standard_normal((n, 2)); b = np.cumsum(w, axis=0); b -= np.convolve(b[:, 0], np.ones(4800) / 4800, 'same')[:, None]
     b = norm(b); put(int((f0 - 1) / 60 * SR), fade(b, 0.4, 0.4) * 10 ** (db / 20))

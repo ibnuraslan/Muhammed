@@ -52,3 +52,17 @@
 - Watching pass 1: hook f1-95 read as a downward stare at a fist on his chest; re-staged (arm raised to his left, open hand,
   eye-level 24 mm camera, Earth in the lower frame). Test: review/hook_v2.jpg. Changed ranges will be re-rendered from the
   rebuilt package and spliced (frame-diff check that nothing else changed).
+
+## 23:27 UTC — client VO landed (23:13), film rebuilt to it
+- VO verified: faster-whisper transcript = the script word for word (122 words, speech 0.00-49.22 s).
+- Cut-aware retime (scripts/timemap.py anchors on each beat's first spoken word + lawns/cars/mailboxes; scripts/retime_fic.py):
+  camera + MAIN root re-sampled per frame inside their own shot (no in-between frame at a cut), all other keys warped,
+  motion blur held off every cut (no ghost frames), the mother's lip sync keyed from the VO word times. Range 1-3144.
+  Bug found and fixed on test frames: Blender 5 slotted action shared by camera object + data was re-sampled twice.
+- Fixes since the last entry (all in this build): hook re-staged; three-quarter wrist read instead of the confusing POV;
+  the house reveal along his eye line (helmet foreground, 50-75 mm, house fills the frame); crane-up over the bright Earth;
+  suburb glide split into hard cuts (no blurred lawn sweeps); mint porch camera + MAIN path through the column gap (a column
+  was crossing the lens, MAIN's path clipped a column); Sh14 past his helmet with the build-up from its first frame.
+- Split rendering (director protocol): FIC-003_v201_60fps.blend (92.4 MB) + render_range.sh + RENDER_READY.md pushed.
+  Could not message the director session from here (cross-session messaging refused for this session); RENDER_READY.md is on the
+  branch. Rendering range 1 (1-785) here now. Captions (from the VO words) and the VO+SFX mix are ready.
