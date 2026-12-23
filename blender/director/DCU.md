@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- LoadedGloves C33 (Dec 23 2026): MAIN = injured boxer's father (lead, ~39%); YOUNG = injured son, SECOND = cheater, OLDER = cheater's trainer. No background or gag appearances.
