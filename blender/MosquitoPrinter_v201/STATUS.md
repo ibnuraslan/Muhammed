@@ -87,3 +87,7 @@
   colourfulness 63.7, S 0.47, V 0.56. Checked by eye: skin natural, cyan stages stay cyan.
 - Full EXR preview pass started 18:06 (3 workers / 4 cores, ~4.6 frames/min) → **ETA ≈ 22:00 UTC**. All shot fixes from the
   watch rounds are in this pass. The old-grade frames (watched) are kept only for reference.
+
+## 19:08 UTC (T+6:38)
+- EXR preview pass: 264/1095 frames (started 18:06), measured ~4.3 frames/min overall (~50 s/frame per worker, 3 workers on 4 cores)
+  → **ETA ≈ 22:20 UTC**. Converted frames f1–211 watched (match the watched old-grade versions, new grade, 3a face in frame).
