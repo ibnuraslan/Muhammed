@@ -144,3 +144,13 @@
 - For a full-length director review cut, the 229 driver frames are being rendered with the PLACEHOLDER driver (MAIN-rig copy
   in a cream shirt) into a separate folder; they are never for delivery and get replaced when YOUNG is READY.
 - YOUNG: still `wip/` only at 22:06.
+
+## 22:30 UTC (T+10:05) — full-length watch done (review cut with placeholder driver)
+- Assembled a complete 44.9 s review cut (1350 frames, VO + 132-cue SFX mix + fixed-style captions + CC-BY line), driver =
+  placeholder, and watched every frame on contact pages generated from the MP4. Faults found and fixed (all re-staged and
+  verified on stills): mayor's head tipping into the lens in the "idea" CU; the mayor's pointing hand at the lens ("he hired
+  mimes", now from his side); S8c taxi out of frame + a lamp post in the lens (camera raised on the kerb); a lamp post at the
+  start of the jaywalk track; "everyone nearby" showed her alone (now the driver laughing + slapping the door, then MAIN
+  presenting the zebra); the speeding-taxi approach was mostly sky; S13 plaza crane missed MAIN and brushed an awning; MAIN
+  hidden behind the bar in the chart press.
+- Re-rendering 227 non-YOUNG frames now (ETA ≈ 23:20). 225 frames wait for YOUNG.

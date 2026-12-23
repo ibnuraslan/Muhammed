@@ -138,7 +138,7 @@ OLDER.hand('R', 760, OLDER.W(760, 0.55, -0.42, 1.46), OLDER.WD(760, (0.6, -0.7, 
 OLDER.fb(700, 'angry_s', 8); OLDER.fb(722, 'stern', 6); OLDER.body(712, 6, 0, -10); OLDER.body(727, 10, -2, -24, 0, -10); OLDER.blink(745)
 OLDER.rest('R', 790); rail_hands(919)
 # S6: frown -> eyes dart -> idea peak (index up f985) -> points down at the street f1021
-OLDER.body(919, 4, 6, 0); OLDER.body(940, 4, 6, 12); OLDER.body(952, 4, 6, -10); OLDER.body(968, 0, -6, 0, 4); OLDER.body(1000, -2, -10, 0, -3)
+OLDER.body(919, 4, 6, 0); OLDER.body(940, 4, 6, 12); OLDER.body(952, 4, 6, -10); OLDER.body(968, 2, 0, 0, 4); OLDER.body(1000, 2, 2, 0, -3); OLDER.body(1015, 4, 4, 6, 0)
 OLDER.fb(919, 'frown_s', 8); OLDER.fb(940, 'focus', 6); OLDER.fb(962, 'neutral', 6); OLDER.fb(975, 'idea_peak', 6); OLDER.fb(1004, 'smile', 8); OLDER.blink(960, 1050)
 OLDER.rest('L', 970)
 OLDER.hand('L', 985, OLDER.W(985, 0.30, 0.20, 1.58), OLDER.WD(985, (0, 0, 1)), OLDER.WD(985, (1, 0, 0)), pk='low'); OLDER.grip(980, 'L', 'point')
