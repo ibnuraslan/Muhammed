@@ -49,3 +49,11 @@ written (brief instruction). The client should confirm the title, or send the in
   away and raising their arms (biped axes measured: corrected), an empty camera slide (f133-155), and the invisible
   boundary line from altitude (now a 4 m glowing ribbon). B16 dig now starts at the set jump (no shovel pop).
 - **Preview v4 started 22:37 UTC** (changed ranges only; 207 unchanged frames kept). ETA ≈ 02:40 UTC.
+
+## 23:00 UTC (T+2:55)
+- Director message: new SEATING and NATURAL POSTURE rules (verified in CAST_AND_BRIEF.md @2369d772). ESC-004 has no seated
+  or kneeling poses (MAIN and the diggers stand, bend at the hips and crouch on their feet), so both are met.
+  Deadline about 3 h: the preview now renders every 4th frame first (15 fps coverage, 4 workers, ~5 s/frame → ≈01:10 UTC),
+  then the odd frames in between if time allows.
+- Fixed since 22:40: fleet ships ×3 with the "1,700 t" stencil and the DA KRAS FILMS logo on the camera side (readable
+  ~2 s), new B09 camera, Moon crater relief.
