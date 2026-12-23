@@ -32,7 +32,7 @@ def yawd(a): return Matrix.Rotation(math.radians(a), 3, 'Z')
 def mk_plate(name, r=0.14, mat=None):
     return lathe(name, [(0.0, 0.0), (r * 0.62, 0.0), (r * 0.7, 0.006), (r * 0.72, 0.012), (r * 0.95, 0.02), (r, 0.024), (r * 0.97, 0.026),
                         (r * 0.9, 0.022), (r * 0.7, 0.016), (0.0, 0.016)], mat or M['white'], C_P)
-def mk_cloche(name, r=0.155, h=0.16):
+def mk_cloche(name, r=0.155, h=0.205):
     prof = [(r * math.cos(t * math.pi / 2) * (1.0 if t > 0 else 1.0), h * math.sin(t * math.pi / 2)) for t in [i / 16 for i in range(17)]]
     prof = [(r + 0.01, 0.0), (r, 0.004)] + prof[1:]
     o = lathe(name, prof, M['silver'], C_P)
@@ -90,20 +90,20 @@ MENU_Y0, MENU_Y1 = 0.36, 0.66
 SPX = -0.12        # spine line x (his left of centre); the cover opens from +X over to -X
 def cover_theta(f):
     if f <= 1: return 15.0
-    if f <= 72: return 15 + (85 - 15) * ((f - 1) / 71.0) ** 1.1
-    if f <= 104: t = (f - 72) / 32.0; return 85 + 93 * (t * t * (3 - 2 * t))
+    if f <= 62: return 15 + (62 - 15) * ((f - 1) / 61.0) ** 1.1
+    if f <= 100: t = (f - 62) / 38.0; return 62 + 116 * (t * t * (3 - 2 * t))
     return 178.0
 body_keys = [(1, 18, 26, 4, 0), (40, 20, 30, -3, 2), (70, 18, 22, 6, -3), (110, 14, 18, -6, 0), (157, 8, 10, 0, 0)]
 for f, le, pi, ya, ti in body_keys: m.body(f, le, pi, ya, ti)
-for f in list(range(1, 73, 2)) + [72]:
+for f in list(range(1, 63, 2)) + [62]:
     th = math.radians(cover_theta(f)); ez = TZ + 0.012
     edge = V((SPX + 0.24 * math.cos(th), 0.51, ez + 0.24 * math.sin(th)))
     n = V((math.sin(th), 0, -math.cos(th)))                 # outward normal of the cover's inner face
     to_sp = V((-math.cos(th), 0, -math.sin(th)))
     pc = edge - to_sp * 0.035 + n * 0.028
     m.hand('R', f, pc, V((0.15, 1.0, 0.0)), -n, 1.0, 'low')
-m.grip(1, 'R', 'cup'); m.grip(72, 'R', 'cup')
-rest_table(m, 'R', 96, 0.34, 0.20)
+m.grip(1, 'R', 'cup'); m.grip(62, 'R', 'cup')
+rest_table(m, 'R', 90, 0.34, 0.20)
 for f in (1, 60, 120): m.hand('L', f, V((-0.25, 0.47 + (f - 60) * 0.0002, TZ + 0.026)), V((0.2, 1.0, -0.1)), V((0, 0, -1)), 1.0, 'low')
 m.grip(1, 'L', 'flat')
 m.fb(1, 'curious', 4); m.fb(40, 'puzzled', 8); m.fb(70, 'frown_s', 6); m.fb(95, 'confused', 8); m.fb(115, 'puzzled', 6); m.fb(140, 'curious', 8)
@@ -290,7 +290,7 @@ for side, key in (('L', 'W'), ('R', 'M')):
 # carrying hands must sit at the rim positions too: re-key the carry frames so the rim->plate offset is constant
 CARRY_REL = {}
 # lift the WOMAN's cloche with the left hand (pinch on the knob) 750-830, set it down on the counter behind (0.95,0.86)
-KNOB = lambda c: c + V((0, 0, 0.16 + 0.03))
+KNOB = lambda c: c + V((0, 0, 0.205 + 0.03))
 CLO_W_DOWN = V((1.30, 0.80, TOPZ)); CLO_M_DOWN = V((-0.50, 0.80, TOPZ))
 def knob_hand(side, f, kpos):
     o.hand(side, f, kpos + V((0, 0, 0.045)), V((0.0, -0.4, -1)), V((0, 0, -1)), 1.0, 'low')
@@ -402,7 +402,7 @@ for k in range(7):
 for k in (0, 1):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.014, location=(0.022 * (1 if k else -0.6), 0.012 * (1 - 2 * k), 0.002), segments=10, ring_count=6)
     lf = bpy.context.object; lf.scale = (1.0, 0.4, 0.12); lf.rotation_euler = (0, 0.2, 0.6 + k * 2.3); lf.data.materials.append(lmat); link_to(lf, C_P); lf.parent = rose
-rose.location = (-0.058, -0.035, 0.158); rose.rotation_euler = (0.35, -0.25, 0.4)
+rose.location = (-0.040, -0.024, 0.152); rose.rotation_euler = (0.35, -0.25, 0.4)
 STK = plane('PriceSticker', (0, 0, 0), (0.05, 0.0275), img_mat('StickerM', os.path.join(TEX, 'sticker.png'), 0.35), C_P, rot=(0, 0, 0))
 STK.parent = PLATE_M; STK.location = (0.075, -0.088, 0.0255); STK.rotation_euler = (math.radians(-6), 0, math.radians(-8))
 # the receipt (face-down) on a small silver dish beside his plate
