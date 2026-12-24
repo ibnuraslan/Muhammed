@@ -392,7 +392,7 @@ MOTH, MOTH_ARM, MOTH_M = bear('Mother', 0.95, LOGP + V((1.9, 0.8, 0.0)) + DM, 10
 nla_hold(MOTH_ARM, ACT['Lying_Idle_01'], 1, 420, 1)
 show_tree([MOTH] + MOTH_M, [(1, 414)])
 # cub in the forest: hidden behind the mother, pops up on "cub" (f185-191), looks around
-CUBF, CUBF_ARM, CUBF_M = bear('CubF', 0.32, LOGP + V((1.7, 1.55, -0.45)), 250)
+CUBF, CUBF_ARM, CUBF_M = bear('CubF', 0.32, LOGP + V((1.7, 1.55, -0.45)) + DM, 250)   # stays hidden behind the mother until it pops up
 nla(CUBF_ARM, [(ACT['Sitting_Idle_01'], 1, 340), (strip_root(ACT['Walk']), 340, 420)])
 for f, z, rz in ((1, -0.45, 250), (180, -0.45, 250), (186, 0.05, 255), (191, 0.0, 255), (205, 0.0, 230), (222, 0.0, 280), (240, 0.0, 262), (330, 0.0, 262)):
     CUBF.location.z = z; CUBF.rotation_euler = (0, 0, r(rz)); CUBF.keyframe_insert('location', frame=f); CUBF.keyframe_insert('rotation_euler', frame=f)
@@ -401,7 +401,8 @@ _cw = 0.0
 # cub follows the hunter (f340-414)
 _c0 = CUBF.location.copy()
 CUBF.keyframe_insert('location', frame=338)
-CUBF.location = V((LOGP.x + 1.85, LOGP.y - 0.5, 0.0)); CUBF.keyframe_insert('location', frame=354)   # through the gap between the log's end and the mother (no clip)
+CUBF.location = V((LOGP.x + 1.8, LOGP.y + 1.3, 0.0)); CUBF.keyframe_insert('location', frame=344)   # round the mother's end
+CUBF.location = V((LOGP.x + 1.8, LOGP.y - 0.5, 0.0)); CUBF.keyframe_insert('location', frame=356)   # through the gap between the log's end and the mother (no clip)
 CUBF.location = V((HK.x + 0.9, HK.y - 0.45, 0.0)); CUBF.rotation_euler = (0, 0, r(185)); CUBF.keyframe_insert('location', frame=372); CUBF.keyframe_insert('rotation_euler', frame=345)
 CUBF.location = V((HK.x - 0.1, HK.y - 0.5, 0.0)); CUBF.keyframe_insert('location', frame=414)
 # cub in the coat: dropped (re-staged)

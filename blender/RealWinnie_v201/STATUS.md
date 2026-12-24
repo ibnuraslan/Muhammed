@@ -131,3 +131,7 @@ Faults and fixes (build v10, md5 1132d438…):
   through the end of the log (f356). Build v19: the mother lies just past the END of the log (0.9 m sideways; clear line from the
   hunter, measured ray hits her unoccluded), the cub walks through the 0.45 m gap between the log end and her: overlap check 0 on every
   frame; camera ≥0.62 m from her in B2. f13–240 and f337–414 re-rendering from v19.
+- 01:15: watched the v19 hook f1–189: hunter + rifle + bear read; the move ends on the mother large in frame. Fault: with her moved,
+  the cub (f177–183) visibly rose out of the flat snow (her body had hidden that before). Build v20: the cub moved with her (hidden
+  behind her until it pops up), its walk goes round her end and through the log/mother gap; overlap check 0 on every checked frame
+  (f176–414 step 6 + every frame f341–359), camera ≥0.49 m from her. f175–240 and f337–414 re-rendering from v20.
