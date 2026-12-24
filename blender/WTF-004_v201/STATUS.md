@@ -1,0 +1,23 @@
+# WTF-004_v201 "A Seed Actually Sprouted Inside His Eye": build status log
+
+## 22:55 UTC Dec 23 (T+0): start
+- Read CLAUDE.md, LESSONS_LEARNED, PRODUCTION_RULES, sheet_dec23/BRIEF.md, batch3_nl/CAST_AND_BRIEF.md (incl. SPLIT RENDERING).
+- VO `blender/director/vo/WTF-004_VO.mp3` (32.68 s) transcribed with faster-whisper (`WTF-004_v201_VO.words.json`):
+  it matches the WTF-004 script word for word ("...a 3 millimeter root into the tissue covering his eyeball", last word ends 32.46 s).
+- Director plan run first: `blender/director/plans/WTF-004_PLAN.md` (pass 1 failed, pass 2 PASS on all tests).
+
+## 00:00 UTC Dec 24 (T+1:05): preview build final, RENDER READY
+- Base: the packed C25 CantBlink v201 file (MAIN + WOMAN rigs, exam room, bedroom, eye macro); C25 story stripped
+  (`scripts/base.py`), new CC0 Poly Haven riverbank (shrubs, ferns, grass, mossy rocks, riverbank HDRI, water, far bank).
+- Performance + macro + devices (`scripts/anim.py`), camera + compositor + grade (`scripts/camera_grade.py`). Built to the VO from frame 1.
+- Cast: MAIN = the fisherman/patient (lead, on screen in 10 of 15 shots; his eye carries the macro shots), WOMAN = the doctor
+  (the VO says "she"), white top.
+- Deviations from the plan (simplified for the 4 h deadline, VO still shown literally):
+  jetty -> grassy riverbank; slit lamp -> penlight exam; swab eversion -> the lid opens wide; anaesthetic drop dropped;
+  MAIN stays lying in bed (hand to his forehead) instead of sitting up; ending = pull back to the healed eye blinking.
+- 4 test sheets watched and fixed (rod/branch bound before the root was keyed, boulders blocking the lens, calendar behind the wall,
+  MAIN out of frame in the clinic, blank eye chart, root across the cornea, cluttered ruler, pressed hand on the face).
+- Packed file 89 MB (tree swapped for scaled CC0 shrubs to fit < 95 MB). 4 spp checked equal to 6 spp at preview size.
+- Measured from the packed file, 4 threads: 8–10 s/frame river, 14–16 s clinic, 13 s eye macro. 1005 preview frames.
+- Split render: see RENDER_READY.md. This session renders range 1–503 now (ETA ~00:40 UTC).
+- Captions (34 chunks, fixed style), SFX mix (29 cues on visible actions + river / room beds) and the CC-BY credit line are ready.

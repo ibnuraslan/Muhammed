@@ -1,4 +1,4 @@
-"""(from C27, chunks re-phrased for C25) Captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
+"""(from C27 via C25, chunks re-phrased for WTF-004) Captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
 Montserrat ExtraBold, all lowercase as spoken, 2-4 words, ONE line, font px = H*0.034, white fill, 1 px dark stroke,
 soft drop shadow (+1,+3 px, blur 3, black 80%), centred, text top at y = H*0.765. 2K: all values x2.667.
 Each chunk is drawn once as a transparent overlay PNG per size; assemble_preview.sh composites them with ffmpeg.
@@ -16,7 +16,7 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """she was born|missing the muscle|above her eye|that normally helps|control the eyelid|that meant she couldn't|blink properly|so doctors created|a new way|for her eyelid|to move|they placed|a tiny sling|underneath the skin|and connected it|to the muscle|in her eyebrow|now when she raises|her eyebrow|the sling pulls|the eyelid open|and when|she relaxes|the muscle|the eyelid|closes again|it gave her|a way to blink|using a completely|different part|of her face|but growing up|her eyes still|look different|and other children|bullied her|because of it|years later|she shared|her story online|and finally found|people who supported|her instead"""
+CHUNKS = """a tree branch|struck his eye|while he was fishing|so he rinsed it|with water|removed a small|piece of bark|and thought nothing|more of it|but over the|next four months|he started waking up|with severe headaches|and his vision|eventually deteriorated|to the point|where he was|seeing everything twice|when a doctor|finally examined his eye|she discovered|a tiny seed|lodged beneath his eyelid|the moisture|inside his eye|had allowed the seed|to germinate|and when the doctor|removed it|with a needle|it had already grown|a 3 millimeter root|into the tissue|covering his eyeball"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
