@@ -67,14 +67,16 @@ def lean_var(back=0.0, look_left=0.0, brow_head=0.0):
     return [('Hips', Y, 32 - back), ('LeftUpLeg', Y, -(32 - back)), ('RightUpLeg', Y, -(32 - back)), ('Spine', Y, 7), ('Spine1', Y, 5),
             ('Spine2', Y, 4 - back * 0.3), ('Neck', Y, 6), ('Head', Y, 10 - brow_head), ('Neck', Z, look_left * 0.4), ('Head', Z, look_left * 0.6)]
 STAND = lambda look=0.0, tilt=0.0: [('Spine1', Y, 3), ('Spine2', Z, look * 0.25), ('Neck', Z, look * 0.35), ('Head', Z, look * 0.4), ('Head', Y, tilt)]
-MONLEAN = [('Hips', Y, 18), ('LeftUpLeg', Y, -18), ('RightUpLeg', Y, -18), ('Spine', Z, 12), ('Spine1', Z, 8), ('Spine1', Y, 6),
-           ('Spine2', Z, 6), ('Neck', Z, 8), ('Head', Z, 6), ('Head', Y, 4)]
+MONLEAN = [('Hips', Y, 18), ('LeftUpLeg', Y, -18), ('RightUpLeg', Y, -18), ('Spine', Z, 7), ('Spine1', Z, 5), ('Spine1', Y, 6),
+           ('Spine2', Z, 3), ('Neck', Z, 4), ('Head', Z, 3), ('Head', Y, 0)]
 def body(f, rots, off=(-0.06, 0, -0.02)): mperf.key_body(MRIG, f, rots, off)
 # --- body timeline (lab shots on camera: S1 1-84, S4 647-791, S6 1024-1146, S10 1557-1740)
 body(1, lean_var()); body(26, lean_var()); body(40, lean_var(back=6, look_left=10, brow_head=4)); body(58, lean_var(back=8, look_left=26, brow_head=6))
 body(76, lean_var(back=3, look_left=8)); body(96, lean_var())
 body(650, lean_var()); body(700, STAND(10, 0), (0.05, 0, 0)); body(735, STAND(30, -4), (0.05, 0, 0)); body(770, STAND(34, -2), (0.05, 0, 0)); body(800, STAND(32, 0), (0.05, 0, 0))
-body(990, STAND(30), (0.05, 0, 0)); body(1035, MONLEAN, (-0.05, 0.02, -0.03)); body(1100, MONLEAN, (-0.06, 0.03, -0.035)); body(1146, MONLEAN, (-0.06, 0.03, -0.035))
+body(990, STAND(30), (0.05, 0, 0)); MONLEAN2 = [('Hips', Y, 21), ('LeftUpLeg', Y, -21), ('RightUpLeg', Y, -21), ('Spine', Z, 8), ('Spine1', Z, 5), ('Spine1', Y, 8),
+            ('Spine2', Z, 3), ('Neck', Z, 4), ('Head', Z, 3), ('Head', Y, -12), ('Head', X, -4)]
+body(1035, MONLEAN, (-0.05, 0.02, -0.03)); body(1090, MONLEAN2, (-0.07, 0.04, -0.045)); body(1146, MONLEAN2, (-0.075, 0.05, -0.05))
 body(1480, STAND(20), (0.05, 0, 0))
 LAUGH_BACK = lambda s: [('Spine', Y, 2), ('Spine1', Y, 1), ('Spine2', Z, -2), ('Neck', Z, -4 + s * 0.6), ('Head', Z, -6 + s * 0.6), ('Head', Y, -8)]
 body(1557, STAND(6), (0.05, 0, 0)); body(1575, LAUGH_BACK(0), (0.04, 0, 0)); body(1600, LAUGH_BACK(-14), (0.04, 0, 0))
