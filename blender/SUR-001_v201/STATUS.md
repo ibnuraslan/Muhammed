@@ -149,3 +149,9 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   flap lifting); the gap under the lifting flap shows as a dark shadow for ~0.5 s (f1745–1761: the shadowed space between bone and brain).
 - Range 3: 62/468 (newest package) — watched f1875–1995: window close-up with the green access ring,
   portal back to the OR (f1941/1943 match), the prepped OR with OLDER's gloved grip on the knife. No persistent-data glitch.
+
+## 05:52 UTC (T+9:47)
+- **Range 2 complete** (both fix passes spliced, segment re-encoded) and watched f939–1873.
+- Range 1 clean re-render 105/394; range 3 123/468; range 4 queued. Watched range-1 f240–357
+  (S2 corner panel, the pull back as the table back reclines, the gantry comes in) and range-3 f1997–2117 (S11: OLDER's gloved grip
+  drawing the knife back, yellow rim, MAIN draped and asleep): clean. No helper segments.
