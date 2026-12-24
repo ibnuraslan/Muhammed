@@ -23,5 +23,5 @@
   frame on this CPU; a GPU farm node is typically 10–30× faster.
 
 ## Logo
-- DA KRAS FILMS sticker on the back of the laptop lid: readable 16.6 – 19.6 s (f997–f1177, 3.0 s) and in the background of the end card.
-- DA KRAS FILMS label on the front of the array box (seen from MAIN's side, ≈11.3–11.9 s).
+- DA KRAS FILMS sticker on the back of the laptop lid: readable 16.6 – 19.3 s (f997–f1159, ≈2.7 s), again at 3.3–4.3 s while he types, and in the background of the end card (32.8 s →).
+- DA KRAS FILMS label on the front of the array box (faces MAIN; small in the background shots).

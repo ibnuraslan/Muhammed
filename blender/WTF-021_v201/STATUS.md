@@ -15,3 +15,26 @@
   sign, cropped heads, a ruler floating 27 cm high, the parked block in front of the lens, ball crossing his mouth in the hook,
   hands reading as touching the ball). Packed file verified with factory startup.
 - Split render started (RENDER_READY.md). Measured 16.9 s/preview frame (4 threads). ETA preview ≈ 10:45–11:00 UTC if 3 helpers run.
+
+## 11:45 UTC (T+2:53)
+- Split render: this session + 3 helper sessions I started (the director session could not be messaged from here: device-trust
+  rule). A 4th helper was refused by a session limit and archived. Segments: seg_1_259 + seg_261_518 (here), seg_519_1036,
+  seg_1037_1554, seg_1555_2070 (helpers), plus replacement segments for re-framed spans (seg_519_781, seg_1297_1419, seg_447_553,
+  seg_555_661). `scripts/splice.py` applies the base segments first and the smaller replacements over them, keyed by film frame,
+  and checks all 1035 odd frames are present.
+- Watched every frame of every range (contact pages at full preview cadence) and fixed, each with a targeted re-render of only the
+  changed span (the rebuild is deterministic; untouched frames were verified bone-for-bone and camera-for-camera identical):
+  1. hook (0.9–2.1 s): the bead lined up with his hanging right hand / forearm → both palms on the bench, bead kept centred;
+  2. 3.6–4.3 s: MAIN cut at the right edge in the typing side view → re-framed;
+  3. 8.6–9.6 s: torso with the head out of frame → steeper top-down over the array;
+  4. 11.2–11.9 s: the ruler right in front of the lens → camera moved to the front-right;
+  5. 22.9–23.3 s: the open-hand sweep put his palm beside the bead (read as touching) → gesture removed.
+- Rig limb check (arm/hand vs torso/head/legs, left vs right arm, hands vs worktop/laptop/array/block, every 6th frame): 0 hits.
+- style_check on the preview: PASS 5/5. Audio peak after AAC: −7.0 dBFS.
+- Measured: 15 s per preview frame of wall time with two 2-thread workers on the 4-core box (≈4 frames/min).
+
+## 12:05 UTC (T+3:13) — final
+- All segments spliced (1035/1035 frames), preview + 2K assembled with the VO, SFX and captions; every frame of the final cut
+  watched on caption pages; both joins of the last fix are seamless. Packed .blend carries the VO and the SFX stem strips.
+- Full-res test frames f1, f1001, f2061 from the packed file: clean (≈105 s each at 16 spp, 4 threads).
+- Known limits are listed in README.md. Not client-approved; nothing sent to the client.
