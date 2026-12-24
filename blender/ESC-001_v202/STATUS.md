@@ -10,3 +10,7 @@ timestamps were mapped to the v201 cut (only the ending matched directly). Fixes
 - Blur: shot-join whips cut from 8 to 2 frames; motion-blur shutter 0.5 → 0.18 over the fast desk/tower/pallet-bay moves.
 - The breathing drift was made independent of the new keys, so every other frame matches v201 exactly. A per-frame state diff
   (camera, root, 10 bones, face keys, shutter) found 505 changed preview frames; only those are re-rendered (ETA ≈ 23:10 UTC).
+
+## 22:50 UTC: v202 done (NOT sent to the client)
+- 505 frames re-rendered (21:25–22:39); segments re-encoded; preview + 2K assembled and WATCHED start to finish (699 contact
+  frames at 12 fps). Every director note is visibly fixed (see README). style_check PASS 5/5; rig limb check = intended contacts only.
