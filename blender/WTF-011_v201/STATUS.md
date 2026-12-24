@@ -38,3 +38,11 @@
   would pass through the wall above it). Fix: he stays bent at the hatch until the camera has craned away (walk 146-170, den from 172).
   Re-packaged (sha256 2d50fb6c...); only film frames 121-179 change, re-rendered and spliced into range 1. No helper segments yet:
   this session renders ranges 2-4 itself after range 1 (ETA ~02:35 UTC) unless helper segments land first.
+
+## 01:30 UTC
+- Range 1 done, watched, segment pushed (frames 121-199 re-rendered after a second entry fix: MAIN's legs were still in the hatch
+  when the camera came back to it at f165-171; he now goes in at f136-158 while the hatch is off camera).
+- Watching range 2: MAIN stood frozen mid-stride from ~f600 (legs keys interpolated slowly from 'stand' toward the next walk-cycle
+  key hundreds of frames later; same pattern before WOMAN's walk and MAIN's B16 turn). Fixed with 'stand' holds before every walk
+  cycle; re-packaged (pushed before ranges 3-4 start, so they render clean). Frames 545-699 re-rendered from it and spliced into
+  range 2; the rest of range 2 has at most a slight knee bend (accepted). No helper segments have arrived; this session renders all.
