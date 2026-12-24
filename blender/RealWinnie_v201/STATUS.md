@@ -168,3 +168,11 @@ Faults and fixes (build v10, md5 1132d438…):
 - 03:35: CLIENT HOOK RULE checked: f1–120 (first 2 s) = 3D shot, camera always moving: push-in on the hunter's face at the rifle
   shot (f1–12), swing over his shoulder (f13–21), push toward the bear and her cub with him in frame (f21–47), move on to the mother
   (f47–120). Characters on screen throughout, no flat screen/graphic/static object. Complies; no change needed.
+
+## 04:05 UTC: director review of the 02:43 preview (FAIL) → build v24
+- Cyan ghost over the drawing removed (straight to the drawing). Outlines: already gone in v23 (rings only).
+- Near-empty frames: both fog veils removed (straight cuts at f415/f1150); dock B7 reframed (logo crate in the foreground, MAIN +
+  Winnie + the boarding soldiers beyond it); the crane ends on the soldiers on the gangway instead of sky/rail.
+- Ending: f2500–2649 is now Christopher (from behind, soft) hugging his teddy in the bedroom with a slow push onto the teddy, then
+  the 1.8 s end card (credit line on it only). Pen-tap SFX cue dropped (no visible source any more).
+- Re-rendering the changed ranges from v24 (v23 = v24 elsewhere). Result will be pushed as _v2 files.

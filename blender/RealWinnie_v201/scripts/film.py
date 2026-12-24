@@ -28,8 +28,8 @@ def setf(f): sc.frame_set(int(f)); vl.update()
 B = {1: (1, 94), 2: (95, 240), 3: (241, 525), 4: (526, 641), 5: (642, 743), 6: (744, 894), 7: (895, 1047), 8: (1048, 1149),
      9: (1150, 1242), 10: (1243, 1482), 11: (1483, 1845), 12: (1846, 2157), 13: (2158, 2391), 14: (2392, FEND)}
 SH = {1: (1, 94), 2: (95, 240), 3: (241, 414), 31: (415, 525), 4: (526, 641), 5: (642, 743), 6: (744, 894), 7: (895, 1047),
-      8: (1048, 1149), 9: (1150, 1242), 10: (1243, 1482), 11: (1483, 1845), 12: (1846, 2157), 13: (2158, 2391), 14: (2392, FEND)}
-SET_KEYS = [(1, 1), (415, 2), (744, 3), (895, 4), (1150, 5), (1846, 6), (2158, 7)]
+      8: (1048, 1149), 9: (1150, 1242), 10: (1243, 1482), 11: (1483, 1845), 12: (1846, 2157), 13: (2158, 2391), 14: (2392, 2499), 141: (2500, 2649), 142: (2650, FEND)}
+SET_KEYS = [(1, 1), (415, 2), (744, 3), (895, 4), (1150, 5), (1846, 6), (2158, 7), (2500, 6), (2650, 7)]   # director review: end on Christopher hugging his bear, then the end card
 for f, s in SET_KEYS:
     sc['setid'] = s; sc.keyframe_insert('["setid"]', frame=f)
 for fc in iter_fcurves(sc.animation_data.action):
@@ -809,7 +809,7 @@ HUGT = {'c_spine_01.x': (-0.06, 0.0, 1), **mirror({'arm_stretch.l': (0.35, -0.6,
 HUGT2 = dict(HUGT); HUGT2['c_spine_01.x'] = (0.08, 0.05, 1)
 LEAN = dict(HUGT); LEAN['c_spine_01.x'] = (0.0, 0.25, 1)
 for f, pz in ((1846, HUGT), (1897, LEAN), (1960, HUGT2), (2010, HUGT), (2080, HUGT2), (2157, HUGT)): baim(KIDB, KIDB_ARM, f, pz)
-show_tree(KIDB_OBJS, [(1846, 2157)])
+show_tree(KIDB_OBJS, [(1846, 2157), (2500, 2649)])
 TEDDY = OB['teddy'] if 'teddy' in OB else None
 TED = OB['Teddy_bears'] if 'Teddy_bears' in OB else None
 TEDSRC = OB.get('teddy')
@@ -822,7 +822,7 @@ for i, sl in enumerate(TB6.material_slots):
 d = TB.dimensions; TS = 0.36 / max(d)
 TB6.scale = (TS, TS, TS)
 TB6.parent = KIDB; TB6.matrix_parent_inverse = Matrix.Identity(4); TB6.location = (0.13, -0.14, 0.74); TB6.rotation_euler = (0, r(-10), r(75))
-show_ranges(TB6, [(1846, 2157)])
+show_ranges(TB6, [(1846, 2157), (2500, 2649)])
 # paper tag on a ribbon: "Edward" struck through, "Winnie" written on (stroke reveal by a moving mask)
 FONT_H = os.path.join(AS, 'Caveat.ttf')
 def ink_text(name, body, size, loc, rot, parent=None, reveal=None, col='#14234A'):
@@ -846,7 +846,7 @@ TAG6.parent = TB6; TAG6.location = (0.0, -0.12 / TS, 0.05 / TS); TAG6.rotation_e
 T_ED = ink_text('TagEdward', 'Edward', 0.02, (0, 0.006, 0.0005), (0, 0, 0), TAG6, col='#3A3A44')
 T_STRIKE = ink_text('TagStrike', '~~~~~~~~', 0.02, (0, 0.006, 0.001), (0, 0, 0), TAG6, reveal=[(1, 0), (2000, 0), (2012, 1.05)], col='#14234A')
 T_WIN = ink_text('TagWinnie', 'Winnie', 0.022, (0, -0.012, 0.001), (0, 0, 0), TAG6, reveal=[(1, 0), (2008, 0), (2030, 1.05)], col='#14234A')
-for o in (TAG6, T_ED, T_STRIKE, T_WIN): show_ranges(o, [(1846, 2157)])
+for o in (TAG6, T_ED, T_STRIKE, T_WIN): show_ranges(o, [(1846, 2157), (2500, 2649)])
 # crayon drawing of the black bear on the wall: our own image (made from the v101 ink sketch, tinted crayon)
 DRAW = OB['BearDrawing']
 M_DRAW = bpy.data.materials.new('Drawing'); M_DRAW.use_nodes = True
@@ -965,7 +965,7 @@ for o in GWIN_M:
     o.visible_shadow = False
 for f, z in ((2412, 0.004), (2550, 0.094)):
     GWIN.location.z = PAGE_C.z + z; GWIN.keyframe_insert('location', frame=f)
-show_tree([GH] + GH_M + [GWIN] + GWIN_M, [(2412, 2550)])
+show_tree([GH] + GH_M + [GWIN] + GWIN_M, [(FEND + 5, FEND + 6)])   # director review: no translucent ghost
 
 # ================================================================== cap + collars (after all copies exist)
 CAPM = None   # director review: the cap read as a clay blob -> no cap
@@ -1109,7 +1109,7 @@ DEV = []   # director rule (Dec 24): no coloured/glowing outlines on people or o
 for d_ in DEV: comp_dev(*d_)
 # steam wipes at the two set changes (forest -> platform, dock -> zoo): a soft white-out in the compositor
 wv_ = Nc.new('ShaderNodeValue'); wv_.name = 'SteamWipe'
-for f, v in ((1, 0.0), (400, 0.0), (410, 0.38), (416, 0.38), (426, 0.0), (1136, 0.0), (1145, 0.38), (1150, 0.38), (1160, 0.0)):
+for f, v in ((1, 0.0), (400, 0.0), (426, 0.0), (1136, 0.0), (1160, 0.0)):   # director review: no fog frames (straight cuts)
     wv_.outputs[0].default_value = v; wv_.outputs[0].keyframe_insert('default_value', frame=f)
 wmx = Nc.new('ShaderNodeMix'); wmx.data_type = 'RGBA'; wmx.name = 'SteamMix'
 Lk.new(wv_.outputs[0], wmx.inputs['Factor']); Lk.new(cur, wmx.inputs[6]); wmx.inputs[7].default_value = (0.93, 0.95, 0.97, 1)
@@ -1221,10 +1221,12 @@ for f in range(850, 895, 11):
     ck(6, f, w_ + V((-2.0, 0.8, 0.5)), w_ + V((0.2, 0.3, 0.35)), 24, 8)
 # --- B7 slide past the logo crate (readable), rack to him, crane up the hull
 lcp = OB['LogoCrate'].matrix_world.translation
-for f, dx in ((895, 0.0), (940, -0.6), (985, -1.2)):
-    ck(7, f, lcp + V((2.1 + dx, 3.4, 0.9)), lcp + V((-2.0 + dx * 0.5, -2.5, 0.7)), 30, 8)
+# director review: never the crate alone; the logo crate in the foreground, MAIN + Winnie + the boarding soldiers beyond it
+ck(7, 895, lcp + V((1.8, 3.6, 0.95)), lcp + V((-3.2, -0.3, 0.75)), 24, 8)
+ck(7, 940, lcp + V((0.3, 3.3, 1.05)), lcp + V((-4.6, -0.3, 0.85)), 26, 8)
+ck(7, 985, lcp + V((-0.7, 3.2, 1.15)), lcp + V((-5.9, -0.3, 0.95)), 28, 8)
 ck(7, 1000, MF(1000) + V((0.9, 1.0, -0.1)), MF(1000), 40, 4)
-ck(7, 1047, MF(1000) + V((1.5, 2.2, 0.8)), V((GANG.x, -14, sc['SHIP_TOP'] - 6)), 26, 8)
+ck(7, 1047, MF(1000) + V((1.5, 2.2, 0.8)), V((GANG.x + 0.1, -8.0, 3.0)), 26, 8)   # tilt to the soldiers on the gangway (no sky-only frame)
 # --- B8 orbit his face to Winnie's face; rise and pull back as he stands
 ck(8, 1048, MF(1055) + V((0.75, -0.6, 0.0)), MF(1055), 45, 4)
 ck(8, 1075, MF(1070) + V((0.35, -0.8, -0.02)), MF(1070), 48, 4)
@@ -1280,11 +1282,13 @@ WN = PAGE_C + V((0.05, 0.20, 0.0))
 PCN = PAGE_C + V((0.05, 0.12, 0.0))
 ck(14, 2392, PCN + V((0.55, -0.3, 0.45)), PCN + V((0.1, -0.02, 0.1)), 32, 8)
 ck(14, 2440, PCN + V((-0.38, -0.36, 0.42)), PCN + V((0, 0, 0.06)), 36, 8)
-ck(14, 2500, PCN + V((-0.42, 0.08, 0.36)), PCN + V((0, 0, 0.04)), 38, 8)
-ck(14, 2560, PCN + V((0.12, -0.34, 0.5)), PCN + V((0, 0.02, 0)), 38, 8)
-ck(14, 2610, PCN + V((0.3, -0.15, 0.4)), WN + V((0, -0.02, 0)), 40, 8)
-ck(14, 2650, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
-ck(14, FEND, WN + V((0.027, -0.18, 0.378)), WN + V((0.005, 0, 0)), 43, 8)   # gentle push only: 'Winnie' + the stamp stay whole in frame
+ck(14, 2499, PCN + V((-0.42, 0.08, 0.36)), PCN + V((0, 0, 0.04)), 38, 8)
+# ending: Christopher (from behind, soft) hugging his teddy, slow push onto the teddy's face over his shoulder
+ck(141, 2500, KB + V((-1.4, -0.4, 1.35)), tedw, 32, 2.6)
+ck(141, 2575, KB + V((-1.2, -0.28, 1.28)), tedw, 36, 2.4)
+ck(141, 2649, KB + V((-1.0, -0.15, 1.22)), tedw, 40, 2.4)
+ck(142, 2650, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
+ck(142, FEND, WN + V((0.027, -0.18, 0.378)), WN + V((0.005, 0, 0)), 43, 8)   # gentle push only: 'Winnie' + the stamp stay whole in frame
 
 def key_camera():
     prev = None; cuts = set()

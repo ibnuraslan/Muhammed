@@ -45,7 +45,7 @@ C += [(1150, 'paws', -22), (1170, 'paws', -24), (1178, 'hinge', -18, 0.0, 1.6), 
       (1374, 'sniff2', -18), (1395, 'cloth', -24), (1620, 'footfall', -22), (1660, 'footfall', -23), (1700, 'footfall', -23), (1790, 'huff', -22)] + W(1302)
 # B12 bedroom: bed creak, hug squeeze; B13-B14 desk: chair, nib scratch, page flutter, pen tap
 C += [(1900, 'bedcreak', -24, 0.0, 1.2), (2080, 'cloth', -22), (2165, 'chair', -24, 0.0, 1.0), (2216, 'scratch', -20), (2290, 'scratch', -21), (2340, 'scratch', -22),
-      (2280, 'pages', -24), (2395, 'flutter', -17, 0.0, 1.0), (2425, 'pages', -22), (2615, 'tap', -20, 0.0, 0.5)]
+      (2280, 'pages', -24), (2395, 'flutter', -17, 0.0, 1.0), (2425, 'pages', -22)]   # the pen tap cue dropped: the ending is now the bedroom hug
 for c in C: cue(*c)
 # beds: winter forest birds (S1), dock water (S4), light park birds (S5)
 def bedseg(name, fa, fb, db):
