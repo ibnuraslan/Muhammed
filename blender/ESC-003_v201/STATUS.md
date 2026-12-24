@@ -51,3 +51,11 @@ helper R4 done (frames 3637-4843 -> segments/seg_3637_4843.mkv, 604 frames, 540x
   Splice points checked for continuity (frame-to-frame RMSE has no spikes).
 - Not changed (judged acceptable): brief whip frames (horizon at the roof transfer ~0.4 s, wall face ~0.25 s), the long rise holds
   (the facades scroll, so the frame is never static).
+
+## 01:55 UTC: final fixes in progress (DO NOT USE the preview/2K pushed in commit 769ebbe; they are interim)
+- Assembled preview watched end to end (every 6th frame from the MP4 + all frames earlier as contact pages): captions in sync,
+  CC-BY credit line only 70.7-75.7 s. style_check PASS (4/5; contrast 0.161 low).
+- Fixed after watching: the counter pill read "YEAR 0" for days 365-729 -> whole years from day 365 ("YEAR 1"); the pill layer was
+  re-rendered alone (camera-locked, emission) and composited on every frame so it is identical everywhere.
+- The full-res render check (f2422) caught a MIRRORED boat-logo decal (back face seen across the boat) -> one-sided decal; the 487
+  affected preview frames (S8, S12-S13, ending) are being re-rendered now (ETA ~02:35), then the final preview + 2K (<95 MB) are pushed.
