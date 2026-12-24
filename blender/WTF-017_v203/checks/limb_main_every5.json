@@ -1,0 +1,27 @@
+{
+ "step": 5,
+ "frames_checked": 428,
+ "hits": {
+  "496": {
+   "body>Jar_Back": 5
+  },
+  "501": {
+   "body>Jar_Back": 34
+  },
+  "506": {
+   "body>Jar_Back": 40
+  },
+  "511": {
+   "body>Jar_Back": 33
+  },
+  "516": {
+   "body>Jar_Back": 103
+  }
+ },
+ "ranges": [
+  [
+   496,
+   516
+  ]
+ ]
+}
