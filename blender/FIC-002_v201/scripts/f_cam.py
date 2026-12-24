@@ -20,7 +20,7 @@ def HEAD(a, f, fwd=0.06, up=0.03):
 def orbit(c, r, ang, z): return V((c.x + r * math.cos(math.radians(ang)), c.y + r * math.sin(math.radians(ang)), z))
 MENU_C = V((0.0, 0.51, TOPZ + 0.02))
 # ---- B1 (1-157): macro on his hands opening the blank menu (camera at his right shoulder, logo upright), rise + arc to his face
-ck(1, 1, (0.30, 0.02, 1.52), MENU_C + V((0.0, 0.02, 0)), 34, 9)
+ck(1, 1, (0.46, -0.16, 1.70), MENU_C + V((0.0, 0.0, 0.05)), 28, 9)      # client hook rule: push-in over his shoulder from frame 1
 ck(1, 40, (0.29, 0.05, 1.48), MENU_C + V((-0.04, 0.03, 0)), 36, 9)
 ck(1, 80, (0.36, 0.18, 1.40), MENU_C + V((-0.08, 0.02, 0.02)), 32, 8)
 ck(1, 120, (0.62, 0.78, 1.25), HEAD(mA, 120) * 0.6 + MENU_C * 0.4, 28, 6)
