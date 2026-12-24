@@ -178,7 +178,7 @@
   still lists YOUNG **NOT READY** (jacket fused to jeans, tears); only `wip/Young_rig_WIP.blend` exists. Not switching; the
   stand-in stays. A reply to the director was refused by the platform, so it is recorded here.
 
-## 00:36 UTC (T+12:11) — DELIVERED to the branch
+## 00:28 UTC (T+12:03) — DELIVERED to the branch
 - All 1350 preview frames rendered (driver frames re-rendered after the re-seat). Final full-film body_prop_cross of the
   driver vs the taxi (step 6): **0 crossing frames**. Package rebuilt from the final scene (164.3 MB, two parts + sha256,
   verified by re-joining) and two driver frames rendered from the packed file to confirm it matches.
