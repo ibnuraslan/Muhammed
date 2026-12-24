@@ -43,3 +43,5 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+
+- WTF-003 Clamp 18 Years (Dec 23 2026): no DCU appearances (client rule: narrated story only).

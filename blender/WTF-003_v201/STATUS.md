@@ -17,3 +17,22 @@ Transcribed every `blender/director/vo/WTF-0*_VO.mp3` (faster-whisper small.en).
 | WTF-011_VO.mp3 | **WTF-012** brain cells / video game |
 No recording exists for **WTF-008** (sewing needle). This film uses `WTF-008_VO.mp3` (30.67 s, matches the WTF-003 script word
 for word), copied as `WTF-003_v201_VO.mp3`; words in `timing/WTF-003_VO.words.json`.
+
+## 00:55 UTC, Dec 24 (T+1:30): plan, build, split render
+- Director plan (fast, audited pass 2 = PASS): `blender/director/plans/WTF-003_PLAN.md` (11 shots, f1–1860). MAIN = the man (lead,
+  every shot; 36 → 54 via a greying AGE value), SECOND = 1998 surgeon + 2016 assistant, OLDER = 2016 lead surgeon.
+- The director's VO correction (4edf328) was checked: the new `WTF-003_VO.mp3` is byte-identical to the recording already used here,
+  so no retime. (A reply via send_message to the director session was refused by the platform.)
+- Built from the SUR-001 v201 packed file as the set/cast library (`scripts/prep.py` strips its animation and story props), then
+  `scripts/film.py` (+ `perf.py`, `devices.py`, `camera.py`, rebuild ~30 s): 1998 OR (stitching, eye tape, empty clamp slot), the abdomen
+  cutaway on the sky-blue stage (skin/fat/muscle/peritoneum shell + CC-BY intestines + the CC-BY pean clamp: whole → crack → broken
+  in two), the ward, a new kitchen (Poly Haven CC0 props, logo mug), the 2016 OR (gantry scan, X-ray on the boom monitor, surgery,
+  racing wall clock, kidney dish), ward at 54 (dish + logo), 1998 loop ending on the frame-1 composition.
+- Plan deviations: set changes are whip-pans (no camera through the tee/drape/window: "camera inside a body" fault); the season tree
+  is dropped; OLDER's mask only in surgery (it sat below the nose); the plan's sticker card is a 3D card with the CC-BY wrecked car.
+- Test sheets (6 rounds) fixed: black frames inside the gantry ring, gantry filling the frame, clamp too big, gown colour not switching
+  (group-input keys do not evaluate → Value node), clay-white grey hair → textured salt-and-pepper, dish pieces sunk under the dish
+  walls (OR clamp rescaled to a real 15 cm), forearm pushing into the tee, sleeping eyes showing a white sliver → eye tape.
+- Packed `WTF-003_v201_60fps.blend` 94.4 MB (factory-startup OK, 0 libraries, VO packed, f1–1860, 1080×1920 60 fps).
+- Split render: `render_range.sh` + `RENDER_READY.md`. ~7.5 s/frame (4 threads, persistent data). Range 1 (f1–465) rendering here
+  since 00:55 UTC, ETA ≈ 01:25. If no helper picks up ranges 2–4, this session renders them in order (ETA ≈ 02:55 for all four).
