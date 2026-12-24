@@ -324,18 +324,20 @@ yk(YA, 380, PS.squat(h(4, 30, 0), lean=15), ST(90), AT, {'L': (AT + V((-0.5, 0.3
 yk(YA, 392, PS.squat(h(4, 20, 0), lean=15), ST(90), AT, {'L': (AT + V((-0.5, 0.3, 0.8)), AT + V((-0.6, -0.3, 0.3)), None, 0.0, 0.0)})
 YA.grounds += [(G_STAND, 1, 440, 0.0)]
 # S06 + S08: A on all fours facing -X at MAIN's head end, chalk line under the right hand (x 1.25 -> 1.75)
+def a_knee(hips, w=1.0):   # free left hand resting on his own left knee (keeps it out of MAIN's face close-ups)
+    return {'L': (hips + V((-0.30, -0.34, 0.08)), hips + V((-0.05, -0.75, 0.45)), None, w, 0.0)}
 def a_chalk(f0, k, frames):
     ly = chalk_line_y(k); hips = V((2.28 + 0.1 * k, ly - float(__import__('os').environ.get('CHOFF', '0.44')), 0.5))   # squat beside the line (NATURAL POSTURE RULE)
-    yk(YA, f0 - 30, PS.squat(h(10, 0, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((2.08, ly, 0.07), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+    yk(YA, f0 - 30, PS.squat(h(10, 0, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((2.08, ly, 0.07), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0), **a_knee(hips)})
     for j, ff in enumerate(frames):
         x = 2.04 - 0.32 * j / (len(frames) - 1)
-        yk(YA, ff, PS.squat(h(16, 0, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((x, ly, 0.004), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
-    yk(YA, frames[-1] + 10, PS.squat(h(4, -20, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((1.78, ly, 0.08), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0)})
+        yk(YA, ff, PS.squat(h(16, 0, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((x, ly, 0.004), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0), **a_knee(hips)})
+    yk(YA, frames[-1] + 10, PS.squat(h(4, -20, 0), lean=62, spread=28), ST(180), hips, {'R': (tool_wrist((1.78, ly, 0.08), TIP_CHALK), V((2.4, ly + 0.6, 0.6)), draw_rot(), 1.0, 1.0), **a_knee(hips)})
     return hips
 yk(YA, 420, PS.stand(h(0, 0, 0)), ST(90), V((2.6, 0.4, 0.95)))
 A6 = a_chalk(582, 0, (582, 592, 602, 612, 625))
-yk(YA, 690, PS.squat(h(0, -30, 0), lean=62, spread=28), ST(180), A6)
-yk(YA, 735, PS.squat(h(0, -20, 0), lean=15), ST(180), A6 + V((0.32, 0, 0.1)))
+yk(YA, 655, PS.stand(h(14, -30, 0)), ST(180), V((A6.x + 0.35, A6.y, 0.95)))   # mark done: he stands and steps back out of MAIN's face close-up
+yk(YA, 700, PS.stand(h(10, -20, 0)), ST(180), V((A6.x + 0.35, A6.y, 0.95)))
 # A rises and steps back behind the low S07 feet camera (x ~2.25), then drops beside line 1 during the whip
 yk(YA, 752, PS.stand(h(0, 10, 0)), ST(180), V((A6.x + 0.6, A6.y, 0.95)))
 yk(YA, 812, PS.stand(h(0, 0, 0)), ST(180), V((A6.x + 0.6, chalk_line_y(1) - 0.44, 0.95)))   # walks behind the camera (off frame)
