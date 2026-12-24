@@ -13,11 +13,13 @@ Nothing has been sent to the client. v201 is kept untouched (`../LoadedGloves_v2
    highlight rings (`devices.py`). The BANNED stamp (not flagged) stays.
 5. Credit line -> removed from the picture; a 2 s end card after the film (`endcard.py`, `assemble_v2.sh`; preview/2K = 49.1 s).
 6. Audio peak -5.1 dB -> -6.76 dB (`limit_mix.sh`, alimiter 0.46 + 2 s pad).
+7. HOOK rule (director message): the first 2 s are a moving push-in on the hook landing (~1.3 m -> 0.75 m from the son's
+   face; before, the camera arced and drifted slightly back), then the SECOND close-up dollies in (`camera.py`).
 Re-rendered: f1-2114 (crowd/pose changes reach every arena shot) and the outline frames in S12-S13; the rest reused from the
 watched v201 preview.
 
 ## Files
-- `LoadedGloves_v202_60fps.blend`: packed RenderStreet file (1080x1920, 60 fps, frames 1-2825; md5 e79a67425e8582c508c8ff75734211bf).
+- `LoadedGloves_v202_60fps.blend`: packed RenderStreet file (1080x1920, 60 fps, frames 1-2825; md5 829c84bb869f1608ac5b1f80592f3430).
   The end card is not in the .blend (preview/2K only; credit text in `CREDITS.md`).
 - `LoadedGloves_v202_preview.mp4`: 540x960 30 fps, VO + SFX (limited) + captions + 2 s end card. `LoadedGloves_v202_2K.mp4`: 1440x2560 (crf 20).
 - Package vs preview (factory startup, 7 frames): RMSE 1.1-1.8 %; the cutaway glove (S13, ~0:41-45.5) renders smoother

@@ -34,3 +34,10 @@ the removed outlines (f2266-2352, 2520-2642, 2662-2742); 1201 preview frames, me
 - Package: 91.6 MB, md5 e79a67425e8582c508c8ff75734211bf; factory-startup re-render vs preview RMSE 1.1-1.8 % (cutaway glove 4.5 %,
   smoother leather in the package, as in v201). 2K 78.6 MB.
 - The director session could not be messaged from here (platform refusal); this log is the report. Nothing sent to the client.
+
+## 07:22 UTC: HOOK rule applied (director message queued 02:52)
+- Opening checked: f1-40 already moved on the son taking the hook, but as an arc that drifted slightly back (0.81 -> 0.90 m).
+  Now a clear push-in (~1.3 m -> 0.75 m) on the hook landing; f67-116 SECOND close-up now dollies in (was mostly a zoom).
+  No flat screen, graphic or static object in the first 2 s. f1-39 + f67-115 re-rendered and watched.
+- Preview/2K re-assembled (2K 78.7 MB, audio peak -6.76 dB, blank scan 0); package rebuilt: 91.6 MB, md5 829c84bb869f1608ac5b1f80592f3430;
+  factory-startup re-render vs preview RMSE 1.1-3.3 % (3.3 % = motion blur on the fast push-in).
