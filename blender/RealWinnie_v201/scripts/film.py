@@ -1105,6 +1105,7 @@ def comp_dev(name, idx, col, ramp):
     mx = Nc.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'ADD'; mx.clamp_factor = False
     Lk.new(mul2.outputs[0], mx.inputs['Factor']); Lk.new(cur, mx.inputs[6]); mx.inputs[7].default_value = (*srgb(col), 1)
     cur = mx.outputs[2]
+DEV = []   # director rule (Dec 24): no coloured/glowing outlines on people or objects; only the two D8 rings remain
 for d_ in DEV: comp_dev(*d_)
 # steam wipes at the two set changes (forest -> platform, dock -> zoo): a soft white-out in the compositor
 wv_ = Nc.new('ShaderNodeValue'); wv_.name = 'SteamWipe'
@@ -1344,6 +1345,20 @@ try: sc.sequence_editor.strips.new_sound('VO', VO, 1, 1)
 except Exception: sc.sequence_editor.sequences.new_sound('VO', VO, 1, 1)
 # display-space S-curve (view transform curve mapping, applied after the AgX look): the style-gate contrast lift.
 # The preview assembly applies the identical curve: ffmpeg curves=all='0/0 0.2/0.17 0.5/0.53 0.8/0.86 1/1'.
+# director rule (Dec 24): aqua, cloud-free sky. Camera rays above the horizon see a clean aqua gradient; lighting and
+# reflections still come from the set HDRIs (unchanged light), below the horizon the HDRI ground stays (windows keep their view).
+_w = bpy.context.scene.world; _N = _w.node_tree.nodes; _L = _w.node_tree.links
+_bg = _N['Background']; _out = [n for n in _N if n.type == 'OUTPUT_WORLD'][0]
+_tc = _N.new('ShaderNodeTexCoord'); _sp = _N.new('ShaderNodeSeparateXYZ'); _L.new(_tc.outputs['Generated'], _sp.inputs[0])
+_zr = _N.new('ShaderNodeMapRange'); _zr.inputs['From Min'].default_value = 0.0; _zr.inputs['From Max'].default_value = 0.65; _L.new(_sp.outputs['Z'], _zr.inputs['Value'])
+_gc = _N.new('ShaderNodeMix'); _gc.data_type = 'RGBA'; _gc.inputs[6].default_value = (*srgb('#C8F6F2'), 1); _gc.inputs[7].default_value = (*srgb('#14C3DE'), 1)
+_L.new(_zr.outputs['Result'], _gc.inputs['Factor'])
+_ab = _N.new('ShaderNodeBackground'); _ab.name = 'AquaSky'; _L.new(_gc.outputs[2], _ab.inputs['Color']); _ab.inputs['Strength'].default_value = 1.15
+_hz = _N.new('ShaderNodeMapRange'); _hz.inputs['From Min'].default_value = -0.09; _hz.inputs['From Max'].default_value = -0.03; _L.new(_sp.outputs['Z'], _hz.inputs['Value'])
+_lp = _N.new('ShaderNodeLightPath'); _mf = _N.new('ShaderNodeMath'); _mf.operation = 'MULTIPLY'
+_L.new(_lp.outputs['Is Camera Ray'], _mf.inputs[0]); _L.new(_hz.outputs['Result'], _mf.inputs[1])
+_ms = _N.new('ShaderNodeMixShader'); _L.new(_mf.outputs[0], _ms.inputs[0]); _L.new(_bg.outputs[0], _ms.inputs[1]); _L.new(_ab.outputs[0], _ms.inputs[2])
+_L.new(_ms.outputs[0], _out.inputs['Surface'])
 vs_ = bpy.context.scene.view_settings; vs_.use_curve_mapping = True
 cm_ = vs_.curve_mapping; c3_ = cm_.curves[3]
 while len(c3_.points) > 2: c3_.points.remove(c3_.points[1])

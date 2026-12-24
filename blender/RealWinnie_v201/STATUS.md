@@ -160,3 +160,8 @@ Faults and fixes (build v10, md5 1132d438…):
 - Preview + 2K re-assembled with both (style still PASS 5/5) and pushed.
 - (1) Outlines and (4) aqua no-cloud sky: in progress (build v22, re-render of the affected frames; the rings D8 stay, all D2
   coloured outlines go).
+- 02:50: (1) all seven D2 coloured outlines removed (compositor device list emptied); only the two D8 rings from the plan remain
+  (circles on "cub" and "Christopher", not outlines on bodies). (4) Aqua, cloud-free sky: camera rays above the horizon see a clean
+  aqua gradient (#C8F6F2 → #14C3DE); lighting/reflections still come from the set HDRIs, so the light is unchanged; tested on one
+  frame per set (forest, platform, camp, dock, zoo, ride, bedroom window, study window). Build v23. Re-rendering every frame where sky
+  or an outline is visible (f1–1867, 2058–2084, 2250–2274, 2365–2649; ≈1100 preview frames, 2 workers, ≈1 h 50 min).
