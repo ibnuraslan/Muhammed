@@ -341,9 +341,9 @@ ring_dev('R_Mother5', rootA, RM * 1.12, '#22e6ff', [(836, 1023)], 'MOTHER', 0, t
 # S7: mother ring flashes before the tear
 ring_dev('R_Mother7', rootA, RM * 1.15, '#22e6ff', [(1150, 1192)], None)
 # S8: babies (yellow) on "babies" f1275, grandbabies (magenta) on the tracked baby on "carrying babies" f1349
-ring_dev('R_Baby8', HERO, RD * 1.2, '#ffd21f', [(1275, 1461)], 'BABY', 1, tag_scale=0.9)
+ring_dev('R_Baby8', HERO, RD * 1.2, '#ffd21f', [(1275, 1461)], 'BABY', -1, tag_scale=0.42, front=0.45, tag_xy=(-0.24, 0.30))
 for j, g in enumerate(dsA[0][1]):
-    ring_dev(f'R_Grand8_{j}', g, RG * (1.25 if j == 0 else 1.0) * 1.5, '#ff3fd2', [(1349 + 5 * j, 1461)], 'GRANDBABY' if j == 0 else None, 1, tag_scale=0.6)
+    ring_dev(f'R_Grand8_{j}', g, RG * (1.25 if j == 0 else 1.0) * 1.5, '#ff3fd2', [(1349 + 5 * j, 1461)], 'GRANDBABY' if j == 0 else None, 1, tag_scale=0.3, front=0.45, tag_xy=(0.17, -0.22))
 # S9: mother B, all three back (f1470/1480/1490)
 HB, HGB = dsB[0][0], dsB[0][1][0]
 ring_dev('R_Mother9', rootB, RM * 1.12, '#22e6ff', [(1470, 1556)], 'MOTHER', 0, tag_scale=1.6)
