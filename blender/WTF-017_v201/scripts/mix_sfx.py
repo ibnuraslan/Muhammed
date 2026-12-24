@@ -24,7 +24,7 @@ C += [(f, 'brush', -25, 0, 0.45) for f in (6, 36, 66, 96, 126, 156, 2118, 2134)]
 # S2: the soil mound around the jar drops away (visible soil moving)
 C += [(194, 'soil', -22, 0, 1.6), (214, 'pebble', -27, 0, 1.2)]
 # camera whips (fast moves across open space)
-C += [(304, 'whoosh', -26), (444, 'whoosh', -26), (1688, 'whoosh2', -27), (2100, 'whoosh', -26)]
+C += [(304, 'whoosh', -26), (444, 'whoosh', -26), (978, 'whoosh', -27), (1688, 'whoosh2', -27), (2100, 'whoosh', -26)]
 # S4: arm moves, the lid grinds across the rim, lands on the sandbag
 C += [(468, 'cloth', -28, 0, 0.6), (482, 'grind', -20, 0, 1.4), (533, 'thump', -19, 0, 0.9), (570, 'cloth', -28, 0, 0.5)]
 # S5: pointing arm moves

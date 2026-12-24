@@ -196,9 +196,14 @@ for i, (hexc, fa) in enumerate([('#A8794F', 1850), ('#C9A27A', 1890), ('#7E6A45'
     z0 = GZ + 0.006 + i * 0.26
     s_ = box(f'Stratum_{i}', -7, 7, 0, 7, z0, z0 + 0.25, m, C_SEC)
     s_.data.update()
-    for f, dz in ((fa, 0.5), (fa + 10, -0.02), (fa + 14, 0.0)):
+    for f, dz in ((fa, -0.25), (fa + 10, 0.015), (fa + 14, 0.0)):        # grows up out of the layer below (no underside on show)
         s_.location.z = dz; s_.keyframe_insert('location', index=2, frame=f)
     show_ranges(s_, [(fa, F_SEC1)]); STRATA.append(s_)
+# section base: excavated pit floor far below, in front of the cut, so the dropping front half never reveals empty sky
+base = box('Section_Base', -12, 12, -14, 0, -2.5, -2.4, M_SOIL, C_SEC)
+show_ranges(base, [(F_SEC0, F_SEC1)])
+base_w = box('Section_BaseWall', -12, 12, -14.1, -14, -2.5, GZ, M_SOIL, C_SEC)
+show_ranges(base_w, [(F_SEC0, F_SEC1)])
 # sun sweeps (time-lapse) during the strata
 for f, a in ((1842, -35), (1973, 325)):
     SUN.rotation_euler.z = math.radians(a); SUN.keyframe_insert('rotation_euler', index=2, frame=f)
