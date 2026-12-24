@@ -408,7 +408,7 @@ def lap_rest(f):
     for s, sg in (('R', -1), ('L', 1)):
         LEAD.hand(s, f, LAPC + V((sg * -0.10, -0.06, 0.04)), V((0, -1, -0.3)), V((0, 0, -1)), 1.0, 'out'); LEAD.grip(f, s, 'relaxed')
 typing(1631, 1765); lap_rest(1775); lap_rest(2154)
-LEAD.body(1631, 34, 10, 0, 0); head_drift(LEAD, 1640, 1815, (0, 14, 0, 0), (3, 5, 2), 18, 21, lean=36)
+LEAD.body(1631, 26, 10, 0, 0); head_drift(LEAD, 1640, 1815, (0, 14, 0, 0), (3, 5, 2), 18, 21, lean=28)
 fseq(LEAD, 1631, 1815, 'confused', 18); LEAD.fb(1700, 'frown_s', 6); LEAD.fb(1760, 'annoyed_s', 6); LEAD.fb(1790, 'eyeswide', 5)
 blinks_every(LEAD, 1631, 2502)
 PR.set_state(LAPS, 1, 0); PR.set_state(LAPS, 1766, 1); PR.set_state(LAPS, 1786, 2)
@@ -484,15 +484,15 @@ ck(1631, lambda f: LOC(AO, 0.50, -6.0, 1.75), lambda f: LOC(AO, 0.2, 0.8, 0.95),
 ck(1660, lambda f: LOC(AO, 0.50, -3.0, 1.55), lambda f: LOC(AO, 0.2, 0.8, 0.95), 35, 8)
 ck(1675, lambda f: LOC(AO, 0.45, -1.6, 1.35), lambda f: LOC(AO, 0.1, 0.9, 0.85), 32, 8)        # through the pane
 key_hide(PANE, 1665, True); key_hide(PANE, 2502, False)
-ck(1676, lambda f: LAPC + V((0.38, 0.10, 0.22)), lambda f: LAPC + V((0, 0.04, 0.03)), 40, 8)   # hands typing, from his side (front-high looked across the lid edge)
-ck(1720, lambda f: LAPC + V((0.34, 0.06, 0.22)), lambda f: LAPC + V((0, 0.04, 0.03)), 40, 8)
+ck(1676, rel(EA, (0.20, 0.26, 0.10)), lambda f: LSC(f) + V((0, 0, -0.04)), 35, 8)   # over his shoulder onto the screen + typing hands (low close-ups ran into his knees)
+ck(1720, rel(EA, (0.16, 0.22, 0.08)), lambda f: LSC(f) + V((0, 0, -0.04)), 38, 8)
 ck(1721, rel(EA, (-0.05, -0.72, -0.10)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # face, cool screen fill
 ck(1765, rel(EA, (0.12, -0.55, -0.08)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 LSC = lambda f: (sc.frame_set(f), LAPS.matrix_world.translation.copy())[1]
 LSN = lambda f: (sc.frame_set(f), (LAPS.matrix_world.to_3x3() @ V((0, 0, 1))).normalized())[1]
-ck(1766, lambda f: LSC(f) + LSN(f) * 0.40 + V((0, 0, 0.10)), LSC, 45, 8)                       # results grid (above his hands)
-ck(1800, lambda f: LSC(f) + LSN(f) * 0.24 + V((0, 0, 0.06)), lambda f: LSC(f) + V((-0.04, 0, 0.02)), 50, 8)
-ck(1815, lambda f: LSC(f) + LSN(f) * 0.12 + V((-0.04, 0, 0.02)), lambda f: LSC(f) + V((-0.045, 0, 0.025)), 55, 8)
+ck(1766, rel(EA, (-0.16, 0.24, 0.10)), LSC, 40, 8)                       # results grid over his shoulder (in front of the screen the camera hit his hands)
+ck(1800, rel(EA, (-0.12, 0.18, 0.07)), lambda f: LSC(f) + V((-0.04, 0, 0.02)), 55, 8)
+ck(1815, rel(EA, (-0.08, 0.12, 0.05)), lambda f: LSC(f) + V((-0.045, 0, 0.025)), 70, 8)
 CM = BANK['cctv_mark']
 ck(1816, lambda f, c=CM: c, lambda f: LOC(KO, -0.1, 2.3, 1.2), 14, 11)                         # CCTV fisheye corner (PTZ zoom)
 ck(1860, lambda f, c=CM: c, lambda f: LOC(KO, -0.15, 2.4, 1.15), 18, 11)
@@ -506,8 +506,8 @@ ck(2090, lambda f: LOC(RO, 1.6, 5.6, 1.66), lambda f: LOC(RO, 1.15, 3.2, 1.6), 4
 ck(2091, lambda f: LSC(f) + LSN(f) * 0.14, LSC, 50, 8)                                          # pull out of the laptop
 ck(2112, rel(EA, (0.10, -0.62, -0.10)), rel(EA, (0, 0, -0.02)), 55, 2.8)
 ck(2154, rel(EA, (0.05, -0.50, -0.08)), rel(EA, (0, 0, -0.02)), 60, 2.8)
-ck(2155, lambda f: LAPC + V((0.32, 0.02, 0.12)), lambda f: LAPC + V((0, 0.08, 0.05)), 55, 8)  # finger frozen over the pad, low side angle (the old spot was inside his knees)
-ck(2200, lambda f: LAPC + V((0.28, 0.04, 0.11)), lambda f: LAPC + V((0, 0.08, 0.05)), 58, 8)
+ck(2155, rel(EA, (0.22, 0.20, 0.06)), lambda f: LAPC + V((0, 0.06, 0.03)), 45, 8)  # over his shoulder: finger frozen over the pad (the low spot was inside his knees)
+ck(2200, rel(EA, (0.18, 0.18, 0.05)), lambda f: LAPC + V((0, 0.06, 0.03)), 48, 8)
 ck(2201, rel(EA, (-0.18, -0.58, -0.06)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 ck(2245, rel(EA, (-0.08, -0.48, -0.05)), rel(EA, (0, 0, -0.02)), 65, 2.8)
 ck(2246, lambda f: LSC(f) + LSN(f) * 0.40, LSC, 42, 8)                                          # bulletin
