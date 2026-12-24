@@ -90,6 +90,23 @@ def bake_pose(rig, meshes, name, coll_, decimate=0.3):
         me.transform(o.matrix_world); p = bpy.data.objects.new(name + '_p', me); coll_.objects.link(p); parts.append(p)
         for i, s in enumerate(o.material_slots):
             if i < len(p.material_slots): p.material_slots[i].material = s.material
+        if 'Eye' in o.name:
+            # the eye shader builds the iris from object coordinates, which break once joined into the body (blank white
+            # eyes on every extra): snapshots get a plain dark eye
+            em = bpy.data.materials.get('ExtraEye')
+            if em is None:
+                em = bpy.data.materials.new('ExtraEye'); em.use_nodes = True; P_ = em.node_tree.nodes['Principled BSDF']
+                P_.inputs['Base Color'].default_value = (0.045, 0.028, 0.018, 1); P_.inputs['Roughness'].default_value = 0.15
+            for s_ in p.material_slots: s_.material = em
+    # one UV layer name for every part before the join: parts whose layer names differ (eyes 'UV_map_01' vs body 'UVMap')
+    # lost their UVs in the join -> the eyes sampled the texture's white corner (blank white eyes on every extra)
+    for p in parts:
+        uvs = p.data.uv_layers
+        if not len(uvs): continue
+        act = next((u for u in uvs if u.active_render), uvs.active)
+        for u in list(uvs):
+            if u is not act: uvs.remove(u)
+        uvs[0].name = 'UVMap'
     bpy.ops.object.select_all(action='DESELECT')
     for p in parts: p.select_set(True)
     bpy.context.view_layer.objects.active = parts[0]; bpy.ops.object.join(); ob = bpy.context.view_layer.objects.active; ob.name = name

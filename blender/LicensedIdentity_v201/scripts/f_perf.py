@@ -500,8 +500,8 @@ ck(1860, lambda f, c=CM: c, lambda f: LOC(KO, -0.15, 2.4, 1.15), 18, 11)
 ck(1905, lambda f, c=CM: c, lambda f: LOC(KO, -0.25, 2.5, 1.15), 34, 11)
 ck(1912, lambda f, c=CM: c, rel(eyes_of(DBL), (0, 0, 0)), 70, 11)
 ck(1955, lambda f, c=CM: c, rel(eyes_of(DBL), (0, 0, 0)), 72, 11)
-ck(1956, lambda f: LOC(RO, 1.0, 7.6, 1.7), lambda f: LOC(RO, 2.2, 2.2, 1.4), 26, 5.6)          # rally phone video (handheld)
-ck(2000, lambda f: LOC(RO, 1.4, 6.8, 1.62), lambda f: LOC(RO, 1.6, 2.6, 1.45), 28, 5.6)
+ck(1956, lambda f: LOC(RO, 1.0, 7.6, 1.7), rel(eyes_of(DBL), (0, 0, -0.25)), 26, 5.6)          # rally phone video (handheld), on the double
+ck(2000, lambda f: LOC(RO, 1.4, 6.8, 1.62), rel(eyes_of(DBL), (0, 0, -0.15)), 30, 5.6)   # tracks him (a fixed point pushed onto a crowd face)
 ck(2045, lambda f: LOC(RO, 1.6, 6.0, 1.65), lambda f: LOC(RO, 1.15, 3.1, 1.55), 34, 5.6)
 ck(2090, lambda f: LOC(RO, 1.6, 5.6, 1.66), lambda f: LOC(RO, 1.15, 3.2, 1.6), 40, 5.6)
 ck(2091, lambda f: LSC(f) + LSN(f) * 0.14, LSC, 50, 8)                                          # pull out of the laptop
