@@ -1,0 +1,46 @@
+{
+ "step": 6,
+ "frames_checked": 350,
+ "hits": {
+  "19": {
+   "body>ConsoleTop": 305
+  },
+  "25": {
+   "body>ConsoleTop": 329
+  },
+  "31": {
+   "body>ConsoleTop": 329
+  },
+  "37": {
+   "body>ConsoleTop": 329
+  },
+  "43": {
+   "body>ConsoleTop": 366
+  },
+  "49": {
+   "body>ConsoleTop": 392
+  },
+  "2077": {
+   "body>ConsoleTop": 27
+  },
+  "2083": {
+   "body>ConsoleTop": 203
+  },
+  "2089": {
+   "body>ConsoleTop": 303
+  },
+  "2095": {
+   "body>ConsoleTop": 146
+  }
+ },
+ "ranges": [
+  [
+   19,
+   49
+  ],
+  [
+   2077,
+   2095
+  ]
+ ]
+}

@@ -31,7 +31,7 @@ def cyl(name, c_, r, d, loc, rot=(0, 0, 0), mat=None, verts=64, bev=0.004):
     bpy.ops.object.shade_smooth_by_angle(); return o
 def box(name, c_, size, loc, rot=(0, 0, 0), mat=None, bev=0.01):
     o = mesh_obj(name, c_, bpy.ops.mesh.primitive_cube_add, size=1, location=loc, rotation=rot)
-    o.scale = size; bpy.ops.object.transform_apply(scale=True)
+    o.scale = size; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if mat: o.data.materials.append(mat)
     if bev: bevel_all(o, bev, 3)
     return o
@@ -179,7 +179,7 @@ for z in (0.74, 1.52):
 # round viewport on the -Y face (camera side), at z 1.16: frame ring + glass, glowing inside light
 VP = CC + V((0, -0.43, 1.16))
 torus('ViewportRim', C_CHAM, 0.13, 0.025, VP, (math.radians(90), 0, 0), m_steel)
-vp_glass = cyl('ViewportGlass', C_CHAM, 0.125, 0.01, VP + V((0, 0.005, 0)), (math.radians(90), 0, 0), mat=emit('ViewportGlow', '#7FE3FF', 1.5), bev=0)
+vp_glass = cyl('ViewportGlass', C_CHAM, 0.125, 0.01, VP + V((0, 0.005, 0)), (math.radians(90), 0, 0), mat=emit('ViewportGlow', '#5FEAFF', 4.0), bev=0)
 for k in range(8):
     a = k / 8 * 2 * math.pi
     cyl(f'VPBolt_{k}', C_CHAM, 0.01, 0.03, VP + V((0.16 * math.cos(a), -0.01, 0.16 * math.sin(a))), (math.radians(90), 0, 0), m_steeld, 6, 0)
@@ -267,7 +267,7 @@ for f, v in ((1, 0), (380, 0), (430, 1.6), (640, 1.6), (720, 0.9), (FEND, 0.9)):
 for k in range(5):
     a = k / 5 * 2 * math.pi + 0.4
     vc = sphere(f'Vapour_{k}', C_CHAM, 0.18, CC + V((0.55 * math.cos(a), 0.55 * math.sin(a), 0.12)), m_vap, 24)
-    vc.visible_shadow = False
+    vc.visible_shadow = False; show_ranges(vc, [(380, FEND)])
     for f0 in range(380, FEND, 150):
         ph_ = (f0 + k * 30)
         vc.location = CC + V((0.55 * math.cos(a), 0.55 * math.sin(a), 0.10)); vc.scale = (0.6, 0.6, 0.5)
@@ -281,15 +281,18 @@ PN = V((0.42, -0.42, 0))
 m_panel = mat_basic('PanelGrey', '#3C4A57', 0.4)
 box('ConsoleBody', C_LAB, (0.36, 0.55, 0.86), PN + V((0, 0, 0.43)), mat=m_stand, bev=0.02)
 top = box('ConsoleTop', C_LAB, (0.40, 0.58, 0.05), PN + V((0, 0, 0.90)), (0, math.radians(18), 0), m_panel, 0.01)
-BTN = PN + V((-0.06, 0.07, 0.948))
-btn_base = cyl('ButtonBase', C_LAB, 0.05, 0.02, BTN + V((0, 0, -0.012)), (0, math.radians(18), 0), mat=m_steel, bev=0.003)
-btn = cyl('ButtonGreen', C_LAB, 0.04, 0.03, BTN, (0, math.radians(18), 0), mat=mat_basic('BtnGreen', '#2BD46A', 0.3, emit=0.0, emit_col='#2BFF6A'), bev=0.006)
+BTN0 = PN + V((-0.06, 0.07, 0.948))
+nrm = V((math.sin(math.radians(18)) * -1, 0, math.cos(math.radians(18))))
+BTN = BTN0 + nrm * 0.11          # big button on a raised housing, so the pressing hand stays clear of the panel
+cyl('ButtonHousing', C_LAB, 0.058, 0.084, BTN0 + nrm * 0.042, (0, math.radians(18), 0), mat=m_steeld, bev=0.004)
+btn_base = cyl('ButtonBase', C_LAB, 0.05, 0.01, BTN0 + nrm * 0.088, (0, math.radians(18), 0), mat=m_steel, bev=0.003)
+btn = cyl('ButtonGreen', C_LAB, 0.04, 0.05, BTN - nrm * 0.01, (0, math.radians(18), 0), mat=mat_basic('BtnGreen', '#2BD46A', 0.3, emit=0.0, emit_col='#2BFF6A'), bev=0.006)
 bm_ = btn.data.materials[0]; bp_ = bm_.node_tree.nodes['Principled BSDF']
-for f, v in ((1, 0.4), (20, 0.4), (24, 6.0), (60, 2.0), (FEND, 2.0)):
+for f, v in ((1, 0.3), (20, 0.3), (24, 2.5), (60, 1.2), (FEND, 1.2)):
     bp_.inputs['Emission Strength'].default_value = v; bp_.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
 nrm = V((math.sin(math.radians(18)) * -1, 0, math.cos(math.radians(18))))
 for f, d in ((1, 0), (19, 0), (23, -0.014), (40, -0.014), (46, 0), (2060, 0), (2100, 0)):
-    btn.location = BTN + nrm * d; btn.keyframe_insert('location', frame=f)
+    btn.location = BTN - nrm * 0.01 + nrm * d; btn.keyframe_insert('location', frame=f)
 cyl('ButtonRed', C_LAB, 0.028, 0.025, PN + V((-0.02, -0.12, 0.96)), (0, math.radians(18), 0), mat=mat_basic('BtnRed', '#E53935', 0.3), bev=0.004)
 for k in range(5):     # status lamps (chase while the pump runs)
     lm = emit(f'Lamp{k}', ['#FFC107', '#00E5FF', '#76FF03', '#FF4081', '#FFC107'][k], 0.5)
@@ -343,7 +346,7 @@ for k in range(4):
 SPH_R = 0.10
 m_ball = bpy.data.materials.new('MagBall'); m_ball.use_nodes = True
 Nb = m_ball.node_tree.nodes; Lb = m_ball.node_tree.links; Pb = Nb['Principled BSDF']
-Pb.inputs['Metallic'].default_value = 1.0; Pb.inputs['Roughness'].default_value = 0.18
+Pb.inputs['Metallic'].default_value = 1.0; Pb.inputs['Roughness'].default_value = 0.30
 tcb = Nb.new('ShaderNodeTexCoord'); sb = Nb.new('ShaderNodeSeparateXYZ'); Lb.new(tcb.outputs['Object'], sb.inputs[0])
 at = Nb.new('ShaderNodeMath'); at.operation = 'ARCTAN2'; Lb.new(sb.outputs['Y'], at.inputs[0]); Lb.new(sb.outputs['X'], at.inputs[1])
 sn = Nb.new('ShaderNodeMath'); sn.operation = 'SINE'; mul3 = Nb.new('ShaderNodeMath'); mul3.operation = 'MULTIPLY'; mul3.inputs[1].default_value = 3
@@ -355,13 +358,13 @@ mixs = Nb.new('ShaderNodeMix'); mixs.data_type = 'FLOAT'; Lb.new(blur.outputs[0]
 band = Nb.new('ShaderNodeMapRange'); band.inputs['From Min'].default_value = 0.035; band.inputs['From Max'].default_value = 0.03   # |z| < 0.03 -> band
 absz = Nb.new('ShaderNodeMath'); absz.operation = 'ABSOLUTE'; Lb.new(sb.outputs['Z'], absz.inputs[0]); Lb.new(absz.outputs[0], band.inputs['Value'])
 bm2 = Nb.new('ShaderNodeMath'); bm2.operation = 'MULTIPLY'; Lb.new(band.outputs['Result'], bm2.inputs[0]); Lb.new(mixs.outputs[0], bm2.inputs[1])
-cola = Nb.new('ShaderNodeMix'); cola.data_type = 'RGBA'; cola.inputs[6].default_value = (*srgb('#FFC437'), 1); cola.inputs[7].default_value = (*srgb('#C62828'), 1)
+cola = Nb.new('ShaderNodeMix'); cola.data_type = 'RGBA'; cola.inputs[6].default_value = (*srgb('#FFB21C'), 1); cola.inputs[7].default_value = (*srgb('#C62828'), 1)
 Lb.new(bm2.outputs[0], cola.inputs['Factor']); Lb.new(cola.outputs[2], Pb.inputs['Base Color'])
 # polar stripes (meridians) on the upper/lower caps too, so the turn reads from above
 mer = Nb.new('ShaderNodeMapRange'); mer.inputs['From Min'].default_value = 0.85; mer.inputs['From Max'].default_value = 0.95
 Lb.new(sn.outputs[0], mer.inputs['Value'])
-merb = Nb.new('ShaderNodeMix'); merb.data_type = 'FLOAT'; Lb.new(blur.outputs[0], merb.inputs['Factor']); Lb.new(mer.outputs['Result'], merb.inputs[2]); merb.inputs[3].default_value = 0.12
-emw = Nb.new('ShaderNodeMath'); emw.operation = 'MULTIPLY'; emw.inputs[1].default_value = 3.0; Lb.new(merb.outputs[0], emw.inputs[0])
+merb = Nb.new('ShaderNodeMix'); merb.data_type = 'FLOAT'; Lb.new(blur.outputs[0], merb.inputs['Factor']); Lb.new(mer.outputs['Result'], merb.inputs[2]); merb.inputs[3].default_value = 0.0
+emw = Nb.new('ShaderNodeMath'); emw.operation = 'MULTIPLY'; emw.inputs[1].default_value = 1.2; Lb.new(merb.outputs[0], emw.inputs[0])
 Pb.inputs['Emission Color'].default_value = (*srgb('#FFF3C4'), 1); Lb.new(emw.outputs[0], Pb.inputs['Emission Strength'])
 def blur_key(f, v):
     blur.outputs[0].default_value = v; blur.outputs[0].keyframe_insert('default_value', frame=f)
@@ -395,7 +398,7 @@ for k, (col, tilt) in enumerate((('#4FE3FF', 70), ('#FF4FD8', 50), ('#FFD54F', 8
     fm = emit(f'FieldRing{k}', col, 0.0)
     piv = OB.new(f'FieldPiv_{k}', None); C_MAC.objects.link(piv); piv.location = M + V((0, 0, 0.47)); piv.rotation_mode = 'XYZ'
     rg = torus(f'FieldRing_{k}', C_MAC, 0.20 + k * 0.05, 0.004, (0, 0, 0), (math.radians(tilt), 0, k * 1.1), fm); rg.parent = piv
-    for f, v in ((1, 0), (760, 0), (800, 10), (FEND, 8)): ekey(fm, f, v)
+    for f, v in ((1, 0), (760, 0), (800, 10), (1824, 8), (1825, 0), (FEND, 0)): ekey(fm, f, v)
     for f in (1, FEND):
         piv.rotation_euler = (0, 0, (f - 760) * 0.05 * (1 + 0.3 * k)); piv.keyframe_insert('rotation_euler', frame=f)
     set_interp(piv, 'LINEAR'); FR.append(rg)
@@ -428,7 +431,7 @@ for f in (1, FEND):
     mkp.rotation_euler = (0, 0, (f - 1830) * 0.09); mkp.keyframe_insert('rotation_euler', frame=f)
 set_interp(mkp, 'LINEAR'); show_ranges(mk, [(1830, 1990)])
 # backdrop: big soft disc floor (light aqua) under the trap so the stage is never floating in nothing
-bpy.ops.mesh.primitive_circle_add(vertices=96, radius=60, fill_type='NGON', location=M)
+bpy.ops.mesh.primitive_circle_add(vertices=96, radius=22, fill_type='NGON', location=M)
 sf = bpy.context.active_object; sf.name = 'StageFloor'; link_to(sf, C_MAC); sf.data.materials.append(mat_basic('StageFloor', '#6FD3F2', 0.45))
 
 # ------------------------------------------------------------------ HAIR STAGE (E3): hair strand next to the sphere, same width
@@ -446,21 +449,11 @@ for bp, p, rad in zip(sp.bezier_points, pts, (1.0, 1.0, 1.0, 0.25)):
     bp.co = p; bp.handle_left_type = bp.handle_right_type = 'AUTO'; bp.radius = rad
 ho2 = OB.new('HairStrand', hc); C_MAC.objects.link(ho2); hc.materials.append(m_hair)
 sphere('HairRoot', C_MAC, SPH_R * 1.45, MH + V((-3.0, 0.25, 0.32)), m_hair, 48)
-hball = sphere('HairBall', C_MAC, SPH_R, MH + V((-0.3, -0.24, 0.31)), m_ball, 96)
-bpy.ops.mesh.primitive_circle_add(vertices=96, radius=60, fill_type='NGON', location=MH)
+hball = sphere('HairBall', C_MAC, SPH_R, MH + V((-0.3, -0.135, 0.31)), m_ball, 96)
+bpy.ops.mesh.primitive_circle_add(vertices=96, radius=22, fill_type='NGON', location=MH)
 link_to(bpy.context.active_object, C_MAC).data.materials.append(OB['StageFloor'].data.materials[0])
 slide = box('GlassSlide', C_MAC, (5.0, 1.6, 0.06), MH + V((-0.8, 0, 0.18)), mat=mat_basic('SlideBlue', '#A9E7FF', 0.15), bev=0.02)
-# measure arrows (thin bars) above both: same width
-mm = emit('Measure', '#FF7A1A', 8)
-for k, x in enumerate((-0.3, 0.0)):
-    y = -0.24 if k == 0 else 0.14
-    for dz in (-SPH_R, SPH_R):
-        bar = box(f'Meas_{k}_{dz}', C_HOL, (0.012, 0.012, 0.012), MH + V((x, y, 0.31 + dz)), mat=mm, bev=0)
-    ln = box(f'MeasLine_{k}', C_HOL, (0.3, 0.008, 0.008), MH + V((x - 0.2 if k == 0 else x + 0.2, y, 0.31 + SPH_R + 0.03)), mat=mm, bev=0)
-    pop(ln, 175 + k * 8, None, 1.0, 1.2, 8)
-for o in [o for o in C_HOL.objects if o.name.startswith('Meas_')]:
-    pop(o, 170, None, 1.0, 1.4, 8)
-ring('HL_HairBall', MH + V((-0.3, -0.24, 0.31)), (math.radians(90), 0, 0), SPH_R * 1.6, '#FF8A1A', 150, 236, C_MAC)
+ring('HL_HairBall', MH + V((-0.3, -0.135, 0.31)), (0, 0, 0), SPH_R * 1.5, '#FF8A1A', 150, 236, C_MAC)
 for k in range(30):
     p = MH + V((random.uniform(-2.5, 1.5), random.uniform(-1.0, 1.4), random.uniform(0.3, 1.3)))
     mo = sphere(f'HMote_{k}', C_MAC, random.uniform(0.004, 0.008), p, m_mote, 12)
@@ -510,12 +503,12 @@ for fc in iter_fcurves(GROOT.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 # hand targets in ROOT space (facing +X). Button in root space at P1 = world.
 BTN_W = BTN + nrm * 0.03
-PRESS_UP = BTN_W + V((-0.09, 0.0, 0.10)); PRESS = BTN_W + V((-0.085, 0.0, 0.035))
+PRESS_UP = BTN_W + V((-0.09, 0.0, 0.19)); PRESS = BTN_W + V((-0.140, -0.035, 0.032))
 # --- S1 (1-122): hand already high over the button at f1 (hook mid-action), slams on f20, lifts f50-80
 key_ik('R', 1, PRESS_UP + V((-0.02, 0, 0.08))); key_ik('R', 14, PRESS_UP); key_ik('R', 21, PRESS); key_ik('R', 40, PRESS)
 key_ik('R', 60, PRESS_UP + V((-0.05, -0.02, 0.0))); relaxed('R', 95)
 relaxed('L', 1)
-CH.grip(rig, 1, 'R', 'flat'); CH.grip(rig, 60, 'R', 'flat'); CH.grip(rig, 95, 'R', 'relaxed'); CH.grip(rig, 1, 'L', 'relaxed')
+CH.grip(rig, 1, 'R', 'point'); CH.grip(rig, 60, 'R', 'point'); CH.grip(rig, 95, 'R', 'relaxed'); CH.grip(rig, 1, 'L', 'relaxed')
 NEUT = {'Spine': (0, 0, 0), 'Spine1': (0, 0, 0), 'Spine2': (0, 0, 0), 'Neck': (0, 0, 0), 'Head': (0, 0, 0)}
 def body_pose(f, sp=(0, 0, 0), nk=(0, 0, 0), hd=(0, 0, 0)):
     kp(f, {'Spine': sp, 'Spine1': sp, 'Spine2': (sp[0] * 0.5, sp[1] * 0.5, sp[2] * 0.5), 'Neck': nk, 'Head': hd})
@@ -532,13 +525,13 @@ kp(488, {'LeftShoulder': (0, 0, 0), 'RightShoulder': (0, 0, 0)})
 body_pose(420, (0, 0, 0), (0, 4, 0), (0, 8, 0)); body_pose(470, (0, 0, 0), (-8, 4, 0), (-10, 8, 0)); body_pose(592, (0, 0, 0), (-8, 4, 0), (-10, 6, 0))
 # --- S8 (1069-1303): looks up at the RPM counter, points at it, then awe
 body_pose(1069, (0, 0, 0), (-8, 4, 0), (-12, 8, 0)); body_pose(1200, (0, 0, 0), (-8, 6, 0), (-14, 10, 0)); body_pose(1303, (0, 0, 0), (-6, 4, 0), (-8, 6, 0))
-relaxed('R', 1069); key_ik('R', 1110, (0.36, -0.28, 1.55), pole=(-0.2, -0.7, 0.9)); key_ik('R', 1200, (0.38, -0.27, 1.58), pole=(-0.2, -0.7, 0.9)); relaxed('R', 1250)
-CH.grip(rig, 1069, 'R', 'relaxed'); CH.grip(rig, 1100, 'R', 'point'); CH.grip(rig, 1210, 'R', 'point'); CH.grip(rig, 1245, 'R', 'relaxed')
+relaxed('R', 1069); relaxed('R', 1250)
+CH.grip(rig, 1069, 'R', 'relaxed')
 relaxed('L', 1069)
 # --- S9 (1304-1605): one finger up for "one second", follows the sweep ring with his head
 relaxed('R', 1304); relaxed('R', 1460); key_ik('R', 1495, (0.30, -0.24, 1.42), pole=(-0.2, -0.7, 0.9)); key_ik('R', 1560, (0.31, -0.23, 1.44), pole=(-0.2, -0.7, 0.9)); relaxed('R', 1600)
 CH.grip(rig, 1304, 'R', 'relaxed'); CH.grip(rig, 1470, 'R', 'relaxed'); CH.grip(rig, 1492, 'R', 'point'); CH.grip(rig, 1565, 'R', 'point'); CH.grip(rig, 1595, 'R', 'relaxed')
-body_pose(1304, (0, 0, 0), (-4, 4, 0), (-6, 6, 0)); body_pose(1400, (0, 0, 0), (-6, 10, 0), (-8, 14, 0)); body_pose(1500, (0, 0, 0), (-6, 0, 0), (-8, 2, 0)); body_pose(1600, (0, 0, 0), (-4, 6, 0), (-6, 8, 0))
+body_pose(1304, (0, 0, 0), (-4, 4, 0), (-6, 6, 0)); body_pose(1340, (0, 0, 0), (-8, 8, 0), (-12, 12, 0)); body_pose(1370, (0, 0, 0), (-2, 2, 0), (4, 0, 0)); body_pose(1400, (0, 0, 0), (-6, 10, 0), (-8, 14, 0)); body_pose(1440, (0, 0, 0), (-8, 4, 0), (-12, 6, 0)); body_pose(1500, (0, 0, 0), (-6, 0, 0), (-8, 2, 0)); body_pose(1600, (0, 0, 0), (-4, 6, 0), (-6, 8, 0))
 # --- S10 (1606-1823) at P2 facing the bench: bends to the eyepiece, palms flat on the desk either side
 DESK_Z = 0.91
 relaxed('R', 1606); relaxed('L', 1606); body_pose(1606, (0, 0, 0), (0, 0, 0), (0, 0, 0))
@@ -548,8 +541,8 @@ key_ik('L', 1680, (0.36, 0.27, DESK_Z + 0.05), pole=(0.0, 0.8, 1.2)); key_ik('L'
 CH.grip(rig, 1606, 'R', 'relaxed'); CH.grip(rig, 1606, 'L', 'relaxed'); CH.grip(rig, 1680, 'R', 'flat'); CH.grip(rig, 1680, 'L', 'flat')
 CH.grip(rig, 1823, 'R', 'flat'); CH.grip(rig, 1823, 'L', 'flat')
 # --- S12 (1991-2100) back at P1: grins at the camera, hand rises toward the button again
-body_pose(1991, (0, 0, 0), (0, -10, 0), (0, -18, 0)); body_pose(2040, (0, 0, 0), (0, -12, 0), (0, -20, 0)); body_pose(2100, (0, 0, 0), (0, -6, 0), (0, -8, 0))
-relaxed('R', 1991); relaxed('L', 1991); relaxed('R', 2040); key_ik('R', 2100, PRESS_UP + V((-0.06, -0.04, 0.0)))
+body_pose(1991, (0, 0, 0), (0, -10, 0), (0, -18, 0)); body_pose(2015, (0, 0, 0), (4, -12, 0), (10, -20, 0)); body_pose(2035, (0, 0, 0), (0, -12, 0), (-2, -20, 0)); body_pose(2070, (0, 0, 0), (0, 2, 0), (0, 6, 0)); body_pose(2100, (0, 0, 0), (0, 4, 0), (0, 10, 0))
+relaxed('R', 1991); relaxed('L', 1991); relaxed('R', 2040); key_ik("R", 2070, (0.10, -0.30, 1.08)); key_ik('R', 2100, PRESS_UP + V((-0.06, -0.04, 0.06)))
 CH.grip(rig, 1991, 'R', 'relaxed'); CH.grip(rig, 1991, 'L', 'relaxed'); CH.grip(rig, 2060, 'R', 'relaxed'); CH.grip(rig, 2100, 'R', 'flat')
 # breathing on the chest all film long
 for f in range(1, FEND + 1, 45):
@@ -585,10 +578,15 @@ def counter(prefix, values, fmt, loc, size, f0, f1, f_hold_end, col='#7FF3FF', r
         o = holo_text(f'{prefix}_{i:03d}', fmt(v), loc, size, col, rot); show_ranges(o, [(a, b)]); objs.append(o)
     return objs
 def holo_panel(name, loc, w, h, f_in, f_out, rot=(90, 0, 25), col='#29B6F6'):
-    o = box(name, C_HOL, (w, 0.004, h), loc, (math.radians(rot[0] - 90), 0, math.radians(rot[2])), emit('M_' + name, col, 0.6), 0)
+    o = box(name, C_HOL, (w, 0.004, h), loc, (math.radians(rot[0] - 90), 0, math.radians(rot[2])), emit('M_' + name, '#0AA8E8', 1.5, 0.45), 0)
     pop(o, f_in, f_out, 1.0, 1.1, 10); show_ranges(o, [(f_in, f_out)])
-    fr_ = torus(name + '_Frame', C_HOL, 1.0, 0.01, loc, (0, 0, 0), emit('M_' + name + 'F', '#BFF8FF', 6))
-    fr_.scale = (w / 2 + 0.03, 0.001, h / 2 + 0.03); fr_.rotation_euler = (0, 0, math.radians(rot[2])); show_ranges(fr_, [(f_in, f_out)])
+    nb = V((math.sin(math.radians(rot[2])), -math.cos(math.radians(rot[2])), 0)) * -0.006
+    ax = V((math.cos(math.radians(rot[2])), math.sin(math.radians(rot[2])), 0))
+    em_ = emit('M_' + name + 'B', '#BFF8FF', 6.0)
+    for k_, (off, sz) in enumerate(((ax * 0 + V((0, 0, h / 2)), (w + 0.02, 0.006, 0.012)), (V((0, 0, -h / 2)), (w + 0.02, 0.006, 0.012)),
+                                    (ax * (w / 2), (0.012, 0.006, h + 0.02)), (ax * (-w / 2), (0.012, 0.006, h + 0.02)))):
+        fr_ = box(f'{name}_Edge{k_}', C_HOL, sz, loc + nb + off, (0, 0, math.radians(rot[2])), em_, 0)
+        pop(fr_, f_in, f_out, 1.0, 1.1, 10); show_ranges(fr_, [(f_in, f_out)])
     return o
 # S1: round magnifier hologram above the slot, the gold sphere big inside (f60-~140)
 MG = CC + V((-0.62, -0.25, 1.38))
@@ -634,7 +632,7 @@ show_ranges(sw, [(1495, 1605)])
 torus('SweepTrack', C_HOL, 0.26, 0.004, VP + V((0, -0.04, 0)), (math.radians(90), 0, 0), emit('SweepTrackM', '#7FF3FF', 3))
 show_ranges(OB['SweepTrack'], [(1480, 1605)])
 # S10: highlight ring on the microscope ("microscope")
-ring('HL_Micro', MSC + V((0, 0, 0.30)), (0, 0, 0), 0.22, '#FF8A1A', 1712, 1780, r=0.008)
+ring('HL_Micro', MSC + V((0, 0, 0.012)), (0, 0, 0), 0.15, '#FF8A1A', 1712, 1780, r=0.008)
 # S11: ~343 m/s in the macro
 holo_text('Mach', '343 m/s', M + V((0.0, 0.0, 0.95)), 0.13, '#FFFFFF', (90, 0, 15), 8, C_MAC); pop(OB['Mach'], 1943, None, 1.0, 1.25, 10)
 show_ranges(OB['Mach'], [(1943, 1990)])
@@ -668,7 +666,7 @@ sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 6
-sc.cycles.transparent_max_bounces = 12; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+sc.cycles.transparent_max_bounces = 16; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 r.use_persistent_data = True; r.use_motion_blur = False
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.0
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.filepath = '//render/WTF022_####'
