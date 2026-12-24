@@ -89,10 +89,28 @@ print('KEYS_THINNED', n_k)
 import bmesh
 DEC = {'Mesh_0': 0.55, 'NurbsPath.014': 0.045, 'NurbsPath.002': 0.045, 'NurbsPath.012': 0.06,  'Object_5.003': 0.35,
        'Object_0': 0.22, 'NurbsPath.008': 0.28, 'dead_tree': 0.2, 'NurbsPath.009': 0.32, 'NurbsPath.010': 0.4}
+def decimate_skinned(me, ratio):
+    # a rigged mesh: apply DECIMATE as the FIRST modifier on a real user object so the vertex groups (skin weights) survive
+    # (the temp-object route below drops them: the OLDER cast then rendered in rest pose in the packed file, render check Dec 24)
+    users = [o for o in bpy.data.objects if o.type == 'MESH' and o.data is me]
+    o0 = users[0]; n0 = len(me.vertices); o0.data = me.copy()
+    d = o0.modifiers.new('Dec', 'DECIMATE'); d.ratio = ratio
+    with bpy.context.temp_override(object=o0, active_object=o0, selected_objects=[o0]):
+        bpy.ops.object.modifier_move_to_index(modifier='Dec', index=0)
+        bpy.ops.object.modifier_apply(modifier='Dec')
+    for o in users[1:]: o.data = o0.data
+    print('decimated (skinned)', me.name, n0, '->', len(o0.data.vertices), 'groups', len(o0.vertex_groups))
+    return o0.data
 for mn, ratio in DEC.items():
     me = bpy.data.meshes.get(mn)
     if me is None or me.shape_keys: continue
-    if mn == 'Mesh_0' and me.users < 2: continue
+    if any(o.type == 'MESH' and o.data is me and len(o.vertex_groups) for o in bpy.data.objects):
+        me2 = decimate_skinned(me, ratio)
+        if mn == 'Mesh_0':
+            for an in ('custom_normal', 'sharp_face', 'sharp_edge'):
+                if an in me2.attributes: me2.attributes.remove(me2.attributes[an])
+            for p_ in me2.polygons: p_.use_smooth = True
+        continue
     tmp = bpy.data.objects.new('dec_tmp', me); sc.collection.objects.link(tmp)
     d = tmp.modifiers.new('Dec', 'DECIMATE'); d.ratio = ratio
     dg = bpy.context.evaluated_depsgraph_get(); new = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))

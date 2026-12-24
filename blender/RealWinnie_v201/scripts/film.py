@@ -1314,7 +1314,7 @@ ck(12, 1950, KB + V((0.2, -1.05, 1.02)), KHD(1950), 45, 2.8, KHD(1950))         
 ck(12, 1990, KB + V((0.1, -0.9, 0.92)), tagw + V((0, 0, 0.06)), 45, 2.8, tagw)            # the tag: Edward struck out, Winnie written
 ck(12, 2040, KB + V((0.15, -0.95, 1.0)), (KHD(2040) + tagw) / 2, 42, 2.8, KHD(2040))
 ck(12, 2090, KB + V((0.45, -1.15, 1.08)), KHD(2090), 40, 2.8, KHD(2090))                    # "his own teddy bear": the hug
-ck(12, 2157, KB + V((0.6, -1.55, 1.15)), (KHD(2157) + DRW) / 2, 30, 4, KHD(2157))   # pull back: Christopher with his drawing (never an empty corner)
+ck(12, 2157, KB + V((0.55, -1.6, 1.12)), KHD(2157) + V((0.12, 0, -0.12)), 32, 3.2, KHD(2157))   # pull back: Christopher with his drawing (never an empty corner)
 # --- B13 over his right shoulder-side onto the page and the hands; push to the nib; pan along the line; arc to the teddy
 FHD = lambda f: HB(FATH, 'head', f, (0, 0.04, 0.02))
 ck(13, 2158, V((x7 + 1.3, 1.5, 1.15)), FHD(2158), 32, 4, FHD(2158))          # the father at his desk, front three-quarter (his face)

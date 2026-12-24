@@ -211,3 +211,8 @@ Faults and fixes (build v10, md5 1132d438…):
 - The desk was 1.0 m high (never noticed while the father was hands-only); lowered to 0.78 m with the lamp, books and inkwell.
 - Bedroom end: the move to the drawing now pulls back with Christopher in frame (no empty room corner).
 - Package v32: 93.3 MB. Re-rendering f2091–2499 and f2650–2760 (the desk moved, so the page and end-card frames too).
+- 14:30 UTC: the full-res render check of the v33 package showed the father upright with the pen floating. Cause: package.py
+  decimated the OLDER mesh (Mesh_0) through a temporary object, which DROPPED ITS 23 VERTEX GROUPS, so the body no longer followed
+  its rig. This also hit the hunter in every earlier package where Mesh_0 was decimated (_v2 and _v3 included): in the client's
+  render he would have stood in rest pose. Fixed: rigged meshes are decimated by applying DECIMATE as the first modifier on a real
+  user object (groups kept: 23/23). Package v34 93.2 MB. Bedroom end re-aimed on Christopher (build v33).
