@@ -142,3 +142,7 @@
   it dissolves, cyan edge), hard cut to his profile reaction; glass reflections keyed off while we look out; lights
   outside the room invisible to the camera. Range 3 frames 2097-2357 re-rendering.
 - ETA: range 3 ~08:10, range 4 ~10:10, range-1 redo ~11:10, then concat + VO/SFX/captions + full watch + 2K.
+
+## 07:55 UTC
+- Range 3 complete (seg_1573_2357.mkv) and watched: station large in the window, bottom-up cyan dissolve, profile reaction,
+  the gold build-up begins. Range 4 rendering from v12 (ETA ~10:10), then the range-1 redo (~11:10) and assembly.
