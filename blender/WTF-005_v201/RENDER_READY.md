@@ -11,7 +11,7 @@ checked by ear/transcript: it matches the WTF_SCRIPTS.md text word for word, 82 
 |---|---|---|---|
 | 1 | 1–435 | 218 | **this build session (started)** |
 | 2 | 437–871 | 218 | helper session started 00:39 UTC |
-| 3 | 873–1307 | 218 | helper session created, start refused by a session limit (retry) |
+| 3 | 873–1307 | 218 | helper session (started 00:51 UTC after a retry) |
 | 4 | 1309–1740 | 216 | **this build session, after range 1** |
 
 Expected speed (measured, 4 CPU threads): **lab frames ~16 s, micro-world frames 18–25 s** → ~70–85 min per range on a 4-core container.
