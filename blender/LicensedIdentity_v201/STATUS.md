@@ -253,3 +253,20 @@ Plan:
     - the top of his head cropped at f2599–2623.
   - The office section f2503–6005 (58% of the film) has not been watched yet in any build.
 - Honest ETA: draft scan + fixes ≈ 2 h, then ranges 2–4 ≈ 9 h of rendering here → full watched preview ≈ 16:00 UTC Dec 24, unless helper segments arrive (none on the branch).
+
+## 05:48 UTC (T+18:01): draft scan done, faults fixed, build 22
+The draft scan of ranges 2–4 (270 px, every 12th frame) found these faults; all are fixed in the scripts and in build 22:
+- **Apartment** (the seat fit put him at the sofa's front edge): the low/front laptop close-ups ran into his knees and hands (frames of trousers and skin). The typing, results-grid and trackpad shots are now over his shoulder onto the screen.
+- **Office entrance:** a glare on the closed glass door sat across his eyes (the door is now already open); a held door-push read as a flung arm (removed); the close-up cropped the top of his head (pulled back).
+- **Hidden-button shot:** the camera looked into the back of a chair. It is now from the desk end, with his hand under the desk edge.
+- **Thumb pad:** the lens sat inside his hand (black frames), so the camera moves to the side. His face was a silhouette, so a soft pad-screen glow is added.
+- **Passport (POV):** it was held open with the covers toward him, showing reversed "PASSPORT" text. It now opens to the inner page.
+- **Double's close-up:** a 70 mm ECU cropped his forehead; widened to the whole head.
+- **Ending:** it was dark and ended pushing into a black camera body. Now: inside the ring on the stranger as the flashes fire, then a push onto the lit ECHOSELF logo on the flight case.
+
+Next:
+- test frames on build 22;
+- re-render the apartment shots in range 1;
+- render ranges 2–4 from build 22.
+
+Repo note: GitHub warns that the repo is near its size quota (four packed-blend versions in history). Only the final blend will be pushed, once.
