@@ -90,3 +90,7 @@
 - Queue (this container, 4 cores, ~4-5 preview frames/min): range 2 restarted from v5 at 01:27 (ETA ~02:50), range 3
   (~04:10), range 4 (~05:30), range-1 re-render (~06:10); then concat + VO/SFX/captions, the full watch and the 2K.
   The 4-hour director deadline (~03:13) cannot be met here without the helper sessions (none have pushed a segment).
+
+## 02:17 UTC
+- Range 2: 223/393 frames (v5). Watched 787-977: car shot clean (no black panel), mailbox, MAIN floating in between the
+  porch columns to the door. Interior pages next. Rate ~4-5 frames/min; range 2 ETA ~02:55, then ranges 3, 4, range-1 redo.
