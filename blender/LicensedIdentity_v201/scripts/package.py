@@ -41,16 +41,14 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
 seen = {}
 for im in list(bpy.data.images):
     if im.source != 'FILE' or im.users == 0: continue
-    key = os.path.basename(im.filepath).replace('.001', '')
-    if key in seen and seen[key].size[:] == im.size[:]:
-        im.user_remap(seen[key]); continue
-    seen[key] = im
+    # no de-duplication: GLB-packed textures have empty/identical paths, so merging by path swapped different textures
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
     has_alpha = 'alpha' in name.lower() or (im.depth in (32, 64, 128) and im.alpha_mode != 'NONE' and name.lower().endswith('.png') and
                                             any(k in name.lower() for k in ('leaf', 'leaves', 'grass', 'flower', 'celandine', 'dandelion', 'fern', 'shrub', 'logo')))
     big = im.size[0] * im.size[1] >= 1024 * 1024
-    if is_hdr or has_alpha or not big:
+    if os.environ.get('PKG_JPEG') != '1': continue      # default: keep every texture as built (the JPEG re-encode shifted the character close-ups, mean 6.7/255)
+    if is_hdr or has_alpha or not big or im.is_float:      # float images: Image.save() bakes colour management into the JPEG (shifted the skin/shirt)
         continue
     w, h = im.size
     if 'normal' in name.lower() and w > 2048: im.scale(2048, 2048)
@@ -70,7 +68,7 @@ for im in list(bpy.data.images):
             grey = bpy.data.images.new('MissingGrey', 4, 4); grey.generated_color = (0.5, 0.5, 0.5, 1)
         print('MISSING_IMAGE', im.name, im.users); im.user_remap(grey); bpy.data.images.remove(im)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-bpy.ops.file.pack_all()
+if os.environ.get('PKG_NOPACK') != '1': bpy.ops.file.pack_all()
 try: sc.sequence_editor.strips_all
 except Exception: pass
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)

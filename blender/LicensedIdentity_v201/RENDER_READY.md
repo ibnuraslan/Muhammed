@@ -1,14 +1,16 @@
 # LicensedIdentity v201: RENDER READY (split rendering, Dec 24)
 
-Preview build: **build 15** (seating rule + extras fix), packed with every asset.
+Preview build: **build 16q** (all fixes; replaces build 15 at 02:20 UTC), packed with every asset.
+
+**If you rendered from the earlier build-15 parts: re-join and re-render.** That package swapped some GLB-packed textures (package.py de-duplicated images by file name) and re-encoded textures to JPEG, so characters rendered slightly differently from the watched preview (mean 6.8/255 in close-ups). The new package renders identically to the build (mean |diff| 0.01/255, test frame 1131).
 It opens with `--factory-startup`. Test frame 721 from the packed file matches the build render (mean |diff| 0.45/255).
 
 ## Get the film
-The packed .blend is 395 MB, so it is pushed as 5 parts under GitHub's 100 MB file limit:
+The packed .blend is 674 MB (textures kept exactly as built), so it is pushed as 8 parts under GitHub's 100 MB file limit:
 ```
 blender/LicensedIdentity_v201/join_blend.sh      # cat the parts -> LicensedIdentity_v201.blend, sha256 checked
 ```
-sha256 `2f5566bb0ab62ec64b8fc4a0a6126a8a800a08dbe10dacece61c8dfac89003bd`
+sha256 `45d3d3a2cf92d89f5ed17390407c8ef81cc957ebcae5f02c1b57dff9131ae4df`
 
 ## Render a range
 ```
