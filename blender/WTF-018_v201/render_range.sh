@@ -2,8 +2,8 @@
 # WTF-018_v201 split preview render (director SPLIT RENDERING protocol).
 # usage: render_range.sh START END   (film frames at 60 fps; renders every 2nd frame starting at an odd frame -> 30 fps preview)
 # output: segments/seg_START_END.mkv (ffv1 lossless, 540x960, 30 fps) next to this script.
-# Settings = the build session's preview settings: 540x960, Cycles 8 spp + OpenImageDenoise, bounces 6 (diffuse 2, glossy 2,
-# transmission 4, transparent 16: bubbles + water mask), motion blur 0.5 (start), JPEG q95 -> ffv1.
+# Settings = the build session's preview settings: 540x960, Cycles 4 spp + OpenImageDenoise, bounces 6 (diffuse 2, glossy 2,
+# transmission 4, transparent 16: bubbles + water mask), no motion blur (measured 2x faster, visually identical after OIDN), JPEG q95 -> ffv1.
 set -e
 A=$1; Z=$2; HERE="$(cd "$(dirname "$0")" && pwd)"
 BL=${BLENDER:-/opt/blender/blender-5.2.2-linux-x64/blender}
@@ -14,9 +14,9 @@ OUT="$HERE/segments/frames_${A}_${Z}"; mkdir -p "$OUT"
 import bpy, os, time
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
-sc.cycles.samples = 8; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.samples = 4; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transmission_bounces = 4; sc.cycles.transparent_max_bounces = 16
-r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = 0.5; r.motion_blur_position = 'START'
+r.use_persistent_data = True; r.use_motion_blur = False
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 95
 for f in range($A, $Z + 1, 2):
     p = '$OUT/f_%04d.jpg' % f

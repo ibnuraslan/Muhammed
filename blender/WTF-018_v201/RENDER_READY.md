@@ -13,5 +13,5 @@
 | 3 | 885–1325 | 221 | helper session |
 | 4 | 1327–1765 | 220 | helper session (or this session after range 1) |
 
-Expected speed (measured on 4 CPU threads, heaviest reef frames with the food cloud): **14–19 s/frame** (boat frames are faster), so about 50–60 min per range.
-Settings inside the script: Cycles 8 spp + OIDN, bounces 6 (diffuse 2, glossy 2, transmission 4, transparent 16), motion blur 0.5 (start), persistent data on.
+Expected speed (measured on 4 CPU threads, heaviest reef frames with the food cloud): **7–15 s/frame** at 4 spp (boat frames are faster), so about 30–50 min per range.
+Settings inside the script: Cycles 4 spp + OIDN, bounces 6 (diffuse 2, glossy 2, transmission 4, transparent 16), no motion blur, persistent data on.
