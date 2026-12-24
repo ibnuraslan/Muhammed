@@ -34,3 +34,10 @@
 - Watched f1-271 and f1509-1703: the pour shot (f145-262) hid his face behind his arm and the bottle, and the stream was invisible.
   Re-staged: bottle above his eye from a low front-left camera, light-blue stream onto the eye. Re-packaged (only S3 changed);
   f145-262 will be re-rendered and spliced into segment 1-503. ETA all frames ~02:45 UTC.
+
+## 01:50 UTC (T+2:55)
+- Watched f145-243 (re-staged pour: face visible, stream onto the eye) and f263-447, f1705-1871 (rinse macro, ruler + 3 mm reveal: OK).
+- Fixed and re-packaged: S5 "thought nothing more of it" (open-palm shrug from the bright angle instead of a fist wave over the dark
+  overhang); bottle cap now off while pouring. Ranges f145-435 are re-rendered from the final package.
+- Progress: 472 / 1005 preview frames (range 4 nearly done, range 3 at 52/251, range 2 starts next). Measured ~7 frames/min with
+  2-3 local workers. ETA all frames ~03:15 UTC, then join, mix, captions, watch every frame, 2K. About 30 min past the 4-hour target.
