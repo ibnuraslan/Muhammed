@@ -1,0 +1,6 @@
+segments/frames_*
+*.blend1
+tmp/
+*.blend1
+segments/orig/
+segments/patches/
