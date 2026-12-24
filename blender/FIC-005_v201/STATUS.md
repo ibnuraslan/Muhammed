@@ -54,3 +54,21 @@ Plan: blender/director/plans/FIC005_MuseumFuture_PLAN.md (audited, pass 2 PASS).
 - helper R3 done (seg_1571_2353.mkv, 392 frames, Git LFS; eye check: f1775 = wall/door only, no character; f2257 = flat opaque flame cards + blurry grey smudges on wall/window, worth a look)
 helper R4 done
 helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f1273 clean (f1163 = deliberate sign close-up). NOTE: rendered from the build-3 .blend, started before build 4 (camera Euler fix) landed at 00:34; re-render R2 if the Euler fix touches f787-1569)
+
+## 01:30 UTC, Dec 24
+- Helper segments R2, R3 and R4 are in (merged, Git LFS). I watched every frame of all three; they were rendered from the first
+  VO package. Faults found and fixed (build 6 package pushed):
+  - one-frame whip flashes at every camera join (sharp random frames without motion blur) → joins are now clean hard cuts;
+  - an Euler-angle flip in the camera keys that the retime interpolated through (e.g. f593 showed a visitor's legs) → camera keys
+    made angle-compatible (`fix_cam_euler.py`, and in `f_cam.py`);
+  - newspaper headline cropped in the texture; the edge-on highlight outlines;
+  - S4 "Nobody knows": Leo faced away → he now shrugs to camera with the curator behind him;
+  - the S5 over-the-shoulder push hid the case behind his head → camera moved to his right;
+  - the tee drop / lighter framing was too tight (only arm and hip) → medium shot with face, hand and barrel;
+  - the laugh low angle put his forearm in front of the lens → wider, lower lens;
+  - hard rectangular edges on the fire cards → soft edge falloff in the flame shader;
+  - his run path cut through the display tower → routed around it;
+  - the kneel and blood bloom were shot from behind → camera on his front.
+- Re-rendering only the changed frames from the build 6 package: 418 frames (every camera change over 3°, plus S4, the fire and
+  the fall ranges), at about 7 s/frame. Range 1: 287/393 here.
+- Then: splice into the segments, assemble with VO, SFX and captions, watch the whole cut again, make the 2K and push.
