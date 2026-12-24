@@ -524,7 +524,11 @@ for f in range(400, 480, 8):
 kp(488, {'LeftShoulder': (0, 0, 0), 'RightShoulder': (0, 0, 0)})
 body_pose(420, (0, 0, 0), (0, 4, 0), (0, 8, 0)); body_pose(470, (0, 0, 0), (-8, 4, 0), (-10, 8, 0)); body_pose(592, (0, 0, 0), (-8, 4, 0), (-10, 6, 0))
 # --- S8 (1069-1303): looks up at the RPM counter, points at it, then awe
-body_pose(1069, (0, 0, 0), (-8, 4, 0), (-12, 8, 0)); body_pose(1200, (0, 0, 0), (-8, 6, 0), (-14, 10, 0)); body_pose(1303, (0, 0, 0), (-6, 4, 0), (-8, 6, 0))
+body_pose(1069, (0, 0, 0), (-8, 4, 0), (-12, 8, 0)); body_pose(1150, (0, 0, 0), (-8, 0, 0), (-12, 2, 0)); body_pose(1200, (0, 0, 0), (-8, 8, 0), (-14, 12, 0))
+body_pose(1250, (0, 0, 0), (-8, 6, 0), (-14, 10, 0)); body_pose(1268, (-5, 0, 0), (-10, 6, 0), (-16, 10, 0))      # leans back as it locks
+for k_, f_ in enumerate(range(1276, 1300, 8)): body_pose(f_, (-4, 0, 0), (-6, 4 + (8 if k_ % 2 else -8), 0), (-8, 6 + (10 if k_ % 2 else -10), 0))   # head shake: unbelievable
+body_pose(1303, (0, 0, 0), (-6, 4, 0), (-8, 6, 0))
+kp(1250, {'LeftShoulder': (0, 0, 0), 'RightShoulder': (0, 0, 0)}); kp(1266, {'LeftShoulder': (0, 0, 6), 'RightShoulder': (0, 0, -6)}); kp(1290, {'LeftShoulder': (0, 0, 0), 'RightShoulder': (0, 0, 0)})
 relaxed('R', 1069); relaxed('R', 1250)
 CH.grip(rig, 1069, 'R', 'relaxed')
 relaxed('L', 1069)
