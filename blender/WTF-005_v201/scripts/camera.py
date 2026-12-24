@@ -1,0 +1,77 @@
+# WTF-005 camera (exec'd from build.py: uses sc, CAM, SH, MC0, MB0, D, HERO, HG, rootA, SCR_C, FEND).
+# Per-shot key poses -> PCHIP per component, baked every frame; hard cuts between shots (the last frame of a shot is CONSTANT,
+# so motion blur never smears across a cut). Track-to with world up: level horizon, no roll.
+def wpos(o, f):
+    sc.frame_set(f); bpy.context.view_layer.update(); return o.matrix_world.translation.copy()
+K = {s: [] for s in SH}
+def ck(s, f, loc, tgt, lens=35.0): K[s].append((f, V(loc), V(tgt), lens))
+M = MC0
+# S1 lab hook: front-right of MAIN at the eyepieces, knob hand + monitor in frame, fast push
+ck(1, 1, (1.38, -0.98, 1.52), (0.48, 0.10, 1.28), 24); ck(1, 84, (1.12, -0.76, 1.46), (0.46, 0.14, 1.28), 24)
+# S2 micro: orbit 25 deg + push 15 %, the mother ~70 % of the width
+for f, a, d, h in ((85, -16, 5.3, 0.7), (200, -4, 4.9, 0.6), (316, 9, 4.5, 0.5)):
+    r = math.radians(a); ck(2, f, M + V((math.sin(r) * d, -math.cos(r) * d, h)), M + V((0, -0.15, 0)), 35)
+# S3 micro: push toward the BABY (stays outside the shell), swing on "it can start" (f440)
+hg = lambda f: wpos(HG, f)
+hb = lambda f: wpos(HERO, f)
+ck(3, 317, M + V((0.75, -3.7, 0.55)), hb(317), 30); ck(3, 438, M + V((0.38, -2.55, 0.28)), hb(438), 30)
+ck(3, 470, M + V((-0.32, -2.42, 0.22)), hb(470).lerp(hg(470), 0.5), 30); ck(3, 646, M + V((-0.22, -2.12, 0.16)), hb(646).lerp(hg(646), 0.6), 30)
+# S4 lab: low arc, MAIN straightens and points at the monitor
+ck(4, 647, (1.48, -0.62, 1.16), (0.28, 0.05, 1.36), 28); ck(4, 720, (1.30, -1.00, 1.18), (0.32, 0.18, 1.38), 28)
+ck(4, 791, (1.05, -1.32, 1.20), (0.40, 0.30, 1.40), 28)
+# S5 micro: pull-out grandbaby -> baby -> whole mother
+ck(5, 792, M + V((-0.18, -1.85, 0.14)), hg(792), 35); ck(5, 880, M + V((-0.05, -2.6, 0.3)), hb(880), 35)
+ck(5, 1023, M + V((0.45, -5.0, 0.85)), M + V((0, -0.1, 0)), 35)
+# S6 lab: MAIN leans to the monitor, monitor upper half, slow push
+ck(6, 1024, (1.40, -0.56, 1.66), (0.38, 0.26, 1.42), 22); ck(6, 1146, (1.30, -0.48, 1.64), (0.38, 0.28, 1.42), 22)
+# S7 micro: wall patch at the pole, micro-push, 4-frame shake on the tear (f1190), pull-back 12 %
+P7 = M + D * 0.45
+ck(7, 1147, M + V((0.35, -4.0, 1.7)), P7, 35); ck(7, 1188, M + V((0.30, -3.8, 1.62)), P7, 35)
+ck(7, 1260, M + V((0.40, -4.35, 1.85)), P7 + D * 0.3, 35)
+# S8 micro: wide, then track the hero baby out of the opening
+ck(8, 1261, M + V((0.9, -5.4, 1.6)), M + D * 0.9, 35)
+for f, off in ((1300, V((0.6, -2.6, 0.3))), (1349, V((0.4, -1.95, 0.15))), (1400, V((0.35, -1.9, 0.1))), (1461, V((0.3, -1.85, 0.05)))):
+    p = hb(f); ck(8, f, p + off, p, 35)
+# S9 micro: mother B (intact, before birth), 3/4 orbit 20 deg
+for f, a in ((1462, -10), (1556, 10)):
+    r = math.radians(a); ck(9, f, MB0 + V((math.sin(r) * 4.6, -math.cos(r) * 4.6, 0.7)), MB0 + V((0, -0.1, 0)), 35)
+# S10 lab: MAIN laughs + the monitor flips to GRANDMA; arc, then push to the monitor in the last second
+ck(10, 1557, (1.05, -0.62, 1.60), (0.30, 0.14, 1.50), 30); ck(10, 1680, (0.98, -0.74, 1.58), (0.32, 0.18, 1.50), 30)
+ck(10, FEND, (1.02, -0.24, 1.45), tuple(SCR_C), 30)
+
+def key_camera():
+    CAM.rotation_mode = 'XYZ'; cd = CAM.data; cd.sensor_fit = 'AUTO'; cd.sensor_width = 36; cd.clip_start = 0.03; cd.clip_end = 200
+    for s, (a, b) in SH.items():
+        ks = sorted(K[s], key=lambda k: k[0])
+        fs = [k[0] for k in ks]
+        if fs[0] > a: ks.insert(0, (a,) + ks[0][1:]); fs.insert(0, a)
+        if fs[-1] < b: ks.append((b,) + ks[-1][1:]); fs.append(b)
+        fl = [pchip(fs, [k[1][i] for k in ks]) for i in range(3)]
+        ft = [pchip(fs, [k[2][i] for k in ks]) for i in range(3)]
+        fn = pchip(fs, [k[3] for k in ks])
+        for f in range(a, b + 1):
+            loc = V([g(f) for g in fl]); tgt = V([g(f) for g in ft])
+            if s == 7 and 1190 <= f <= 1193:      # 4-frame shake on the tear
+                loc = loc + V(((-1) ** f * 0.025, 0, (-1) ** (f + 1) * 0.02))
+            CAM.location = loc; CAM.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+            cd.lens = fn(f); cd.dof.focus_distance = (tgt - loc).length
+            cd.dof.keyframe_insert('focus_distance', frame=f)
+            CAM.keyframe_insert('location', frame=f); CAM.keyframe_insert('rotation_euler', frame=f); cd.keyframe_insert('lens', frame=f)
+    cuts = {b for (a, b) in SH.values()}
+    for idb in (CAM, cd):
+        for fc in iter_fcurves(idb.animation_data.action):
+            for k in fc.keyframe_points:
+                k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
+    # euler continuity (no 360 flips between frames)
+    for fc in iter_fcurves(CAM.animation_data.action):
+        if fc.data_path == 'rotation_euler':
+            prev = None
+            for k in fc.keyframe_points:
+                if prev is not None:
+                    while k.co.y - prev > math.pi: k.co.y -= 2 * math.pi
+                    while k.co.y - prev < -math.pi: k.co.y += 2 * math.pi
+                prev = k.co.y
+    # depth of field: on for micro shots (soft far colonies), focus on the subject
+    cd.dof.use_dof = True; cd.dof.aperture_fstop = 8.0
+key_camera()
+sc.frame_set(1)

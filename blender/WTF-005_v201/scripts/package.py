@@ -9,15 +9,15 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = int(sc.get('FEND', 5301))
+r.fps = 60; sc.frame_start = 1; sc.frame_end = int(sc.get('FEND', 1740))
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 96; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
+sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 32
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5; r.motion_blur_position = 'START'
 r.use_persistent_data = False
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/SUR001_'
+r.filepath = '//render/WTF005_'
 r.use_stamp = False
 if VO and os.path.exists(VO):
     if not sc.sequence_editor: sc.sequence_editor_create()
@@ -87,6 +87,14 @@ for im in list(bpy.data.images):
     except Exception as e: print('skip', im.name, e); continue
     new = bpy.data.images.load(p); new.colorspace_settings.name = cs; new.alpha_mode = 'NONE'
     im.user_remap(new); new.name = im.name + '_k'
+# data carried along with the extracted MAIN rig file (other cast members, SUR-001 stills, its VO) has fake users: drop them
+for coll_name in ('objects', 'meshes', 'materials', 'images', 'sounds', 'collections', 'actions', 'armatures', 'node_groups', 'textures', 'worlds'):
+    for idb in getattr(bpy.data, coll_name):
+        if idb.use_fake_user: idb.use_fake_user = False
+for scn in list(bpy.data.scenes):
+    if scn != bpy.context.scene: bpy.data.scenes.remove(scn)
+for s_ in list(bpy.data.sounds):
+    if 'SUR-001' in s_.name: bpy.data.sounds.remove(s_)
 for im in list(bpy.data.images):
     if im.users == 0: bpy.data.images.remove(im)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
