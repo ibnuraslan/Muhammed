@@ -579,7 +579,7 @@ EMP.body(2760, 18, 14, 0, 0); EMP.body(3000, 22, 18, 0, 0); EMP.body(3220, 8, 6,
 EMP.fb(2789, 'cold_smile', 8); EMP.fb(3014, 'calm', 6); EMP.fb(3112, 'cold_smile', 6)
 palms_desk(2750); palms_desk(3240)
 LEAD.body(2760, 22, 12, 0, 0); head_drift(LEAD, 2770, 3240, (0, 16, 0, 0), (3, 6, 3), 18, 61, lean=24)
-fseq(LEAD, 2750, 2890, 'angry', 16); fseq(LEAD, 2891, 3240, 'confused', 16)
+fseq(LEAD, 2750, 2890, 'angry', 16); fseq(LEAD, 2891, 3240, 'calm', 16)   # 'confused' folded his brows into bulges at f3165
 for f, n in ((2851, 'confused'), (3014, 'eyeswide'), (3060, 'confused'), (3112, 'regret_s'), (3160, 'regret_peak'), (3202, 'despair')): LEAD.fb(f, n, 5)
 # holo icons lift off the tablet at each tick (cyan)
 ICONS = []
