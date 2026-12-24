@@ -1242,7 +1242,7 @@ ck(1651, W(1651, 1.4, 0.2, 1.45), face(1651, 1.5), 32)
 ck(1652, W(1652, -3.0, 0.9, 0.6), W(1652, 4.0, 0.3, 3.2), 18, jump=True)               # v202: MAIN low in frame, the courses fall and the wall climbs beyond him
 ck(1720, W(1720, -3.3, 1.0, 0.6), W(1720, 4.0, 0.3, 4.0), 18)
 ck(1800, W(1800, -5.5, 1.6, 1.0), W(1800, 4.0, 0.3, 5.5), 16)
-ck(1880, W(1880, -9.0, 2.4, 1.8), W(1880, 4.0, 0.3, 7.0), 16)
+ck(1880, W(1880, -4.2, 1.4, 1.0), W(1880, 4.0, 0.3, 5.5), 16)   # v204: stays close to MAIN
 ck(1940, W(1940, 1.9, 0.7, 0.45), face(1940, 1.55) + V((0, 0, 0.3)), 24, jump=True)   # v204: MAIN large, awe at the finished ring
 ck(1984, W(1984, 1.5, 0.6, 0.45), face(1984, 1.55) + V((0, 0, 0.3)), 28)
 # ---- B05 tilt up to Earth, whip, Earth yard: descend to MAIN scooping filters
@@ -1270,7 +1270,8 @@ ck(2699, W(2699, 1.8, -0.8, 0.9), face(2699, 1.4), 28)
 # ---- B07 chute into the ship, ship on the pad, MAIN waves, launch, whip up
 # v204: no 'up and over' move: cut from MAIN to the chute
 ck(2700, PADC + V((26.0, -30.0, 22.0)), (CH0 + CH1) / 2, 24, jump=True)   # v204: cut from MAIN to the chute when he moves to the pad
-ck(2770, PADC + V((12.0, -22.0, 6.0)), W(2770, 0, 0, 1.4), 26)
+ck(2769, PADC + V((18.0, -26.0, 14.0)), (CH0 + CH1) / 2, 24)
+ck(2770, W(2770, 3.0, -1.2, 1.5), face(2770, 1.4), 26, jump=True)   # v204: cut to MAIN at the pad (no tiny wide)
 ck(2830, W(2830, 3.2, -1.4, 1.5), face(2830, 1.5), 28)
 ck(2880, PADC + V((22.0, -30.0, 2.0)), PADC + V((0, 0, 6)), 22)
 ck(2930, PADC + V((16.0, -18.0, 22.0)), PADC + V((0, 0, 31)), 24)
