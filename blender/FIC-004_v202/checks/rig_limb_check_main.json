@@ -1,0 +1,120 @@
+{
+ "step": 4,
+ "frames_checked": 929,
+ "hits": {
+  "789": {
+   "body>Ticket": 341
+  },
+  "793": {
+   "body>Ticket": 546
+  },
+  "797": {
+   "body>Ticket": 546
+  },
+  "801": {
+   "body>Ticket": 546
+  },
+  "805": {
+   "body>Ticket": 546
+  },
+  "809": {
+   "body>Ticket": 546
+  },
+  "813": {
+   "body>Ticket": 546
+  },
+  "817": {
+   "body>Ticket": 546
+  },
+  "821": {
+   "body>Ticket": 546
+  },
+  "825": {
+   "body>Ticket": 546
+  },
+  "829": {
+   "body>Ticket": 546
+  },
+  "833": {
+   "body>Ticket": 546
+  },
+  "837": {
+   "body>Ticket": 546
+  },
+  "841": {
+   "body>Ticket": 546
+  },
+  "845": {
+   "body>Ticket": 546
+  },
+  "849": {
+   "body>Ticket": 546
+  },
+  "853": {
+   "body>Ticket": 546
+  },
+  "857": {
+   "body>Ticket": 546
+  },
+  "861": {
+   "body>Ticket": 546
+  },
+  "865": {
+   "body>Ticket": 546
+  },
+  "901": {
+   "body>Ticket": 547
+  },
+  "905": {
+   "body>Ticket": 558
+  },
+  "909": {
+   "body>Ticket": 580
+  },
+  "913": {
+   "body>Ticket": 604
+  },
+  "917": {
+   "body>Ticket": 645
+  },
+  "921": {
+   "body>Ticket": 683
+  },
+  "925": {
+   "body>Ticket": 727
+  },
+  "929": {
+   "body>Ticket": 776
+  },
+  "933": {
+   "body>Ticket": 820
+  },
+  "1025": {
+   "body>Counter": 330
+  },
+  "1029": {
+   "body>Counter": 645
+  },
+  "1145": {
+   "body>Counter": 384
+  }
+ },
+ "ranges": [
+  [
+   789,
+   865
+  ],
+  [
+   901,
+   933
+  ],
+  [
+   1025,
+   1029
+  ],
+  [
+   1145,
+   1145
+  ]
+ ]
+}
