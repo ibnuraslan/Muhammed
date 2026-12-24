@@ -103,3 +103,9 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
   - f914–953: after the retime, $250,000 never showed on the price board; the board states are now 24 frames earlier, so $250,000 and its lime glow read before his eyes bug out.
   - f1086–1131: in the signature macro his fist hovered off the screen with no stylus visible while the scribble appeared. Under the simplify rule, this is now a low front view of his face while he signs (hands below the counter edge).
   These sub-ranges are re-rendered after range 2 finishes.
+
+## 02:05 UTC: scan of ranges 3–4 found two more faults, now fixed in the packed blend
+- A low-res scan of f1609–3215 (one frame in 12) found:
+  - f1907–1967 (crane over the CROWE 1 hood) was near-black for 0.6 s. The car model carried a 27 m² flat dark ground plate (now deleted), and the crane sat over the black hood (re-aimed: now a bright street-side rise onto the front bumper).
+  - The CROWE 1 plate floated in the air ahead of the car: the model's front is +Y, not +X. Both plates now sit on the real front bumper.
+- Range 2: 244/402 frames. Ranges 3 and 4 will be rendered here from this fixed file unless helper segments land first.
