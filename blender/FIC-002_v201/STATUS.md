@@ -113,3 +113,9 @@
 - The car stills exposed a fault: the daughter and the guest stood visible 40 m away through the cross street during the car scenes
   (their room is hidden, the actors were not). Fixed in build 12: every actor is visible only in its own scenes. Re-render VO
   f2029–2297 from the rebuilt file (film13) once it is ready.
+
+## 02:10 UTC
+- film13 (build 12 retimed: + actors hidden outside their scenes) ready. An out-of-memory kill (seat stills + rebuild on top of
+  3 renders) stopped two workers; restarted with exactly 3 workers on film13 (identical to film11 for 629–2027):
+  629–1391 (pv11), 1393–2027 (pv9, 103 done), 2029–2297 car fix (pv13), plus range 4 2299–2779 from film9 (wreck/receipt; actors
+  not in view there). ≈ 900 frames left ≈ 2.3 h → all frames ≈ 04:25 UTC, then assemble, full watch, 2K, package.
