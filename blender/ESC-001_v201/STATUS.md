@@ -109,3 +109,10 @@
   over-shoulder to his face passed through his head → routed in front over the desk; the slump showed only the top of his head
   → head lifted. Pack v19. Redo list now 1,302 preview frames (the 04:00 note said 1,145; the real count then was 1,179).
   ETA: redo ≈ 08:10, then join + VO/SFX/captions + full watch + 2K ≈ 09:00 UTC.
+
+## 05:15 UTC
+- All four ranges rendered (range 4 done 04:25). Redo pass running from pack v19 since 04:25: 234/1,302 at 05:11 (~5 frames/min)
+  → ETA ≈ 08:40 UTC, then join + VO/SFX/captions + full watch + 2K ≈ 09:30 UTC.
+- Watched the redone frames f1–565: the new push-in hook (MAIN on screen, camera moving from frame 1, red-X insert ~0.5 s), the
+  printer from a step back, the move round behind him to the ream, the tower crane, the pallet bay, the jaw drop. No outlines,
+  no faults.
