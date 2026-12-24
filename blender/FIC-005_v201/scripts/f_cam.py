@@ -88,7 +88,7 @@ for i, smp in enumerate(ALL):
     if len(xs) < 2: xs = [xs[0], xs[0] + 1]; smp = [smp[0], smp[0]]
     cl = [pchip(xs, [s[1][j] for s in smp]) for j in range(3)]; ct = [pchip(xs, [s[2][j] for s in smp]) for j in range(3)]
     cL = pchip(xs, [s[3] for s in smp]); cF = pchip(xs, [s[4] for s in smp])
-    swing_out = rng.choice((-1, 1)) * math.radians(22); swing_in = -swing_out
+    swing_out = rng.choice((-1, 1)) * 0.0; swing_in = -swing_out   # joins are clean hard cuts (a 1-frame whip read as a glitch without motion blur)
     for f in range(f0, f1 + 1):
         loc = V([c(f) for c in cl]); tgt = V([c(f) for c in ct])
         loc += V((0.004 * math.sin(f * 0.11 + i), 0.004 * math.sin(f * 0.07 + 2 * i), 0.003 * math.sin(f * 0.13 + i)))
@@ -96,8 +96,7 @@ for i, smp in enumerate(ALL):
         if i + 1 < len(ALL) and f > f1 - 5: sw = swing_out * ((f - (f1 - 5)) / 5.0) ** 2
         if i > 0 and f < f0 + 6: sw = swing_in * (1 - (f - f0) / 6.0) ** 2
         if sw: q = Quaternion((0, 0, 1), sw) @ q
-        e = q.to_euler()
-        if prev_e is not None: e.make_compatible(prev_e)
+        e = q.to_euler('XYZ', prev_e) if prev_e is not None else q.to_euler()
         prev_e = e
         CAM.location = loc; CAM.rotation_euler = e; camd.lens = cL(f)
         fs_ = cF(f)

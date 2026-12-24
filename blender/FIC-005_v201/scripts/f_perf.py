@@ -42,12 +42,12 @@ L_.body(420, lean=12, pitch=8, yaw=-6); L_.blink(52, 150, 240, 345, 410, 520)
 # S2/S3: Leo parked out of the exhibit inserts
 L_.stance(445, *FAR, 0, 0)
 # S4 (858-1037): beside the crate, shrug on "Nobody knows"
-L_.stance(858, 5.10, -1.25, 0, 35); L_.legs(858, 'stand'); idle(L_, 858); L_.body(858, lean=2, yaw=10)
+L_.stance(858, 5.10, -1.25, 0, 235); L_.legs(858, 'stand'); idle(L_, 858); L_.body(858, lean=2, yaw=10)
 for side, sg in (('R', -1), ('L', 1)):
     L_.handL(side, 876, (0.28, sg * 0.32, 1.02), (0.5, sg * 0.5, 0.15), (0, 0, 1), pk='low'); L_.grip(876, side, 'flat')
     L_.handL(side, 925, (0.28, sg * 0.32, 1.02), (0.5, sg * 0.5, 0.15), (0, 0, 1), pk='low')
 idle(L_, 945)
-L_.body(876, lean=-2, pitch=-4, tilt=8, yaw=12); L_.body(925, lean=0, pitch=0, tilt=-4, yaw=30); L_.body(960, lean=2, pitch=2, yaw=-40); L_.body(1010, lean=2, pitch=0, yaw=-55)
+L_.body(876, lean=-2, pitch=-4, tilt=8, yaw=12); L_.body(925, lean=0, pitch=0, tilt=-4, yaw=30); L_.body(960, lean=2, pitch=2, yaw=-25); L_.body(1010, lean=2, pitch=0, yaw=-35)
 L_.fb(858, 'neutral', 6); L_.fb(872, 'confused', 6); L_.fb(930, 'nervous2', 8); L_.fb(985, 'confused', 8); L_.blink(900, 990)
 # S5 (1038-1396): walks, double take, reads the locked case, day screen
 walkto(L_, 1038, 1104, (6.05, 2.35), (7.85, 3.05), 22)
@@ -295,7 +295,6 @@ DEV = []
 def dev(name, c, w, h, rot, f0, f1, col='#3FE0FF'):
     o = PR.outline(name, c, w, h, C_FX, rot=rot, col=col); PR.pop(o, f0, f1, FEND); DEV.append(o); return o
 dev('HL_Phone', H['phone'].location + V((0.02, 0, 0)), 0.12, 0.22, (90, 0, 90), 336, 420)
-dev('HL_Plaque', OB['TrophyPlaque'].matrix_world.translation + V((0, -0.01, 0)), 0.2, 0.11, (90, 0, 0), 760, 846)
 dev('HL_Patch', TEE_C + V((0.06, -0.05, 0.03)), 0.12, 0.1, (0, 0, 90), 1560, 1630, col='#FF3B3B')
 dev('HL_Stitch', TEE_C + V((-0.05, 0.05, 0.03)), 0.12, 0.07, (0, 0, 90), 1640, 1700)
 dev('HL_Label', H['empty_v']['label'].location + V((0, -0.006, 0)), 0.38, 0.21, (90, 0, 0), 3452, FEND, col='#6CFFB0')
