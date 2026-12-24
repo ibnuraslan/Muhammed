@@ -73,7 +73,7 @@ for f, v in ((1, 1.0), (1699, 1.0), (1700, 0.55), (1805, 0.55), (1806, 1.0)):
 fcs = drive(sun.data, 'energy', '(4.6*(1-space) + 5.0*space)*sunk')
 v2 = fcs.driver.variables.new(); v2.name = 'sunk'; v2.targets[0].id_type = 'SCENE'; v2.targets[0].id = sc; v2.targets[0].data_path = '["sunk"]'
 # sun per place: mill (skylight sun from the left), space A (lights the face toward the camera), stadium, space B
-SUNK = [(1, 52, -115), (J_SPACE1, 12, -70), (J_STAD1, 48, -125), (J_SPACE2, 10, -40), (J_STAD2, 48, -125)]
+SUNK = [(1, 52, -115), (J_SPACE1, 15, 45), (J_STAD1, 48, -125), (J_SPACE2, 10, -40), (J_STAD2, 48, -125)]
 for f, elev, az in SUNK:
     sun.rotation_euler = Euler((math.radians(90 - elev), 0, math.radians(az)), 'XYZ'); sun.keyframe_insert('rotation_euler', frame=f)
 for fc in iter_fcurves(sun.animation_data.action):
