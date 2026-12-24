@@ -281,3 +281,11 @@ Repo note: GitHub warns that the repo is near its size quota (four packed-blend 
   - ranges 2–4 chained.
 - Measured ~15 s/frame on average → **all segments ≈ 15:45 UTC**, then concat + VO/SFX/captions + watch + 2K + final packed blend (~1 h).
 - No helper segments on the branch.
+
+## 07:50 UTC (T+20:03): build 24b, ranges 2–4 rendering
+- Watched range 2 so far (bank, rally); fixed:
+  - **Every extra had blank white eyes** (zombie look): the eye shader builds the iris from object coordinates, which break when an extra's eyes are joined into the body. Extras now get a plain dark eye.
+  - **Rally phone video:** the push aimed at a fixed point and landed on a crowd face, with the double walking out of it. It now tracks the double, and the crowd corridor between camera and double is clear.
+  - **Results-grid shot:** it started with the camera inside his head. It now starts further back.
+- Range 1 is final (seg_317_1765.mkv, re-encoded with the apartment fix).
+- Ranges 2–4 render from build 24b; ≈2090 frames left at ~14 s → ≈16:00 UTC. Then assembly + watch + 2K + final packed blend.
