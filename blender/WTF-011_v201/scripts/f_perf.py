@@ -87,7 +87,7 @@ for f, le, pi, ya, ti in ((158, 4, 2, 0, 0), (300, 4, 4, 10, 0), (378, 2, -4, -3
                           (932, -6, -30, 10, 0), (1000, -8, -34, -10, 3), (1068, 0, -10, 0, 0)):
     m.body(f, le, pi, ya, ti)
 m.stance(378, 0.0, 2.6, LO, 70); m.stance(400, 0.0, 2.6, LO, -121)
-m.walk_cycle(380, 400, 'walk', 1.6); m.legs(402, 'stand')
+m.legs(378, 'stand'); m.walk_cycle(380, 400, 'walk', 1.6); m.legs(402, 'stand')
 for sd, sg in (('L', 1), ('R', -1)):
     m.rest(sd, 1)
     m.handL(sd, 392, (0.20, sg * 0.24, 1.0), (0.3, sg * 0.1, 1.0), (1, 0, 0.2), 1.0, 'low')
@@ -100,7 +100,7 @@ m.fb(160, 'content', 8); m.fb(300, 'content', 8); m.fb(378, 'startle', 4); m.fb(
 m.fb(540, 'freeze', 8); m.fb(600, 'nervous', 8); m.fb(660, 'nervous2', 8)
 m.blink(230, 470, 640)
 # TVs/consoles/kitchen/lights tour: he turns toward the TVs (700-730), glances at the kitchen, looks up at the bulbs
-m.stance(700, 0.0, 2.6, LO, -121); m.stance(730, 0.0, 2.6, LO, 60); m.walk_cycle(700, 730, 'walk', 1.6); m.legs(732, 'stand')
+m.legs(699, 'stand'); m.stance(700, 0.0, 2.6, LO, -121); m.stance(730, 0.0, 2.6, LO, 60); m.walk_cycle(700, 730, 'walk', 1.6); m.legs(732, 'stand')
 m.fb(716, 'proud', 8); m.fb(760, 'grin', 8); m.fb(820, 'proud', 8); m.fb(890, 'nervous', 8); m.fb(935, 'awe_smile', 8); m.fb(1000, 'content', 8)
 m.blink(800, 980)
 # 1110: (off camera, the cable shot) he is under the living room spot, facing the cut side; looks up listening 1345-1611
@@ -111,7 +111,7 @@ for f, le, pi, ya, ti in ((1110, 2, 0, 0, 0), (1345, 0, -22, 10, 8), (1400, -2, 
     m.body(f, le, pi, ya, ti)
 m.fb(1345, 'curious', 8); m.fb(1400, 'listen', 10); m.fb(1480, 'smirk', 10); m.fb(1560, 'listen', 8)
 # B16 callback: the hatch bursts again at 1651, he spins toward it (yaw -60, face still to the cut side) and raises his hands
-m.stance(1652, 0.4, 3.0, LO, 20); m.stance(1676, 0.4, 3.0, LO, -60); m.walk_cycle(1652, 1676, 'walk', 1.8); m.legs(1678, 'stand')
+m.legs(1650, 'stand'); m.stance(1652, 0.4, 3.0, LO, 20); m.stance(1676, 0.4, 3.0, LO, -60); m.walk_cycle(1652, 1676, 'walk', 1.8); m.legs(1678, 'stand')
 for sd, sg in (('L', 1), ('R', -1)):
     m.rest(sd, 1652)
     m.handL(sd, 1666, (0.20, sg * 0.24, 1.0), (0.3, sg * 0.1, 1.0), (1, 0, 0.2), 1.0, 'low')
@@ -143,7 +143,7 @@ for f, lc in ((1455, (0.30, 0.22, 1.04)), (1480, (0.34, 0.16, 1.12)), (1505, (0.
     w.handL('L', f, lc, (0.7, -0.1, 0.4), (0.2, -0.3, 0.9), 1.0, 'low')
 w.grip(1455, 'L', 'flat'); w.rest('L', 1620)
 # the walk to the spot right above him (1330-1425), then she faces the off-screen right (+Y, the dad) and talks
-w.walk(1330, 1425, (-0.6, 4.0), (0.4, 3.0)); w.stance(1330, -0.6, 4.0, UP, -45); w.walk_cycle(1330, 1425, 'walk', 1.8)
+w.legs(1328, 'stand'); w.walk(1330, 1425, (-0.6, 4.0), (0.4, 3.0)); w.stance(1330, -0.6, 4.0, UP, -45); w.walk_cycle(1330, 1425, 'walk', 1.8)
 w.stance(1426, 0.4, 3.0, UP, -45); w.stance(1446, 0.4, 3.0, UP, 50); w.legs(1426, 'walk', 0.8); w.legs(1440, 'stand')
 w.fb(1150, 'puzzled', 8); w.fb(1212, 'frown_s', 8); w.fb(1250, 'confused', 8); w.fb(1280, 'puzzled', 6); w.fb(1330, 'neutral', 8)
 talk(w, 1460, 1605, ('talk_a', 'talk_e', 'talk_o', 'talk_a', 'talk_e'), 8, 'warm')
