@@ -323,6 +323,15 @@ def ring_dev(name, target, r_world, col, on_off, label=None, label_side=1, label
     return piv, t
 # S2: BABY (yellow) on "smaller version" f140, MOTHER (cyan) on "its own body" f242; S3: BABY stays, GRANDBABY (magenta) on "another baby" f497
 ring_dev('R_BabyA', HERO, RD * 1.2, '#ffd21f', [(140, 646)], 'BABY', -1, tag_scale=0.3, front=0.42, tag_xy=(-0.15, 0.22))
+# S2 needs a bigger BABY tag than the S3 close-up: hide R_BabyA's tag in S2 (constant 0 until f316, 1 from f317 = S3 unchanged)
+_tp = bpy.data.objects['R_BabyA_TagPiv']; _tp.animation_data_clear()
+for _f, _k in ((1, 0.0), (316, 0.0), (317, 1.0)):
+    _tp.scale = (_k, _k, _k); _tp.keyframe_insert('scale', frame=_f)
+for _fc in iter_fcurves(_tp.animation_data.action):
+    for _kp in _fc.keyframe_points: _kp.interpolation = 'CONSTANT'
+for _f, _k in ((640, 1.0), (646, 0.0)):        # the original end-of-S3 shrink
+    _tp.scale = (_k, _k, _k); _tp.keyframe_insert('scale', frame=_f)
+ring_dev('R_BabyS2', HERO, 0.001, '#ffd21f', [(140, 317)], 'BABY', -1, tag_scale=0.7, front=0.95, tag_xy=(-0.26, 0.36))
 ring_dev('R_MotherA', rootA, RM * 1.12, '#22e6ff', [(242, 316)], 'MOTHER', 0, tag_scale=1.6)
 ring_dev('R_GrandA', HG, RG * 1.25 * 1.5, '#ff3fd2', [(497, 646)], 'GRANDBABY', 1, tag_scale=0.19, front=0.55, tag_xy=(0.08, -0.13))
 # S5: three generations, staggered pops on "three generations" (f792 ->)
@@ -347,10 +356,9 @@ def show_only(o, ranges): show_ranges(o, ranges, FEND)
 show_only(s_nested, [(1, 1023), (1147, 1566)])
 show_only(s_crowd, [(1024, 1146)])
 show_only(s_gma, [(1567, FEND)])
-for f, ry in ((1559, 0), (1566, 88)):
-    s_nested.rotation_euler = (math.radians(90), 0, math.radians(-90 + ry)); s_nested.keyframe_insert('rotation_euler', frame=f)
-for f, ry in ((1567, -88), (1575, 0)):
-    s_gma.rotation_euler = (math.radians(90), 0, math.radians(-90 + ry)); s_gma.keyframe_insert('rotation_euler', frame=f)
+# hard swap on f1567 (a rotating card showed the black bezel = a black panel); the new screen pops 4 % and settles
+for f, k in ((1567, 1.05), (1571, 1.0)):
+    s_gma.scale = (k, k, 1); s_gma.keyframe_insert('scale', frame=f)
 
 # ================= CAMERA
 exec(open(os.path.join(HERE, 'camera.py')).read())

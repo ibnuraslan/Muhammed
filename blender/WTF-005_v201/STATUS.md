@@ -16,3 +16,13 @@ Branch `claude/wtf-005-v201`. Nothing has been sent to the client. No paid rende
   S10 profile face (head turned to camera, jaw-bone laugh keys; face shape keys are only mm-scale), grey hair, package 99 MB → 27.8 MB
   (SUR-001 scene and cast that came along with the rig file removed).
 - Split render per protocol: `render_range.sh` + `RENDER_READY.md`. Range 1 rendering here.
+
+## 00:55 UTC (T+1:30)
+- Motion proxy (270×480, every 4th frame) watched for f437–1740 and fixed: S3 static 3.5 s hold → push-in to the baby with readable
+  1→2→4→8 division (bright dividing cells); S6 nearly static with the monitor off-frame → progressive lean, face visible, feed in frame;
+  S10 punchline off-screen (the MOTHER→GRANDMA swap happened on a monitor out of frame, and a rotating card showed the black bezel) →
+  MAIN + monitor framed together, hard swap + 4 % pop.
+- Limb check (arms/hands vs torso/head/legs, arm vs arm, hands vs bench top/monitor; every 4th frame, in frustum): **0 hits** (`checks/limb_Main.json`).
+- Style gate: raw lab frames fail (too bright/grey), micro frames 4/5. The per-shot grade in `scripts/assemble.sh` passes 4–5/5 on both.
+- Split render: range 1 here (~13 s/frame), range 2 helper (started 00:48, ~17 s/frame), range 3 helper (started 00:51),
+  range 4 here after range 1. ETA all segments ≈ 02:15 UTC, then assemble, watch every frame, 2K.

@@ -9,8 +9,8 @@ M = MC0
 # S1 lab hook: front-right of MAIN at the eyepieces, knob hand + monitor in frame, fast push
 ck(1, 1, (1.38, -0.98, 1.52), (0.48, 0.10, 1.28), 24); ck(1, 84, (1.12, -0.76, 1.46), (0.46, 0.14, 1.28), 24)
 # S2 micro: orbit 25 deg + push 15 %, the mother ~70 % of the width
-for f, a, d, h in ((85, -16, 5.3, 0.7), (200, -4, 4.9, 0.6), (316, 9, 4.5, 0.5)):
-    r = math.radians(a); ck(2, f, M + V((math.sin(r) * d, -math.cos(r) * d, h)), M + V((0, -0.15, 0)), 35)
+for f, a, d, h in ((85, -26, 4.5, 0.55), (200, -4, 3.95, 0.4), (316, 18, 3.55, 0.3)):
+    r = math.radians(a); ck(2, f, M + V((math.sin(r) * d, -math.cos(r) * d, h)), M + V((0, -0.12, 0.05)), 30)
 # S3 micro: push toward the BABY (stays outside the shell), swing on "it can start" (f440)
 hg = lambda f: wpos(HG, f)
 hb = lambda f: wpos(HERO, f)
@@ -37,7 +37,8 @@ for f, off in ((1300, V((0.6, -2.6, 0.3))), (1349, V((0.4, -1.95, 0.15))), (1400
 for f, a in ((1462, -10), (1556, 10)):
     r = math.radians(a); ck(9, f, MB0 + V((math.sin(r) * 4.6, -math.cos(r) * 4.6, 0.7)), MB0 + V((0, -0.1, 0)), 35)
 # S10 lab: MAIN laughs + the monitor flips to GRANDMA; arc, then push to the monitor in the last second
-ck(10, 1557, (1.05, -0.62, 1.60), (0.30, 0.14, 1.50), 30); ck(10, 1680, (0.98, -0.74, 1.58), (0.32, 0.18, 1.50), 30)
+ck(10, 1557, (1.56, -0.74, 1.68), (0.44, 0.33, 1.44), 21); ck(10, 1590, (1.48, -0.74, 1.66), (0.42, 0.30, 1.45), 21)
+ck(10, 1640, (1.10, -0.66, 1.60), (0.32, 0.18, 1.50), 28); ck(10, 1685, (1.04, -0.72, 1.58), (0.32, 0.18, 1.50), 28)
 ck(10, FEND, (1.02, -0.24, 1.45), tuple(SCR_C), 30)
 
 def key_camera():
