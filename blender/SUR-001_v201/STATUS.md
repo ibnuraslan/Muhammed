@@ -67,3 +67,9 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Watched range-1 frames 1–469 (S1–S4 start): clean. The S2 sticker-panel fix first covered his face (panel too large at 0.25 m) →
   re-staged to the upper-right corner, 0.25 m from the lens (in front of everything, clear of the face; checked on f190/250/300).
   f171–313 re-rendering from the fixed package for the splice.
+
+## 00:55 UTC (T+4:50)
+- Range 1: 327/469 frames → ETA ≈ 01:25 UTC; the S2 panel splice (f171–313) is 27/72 frames in. No helper segments yet.
+- Ranges 2–4 are queued to render here automatically after range 1 (each is skipped if a helper has pushed it first).
+- Watched range-1 frames f471–653 (S3 wide + talking close-up, S4 face → hands): clean. Note: f617–621 the forearm lift is quick after the
+  retime (a short motion blur on the rising arm, no lens sweep); hands open/close read; arms connect to his body in frame.
