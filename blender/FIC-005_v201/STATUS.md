@@ -79,3 +79,10 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
   build 7, rendering). ETA for all frames ≈ 02:31 UTC. Then the cut is assembled (VO + SFX + captions), watched again in full,
   and the 2K and preview pushed.
 - Package re-made from build 7 (the exact file behind the preview).
+
+## 02:45 UTC, Dec 24: preview + 2K done
+- All four ranges spliced (range 1 here, R2–R4 helpers, plus 460 re-rendered fix frames from builds 6–7). Assembled with the VO,
+  SFX and captions: `FIC-005_v201_preview.mp4` (52.3 s, 23 MB) and `FIC-005_v201_2K.mp4` (1440×2560, 73 MB).
+- Watched the final preview start to finish (every frame, contact pages): no seams, stray frames or flashes. Style gate PASS 5/5.
+- Package = build 7 (the exact source of every re-rendered frame). Known limits are listed in README.md.
+- Not sent to the client.
