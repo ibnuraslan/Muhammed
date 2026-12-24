@@ -229,3 +229,12 @@ Plan:
   - then ranges 2, 3, 4 chained in this container.
 - Range 1 ETA ≈ 03:50; full film alone ≈ 13:00 UTC Dec 24.
 - No helper segments on the branch yet.
+
+## 03:45 UTC (T+15:58)
+- Fixed by watching: **f1486–1530, the lens was inside a street lamp** (grey blur filling the frame). The lamp stood between the lead and the street man.
+  - The lamp moved 2.2 m down the street.
+  - The two-shot is re-framed from the facade side at 16 mm so both men are in frame (the old 0.95 m / 30 mm framing showed only the wall between them).
+- Build **17d** = source (`scripts/`); every range-1 frame after these fixes renders from it. Ranges 2–4 render from 17d in this container, chained.
+- Range 1 is nearly complete (685/725, last chunk running). Watched: booth, office S2, street, café, thief scene.
+- No helper segments on the branch. Ranges 2–4 alone ≈ 2170 frames × ~15 s ≈ 9 h → full preview ≈ 13:00 UTC.
+- The final packed blend is re-made from the final build once all frames are watched (package.py now verified identical to its build).
