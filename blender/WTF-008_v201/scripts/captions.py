@@ -53,8 +53,8 @@ for W, H in ((540, 960), (1440, 2560)):
     ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
     assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
     # director review v2: slow digital push-in on the static tray/ruler ending (36.75 s -> end, +10 %)
-    zp = "zoompan=z='if(gte(it,36.75),1+0.10*min((it-36.75)/1.58,1),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=540x960:fps=30"
-    pre = zp + (",scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "")
+    # v4: the ruler ending now has a real 3D orbit + push (camera.py), so the v2 post zoom is removed
+    pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")

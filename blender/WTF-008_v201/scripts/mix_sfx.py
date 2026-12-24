@@ -39,7 +39,7 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
 C = []
 # WTF-008 cues (film frames @60 fps, built to the client VO, no retime). Visible source only (client rule).
 C += [(f, 'beep', -32) for f in list(range(1060, 1180, 50)) + list(range(1340, 1499, 50))]      # vitals monitor in frame (OR shots)
-C += [(91, 'pop', -24), (401, 'pop', -24), (439, 'pop', -23), (1181, 'pop', -25), (1503, 'pop', -23), (1540, 'pop', -23), (1568, 'pop', -23),
+C += [(91, 'pop', -24), (401, 'pop', -24), (439, 'pop', -23), (1181, 'pop', -25), (1503, 'pop', -23), (1540, 'pop', -23),
       (1625, 'pop', -21), (2075, 'pop', -28)]                                                    # on-screen graphics appearing
 C += [(14, 'cloth', -26), (600, 'cloth', -28), (648, 'cloth2', -28), (680, 'cloth', -30), (770, 'cloth2', -26), (830, 'cloth', -28),
       (1276, 'cloth', -27), (2160, 'cloth2', -28)]                                               # body moves (lean, nods, roll, head shake)

@@ -1,4 +1,4 @@
-[0:v]zoompan=z='if(gte(it,36.75),1+0.10*min((it-36.75)/1.58,1),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=540x960:fps=30,scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0[v0];
+[0:v]scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0[v0];
 [v0][1:v]overlay=0:0:enable='between(t,0.000,0.879)'[v1];
 [v1][2:v]overlay=0:0:enable='between(t,0.880,1.959)'[v2];
 [v2][3:v]overlay=0:0:enable='between(t,1.960,2.699)'[v3];
