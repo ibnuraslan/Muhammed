@@ -1,0 +1,311 @@
+{
+ "step": 6,
+ "frames_checked": 335,
+ "hits": {
+  "145": {
+   "Main>Bottle": 127
+  },
+  "151": {
+   "Main>Bottle": 127
+  },
+  "157": {
+   "Main>Bottle": 127
+  },
+  "163": {
+   "Main>Bottle": 127
+  },
+  "169": {
+   "Main>Bottle": 127
+  },
+  "175": {
+   "Main>Bottle": 127
+  },
+  "181": {
+   "Main>Bottle": 127
+  },
+  "187": {
+   "Main>Bottle": 127
+  },
+  "193": {
+   "Main>Bottle": 127
+  },
+  "199": {
+   "Main>Bottle": 127
+  },
+  "205": {
+   "Main>Bottle": 127
+  },
+  "211": {
+   "Main>Bottle": 127
+  },
+  "217": {
+   "Main>Bottle": 127
+  },
+  "223": {
+   "Main>Bottle": 127
+  },
+  "229": {
+   "Main>Bottle": 127
+  },
+  "235": {
+   "Main>Bottle": 127
+  },
+  "241": {
+   "Main>Bottle": 127
+  },
+  "247": {
+   "Main>Bottle": 127
+  },
+  "253": {
+   "Main>Bottle": 127
+  },
+  "259": {
+   "Main>Bottle": 127
+  },
+  "595": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "601": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "607": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "613": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "619": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "625": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "631": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "637": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "643": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "649": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "655": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "661": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "667": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "673": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "679": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "685": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "691": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "697": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "703": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "709": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "715": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "721": {
+   "Main>defaultMaterial.007": 2631
+  },
+  "727": {
+   "Main.L_arm>legs": 65,
+   "Main.R_arm>legs": 313
+  },
+  "733": {
+   "Main.L_arm>legs": 84,
+   "Main.R_arm>legs": 334
+  },
+  "739": {
+   "Main.L_arm>legs": 92,
+   "Main.R_arm>legs": 349
+  },
+  "745": {
+   "Main.L_arm>legs": 95,
+   "Main.R_arm>legs": 364
+  },
+  "751": {
+   "Main.L_arm>legs": 98,
+   "Main.R_arm>legs": 363
+  },
+  "757": {
+   "Main.L_arm>legs": 98,
+   "Main.R_arm>legs": 364
+  },
+  "763": {
+   "Main.L_arm>legs": 99,
+   "Main.R_arm>legs": 362
+  },
+  "769": {
+   "Main.L_arm>legs": 100,
+   "Main.R_arm>legs": 367
+  },
+  "775": {
+   "Main.L_arm>legs": 103,
+   "Main.R_arm>legs": 371
+  },
+  "781": {
+   "Main.L_arm>legs": 106,
+   "Main.R_arm>legs": 381
+  },
+  "787": {
+   "Main.L_arm>legs": 110,
+   "Main.R_arm>legs": 383
+  },
+  "793": {
+   "Main.L_arm>legs": 114,
+   "Main.R_arm>legs": 387
+  },
+  "799": {
+   "Main.L_arm>legs": 118,
+   "Main.R_arm>legs": 389
+  },
+  "805": {
+   "Main.L_arm>legs": 127,
+   "Main.R_arm>legs": 394
+  },
+  "811": {
+   "Main.L_arm>legs": 136,
+   "Main.R_arm>legs": 405
+  },
+  "817": {
+   "Main.L_arm>legs": 143,
+   "Main.R_arm>legs": 408
+  },
+  "823": {
+   "Main.L_arm>legs": 148,
+   "Main.R_arm>legs": 415
+  },
+  "829": {
+   "Main.L_arm>legs": 152,
+   "Main.R_arm>legs": 419
+  },
+  "835": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 424
+  },
+  "841": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 424
+  },
+  "847": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 424
+  },
+  "853": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 424
+  },
+  "859": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 424
+  },
+  "865": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 424
+  },
+  "871": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 430
+  },
+  "877": {
+   "Main.L_arm>legs": 155,
+   "Main.R_arm>legs": 432
+  },
+  "883": {
+   "Main.L_arm>legs": 157,
+   "Main.R_arm>legs": 435
+  },
+  "1021": {
+   "Main.L_arm>legs": 58,
+   "Main.R_arm>torso": 6,
+   "Main.R_arm>legs": 312
+  },
+  "1027": {
+   "Main.L_arm>legs": 51,
+   "Main.R_arm>legs": 307
+  },
+  "1033": {
+   "Main.L_arm>legs": 48,
+   "Main.R_arm>legs": 305
+  },
+  "1039": {
+   "Main.L_arm>legs": 48,
+   "Main.R_arm>legs": 303
+  },
+  "1045": {
+   "Main.L_arm>legs": 48,
+   "Main.R_arm>legs": 304
+  },
+  "1051": {
+   "Main.L_arm>legs": 54,
+   "Main.R_arm>legs": 307
+  },
+  "1057": {
+   "Main.L_arm>legs": 64,
+   "Main.R_arm>legs": 313
+  },
+  "1063": {
+   "Main.L_arm>legs": 65,
+   "Main.R_arm>legs": 313
+  },
+  "1069": {
+   "Main.L_arm>legs": 65,
+   "Main.R_arm>legs": 315
+  },
+  "1075": {
+   "Main.L_arm>legs": 65,
+   "Main.R_arm>legs": 315
+  },
+  "1081": {
+   "Main.L_arm>legs": 64,
+   "Main.R_arm>legs": 314
+  },
+  "1087": {
+   "Main.L_arm>legs": 63,
+   "Main.R_arm>legs": 312
+  },
+  "1093": {
+   "Main.L_arm>legs": 60,
+   "Main.R_arm>legs": 309
+  },
+  "1099": {
+   "Main.L_arm>legs": 56,
+   "Main.R_arm>legs": 306
+  }
+ },
+ "ranges": [
+  [
+   145,
+   259
+  ],
+  [
+   595,
+   883
+  ],
+  [
+   1021,
+   1099
+  ]
+ ]
+}
