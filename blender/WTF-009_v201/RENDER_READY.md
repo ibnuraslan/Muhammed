@@ -27,3 +27,7 @@ Render ranges 2–4 from the current package (md5 6c1d564e…).
 hand rests on the control box in S7 (it showed through the clear tubes), "1×" tag moved off the "6×" tag. Limb check f861–2014: 0 hits.
 Range 1 artery frames are unaffected; the S1 lab frames (f1–157) show the tubes at the frame edge and are re-rendered from this package by the build session.
 **Render ranges 2–4 from md5 042c3ee8….**
+
+**Done 12:12 UTC:** all four segments in (range 1 + S1 re-render here, ranges 2/3/4 from the helpers). S7 f1701–1919 re-rendered here from
+the final package md5 b106cdb3dd240d7b79cd5a4c474a3e5e (camera keeps MAIN's head in frame) and spliced into seg_1513_2014 (lossless). Ranges 2 and 3 were rendered from
+md5 042c3ee8…, which is identical to the final package in f505–1511 (the final change only touched S7 camera keys after f1700).

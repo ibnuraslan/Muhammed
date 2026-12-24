@@ -32,3 +32,17 @@ Branch `claude/wtf-009-v201`. Nothing has been sent to the client. No paid rende
 - Helpers (started 10:13, rendering since ~10:22): ranges 2, 3, 4 → expected 12:00–12:20 at the same speed.
 - Assembly dry-run on the proxy OK (grade, captions, end card overlay with logo + CC-BY line on the moving tail, VO+SFX mux).
 - Then: concatenate, WATCH EVERY FRAME, fix ranges if needed, 2K, push.
+
+## 12:20 UTC: preview done (T+3:25)
+- All segments in and assembled: `WTF-009_v201_preview.mp4` (540×960, 30 fps, 33.57 s, 1007 frames; VO + SFX + captions + end card)
+  and `WTF-009_v201_2K.mp4` (1440×2560, 51 MB).
+- **Watched every frame** (contact pages of every preview frame for all 4 ranges + full-size zooms on the hands at the dial, on the box and at the tubes).
+  Fixes found by watching: S7 head crop (f1735–1771, f1829–1895) → camera keys changed, f1701–1919 re-rendered and spliced; S1 re-rendered
+  with the clear-glass tubes.
+- Known and accepted, for the director's review: the six robots overlap each other for ~0.4 s right at the needle tip (f259–265, small);
+  red cells that pass the lens shrink to a small dark dot for ~0.2 s (f1225–1239); the clot erosion at the end of S6 is mostly hidden behind
+  the cell pile; the medicine "gap" before the clot reads through the pulsing gap dots more than through empty space; the lab
+  bench fills the lower third of the S5/S7 frames.
+- Checks: limb check 0 hits; style gate PASS 4/5 on the final preview (contrast 0.174 is the only low metric); audio peak −6.4 dBFS;
+  SFX only for visible sources; credits only on the end card (moving footage under it, no static ending); logo on the control box.
+- Package md5 b106cdb3dd240d7b79cd5a4c474a3e5e, render check PASS (README.md). Nothing sent to the client. No paid renders. Status: ON HOLD for director review.

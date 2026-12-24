@@ -6,3 +6,5 @@
 - Camera `CAM` (one camera; hard cuts lab ⇄ artery at f157/158, f866/867, f1018/1019, f1510/1511, each shot one continuous move).
 - Logo: DA KRAS FILMS print on the control box front, readable in S5 (f867–1018) and S7 (f1511–2014).
 - Preview (split render): 540×960, 8 spp + OIDN, every 2nd frame → 30 fps (`render_range.sh`); post grade, captions, SFX and the end card in `scripts/assemble.sh`.
+- Measured full-res test render on 4 CPU threads at 16 spp: 93–157 s/frame (the farm settings use 64 max adaptive samples).
+- Package md5 b106cdb3dd240d7b79cd5a4c474a3e5e.
