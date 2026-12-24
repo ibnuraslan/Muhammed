@@ -37,3 +37,4 @@
   -> **ETA ~02:05 UTC**, then watch every page, fix, captions + SFX, package + 2K, push (deadline ~03:05).
 
 helper R4 done (frames 3637-4843 -> segments/seg_3637_4843.mkv, 604 frames, 540x960, 30 fps, ffv1, ~2.2 s/frame, exit 0). 3 random frames (f3841, f3909, f4603) checked by eye: no black, pink/missing-texture or firefly frames. NOTE: the segment is 240 MB, over GitHub's 100 MB limit (plain push was refused), so it is pushed via Git LFS: .gitattributes now tracks blender/ESC-003_v201/segments/seg_*.mkv. Run `git lfs pull` after fetching.
+- helper R2 done (seg_1213_2423.mkv, 606 frames, LFS; spot-checked f1417/f1891/f2311 clean; rendered from the .blend before the 658d48a repack, which says R2 is unaffected)
