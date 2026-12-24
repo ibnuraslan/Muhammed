@@ -37,6 +37,7 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 | HighwayHouse (C32, Batch 3 HQ pilot) | none | – | no DCU characters, on hold (client, Dec 16 2026) | – |
 | LicensedIdentity (fiction, Dec 19 2026) | none | – | DCU on hold; the lead's AI double is the in-story second track | – |
 | LicensedIdentity v2 (client script + VO 101.9 s, Dec 19 2026) | none | – | DCU on hold; the DOUBLE (2nd override of the lead rig, charcoal suit) is in-story only | – |
+| WTF-008 SewingNeedle (VO 36.8 s, Dec 23 2026) | MAIN (lead surgeon), WOMAN (patient), SECOND (radiographer) | whole film | no DCU threads (client: no side gags); MAIN ~42% screen | – |
 
 ## Gag & mystery ledger (open threads to pay off later)
 | Opened in | Thread | Status |
