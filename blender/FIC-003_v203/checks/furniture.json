@@ -1,0 +1,590 @@
+{
+ "945": {
+  "Suit_Torso|Int_FrontVest|VIS": 23,
+  "Suit_Torso|Int_FrontVest|off": 5,
+  "Suit_Legs|Int_FrontVest|VIS": 2,
+  "Suit_Legs|Int_FrontVest|off": 1,
+  "Suit_Arms|Int_FrontVest|VIS": 24,
+  "Suit_Arms|Int_FrontVest|off": 22,
+  "Suit_Helmet|Int_FrontVest|VIS": 2
+ },
+ "953": {
+  "Suit_Torso|Int_FrontVest|VIS": 15,
+  "Suit_Torso|Int_FrontVest|off": 16,
+  "Suit_Legs|Int_FrontVest|off": 40,
+  "Suit_Legs|Int_FrontVest|VIS": 8,
+  "Suit_Boots|Int_FrontVest|off": 18,
+  "Suit_Arms|MintDoor|VIS": 229,
+  "Suit_Helmet|Int_FrontVest|VIS": 1
+ },
+ "961": {
+  "Suit_Legs|DiningTable|off": 6
+ },
+ "969": {
+  "Suit_Legs|DiningTable|off": 10
+ },
+ "977": {
+  "Suit_Legs|DiningTable|off": 15
+ },
+ "985": {
+  "Suit_Legs|DiningTable|off": 14
+ },
+ "993": {
+  "Suit_Legs|DiningTable|off": 11
+ },
+ "1001": {
+  "Suit_Legs|DiningTable|off": 10
+ },
+ "1009": {
+  "Suit_Legs|DiningTable|off": 14
+ },
+ "1017": {
+  "Suit_Legs|DiningTable|off": 9
+ },
+ "1025": {
+  "Suit_Legs|DiningTable|off": 11
+ },
+ "1033": {
+  "Suit_Legs|DiningTable|off": 8
+ },
+ "1041": {
+  "Suit_Legs|DiningTable|off": 9
+ },
+ "1049": {
+  "Suit_Legs|DiningTable|VIS": 3,
+  "Suit_Legs|DiningTable|off": 2
+ },
+ "1057": {
+  "Suit_Legs|DiningTable|VIS": 9,
+  "Suit_Legs|DiningTable|off": 2
+ },
+ "1065": {
+  "Suit_Legs|DiningTable|VIS": 5,
+  "Suit_Legs|DiningTable|off": 2
+ },
+ "1073": {
+  "Suit_Legs|DiningTable|VIS": 7
+ },
+ "1353": {
+  "Suit_Arms|Sideboard|off": 1
+ },
+ "1361": {
+  "Suit_Arms|Sideboard|off": 2
+ },
+ "1369": {
+  "Suit_Arms|Sideboard|off": 4
+ },
+ "1377": {
+  "Suit_Arms|Sideboard|off": 3
+ },
+ "1385": {
+  "Suit_Arms|Sideboard|off": 6
+ },
+ "1401": {
+  "Suit_Arms|Sideboard|off": 5
+ },
+ "1409": {
+  "Suit_Arms|Sideboard|off": 4
+ },
+ "1417": {
+  "Suit_Arms|Sideboard|off": 1
+ },
+ "1433": {
+  "Suit_Arms|Sideboard|off": 6
+ },
+ "1441": {
+  "Suit_Arms|Sideboard|off": 1
+ },
+ "1449": {
+  "Suit_Arms|Sideboard|off": 2
+ },
+ "1457": {
+  "Suit_Legs|DiningTable|off": 2,
+  "Suit_Arms|Sideboard|off": 2
+ },
+ "1465": {
+  "Suit_Arms|Sideboard|off": 2
+ },
+ "1473": {
+  "Suit_Legs|DiningTable|off": 3,
+  "Suit_Arms|Sideboard|off": 1
+ },
+ "1481": {
+  "Suit_Legs|DiningTable|off": 6
+ },
+ "1489": {
+  "Suit_Legs|DiningTable|off": 2
+ },
+ "1497": {
+  "Suit_Legs|DiningTable|off": 7
+ },
+ "1905": {
+  "Suit_Legs|DiningTable|off": 1
+ },
+ "2033": {
+  "Suit_Legs|CoffeeTable|off": 20,
+  "Suit_Boots|CoffeeTable|off": 88
+ },
+ "2105": {
+  "Suit_Legs|Int_Front|VIS": 13
+ },
+ "2113": {
+  "Suit_Legs|Int_Front|VIS": 14
+ },
+ "2121": {
+  "Suit_Legs|Int_Front|VIS": 13
+ },
+ "2129": {
+  "Suit_Legs|Int_Front|VIS": 8
+ },
+ "2137": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2145": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2153": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "2161": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2169": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2177": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2185": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2193": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2201": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2209": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2217": {
+  "Suit_Legs|Int_Front|off": 2
+ },
+ "2225": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2233": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2241": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "2249": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2257": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2265": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2273": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2281": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2289": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2297": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2305": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2313": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2321": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2329": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2337": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2345": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2353": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2361": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2369": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2377": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2385": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "2393": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2401": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2409": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2417": {
+  "Suit_Legs|Int_Front|off": 14
+ },
+ "2425": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2433": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "2441": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2449": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2457": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "2465": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2473": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2481": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2489": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2497": {
+  "Suit_Legs|Int_Front|off": 13
+ },
+ "2505": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2513": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2521": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2529": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2537": {
+  "Suit_Legs|Int_Front|off": 14
+ },
+ "2545": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2553": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2561": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2569": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2577": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2585": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2593": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2601": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2609": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "2617": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2625": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "2633": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "2641": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2649": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "2657": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2665": {
+  "Suit_Legs|Int_Front|off": 3
+ },
+ "2673": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2681": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "2689": {
+  "Suit_Legs|Int_Front|off": 14
+ },
+ "2697": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2705": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2713": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "2721": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "2729": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2737": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2745": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "2753": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2761": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2769": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2777": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2785": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "2793": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2801": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "2809": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2817": {
+  "Suit_Legs|Int_Front|off": 14
+ },
+ "2825": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2833": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2841": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2849": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "2857": {
+  "Suit_Legs|Int_Front|off": 13
+ },
+ "2865": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2873": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "2881": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2889": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2897": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2905": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "2913": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "2921": {
+  "Suit_Legs|Int_Front|off": 3
+ },
+ "2929": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "2937": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "2945": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "2953": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2961": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2969": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2977": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "2985": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "2993": {
+  "Suit_Legs|Int_Front|off": 11
+ },
+ "3001": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "3009": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "3017": {
+  "Suit_Legs|Int_Front|off": 3
+ },
+ "3025": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "3033": {
+  "Suit_Legs|Int_Front|off": 3
+ },
+ "3041": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "3049": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "3057": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "3065": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "3073": {
+  "Suit_Legs|Int_Front|off": 3
+ },
+ "3081": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "3089": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "3097": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "3105": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "3113": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "3121": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "3129": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "3137": {
+  "Suit_Legs|Int_Front|off": 3
+ },
+ "3145": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "3153": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "3161": {
+  "Suit_Legs|Int_Front|off": 3
+ },
+ "3169": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "3177": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "3185": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "3193": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "3201": {
+  "Suit_Legs|Int_Front|off": 4
+ },
+ "3209": {
+  "Suit_Legs|Int_Front|off": 7
+ },
+ "3217": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "3225": {
+  "Suit_Legs|Int_Front|off": 8
+ },
+ "3233": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "3241": {
+  "Suit_Legs|Int_Front|off": 12
+ },
+ "3249": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "3257": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "3265": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "3273": {
+  "Suit_Legs|Int_Front|off": 10
+ },
+ "3281": {
+  "Suit_Legs|Int_Front|off": 14
+ },
+ "3289": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "3297": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "3305": {
+  "Suit_Legs|Int_Front|off": 9
+ },
+ "3313": {
+  "Suit_Legs|Int_Front|off": 6
+ },
+ "3321": {
+  "Suit_Legs|Int_Front|off": 5
+ },
+ "3329": {
+  "Suit_Legs|Int_Front|off": 2
+ }
+}
