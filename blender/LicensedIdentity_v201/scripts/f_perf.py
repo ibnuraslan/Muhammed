@@ -724,9 +724,9 @@ for h_ in PASSH: pass
 show_ranges(PASS, [(4500, 4616)]); [show_ranges(c, [(4500, 4616)]) for c in PASS.children]
 # passport opens f4531-4560 (halves rotate from closed to flat) -> page visible from f4555
 for h_, sg in zip(PASSH, (1, -1)):
-    h_.rotation_euler = (0, math.radians(sg * -175), 0); h_.keyframe_insert('rotation_euler', frame=4500); h_.keyframe_insert('rotation_euler', frame=4531)
+    h_.rotation_euler = (0, math.radians(sg * 6), 0); h_.keyframe_insert('rotation_euler', frame=4500); h_.keyframe_insert('rotation_euler', frame=4531)   # already open on the photo page (the opening showed the covers' upside-down text)
     h_.rotation_euler = (0, math.radians(sg * 6), 0); h_.keyframe_insert('rotation_euler', frame=4556)   # halves dip AWAY from his eye: the inner page shows (a V toward him hid it behind the covers' reversed text)
-PASSP.location.z = 0.005; key_hide(PASSP, 4500, True); key_hide(PASSP, 4552, False)
+PASSP.location.z = 0.005; key_hide(PASSP, 4499, True); key_hide(PASSP, 4500, False)
 # G1's gloved hand + scanner beam over the licence (f4400-4450)
 DEFER.append(lambda: [g1_scan(f, HAND(LEAD, 'R', f) + LEAD.WD(f, (0, 0, 0.08))) for f in (4380, 4405, 4450)])
 LEAD.body(4141, 8, 4, 0, 0); LEAD.body(4186, 12, 22, 0, 0); LEAD.body(4330, 10, 16, 0, 0); LEAD.body(4362, 10, 18, 0, 0); LEAD.body(4500, 10, 18, 0, 0); LEAD.body(4618, 2, 0, 10, 0); LEAD.body(4640, 0, 0, -28, 0)
