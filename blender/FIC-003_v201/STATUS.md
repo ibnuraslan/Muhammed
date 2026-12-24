@@ -130,3 +130,7 @@
   and the childhood-home door showed a hinge gap. Build v11 (pushed 05:45): window frame bars hidden while we look out
   (glass kept), wider door. Both in not-yet-rendered frames, so no extra re-render.
 - ETA: range 3 ~07:25, range 4 ~09:15, range-1 redo ~10:15, then assembly + full watch + 2K (~10:45 UTC).
+
+## 06:25 UTC
+- Range 3 re-render of 1582-1856 (v10) watched: clean (orbit ends at his side, hard cut to the wall, the photo push grows).
+  Range 3 at ~190/393; ranges 4 + range-1 redo queued.
