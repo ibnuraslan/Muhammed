@@ -54,7 +54,9 @@ flies at the lens.
 ## Posture / seating rules
 - NATURAL POSTURE (commit 2369d772): the only low pose is the father's crouch beside his son (S10–S11), a heels-up squat on his
   feet (no kneeling). Checked front/side/3-4; his right toes were 12 cm in the canvas and were fixed (both feet on the canvas).
-- Seating: the son on the corner stool and SECOND/trainer on the cot sit on the seat surface (hips 0.10 m above it, thighs on top, feet down).
+- Seating (SEATING RULE): the son on the corner stool and SECOND/trainer on the cot sit on the seat surface. Measured on every seated
+  frame (`scripts/seatcheck.py`, BVH body vs seat): 0 crossings at 5 mm vs stool, canvas, mattress, cot, blanket; butt gaps 0.2–0.8 cm,
+  feet on the floor. Front/side/3-4 stills: `checks/ss_*.jpg`. Package md5 c966ac0ec98683c006949de21484f610.
 
 ## Known limits (honest list for the director)
 1. Supporting cast (son, SECOND, trainer) have no face shape keys: their acting is head/posture/camera; the son's close-ups in

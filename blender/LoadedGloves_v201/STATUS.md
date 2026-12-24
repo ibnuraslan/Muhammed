@@ -137,3 +137,11 @@
 - Re-rendering f1595-2446 (426 preview frames) on the fixed film: measured 25 s/frame per worker x 2 = 12.5 s/frame,
   ETA ~01:50 UTC. Then watch those frames, re-assemble the preview + 2K, repackage, verify, push.
 - The pushed package (972174d) predates this fix; do not release it.
+
+## 01:40 UTC: seating fix rendered, watched, repackaged, pushed (director review pending)
+- f1595-2446 (426 preview frames) re-rendered on the seat-fixed film: 5060 s on 2 workers = 11.9 s/frame overall. Every one
+  watched on contact pages (stool S10-S11, POV, cell S12-S13): sitters on their seats, no crossings, framing as approved.
+  Blank-frame scan 0 / 1413.
+- Preview + 2K re-assembled (2K 77.9 MB, crf 20). Package rebuilt from the final film: 91.7 MB, md5
+  c966ac0ec98683c006949de21484f610; factory-startup re-render vs preview RMSE 0.6-2.1 % on 5 seated frames.
+- Status: ON HOLD until the director reviews. Nothing sent to the client.
