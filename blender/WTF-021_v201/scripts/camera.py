@@ -14,9 +14,9 @@ def CAR_X(t):
 # 1 hook: low 3/4, the ball floats in front of his face; slow arc right
 ck(0.0, (0.86, -0.30, 1.40), mix(B(0), HEAD(0), 0.45), 28, 10)
 ck(1.0, (0.86, -0.20, 1.42), mix(B(1), HEAD(1), 0.45), 29, 10)
-ck(2.0, (0.92, -0.14, 1.42), mix(B(2), HEAD(2), 0.42), 27, 10)
+ck(2.0, (0.90, -0.27, 1.42), mix(B(2), HEAD(2), 0.40), 27, 10)
 # 2 pull back + tilt down: empty air under the ball (no string), array below, him behind
-ck(2.5, (1.08, -0.18, 1.30), V((0.57, 0.0, 1.24)), 25, 9)
+ck(2.5, (1.10, -0.24, 1.32), V((0.58, -0.02, 1.24)), 25, 9)
 ck(3.0, (1.30, -0.12, 1.14), V((0.56, 0.0, 1.18)), 24, 8)
 # 3 side view: he types, the ball travels left and forward
 ck(3.8, (1.10, 0.78, 1.40), V((0.38, 0.12, 1.24)), 24, 8)
