@@ -70,3 +70,7 @@
 - Known, accepted (reasons above): brief torso-only camera passes during fast transitions (f379-385, f961-981, f1357-1371); the race in B11
   reads more as an overtake than a burst of speed; the mug's logo does not read (the box logo carries the logo rule twice).
 - Status for FINAL_PACKAGES.md: ON HOLD pending the director's review (not edited from this session).
+
+## 21:15 UTC Dec 24: ANSWER TO THE DIRECTOR'S "Status?" (a direct reply was refused by the platform)
+DONE and pushed: final preview + 2K with every director rule applied (see the 03:16 entry). Head of branch before this note: e8d52f4.
+Files: `WTF-010_v201_preview.mp4`, `WTF-010_v201_2K.mp4`, packed `WTF-010_v201_60fps.blend`, docs and checks. Ready for director review.
