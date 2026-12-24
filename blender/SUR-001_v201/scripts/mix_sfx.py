@@ -17,7 +17,7 @@ def dec(p, start=0.0, dur=None):
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
-N = int(FEND / 60 * SR) + SR // 2
+N = int(FEND / 60 * SR) + 2 * SR                         # + the 2 s end card (silent)
 mix = np.zeros((N, 2))
 if VO != 'none' and os.path.exists(VO):
     vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
@@ -51,7 +51,8 @@ C += [(1278, 'whoosh', -17), (1292, 'hum', -29, 0.5, 1.8), (1588, 'whoosh', -18)
 C += [(2600, 'glove', -27, 0.0, 0.8), (2650, 'metal', -32, 0.0, 1.2), (2905, 'metal', -30, 0.2, 1.0), (3455, 'metal', -24, 0.0, 1.2), (3505, 'glove', -27, 0.3, 0.6)]
 for c in C: cue(*c)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+TARGET = 10 ** (-6.5 / 20)                                 # director rule: peak <= -6 dBFS
+if pk > 0: mix *= TARGET / pk
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

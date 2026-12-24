@@ -96,3 +96,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   under the surgical lamp dome (white dome over the top third, ~0.4 s)** → approach re-routed under the lamp on the screen axis
   (checked f1371/1385/1395/1405/1409). Package updated (re-pushed with the next commit); range-2 f1329–1409 re-render automatically
   from it once range 2 is encoded; range 1 (queued next) renders from it.
+
+## 02:55 UTC (T+6:50): director rules (Dec 24) applied
+- 1) Outlines: only the plan's named highlights (knife rim on its words, artery, skull window, blade path); no rims on people. OK.
+- 2) The CC-BY credit line is no longer over the film: it is on a **2 s end card** appended after f3745 (aqua gradient, DA KRAS FILMS
+  logo, credit line) in `scripts/assemble_segments.sh`; the audio gets 2 s of silence.
+- 3) Mix normalised to **peak −6.5 dBFS** (mean −27.5 dB); SFX sit ~11 dB under the VO peaks; no beds or constant tones.
+- 4) Sky: interiors only (window = plain light sky, no clouds).
