@@ -28,3 +28,9 @@ monitor → cross-section of MAIN's own body: the scope enters the mouth, runs d
 - 1080×1920 @ 100 %, 60 fps, frames 1–1640, PNG output `//render/WTF006_####`, scene camera FilmCam.
 - Full-res test frames from the packed file (96 spp adaptive, OIDN, this 4-core CPU box): f1 568 s, f800 307 s, f1600 518 s; none black,
   empty or pink (`review/check/full_*.jpg`). On a farm GPU/CPU node expect well under the 60 s target.
+
+## v202 render check: PASS
+- Factory-startup load: 0 libraries, 0 unpacked images, frames 1–1640, 1080×1920, 60 fps. Packed file 91.4 MB.
+- Full-res test frame of the changed cross-section (f425, scope entering MAIN's mouth): clean, 676 s on 2 threads here
+  (`review/check/full_0425.jpg`). The v201 test frames cover the unchanged parts.
+- Preview `review/WTF-006_v202_preview_540.mp4` and 2K `review/WTF-006_v202_2K_1440.mp4` (40 MB): changed ranges watched frame by frame.

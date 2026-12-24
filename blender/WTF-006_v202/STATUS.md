@@ -12,3 +12,10 @@ Only the affected preview frames re-render: f335–491 (portal-in still + head o
 f1531–1640 (ending) — head visibility measured per frame by projecting the stage head into the camera. An untouched stage frame (f601)
 re-rendered from v202 matches v201 (RMSE 0.3 %, noise only). All v201 director rules stay applied (credit end card, −6 dB peak, aqua sky,
 named highlights only). Packed `WTF-006_v202_60fps.blend` 91.4 MB.
+
+## 22:35 UTC: v202 done
+- All re-rendered frames landed; assembled the preview (VO + SFX + captions + 2 s credit card) and the 2K. Watched every changed frame:
+  the cross-section now reads as MAIN (moustache, dark hair, eyes) from the portal through the scope entry and the key leaving his mouth;
+  the ending pushes slowly onto his face with a blink and a soft smile before the end card. Note: the scope light glows white at his lips
+  for ~0.5 s as the tip exits (f1147–1180), read as the scope light.
+- Render check PASS (load + full-res f425). Hook, audio, credit card unchanged from v201 (passed by the director).
