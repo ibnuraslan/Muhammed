@@ -529,8 +529,8 @@ ck(2466, rel(EA, (0.30, -0.40, -0.02)), rel(EA, (0, 0, -0.02)), 60, 2.8)        
 ck(2476, rel(EA, (0.28, -0.38, -0.02)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 ck(2478, lambda f: LAPC + V((0.55, 0.20, 0.30)), lambda f: LAPC + V((0, 0.0, 0.14)), 35, 5.6)
 ck(2484, lambda f: LAPC + V((0.50, 0.18, 0.28)), lambda f: LAPC + V((0, 0.0, 0.12)), 35, 5.6)
-ck(2486, lambda f: LAPC + V((0.10, -0.34, 0.24)), lambda f: LAPC + V((0, 0.06, 0.06)), 30, 5.6)   # from the screen side (behind the laptop the lens sat between his knees)
-ck(2502, lambda f: LAPC + V((0.06, -0.26, 0.18)), lambda f: LAPC + V((0, 0.05, 0.04)), 30, 5.6)
+ck(2486, lambda f: LAPC + V((0.12, -0.55, 0.42)), lambda f: LAPC + V((0, 0.30, 0.40)), 30, 5.6)   # from the screen side, framing his face and hands over the closing lid
+ck(2502, lambda f: LAPC + V((0.08, -0.48, 0.38)), lambda f: LAPC + V((0, 0.28, 0.36)), 32, 5.6)
 # =====================================================================================================================
 # S11–S20 · OFFICE in real time (LEAD, EMP, guards, DOUBLE)
 # =====================================================================================================================
@@ -578,7 +578,7 @@ emp_rest(3226)
 EMP.body(2760, 18, 14, 0, 0); EMP.body(3000, 22, 18, 0, 0); EMP.body(3220, 8, 6, 0, 0)
 EMP.fb(2789, 'cold_smile', 8); EMP.fb(3014, 'calm', 6); EMP.fb(3112, 'cold_smile', 6)
 palms_desk(2750); palms_desk(3240)
-LEAD.body(2760, 22, 12, 0, 0); head_drift(LEAD, 2770, 3240, (0, 16, 0, 0), (3, 6, 3), 18, 61, lean=24)
+LEAD.body(2760, 22, 12, 0, 0); head_drift(LEAD, 2770, 3240, (0, 8, 0, 0), (2, 4, 2), 18, 61, lean=18)   # less head pitch: at 16+6 deg the rig folded his forehead
 fseq(LEAD, 2750, 2890, 'angry', 16); fseq(LEAD, 2891, 3240, 'calm', 16)   # 'confused' folded his brows into bulges at f3165
 for f, n in ((2851, 'confused'), (3014, 'eyeswide'), (3060, 'confused'), (3112, 'regret_s'), (3160, 'regret_peak'), (3202, 'despair')): LEAD.fb(f, n, 5)
 # holo icons lift off the tablet at each tick (cyan)
