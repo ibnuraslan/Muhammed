@@ -14,3 +14,9 @@
 
 **Fix 23:31 UTC (commit 8c74733):** `scripts/range_render.py` in the first push (e32183c) failed at start-up (NameError). Pull 8c74733 or
 later before rendering. Tested on the packed file: frame 1201 renders clean (23.7 s at 4 threads, 540×960).
+
+**Fix 01:58 UTC:** `render_range.sh` encoded only the FIRST frame (ffmpeg's numbered pattern stops at the gap between odd frames).
+Now uses a glob input. If you already rendered a range, just re-run the ffmpeg line on your frames folder:
+`ffmpeg -framerate 30 -pattern_type glob -i 'frames_START_END/f_*.jpg' -c:v ffv1 -level 3 -pix_fmt yuv444p segments/seg_START_END.mkv`
+(check: `ffprobe -count_frames` must report ≈343 frames; a range segment is ≈75 MB, under GitHub's 100 MB limit).
+Range 1 is pushed: `segments/seg_1_685.mkv` (343 frames, watched).
