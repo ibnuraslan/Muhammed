@@ -15,3 +15,8 @@
 - Expected speed: ~7.5 s/frame on 4 CPU threads (measured on this build), ~5-6 s/frame effective with the script's 2 processes
   -> ~25-30 min per range on a 4-core container.
 - Smoke-tested end to end on 2169-2171 (checksum OK, 2/2 frames, ffv1 540x960).
+
+## Update 02:55 UTC
+- No helper segments arrived; this session rendered every range itself. Several fixes landed after this file was first written, so the
+  segments in `segments/` come from successive packages: each range was re-rendered (or patched) from the package that fixed what it shows.
+  The delivered package (sha256 1dbd10de...) contains every fix. Segments: seg_1_543, seg_545_1087, seg_1089_1179, seg_1181_1631, seg_1633_2171.

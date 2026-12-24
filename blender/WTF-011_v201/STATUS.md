@@ -52,3 +52,19 @@
   Fixed: MAIN (from f1110) and WOMAN (bill spot + walk) now stand at x=3.4, right behind the cut, still directly above each other;
   rings, plumb line, beams and camera retargeted; section camera at 1.40 m tilted up (her head and his face both in frame); a warm
   fill near the cut. Re-packaged; frames 1181-2171 re-rendering from it (1089-1179 kept: no character on screen there).
+
+## 03:35 UTC: preview + 2K done (watched); ON HOLD for the style gate
+- All 1086 preview frames rendered by this session (no helper segments arrived); every frame watched on contact pages as it landed;
+  segment joins checked (no jumps). Preview: `WTF-011_v201_preview_540.mp4` (540x960, 30 fps, 36.2 s, VO + CC0 SFX + captions).
+  2K: `WTF-011_v201_2K_1440x2560.mp4` (lanczos upscale of the watched preview, captions redrawn at 1440).
+- Range 4 watch: B16 spin + hands up, B17 crayon family drawing, B18 plumb-line wide, B19 calendar Xs, B20 logo box (~1.6 s) all read.
+- **Style gate (blender/style/style_check.py): FAIL, 3/5** (saturation, vivid share, highlights, brightness pass; contrast 0.176 vs
+  0.185; cool-blue frames 3% vs 25%: the film is warm daylight/peach interiors). Not fixed with a post-grade on the preview only, because the
+  preview would then no longer match the package. Fix for the next pass: more cool sky / teal in frame (sky-blue walls upstairs, cooler den
+  fill) and a steeper compositor curve; then re-render.
+- Known brief imperfections (accepted at the deadline, all under 0.3 s): MAIN's legs visible deep in the den below the slab for ~4 preview frames
+  at f1181-1187 (head hidden by the floor); WOMAN cut at the waist for 2 preview frames at f1765-1767 while the camera rises; MAIN's shoulder at
+  the right frame edge for ~3 preview frames at f1993-1997 as the camera passes him; floor/wall-heavy cable frames f1075-1081 and f1149-1163;
+  the console shot (f817-885) is floor-heavy; the upstairs room is empty for ~0.7 s (f1775-1795) on the way to the drawing.
+- Deadline: the 4-hour mark was 03:28 UTC; preview and 2K finished at ~03:30.
+- Status: **ON HOLD** (style gate 3/5 must reach 4/5 before any client preview). Nothing was sent to the client. No paid renders.
