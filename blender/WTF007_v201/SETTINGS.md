@@ -24,4 +24,5 @@
 
 ## Preview
 - `WTF007_v201_preview.mp4`: 540×960, 30 fps (every 2nd film frame), 5 spp + OIDN, no motion blur, VO + SFX + captions + credit.
-- Measured preview cost on this 4-core cloud CPU: ~10 s per frame per 2-thread worker (2 workers ≈ 5 s/frame).
+- Measured preview cost on this 4-core cloud CPU: ~10–15 s per frame per 2-thread worker (2 workers ≈ 5–7 s/frame).
+- Final-quality frame time (1080×1920, delivered settings, 3 CPU threads under load): f1 440.7 s, f901 467.6 s, f1700 479.9 s (README "Render cost").

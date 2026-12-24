@@ -60,7 +60,11 @@ performances, cutaway animation, visibility; then `camera.py`: camera, composito
 | `clip_scan`, `body_prop_cross`, pipeline `limb_check` | Written for MPFB characters; they do not run on the Mixamo-boned Tripo rigs (same as C27/C25). `limb_check_cast.py` + `seat_check.py` cover arm–body, arm–other-character, body–prop and body–seat crossing for both rigs. |
 
 ## Render cost
-RENDER_CHECK_PLACEHOLDER
+**Render check: PASS.** 3 frames rendered from the packed file at the delivered settings (1080×1920, 64 spp adaptive 0.03,
+OIDN, compositor on): f1 (bathroom close-up) 440.7 s, f901 (dish macro, glass) 467.6 s, f1700 (macro eye) 479.9 s, measured on this
+4-core cloud CPU with 3 threads while other jobs ran. None black, empty or pink (0 missing-texture pixels); the images are in
+`checks/render_check_f*.jpg`. On RenderStreet GPUs expect a small fraction of that. Preview cost here: ~5–7 s per 540×960 frame
+(5 spp, 4 threads).
 
 ## Known limits (honest list)
 - WOMAN is the CantBlink session rig (same Tripo model as the cast WOMAN): a few light specks on her cream sleeves, simple hands
