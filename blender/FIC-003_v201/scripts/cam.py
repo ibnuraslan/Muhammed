@@ -77,16 +77,17 @@ shot([(816, HW(9.6, 1.55, 3.0), HW(2.6, 2.2, 1.8), 26, 8.0),
 # ---- Sh5 palm on the door, it swings in, push with him to the warm doorway (over his right shoulder, +Y side)
 shot([(847, HW(4.5, 3.05, 2.15), HW(2.45, 2.25, 1.55), 30, 5.6),
       (880, HW(4.05, 2.95, 2.05), HW(2.45, 2.25, 1.55), 32, 5.6),
-      (925, HW(3.60, 2.70, 1.95), HW(1.2, 2.1, 1.55), 30, 5.6),
-      (960, HW(3.15, 2.62, 1.90), HW(0.3, 2.0, 1.55), 28, 5.6)])
+      (925, HW(3.95, 2.85, 2.0), HW(1.6, 2.15, 1.6), 30, 5.6),
+      (960, HW(3.85, 2.80, 2.0), HW(0.8, 2.1, 1.6), 30, 5.6)])
 # ---- Sh6 dinner (pot + steam), his visor leaning in from the table end
 shot([(961, HW(-2.22, 0.02, 1.80), HW(-2.6, 1.35, 1.36), 30, 5.0),
       (1030, HW(-2.15, 0.04, 1.80), HW(-2.35, 1.35, 1.50), 30, 5.0),
       (1074, HW(-2.02, 0.08, 1.84), HW(-1.9, 1.32, 1.78), 30, 5.0)])
 # ---- Sh7 track to the TV (screen grows to ~70% of the frame)
 bpy.context.view_layer.update(); SCRW = scr.matrix_world.translation.copy(); SCRN = (scr.matrix_world.to_3x3() @ V((0, 0, 1))).normalized()
-shot([(1075, HW(-0.85, 0.45, 2.05), HW(-1.7, 1.2, 1.75), 28, 5.0),
-      (1180, HW(0.35, -0.15, 1.85), SCRW, 30, 5.0),
+shot([(1075, HW(0.60, -1.30, 1.95), EYE(1075), 30, 4.5),
+      (1150, HW(0.68, -1.33, 1.92), EYE(1150), 30, 4.5),
+      (1190, HW(0.75, -1.30, 1.85), SCRW, 32, 5.0),
       (1240, SCRW + SCRN * 1.45 + Z * 0.15 + (HL.to_3x3() @ V((0.25, 0, 0))), SCRW, 35, 5.6),
       (1296, SCRW + SCRN * 1.02 + Z * 0.05 + (HL.to_3x3() @ V((0.08, 0, 0))), SCRW, 35, 5.6)])
 # ---- Sh8 truck along the sideboard photos (tags pop), then his face from the sideboard side

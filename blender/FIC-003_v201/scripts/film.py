@@ -442,9 +442,9 @@ nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inp
 gr = N.new('ShaderNodeTexGradient'); gr.gradient_type = 'QUADRATIC_SPHERE'; mp2 = N.new('ShaderNodeMapping'); mp2.inputs['Location'].default_value = (-0.5, -0.5, 0)
 mp2.inputs['Scale'].default_value = (1.6, 1.0, 1.0); L.new(tc.outputs['Generated'], mp2.inputs['Vector']); L.new(mp2.outputs[0], gr.inputs['Vector'])
 ml = N.new('ShaderNodeMath'); ml.operation = 'MULTIPLY'; L.new(nz.outputs['Fac'], ml.inputs[0]); L.new(gr.outputs['Fac'], ml.inputs[1])
-mr = N.new('ShaderNodeMapRange'); L.new(ml.outputs[0], mr.inputs['Value']); mr.inputs['From Min'].default_value = 0.12; mr.inputs['From Max'].default_value = 0.5
-mr.inputs['To Max'].default_value = 0.55
-em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1, 0.97, 0.93, 1); em.inputs['Strength'].default_value = 0.6
+mr = N.new('ShaderNodeMapRange'); L.new(ml.outputs[0], mr.inputs['Value']); mr.inputs['From Min'].default_value = 0.08; mr.inputs['From Max'].default_value = 0.38
+mr.inputs['To Max'].default_value = 0.8
+em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1, 0.97, 0.93, 1); em.inputs['Strength'].default_value = 1.3
 tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); L.new(mr.outputs['Result'], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2])
 L.new(mx.outputs[0], N['Material Output'].inputs[0])
 mp.inputs['Location'].keyframe_insert('default_value', frame=1)
@@ -454,7 +454,7 @@ for fc in steam_m.node_tree.animation_data.action.fcurves if hasattr(steam_m.nod
 for k in range(3):
     bpy.ops.mesh.primitive_plane_add(size=1); s_ = bpy.context.active_object; s_.name = 'Steam%d' % k; link_to(s_, C_FX)
     s_.scale = (0.32, 0.5, 1); bpy.ops.object.transform_apply(scale=True); s_.data.materials.append(steam_m)
-    iobj(s_, V((POT.x + (k - 1) * 0.04, POT.y, POT.z + 0.42)), (math.radians(90), 0, math.radians(k * 60)))
+    iobj(s_, V((POT.x + (k - 1) * 0.04, POT.y, POT.z + 0.30)), (math.radians(90), 0, math.radians(k * 60)))
     s_.visible_shadow = False
 # CRT TV on the cabinet (house (0.9,-2.45)), facing +Y (into the room)
 cab = OB['TVCabinet']; bpy.context.view_layer.update()

@@ -94,3 +94,8 @@
 ## 02:17 UTC
 - Range 2: 223/393 frames (v5). Watched 787-977: car shot clean (no black panel), mailbox, MAIN floating in between the
   porch columns to the door. Interior pages next. Rate ~4-5 frames/min; range 2 ETA ~02:55, then ranges 3, 4, range-1 redo.
+
+## 02:31 UTC
+- Watched range 2 frames 979-1287 (v5): the push through the doorway put his backpack + the door edge in the lens (f1059-1083),
+  the TV shot opened on his backpack and then he drifted past the lens (f1165-1200), the steam was barely visible. Fixed in
+  build v6 (pushed), verified on test frames; range 2 frames 1041-1301 re-rendering now. Queue continues after range 2.
