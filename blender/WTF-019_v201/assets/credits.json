@@ -1,0 +1,56 @@
+{
+ "orcaA": {
+  "uid": "db32f6164828462eaf8d3fe87c0aad85",
+  "title": "ORCA",
+  "author": "Cenker Turhan",
+  "author_profile": "https://sketchfab.com/cenkerturhan1",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/db32f6164828462eaf8d3fe87c0aad85",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "orcaB": {
+  "uid": "63b680d7e58f463a9868ed7bf163094a",
+  "title": "Killer Whale",
+  "author": "Trouvaille",
+  "author_profile": "https://sketchfab.com/dashdu",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/63b680d7e58f463a9868ed7bf163094a",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "orcaC": {
+  "uid": "c6f4af0bc9b44f8d801878b4c2e40d32",
+  "title": "Orca",
+  "author": "Chicy3",
+  "author_profile": "https://sketchfab.com/Chicy3",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/c6f4af0bc9b44f8d801878b4c2e40d32",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "sunfish": {
+  "uid": "73fa95c5743845e58a2686da7a1f247e",
+  "title": "Sunfish / Poisson Lune",
+  "author": "Batton",
+  "author_profile": "https://sketchfab.com/batton",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/73fa95c5743845e58a2686da7a1f247e",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "boatA": {
+  "uid": "781f9e3b0fb84d31986c81e68a7b4407",
+  "title": "Sotong Class 50ft Coastal Research Vessel",
+  "author": "pandoraskitten",
+  "author_profile": "https://sketchfab.com/pandoraskitten",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/781f9e3b0fb84d31986c81e68a7b4407",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "boatB": {
+  "uid": "11b4b97a9e60497ea91c0727e404ecf6",
+  "title": "RCRV - Regional Class Research Vessel",
+  "author": "Alan Dennis",
+  "author_profile": "https://sketchfab.com/alan.dennis",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/11b4b97a9e60497ea91c0727e404ecf6",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ }
+}
