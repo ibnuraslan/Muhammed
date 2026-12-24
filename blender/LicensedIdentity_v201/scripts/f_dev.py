@@ -134,9 +134,10 @@ def follow_light(name, act, off, col, energy, size=0.6, tgt_off=(0, 0, 0)):
 follow_light('DblRim', DBL, (-0.9, 0.7, 2.0), '#6FE6FF', 90.0); follow_light('DblRim2', DBL, (-0.8, -0.8, 1.9), '#6FE6FF', 60.0)
 follow_light('LeadKey', LEAD, (1.0, 0.8, 2.1), '#FFE2C4', 28.0, 0.8)
 # --- compositor: outlines by object index (billboard, game screen, DOUBLE's face), glare, NL-K grade
-ST['billboard'].pass_index = 1; ST['game'][1].pass_index = 2
-for o in C_DBL.objects:
-    if o.type == 'MESH': o.pass_index = 3
+# director rule (Dec 24): no glowing outlines on people or objects -> no object gets an outline index
+# ST['billboard'].pass_index = 1; ST['game'][1].pass_index = 2
+# for o in C_DBL.objects:
+#     if o.type == 'MESH': o.pass_index = 3
 ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ng
 ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
 N = ng.nodes; Lk = ng.links; rl_ = N.new('CompositorNodeRLayers'); out_ = N.new('NodeGroupOutput'); cur = rl_.outputs['Image']
