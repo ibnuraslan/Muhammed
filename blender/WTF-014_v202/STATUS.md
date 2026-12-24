@@ -1,0 +1,13 @@
+# WTF-014_v202: build status (director review of v201: FAIL -> fixes)
+
+## 21:19 UTC, Dec 24: v202 built from v201 (v201 untouched), full preview render started
+Director notes (v201 times) and the fix in v202:
+- Full-screen graphics held > 1 s (7.25-10.0 s body, 21.25-23.75 s womb, 27.25-28.75 s and 30.0-33.75 s DNA/tumour): those holds are now
+  moving two-shots of the monitor in the room with MAIN reacting (camera drifting); full-screen pushes only on key words, each <= ~0.8 s
+  (f548 mass, f1360-1405 twins, f1752-1795 tumour, f2005-2030 skeleton).
+- 18.75-19.75 s blank white blur: the tray -> face move now pulls back over the tray and bench to MAIN (keys f1112, f1135).
+- 25.5-27.0 s console only: now a medium with MAIN, his arm and the console in one frame (f1534-1600).
+- Credit end card: 2 s card at 35.18-37.17 s (film extended by 2 s, camera still pushing in on the boy). The film uses no CC-BY assets, so the
+  card credits the CC0 SFX authors and the studio.
+- MAIN's hair read grey: Main_Hair base colour multiplied by a dark warm brown, specular down, coat off (now his usual dark hair).
+- Frames 1-2230. Measured ~5.5-6 s per preview frame (2 workers x 2 threads). ETA ~23:10 UTC, then watch + assemble + 2K.
