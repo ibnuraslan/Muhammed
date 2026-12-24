@@ -121,3 +121,11 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
 
 ## 03:32 UTC
 - Range 2 is complete (re-render of f1545-1607 for the dream panels is queued). Range 3: 267/402, watched f1609-1975, clean. Range 4 next. No helper segments arrived.
+
+## 04:02 UTC
+- Range 3 rendered and watched. Patches applied, with the re-renders queued after range 4:
+  - f2100–2152: VICTOR CROWE and RECIPIENT: SAM KOVAC were cut at the frame edge; the card is now framed whole.
+  - f2258–2310: his face was cut at the frame edge; re-aimed onto his face.
+  - f2311–2358: the "ERASED: CROSSWALK INCIDENT" replay panel was cut off; he and the panel are now both in frame.
+  - f1545–1607 (dream panels): the panels now face the camera with open fronts.
+- Range 4 (f2413–3215) is rendering, about 75 min. After the queued re-renders come the lossless re-encode of all segments, then assembly with VO, SFX and captions, the full watch, and the 2K.
