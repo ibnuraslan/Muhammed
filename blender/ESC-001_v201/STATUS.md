@@ -45,3 +45,9 @@
   partition blurred for ~0.6 s): every move now goes round behind him through open air, slower over the partition, the jaw-drop
   face shot later. New pack pushed (same everywhere except range 1's camera); f237–521 will be re-rendered and segment 1
   re-encoded after the chain.
+
+## 00:45 UTC
+- Range 1 rendered (422 frames, seg_1_843.mkv); range 2 (845–1687) rendering since 00:39 (≈ 85 min per range).
+- Watched f507–843: board count-up to 392,000,000,000, the scale walk-on and "2,000,000 t", the whip to the dock, pallets rolling
+  into the trailer. Fault: at the dock MAIN shows only his back for ~1 s → head/chest now turn 60–70° toward the lens (3/4 face)
+  while the pallets roll in. Redo list after the chain (one pass, new pack): f237–605, f791–905.
