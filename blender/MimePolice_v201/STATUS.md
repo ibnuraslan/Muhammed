@@ -193,3 +193,4 @@
 - Final video: 540×960 30 fps from the **packed** .blend (md5 8857459c…), 12 spp + OIDN, every 2nd frame (the batch-3
   final spec), then the SFX mix + captions + CC-BY line. Measured 23–25 s/frame per 2-thread worker (2 workers) →
   1350 frames, ETA ≈ 05:00 UTC. Added to FINAL_PACKAGES.md as C31 READY.
+- 01:37 UTC: final 540 render 301/1350 frames (measured 5.3 frames/min with 2 workers ≈ 22.7 s/frame per worker); ETA ≈ 04:55 UTC.
