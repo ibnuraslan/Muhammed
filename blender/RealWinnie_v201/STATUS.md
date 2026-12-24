@@ -126,3 +126,8 @@ Faults and fixes (build v10, md5 1132d438…):
   still a lump: she lay BEHIND the log, which hid her body from the camera. Build v17: he lowers the rifle after the recoil (f22→34),
   and the mother lies in the open snow in front of the log (moved 1.4 m; every camera key and aim that referenced her moved with her,
   so the B2 orbit framings are kept; measured: clear of the log, camera ≥0.77 m from her, in frame f19–160). f13–240 re-rendering.
+- 00:47: in front of the log the mother would have blocked the cub's walk to the hunter (B3, in shot). A body-overlap check (cub vs
+  mother vs log, every 6th frame f176–414) also showed that the ORIGINAL staging had the cub walk through the mother (f350–356) and
+  through the end of the log (f356). Build v19: the mother lies just past the END of the log (0.9 m sideways; clear line from the
+  hunter, measured ray hits her unoccluded), the cub walks through the 0.45 m gap between the log end and her: overlap check 0 on every
+  frame; camera ≥0.62 m from her in B2. f13–240 and f337–414 re-rendering from v19.
