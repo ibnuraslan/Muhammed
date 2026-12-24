@@ -19,3 +19,10 @@
 ## 09:48 UTC
 - Final preview render started from the packed file: 540x960, odd frames (30 fps), 8 spp + OIDN, 2 workers x 2 threads.
   Measured ~14 s/frame per worker on lab shots (~7 s/frame overall), ~5 s on macro shots. ETA ~11:50 UTC.
+## 10:20–12:05 UTC
+- Watched every rendered preview frame in batches. Re-staged and re-rendered two weak ranges: S8 (f1069–1303, MAIN leans back
+  and shakes his head as the counter locks, camera push) and S9 (f1304–1461, torso turns, shoulder lift, wider orbit).
+- Button press re-staged (raised mushroom button, index finger solved onto the cap): limb check 0 hits on f1–60 and f2040–2100.
+## 12:10 UTC
+- Final preview assembled (1050 frames, 35.0 s, captions, VO + SFX peak -6.0 dBFS) and the 2K upscale. Watched the MP4 start to
+  finish (6 fps contact pages + the frame pages). style_check PASS 5/5. Package ON HOLD pending director review.

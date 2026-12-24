@@ -163,3 +163,8 @@ Batch 1 status: 35/35 READY.
 | C02 | NukeUnderFleet | claude/batch3-c02-nuke-under-fleet: blender/NukeUnderFleet_v004/NukeUnderFleet_v004_60fps.blend (md5 ed0221809a4704a0af99d51b7136c7e4; crew in frame, smoke/spray reworked, finger scan 0, texture check CLEAN, Render check PASS, worst 97 s) | scene range |
 | C07 | PlaneDoorHandle | claude/batch3-c07-plane-door: blender/PlaneDoorHandle_v003/PlaneDoorHandle_v003_60fps.blend (md5 709473e9cbb15eaa8f93d01b3b63bcca; finger scan 0, texture check CLEAN, Render check PASS, worst 67–103 s) | 1–2169 |
 Batch 3 status: 14/33 READY. Batch 3 RESUMED by client; 540x960 30fps finals rendering in sessions "Render 540 G1–G6" (branches claude/render540-group1..6). (C17 WIP at f35a7cf.) (C06 PenguinReturns ON HOLD after final pass: cap-like grey hair, stiff mannequin arms.) (C18 JungleSoldier ON HOLD after its final round: rifle hand-over and logo time failed, d020db9.) (C19 pulled back by the client: fingers sink into the CG table, f1421-1611.)
+
+## Content sheet Dec 23: TRUE WTF set 2
+| # | Film | Package | Range | Status |
+|---|---|---|---|---|
+| WTF-022 | The Ball Spinning 138 Million Times a Minute | claude/wtf-022-v201: blender/WTF-022_v201/WTF-022_v201_60fps.blend (+ preview.mp4, 2K.mp4) | 1–2100 | **ON HOLD**: build session watched every preview frame; awaiting director review |
