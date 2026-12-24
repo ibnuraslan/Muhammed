@@ -28,3 +28,10 @@ the robot turns -> it races past its pale untrained twin -> MAIN nods, hands ris
 | Audio | VO + 48 CC0 SFX cues on visible actions, no constant bed, peak -6.1 dBFS |
 | Hook | f1 opens on MAIN mid-action (hands rising to clap), camera pushing in; bright frame |
 | Credit line | none (every asset is CC0) |
+
+## Render check: PASS
+- Opened with `--factory-startup` from the packed file: no missing files, no libraries, all images and the VO packed, camera `FilmCam`,
+  1080x1920 @ 100%, 60 fps, frames 1-2085, compositor on CPU.
+- 3 test frames at full resolution (f1, f1043, f2085; 16 spp for the check): none black, empty or pink. Mean RGB about (125,153,127),
+  (109,150,142), (109,148,140). Sheet: `checks/render_check_f1_f1043_f2085.jpg`. Measured ~150 s/frame at 16 spp on a 4-core CPU
+  container; the farm settings (64 spp adaptive) will be slower per frame on CPU, so time them on the farm's test frame.
