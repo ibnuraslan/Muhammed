@@ -194,3 +194,8 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Watched range-4 f3042–3231: **the push from the ward wide to his face passed behind OLDER's head (blurred cap filling the frame, ~0.2 s)**
   → the path cranes up over OLDER (top-down on the bed and face); f3096–3120 checked. Range-4 f3001–3185 re-render clean after range 4.
 - Range 4 (persistent data on) 236/468.
+
+## 10:30 UTC (T+14:25)
+- Range-3 clean 140/434 (from f1943); range 4 309/468. Watched range-3 f2040–2223 (S11: the fist now
+  reads as a grip on the handle, no thumbs-up) and range-4 f3186–3423 (S15–S16: asleep → eye opens → talking close-ups): clean.
+  Note: the ward morning frames are very bright/soft; the style/grade check runs on the assembled preview.
