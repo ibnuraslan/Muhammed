@@ -290,13 +290,13 @@ M_LINE = mat_basic('LineSteel', '#DCE2EA', 0.22, 1.0, emit=0.6, emit_col='#FFB46
 LINE_DIR = V((0, -1, 0))
 for k in range(12):
     p_ = cyl(f'LinePiece{k}', 2.0, 24.0, E + V((0, 0, 0)), M_LINE, C_SPACE, seg=24, rot=(math.radians(90), 0, 0))
-M_CHAIN = mat_basic('ChainGlow', '#E8F4FF', 0.2, 1.0, emit=3.0, emit_col='#7FF7FF')
+M_CHAIN = mat_basic('ChainGlow', '#E8F4FF', 0.2, 1.0, emit=9.0, emit_col='#7FF7FF')
 for k in range(2):
-    cu = bpy.data.curves.new(f'ChainRing{k}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.45; cu.bevel_resolution = 3
+    cu = bpy.data.curves.new(f'ChainRing{k}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 1.3; cu.bevel_resolution = 3
     sp = cu.splines.new('POLY'); n = 256; sp.points.add(n)
     tilt = math.radians(2.0 * (1 if k else -1))
     for i in range(n + 1):
-        a = 2 * math.pi * i / n; r_ = ER * (1.045 + 0.012 * k)
+        a = 2 * math.pi * i / n; r_ = ER * (1.05 + 0.035 * k)
         p_ = V((r_ * math.cos(a), r_ * math.sin(a), 0)); p_ = Matrix.Rotation(tilt, 3, 'X') @ p_
         sp.points[i].co = (*p_, 1)
     o = OB.new(f'ChainRing{k}', cu); C_SPACE.objects.link(o); cu.materials.append(M_CHAIN); o.location = E; o.visible_shadow = False

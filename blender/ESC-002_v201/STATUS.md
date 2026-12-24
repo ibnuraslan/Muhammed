@@ -133,3 +133,9 @@
   segments exist (`scripts/assemble_final.sh segments/ CAPS MIX.wav OUT`); this session can render them itself in ≈4 h.
 - Known limits: aqua no-cloud sky rule not met (cloudy HDRI); "360 m" beat has MAIN at the left frame edge; the line-in-space holds a
   similar framing for ≈3.5 s (slow drift).
+
+## 03:45 UTC
+- Second half (f1373–2742) rendering here since 03:15 (no helper segments arrived). Watched the first frames: crane over the stand
+  roof + town reveal read. Fixed the 80,000 km / ×2 shot (VO f2059–2393): the chain was a hair-line and the camera nearly static for
+  2.5 s, and the counter blinked out between values → thicker brighter chain, a ~95° orbit, hard counter swaps. Packed file updated
+  (change confined to that shot); range 4 restarted from f2059 on it. ETA for the full film ≈06:00 UTC, then watch + assemble + push.

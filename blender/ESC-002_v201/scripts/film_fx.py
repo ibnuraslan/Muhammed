@@ -340,7 +340,9 @@ for i, (key, fa, fb_, y, s) in enumerate(LABELS):
     im = Nn.new('CompositorNodeImage'); im.image = bpy.data.images.load(os.path.join(LBL, key + '.png'))
     tf = Nn.new('CompositorNodeTransform'); Ln.new(im.outputs['Image'], tf.inputs['Image'])
     pn = f'L{i}'; sc[pn] = 0.0
-    seq = [(1, 0.0), (fa - 1, 0.0), (fa, 0.55), (fa + 4, 1.12), (fa + 7, 1.0), (fb_ - 3, 1.0), (fb_, 0.0)] if fb_ - fa > 14 else [(1, 0.0), (fa - 1, 0.0), (fa, 1.0), (fb_, 1.0), (fb_ + 1, 0.0)]
+    hard = key.startswith('cnt8_') or key == 'x1'        # 80,000 km counter steps: hard swaps (no blink between values)
+    seq = ([(1, 0.0), (fa - 1, 0.0), (fa, 1.0), (fb_, 1.0), (fb_ + 1, 0.0)] if hard or fb_ - fa <= 14 else
+           [(1, 0.0), (fa - 1, 0.0), (fa, 0.55), (fa + 4, 1.12), (fa + 7, 1.0), (fb_ - 3, 1.0), (fb_, 0.0)])
     for f, v in seq:
         sc[pn] = v; sc.keyframe_insert(f'["{pn}"]', frame=max(1, f))
     res_driver(tf.inputs['Scale'], f'{s}*max(k,0.001)*rx*pc/100/1080', pn)
