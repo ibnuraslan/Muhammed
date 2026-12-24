@@ -146,17 +146,17 @@ print('CAMERA_CUTS', sorted(CUTS))
 
 # ---- S2 sticker panel (cross-section still, white border) parented to the camera, upper third, pops f250-370
 bpy.ops.mesh.primitive_plane_add(size=1); pan = bpy.context.active_object; pan.name = 'Dev_StickerPanel'
-pan.scale = (0.075, 0.075 * 16 / 9, 1); bpy.ops.object.transform_apply(scale=True)
+pan.scale = (0.052, 0.052 * 16 / 9, 1); bpy.ops.object.transform_apply(scale=True)
 pm = bpy.data.materials.new('Dev_StickerMat'); pm.use_nodes = True; N = pm.node_tree.nodes; L = pm.node_tree.links
 for n in list(N):
     if n.type == 'BSDF_PRINCIPLED': N.remove(n)
 t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images['portal_in']; e = N.new('ShaderNodeEmission'); L.new(t.outputs['Color'], e.inputs['Color'])
 L.new(e.outputs[0], N['Material Output'].inputs[0]); pan.data.materials.append(pm); link_to(pan, C_DEV)
 bpy.ops.mesh.primitive_plane_add(size=1); bd = bpy.context.active_object; bd.name = 'Dev_StickerBorder'
-bd.scale = (0.082, 0.075 * 16 / 9 + 0.007, 1); bpy.ops.object.transform_apply(scale=True)
+bd.scale = (0.057, 0.052 * 16 / 9 + 0.005, 1); bpy.ops.object.transform_apply(scale=True)
 bd.data.materials.append(glow_mat('Dev_StickerBorderMat', '#FFFFFF', 2.5)); link_to(bd, C_DEV)
 for o, z in ((pan, 0.0), (bd, -0.0005)):
-    o.parent = cam; o.location = (0.0, 0.0536, -0.25 + z)      # 0.25 m: always in front of the face
+    o.parent = cam; o.location = (0.046, 0.082, -0.25 + z)      # 0.25 m, upper-right corner: in front of everything, clear of the face
 for o in (pan, bd):
     for f, s_ in ((244, 0.01), (250, 1.12), (256, 1.0), (364, 1.0), (372, 0.01)):
         o.scale = (s_, s_, s_); o.keyframe_insert('scale', frame=f)

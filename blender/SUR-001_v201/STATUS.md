@@ -60,3 +60,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Watched range-1 frames 1–259 (S1 hook, S2): hook, yellow knife rim (f13–75), eye ring pop (f97–117) clean. Fault: the S2 cross-section
   sticker panel sat behind MAIN's head (parented 0.7 m in front of the camera, his face is closer) → panel moved to 0.25 m (same size on
   screen). Frames f171–313 re-rendering from the fixed build (spliced into range 1 before encoding). Helper ranges 2–4 are unaffected.
+
+## 00:26 UTC Dec 24 (T+4:21)
+- Range 1: 246/469 frames (12–15 s/frame) → ETA ≈ 01:20 UTC. **Still no helper segments on the branch** (segments/ holds only .gitignore).
+  Without helpers, ranges 2–4 render here after range 1 (~1.6 h each) — the 4-hour deadline cannot be met by this container alone.
+- Watched range-1 frames 1–469 (S1–S4 start): clean. The S2 sticker-panel fix first covered his face (panel too large at 0.25 m) →
+  re-staged to the upper-right corner, 0.25 m from the lens (in front of everything, clear of the face; checked on f190/250/300).
+  f171–313 re-rendering from the fixed package for the splice.
