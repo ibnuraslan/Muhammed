@@ -43,3 +43,13 @@ Branch `claude/wtf-012-v201`. Nothing has been sent to the client. No paid rende
 - 13.85 s fix confirmed clean; electrode glows read cyan; S6 MAIN + culture monitor clean.
 - Fault: 16.0-16.7 s the MAIN->game whip swept his blurred shoulder across the lens (~3 frames). Fixed with a key at 16.35 s (back off and pan
   to the game, MAIN exits whole). Re-packed; range 2 re-renders from f859, range 3 restarted (it had 10 frames).
+
+## 03:00 UTC (watched range 3 complete + range 4 to 33 s)
+- Range 3 (17.3-26 s) clean: hands-off two-shot, fist pump on the kill, the 23.35 s detour, tight cell macro. Segment pushed.
+- Range 4: brain beat clean (MAIN head shake beside the brain model); DONOR 001 tubes clean; CEO wave clean.
+- Fault: 31.6-32.2 s the tubes->CEO move swept past his arm (cardigan fills the frame, head cut, ~0.27 s). Fixed: tubes key pulled back,
+  new key at 31.6 s backs the camera off with the aim at head height. Re-packed; range 4 re-renders from f1807.
+- Director rules (Dec 24) applied: no outlines (none in this film), the CC-BY line ONLY on a 2 s end card (last frame held 2 s),
+  mix peak -6.0 dBFS with SFX ~6 dB under the VO, no constant bed/hiss; no sky in this film.
+- Style gate: ungraded frames 2/5 (saturation 0.263, vivid 0.057, contrast 0.139). With the post grade
+  `eq=saturation=1.5:contrast=1.28:brightness=-0.03` (applied before captions; SETTINGS.md) -> **4/5 PASS** on segments 1-2.

@@ -55,7 +55,7 @@ for W, H in ((540, 960), (1440, 2560)):
     for f in os.listdir(d): os.remove(os.path.join(d, f))
     ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
     assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
-    pre = ("scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0," if W == 1440 else "") + "tpad=stop_mode=clone:stop_duration=2"
+    pre = ("scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0," if W == 1440 else "") + "eq=saturation=1.5:contrast=1.28:brightness=-0.03,tpad=stop_mode=clone:stop_duration=2"   # style-gate grade (style_check 4/5), before captions
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")

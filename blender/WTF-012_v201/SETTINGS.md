@@ -7,3 +7,6 @@
 - The VO is in the sequencer (frame 1) for reference; the final audio (VO + SFX, peak -6 dBFS) is `WTF-012_v201_mix.wav`.
 - Post: captions, the 200,000 counter, the eye/ear/hand icons and the 2 s CC-BY end card are added in post (`scripts/captions.py` +
   `scripts/assemble_segments.sh`), exactly as in the preview MP4.
+- **Grade (post, required by the style gate):** apply `ffmpeg -vf "eq=saturation=1.5:contrast=1.28:brightness=-0.03"` to the rendered
+  frames before captions (also in `scripts/grade.txt`; the preview and 2K have it). Ungraded frames score 2/5 on `style/style_check.py`,
+  graded 4/5.
