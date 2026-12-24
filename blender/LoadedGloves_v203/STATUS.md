@@ -1,0 +1,11 @@
+# C33 LoadedGloves v203: STATUS
+
+## 09:20 UTC: director review of v202 = FAIL (2 points); v203 fixes built, re-render running
+- The son's curly hair read as clay / brain-like blobs: replaced by real strand hair (`strandhair.py`). The dark hair region of
+  his mesh is melted smooth (weighted Laplacian, before the armature) and covered with ~40k short, curly, back-combed strands
+  (Geometry Nodes curves rebuilt every frame on the armature-deformed scalp, thin tubes, dark-brown anisotropic shader). The
+  fringe stays above the brow so the bruise reads. Tested on the close-ups f21, f281, f671, f1750 before the run.
+- MAIN at 0:31.5-33.25: the high-angle close-up is now an eye-level medium close-up (50 mm, from in front of him over his son's
+  head); his head stays nearer level in that beat (eyes down to his son), so his face and the approved hair read normally.
+- Re-render: every frame with the son in it (f1-346, f599-720, f1595-2114 = 494 preview frames); the rest reused from the watched
+  v202 preview. Measured ~45 s/frame per worker x 2 workers (hair doubles the cost) = ~22 s/frame, ETA ~12:25 UTC.
