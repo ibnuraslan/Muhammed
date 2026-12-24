@@ -5,9 +5,9 @@ def ck(s, f, loc, tgt, lens=30.0): K[s].append((f, V(loc), V(tgt), lens))
 mid = lambda a, b, t=0.5: V(a).lerp(V(b), t)
 HEADC = V((MX + 0.08, MY, FLOOR + 1.55))
 # S1 boat hook: front-right over the water, MAIN pointing; dolly in and tilt down to the water as the wipe starts
-ck(1, 1, (MX + 1.75, MY - 1.3, FLOOR + 1.65), HEADC + V((0, 0, -0.35)), 27)
-ck(1, 40, (MX + 1.55, MY - 1.0, FLOOR + 1.6), HEADC + V((0, 0, -0.3)), 29)
-ck(1, 70, (MX + 1.5, MY - 0.9, FLOOR + 1.55), HEADC + V((0, 0, -0.3)), 29)
+ck(1, 1, (MX + 1.75, MY - 1.3, FLOOR + 1.65), HEADC + V((0.05, 0.32, -0.38)), 25)
+ck(1, 40, (MX + 1.55, MY - 1.0, FLOOR + 1.6), HEADC + V((0.05, 0.3, -0.32)), 26)
+ck(1, 70, (MX + 1.5, MY - 0.9, FLOOR + 1.55), HEADC + V((0.05, 0.28, -0.3)), 26)
 ck(1, 84, (MX + 1.8, MY - 0.95, FLOOR + 1.3), mid(HEADC, WATER, 0.45), 27)
 # S2 reef: dolphin into the school -> single one out -> side-track chase -> front -> stress orbit -> burst pull-back -> brake arc -> gulp
 CL = hm0 + hd0 * 1.0

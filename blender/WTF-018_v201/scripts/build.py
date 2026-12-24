@@ -147,11 +147,12 @@ body(1, LOOKDOWN(12, 12, -10)); body(20, LOOKDOWN(14, 6, -24)); body(40, LOOKDOW
 for k_, f_ in enumerate(range(990, 1186, 20)):
     body(f_, STAND(26 + 6 * (k_ % 2), 8 + 7 * (k_ % 2)), (0, 0.016 * (1 if k_ % 4 < 2 else -1), 0))
 body(1186, STAND(22, 6)); body(1205, STAND(4, -6)); body(1232, STAND(-12, -4)); body(1262, STAND(-16, -2)); body(1303, STAND(-14, 0))
-WATER = V((MX + 1.6, MY - 1.2, 0.0))
+WATER = V((MX + 2.4, MY - 1.3, 0.35))
+POINT_T = V((MX + 2.3, MY + 1.3, 0.3))     # S1: LEFT arm points forward-left, in profile to the camera
 def point_at(f, tgt, reach=0.56):
-    bpy.context.scene.frame_set(f); sh = shoulder('R'); d = (V(tgt) - sh).normalized()
-    M = mperf.hand_rot('R', d, V((0, 0, -1)).cross(d).cross(d) * -1 if False else V((0, -1, 0)))
-    key_ik_m(T, 'R', f, sh + d * reach, M, sh + V((-0.3, -0.35, -0.2)))
+    bpy.context.scene.frame_set(f); sh = shoulder('L'); d = (V(tgt) - sh).normalized()
+    M = mperf.hand_rot('L', d, V((0, 0, -1)))
+    key_ik_m(T, 'L', f, sh + d * reach, M, sh + V((-0.3, 0.35, -0.2)))
 def hang(s, f, fwd=0.04):
     bpy.context.scene.frame_set(f); sh = shoulder(s); side = 1 if s == 'L' else -1
     M = mperf.hand_rot(s, V((0.1, 0, -1)), V((0, -side, 0)))
@@ -160,10 +161,10 @@ def fist_up(f, h=0.34):
     bpy.context.scene.frame_set(f); sh = shoulder('R')
     M = mperf.hand_rot('R', V((0.15, -0.1, 1)), V((-0.2, 1, 0)))
     key_ik_m(T, 'R', f, sh + V((0.16, -0.24, h)), M, sh + V((0.05, -0.45, -0.25)))
-for f, r in ((1, 0.50), (14, 0.58), (30, 0.55), (52, 0.57), (84, 0.55), (100, 0.55)):
-    point_at(f, WATER, r)
-for f in (1, 40, 84, 100): hang('L', f)
-grip(MRIG, 1, 'R', 'point'); grip(MRIG, 1, 'L', 'relaxed')
+for f, r in ((1, 0.5), (14, 0.6), (30, 0.57), (52, 0.6), (84, 0.58), (100, 0.58)):
+    point_at(f, POINT_T, r)
+for f in (1, 40, 84, 100): hang('R', f)
+grip(MRIG, 1, 'L', 'point'); grip(MRIG, 1, 'R', 'relaxed')
 for f in (990, 1060, 1150, 1185): hang('R', f); hang('L', f)
 fist_up(1203, 0.30); fist_up(1214, 0.20); fist_up(1226, 0.36); fist_up(1240, 0.28)
 for f in (1262, 1303): hang('R', f, 0.06)
@@ -172,14 +173,14 @@ grip(MRIG, 990, 'R', 'relaxed'); grip(MRIG, 990, 'L', 'relaxed'); grip(MRIG, 119
 set_interp(MRIG, 'BEZIER')
 for s in 'LR':
     for o in T[s][:2]: set_interp(o, 'BEZIER')
-FB = [(2, 'eyeswide', 5), (20, 'surprise', 6), (44, 'delight', 6), (64, 'grin', 8),
+FB = [(2, 'eyeswide', 5), (26, 'disbelief', 6), (56, 'eyeswide', 8),
       (992, 'focus', 6), (1020, 'squint', 8), (1050, 'eyeswide', 6), (1100, 'think', 8), (1140, 'eyeswide', 6), (1170, 'surprise', 6),
       (1198, 'delight', 5), (1215, 'laugh', 6), (1240, 'grin', 6), (1270, 'proud', 8)]
 for k, v in list(EXPR.items()): EXPR[k] = {kk: min(1.6, vv * 1.5) for kk, vv in v.items()}
 face_beats(MBODY, FB, FEND)
 blinks(MBODY, [36, 1000, 1075, 1160, 1255, 1290])
 JAW = MRIG.pose.bones['mixamorig:Jaw']; JAW.rotation_mode = 'QUATERNION'
-for f, d in ((1, 1), (18, 7), (40, 4), (60, 6), (84, 3), (998, 0), (1120, 1), (1200, 2), (1212, 9), (1226, 5), (1240, 8), (1262, 4), (1303, 3)):
+for f, d in ((1, 0), (18, 3), (40, 1), (60, 2), (84, 1), (998, 0), (1120, 1), (1200, 2), (1212, 9), (1226, 5), (1240, 8), (1262, 4), (1303, 3)):
     JAW.rotation_quaternion = Quaternion((1, 0, 0), math.radians(-d)); JAW.keyframe_insert('rotation_quaternion', frame=f)
 for o in MC.objects:
     if o.type == 'MESH': show_ranges(o, [(1, 84), (998, 1303)])
