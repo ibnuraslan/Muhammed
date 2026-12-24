@@ -134,3 +134,11 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   the table back-pad renders black.** A fresh render of the same frame is correct, so it is a Cycles *persistent data* glitch in the
   sequence render (stale state). Those frames (f151–241) re-render with persistent data OFF (`render_range_clean.sh`) right after range 1
   is encoded. Every frame from the persistent-data renders is being watched for this (only this one stretch so far).
+
+## 04:52 UTC (T+8:47)
+- The persistent-data glitch in range 1 did not stop at f239: **the table back-pad stays black from f163 to the end of what had rendered**
+  (it never recovered inside that render process). Range 1 f151–937 is being re-rendered with persistent data OFF
+  (`render_range_clean.sh`, started 04:51); f1–149 are clean and kept.
+- Range-2 S7 fix (f969–1409) done and watched (the 3D composite, S8 reach, the push into the monitor under the lamp): clean. The S10
+  re-render (f1585–1873, newest package) is running. Range 3 started 04:49 (persistent data on; the table is static there — watched
+  frame by frame for the same glitch, any stretch with it re-renders clean).
