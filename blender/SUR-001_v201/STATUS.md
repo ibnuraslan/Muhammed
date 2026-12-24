@@ -88,3 +88,11 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   No helper segments on the branch.
 - Watched range-2 frames f939–1231 (S6 wide with the gantry and SECOND at the panel, the whip f1019–1021, the slice-by-slice CT reveal
   f1023–1100 under the cyan frame, the slow push on the scan with the red artery rings): clean.
+
+## 02:45 UTC (T+6:40)
+- Range 2: 328/468 frames → ETA ≈ 03:15 UTC. No helper segments on the branch.
+- Watched range-2 frames f1232–1551 (S7 monitor + artery rings, whip, S8 OLDER's reach stops short of the handle, S9 push into the
+  monitor, portal 1 f1409/1410 match, the red ghost-blade wobble and artery flash): clean except **f1385–1407: the camera rose right
+  under the surgical lamp dome (white dome over the top third, ~0.4 s)** → approach re-routed under the lamp on the screen axis
+  (checked f1371/1385/1395/1405/1409). Package updated (re-pushed with the next commit); range-2 f1329–1409 re-render automatically
+  from it once range 2 is encoded; range 1 (queued next) renders from it.

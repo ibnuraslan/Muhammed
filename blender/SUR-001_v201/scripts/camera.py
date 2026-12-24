@@ -57,10 +57,10 @@ ck(1284, MC_ + MN_ * 1.65 + V((0, -0.25, -0.05)), MC_, 30, 8); ck(1412, MC_ + MN
 ck(1500, MC_ + MN_ * 1.30 + V((0.0, -0.10, 0.0)), MC_ + V((0, 0, -0.02)), 40, 8); ck(1592, MC_ + MN_ * 1.18 + V((0, 0.04, 0.0)), MC_, 42, 8)
 # S8: whip down-left to his right side: hand, handle and face in frame
 ck(1602, (-1.00, 0.18, 1.62), (-0.12, 0.88, 1.24), 32, 8); ck(1680, (-0.95, 0.28, 1.60), (-0.14, 0.88, 1.25), 34, 8)
-ck(1749, (-0.85, 0.40, 1.70), (0.20, 0.82, 1.45), 32, 8)
+ck(1749, (-0.85, 0.40, 1.62), (0.20, 0.82, 1.45), 32, 8)
 # S9 portal 1: push into the boom monitor until it fills the frame at P_IN, then the Set C stage
 FL, FT_ = screen_fill(OB['BoomMon_Screen'], 50)
-ck(1770, FL + (FL - FT_).normalized() * 0.9 + V((0, -0.1, 0.05)), FT_, 44, 8); ck(P_IN, FL, FT_, 50, 8)
+ck(1772, FL + (FL - FT_).normalized() * 0.55 + V((0, -0.05, -0.12)), FT_ + V((0, 0, -0.03)), 46, 8); ck(P_IN, FL, FT_, 50, 8)   # under the lamp, on the screen axis
 SEC_R = SEC['root'].matrix_world
 def secw(p): return SEC_R @ V(p)
 EYE_C = secw(SEC['eye']); TIP_C = secw(SEC['tip']); ART_C = secw(SEC['art0'])
