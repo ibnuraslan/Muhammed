@@ -1,4 +1,4 @@
-# FIC-003_v201: RENDER READY (preview, split rendering) — build v9
+# FIC-003_v201: RENDER READY (preview, split rendering) — build v10
 
 **Use the .blend from the latest commit only.** The first pushed blend (commit a1e820b) had motion-blur smear on the first
 frame of each shot (cut hold one frame early); fixed since build v2. v3-v4 only change film frames 161-517 (range 1,
@@ -30,3 +30,4 @@ rendered here), so ranges 2-4 are identical in v2, v3 and v4.
 - Build v7: the TV shot is a hard cut from his face to the TV (the pan was a 0.4 s blur). Film frames ~1164-1375 only.
 - Build v8: dark mouth interior + softer jaw on fear/disbelief (a grey lump showed in the open mouth). Face shots only.
 - Build v9: the rush camera pulled back (a blurred chair filled the lens) and the window profile centred. Range 3 only.
+- Build v10: helmet orbit ends at his side + earlier cut to a stronger photo push (the orbit swept a backpack corner into the lens; the push held 2.7 s). Range 3 only.
