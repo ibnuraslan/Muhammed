@@ -132,3 +132,27 @@ written (brief instruction). The client should confirm the title, or send the in
   digging with a push-in to his face (dynamic, character on screen) — met.
 - Watched R2: fixed the dial→pad camera move that cut through the filter mountain and passed the pad edge (f2245–2289);
   patch re-render follows. Accepted: ~0.6 s of sky as the launched ship exits frame (f2433–2453).
+
+## 03:40 UTC Dec 24 (T+7:35)
+- The 2:2289 dial→pad patch (f2229–2301, 15 fps) and the B13 reframe patch (f4733–4901, 15 fps: MAIN no longer
+  cropped, pole + counter to 1.5 TRILLION read) were rendered and watched.
+- R4 complete (03:34, 15 fps, ~4.1 s/frame at 540×960). Watched f4533–6037: the B14 mountain beyond the wall, the B15
+  ruler 33→260 m with "MOST OF THE WALL", the B16 Earth yard, "THE NEXT PILE" and MAIN shovelling at the Da Kras sign. No
+  new faults.
+- Assembling the preview (540×960 30 fps) and 2K (1440×2560) from all segments + captions + mix. **The ~03:05 deadline was
+  missed by ~45 min.**
+
+## 03:55 UTC Dec 24 (T+7:50) — DELIVERY FILES PUSHED (internal; nothing sent to the client)
+- `ESC-004_v201_preview.mp4`: 540×960, 30 fps, 100.6 s, 45.2 MB, client VO + SFX + captions. Assembled from
+  all segments (R1, R3 at 30 fps; R2, R4 + patches at 15 fps, frames doubled).
+- `ESC-004_v201_2K.mp4`: 1440×2560, 30 fps (same 15 fps segments upscaled), 89.3 MB (2-pass 6.9 Mb/s; the crf-20
+  encode was 146 MB).
+- **Watched the assembled preview start to finish** (3 fps contact pages, 0–100.6 s): story order and VO sync hold;
+  captions never cover a face; the CC-BY credit appears only on the last ~2 s; hook = MAIN digging + push-in at 0 s.
+- Audio: max −5.8 dBFS after AAC (mix master −6.0), mean −25.4 dB; no constant bed.
+- Known limits (also in README): R2 (25–50 s) and R4 (75–100 s) are 15 fps in the preview/2K — the packed .blend
+  renders all of it at 60 fps; ~0.4 s near-empty sky at 21.7 s; the berm wall is plain for ~4 s (12–16 s); the B11
+  Earth yard wide (69–70 s) is fairly empty; one caption brushes the ruler label at ~23 s.
+- **The title mismatch stays flagged**: the sheet title "Line Up Every Cigarette Made in One Year" ≠ the script (Moon
+  pit + filters). Built to the script.
+- Deadline (~03:05) missed by ~50 min.
