@@ -24,3 +24,10 @@ v201 is kept untouched (`blender/ESC-005_v201/`).
 - Re-render at 1081 / 1824 preview frames (≈ 9 s/frame), watched f1–1557 as they landed: aqua sky with no clouds or
   panel reflections in every window and outdoors; the holds land on subjects (road, globe, MAIN at the board→hall cut).
   ETA all frames ≈ 17:00 UTC, then assembly, full watch, 2K, push.
+
+## 17:55 UTC: v202 delivered to the branch (nothing sent to the client)
+- All 1824 preview frames done (1450 re-rendered from v12, 374 identical globe-stage frames reused); final MP4 (540,
+  62.8 s with the 2 s credit end card) and 2K (89 MB) assembled and the MP4 **watched start to finish**.
+- Sky: aqua, no clouds, in every window, outdoors and in reflections. Near-empty scan: 0 frames (v201: 6).
+- style_check PASS 5/5. Render check PASS on v12 (f1/f1824/f3647 at 1080 × 1920: 362/365/259 s on CPU).
+- Audio unchanged from the reviewed v201 fix (peak −6.6 dB, credit only on the end card).
