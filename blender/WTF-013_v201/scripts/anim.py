@@ -67,7 +67,7 @@ for i, f in enumerate(range(520, 626, 13)):
 head(A, 628, 0.0008, 0, 0, HP1)
 sv = A['slv_piv']; sv.scale = (0.02, 0.7, 0.7); sv.keyframe_insert('scale', frame=1); sv.keyframe_insert('scale', frame=520)
 sv.scale = (1, 1, 1); sv.keyframe_insert('scale', frame=622)
-pulse(A['cmat'], [557, 612], peak=1.6, col='#FFF4C2'); pulse(bpy.data.materials['SleeveA'], [557, 612], peak=1.6, col='#FFF4C2')
+pulse(A['cmat'], [557, 612], peak=0.28, col='#FFE08A'); pulse(bpy.data.materials['SleeveA'], [557, 612], peak=0.28, col='#FFE08A')
 # S6: reach the eaten fly's head, grab, bend back over the case top, press it on (heads 11.82 s = f710)
 F_GRAB, F_ATT = 674, 708
 head(A, 640, 0.0010, 0, 0); head(A, 666, 0.0042, 36, 4); head(A, F_GRAB, 0.0044, 37, 4)
@@ -117,10 +117,10 @@ sc.frame_set(1)
 for ob in ATT.children_recursive:
     if ob.type == 'MESH':
         ob.data.materials[0] = M_PH_EYE if 'eye' in ob.name else M_PH_BODY
-pulse(M_PH_EYE, [710], 3.0, '#FF6A3D'); pulse(M_PH_BODY, [710], 1.2, '#FFD27A')
-pulse(M_PW, [750], 2.2, '#BFF4FF'); pulse(M_PL, [782], 2.2, '#FFE36A')
+pulse(M_PH_EYE, [710], 1.4, '#FF6A3D'); pulse(M_PH_BODY, [710], 0.5, '#FFD27A')
+pulse(M_PW, [750], 1.2, '#BFF4FF'); pulse(M_PL, [782], 1.4, '#FFE36A')
 # S7 "disguised as a pile of victims": the victims and the case glow together briefly (15.92 pile -> f956)
-pulse(M_WRAP, [956], 0.9, '#FFF4C2'); pulse(A['cmat'], [956], 1.0, '#FFF4C2')
+pulse(M_WRAP, [956], 0.35, '#FFE08A'); pulse(A['cmat'], [956], 0.28, '#FFE08A')
 # DRYFLY: an old broken victim in the pile (no head, it lies among the wraps)
 DRYFLY['root'].location = (0.010, -0.002, -0.086); DRYFLY['root'].rotation_euler = (0, math.radians(-200), 0)
 for ob in [DRYFLY['head']] + list(DRYFLY['head'].children_recursive): ob.hide_render = True; ob.hide_viewport = True

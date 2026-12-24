@@ -162,6 +162,7 @@ DECO_A = [('head', 0.30, 0.9, 0.3), ('head', 0.55, -0.2, 1.2), ('head', 0.78, 1.
 M_EYE_B = eye_mat('FlyEyeB'); M_EYE_B.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*srgb('#8C2A10'), 1)
 M_MOTHW = wing_mat('MothScale', hexc='#C29B62', alpha=1.0, veins='#8A6339', scale=5000.0)
 M_MOTHW.node_tree.nodes['Principled BSDF'].inputs['Thin Film Thickness'].default_value = 0.0
+M_MOTHW.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.7; M_MOTHW.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 0.0
 DECO_B = [('wing', 0.40, 1.2, PI), ('wing', 0.62, 0.0, PI + 0.4), ('wing', 0.25, 0.6, PI - 0.3), ('leg', 0.30, 1.8, 0.4), ('leg', 0.52, 0.9, -0.5),
           ('leg', 0.72, 1.4, 2.0), ('leg', 0.45, -0.3, 1.5), ('head', 0.58, 1.6, 0.8), ('head', 0.22, 1.0, 2.1), ('leg', 0.82, 0.2, 2.5)]
 CAT_A = make_cat('A', 3, M_WING, M_EYE, DECO_A)
