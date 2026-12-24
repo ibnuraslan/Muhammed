@@ -1,0 +1,25 @@
+# WTF-006_v201 "Doctors Found 30 Keys and 2 Magnets Inside One Man's Stomach": build status log
+Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid renders.
+
+## 00:20 UTC Dec 24 (T+1:00)
+- Read CLAUDE.md, LESSONS_LEARNED, PRODUCTION_RULES, STYLE_ANIMATED, FINAL_PACKAGES, the sheet brief + batch3_nl CAST_AND_BRIEF (split rendering).
+- VO checked: transcript (faster-whisper small.en) matches the WTF_SCRIPTS.md text word for word, 0.00–25.96 s. Built to the VO (no retime).
+- Director plan: `blender/director/plans/WTF-006_PLAN.md` (audited, pass 2). Deviations, each for a written rule:
+  - the plan's see-through **glass bust** → a **solid midline cross-section** of MAIN (LESSONS 2.13: no see-through/x-ray versions of solid
+    things); the cut faces read as solid peach caps, the oesophagus/stomach are cut open, the camera never enters a mesh;
+  - whip pans → two **monitor portals** (as SUR-001): the camera pushes into the X-ray monitor, which shows the matching stage still;
+  - WOMAN endoscopist → **SECOND** (scrubs) and **OLDER** (doctor) from the SUR-001 cast (already in scrubs, caps, gloves); no scope handle grip
+    (fewest hand contacts); the tee stays down (no rolled-up shirt);
+  - C-arm → the OR's mobile scanner gantry (an X-ray CT) glides over his abdomen.
+- MAIN = the patient (lead): live in the OR f1–366 and f1217–1640 (≈ 60% of the film), his own body is the cross-section f367–1216.
+- Base: SUR-001 v201's packed OR set + cast (`scripts/clean.py` strips the SUR story). New: keys (3 procedural key types, brass/silver/nickel),
+  disc magnets, the swollen belly (Warp on body + tee after the armature), X-ray + endoscope monitor images (`scripts/xray.py`), the stage
+  (`scripts/stage.py`), the scope + forceps + the grab, the tray payoff (3×10 keys + 2 magnets + logo on the towel), highlight rings,
+  the dashed incision line, acting (`perf.py`), one camera with 2 portals (`camera.py`). Rebuild: `scripts/build.sh` (~1.5 min).
+- Test sheets (6 rounds) fixed: camera inside the gantry shell (gantry now parks back by f186), hand on the belly (palm flat, fingers across),
+  SUR's old packed portal images (removed and re-rendered), OLDER cropped to a torso over the tray (macro now overhead, OLDER stands back),
+  the end shot inside the surgical light, a fist-like thumbs-up (dropped: the hand stays on his flat belly), black frames.
+- Packed `WTF-006_v201_60fps.blend` 88.4 MB. Split render kit: `render_range.sh`, `RENDER_READY.md`. Captions (30 chunks) + SFX mix
+  (CC0 Freesound, visible sources only) ready: `scripts/captions.py`, `scripts/mix_sfx.py`, `scripts/assemble_segments.sh`.
+- Limb checks on the packed file (arm/hand vs torso/head/legs, L vs R arm, body/hands vs tray, towel, table pads; every 4th frame, in-frustum): **MAIN 0, OLDER 0, SECOND 0** (`checks/limb_*.json`) after lifting MAIN's legs 2.5° + (his heels sank 3.7 cm into the leg pad).
+- **Range 1 (f1–409) rendering here since 00:14 UTC.** Ranges 2–4 open for helpers (RENDER_READY.md).
