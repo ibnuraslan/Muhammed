@@ -1,6 +1,6 @@
 # FIC-004 v201: build status
 
-## 20:45 UTC, Dec 23 (T+0:40)
+## 20:15 UTC, Dec 23
 - Read CLAUDE.md, LESSONS_LEARNED, PRODUCTION_RULES, sheet_dec23/BRIEF + SCRIPTS, batch3_nl/CAST_AND_BRIEF.
 - Director plan done and audited (pass 2 PASS): `blender/director/plans/FIC-004_PLAN.md`. 17 shots, 5 sets, 61.9 s (f1-3715).
   No VO yet: timed from the script (TIMING.md).
@@ -14,7 +14,7 @@
 - Assets: Poly Haven CC0 (about 60 models, 15 textures, 7 HDRIs) and Sketchfab CC-BY via Objaverse (car, hospital bed, IV stand, backpack, headset, laptop, chair, desk).
 - Next: UI textures, then the 5 sets, then acting and camera, then test sheets, then the preview render. No render timing yet.
 
-## 22:55 UTC (T+2:50)
+## 21:10 UTC, Dec 23
 - Scripts in `scripts/`: ui_gen (56 UI/paper textures), sets (5 sets from free assets), chars (MAIN + SECOND), film.py
   (f_setup, f_perf (17 shots, 123 camera keys, 53 framings), f_cam, f_dev (outlines, pre-rendered panel images, memory grade,
   bright bloom/flare transitions), f_final). A full build takes about 12 min.
@@ -35,7 +35,7 @@
 - Captions (53 chunks, 2-4 words, client style) built from the script timing. SFX: 26 CC0 / in-house clips, about 90 cues on visible actions.
 - Next: test sheet round 2 (first/middle/last frame of every framing), then fixes, then the preview render. No render timing measured yet.
 
-## 00:05 UTC Dec 24 (T+4:00)
+## 21:51 UTC, Dec 23
 - Test sheet round 2 (159 frames: first, middle and last of each framing) and two verification rounds found and fixed:
   - **State planes:** copies shared one animation action, so the screen and panel states hid each other (tablet screen and memory panel went invisible).
   - **Outline shader:** it filled the glass canister pink (the canister outline is dropped; the glow carries it).
@@ -52,7 +52,7 @@
 - Style gate: raw frames scored 1/5 (saturation 0.13 vs ≥0.30). The compositor saturation went to ×1.9, but that turned skin red, so it is now ×1.4 with a stronger contrast curve. It will be measured on the full preview.
 - Next: build 5, then quick checks, then the full preview render (540×960, 30 fps, 6 spp).
 
-## 23:30 UTC Dec 23: VO ARRIVED. Retimed; preview rendering (note to director: send_message from this session was refused by the platform, so I'm answering here)
+## 23:14 UTC Dec 23: VO ARRIVED. Retimed; preview rendering (note to director: send_message from this session was refused by the platform, so I'm answering here)
 - VO `blender/director/vo/FIC-004_VO.mp3` (commit 93d117d9) checked by transcript (faster-whisper): **it matches the script word for word**.
   144 tokens (the transcript joins "executives—anyone"), speech 0.00–52.08 s, file 52.35 s. Copied to `FIC-004_v201_VO.mp3`; word timings in `review/FIC-004_VO.words.json`.
 - Retimed build 6 to the VO with `pipeline/retime_to_vo.py`. The anchors are every sentence start (`review/FIC-004.anchors.json`), and `fix_scene_time.py` found 0 raw-clock sources.
@@ -67,11 +67,11 @@
   - cast-rig arm check (Mixamo): **0 arm/body hits** on MAIN and SECOND. Prop hits are flat-plane false positives (ticket) plus the counter (fixed above).
   - clip_scan "self" ranges come from the same Tripo-rig false positives C27 documented.
   - pipeline limb_check and body_prop_cross select MPFB rigs only, so they don't apply.
-- **Preview render (540×960, 30 fps, 6 spp, motion blur) started 23:25 UTC.** Measured about 14 s/frame effective (2 processes × 2 threads; one 4-thread process measured the same).
-  1,608 frames → **ETA ≈ 05:45 UTC** for the full pass, then the watched assembly with VO, SFX and captions, the 2K upscale and the package.
+- **Preview render (540×960, 30 fps, 6 spp, motion blur) started at about 23:00 UTC.** Measured about 14 s/frame effective (2 processes × 2 threads; one 4-thread process measured the same).
+  1,608 frames → **ETA about 5.5 h** for a single-machine full pass, then the watched assembly with VO, SFX and captions, the 2K upscale and the package.
   This misses the 4 h deadline. I won't lower samples, drop motion blur or skip watching to hit it.
 
-## 01:35 UTC Dec 24: split rendering
+## 23:42 UTC Dec 23: split rendering
 - The director's SPLIT RENDERING protocol is followed (brief commit d05f9ff1). Packed preview-ready blend, `render_range.sh` and `RENDER_READY.md` are pushed.
 - Packed file is 94.6 MB, under the 95 MB rule. To get there:
   - prop textures went to 256–512 px (character, UI and panel textures keep full size);
@@ -82,8 +82,15 @@
   - ghost silhouettes re-baked with arms hanging (they had an A/T-pose);
   - teeth and tongue hidden, mouth interior darkened, and the frown held on f1–45, which fixes a red lip-slit mark under the moustache on the hook frame;
   - camera raised 5 cm on the opening framing.
-- My range 1 (f1–803) is rendering: about 12 s/frame, ETA about 02:55 UTC. Ranges 2–4 are for the helper sessions.
+- My range 1 (f1–803) is rendering: about 12 s/frame, ETA about 00:55 UTC. Ranges 2–4 are for the helper sessions.
 
-## 00:13 UTC: range 1 at 155/402 frames (f1-309), about 13 s/frame, ETA about 03:00 UTC. Watched f1-191: clean. No helper segments on the branch yet.
+## 00:13 UTC: range 1 at 155/402 frames (f1-309), about 13 s/frame, ETA about 00:55 UTC. Watched f1-191: clean. No helper segments on the branch yet.
 
-## 00:44 UTC: range 1 at 348/402 (f1-695), watched f1-561 clean. ETA for range 1 about 03:15 UTC. No helper segments on the branch yet.
+## 00:44 UTC: range 1 at 348/402 (f1-695), watched f1-561 clean. ETA for range 1 about 00:55 UTC. No helper segments on the branch yet.
+
+_Correction: some earlier STATUS headers carried estimated clock times. They are now set to the commit times (git log); the 00:13 and 00:44 entries were already correct._
+
+## 01:08 UTC Dec 24: range 1 done
+- Range 1 (f1–803) is rendered and every frame watched.
+- Camera patch 1: f559–722 re-aimed (the canister macro had a console-bezel lens blocker; the console close-up cropped DELETE). Those frames are re-rendering now from the patched blend.
+- No helper segments on the branch yet.
