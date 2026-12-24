@@ -4,7 +4,7 @@ python3 sfx.py CLIP_DIR VO.mp3 OUT.wav  (cue times = VO seconds; the film is bui
 import sys, os, subprocess, numpy as np, wave
 SR = 48000
 CLIPS, VO, OUT = sys.argv[1:4]
-END = 34.62
+END = 36.62   # film 34.62 s + 2 s end card (silence)
 rng = np.random.default_rng(3)
 def env(n, a=0.004, r=0.05):
     e = np.ones(n); na = int(a * SR); nr = int(r * SR)
@@ -37,9 +37,10 @@ def dec(p):
     return np.frombuffer(raw, np.int16).astype(np.float64) / 32768
 def norm(x): pk = np.abs(x).max(); return x / pk if pk else x
 N = int(END * SR) + SR // 2; bus = np.zeros(N)
+VOPK = 1.0
 def put(x, t, g):
-    i = int(t * SR); x = norm(x) * g; j = min(N, i + len(x)); bus[i:j] += x[:j - i]
-G = {'game': 0.20, 'zap': 0.16, 'blip': 0.10, 'whoosh': 0.11, 'cloth': 0.10, 'pop': 0.14}
+    i = int(t * SR); x = norm(x) * g * VOPK; j = min(N, i + len(x)); bus[i:j] += x[:j - i]
+G = {'game': 0.50, 'zap': 0.45, 'blip': 0.30, 'whoosh': 0.30, 'cloth': 0.35, 'pop': 0.40}   # x VO peak: SFX ~6 dB under the VO
 CUES = [  # (time s, sound, gain key) -- source on screen at that moment
  (6.55, boot(), 'game'), (8.80, spawn(), 'game'),                                   # game monitor boots / enemy appears
  (11.62, zap(), 'zap'), (12.32, zap(), 'zap'), (13.02, zap(), 'zap'),              # electrode groups light on the chip (in frame)
@@ -48,13 +49,14 @@ CUES = [  # (time s, sound, gain key) -- source on screen at that moment
  (18.40, laser(), 'game'), (18.55, splat(), 'game'), (21.98, laser(), 'game'), (22.05, splat(), 'game'),
  (22.56, laser(), 'game'), (22.62, splat(), 'game'),
 ]
+VOPK = np.abs(dec(VO)).max()
 cl = {k: dec(os.path.join(CLIPS, k + '.mp3')) for k in ('whoosh', 'cloth', 'pop')}
 for t in (2.25, 10.45, 13.85, 16.35, 19.55, 23.45, 25.95, 29.75, 31.55): CUES.append((t, cl['whoosh'], 'whoosh'))   # camera moves
 for t in (19.6, 22.15, 31.9): CUES.append((t, cl['cloth'], 'cloth'))                                                   # hands up, fist pump, CEO wave
 for t in (1.22, 1.45, 1.68, 23.72, 24.30, 24.88): CUES.append((t, cl['pop'], 'pop'))                                   # counter steps, icons crossed (graphics on screen)
 for t, x, g in CUES: put(x, t, G[g])
 vo = dec(VO); mix = bus.copy(); mix[:min(N, len(vo))] += vo[:N]
-mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.98), -1, 1)
+mix = mix * (0.5 / np.abs(mix).max())          # peak -6 dBFS (director rule)
 st = np.repeat((mix * 32767).astype(np.int16)[:, None], 2, 1)
 with wave.open(OUT, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes())
 print('MIX', OUT, len(CUES), 'cues', round(len(mix) / SR, 2), 's')
