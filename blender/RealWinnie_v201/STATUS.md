@@ -135,3 +135,7 @@ Faults and fixes (build v10, md5 1132d438…):
   the cub (f177–183) visibly rose out of the flat snow (her body had hidden that before). Build v20: the cub moved with her (hidden
   behind her until it pops up), its walk goes round her end and through the log/mother gap; overlap check 0 on every checked frame
   (f176–414 step 6 + every frame f341–359), camera ≥0.49 m from her. f175–240 and f337–414 re-rendering from v20.
+- 01:35: watched v20 f175–231: from the B2 angle the mother is not between camera and cub, so the cub still rose out of flat snow.
+  Build v21: the cub simply sits beside its mother from the first frame (no rise, no pop-in; it now also shows in the hook, a mother
+  and her cub). Overlap check 0; cub/mother not visible in f241–335 in either build (those v12 frames stay valid). f13–191 and
+  f395–414 re-rendering from v21 (2 workers; a third process had been OOM-killed, so checks wait for the forest renders).

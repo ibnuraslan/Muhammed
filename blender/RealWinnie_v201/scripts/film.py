@@ -394,9 +394,10 @@ show_tree([MOTH] + MOTH_M, [(1, 414)])
 # cub in the forest: hidden behind the mother, pops up on "cub" (f185-191), looks around
 CUBF, CUBF_ARM, CUBF_M = bear('CubF', 0.32, LOGP + V((1.7, 1.55, -0.45)) + DM, 250)   # stays hidden behind the mother until it pops up
 nla(CUBF_ARM, [(ACT['Sitting_Idle_01'], 1, 340), (strip_root(ACT['Walk']), 340, 420)])
-for f, z, rz in ((1, -0.45, 250), (180, -0.45, 250), (186, 0.05, 255), (191, 0.0, 255), (205, 0.0, 230), (222, 0.0, 280), (240, 0.0, 262), (330, 0.0, 262)):
+# the cub sits beside its mother all through B2 (a rise out of the snow read as a clip)
+for f, z, rz in ((1, 0.0, 250), (180, 0.0, 250), (186, 0.0, 255), (191, 0.0, 255), (205, 0.0, 230), (222, 0.0, 280), (240, 0.0, 262), (330, 0.0, 262)):
     CUBF.location.z = z; CUBF.rotation_euler = (0, 0, r(rz)); CUBF.keyframe_insert('location', frame=f); CUBF.keyframe_insert('rotation_euler', frame=f)
-show_tree([CUBF] + CUBF_M, [(95, 414)])
+show_tree([CUBF] + CUBF_M, [(1, 414)])   # in place beside the mother from the first frame (no pop-in)
 _cw = 0.0
 # cub follows the hunter (f340-414)
 _c0 = CUBF.location.copy()
