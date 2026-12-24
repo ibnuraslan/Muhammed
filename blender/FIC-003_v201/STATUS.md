@@ -116,3 +116,9 @@
   three photos). Found in the face ECU (f1521+): the open mouth showed a grey lump (lit mouth bag). Build v8 (pushed): dark
   mouth interior, softer jaw on fear/disbelief. Queue restarted 04:18: range 2 fills its re-render gaps (1023-1039,
   1137-1163, 1521-1571), then range 3, range 4, range 1 redo (333-785). ETA all ~09:30 UTC at ~3-4 frames/min.
+
+## 04:46 UTC
+- Range 2 segment re-encoded with all v6-v8 fixes (seg_787_1571.mkv), watched. A 26-frame survey of ranges 3-4 (v8) found
+  the rush opening on a blurred chair in the lens and the window profile cut at the frame edge; fixed in build v9 (pushed)
+  before range 3 started. Range 3 rendering from v9 (face ECUs ~60 s/frame/worker). ETA range 3 ~07:00, range 4 ~08:30,
+  range-1 redo ~09:40.
