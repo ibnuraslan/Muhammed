@@ -137,7 +137,7 @@ for f, p_, y_, t_ in ((1, 4, 0, 0), (255, 6, 4, 0), (330, 2, -6, 0), (360, 4, 14
                       (567, 6, 0, 0), (600, 4, 6, 0), (612, 18, 4, 4), (626, 6, 2, 2), (648, 22, 2, 6), (668, 12, 0, 8), (700, 16, -2, 12),
                       (712, 16, -2, 12), (713, 4, 0, 0), (881, 4, 0, 0), (882, 4, 8, 0), (FEND, 4, 8, 0)):
     headk(WRIG, f, p_, y_, t_)
-fbW = [(2, 'neutral', 4), (260, 'worried', 8), (300, 'press', 6), (340, 'worried', 6), (380, 'neutral', 8),
+fbW = [(2, 'neutral', 4), (150, 'worried', 6), (205, 'press', 5), (235, 'worried', 6), (260, 'worried', 8), (300, 'press', 6), (340, 'worried', 6), (380, 'neutral', 8),
        (570, 'calm', 6), (600, 'sleep', 10), (700, 'sleep', 6)]
 face_beats(WBODY, fbW, FEND)
 blinks(WBODY, [40, 120, 210, 268, 318, 372, 470], keys=('blink_L', 'blink_R'))
@@ -149,17 +149,17 @@ MAIN_CT = (-0.72, 0.55, 8)          # S1/S3: across the table from the boom moni
 MAIN_OR = (-0.66, 0.02, 0)          # S6/S9: at her left side, at the abdomen
 MAIN_AWAY = (-3.2, -3.3, 45)        # off the gantry path, behind the S2 camera
 MAIN_END = (-0.72, 0.55, 8)       # S10b/S11: at the Mayo tray side, by the table
-stance(MR, [(1, *MAIN_CT), (S['2'][0], *MAIN_AWAY), (S['3'][0], *MAIN_CT), (S['4a'][0], *MAIN_AWAY), (S['6a'][0], *MAIN_OR),
+stance(MR, [(1, *MAIN_CT), (151, *MAIN_AWAY), (S['3'][0], *MAIN_CT), (S['4a'][0], *MAIN_AWAY), (S['6a'][0], *MAIN_OR),
             (S['7a'][0], -1.25, -1.05, 25), (S['7b'][0], *MAIN_CT), (S['9'][0], *MAIN_OR), (S['10b'][0], *MAIN_CT), (S['11'][0], *MAIN_END)])
 for f in (1, FEND): stand_legs(MRIG, f)
 for f in (1, 400, S['3'][1], S['6a'][0] - 1, S['7a'][0], S['7b'][1], S['10b'][0], FEND): stand_arms(IKM, f)
 for f in (1, FEND):
     for s in 'RL': grip(MRIG, f, s, 'relaxed')
 # S1b: lean in (f160-200), eyes track down to "her" (f190), tilt (f215); S3 brows knit
-for f, p_, y_, t_, ln in ((1, -6, 0, 0, 0), (40, -8, 2, 0, 2), (151, -6, -4, 0, 0), (175, -10, -2, 2, 5), (192, 10, 6, 0, 5), (215, 6, 2, 6, 3),
+for f, p_, y_, t_, ln in ((1, 20, -28, 4, 2), (10, 20, -28, 4, 2), (22, -8, 3, 0, 4), (28, -6, -1, 0, 5), (60, -7, 1, 2, 6), (90, -6, 0, 0, 6), (151, -6, -4, 0, 0), (175, -10, -2, 2, 5), (192, 10, 6, 0, 5), (215, 6, 2, 6, 3),
                           (254, 4, -2, 4, 2), (401, -6, 0, 0, 0), (439, -9, -3, 2, 3), (470, 8, 10, 0, 2), (500, -8, -2, 0, 3), (566, -8, 0, 0, 3)):
     headk(MRIG, f, p_, y_, t_, ln)
-fbM = [(2, 'focus', 4), (151, 'surprise', 4), (170, 'disbelief', 5), (192, 'worried', 6), (230, 'eyeswide', 6),
+fbM = [(2, 'focus', 4), (14, 'surprise', 4), (40, 'disbelief', 6), (75, 'eyeswide', 6), (151, 'surprise', 4), (170, 'disbelief', 5), (192, 'worried', 6), (230, 'eyeswide', 6),
        (401, 'focus', 6), (439, 'squint', 5), (470, 'worried', 6), (500, 'squint', 6)]
 # S6: scope in (eyes screen -> port -> screen), "couldn't" brows knit, head shake at 1275
 SCOPE_HAND = V((0.34, -0.10, 1.12))       # MAIN-root local (he faces +X): right hand on the scope head over her abdomen

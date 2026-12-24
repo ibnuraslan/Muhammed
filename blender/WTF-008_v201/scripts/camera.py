@@ -15,14 +15,18 @@ def mon(d, side=0.0, up=0.0):
 MH = lambda x, y: V((x + 0.02, y + 0.01, 1.63))         # MAIN's face (standing)
 LAPV = V(sc['LAP']); CUSH = cush; NT = V(sc['NEEDLE_TRAY']); ABW = SC0 + AB
 SHOTS = [
-    # S1a: CT monitor CU, push in (bracket draws at f63)
-    [(1, mon(1.30, 0.08, 0.05), BC + V((0, 0, 0.02)), 44), (150, mon(1.02, -0.04, 0.02), BC, 44)],
-    # S1b: MAIN's face MCU from the monitor side, slow push
-    [(151, V((0.25, 0.66, 1.64)), MH(-0.72, 0.55), 50), (254, V((0.10, 0.63, 1.63)), MH(-0.72, 0.55), 50)],
+    # v3 HOOK (client: no flat CT graphic up front). S1a f1-90: MAIN snaps his head to the monitor, shocked; fast push-in from the monitor side
+    [(1, V((0.55, 0.68, 1.66)), MH(-0.72, 0.55), 50), (90, V((0.0, 0.62, 1.64)), MH(-0.72, 0.55), 50)],
+    # S1b f91-150: 1 s insert over MAIN's shoulder: the 4 cm needle on the boom monitor across the room (camera moving)
+    [(91, V((-1.10, -0.78, 1.58)), BC + V((0, 0, -0.16)), 44), (150, V((-1.02, -0.48, 1.58)), BC + V((0, 0, -0.13)), 50)],
+    # S1c f151-254: "inside her abdomen": push from her abdomen up to her worried face on the CT table
+    [(151, V((0.62, -0.38, 1.78)), V((0.0, 0.12, 1.03)), 35), (254, V((0.36, 0.40, 1.55)), V((0.0, 0.74, 1.07)), 40)],
     # S2: high 3/4 from her right side, truck with the gantry
     [(255, V((-2.75, -2.05, 2.45)), V((0.0, 0.50, 1.00)), 34), (400, V((-2.55, -1.65, 2.30)), V((0.0, 0.45, 1.00)), 34)],
-    # S3: monitor MCU, push accelerating into the needle
-    [(401, mon(1.35, 0.0, 0.0), BC, 44), (520, mon(1.05, 0.0, -0.02), BC + V((0, 0, -0.02)), 44), (566, mon(0.70, 0.0, -0.05), BC + V((0, 0, -0.05)), 44)],
+    # v3 S3a f401-460: day 1 / day 2 on the boom monitor over MAIN's shoulder, camera moving (arrow on "moved" f439)
+    [(401, V((-1.08, -0.74, 1.58)), BC + V((0, 0, -0.16)), 48), (460, V((-0.98, -0.44, 1.58)), BC + V((0, 0, -0.13)), 56)],
+    # v3 S3b f461-566: MAIN's reaction MCU (glance to the patient, squint back), push in
+    [(461, V((0.28, 0.67, 1.64)), MH(-0.72, 0.55), 50), (566, V((0.02, 0.63, 1.63)), MH(-0.72, 0.55), 50)],
     # S4a: needle in the hoop (macro) -> pull back to the seated woman
     [(567, LAPV + V((0.06, -0.24, 0.10)), LAPV + V((0.03, -0.01, 0.01)), 60), (600, LAPV + V((0.10, -0.50, 0.20)), LAPV + V((0, 0, 0.08)), 50),
      (650, V((H0.x + 0.45, H0.y - 1.05, 1.02)), V((H0.x + 0.08, H0.y + 0.42, 0.78)), 38), (712, V((H0.x + 0.38, H0.y - 0.98, 1.00)), V((H0.x + 0.06, H0.y + 0.42, 0.78)), 38)],
