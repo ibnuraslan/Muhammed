@@ -474,7 +474,7 @@ _tint = _hn.new('ShaderNodeMix'); _tint.data_type = 'RGBA'; _tint.blend_type = '
 _tint.inputs[7].default_value = (*srgb('#1C120C'), 1)
 _pb = _hn['Principled BSDF']; _src = _pb.inputs['Base Color'].links[0].from_socket
 _hl.new(_src, _tint.inputs[6]); _hl.new(_tint.outputs[2], _pb.inputs['Base Color'])
-_pb.inputs['Specular IOR Level'].default_value = 0.3
+_pb.inputs['Specular IOR Level'].default_value = 0.25; _pb.inputs['Sheen Weight'].default_value = 0.0  # sheen 0.35 washed it grey
 for nm in ('IK_L', 'IK_R', 'Pole_L', 'Pole_R'):
     if nm in OB:
         o = OB[nm]
