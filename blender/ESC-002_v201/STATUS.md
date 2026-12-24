@@ -71,3 +71,10 @@
 - Full-film rig limb check on the packed VO file: only fingers 1–2 cm into the lever knob in f1–133 (the intended fist grip, checked
   visually); 0 elsewhere (seated range 0).
 - No helper segments on the branch yet.
+
+## 00:35 UTC
+- Pre-watched the helper ranges from the packed file (every 20th frame): all beats read, labels land; one fault — the "one giant line"
+  in space (VO f697–957) was mostly black frames (thin line, Earth sliver at the edge). Re-staged (Earth centre-left, the line runs out
+  across the frame, cut ticks visible); packed file updated (change confined to f697–957). **I re-render f697–957 myself and splice
+  it over the helper segment** (chained to start when range 1 finishes, ≈01:15 → ≈01:50).
+- Range 1: 150/343 frames. No helper segments on the branch yet.
