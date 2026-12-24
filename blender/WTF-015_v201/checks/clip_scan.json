@@ -1,0 +1,1610 @@
+{
+ "frames": {
+  "1": {
+   "Woman_Rig": {
+    "self": 3745,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "13": {
+   "Woman_Rig": {
+    "self": 3745,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "25": {
+   "Woman_Rig": {
+    "self": 3734,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "37": {
+   "Woman_Rig": {
+    "self": 3734,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "49": {
+   "Woman_Rig": {
+    "self": 3753,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "61": {
+   "Woman_Rig": {
+    "self": 3758,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "73": {
+   "Woman_Rig": {
+    "self": 3758,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "85": {
+   "Woman_Rig": {
+    "self": 3738,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "97": {
+   "Woman_Rig": {
+    "self": 1608,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "109": {
+   "Woman_Rig": {
+    "self": 120,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "205": {
+   "Woman_Rig": {
+    "self": 99,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "217": {
+   "Woman_Rig": {
+    "self": 123,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "229": {
+   "Woman_Rig": {
+    "self": 123,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "361": {
+   "Woman_Rig": {
+    "self": 114,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "373": {
+   "Woman_Rig": {
+    "self": 643,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "385": {
+   "Older_Rig": {
+    "self": 1407,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3753,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "397": {
+   "Older_Rig": {
+    "self": 1398,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3755,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "409": {
+   "Older_Rig": {
+    "self": 1381,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3742,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "421": {
+   "Older_Rig": {
+    "self": 1399,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3755,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "433": {
+   "Older_Rig": {
+    "self": 1388,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3759,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "445": {
+   "Older_Rig": {
+    "self": 1386,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3450,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "457": {
+   "Older_Rig": {
+    "self": 1383,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2298,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "469": {
+   "Older_Rig": {
+    "self": 1390,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2167,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "481": {
+   "Older_Rig": {
+    "self": 1375,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "493": {
+   "Older_Rig": {
+    "self": 1346,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "505": {
+   "Older_Rig": {
+    "self": 1374,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "517": {
+   "Older_Rig": {
+    "self": 1374,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "529": {
+   "Older_Rig": {
+    "self": 1386,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "541": {
+   "Older_Rig": {
+    "self": 1390,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "553": {
+   "Older_Rig": {
+    "self": 1396,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "565": {
+   "Older_Rig": {
+    "self": 1415,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "577": {
+   "Woman_Rig": {
+    "self": 2305,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "589": {
+   "Woman_Rig": {
+    "self": 15,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "661": {
+   "Woman_Rig": {
+    "self": 8,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "673": {
+   "Woman_Rig": {
+    "self": 1747,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "685": {
+   "Woman_Rig": {
+    "self": 2302,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "697": {
+   "Woman_Rig": {
+    "self": 2300,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "709": {
+   "Main_Rig": {
+    "self": 629,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3898,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "721": {
+   "Main_Rig": {
+    "self": 628,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3747,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "733": {
+   "Main_Rig": {
+    "self": 624,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3724,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "745": {
+   "Main_Rig": {
+    "self": 623,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3738,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "757": {
+   "Main_Rig": {
+    "self": 364,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3315,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "769": {
+   "Main_Rig": {
+    "self": 209,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2304,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "781": {
+   "Main_Rig": {
+    "self": 212,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2488,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "793": {
+   "Main_Rig": {
+    "self": 209,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3752,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "805": {
+   "Main_Rig": {
+    "self": 210,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3760,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "817": {
+   "Main_Rig": {
+    "self": 122,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3050,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "829": {
+   "Woman_Rig": {
+    "self": 2633,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "841": {
+   "Woman_Rig": {
+    "self": 332,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "853": {
+   "Woman_Rig": {
+    "self": 91,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "865": {
+   "Woman_Rig": {
+    "self": 48,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "877": {
+   "Woman_Rig": {
+    "self": 99,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "889": {
+   "Woman_Rig": {
+    "self": 113,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "913": {
+   "Main_Rig": {
+    "self": 221,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "925": {
+   "Main_Rig": {
+    "self": 158,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "973": {
+   "Main_Rig": {
+    "self": 206,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "985": {
+   "Main_Rig": {
+    "self": 223,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "997": {
+   "Main_Rig": {
+    "self": 223,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1009": {
+   "Main_Rig": {
+    "self": 210,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1021": {
+   "Main_Rig": {
+    "self": 238,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 9,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1033": {
+   "Main_Rig": {
+    "self": 218,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 15,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1045": {
+   "Main_Rig": {
+    "self": 211,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 34,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1057": {
+   "Main_Rig": {
+    "self": 209,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 15,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1069": {
+   "Main_Rig": {
+    "self": 135,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1117": {
+   "Woman_Rig": {
+    "self": 3000,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1129": {
+   "Woman_Rig": {
+    "self": 3753,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1141": {
+   "Main_Rig": {
+    "self": 210,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3912,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1153": {
+   "Main_Rig": {
+    "self": 218,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2301,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1165": {
+   "Main_Rig": {
+    "self": 217,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2305,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1177": {
+   "Main_Rig": {
+    "self": 210,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2307,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1189": {
+   "Main_Rig": {
+    "self": 214,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2307,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1321": {
+   "Main_Rig": {
+    "self": 626,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3744,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1333": {
+   "Main_Rig": {
+    "self": 224,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3897,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1345": {
+   "Woman_Rig": {
+    "self": 3884,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1357": {
+   "Woman_Rig": {
+    "self": 1441,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1441": {
+   "Main_Rig": {
+    "self": 61,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1453": {
+   "Main_Rig": {
+    "self": 203,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 15,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1465": {
+   "Main_Rig": {
+    "self": 302,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 26,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1477": {
+   "Main_Rig": {
+    "self": 622,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 1025,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1489": {
+   "Main_Rig": {
+    "self": 611,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3746,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1501": {
+   "Main_Rig": {
+    "self": 609,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3748,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1513": {
+   "Main_Rig": {
+    "self": 599,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3729,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1525": {
+   "Main_Rig": {
+    "self": 610,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3736,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1537": {
+   "Main_Rig": {
+    "self": 611,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3732,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1549": {
+   "Main_Rig": {
+    "self": 246,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3751,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1561": {
+   "Main_Rig": {
+    "self": 211,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2297,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1573": {
+   "Main_Rig": {
+    "self": 210,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2299,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1585": {
+   "Main_Rig": {
+    "self": 210,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2301,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1597": {
+   "Main_Rig": {
+    "self": 221,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2288,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1609": {
+   "Main_Rig": {
+    "self": 221,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2293,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1621": {
+   "Main_Rig": {
+    "self": 225,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 2726,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1633": {
+   "Main_Rig": {
+    "self": 222,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3360,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1645": {
+   "Main_Rig": {
+    "self": 222,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3641,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1657": {
+   "Main_Rig": {
+    "self": 224,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3739,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1669": {
+   "Main_Rig": {
+    "self": 221,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3728,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1681": {
+   "Woman_Rig": {
+    "self": 3691,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1693": {
+   "Woman_Rig": {
+    "self": 3696,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1705": {
+   "Woman_Rig": {
+    "self": 3697,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1717": {
+   "Woman_Rig": {
+    "self": 3700,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1813": {
+   "Woman_Rig": {
+    "self": 1450,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1825": {
+   "Woman_Rig": {
+    "self": 1456,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "1837": {
+   "Woman_Rig": {
+    "self": 3706,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2101": {
+   "Main_Rig": {
+    "self": 220,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3893,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2113": {
+   "Main_Rig": {
+    "self": 224,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3895,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2125": {
+   "Main_Rig": {
+    "self": 204,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2185": {
+   "Main_Rig": {
+    "self": 214,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2197": {
+   "Main_Rig": {
+    "self": 215,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3087,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2209": {
+   "Main_Rig": {
+    "self": 623,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 330,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2221": {
+   "Main_Rig": {
+    "self": 624,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2233": {
+   "Main_Rig": {
+    "self": 609,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2245": {
+   "Main_Rig": {
+    "self": 602,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 95,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2257": {
+   "Main_Rig": {
+    "self": 633,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3542,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2269": {
+   "Main_Rig": {
+    "self": 213,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3822,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2281": {
+   "Main_Rig": {
+    "self": 222,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 58,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2317": {
+   "Woman_Rig": {
+    "self": 3972,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2329": {
+   "Main_Rig": {
+    "self": 215,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3860,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2341": {
+   "Main_Rig": {
+    "self": 217,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3999,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2353": {
+   "Main_Rig": {
+    "self": 217,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3982,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2365": {
+   "Main_Rig": {
+    "self": 622,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4012,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2377": {
+   "Main_Rig": {
+    "self": 608,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3995,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2389": {
+   "Main_Rig": {
+    "self": 603,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4030,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2401": {
+   "Main_Rig": {
+    "self": 604,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3928,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2413": {
+   "Main_Rig": {
+    "self": 610,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4030,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2425": {
+   "Main_Rig": {
+    "self": 602,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3928,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2437": {
+   "Main_Rig": {
+    "self": 600,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4043,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2449": {
+   "Main_Rig": {
+    "self": 607,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3956,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2461": {
+   "Main_Rig": {
+    "self": 629,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4044,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2473": {
+   "Main_Rig": {
+    "self": 617,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3968,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2485": {
+   "Main_Rig": {
+    "self": 622,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 3965,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2497": {
+   "Main_Rig": {
+    "self": 619,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4046,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2509": {
+   "Main_Rig": {
+    "self": 601,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4047,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2521": {
+   "Main_Rig": {
+    "self": 607,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4055,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2533": {
+   "Main_Rig": {
+    "self": 629,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4058,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2545": {
+   "Main_Rig": {
+    "self": 615,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4052,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2557": {
+   "Main_Rig": {
+    "self": 626,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4059,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2569": {
+   "Main_Rig": {
+    "self": 621,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4011,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2581": {
+   "Main_Rig": {
+    "self": 625,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4060,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2593": {
+   "Main_Rig": {
+    "self": 625,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4014,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2605": {
+   "Main_Rig": {
+    "self": 620,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4016,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2617": {
+   "Main_Rig": {
+    "self": 623,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4035,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2629": {
+   "Main_Rig": {
+    "self": 601,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4015,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2641": {
+   "Main_Rig": {
+    "self": 630,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4037,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2653": {
+   "Main_Rig": {
+    "self": 624,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4049,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2665": {
+   "Main_Rig": {
+    "self": 609,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4055,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2677": {
+   "Main_Rig": {
+    "self": 608,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4046,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2689": {
+   "Main_Rig": {
+    "self": 603,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4058,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2701": {
+   "Main_Rig": {
+    "self": 622,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4046,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2713": {
+   "Main_Rig": {
+    "self": 608,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4047,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2725": {
+   "Main_Rig": {
+    "self": 617,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4055,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2737": {
+   "Main_Rig": {
+    "self": 616,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4049,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2749": {
+   "Main_Rig": {
+    "self": 617,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4056,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2761": {
+   "Main_Rig": {
+    "self": 633,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4061,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2773": {
+   "Main_Rig": {
+    "self": 629,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4045,
+    "clothes": 0,
+    "other": 0
+   }
+  },
+  "2785": {
+   "Main_Rig": {
+    "self": 620,
+    "clothes": 0,
+    "other": 0
+   },
+   "Woman_Rig": {
+    "self": 4055,
+    "clothes": 0,
+    "other": 0
+   }
+  }
+ },
+ "step": 12,
+ "depth_cm": 2.0,
+ "bad_ranges": [
+  [
+   1,
+   109
+  ],
+  [
+   205,
+   229
+  ],
+  [
+   361,
+   577
+  ],
+  [
+   673,
+   925
+  ],
+  [
+   973,
+   1069
+  ],
+  [
+   1117,
+   1189
+  ],
+  [
+   1321,
+   1357
+  ],
+  [
+   1441,
+   1717
+  ],
+  [
+   1813,
+   1837
+  ],
+  [
+   2101,
+   2125
+  ],
+  [
+   2185,
+   2281
+  ],
+  [
+   2317,
+   2785
+  ]
+ ],
+ "fps": 60
+}

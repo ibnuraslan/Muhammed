@@ -21,3 +21,16 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
 - 11:45 fixes verified on stills (f595-645 orb now a small spark that fades into her head; f1315/1317/1321 hospital two-shot clean).
   Patched the packed blend directly (car key at f1315; OrbA scale keys f589-651; camera nudged f589-671); film.py carries the same fixes.
   Re-rendering the 57 affected preview frames now.
+
+## 12:12 UTC Dec 24: range 3 done and watched
+- Fixes to ranges 1-2 re-rendered and re-watched in the assembled video: office orb is now a small spark, hospital cut clean.
+- Range 3 (f1397-2093) watched frame by frame: 15 more black preview frames at 24.9-25.4 s (f1495-1523), same cause as before
+  (range 3 started before the car fix; the parked car's body sat over the hospital camera). Confirmed clean with the patched file
+  (stills f1493/1505/1521); those 17 frames are re-rendering. Everything else in range 3 reads well (hologram brain + amber dot,
+  MRI table roll, scan grey -> found -> clear, the tumour lifting off the screen).
+- Known minor, not fixed: three short camera swings in the MRI room cross a bare wall for 0.1-0.2 s (~f1843-1853, f1987-1991, f2045);
+  a thin green strip from the hospital lawn on the balcony/car horizon.
+- clip_scan (step 12): 0 hits into clothes and 0 into other characters for all three rigs. Its "self" count is non-zero in every
+  frame including the neutral standing pose of f1 (Woman 3745 at f1): the tool's region labels expect MPFB bones and these rigs are
+  Mixamo-named, so the self count is a baseline artefact, not a finding. rig_limb_check (built for these rigs): 0 hits on all three.
+- Range 4 (f2095-2791) at 49/349, ETA ~12:50 UTC.
