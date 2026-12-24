@@ -104,3 +104,9 @@
 - Range 2: 251/393 (v6 redo of 1041-1301 in progress). Interior frames ~3 frames/min. Revised ETA: range 2 ~03:50,
   range 3 ~05:40, range 4 ~07:30, range-1 redo ~08:20, then assembly + full watch + 2K. The 4-hour deadline (~03:13) is
   missed: no helper segments arrived and I cannot message the director session from here.
+
+## 03:38 UTC
+- Build v7 (pushed): the pan from his face to the TV was a 0.4 s blur -> hard cut. Range 2 re-rendering the whole TV shot
+  (1163-1375); 290/393 done. Stale-frame audit after each build change (a camera key re-shapes its whole shot): queued
+  fix-ups = range 2 frames 1023-1039, range 1 frames 333-785 (post.sh, after ranges 3-4).
+- Final assembly script tested on segment 1 (captions synced to the VO words, credit line, logo, VO+SFX; 2K encode).
