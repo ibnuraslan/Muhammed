@@ -52,3 +52,15 @@ Branch `claude/wtf-008-v201`. Nothing sent to the client. No paid renders.
 - Slow digital push-in (+10 %, ffmpeg zoompan) on the static ruler ending, 36.75 s → end.
 - `WTF-008_v201_preview_v2.mp4` (14.3 MB) + `WTF-008_v201_2K_v2.mp4` (42.2 MB). Same segments, VO/SFX mix and captions as v1.
   The ending push is in post only (the .blend's final shot keeps its own slow camera arc).
+
+## 03:25 UTC Dec 24: client rejected the opening → v3 (re-rendered f1–575 only)
+- 0–8 s rebuilt as a 3D hook (no full-screen flat CT graphic any more):
+  - f1–90 (0–1.5 s): MAIN looking down at the patient snaps his head to the monitor, shocked (surprise → disbelief → wide eyes), fast push-in.
+  - f91–150 (1.5–2.5 s): 1 s insert: the 4 cm CT on the boom monitor across the room, the patient in the foreground, camera moving.
+  - f151–254 (2.5–4.2 s): push from her abdomen up to her worried face on the CT table (MAIN moved out of this frame).
+  - f255–400: gantry rolls over her (unchanged).
+  - f401–460 (6.7–7.7 s): day 1 / day 2 on the room monitor, camera moving, arrow on "moved"; f461–566: MAIN's reaction close-up.
+- Surgical light domes kept out of the monitor inserts (camera moved right and lower; a sliver remains for ~2 frames at f91/f401).
+- SFX re-cued: cloth on the head snap (f14), UI pop on the 4 cm insert (f91).
+- Every new frame watched (288). `WTF-008_v201_preview_v3.mp4` (16.3 MB) + `WTF-008_v201_2K_v3.mp4` (47.3 MB), keeping the v2
+  end card (credit on the final shot only) and the ruler push-in. Style gate PASS 5/5. Package `WTF-008_v201_60fps.blend` updated (92.9 MB).
