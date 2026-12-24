@@ -15,7 +15,12 @@ v201 is kept untouched (`blender/ESC-005_v201/`).
 - Re-rendering the changed frames (f1–838, f985–2769, f3373–3647: 1450 preview frames, ≈ 5 h on this CPU); the
   unchanged globe-stage frames (f839–983, f2771–3371, identical pixels) are reused from v201.
 
-## 13:05 UTC
+## 12:55 UTC
 - First frames of the re-render showed the ceiling light panels mirrored in the glass wall: against the plain aqua sky
   they read as flat white clouds. Window glass now reflects much less (IOR 1.1, specular 0.15); pack v12 rebuilt
-  (sha256 e3794063…), the 70 frames already rendered discarded, re-render restarted 13:05 (≈ 3.6 h → ≈ 16:45 UTC).
+  (sha256 e3794063…), the 70 frames already rendered discarded, re-render restarted 12:55 (≈ 3.6 h → ≈ 16:30 UTC).
+
+## 15:05 UTC
+- Re-render at 1081 / 1824 preview frames (≈ 9 s/frame), watched f1–1557 as they landed: aqua sky with no clouds or
+  panel reflections in every window and outdoors; the holds land on subjects (road, globe, MAIN at the board→hall cut).
+  ETA all frames ≈ 17:00 UTC, then assembly, full watch, 2K, push.
