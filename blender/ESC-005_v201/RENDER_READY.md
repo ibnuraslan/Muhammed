@@ -50,3 +50,8 @@ v5 = v4 + `scripts/fix_archcam.py`: the camera grazed the checkpoint arch's left
 60 % of the frame). A smooth dolly-back (delta_location, zero outside f1073–1123) fixes it. **Every frame outside
 f1073–1123 is identical to v4**, so a range rendered from v4 stays valid; only f1073–1123 must come from v5 (this session
 renders those itself). sha256 1a35dfa6… in `pack_full.sha256`.
+
+## Update 03:45 UTC (pack v6)
+v6 = v5 + `scripts/fix_xraycam.py`: the camera skimmed the x-ray housing top at f1347–1365. Dolly-back + lift on
+f1337–1377 only; **every other frame is identical to v4/v5**. This session re-renders f1337–1377 itself.
+sha256 ad61e9d6… in `pack_full.sha256`.

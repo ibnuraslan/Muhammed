@@ -122,3 +122,10 @@
 - SFX cues and the VO+SFX mix regenerated from the final film (54 MAIN steps, 5 crossings).
 - Queue on this machine: range 2 → range 1 (v4/v5, all of it: 346/456 frames see the outdoors through the glass) →
   range 3 → range 4. ETA for all frames ≈ 07:30 UTC unless helpers push segments. 03:07 target missed.
+
+## 03:45 UTC
+- Range 2: 330/456 frames, watched f913–1523. The v5 arch fix is spliced and joins cleanly. Found a second near-graze:
+  the camera skimming the x-ray housing top at f1347–1365 → pack v6 (camera dolly-back + lift on f1337–1377 only;
+  tests show the housing reading as a machine with the hall around it). Those 21 frames are re-rendering from v6.
+- Rest of f1211–1523 clean (walk-throughs, generations tower board counting up, MAIN looking up at it).
+- Queue unchanged: range 2 → range 1 → range 3 → range 4 on this machine; no helper segments on the branch.
