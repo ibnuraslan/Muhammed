@@ -555,8 +555,10 @@ bpy.context.view_layer.update()
 stamp_ol = None and photo_plane('StampGlow', f'{TEX}/family_photo_stamped.jpg', FP_W, FP_H, V((0, -0.024, 0)), (math.radians(90), 0, 0), parent=ffr, strength=0.0)
 
 
+OUTLINES = False
 # =============================================================== outline devices (inverted hull, neon, 12 f in/out)
 def outline(name, objs, thick, hexc, f_on, f_off, strength=10.0):
+    if not OUTLINES: return []      # director rule (Dec 24): no glowing outlines on people or objects
     m = bpy.data.materials.new('OL_' + name); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     for n in list(N):
         if n.type == 'BSDF_PRINCIPLED': N.remove(n)

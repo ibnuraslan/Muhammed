@@ -146,3 +146,11 @@
 ## 07:55 UTC
 - Range 3 complete (seg_1573_2357.mkv) and watched: station large in the window, bottom-up cyan dissolve, profile reaction,
   the gold build-up begins. Range 4 rendering from v12 (ETA ~10:10), then the range-1 redo (~11:10) and assembly.
+
+## 07:59 UTC: director rules applied (build v13)
+- Old director messages (outline / credit / audio / hook rules) reached this session only now and are applied:
+  outline hulls removed (HouseA/B, Pot, TV were the only ones built; the mother's ghost rim never existed in the package);
+  credit line only on the 2 s end card with the logo; mix true peak -7.0 dBFS, SFX ~6 dB under the VO, room tone is low
+  brown noise at -42 dB on interiors only (no hiss); hook checked: frame 1 is MAIN mid-action with a push-in (passes).
+  Aqua sky rule: not applicable (the film is in orbit, with no sky).
+- Re-render: range 1 redo from 333 (queued, from v13) covers 357-520; range 2 frames 1079-1247 queued for a patch from v13.

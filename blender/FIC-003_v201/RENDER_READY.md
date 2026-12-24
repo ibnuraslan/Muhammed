@@ -1,10 +1,10 @@
-# FIC-003_v201: RENDER READY (preview, split rendering) — build v12
+# FIC-003_v201: RENDER READY (preview, split rendering) — build v13
 
 **Use the .blend from the latest commit only.** The first pushed blend (commit a1e820b) had motion-blur smear on the first
 frame of each shot (cut hold one frame early); fixed since build v2. v3-v4 only change film frames 161-517 (range 1,
 rendered here), so ranges 2-4 are identical in v2, v3 and v4.
 
-- Packed file: `FIC-003_v201_60fps.blend` (92.4 MB, factory-startup checked, all assets + VO packed). Built to the client VO
+- Packed file: `FIC-003_v201_60fps.blend` (92.8 MB, factory-startup checked, all assets + VO packed). Built to the client VO
   (`blender/director/vo/FIC-003_VO.mp3`, 49.55 s; cut-aware retime, `scripts/retime_fic.py` + `scripts/timemap.py`).
 - **Film frame range: 1-3144** (60 fps, 52.4 s). The preview renders every 2nd film frame (odd frames) -> 1572 frames at 30 fps.
 - Script: `./render_range.sh START END` (START odd), run from `blender/FIC-003_v201/`. Output `segments/seg_START_END.mkv`
@@ -33,3 +33,4 @@ rendered here), so ranges 2-4 are identical in v2, v3 and v4.
 - Build v10: helmet orbit ends at his side + earlier cut to a stronger photo push (the orbit swept a backpack corner into the lens; the push held 2.7 s). Range 3 only.
 - Build v11: window frame bars hidden while we look out (a mullion split the frame), wider childhood-home door (hinge gap). Ranges 3 (>=2097) and 4.
 - Build v12: window shot over his shoulder (station fills the frame while it dissolves, then his profile), no glass reflections / outside lights in view. Range 3 (>=2097) + lights in range 4.
+- Build v13 (director rules, Dec 24): all neon outline hulls removed (they existed on HouseA/B, Pot, TV only: film frames 357-520 and 1084-1242). Ranges 3-4 unchanged; range 1 is re-rendered from 333 and range 2 frames 1079-1247 are patched from v13. Credit line moved to the 2 s end card (50.4-52.4 s, with the logo). Mix peak -7.0 dBFS, SFX +2 dB (~6 dB under the VO).

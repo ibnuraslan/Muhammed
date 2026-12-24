@@ -4,7 +4,7 @@
 - MAIN (the astronaut): Tripo model 01a29ec3 (studio's own Tripo account), rig from C27 FortyFruitTree_v201 + C32 hair fix. EVA suit = our own overlay (scripts/suit.py).
 - WOMAN (the mother), YOUNG / OLDER / SECOND (photo portraits only): cast_nl rigs (branch claude/cast-nl-rigs). YOUNG used only as still photos (WIP rig, rest pose).
 
-## Sketchfab models, CC BY 4.0 (credit required: video description + the 5 s on-screen credit line)
+## Sketchfab models, CC BY 4.0 (credit required: video description + the on-screen credit line on the 2 s end card)
 - "ISS- International Space Station" by Content House Studios (https://sketchfab.com/contenthousestudios) — CC BY 4.0 — https://sketchfab.com/3d-models/8fccda739b464719b32fffda5b1fb328 — used as the station
 - "Surburban Starter House" by novusod (https://sketchfab.com/novusod) — CC BY 4.0 — https://sketchfab.com/3d-models/13a17971271d402886c164628afd50c7 — used as ranch houses (lots A, D, F, I)
 - "American style house" by Kishikov (https://sketchfab.com/pkishikov) — CC BY 4.0 — https://sketchfab.com/3d-models/fb722ab0446d45a8829d55f436e3c2ba — used as two-storey houses + the MINT house he enters

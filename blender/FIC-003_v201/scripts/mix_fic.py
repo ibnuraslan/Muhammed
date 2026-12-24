@@ -30,14 +30,15 @@ def clip(name, start=0.0, dur=None, fi=0.004, fo=0.05):
 def put(i, x):
     j = min(N, i + len(x));
     if j > i: mix[i:j] += x[:j - i]
+SFX_GAIN = 2.0   # measured: SFX events ~8 dB under VO speech (p90 RMS) -> ~6 dB under (director rule)
 def cue(frame, name, db, start=0.0, dur=None, fi=0.004, fo=0.05):
-    put(int((W_(frame) - 1) / 60 * SR), clip(name, start, dur, fi, fo) * 10 ** (db / 20))
+    put(int((W_(frame) - 1) / 60 * SR), clip(name, start, dur, fi, fo) * 10 ** ((db + SFX_GAIN) / 20))
 def bed(f0, f1, name, db, fi=0.3, fo=0.4, seg=None):
     """loop a clip under [f0, f1]"""
     f0, f1 = W_(f0), W_(f1)
     src = norm(dec(f'{SFX}/{name}.mp3', 0.0, seg)); n = int((f1 - f0) / 60 * SR)
     reps = int(np.ceil(n / len(src))) + 1; x = np.concatenate([src] * reps)[:n]
-    put(int((f0 - 1) / 60 * SR), fade(x, fi, fo) * 10 ** (db / 20))
+    put(int((f0 - 1) / 60 * SR), fade(x, fi, fo) * 10 ** ((db + SFX_GAIN) / 20))
 def roomtone(f0, f1, db):
     """synthetic room tone: low brown noise, gently filtered (no source clip needed)."""
     f0, f1 = W_(f0), W_(f1)
@@ -65,7 +66,7 @@ cue(2147, 'glass', -21)
 cue(2638, 'latch', -18, 0.0, 0.6); cue(2650, 'creak', -21, 2.0, 1.8)
 cue(2762, 'steps', -19, 0.35, 0.45); cue(2792, 'steps', -20, 1.05, 0.45); cue(2770, 'cloth2', -26)
 pk = np.abs(mix).max()
-if pk > 0.95: mix *= 0.95 / pk
+mix *= (10 ** (-7.0 / 20) / pk) if not os.environ.get("NO_NORM") else 1.0      # director rule: true peak <= -6 dBFS (target -7)
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print('MIX', OUT, round(N / SR, 2), 's', 'VO' if VO else 'no VO (pending)')
