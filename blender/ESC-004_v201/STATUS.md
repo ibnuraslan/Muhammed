@@ -116,3 +116,10 @@ written (brief instruction). The client should confirm the title, or send the in
   Package rebuilt and swapped (R3 check frame unchanged, RMSE 2.7). R1 re-rendering from f701 (≈02:00 UTC).
 - Queue after R1: R3 fix 4081–4530 (30 fps, ≈02:20), then R2 and R4 at **15 fps** (every 4th frame) to land near the
   deadline unless a helper pushes them first. The preview will then play R2/R4 at 15 fps (frames repeated) — flagged.
+
+## 01:55 UTC Dec 24 (T+5:50)
+- Watched R1 f701–1333 (new package): fixed the B04 push that flew through the order card and an empty-ground wait before
+  the first iron course (camera now pulls back and finds the falling course); patch render f1229–1339 running.
+- Known limits in R1 (honest list): the B02/B03 berm reads as a plain brown soil wall for ~4 s (lit, growing, slumping,
+  but low on detail); the "1 km²" wide is ~1 s of slow drift over the marked square; ~0.4 s of near-empty sky at f1297–1309.
+- No helper segments for R2/R4 on the branch yet.
