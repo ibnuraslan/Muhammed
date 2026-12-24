@@ -1,0 +1,19 @@
+{
+ "step": 2,
+ "frames_checked": 34,
+ "hits": {
+  "1645": {
+   "Young_Body:R_arm>legs": 28
+  },
+  "1647": {
+   "Young_Body:L_arm>torso": 4,
+   "Young_Body:R_arm>legs": 28
+  }
+ },
+ "ranges": [
+  [
+   1645,
+   1647
+  ]
+ ]
+}

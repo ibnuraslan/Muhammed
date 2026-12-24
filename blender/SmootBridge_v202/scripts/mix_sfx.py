@@ -65,6 +65,7 @@ C += [(2253, WH, -18), (2287, WH, -17), (2345, STEP, -20), (2360, STEP, -21), (2
 # S18 the rise and the copies stacking; S19 the leg lands, whip down, knee, palm slap
 C += [(2400, 'designed_riser_002', -16)] + [(f, BF4, -31) for f in range(2410, 2520, 9)]
 C += [(2562, WH2, -18), (2565, TH, -15), (2727, MEGA, -16), (2786, BF4, -19), (2797, SL, -11)]
+C = [c for c in C if not (c[1] in (WH, WH2) and c[0] in (435, 1702, 1802, 1972, 2253))]   # director v2: those whips are hard cuts now
 for c in C: cue(*c)
 bed = norm(dec(f'{SFX}/traffic_street-and-roads_001.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
 env = np.ones(N)

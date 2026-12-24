@@ -65,7 +65,16 @@ down to lie flat, and the script asks for it ("he lay down"). Squats were checke
 | Package vs preview | frames re-rendered from the packed file at preview settings: RMSE 0.5–3.4 % (`checks/package_vs_preview_rmse.txt`) |
 | Logo | DA KRAS FILMS paint-can label: S10 close-up f1100–1130 (dip) + beside MAIN at the stack base f2290–2402 and f2730–2820 |
 
-## Render check: PASS
+## v2 checks (this version)
+- **Watched the assembled v2 preview start to finish** (every frame, captions on; 12 contact pages, samples in `checks/v2/`), plus every
+  re-rendered range as it landed.
+- Packed file (`--factory-startup`): 1080×1920, 60 fps, 1–2820, FilmCam, PNG → `//render/SmootBridge_v202_`, 0 libraries, all packed.
+- Package vs preview RMSE 0.3–1.6 % (f1675, f2601). Full-res test frame f2601 from the package: 128 s on 4 CPU cores, clean.
+- Rig keys: teleport holds (CONSTANT before a jump) survive the package's key thinning; the packed file matches the film at f2255/2256.
+- Limb check on MAIN's new TODAY walk: 0 hits. Audio: peak −6.9 dBFS, 3–5.5 kHz share −4.2 dB vs v201.
+- HOOK rule: the first 2 s are a moving 3D push-in onto MAIN's palm slap, with the students behind him (`checks/v2/hook_pushin.jpg`).
+
+## Render check (v201): PASS
 - Packed file opens with `--factory-startup`: 1080×1920 @ 100 %, 60 fps, frames 1–2820, camera FilmCam, PNG → `//render/`,
   0 libraries, 0 unpacked images/fonts, VO packed + in the sequencer.
 - 3 full-resolution test frames from the packed file at the final settings (96 spp adaptive, OIDN, motion blur): f41 **270 s**,
@@ -73,6 +82,9 @@ down to lie flat, and the script asks for it ("he lay down"). Squats were checke
 - Package vs preview (same preview settings): RMSE 0.5–3.4 % (`checks/package_vs_preview_rmse.txt`).
 
 ## Known limits (honest list for the director)
+0. v2: the whips that remain (shot changes with subjects on both sides) still blur for 2–3 frames by design. The S17 tower reveal
+   (37.6–38.1 s) shows the tower alone for 0.5 s before MAIN's stack shot. The park ground is a procedural grid (lawn blocks,
+   paths, tree crowns), not a city map.
 1. YOUNG is a fallback rig (no face keys, Tripo face); the cast session's rig never landed. Students act through body and hands.
 2. MAIN's expressions are subtle by nature of this rig (heavy brows, big moustache hide the smile keys); laughs and grins read,
    the "wow" and determined beats read as serious more than caricature.

@@ -130,3 +130,17 @@
   one-frame YOUNG self-overlap, also present in the delivered r25. Squats viewed from front, side and 3/4: checks/posture/.
 - Re-rendering the preview for f1–950, 1051–1373, 1500–1720 and 2760–2820 (779 frames, 2 workers, 14.5 s/frame each, so 7.3 s/frame
   overall). ETA ~01:15 UTC. Then: watch, splice, reassemble the preview and 2K, repackage, run checks, push.
+
+## 03:15 UTC: _v2 pushed (blender/SmootBridge_v202) after the director's review (FAIL on v201)
+- v201 is kept untouched (restored to its delivered commit). All later work is in v202.
+- Fixed: kneeling (NATURAL POSTURE RULE), the student outline flash, the cyan ghost (cut; MAIN walks live in the TODAY shot),
+  the near-empty S10 word shot (it rises onto A), the empty whips (hard cuts at f437/1704/1804/1974/2255; whoosh SFX removed there),
+  the flat green ground (procedural park), the floating trousers (lime leg bracket), and the audio (SFX −6 dB, 4 kHz −4 dB,
+  limiter: peak −6.9 dBFS).
+- Also found and fixed: Euler camera flips (now quaternion keys), A inside the S07 feet camera, A's fist in MAIN's face close-up,
+  the year HUD over A's head, and the f2255 teleport smear (CONSTANT holds; package thinning keeps them).
+- HOOK rule (director): the first 2 s are a clear moving push-in onto the slap.
+- Re-rendered about 1,150 preview frames in total (2–3 workers; ~14 s/frame per 2-thread worker, ~7 s/frame overall). The whole
+  v2 preview was watched start to finish. 2K is 78 MB. The package is 90.4 MB, factory-startup clean, RMSE 0.3–1.6 %, and the
+  full-res f2601 renders in 128 s.
+- Nothing has been sent to the client. No paid renders, no Tripo credits.
