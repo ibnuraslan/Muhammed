@@ -91,12 +91,13 @@ ck(10, 1815, FR('Y', 1815, 0.32, 0.12, -0.26), FR('Y', 1815, 0.02, 0.05, -0.05),
 # ---- S11: eye macro, his blurred POV of his father, pull back from the gloves lying beside the stool
 ck(11, 1816, FR('Y', 1816, 0.30, 0.13, -0.16), FR('Y', 1816, 0.03, 0.035, -0.03), 55, 8)
 ck(11, 1888, FR('Y', 1888, 0.27, 0.11, -0.15), FR('Y', 1888, 0.03, 0.035, -0.03), 58, 8)
-def POVC(f, back=0.85, side=-0.32, lift=0.08):
-    """v202: the son's view of his father, from beside the son's head (60 mm, no wide-angle face distortion, son out of frame)"""
-    fm = FACE('M', f); fs = FACE('Y', f); d = fs - fm; d.z = 0; d.normalize(); sd = V((-d.y, d.x, 0))
+def HEADC(k, f): return head_w(k, f, fwd=0.0, up=0.10)     # eye level on the head axis (FACE's 7 cm forward offset falls off a 3/4 face)
+def POVC(f, back=0.85, side=-0.15, lift=0.18):
+    """v202: the son's view of his father, from beside the son's head (60 mm: no wide-angle face distortion; tested framing E)"""
+    fm = HEADC('M', f); fs = HEADC('Y', f); d = fs - fm; d.z = 0; d.normalize(); sd = V((-d.y, d.x, 0))
     return fm + d * back + sd * side + V((0, 0, (fs.z - fm.z) + lift))
-ck(11, 1890, POVC(1890), FACE('M', 1890), 60, 4)
-ck(11, 2003, POVC(2003, back=0.80), FACE('M', 2003), 62, 4)
+ck(11, 1890, POVC(1890), HEADC('M', 1890), 60, 4)
+ck(11, 2003, POVC(2003), HEADC('M', 2003), 60, 4)
 G0 = (GY_OFF[0].location + GY_OFF[1].location) / 2
 ck(11, 2005, Wc('Y', 2005, (0.78, 1.00, 0.55)), G0, 40, 8)        # open front-left of the son (the start was inside his legs: black frames)
 ck(11, 2060, Wc('Y', 2060, (1.15, 1.05, 1.00)), Wc('Y', 2060, (0.20, 0.20, 0.78)), 28, 5.6)

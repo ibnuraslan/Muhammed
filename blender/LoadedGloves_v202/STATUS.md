@@ -20,3 +20,9 @@ the removed outlines (f2266-2352, 2520-2642, 2662-2742); 1201 preview frames, me
 - 706/1413 preview frames valid. Measured 5.4 frames/min overall (~11 s/frame), ETA ~07:00 UTC.
 - Watched so far (f1-457, f1131-1499, f1501-1657): real-colour crowd, no outlines or highlight rings, MAIN standing at
   his son's side with a hand on his shoulder. Clean.
+
+## 06:02 UTC (hourly)
+- 1094/1413 preview frames valid (~5 frames/min). Watched f1-800, f1131-1890: clean.
+- Caught while watching: the new POV framing put MAIN's face at the left edge (the camera aimed 7 cm in front of his head,
+  which falls off a 3/4 face). Re-aimed at the head (60 mm, more frontal, tested stills centred and sharp); f1889-2005 will be
+  re-rendered from the fixed film after the main pass. ETA all frames ~07:40 UTC.
