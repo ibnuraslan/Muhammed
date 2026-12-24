@@ -191,3 +191,8 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
 ## 06:46 UTC
 - Watched the range-1 and range-2 re-renders. With the HDRI removed, the street at strength 1.0 went too dark (the aftermath and CROWE 1 crane were near-dark), so I stopped the chain. Now the aqua sky is at strength 2.4 and the street sun at 1.4x (`scripts/sky_level.py`), and test frames are bright.
 - Re-rendering f1463-1544, f1700-1967, f2153-2411 and all of range 4 from the updated blend (about 707 preview frames, about 2 h).
+
+## 06:58 UTC
+- R2 (f1463-1544) re-rendered with the aqua sky. All 41 preview frames watched on a contact sheet: clean. The dissolve into the memory shot at f1537-1543 is planned and was already in the earlier render.
+- R3 (f1700-1967, f2153-2411) is rendering now. R4 (f2413-3215) follows. After that: re-encode the segments, re-assemble the preview and 2K, re-run style_check, then watch it.
+- Not READY: the audio mix has not been listened to yet.
