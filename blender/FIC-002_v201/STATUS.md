@@ -144,3 +144,13 @@
 ## 04:11 UTC
 - Range 3 done. film15 car/wreck frames watched as they land (aqua sky reads; no stray actors). Progress: 629–1391 334/457,
   film15 203/442. ≈ 360 frames left → all frames ≈ 05:10 UTC.
+
+## 05:55 UTC: DONE, pushed for director review (NOT client-approved, nothing sent to the client)
+- All 1391 VO-timed preview frames rendered and merged (newest valid build per range) and WATCHED frame by frame on 10 contact pages
+  + the moving MP4. Preview `FIC-002_v201_preview.mp4` (540×960 30 fps, VO + SFX + captions + 2 s credit end card, 48.37 s);
+  2K `FIC-002_v201_2K.mp4` (1440×2560 upscale, 72.2 MB). style_check PASS 5/5; audio peak −6.0 dBFS.
+- Package from build 14 (`.part0/.part1` + `.sha256`, 172.6 MB): factory startup clean, f1–2781, render check PASS (3 full-res frames).
+- Deadline missed (requested ≈ 03:05 UTC; delivered ≈ 05:50 UTC): no helper segments arrived, the re-renders for the faults
+  found while watching (rose through the cloche, two lens blockers, camera inside the car body, stray actors 40 m away) and the late
+  director/client rules (aqua sky, hook push-in, end-card credits, audio) all had to run on this 4-core container.
+- Open flags: YOUNG not ready (SECOND doubles as guest/officer); package > 95 MB; 0.79× retime compression; preview at 3 spp/no MB.

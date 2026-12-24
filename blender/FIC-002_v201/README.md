@@ -53,3 +53,8 @@ no readable badges in frame (check in review).
 - Preview rendered at 3 spp + OIDN with preview bounces and no motion blur (speed); the .blend keeps the final settings.
 - Whip transitions pass one near-blank frame each (f169–173, 423, 1187, 1343, 1687, 1711, 2031); no hold over 0.1 s.
 - The soup woman's set-down cloche sits large in the bottom foreground during the cake reveal (f739–795).
+
+## Render check: PASS
+3 frames rendered at full 1080×1920 with the final settings from the reassembled packed file under `--factory-startup`
+(f1, f1400, f2700 → `checks/rc_*.jpg`): none black, empty or pink; text/logo crisp and upright. Measured ≈ 9.5 min/frame on
+this 4-thread cloud CPU (64 spp adaptive + motion blur); a farm GPU will be far faster.
