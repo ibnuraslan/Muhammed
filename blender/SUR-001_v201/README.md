@@ -35,7 +35,13 @@ The graded preview scores **5/5**. Farm frames come out slightly warmer on skin 
 
 ## Render check
 Full resolution, final settings (96 spp adaptive 0.03, OIDN, motion blur), from the packed file in factory-startup Blender:
-RENDERCHECK
+| Frame | Shot | Time (4 CPU threads, shared) | Result |
+|---|---|---|---|
+| 203 | S2 face + knife, OR | 804 s (while the 2K encoded) | Clean: no fireflies or noise, grade applied |
+| 1753 | Section stage, flap lift | 259 s | Clean (the dark slit is the cavity, see below) |
+| 3619 | Ward swing over OLDER (the v13 fix) | 661 s | Clean: the cap passes in the foreground |
+
+On a GPU farm, expect a few seconds to about a minute per frame.
 
 ## Rebuild (in order)
 `set.py` → `film.py` → `section.py` → `perf.py` → `devices.py` → `camera.py` → `portal.py` (stills at 1411/1941) →
