@@ -22,3 +22,9 @@
 
 ## 12:53 UTC (hourly)
 - 1380/1413 preview frames valid, ~22 s/frame; last ~33 frames ETA ~13:25 UTC, then assembly, package, push.
+
+## 13:13 UTC: v203 complete, pushed (director review pending)
+- All 1413 preview frames valid; every re-rendered frame watched on contact pages (son close-ups, medium, two-shots, MAIN's
+  eye-level close-up). Blank-frame scan 0. Audio peak -6.76 dB.
+- Package: 94.1 MB (strand hair included), md5 ffe0af44e6a3dd3cb312b4b877467176; factory-startup re-render vs preview RMSE 0.9-2.7 %. 2K 82.9 MB.
+- The director session could not be messaged from here (platform refusal); this log is the report. Nothing sent to the client.

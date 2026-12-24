@@ -1,8 +1,24 @@
-# LoadedGloves_v202: C33 "They Removed The Padding From His Boxing Gloves" (director-review fixes of v201)
+# LoadedGloves_v203: C33 "They Removed The Padding From His Boxing Gloves" (director-review fixes of v202)
 
 **Status: built; the delivered preview was watched start to finish (every frame) by the build session. NOT client-approved. Director review first.**
-Nothing has been sent to the client. v201 is kept untouched (`../LoadedGloves_v201`).
+Nothing has been sent to the client. v201 and v202 are kept untouched.
 
+## What changed from v202 (director review: FAIL, 2 points)
+1. The son's curly hair (clay / brain-like blobs) -> real strand hair (`scripts/strandhair.py`): the dark hair region of his mesh
+   is melted smooth (weighted Laplacian before the armature) and darkened matte, then covered with ~40k short, curly,
+   back-combed strands (Geometry Nodes curves rebuilt every frame on the armature-deformed scalp, thin tubes, dark-brown
+   anisotropic shader). The fringe stays above the brow so the bruise reads.
+2. MAIN at 0:31.5-33.25 -> eye-level medium close-up (50 mm, from in front of him over his son's head; was a high-angle close-up),
+   his head nearer level in that beat (eyes down to his son), so his face and the approved hair read normally.
+Re-rendered: every frame with the son in it (f1-40, f181-346, f599-720, f1595-2114, plus f41-180 on the first v203 pass).
+Render cost: the strand hair roughly doubles Cycles time on frames with the son (~45 s vs ~25 s per 540x960 frame, 6 spp, 2 threads).
+
+## Files
+- `LoadedGloves_v203_60fps.blend`: packed RenderStreet file (1080x1920, 60 fps, frames 1-2825; 94.1 MB; md5 ffe0af44e6a3dd3cb312b4b877467176).
+- `LoadedGloves_v203_preview.mp4` (540x960 30 fps, 49.1 s with the 2 s end card), `LoadedGloves_v203_2K.mp4` (1440x2560, 82.9 MB).
+- Package vs preview (factory startup, 5 frames incl. the hair close-ups): RMSE 0.9-2.7 %.
+
+## Earlier changes (v202, kept)
 ## What changed from v201 (director review: FAIL, 6 points)
 1. MAIN's near-kneel crouch (0:26.5-28, S10-S11) -> he stands at his son's right side, leaning in, left hand resting on the
    son's shoulder (`film.py`).
