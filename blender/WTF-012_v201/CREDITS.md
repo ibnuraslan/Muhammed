@@ -22,3 +22,8 @@ MAIN (Tripo 01a29ec3, studio cast) and OLDER (Tripo 01a2a2e2, cast_nl rig). Stud
 
 ## Description credit line (CC-BY)
 Models: "lab bench" by Konstantin_Keller; "Microscope" by Eugen Vahrushin; "Coumputer Monitor 24"" by thethieme; "Human Brain" by AH; "IV Stand" by teeart (CC BY 4.0, Sketchfab).
+
+## SFX
+- Synthesised in `scripts/sfx.py` (original): retro laser, splat, spawn blip, boot jingle, in-game steps, electrode zaps, monitor blips.
+- Freesound CC0 (same files as ESC-003): whoosh "Swishes_9_hill_curve_stronger.wav" (#614169) by videofueralle; cloth "Jacket/Cloth Rustle 3"
+  (#494789) by brandondelehoy; pop "Pop sound (1)" (#789790) by quatricise.

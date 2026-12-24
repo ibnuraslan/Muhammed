@@ -16,3 +16,9 @@ Branch `claude/wtf-012-v201`. Nothing has been sent to the client. No paid rende
   Nobody sits or kneels and no props are held (zero hand contacts), so the seating and body_prop_cross checks are not applicable.
 - Packed `WTF-012_v201_60fps.blend` 58.8 MB (factory-startup OK, 0 libraries, all images + VO packed, f1-2077, 1080x1920 60 fps).
 - Split render: `render_range.sh` + `RENDER_READY.md` pushed. Range 1 (f1-519) rendering here, ~10 s/frame -> ETA ~00:50 UTC.
+- The protocol message to the director session was refused by the platform (cross-session messaging not allowed from this session).
+  RENDER_READY.md is on the branch. Fallback: `scripts/range_queue.sh` renders ranges 2-4 here after range 1, skipping any range whose
+  segment a helper has pushed to `segments/`.
+- Post ready: captions (`scripts/captions.py`, 39 one-line chunks from the VO transcript, CC-BY line 24.6-29.6 s, 200,000 counter and
+  eye/ear/hand ✕ icons), SFX mix (`scripts/sfx.py`, 36 cues, all with a visible source: game sounds and electrode zaps synthesised here,
+  whoosh/cloth/pop = CC0 Freesound clips from ESC-003). The Freesound API answered 403 from this session, so no new clips were fetched.
