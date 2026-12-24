@@ -119,3 +119,10 @@
   3 renders) stopped two workers; restarted with exactly 3 workers on film13 (identical to film11 for 629–2027):
   629–1391 (pv11), 1393–2027 (pv9, 103 done), 2029–2297 car fix (pv13), plus range 4 2299–2779 from film9 (wreck/receipt; actors
   not in view there). ≈ 900 frames left ≈ 2.3 h → all frames ≈ 04:25 UTC, then assemble, full watch, 2K, package.
+
+## 02:40 UTC
+- Watched range 3 to f1759 (refusal, laughs, hurt: clean; whips pass one near-blank frame each, < 0.25 s) and range 4 wreck/receipt
+  (f2299–2535). **Fault:** the camera descended through the car body on the way to the receipt (VO f2385–2397: a teal frame and a
+  black frame). Re-routed (straight in through the open passenger-window gap) → build 14 / film15 in progress; range 4 from VO f2379
+  will be re-rendered from film15. Other workers continue (629–1391, 1393–2027, then the car fix 2029–2297).
+- Remaining ≈ 700 frames → all frames ≈ 04:30 UTC.
