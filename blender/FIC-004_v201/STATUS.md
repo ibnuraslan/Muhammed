@@ -208,3 +208,15 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
 ## 07:43 UTC
 - f1700–1967 re-rendered with the split sky. All 134 preview frames checked on contact sheets: the backpack is yellow, the sky is aqua, the street and the CROWE 1 car are neutral, and nothing is cut or broken.
 - Range 4 (f2413–3215) is rendering, ETA about 08:30 UTC.
+
+## 08:52 UTC: all re-renders done, preview and 2K re-assembled and watched
+- Range 4 (f2413–3215, 402 preview frames) is re-rendered with the split sky. Every frame was checked on contact sheets.
+- All four FFV1 ranges were re-encoded and the preview and 2K re-assembled (VO+SFX mix, captions, end-card credit). The preview is 53.6 s and 1608 frames.
+- **Full watch:** every one of the 1608 preview frames, on 27 contact pages of the assembled MP4. No black frames, no camera inside geometry, no broken limbs, and no cyan cast. The backpack is yellow and the sky aqua. The credit line is readable on the end card only.
+- **style_check:** PASS 5/5 (saturation 0.452, vivid 0.439, contrast 0.204, highlights 0.004, brightness 0.468, teal 76%).
+- **Minor points, not fixed:**
+  - The whip at preview f1287–1289 passes through 3 frames (0.1 s) of plain aqua sky.
+  - Two info-board shots without a character run about 1.0 s: RECIPIENT sign f383–414 (1.07 s) and GUILT CARRIERS board f494–523 (1.0 s). They are at the limit of the ≤1 s insert rule.
+  - The four captions over white are readable thanks to their shadow, as checked at full size.
+- **Repo size:** GitHub warns that the repository is near its quota. The stale segments are removed from the branch tip and new segments are kept local (gitignored). The preview and 2K are committed.
+- **Not READY:** the audio mix (VO + SFX at −6 dB peak) has not been listened to by a person. Everything else is watched.

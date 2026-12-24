@@ -13,7 +13,7 @@ Director plan: `blender/director/plans/FIC-004_PLAN.md` (audited). Build log: `S
 - `FIC-004_v201_preview.mp4`: 540×960 30 fps watched preview with VO, SFX and captions.
 - `FIC-004_v201_2K.mp4`: 1440×2560 upscale of that preview.
 - `FIC-004_v201_VO.mp3`: client VO. `CREDITS.md`: all assets (CC0 / CC-BY), SFX (CC0) and fonts.
-- `segments/`: lossless FFV1 preview segments (30 fps, odd film frames), used to assemble the preview.
+- `segments/`: lossless FFV1 preview segments (30 fps, odd film frames), used to assemble the preview. They are no longer committed because the repository is near its size quota; rebuild them with `./render_range.sh START END` (ranges in RENDER_READY.md).
 - `render_range.sh` + `RENDER_READY.md`: split preview rendering.
 - `scripts/`: the full build (`film.py` stages), UI/texture generator, sets, cast, captions, SFX mix, packaging, and the post-build patches (`cam_patch.py` with `review/cam_patch*.json`, `carfix.py`, `reghost.py`, `shrink*.py`).
 - `review/`: VO word timings, retime anchors, camera patches, credit line.

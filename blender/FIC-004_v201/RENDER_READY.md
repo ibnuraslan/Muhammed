@@ -18,3 +18,5 @@
 - **Push:** each helper pushes the parts `segments/seg_START_END_pNN.mkv` (180 frames each; one 402-frame FFV1 file is about 130 MB, over GitHub's 100 MB limit). If you rendered with an older script, split it with `ffmpeg -i seg.mkv -c copy -f segment -segment_frames 180,360 -reset_timestamps 1 seg_START_END_p%02d.mkv`. Push them to branch `claude/fic-004-v201`. Push only the segment, not the PNG frames.
 - After the segments land, this session concatenates them losslessly, adds the VO, SFX and captions, watches every frame, re-renders any faulty
   range, and makes the 2K.
+
+**Update Dec 24 (09:00 UTC):** all four ranges are rendered locally and the preview is assembled from them. The repository is near its GitHub size quota, so the segments are no longer pushed (`segments/` is gitignored, and the stale pre-sky-fix parts were removed from the branch tip). No helper renders are needed for the preview. The packed blend and `render_range.sh` still reproduce every segment.
