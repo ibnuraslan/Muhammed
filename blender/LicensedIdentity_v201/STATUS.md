@@ -289,3 +289,12 @@ Repo note: GitHub warns that the repo is near its size quota (four packed-blend 
   - **Results-grid shot:** it started with the camera inside his head. It now starts further back.
 - Range 1 is final (seg_317_1765.mkv, re-encoded with the apartment fix).
 - Ranges 2–4 render from build 24b; ≈2090 frames left at ~14 s → ≈16:00 UTC. Then assembly + watch + 2K + final packed blend.
+
+## 07:55 UTC: director/client rules received 02:38/02:52 (delivered here 07:49)
+- **No glowing outlines:** the billboard showed a yellow-green glow outline (f817–881) and the double had a cyan one (range 4).
+  - All outline indices are removed (f_dev.py) and the render file is patched; ranges 2–4 render without outlines.
+  - Range 1 billboard shots (f705–745, 817–881) will be re-rendered before assembly.
+- **Credit line only on a 2 s end card:** it is a caption overlay (it was planned end−10 s…end−5 s). It moves to the last 2 s at assembly.
+- **Audio:** peak ≤ −6 dBFS, SFX ~6 dB under the VO, no constant hiss. This will be measured and set at assembly.
+- **Hook:** the first 2 s are a push-in on his face (85 mm) while the flashes fire, then over a rig camera onto his face, so a character is on screen with the camera moving. Already compliant.
+- **Aqua no-cloud sky:** the street sky is cloudless but a deep blue, not aqua. Changing the world sky now would mean re-rendering the whole street (range 1). It is flagged here for the director's decision rather than changed silently.
