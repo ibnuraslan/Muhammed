@@ -506,7 +506,7 @@ _t0 = [n for n in xm.node_tree.nodes if n.type == 'TEX_IMAGE'][0]
 if VIT_IMG: _t0.image = VIT_IMG
 xm_rev = xm.node_tree.nodes['REV'].outputs[0]
 BOOM.data.materials.clear(); BOOM.data.materials.append(xm)
-for f_, v in ((1, 0.0), (1062, 0.0), (1100, 1.0), (FEND, 1.0)):
+for f_, v in ((1, 0.0), (1062, 0.0), (1100, 1.0), (1661, 1.0), (1662, 0.0), (FEND, 0.0)):
     xm_rev.default_value = v; xm_rev.keyframe_insert('default_value', frame=f_)
 # ward monitor: the vitals material (ECG) instead of SUR's brain graphics
 WMS = OB['WardMon_Screen']; WMS.data.materials.clear(); WMS.data.materials.append(vit_mat)

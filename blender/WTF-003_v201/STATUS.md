@@ -47,3 +47,32 @@ for word), copied as `WTF-003_v201_VO.mp3`; words in `timing/WTF-003_VO.words.js
   preview renders at 3 spp. All four ranges are rendering back to back here since 00:51 UTC (est. 6–12 s/frame, ETA ≈ 03:00 for
   all 930 frames); helper segments, if they appear, are used instead.
 - Captions (34 chunks, CC-BY line at 21–26 s) and the SFX mix (57 visible-source cues, CC0) are built (`scripts/captions.py`, `scripts/mix_sfx.py`).
+
+## 02:25 UTC (T+3:00): watched frames, fixes, render queue
+- Watched every rendered frame range by range as contact pages (frame numbers burned in). Fixed and re-queued:
+  - f1–215 (hook/SECOND): claw-shaped grips → thread pull with a loose cup grip, the hand then rests flat on the drape; camera goes to
+    SECOND's masked face, not his hands; eye tape is skin-tone (white read as blank eyes); the car card turns to the camera.
+  - f597–683 (kitchen): MAIN held the mug at a locked straight arm → held close to the chest, elbow bent.
+  - f967–1145 (scanner + monitor): the boom monitor's back panel blocked the lens and the camera passed through the gantry ring and the
+    monitor (black/grey/white frames) → re-staged: scanner seen from the foot of the table, a whip, then the monitor from the front-left
+    with OLDER in profile while the radiograph builds; the gantry stays parked over the table until the camera has left (ray check: 0
+    blockers). Limb check after OLDER's surgery fix: MAIN 0, SECOND 0, OLDER 0.
+- Known, accepted for this preview (time): the racing wall clock in S10 is out of frame (the "three hours" line rides on the VO and the
+  surgery); 2–3 short whip frames land on plain walls (≤0.1 s each); MAIN's kitchen expression reads stern more than happy.
+- The three helper sessions never started (platform session limit) and were archived. Everything renders here: range 2 at 3 spp,
+  range 3 at 2 spp, the rest at 1 spp (OIDN; the 6/3/1 spp test frames look the same in this bright look).
+
+## 03:15 UTC (T+3:50): preview assembled and watched; NOT client-ready until the grade is in the .blend
+- All four segments rendered here and pushed (`segments/seg_*.mkv`, LFS); `WTF-003_v201_preview.mp4` = 540×960, 930 frames, 31.0 s,
+  VO + 57 visible-source SFX + captions (CC-BY line 21–26 s). `WTF-003_v201_2K.mp4` (1440×2560 upscale, 43 MB).
+- Watched every frame (contact pages per range, then the assembled film at 10 fps with captions). Fixes made during the render are listed
+  above; the re-rendered ranges were checked after they landed.
+- **Style gate:** the raw render failed (2/5: saturation 0.22, vivid 0.04, contrast 0.15). The preview and the 2K carry a post grade
+  (ffmpeg `eq=saturation=1.6:contrast=1.22:brightness=-0.03`) → **PASS 4/5** (`checks/style_check.txt`). **The packed .blend does not yet
+  contain a matching grade**: before any farm render, the grade must be put into the file (material saturation / compositor) and
+  verified on test frames against this preview. Until then this package is ON HOLD.
+- Remaining known issues (honest list for the director): racing wall clock out of frame in S10; OLDER is only at the frame edge while
+  the X-ray builds; SECOND's cupped hand still reads slightly hooked for ~0.5 s at medium distance (f69–71, f1679–1690); 3–4 whip frames
+  land on plain walls (≤0.1 s each); MAIN's kitchen face reads stern rather than happy; the ward bed scan is cluttered in the S11 move.
+- Preview samples: range 2 at 3 spp, range 3 at 2 spp, the rest at 1 spp (OIDN), with persistent data.
+- Nothing has been sent to the client. No paid renders.

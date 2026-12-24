@@ -19,3 +19,5 @@ Expected speed: **~6–10 s/frame with 4 CPU threads** (measured at film frames 
 run costs ~19 s) → **~30 min per range** on a 4-core container.
 Settings inside the script: Cycles 3 spp + OIDN, bounces 4/2/2/8, camera/object motion blur 0.5 (start; deformation blur off),
 persistent data on.
+
+**Done (03:15 UTC):** all four segments are in `segments/` (rendered by this session; the helper sessions never started).

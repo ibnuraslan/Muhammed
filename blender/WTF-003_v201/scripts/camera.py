@@ -104,7 +104,8 @@ l, t = around(MRIG, MR, WH['s11b'] - WL, 14, 14, 0.90); ck(WH['s11b'] - WL, l, t
 # ---------------------------------------------------------------- 1998 loop (1670-1860): stitch again, the whole clamp in its slot,
 # end on the frame-1 composition
 ck(WH['s11b'] + WL, LS + V((-0.22, -0.16, 0.08)), LS + V((0.02, 0.0, 0.015)), 44, 11)
-ck(1720, LS + V((-0.40, -0.34, 0.30)), LS + V((0.10, 0.02, 0.14)), 34, 9)
+SF2 = face(SRIG, SR, 1722)
+ck(1722, SF2 + V((-0.45, -0.30, 0.02)), SF2 + V((0.0, 0.0, -0.06)), 40, 8)
 ck(1752, TRAY_SLOT + V((0.32, -0.36, 0.36)), TRAY_SLOT, 38, 9)
 ck(1785, TRAY_SLOT + V((0.26, -0.30, 0.30)), TRAY_SLOT, 40, 9)
 MF2 = face(MRIG, MR, 1810)
