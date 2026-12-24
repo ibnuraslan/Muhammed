@@ -123,3 +123,9 @@
   100,000-truck grid, button, floor-map reveal, the new front-facing walk, Miami gap, shrug. Fault: the old cloudy sky still showed
   through the dock door at f1121–1265 (the sky ray-test grid missed the narrow door gap) → a pixel scan of every frame for the old
   saturated sky found 36 frames, all in the dock; the whole dock stretch (51 more frames) is queued as a third pass after the redo.
+
+## 07:10 UTC
+- Redo pass 874/1,302 (through f2257), ETA ≈ 08:20; then the 51-frame dock-sky pass (≈ 10 min) and segment re-encode, then the
+  assembly + full watch + 2K.
+- Watched the redone f1579–2259: front-facing walk, shrug with the board, the reading shots, the timer counting 0:05 → 0:00
+  (readable), the spinning wall clock, the year counter; no dust/web overlays. No new faults.
