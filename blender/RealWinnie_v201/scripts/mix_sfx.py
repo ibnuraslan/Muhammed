@@ -53,9 +53,10 @@ def bedseg(name, fa, fb, db):
     i0 = int((fa - 1) / 60 * SR); i1 = min(N, int((fb - 1) / 60 * SR)); r_ = int(0.25 * SR)
     env = np.zeros(N); seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = seg
     mix[:] += b_ * env[:, None]
-bedseg('birds', 1, 414, -30); bedseg('water', 895, 1149, -32); bedseg('birds', 1150, 1845, -36)
+bedseg('birds', 1, 414, -36); bedseg('water', 895, 1149, -38); bedseg('birds', 1150, 1845, -42)   # director audio rule: beds low, no constant hiss
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+TARGET = 10 ** (-6.5 / 20)   # director audio rule: peak <= -6 dBFS (SFX cues sit >= 6 dB under the VO peak)
+if pk > 0: mix *= TARGET / pk
 mix = mix[:len(vo) + SR // 2]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())

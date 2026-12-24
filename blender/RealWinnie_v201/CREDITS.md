@@ -1,6 +1,6 @@
 # CREDITS: C28 RealWinnie_v201
 
-Credit line goes in the video description. On screen only from (end-10 s) to (end-5 s), small, under the captions.
+Credit line goes in the video description. On screen only on the end card (last 1.8 s, f2653–2760), small, under the captions; never mid-film.
 
 ## Sketchfab models (CC BY 4.0), via the Objaverse mirror
 

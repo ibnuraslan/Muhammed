@@ -16,4 +16,4 @@
 | Audio | VO strip in the sequencer at frame 1 (sync reference). Final mix = VO + `review/sfx_mix.wav` (SFX on visible actions) |
 | Logo frames | DA KRAS FILMS stencil on the dock crate f895–985 (sharp, unobstructed); ink stamp on the page f2646–2760 (end card kept whole in frame to the last frame) |
 | Set switches | keyed scene property `setid` (CONSTANT) drives the world HDRI mix and the sun; simple-expression drivers only (no auto-run needed) |
-| Credit line (final video) | from (end − 10 s) to (end − 5 s): f2161–2460 at 60 fps, small, under the captions (see CREDITS.md) |
+| Credit line (final video) | ONLY on the end card (director rule Dec 24): 44.2–46.0 s = f2653–2760 at 60 fps (1.8 s), small, under the captions (see CREDITS.md); never mid-film |

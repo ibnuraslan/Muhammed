@@ -152,3 +152,11 @@ Faults and fixes (build v10, md5 1132d438…):
   `RealWinnie_v201_preview.mp4` (540×960 30 fps, 46.0 s, VO+SFX+captions), `RealWinnie_v201_2K.mp4` (1440×2560, 65 MB).
 - Full-res render check of the v21 package: hook f31 326 s, end f2701 166 s (4 threads); both match the preview, none black/pink.
 - Deadline note: finals land ~10 min after the 3-hour target; the extra hook iterations (bear readable, cub not clipping) took it.
+
+## 02:45 UTC: director rule for all films (outlines, credit, audio, sky)
+- (3) Audio: mix peak now −6.5 dBFS (was −4.7); SFX cues sit ≥6 dB under the VO peak (loudest, the rifle, 7 dB under); ambience
+  beds 6 dB lower, quietest 0.5 s windows below −50 dB (no constant hiss). `scripts/mix_sfx.py`, `review/sfx_mix.wav`.
+- (2) Credit line moved from 36–41 s (mid-film) to the end card only: 44.2–46.0 s (1.8 s). SETTINGS/CREDITS updated.
+- Preview + 2K re-assembled with both (style still PASS 5/5) and pushed.
+- (1) Outlines and (4) aqua no-cloud sky: in progress (build v22, re-render of the affected frames; the rings D8 stay, all D2
+  coloured outlines go).
