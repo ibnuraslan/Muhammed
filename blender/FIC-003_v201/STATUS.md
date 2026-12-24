@@ -134,3 +134,11 @@
 ## 06:25 UTC
 - Range 3 re-render of 1582-1856 (v10) watched: clean (orbit ends at his side, hard cut to the wall, the photo push grows).
   Range 3 at ~190/393; ranges 4 + range-1 redo queued.
+
+## 07:28 UTC
+- Range 3 watch (1913-2199, v11): JUL 15 macro OK; the rush reads; the window shot (the "station disappears" beat) was weak
+  (static, him as a blurred arm sliver, small station) and white bars crossed the view. Raycast: glossy reflections of
+  the room's lights in the window glass. Build v12 (pushed 07:28): over-the-shoulder on the station (fills the frame while
+  it dissolves, cyan edge), hard cut to his profile reaction; glass reflections keyed off while we look out; lights
+  outside the room invisible to the camera. Range 3 frames 2097-2357 re-rendering.
+- ETA: range 3 ~08:10, range 4 ~10:10, range-1 redo ~11:10, then concat + VO/SFX/captions + full watch + 2K.
