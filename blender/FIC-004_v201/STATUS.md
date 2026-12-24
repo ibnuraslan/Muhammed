@@ -187,3 +187,7 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
   - range 4: all of it (street run and penthouse).
   About 825 preview frames, ETA about 08:20 UTC. Then re-encode, re-assemble, a full frame-by-frame watch of the changed ranges, and the 2K.
   The preview and 2K currently on the branch are the pre-fix version.
+
+## 06:46 UTC
+- Watched the range-1 and range-2 re-renders. With the HDRI removed, the street at strength 1.0 went too dark (the aftermath and CROWE 1 crane were near-dark), so I stopped the chain. Now the aqua sky is at strength 2.4 and the street sun at 1.4x (`scripts/sky_level.py`), and test frames are bright.
+- Re-rendering f1463-1544, f1700-1967, f2153-2411 and all of range 4 from the updated blend (about 707 preview frames, about 2 h).
