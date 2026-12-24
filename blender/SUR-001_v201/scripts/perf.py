@@ -147,8 +147,8 @@ def knife_world(f):
     if f > 3440:                                     # lift clear and turn to show the full length
         t = ease(min(1.0, (f - 3440) / 50.0))
         piv = M.translation.copy() - KT * 0.0
-        R = Matrix.Rotation(math.radians(-38 * t), 4, side_dir.cross(KT).normalized())
-        M = Matrix.Translation(piv + V((-0.04, 0.03, 0.08)) * t) @ R @ Matrix.Translation(-piv) @ M
+        R = Matrix.Rotation(math.radians(-18 * t), 4, side_dir.cross(KT).normalized())
+        M = Matrix.Translation(piv + V((-0.01, 0.04, 0.07)) * t) @ R @ Matrix.Translation(-piv) @ M   # small upward lift: elbow stays bent
     return M
 grip_side = side_dir
 for f in range(OR_PREP, 3522, 3):

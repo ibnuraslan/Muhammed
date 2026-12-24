@@ -172,3 +172,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   ~3 s on wall + monitor with MAIN squeezed into a corner** → restaged as a slow mid-shot push on OLDER's grip + MAIN (the red ghost
   blade on the eye reads; f2420–2600 checked). Range-3 re-render after range 3 widened to f2245–2605 (package v9).
 - Progress: range 1 clean 341/394, range 3 377/468.
+
+## 08:20 UTC (T+12:15)
+- **Range 1 complete** (clean re-render spliced, segment encoded) and watched f1–937. **Range 3 rendered**; its fixes run now
+  (f2245–2605 S12, then f2615–2809 S13). Range 4 started 07:59.
+- Watched range-3 f2606–2809: **S13: OLDER showed the knife on a near-straight arm; the portal-2 push passed under the lamp (dome over the
+  top ~0.3 s)** → a small upward lift (elbow bent) and the push re-routed under the lamp (f2700–2808 checked). (A broken edit to the lift
+  expression was caught on the test sheet and repaired before any render.)

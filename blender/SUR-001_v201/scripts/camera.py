@@ -91,7 +91,7 @@ ck(3341, (-0.80, 0.08, 1.62), (0.0, 0.82, 1.38), 34, 8)
 sc.frame_set(3495); vl.update(); KH13 = KF_PV.matrix_world.translation.copy()
 ck(3400, (-1.15, 0.35, 1.55), (-0.05, 0.85, 1.40), 32, 8); ck(3470, (-1.20, 0.40, 1.62), KH13 + V((0, 0, 0.0)), 32, 8)
 ck(3505, (-1.10, 0.45, 1.72), KH13 + V((0.1, 0.1, 0.1)), 34, 8)
-ck(P_WARD - 12, FL + (FL - FT_).normalized() * 0.7, FT_, 46, 8); ck(P_WARD, FL, FT_, 50, 8)
+ck(P_WARD - 12, FL + (FL - FT_).normalized() * 0.55 + V((0, -0.05, -0.12)), FT_ + V((0, 0, -0.03)), 46, 8); ck(P_WARD, FL, FT_, 50, 8)   # under the lamp
 # S14 portal 2: exit from the ward monitor, pull back to the bed (all three faces), slow arc; window light time-lapse
 WL, WT = screen_fill(OB['WardMon_Screen'], 50)
 ck(P_WARD + 1, WL, WT, 50, 8)
