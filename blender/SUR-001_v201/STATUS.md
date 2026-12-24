@@ -162,3 +162,7 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   close-up of the gauze ring, the blade sliding out and the mm ruler, the hand framed out (only the arm's glove edge at the frame
   edge); his grip stays visible in the mid shots either side (f2255, f2400 checked). Range-3 f2245–2425 re-render clean after range 3.
 - Progress: range 1 clean 191/394, range 3 208/468.
+
+## 06:58 UTC (T+10:53)
+- Range 1 clean 263/394, range 3 283/468. Watched range-1 f506–673 (S3 wide with SECOND at the
+  gantry, S4 talking close-up, arms lift + hands open/close, the top-down feet shot): clean (both earlier fixes hold).
