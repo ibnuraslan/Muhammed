@@ -7,8 +7,8 @@ Director plan (passed its audit): `blender/director/plans/MimePolice_v202_PLAN.m
 | File | What |
 |---|---|
 | `MimePolice_v202_60fps.blend.part_aa` + `.part_ab` | The packed render file, split for git (<100 MB a file). Rebuild with `cat`, check with `.sha256`, see SETTINGS.md |
-| `MimePolice_v202_preview_540x960_30fps.mp4` | Watched preview: every 2nd frame, 6 spp + denoise, VO + SFX mix + fixed-style captions + CC-BY credit line |
-| `MimePolice_v202_2K_1440x2560.mp4` | 2K delivery cut (≤95 MB): the preview frames upscaled (Lanczos + light unsharp) with the captions rebuilt at 1440 px, same mix |
+| `MimePolice_v202_final_540x960_30fps.mp4` | **The final video** (watched frame by frame): rendered from the packed .blend, every 2nd frame, 12 spp + OIDN (batch-3 final spec), VO + SFX mix (peak −6.5 dBFS) + fixed-style captions, 2 s CC-BY end card; 47.0 s |
+| `MimePolice_v202_2K_1440x2560.mp4` | 2K cut (82.9 MB): the final frames upscaled (Lanczos + light unsharp), captions rebuilt at 1440 px, same mix and end card |
 | `SETTINGS.md` | Render settings, frame range, reassembly, measured render time |
 | `CREDITS.md` | Cast rigs, set models, HDRI, fonts, every SFX (CC0 / CC-BY) |
 | `STATUS.md` | Hourly build log (measured s/frame, ETA, faults found and fixed) |
@@ -37,5 +37,6 @@ hand crops at full resolution, and a frame-by-frame watch of the assembled previ
 - CC-BY credit line moved to a 2 s end card after the film (post-production; the render range stays 1–2700).
 - Audio: SFX and bed 3 dB down, look-ahead limiter, peak −6.5 dBFS (was −4.8).
 - Only the affected frames were re-rendered; everything else is identical to v201.
+- Aerial-to-chart cut finally at f2481 (the chart frame no longer pops into the aerial); end-card credit at a readable size.
 - HOOK (client rule): the opening (f1–119) is now one push-in, from the cop leaning into the taxi window to the bribe
   note: character on screen and camera moving from frame 1, no static object or graphic.

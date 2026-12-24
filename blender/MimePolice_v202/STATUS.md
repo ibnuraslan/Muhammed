@@ -201,3 +201,4 @@
 - 03:51 UTC — final 540: 775/1350 (measured 4.6 frames/min, 2 workers ≈ 26 s/frame each); ETA ≈ 05:55 UTC.
 - 04:46 UTC — final 540: 1068/1350 (5.3 frames/min); ETA ≈ 05:40 UTC.
 - 05:41 UTC — full watch of the v202 final found 2 own faults: unreadable end-card credit (font now H*0.021) and the chart frame popping into the aerial f2481–2486 (cut moved to f2481). Package rebuilt (md5 d2611ede83fada926e1965cf45c006ec, 2 parts + sha256); f2377–2510 re-rendering.
+- 05:56 UTC — **v202 DELIVERED**: final 540x960 30fps (12 spp, from the packed v202 .blend) assembled with the new mix (peak −6.5 dBFS), captions and the 2 s end card (47.0 s), changed ranges watched again after the full watch; 2K 82.9 MB. FINAL_PACKAGES C31 now points at v202.
