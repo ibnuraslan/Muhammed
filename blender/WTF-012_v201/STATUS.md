@@ -38,3 +38,8 @@ Branch `claude/wtf-012-v201`. Nothing has been sent to the client. No paid rende
   looks away from it (chip/tube macros), confirmed in the renders.
 - Electrode-group glows rendered as white squares (AgX clipped the emission) -> emission 8 -> 2.2, now read cyan.
 - Re-packed; range 2 re-renders from f655 (8.7-10.9 s kept), ranges 3-4 unaffected so far (not rendered yet).
+
+## 01:50 UTC (watched range 2 re-render to 17.3 s)
+- 13.85 s fix confirmed clean; electrode glows read cyan; S6 MAIN + culture monitor clean.
+- Fault: 16.0-16.7 s the MAIN->game whip swept his blurred shoulder across the lens (~3 frames). Fixed with a key at 16.35 s (back off and pan
+  to the game, MAIN exits whole). Re-packed; range 2 re-renders from f859, range 3 restarted (it had 10 frames).
