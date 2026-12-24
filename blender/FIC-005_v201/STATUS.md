@@ -84,5 +84,12 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - All four ranges spliced (range 1 here, R2–R4 helpers, plus 460 re-rendered fix frames from builds 6–7). Assembled with the VO,
   SFX and captions: `FIC-005_v201_preview.mp4` (52.3 s, 23 MB) and `FIC-005_v201_2K.mp4` (1440×2560, 73 MB).
 - Watched the final preview start to finish (every frame, contact pages): no seams, stray frames or flashes. Style gate PASS 5/5.
-- Package = build 7 (the exact source of every re-rendered frame). Known limits are listed in README.md.
+- Package = build 8 (the exact source of every re-rendered frame). Known limits are listed in README.md.
 - Not sent to the client.
+
+## 02:55 UTC, Dec 24: NATURAL POSTURE RULE applied
+- The director's rules (brief commit 2369d772) reached this session late. SEATING RULE: this film has no chairs, sofas, stools or
+  benches (Leo lies on the stretcher only), so nothing to change. NATURAL POSTURE RULE: Leo used to drop to one knee after the cut,
+  and the script doesn't call for kneeling. He now staggers and hunches standing (knees slightly bent, bent at the hips, hands
+  braced at his thighs). Build 8: f2499–2559 re-rendered and spliced, preview + 2K re-encoded, and that section watched frame by
+  frame (seams clean). Package = build 8.

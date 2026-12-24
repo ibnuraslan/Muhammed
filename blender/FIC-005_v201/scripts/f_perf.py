@@ -23,6 +23,10 @@ def idle(act, f, kind='sides'):
 def kneel(act, f):
     act.LG[f] = {'LeftUpLeg': (-95, 0, 0), 'RightUpLeg': (-8, 0, 0), 'LeftLeg': (95, 0, 0), 'RightLeg': (112, 0, 0),
                  'LeftFoot': (5, 0, 0), 'RightFoot': (-40, 0, 0), '_d': 0.46}
+def hunch(act, f):
+    """natural pain stagger (NATURAL POSTURE RULE: no kneeling): knees slightly bent, bent at the hips, hands braced on the thighs"""
+    act.LG[f] = {'LeftUpLeg': (-28, 0, 0), 'RightUpLeg': (-22, 0, 0), 'LeftLeg': (42, 0, 0), 'RightLeg': (36, 0, 0),
+                 'LeftFoot': (-14, 0, 0), 'RightFoot': (-12, 0, 0), '_d': 0.08}
 def walkto(act, f0, f1, p0, p1, yaw, kind='walk', sps=1.9):
     act.stance(f0, p0[0], p0[1], 0, yaw); act.walk(f0, f1, p0, p1); act.walk_cycle(f0, f1, kind, sps); act.legs(f1, 'stand'); act.stance(f1 + 1, p1[0], p1[1], 0, yaw)
 def wave_run(act, f0, f1):
@@ -134,9 +138,9 @@ L_.stance(2835, 9.40, 0.05, 0, -90); L_.legs(2835, 'stand'); idle(L_, 2835); L_.
 L_.fb(2835, 'panic', 6); L_.body(2860, yaw=-40, pitch=-10, lean=-6); L_.fb(2862, 'flinch', 4)
 L_.handL('L', 2868, (0.25, 0.30, 1.45), (0.3, 0.2, 1), (0.6, 0.8, 0), pk='out'); L_.grip(2868, 'L', 'flat')
 L_.body(2926, yaw=-30, lean=-14, tilt=12); L_.fb(2926, 'wince', 3)
-L_.legs(2930, 'stand'); kneel(L_, 2952); L_.body(2952, lean=22, pitch=26, yaw=0, tilt=4)
-L_.handL('L', 2952, (0.36, 0.14, 0.62), (0.6, 0, -0.7), (0, 0, -1), pk='low'); L_.grip(2952, 'L', 'relaxed')
-L_.handL('R', 2952, (0.30, -0.20, 0.58), (0.5, 0, -0.8), (0, 0, -1), pk='low'); L_.grip(2952, 'R', 'relaxed')
+L_.legs(2930, 'stand'); hunch(L_, 2952); L_.body(2952, lean=34, pitch=18, yaw=0, tilt=4)
+L_.handL('L', 2952, (0.30, 0.13, 0.66), (0.5, 0, -0.8), (0, 0, -1), pk='low'); L_.grip(2952, 'L', 'relaxed')
+L_.handL('R', 2952, (0.30, -0.13, 0.66), (0.5, 0, -0.8), (0, 0, -1), pk='low'); L_.grip(2952, 'R', 'relaxed')
 L_.fb(2952, 'panic2', 8); L_.blink(2970)
 # S13-S15: lying on the stretcher under the foil blanket (root rotated after finalize)
 L_.stance(2993, 8.86, 1.9, 1.03, 0); L_.legs(2993, 'stand')
