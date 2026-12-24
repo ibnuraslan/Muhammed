@@ -18,4 +18,5 @@
 ## Audio and captions (not inside the render)
 - VO in the sequencer for sync only. Mix (VO + SFX + beds): `scripts/mix_sfx.py`. Captions: `scripts/captions.py`.
   CC-BY credit line (end−10 s … end−5 s only): `scripts/credit_overlay.py`. `scripts/assemble_preview.sh` composites them.
+- Assembly grade (style gate 5/5): ffmpeg `curves=all='0/0 0.25/0.21 0.7/0.8 0.9/0.97 1/1'` on the rendered frames (in the caption filter, `scripts/captions.py`); use assemble_preview.sh for the final too.
 - Preview: 540×960, 30 fps (odd film frames), 4 spp + OIDN (`render_range.sh`).
