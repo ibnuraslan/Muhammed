@@ -98,9 +98,9 @@ ck(P_WARD + 1, WL, WT, 50, 8)
 ck(3600, WL + (WL - WT).normalized() * 1.1 + V((0.3, -0.2, -0.2)), WARD + V((0.4, 6.0, 1.15)), 30, 8)
 ck(3700, WARD + V((2.30, 4.40, 1.75)), WARD + V((0.45, 6.05, 1.05)), 24, 8)
 ck(3820, WARD + V((2.05, 4.30, 1.70)), WARD + V((0.35, 6.10, 1.05)), 24, 8)
-ck(3924, WARD + V((1.55, 4.55, 1.55)), WARD + V((0.10, 6.12, 1.05)), 26, 8)
+ck(3924, WARD + V((1.35, 4.70, 2.40)), WARD + V((0.10, 6.12, 1.00)), 26, 8)   # above OLDER's head
 # S15: push to the face (front 3/4 from his right) as the sun beam arrives; the eye opens
-for f, az, el, d, ln in ((3990, 40, 10, 0.85, 30), (4060, 36, 6, 0.52, 34), (4150, 34, 4, 0.48, 34)):
+for f, az, el, d, ln in ((3990, 40, 30, 0.85, 30), (4060, 36, 14, 0.52, 34), (4150, 34, 8, 0.48, 34)):
     l, t = around(f, az, el, d); ck(f, l, t, ln, 8)
 # S16: two-shot (his face + OLDER's finger) -> hands CU -> feet CU (mirror of S4)
 l, t = around(4220, 50, 8, 0.80, look=V((0, -0.10, 0.06))); ck(4220, l, t, 30, 8)

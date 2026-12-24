@@ -187,3 +187,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   `char.py` (thumb folded over), palm moved closer to the handle; the hand now reads as a fist round the handle (f2100/2249/2255/2405/
   2600/2750 checked). The S12 macro also whips in/out quickly. **Range 3 f1943–2809 is re-rendering clean** from the new package
   (started 09:10); range 4 continues (its frames have no knife grip).
+
+## 10:00 UTC (T+13:55)
+- Found and stopped an orphan render (a killed fix pass had left its Blender child running, writing old-grip frames into range 3);
+  its 46 frames were deleted so the clean range-3 pass (73 frames in) re-renders them with the thumb fix.
+- Watched range-4 f3042–3231: **the push from the ward wide to his face passed behind OLDER's head (blurred cap filling the frame, ~0.2 s)**
+  → the path cranes up over OLDER (top-down on the bed and face); f3096–3120 checked. Range-4 f3001–3185 re-render clean after range 4.
+- Range 4 (persistent data on) 236/468.
