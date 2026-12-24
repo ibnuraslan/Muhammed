@@ -3,7 +3,7 @@
 Build is final for the preview (retimed to the client VO `blender/director/vo/ESC-005_VO.mp3`, 60.5 s).
 
 - Packed file: `pack/ESC-005_v201_60fps.blend.part_00..02` (GitHub 100 MB limit); `render_range.sh` reassembles them into
-  `ESC-005_v201_60fps.blend` and checks `pack_full.sha256` (sha256 672a9900…). Opens with `--factory-startup`, all assets packed.
+  `ESC-005_v201_60fps.blend` and checks `pack_full.sha256` (current sha256 018314ea…). Opens with `--factory-startup`, all assets packed.
 - Total frame range: **1–3647** (60 fps). Preview = odd frames only (30 fps) = **1824 frames**, 540×960.
 - Command: `./render_range.sh START END` (START odd). Output: `segments/seg_START_END.mkv` (ffv1, lossless, 30 fps).
   Push only that .mkv to `claude/esc-005-v201` under `blender/ESC-005_v201/segments/`.
@@ -19,3 +19,11 @@ Build is final for the preview (retimed to the client VO `blender/director/vo/ES
 
 Expected time at 4 CPU threads (measured on this build): hall/concourse interiors ≈ 10–14 s/frame, globe and fly-back
 ≈ 4–7 s/frame; first frame ≈ 20 s (scene load). ≈ 60–90 min per range.
+
+## Update 00:15 UTC (pack v2)
+The hand/limb check found 3 contacts (hands overlapping in the "close together" gesture; the hand clipping the green button
+on the way to it, and the pedestal on the way back). Fixed; the pack was re-pushed (sha256 018314ea…). Only these film
+ranges differ from the first pack: **611–741, 1025–1111, 2195–2261**. This session re-renders exactly those ranges from
+pack v2 and splices them, so a helper that already started from the first pack can simply finish its range.
+If `render_range.sh` reports a checksum mismatch on a blend reassembled from the first pack, keep using it (rename the old
+sha line) or delete the .blend so the script reassembles pack v2.
