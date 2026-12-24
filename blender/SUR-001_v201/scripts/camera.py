@@ -84,7 +84,7 @@ ck(2560, (-1.05, -0.25, 1.60), HW + V((0, 0.10, 0.08)), 32, 8); ck(2700, (-0.95,
 ck(2892, (-0.85, -0.05, 1.55), HW + V((0, 0.08, 0.08)), 36, 8)
 # S12: macro at the gauze ring (f/11) -> crane up to the monitor MCU (OLDER's hand lower-middle)
 sc.frame_set(2930); vl.update(); KM12 = KF_PV.matrix_world.copy(); EW = KM12.translation + KM12.col[1].xyz.normalized() * 0.03
-ck(2916, EW + V((-0.44, -0.26, 0.02)), EW + V((0, 0, 0.02)), 70, 16); ck(2960, EW + V((-0.41, -0.22, 0.03)), EW + V((0, 0, 0.025)), 72, 16)
+ck(2916, EW + V((-0.50, -0.30, -0.02)), EW + V((0, 0, -0.025)), 120, 16); ck(2960, EW + V((-0.47, -0.27, -0.01)), EW + V((0, 0, -0.02)), 120, 16)   # hand framed out (simplify rule)
 ck(3060, (-0.85, 0.20, 1.75), (0.35, 0.85, 1.55), 30, 8); ck(3200, (-0.90, 0.25, 1.85), (0.55, 0.80, 1.62), 32, 8)
 ck(3341, (-0.95, 0.30, 1.75), (0.0, 0.80, 1.40), 30, 8)
 # S13: medium side view, the knife's full length; follow it up; then line up on the boom monitor for portal 2

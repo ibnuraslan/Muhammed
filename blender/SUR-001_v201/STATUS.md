@@ -155,3 +155,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Range 1 clean re-render 105/394; range 3 123/468; range 4 queued. Watched range-1 f240–357
   (S2 corner panel, the pull back as the table back reclines, the gantry comes in) and range-3 f1997–2117 (S11: OLDER's gloved grip
   drawing the knife back, yellow rim, MAIN draped and asleep): clean. No helper segments.
+
+## 06:30 UTC (T+10:25)
+- Watched range-1 f358–505 (S3 wide, reclined beside the gantry): clean. Range-3 f2118–2267: S11 clean; **S12 macro start (~f2259–2267):
+  OLDER's glove sat beside the handle with the thumb up (reads as a thumbs-up, not a grip)** → simplify rule: the macro is now a 120 mm
+  close-up of the gauze ring, the blade sliding out and the mm ruler, the hand framed out (only the arm's glove edge at the frame
+  edge); his grip stays visible in the mid shots either side (f2255, f2400 checked). Range-3 f2245–2425 re-render clean after range 3.
+- Progress: range 1 clean 191/394, range 3 208/468.
