@@ -27,7 +27,6 @@
 - LEGO Double Click 4: rioforce, CC0, https://freesound.org/people/rioforce/sounds/233655/
 - Glitch Whoosh: Qvantor, CC0, https://freesound.org/people/Qvantor/sounds/881743/
 - Swinging staff whoosh (low) 03.wav: Nightflame, CC0, https://freesound.org/people/Nightflame/sounds/422495/
-- Facility Hum Ambience Loopable: aSuperiorPotato, CC0, https://freesound.org/people/aSuperiorPotato/sounds/619320/
 
 ## Character
 - MAIN (studio cast, Tripo 01a29ec3), rig from claude/c27-fortyfruit-v201 with the hair/skin fix from claude/c32-highway-v201.

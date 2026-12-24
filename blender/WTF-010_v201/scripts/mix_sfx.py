@@ -28,7 +28,7 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
 C = []
 W = lambda *fs: [(f, 'whoosh', -21) for f in fs]
 # B1 clap (palms meet f41), robot twitch, whip to the tank
-C += [(41, 'clap', -6), (45, 'splash', -26), (96, 'swish', -20)]
+C += [(41, 'clap', -13), (45, 'splash', -26), (96, 'swish', -20)]
 # B2 tail flicks, swimming
 C += [(177, 'splash', -24), (198, 'waterswish', -20), (225, 'waterswish', -26)]
 # B3 over the rim; head shake
@@ -47,14 +47,13 @@ C += [(1288, 'cloth', -25), (1362, 'cloth', -27)]
 # B9 tweezers: release tick, tails flex
 C += [(1470, 'click', -22), (1548, 'waterswish', -28)]
 # B10 button click, signal zaps at the electrodes (visible glow), robot turns
-C += [(1653, 'button', -12), (1702, 'zap', -26), (1714, 'zap', -28), (1741, 'zap', -26), (1730, 'waterswish', -24), (1758, 'waterswish', -24)]
+C += [(1653, 'button', -17), (1702, 'zap', -26), (1714, 'zap', -28), (1741, 'zap', -26), (1730, 'waterswish', -24), (1758, 'waterswish', -24)]
 # B11 the race: water swishes, pull-out whoosh, his nod (cloth)
 C += [(1800, 'zap', -30), (1832, 'waterswish', -18), (1880, 'waterswish', -22)] + W(1990) + [(2012, 'cloth', -27), (2075, 'cloth', -26)]
 for c in C: cue(*c)
-bed = norm(dec(f'{SFX}/hum.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-mix += bed * 10 ** (-38 / 20)
+# no room-tone bed (director rule: no constant hiss)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+mix *= 0.5 / pk   # peak exactly -6 dBFS (director rule)
 mix = mix[:len(vo) + SR // 2]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
