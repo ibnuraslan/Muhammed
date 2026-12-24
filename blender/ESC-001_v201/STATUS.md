@@ -71,3 +71,13 @@
   put the lens beside his right arm (forearm swept across the frame, face cropped) and the timer only read from his side →
   timer turned to face north, bigger readout, macro shot from the open side; verified ("0:05 → 0:00" readable).
   Redo list: f237–605, f791–905, f880–1115, f1515–1610, f1715–1800, f1900–2045.
+
+## 02:55 UTC: director rules (outlines, credit card, audio levels, sky)
+- New director rules (message 02:38): no glowing outlines; credit line only on a 2 s end card; audio peak ≤ −6 dB with SFX
+  ~6 dB under the VO and no constant hiss; aqua cloudless sky. Applied: compositor outline devices OFF; the camera sees an aqua
+  gradient sky (the HDRI still lights the scene); the room-tone bed removed, SFX bus levelled to the VO peak −6 dB, final peak
+  −6 dBFS; credit line moved to a 2 s end card (last frame held). Verified on test frames (dock, yard, field, mountains).
+- New pack (v15) swapped in before range 4. Frames in ranges 1–3 that change (outline visible by frustum test 341, sky visible
+  by ray test 241, plus the fixed ranges, plus the desk-timer continuity frames) = 942 preview frames, re-rendered after range 4
+  by a second chain, then the four lossless segments are re-encoded. ETA: range 4 ≈ 04:30, redo ≈ 07:10, assemble + full watch
+  + 2K ≈ 08:00 UTC.

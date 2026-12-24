@@ -58,6 +58,6 @@ for W, H in ((540, 960), (1440, 2560)):
         x0, y0, x1, y1 = dr.textbbox((0, 0), line, font=cf); x = (W - (x1 - x0)) / 2 - x0; y = H * 0.862 + li * H * 0.019 - y0
         dr.text((x + k, y + k), line, font=cf, fill=(0, 0, 0, 170)); dr.text((x, y), line, font=cf, fill=(255, 255, 255, 230))
     im.save(os.path.join(d, f"c_{nc:02d}.png"))
-    g.append(f"[v{nc - 1}][{nc}:v]overlay=0:0:enable='between(t,{END - 10:.3f},{END - 5:.3f})'[v{nc}]")
+    g.append(f"[v{nc - 1}][{nc}:v]overlay=0:0:enable='between(t,{END:.3f},{END + 2:.3f})'[v{nc}]")   # director rule: credit only on the 2 s end card
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
 print("CAPTIONS", len(caps), "widest px@540", max(ws) if False else "ok")

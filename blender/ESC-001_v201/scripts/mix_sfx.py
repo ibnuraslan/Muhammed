@@ -7,7 +7,7 @@ def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x): pk = np.abs(x).max(); return x / pk if pk > 0 else x
-vo = dec(VO); N = max(len(vo), int(56.3 * SR)) + SR; mix = np.zeros((N, 2)); mix[:len(vo)] += vo
+vo = dec(VO); N = max(len(vo), int(56.3 * SR)) + SR + 2 * SR; mix = np.zeros((N, 2))   # SFX bus; the VO is added after levelling
 def fade(x, fi=0.004, fo=0.06):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
@@ -47,11 +47,12 @@ def warp(x):
         if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
     return _A[-1][1] + (x - _A[-1][0])
 for c in C: cue(round(warp(c[0])), *c[1:])      # cue frames were authored on the script timeline; warp onto the VO
-bed = norm(dec(f'{SFX}/roomtone.mp3')); bed = np.tile(bed, (int(np.ceil(N / len(bed))) + 1, 1))[:N]
-mix += bed * 10 ** (-36 / 20)
-pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:int(56.3 * SR)]
+# director rule (Dec 24): no constant bed/hiss; SFX peaks ~6 dB under the VO peak; final peak <= -6 dBFS
+vp = np.abs(vo).max(); sp = np.abs(mix).max()
+if sp > 0: mix *= (vp * 0.5) / sp
+mix[:len(vo)] += vo
+pk = np.abs(mix).max(); mix *= 0.5 / pk
+mix = mix[:int(58.3 * SR)]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

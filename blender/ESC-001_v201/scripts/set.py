@@ -129,7 +129,15 @@ tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); L.new(tc.outp
 mp.inputs['Rotation'].default_value = (0, 0, math.radians(140)); mp.name = 'SkyRot'
 te = N.new('ShaderNodeTexEnvironment'); te.image = bpy.data.images.load(f'{PH}/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr'); L.new(mp.outputs[0], te.inputs[0])
 hs = N.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 1.35; L.new(te.outputs[0], hs.inputs['Color'])
-L.new(hs.outputs[0], bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.0
+# director rule (Dec 24): aqua, cloudless sky as SEEN by the camera; the HDRI still lights the scene (and reflections)
+sep_ = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sep_.inputs[0])
+grd = N.new('ShaderNodeMapRange'); L.new(sep_.outputs['Z'], grd.inputs['Value']); grd.inputs['From Min'].default_value = 0.0; grd.inputs['From Max'].default_value = 0.6
+skc = N.new('ShaderNodeMix'); skc.data_type = 'RGBA'; L.new(grd.outputs['Result'], skc.inputs['Factor'])
+skc.inputs[6].default_value = (*srgb('#BFF1F4'), 1); skc.inputs[7].default_value = (*srgb('#3FC6D9'), 1)
+lp = N.new('ShaderNodeLightPath')
+skym = N.new('ShaderNodeMix'); skym.data_type = 'RGBA'; skym.name = 'CameraSky'; L.new(lp.outputs['Is Camera Ray'], skym.inputs['Factor'])
+L.new(hs.outputs[0], skym.inputs[6]); L.new(skc.outputs[2], skym.inputs[7])
+L.new(skym.outputs[2], bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.0
 sun = OB.new('Sun', bpy.data.lights.new('Sun', 'SUN')); C_SET.objects.link(sun)
 sun.data.energy = 4.2; sun.data.angle = math.radians(2.0); sun.data.color = srgb('#FFF1DC')
 sun.rotation_euler = (math.radians(42), 0, math.radians(-150))      # from the south-west, high

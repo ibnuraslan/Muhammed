@@ -230,7 +230,10 @@ def comp_dev(name, i, col, ramp):
     mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'ADD'; mx.clamp_factor = False
     Lk.new(mul2.outputs[0], mx.inputs['Factor']); Lk.new(cur, mx.inputs[6]); mx.inputs[7].default_value = (*srgb(col), 1)
     cur = mx.outputs[2]
-for d_ in DEV: comp_dev(*d_)
+# director rule (Dec 24): no glowing outlines on people/objects -> the compositor outline devices are OFF
+OUTLINES = False
+if OUTLINES:
+    for d_ in DEV: comp_dev(*d_)
 gl_ = N.new('CompositorNodeGlare'); gl_.name = 'Glare'; Lk.new(cur, gl_.inputs['Image'])
 try:
     gl_.inputs['Type'].default_value = 'Fog Glow'; gl_.inputs['Threshold'].default_value = 1.0; gl_.inputs['Strength'].default_value = 0.5
