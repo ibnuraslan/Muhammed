@@ -195,5 +195,5 @@ for o in MQ_ARM.children: show_ranges(o, [(1, 70)])
 # v204 (director): in the 13b profile close-up (f2076-2099) the add-on teeth meshes poke out below the moustache; the mouth
 # is closed there, so the teeth, tongue and dark mouth bag are hidden for that shot only (every other shot unchanged)
 for _n in ('Main_TeethUpper', 'Main_TeethLower', 'Main_Tongue', 'Main_MouthBag'):
-    show_ranges(bpy.data.objects[_n], [(1, 2075), (2100, 2600)])
+    show_ranges(bpy.data.objects[_n], [(1, 290), (300, 2075), (2100, 2600)])    # also f291-299: the 3b close-up opens on a profile that shows them
 print('PERF_DONE', len(BPOSE), len(FACE))
