@@ -80,3 +80,9 @@
 - Build 9 package re-pushed (b57a4da; factory-startup check clean). Range 1 (1–741) re-rendering from build 9: 152/371 frames,
   ~6 frames/min (2 workers) → ETA ≈ 00:55 UTC. Watched so far: menu hook (arm now stays below the head), chef MCU, smirk.
 - No helper segments on the branch yet. As a fallback this session also started range 4 (2089–2781) locally (third worker).
+
+## 00:40 UTC
+- Local render (build 9): range 1 at 245/371 frames, range 4 at 34/346. Measured throughput ≈ 6 preview frames/min with all
+  4 cores busy. **No helper segments have arrived on the branch.** If none arrive, the remaining ≈ 1000 frames (ranges 2–4) need
+  ≈ 2.7 h here → the full watched preview would land ≈ 03:50 UTC, past the 4 h deadline. Ranges 2/3 start locally the moment
+  range 1 finishes (≈ 01:10). Helpers can still take ranges 2 and 3 with `render_range.sh` (package b57a4da).
