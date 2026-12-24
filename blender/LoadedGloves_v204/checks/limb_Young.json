@@ -1,0 +1,1113 @@
+{
+ "step": 6,
+ "frames_checked": 471,
+ "hits": {
+  "1": {
+   "L_arm>torso": 31,
+   "L_arm>legs": 20,
+   "R_arm>torso": 33,
+   "R_arm>legs": 31
+  },
+  "7": {
+   "L_arm>torso": 34,
+   "L_arm>legs": 18,
+   "R_arm>torso": 34,
+   "R_arm>legs": 29
+  },
+  "13": {
+   "L_arm>torso": 36,
+   "L_arm>legs": 19,
+   "R_arm>torso": 40,
+   "R_arm>legs": 23
+  },
+  "19": {
+   "L_arm>torso": 36,
+   "L_arm>legs": 20,
+   "R_arm>torso": 36,
+   "R_arm>legs": 18
+  },
+  "25": {
+   "L_arm>torso": 38,
+   "L_arm>legs": 18,
+   "R_arm>torso": 35,
+   "R_arm>legs": 22
+  },
+  "31": {
+   "L_arm>torso": 40,
+   "L_arm>legs": 19,
+   "R_arm>torso": 34,
+   "R_arm>legs": 20
+  },
+  "37": {
+   "L_arm>torso": 35,
+   "L_arm>legs": 28,
+   "R_arm>torso": 34,
+   "R_arm>legs": 8
+  },
+  "43": {
+   "L_arm>torso": 23,
+   "L_arm>legs": 7,
+   "R_arm>torso": 20,
+   "R_arm>legs": 49
+  },
+  "49": {
+   "L_arm>torso": 33,
+   "L_arm>legs": 4,
+   "R_arm>torso": 17
+  },
+  "55": {
+   "L_arm>torso": 19,
+   "R_arm>torso": 5
+  },
+  "61": {
+   "L_arm>torso": 6,
+   "L_arm>R_arm": 51,
+   "R_arm>torso": 7
+  },
+  "121": {
+   "L_arm>torso": 13,
+   "R_arm>torso": 4,
+   "R_arm>L_arm": 11
+  },
+  "127": {
+   "L_arm>torso": 11,
+   "R_arm>torso": 5,
+   "R_arm>L_arm": 4
+  },
+  "133": {
+   "L_arm>torso": 27,
+   "R_arm>torso": 9
+  },
+  "139": {
+   "L_arm>torso": 9,
+   "L_arm>legs": 6,
+   "R_arm>torso": 14
+  },
+  "145": {
+   "L_arm>torso": 25,
+   "L_arm>legs": 11,
+   "R_arm>torso": 15,
+   "R_arm>legs": 15
+  },
+  "151": {
+   "L_arm>torso": 22,
+   "L_arm>legs": 10,
+   "R_arm>torso": 15,
+   "R_arm>legs": 48
+  },
+  "157": {
+   "L_arm>torso": 36,
+   "L_arm>legs": 24,
+   "R_arm>torso": 34,
+   "R_arm>legs": 29
+  },
+  "163": {
+   "L_arm>torso": 37,
+   "L_arm>legs": 13,
+   "R_arm>torso": 42,
+   "R_arm>legs": 16
+  },
+  "169": {
+   "L_arm>torso": 39,
+   "L_arm>legs": 20,
+   "R_arm>torso": 48,
+   "R_arm>legs": 27
+  },
+  "175": {
+   "L_arm>torso": 39,
+   "L_arm>legs": 8,
+   "R_arm>torso": 42,
+   "R_arm>legs": 15
+  },
+  "181": {
+   "L_arm>torso": 26,
+   "L_arm>legs": 14,
+   "R_arm>torso": 27,
+   "R_arm>legs": 22
+  },
+  "187": {
+   "L_arm>torso": 28,
+   "L_arm>legs": 16,
+   "R_arm>torso": 29,
+   "R_arm>legs": 18
+  },
+  "193": {
+   "L_arm>torso": 31,
+   "L_arm>legs": 14,
+   "R_arm>torso": 29,
+   "R_arm>legs": 29
+  },
+  "199": {
+   "L_arm>torso": 30,
+   "L_arm>legs": 15,
+   "R_arm>torso": 31,
+   "R_arm>legs": 32
+  },
+  "205": {
+   "L_arm>torso": 36,
+   "L_arm>legs": 17,
+   "R_arm>torso": 36,
+   "R_arm>legs": 23
+  },
+  "211": {
+   "L_arm>torso": 37,
+   "L_arm>legs": 13,
+   "R_arm>torso": 39,
+   "R_arm>legs": 25
+  },
+  "217": {
+   "L_arm>torso": 36,
+   "L_arm>legs": 21,
+   "R_arm>torso": 37,
+   "R_arm>legs": 18
+  },
+  "223": {
+   "L_arm>torso": 37,
+   "L_arm>legs": 18,
+   "R_arm>torso": 33,
+   "R_arm>legs": 24
+  },
+  "229": {
+   "L_arm>torso": 41,
+   "L_arm>legs": 22,
+   "R_arm>torso": 32,
+   "R_arm>legs": 19
+  },
+  "235": {
+   "L_arm>torso": 40,
+   "L_arm>legs": 26,
+   "R_arm>torso": 37,
+   "R_arm>legs": 14
+  },
+  "241": {
+   "L_arm>torso": 45,
+   "L_arm>legs": 26,
+   "R_arm>torso": 36,
+   "R_arm>legs": 17
+  },
+  "247": {
+   "L_arm>torso": 55,
+   "L_arm>legs": 67,
+   "R_arm>torso": 67,
+   "R_arm>legs": 11
+  },
+  "253": {
+   "L_arm>torso": 71,
+   "L_arm>legs": 51,
+   "R_arm>torso": 74,
+   "R_arm>legs": 9
+  },
+  "259": {
+   "L_arm>torso": 71,
+   "L_arm>legs": 47,
+   "R_arm>torso": 88,
+   "R_arm>legs": 11
+  },
+  "265": {
+   "L_arm>torso": 66,
+   "L_arm>legs": 42,
+   "R_arm>torso": 90,
+   "R_arm>legs": 15
+  },
+  "271": {
+   "L_arm>torso": 65,
+   "L_arm>legs": 47,
+   "R_arm>torso": 89,
+   "R_arm>legs": 14
+  },
+  "277": {
+   "L_arm>torso": 69,
+   "L_arm>legs": 32,
+   "R_arm>torso": 95,
+   "R_arm>legs": 16
+  },
+  "283": {
+   "L_arm>torso": 70,
+   "L_arm>legs": 36,
+   "R_arm>torso": 89,
+   "R_arm>legs": 14
+  },
+  "289": {
+   "L_arm>torso": 67,
+   "L_arm>legs": 44,
+   "R_arm>torso": 90,
+   "R_arm>legs": 12
+  },
+  "295": {
+   "L_arm>torso": 62,
+   "L_arm>legs": 24,
+   "R_arm>torso": 72,
+   "R_arm>legs": 18
+  },
+  "301": {
+   "L_arm>torso": 57,
+   "L_arm>legs": 43,
+   "R_arm>torso": 51,
+   "R_arm>legs": 26
+  },
+  "307": {
+   "L_arm>torso": 55,
+   "L_arm>legs": 40,
+   "R_arm>torso": 43,
+   "R_arm>legs": 16
+  },
+  "313": {
+   "L_arm>torso": 42,
+   "L_arm>legs": 20,
+   "R_arm>torso": 40,
+   "R_arm>legs": 23
+  },
+  "319": {
+   "L_arm>torso": 51,
+   "L_arm>legs": 21,
+   "R_arm>torso": 47,
+   "R_arm>legs": 32
+  },
+  "325": {
+   "L_arm>torso": 40,
+   "L_arm>legs": 24,
+   "R_arm>torso": 41,
+   "R_arm>legs": 23
+  },
+  "331": {
+   "L_arm>torso": 35,
+   "L_arm>legs": 13,
+   "R_arm>torso": 33,
+   "R_arm>legs": 28
+  },
+  "337": {
+   "L_arm>torso": 31,
+   "L_arm>legs": 13,
+   "R_arm>torso": 30,
+   "R_arm>legs": 19
+  },
+  "607": {
+   "L_arm>torso": 31,
+   "L_arm>legs": 13,
+   "R_arm>torso": 30,
+   "R_arm>legs": 19
+  },
+  "613": {
+   "L_arm>torso": 47,
+   "L_arm>legs": 19,
+   "R_arm>torso": 26,
+   "R_arm>legs": 10
+  },
+  "619": {
+   "L_arm>torso": 28,
+   "L_arm>legs": 18,
+   "R_arm>torso": 22,
+   "R_arm>legs": 18
+  },
+  "625": {
+   "L_arm>torso": 29,
+   "L_arm>legs": 20,
+   "R_arm>torso": 26,
+   "R_arm>legs": 17
+  },
+  "631": {
+   "L_arm>torso": 34,
+   "L_arm>legs": 17,
+   "R_arm>torso": 27,
+   "R_arm>legs": 22
+  },
+  "637": {
+   "L_arm>torso": 35,
+   "L_arm>legs": 21,
+   "R_arm>torso": 30,
+   "R_arm>legs": 22
+  },
+  "643": {
+   "L_arm>torso": 36,
+   "L_arm>legs": 11,
+   "R_arm>torso": 30,
+   "R_arm>legs": 23
+  },
+  "649": {
+   "L_arm>torso": 50,
+   "L_arm>legs": 15,
+   "R_arm>torso": 24,
+   "R_arm>legs": 15
+  },
+  "655": {
+   "L_arm>torso": 47,
+   "L_arm>legs": 20,
+   "R_arm>torso": 16,
+   "R_arm>legs": 13
+  },
+  "661": {
+   "L_arm>torso": 28,
+   "L_arm>legs": 18,
+   "R_arm>torso": 18,
+   "R_arm>legs": 17
+  },
+  "667": {
+   "L_arm>torso": 27,
+   "L_arm>legs": 24,
+   "R_arm>torso": 19,
+   "R_arm>legs": 15
+  },
+  "673": {
+   "L_arm>torso": 35,
+   "L_arm>legs": 20,
+   "R_arm>torso": 21,
+   "R_arm>legs": 19
+  },
+  "679": {
+   "L_arm>torso": 35,
+   "L_arm>legs": 25,
+   "R_arm>torso": 26,
+   "R_arm>legs": 31
+  },
+  "685": {
+   "L_arm>torso": 31,
+   "L_arm>legs": 12,
+   "R_arm>torso": 16,
+   "R_arm>legs": 18
+  },
+  "691": {
+   "L_arm>torso": 58,
+   "L_arm>legs": 22,
+   "R_arm>torso": 17,
+   "R_arm>legs": 18
+  },
+  "697": {
+   "L_arm>torso": 54,
+   "L_arm>legs": 19,
+   "R_arm>torso": 16,
+   "R_arm>legs": 18
+  },
+  "703": {
+   "L_arm>torso": 57,
+   "L_arm>legs": 16,
+   "R_arm>torso": 16,
+   "R_arm>legs": 12
+  },
+  "709": {
+   "L_arm>torso": 32,
+   "L_arm>legs": 18,
+   "R_arm>torso": 15,
+   "R_arm>legs": 19
+  },
+  "715": {
+   "L_arm>torso": 35,
+   "L_arm>legs": 25,
+   "R_arm>torso": 15,
+   "R_arm>legs": 19
+  },
+  "811": {
+   "L_arm>torso": 234,
+   "L_arm>R_arm": 44
+  },
+  "817": {
+   "L_arm>torso": 233,
+   "L_arm>R_arm": 43
+  },
+  "823": {
+   "L_arm>torso": 234,
+   "L_arm>R_arm": 43
+  },
+  "829": {
+   "L_arm>torso": 234,
+   "L_arm>R_arm": 44
+  },
+  "835": {
+   "L_arm>torso": 235,
+   "L_arm>R_arm": 44
+  },
+  "841": {
+   "L_arm>torso": 235,
+   "L_arm>R_arm": 45
+  },
+  "847": {
+   "L_arm>torso": 235,
+   "L_arm>R_arm": 45
+  },
+  "853": {
+   "L_arm>torso": 235,
+   "L_arm>R_arm": 45
+  },
+  "859": {
+   "L_arm>torso": 236,
+   "L_arm>R_arm": 44
+  },
+  "865": {
+   "L_arm>torso": 237,
+   "L_arm>R_arm": 44
+  },
+  "871": {
+   "L_arm>torso": 238,
+   "L_arm>R_arm": 44
+  },
+  "877": {
+   "L_arm>torso": 237,
+   "L_arm>R_arm": 44
+  },
+  "883": {
+   "L_arm>torso": 237,
+   "L_arm>R_arm": 44
+  },
+  "889": {
+   "L_arm>torso": 239,
+   "L_arm>R_arm": 44
+  },
+  "1147": {
+   "L_arm>torso": 301,
+   "L_arm>R_arm": 56
+  },
+  "1153": {
+   "L_arm>torso": 299,
+   "L_arm>R_arm": 57
+  },
+  "1159": {
+   "L_arm>torso": 306,
+   "L_arm>R_arm": 65
+  },
+  "1165": {
+   "L_arm>torso": 305,
+   "L_arm>R_arm": 49
+  },
+  "1171": {
+   "L_arm>torso": 296,
+   "L_arm>R_arm": 49
+  },
+  "1177": {
+   "L_arm>torso": 292,
+   "L_arm>R_arm": 30
+  },
+  "1183": {
+   "L_arm>torso": 290,
+   "L_arm>R_arm": 49
+  },
+  "1189": {
+   "L_arm>torso": 267,
+   "L_arm>R_arm": 35
+  },
+  "1195": {
+   "L_arm>torso": 250,
+   "L_arm>R_arm": 66
+  },
+  "1321": {
+   "L_arm>torso": 177,
+   "L_arm>R_arm": 410
+  },
+  "1327": {
+   "L_arm>torso": 173,
+   "L_arm>R_arm": 425
+  },
+  "1333": {
+   "L_arm>torso": 169,
+   "L_arm>R_arm": 444
+  },
+  "1339": {
+   "L_arm>torso": 168,
+   "L_arm>R_arm": 478
+  },
+  "1345": {
+   "L_arm>torso": 166,
+   "L_arm>R_arm": 508
+  },
+  "1351": {
+   "L_arm>torso": 166,
+   "L_arm>R_arm": 516
+  },
+  "1357": {
+   "L_arm>torso": 155,
+   "L_arm>R_arm": 516
+  },
+  "1363": {
+   "L_arm>torso": 153,
+   "L_arm>R_arm": 523
+  },
+  "1369": {
+   "L_arm>torso": 153,
+   "L_arm>R_arm": 553
+  },
+  "1375": {
+   "L_arm>torso": 149,
+   "L_arm>R_arm": 572
+  },
+  "1381": {
+   "L_arm>torso": 146,
+   "L_arm>R_arm": 596,
+   "R_arm>torso": 6
+  },
+  "1387": {
+   "L_arm>torso": 141,
+   "L_arm>R_arm": 620,
+   "R_arm>torso": 7,
+   "R_arm>legs": 4
+  },
+  "1393": {
+   "L_arm>torso": 140,
+   "L_arm>R_arm": 621,
+   "R_arm>torso": 7
+  },
+  "1399": {
+   "L_arm>torso": 137,
+   "L_arm>R_arm": 631,
+   "R_arm>torso": 10
+  },
+  "1405": {
+   "L_arm>torso": 129,
+   "L_arm>R_arm": 643,
+   "R_arm>torso": 10
+  },
+  "1411": {
+   "L_arm>torso": 122,
+   "L_arm>R_arm": 652,
+   "R_arm>torso": 7,
+   "R_arm>legs": 6
+  },
+  "1597": {
+   "L_arm>torso": 76,
+   "L_arm>legs": 420,
+   "R_arm>torso": 36,
+   "R_arm>legs": 578
+  },
+  "1603": {
+   "L_arm>torso": 84,
+   "L_arm>legs": 427,
+   "R_arm>torso": 27,
+   "R_arm>legs": 581
+  },
+  "1609": {
+   "L_arm>torso": 69,
+   "L_arm>legs": 424,
+   "R_arm>torso": 35,
+   "R_arm>legs": 580
+  },
+  "1615": {
+   "L_arm>torso": 75,
+   "L_arm>legs": 433,
+   "R_arm>torso": 41,
+   "R_arm>legs": 585
+  },
+  "1621": {
+   "L_arm>torso": 74,
+   "L_arm>legs": 430,
+   "R_arm>torso": 39,
+   "R_arm>legs": 589
+  },
+  "1627": {
+   "L_arm>torso": 69,
+   "L_arm>legs": 436,
+   "R_arm>torso": 44,
+   "R_arm>legs": 597
+  },
+  "1633": {
+   "L_arm>torso": 83,
+   "L_arm>legs": 441,
+   "R_arm>torso": 45,
+   "R_arm>legs": 593
+  },
+  "1639": {
+   "L_arm>torso": 86,
+   "L_arm>legs": 441,
+   "R_arm>torso": 50,
+   "R_arm>legs": 592
+  },
+  "1645": {
+   "L_arm>torso": 71,
+   "L_arm>legs": 451,
+   "R_arm>torso": 46,
+   "R_arm>legs": 600
+  },
+  "1651": {
+   "L_arm>torso": 63,
+   "L_arm>legs": 451,
+   "R_arm>torso": 45,
+   "R_arm>legs": 599
+  },
+  "1657": {
+   "L_arm>torso": 61,
+   "L_arm>legs": 451,
+   "R_arm>torso": 37,
+   "R_arm>legs": 594
+  },
+  "1663": {
+   "L_arm>torso": 73,
+   "L_arm>legs": 461,
+   "R_arm>torso": 45,
+   "R_arm>legs": 591
+  },
+  "1669": {
+   "L_arm>torso": 76,
+   "L_arm>legs": 453,
+   "R_arm>torso": 45,
+   "R_arm>legs": 596
+  },
+  "1675": {
+   "L_arm>torso": 59,
+   "L_arm>legs": 455,
+   "R_arm>torso": 44,
+   "R_arm>legs": 594
+  },
+  "1681": {
+   "L_arm>torso": 62,
+   "L_arm>legs": 466,
+   "R_arm>torso": 49,
+   "R_arm>legs": 596
+  },
+  "1687": {
+   "L_arm>torso": 77,
+   "L_arm>legs": 471,
+   "R_arm>torso": 41,
+   "R_arm>legs": 597
+  },
+  "1693": {
+   "L_arm>torso": 74,
+   "L_arm>legs": 468,
+   "R_arm>torso": 44,
+   "R_arm>legs": 597
+  },
+  "1699": {
+   "L_arm>torso": 55,
+   "L_arm>legs": 461,
+   "R_arm>torso": 48,
+   "R_arm>legs": 596
+  },
+  "1705": {
+   "L_arm>torso": 69,
+   "L_arm>legs": 459,
+   "R_arm>torso": 35,
+   "R_arm>legs": 596
+  },
+  "1711": {
+   "L_arm>torso": 51,
+   "L_arm>legs": 468,
+   "R_arm>torso": 40,
+   "R_arm>legs": 596
+  },
+  "1717": {
+   "L_arm>torso": 72,
+   "L_arm>legs": 459,
+   "R_arm>torso": 51,
+   "R_arm>legs": 594
+  },
+  "1723": {
+   "L_arm>torso": 72,
+   "L_arm>legs": 464,
+   "R_arm>torso": 52,
+   "R_arm>legs": 597
+  },
+  "1729": {
+   "L_arm>torso": 76,
+   "L_arm>legs": 456,
+   "R_arm>torso": 44,
+   "R_arm>legs": 598
+  },
+  "1735": {
+   "L_arm>torso": 70,
+   "L_arm>legs": 465,
+   "R_arm>torso": 48,
+   "R_arm>legs": 596
+  },
+  "1741": {
+   "L_arm>torso": 85,
+   "L_arm>legs": 457,
+   "R_arm>torso": 46,
+   "R_arm>legs": 600
+  },
+  "1747": {
+   "L_arm>torso": 85,
+   "L_arm>legs": 453,
+   "R_arm>torso": 49,
+   "R_arm>legs": 599
+  },
+  "1753": {
+   "L_arm>torso": 77,
+   "L_arm>legs": 450,
+   "R_arm>torso": 53,
+   "R_arm>legs": 586
+  },
+  "1759": {
+   "L_arm>torso": 86,
+   "L_arm>legs": 441,
+   "R_arm>torso": 46,
+   "R_arm>legs": 599
+  },
+  "1765": {
+   "L_arm>torso": 70,
+   "L_arm>legs": 432,
+   "R_arm>torso": 41,
+   "R_arm>legs": 595
+  },
+  "1771": {
+   "L_arm>torso": 74,
+   "L_arm>legs": 436,
+   "R_arm>torso": 44,
+   "R_arm>legs": 586
+  },
+  "1777": {
+   "L_arm>torso": 80,
+   "L_arm>legs": 425,
+   "R_arm>torso": 47,
+   "R_arm>legs": 583
+  },
+  "1783": {
+   "L_arm>torso": 66,
+   "L_arm>legs": 419,
+   "R_arm>torso": 34,
+   "R_arm>legs": 593
+  },
+  "1789": {
+   "L_arm>torso": 98,
+   "L_arm>legs": 412,
+   "R_arm>torso": 36,
+   "R_arm>legs": 588
+  },
+  "1795": {
+   "L_arm>torso": 80,
+   "L_arm>legs": 422,
+   "R_arm>torso": 35,
+   "R_arm>legs": 584
+  },
+  "1801": {
+   "L_arm>torso": 87,
+   "L_arm>legs": 413,
+   "R_arm>torso": 35,
+   "R_arm>legs": 584
+  },
+  "1807": {
+   "L_arm>torso": 79,
+   "L_arm>legs": 404,
+   "R_arm>torso": 38,
+   "R_arm>legs": 580
+  },
+  "1813": {
+   "L_arm>torso": 75,
+   "L_arm>legs": 406,
+   "R_arm>torso": 31,
+   "R_arm>legs": 583
+  },
+  "1819": {
+   "L_arm>torso": 71,
+   "L_arm>legs": 406,
+   "R_arm>torso": 38,
+   "R_arm>legs": 578
+  },
+  "1825": {
+   "L_arm>torso": 74,
+   "L_arm>legs": 412,
+   "R_arm>torso": 38,
+   "R_arm>legs": 583
+  },
+  "1831": {
+   "L_arm>torso": 88,
+   "L_arm>legs": 407,
+   "R_arm>torso": 27,
+   "R_arm>legs": 580
+  },
+  "1837": {
+   "L_arm>torso": 81,
+   "L_arm>legs": 412,
+   "R_arm>torso": 35,
+   "R_arm>legs": 581
+  },
+  "1843": {
+   "L_arm>torso": 80,
+   "L_arm>legs": 407,
+   "R_arm>torso": 31,
+   "R_arm>legs": 585
+  },
+  "1849": {
+   "L_arm>torso": 72,
+   "L_arm>legs": 410,
+   "R_arm>torso": 33,
+   "R_arm>legs": 584
+  },
+  "1855": {
+   "L_arm>torso": 78,
+   "L_arm>legs": 413,
+   "R_arm>torso": 30,
+   "R_arm>legs": 585
+  },
+  "1861": {
+   "L_arm>torso": 61,
+   "L_arm>legs": 413,
+   "R_arm>torso": 43,
+   "R_arm>legs": 584
+  },
+  "1867": {
+   "L_arm>torso": 75,
+   "L_arm>legs": 425,
+   "R_arm>torso": 42,
+   "R_arm>legs": 591
+  },
+  "1873": {
+   "L_arm>torso": 81,
+   "L_arm>legs": 424,
+   "R_arm>torso": 31,
+   "R_arm>legs": 591
+  },
+  "1879": {
+   "L_arm>torso": 88,
+   "L_arm>legs": 424,
+   "R_arm>torso": 40,
+   "R_arm>legs": 586
+  },
+  "1885": {
+   "L_arm>torso": 76,
+   "L_arm>legs": 430,
+   "R_arm>torso": 47,
+   "R_arm>legs": 589
+  },
+  "2029": {
+   "L_arm>torso": 35,
+   "L_arm>legs": 437,
+   "R_arm>torso": 36,
+   "R_arm>legs": 425
+  },
+  "2035": {
+   "L_arm>torso": 44,
+   "L_arm>legs": 434,
+   "R_arm>torso": 31,
+   "R_arm>legs": 426
+  },
+  "2041": {
+   "L_arm>torso": 53,
+   "L_arm>legs": 407,
+   "R_arm>torso": 44,
+   "R_arm>legs": 419
+  },
+  "2047": {
+   "L_arm>torso": 46,
+   "L_arm>legs": 405,
+   "R_arm>torso": 52,
+   "R_arm>legs": 419
+  },
+  "2053": {
+   "L_arm>torso": 51,
+   "L_arm>legs": 399,
+   "R_arm>torso": 50,
+   "R_arm>legs": 412
+  },
+  "2059": {
+   "L_arm>torso": 46,
+   "L_arm>legs": 408,
+   "R_arm>torso": 42,
+   "R_arm>legs": 425
+  },
+  "2065": {
+   "L_arm>torso": 55,
+   "L_arm>legs": 404,
+   "R_arm>torso": 35,
+   "R_arm>legs": 418
+  },
+  "2071": {
+   "L_arm>torso": 64,
+   "L_arm>legs": 398,
+   "R_arm>torso": 44,
+   "R_arm>legs": 417
+  },
+  "2077": {
+   "L_arm>torso": 60,
+   "L_arm>legs": 396,
+   "R_arm>torso": 44,
+   "R_arm>legs": 421
+  },
+  "2083": {
+   "L_arm>torso": 52,
+   "L_arm>legs": 386,
+   "R_arm>torso": 34,
+   "R_arm>legs": 415
+  },
+  "2089": {
+   "L_arm>torso": 60,
+   "L_arm>legs": 384,
+   "R_arm>torso": 34,
+   "R_arm>legs": 424
+  },
+  "2095": {
+   "L_arm>torso": 44,
+   "L_arm>legs": 380,
+   "R_arm>torso": 40,
+   "R_arm>legs": 428
+  },
+  "2101": {
+   "L_arm>torso": 51,
+   "L_arm>legs": 379,
+   "R_arm>torso": 44,
+   "R_arm>legs": 427
+  },
+  "2107": {
+   "L_arm>torso": 67,
+   "L_arm>legs": 373,
+   "R_arm>torso": 30,
+   "R_arm>legs": 425
+  },
+  "2113": {
+   "L_arm>torso": 53,
+   "L_arm>legs": 384,
+   "R_arm>torso": 34,
+   "R_arm>legs": 427
+  },
+  "2131": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2137": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2143": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2149": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2155": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2251": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2257": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2263": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2269": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2737": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2743": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2749": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2755": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2761": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2767": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2773": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2779": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2785": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2791": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2797": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2803": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2809": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2815": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  },
+  "2821": {
+   "L_arm>torso": 64,
+   "L_arm>R_arm": 589,
+   "R_arm>legs": 6
+  }
+ },
+ "ranges": [
+  [
+   1,
+   61
+  ],
+  [
+   121,
+   337
+  ],
+  [
+   607,
+   715
+  ],
+  [
+   811,
+   889
+  ],
+  [
+   1147,
+   1195
+  ],
+  [
+   1321,
+   1411
+  ],
+  [
+   1597,
+   1885
+  ],
+  [
+   2029,
+   2113
+  ],
+  [
+   2131,
+   2155
+  ],
+  [
+   2251,
+   2269
+  ],
+  [
+   2737,
+   2821
+  ]
+ ]
+}
