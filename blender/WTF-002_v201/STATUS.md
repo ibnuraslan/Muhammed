@@ -31,3 +31,9 @@
   and a CPU compositor grade (saturation 1.10, contrast +10, brightness +2), so preview and final renders match.
   Re-measured: **PASS 4/5** (saturation 0.364, vivid 0.302, contrast 0.196, teal present 59%; highlights share low).
 - Re-packed (76.6 MB) and pushed; range 1 restarted on this file. Helpers must use this commit or later.
+
+## 00:31 UTC
+- Watching range 1 as it renders: f100–190 had a lens blocker (the raised leg block filled half the frame). Camera re-framed
+  over the block onto the legs under the slab, then a whip over empty floor to the crack (waypoints f150/f186/f226). Only
+  camera keys f41–299 change (all inside range 1); ranges 2–4 are bit-identical. Re-packed (75.7 MB); range 1 continues
+  from f41 on the new file. ~8 s/frame with 2 workers → range 1 done ≈ 01:15 UTC.
