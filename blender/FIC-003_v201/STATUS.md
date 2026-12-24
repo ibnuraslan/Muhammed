@@ -122,3 +122,11 @@
   the rush opening on a blurred chair in the lens and the window profile cut at the frame edge; fixed in build v9 (pushed)
   before range 3 started. Range 3 rendering from v9 (face ECUs ~60 s/frame/worker). ETA range 3 ~07:00, range 4 ~08:30,
   range-1 redo ~09:40.
+
+## 05:45 UTC
+- Range 3 watch (1573-1859, v9): the helmet orbit swept a backpack corner into the lens (f1681-1693) and the photo push held
+  ~2.7 s. Build v10: orbit ends at his side + earlier cut to a stronger push; 1582-1856 re-rendering.
+- Dense pre-render survey of 1857-3143 (40 frames): a window mullion split the over-shoulder at the window (pillar blocker)
+  and the childhood-home door showed a hinge gap. Build v11 (pushed 05:45): window frame bars hidden while we look out
+  (glass kept), wider door. Both in not-yet-rendered frames, so no extra re-render.
+- ETA: range 3 ~07:25, range 4 ~09:15, range-1 redo ~10:15, then assembly + full watch + 2K (~10:45 UTC).
