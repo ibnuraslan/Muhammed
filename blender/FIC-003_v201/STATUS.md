@@ -74,3 +74,10 @@
   (commit a7d28c1; RENDER_READY.md says to use only this blend). Range 1 restarted 23:50 UTC from build v2.
 - Measured: ~4 preview frames/min here (2 workers x 2 threads, EVA frames). No helper segments on the branch yet; if none
   arrive, ranges 2-4 are rendered here in sequence after range 1 (ETA then ~05:30 UTC).
+
+## 00:59 UTC
+- Build v3/v4 (pushed): the whip now arcs around his head (it had passed 0.28 m from it: helmet in the lens), longer lenses on
+  the house reveal and on "Then another". Only film frames 161-517 changed; re-rendered in range 1 and watched (clean).
+- No helper segments on the branch; ranges 2-4 are chained to render here after range 1 (chain.sh skips any range a helper
+  pushes). Measured ~4-5 preview frames/min. ETA: range 1 ~01:20, all ranges ~05:00 UTC, then concat + VO/SFX/captions +
+  watch + 2K.
