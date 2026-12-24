@@ -15,3 +15,7 @@
   (the bruise tint still coloured the hair mesh). Fixed: the melted hair mesh under the strands is now near-black and matte
   (HairRegion attribute), and slightly lighter hair faces are included. Run restarted on the fixed film for every son frame
   except the wide f41-180 (no visible difference there): 432 preview frames, ~22 s/frame, ETA ~13:00 UTC.
+
+## 11:32 UTC (hourly)
+- 1173/1413 preview frames valid (~2.7 frames/min with the strand hair, ~22 s/frame). ETA ~13:30 UTC.
+- Watched so far (f1-300, f1697-1801): the son's hair reads as real strand hair in close-ups and medium shots; bruise readable.
