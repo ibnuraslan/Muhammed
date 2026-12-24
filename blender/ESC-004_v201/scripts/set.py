@@ -161,6 +161,7 @@ def berm_side(name, x0, x1, inner, outer, h, seg=60):
     for k in range(seg):
         for j in range(len(prof) - 1):
             bm.faces.new((rows[k][j], rows[k + 1][j], rows[k + 1][j + 1], rows[k][j + 1]))
+    bm.faces.new(rows[0][::-1]); bm.faces.new(rows[-1])          # end caps (a slumped neighbour must never expose an open end)
     o = mesh_obj(name, bm, C_MOON, M_BERM, smooth=True)
     s = o.modifiers.new('Sub', 'SUBSURF'); s.levels = 1; s.render_levels = 1
     return o
