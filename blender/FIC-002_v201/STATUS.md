@@ -92,3 +92,9 @@
   passed behind him (VO f247–263; new over-the-head key) and the soup woman's lifted cloche swinging into the lens (VO f597–607;
   it is now set down in front of the chef). Build 10 → retime → film11 in progress; then re-render VO f215–285 + f551–1391
   (range 1 tail + range 2) from film11. Ranges 3 and 4 are unaffected and are rendering locally from film9 (no helpers so far).
+
+## 01:22 UTC
+- film11 (build 10 retimed) ready. Rendering now (3 local workers, memory-limited): VO f215–285 + f551–1391 from film11
+  (8 done), range 3 from film9 (35/348), range 4 from film9 (95/346). Throughput ≈ 6 frames/min → the full watched preview
+  lands ≈ 04:10 UTC, about 1 h past the 4 h deadline, unless helpers take ranges 3/4 (`render_range.sh`, package b57a4da is valid
+  for 1393–2781). No helper segments have arrived.
