@@ -18,9 +18,10 @@ def dec(p, start=0.0, dur=None):
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
 N = int(FEND / 60 * SR) + SR
-mix = np.zeros((N, 2))
+mix = np.zeros((N, 2))          # SFX only; the VO is added at the end at a fixed relation (director rule: SFX ~6 dB under VO)
+vob = np.zeros((N, 2))
 if VO:
-    vo = dec(VO); mix[:len(vo)] += vo[:N]
+    vo = dec(VO); vob[:min(N, len(vo))] += vo[:N]
 def fade(x, fi=0.004, fo=0.06):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
@@ -62,19 +63,30 @@ C += [(f, 'whoosh', -19) for f in (2052, 2978, 3718, 4198, 4352, 4736, 5098, 645
 C += [(2723, 'pour', -19, 0.0, 4.4), (2790, 'pour', -21, 0.0, 1.2)] + [(f, 'dial', -24, 0.0, 0.25) for f in range(2560, 2672, 10)]
 loop(2878, 2992, 'thruster', -12)
 # space: the single shuttle loops (engine texture), counter digits ticking (visible counters)
-loop(2991, 3725, 'ship', -26)
+pass   # no 'energy texture' bed (director rule: no constant hiss)
 C += [(f, 'tick', -32, 0.0, 0.12) for r in ((570, 730), (1690, 1870), (2400, 2550), (3360, 3620), (3900, 4030), (4380, 4530), (4860, 5000), (5345, 5450), (5880, 6380)) for f in range(r[0], r[1], 8)]
 # fleet wave launch, swarm
-loop(4020, 4206, 'thruster', -14); loop(4206, 4361, 'ship', -24)
+loop(4020, 4206, 'thruster', -14)
 # Moon: arrivals + dumping onto the mountain, the pit dumps, the rising pile
 loop(4362, 4440, 'thruster', -20); C += [(4446, 'dump', -16, 0.0, 3.0), (4520, 'dump', -19, 0.5, 2.5)]
 loop(5106, 5330, 'pour', -20); loop(5345, 5480, 'filters', -24); loop(5848, 6458, 'pour', -21)
 # conveyor hum under every Earth shot (belts visible)
-for a, b in ((2066, 2990), (3726, 4205), (4747, 5105), (6459, 6889)):
-    loop(a, b, 'hum', -34)
+pass   # no conveyor hum bed (director rule: no constant hiss)
 for c in C: cue(*c)
-pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+# levels: SFX event loudness ~6 dB under the VO speech loudness, master peak <= -6 dBFS
+def rms_active(x, thr):
+    m = np.sqrt((x ** 2).mean(axis=1)); a = m[m > thr]; return float(np.sqrt((a ** 2).mean())) if len(a) else 0.0
+win = SR // 20
+def env(x): n = len(x) // win; return np.sqrt((x[:n * win] ** 2).reshape(n, win, 2).mean(axis=(1, 2)))
+ev, es = env(vob), env(mix)
+vo_l = float(np.sqrt((ev[ev > 0.02] ** 2).mean())) if (ev > 0.02).any() else 0.1
+sf_l = float(np.sqrt((es[es > 0.005] ** 2).mean())) if (es > 0.005).any() else vo_l
+g = (vo_l * 10 ** (-6 / 20)) / sf_l if sf_l > 0 else 1.0
+mix = vob + mix * g
+pk = np.abs(mix).max(); target = 10 ** (-6 / 20)
+mix *= target / pk
+print('LEVELS vo', round(20 * np.log10(vo_l), 1), 'dB sfx', round(20 * np.log10(sf_l * g), 1), 'dB (gain', round(20 * np.log10(g), 1), 'dB) master peak -6.0 dBFS')
+
 mix = mix[:int(FEND / 60 * SR)]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
