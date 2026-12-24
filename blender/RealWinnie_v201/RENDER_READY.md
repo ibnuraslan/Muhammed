@@ -1,6 +1,6 @@
 # RENDER_READY: C28 RealWinnie_v201 (split rendering, director protocol of Dec 24)
 
-- **File:** `RealWinnie_v201_60fps.blend` (packed, opens with factory startup; now build v21, md5 c8d93b29e83ece480c5ba6d9c4de3cbf).
+- **File:** `RealWinnie_v201_60fps_v2.blend` (packed, opens with factory startup; now build v26, md5 39bfd1373b7430f381d979b53ac54159).
   It carries every director-review fix (blank veils, hook framing, no cap, child from behind/soft, writing framing, ending motion,
   cooler interiors), the seating rule (father's chair) and the natural-posture rule (hunter stands and bends; ghost stands).
 - **Script:** `./render_range.sh START END [THREADS]` renders the 540×960 preview frames (odd film frames = 30 fps, 4 spp + OIDN, only

@@ -176,3 +176,14 @@ Faults and fixes (build v10, md5 1132d438…):
 - Ending: f2500–2649 is now Christopher (from behind, soft) hugging his teddy in the bedroom with a slow push onto the teddy, then
   the 1.8 s end card (credit line on it only). Pen-tap SFX cue dropped (no visible source any more).
 - Re-rendering the changed ranges from v24 (v23 = v24 elsewhere). Result will be pushed as _v2 files.
+
+## 05:50 UTC: _v2 pushed (director review fixes + rules)
+- Re-rendered and watched: sky/outline ranges (v23), the dock (v25: logo crate + MAIN + Winnie + boarding soldiers; logo stencil
+  now flat on the crate face, it had been a camera-facing card that floated past the crate edge), the fog-free cuts, the ending.
+- Found while watching: the teddy and page outline fades ran 12 frames past the re-render ranges (f2085–2097, f2275–2287) → re-rendered;
+  a hue scan of all 1380 frames now finds no lime outline pixel outside the two plan rings.
+- Full-res render check from the packed file found the teddy speckled (the package decimated its fur mesh) → package no longer
+  decimates the teddy (two far tree meshes decimated a little more to stay at 95.0 MB). Same check showed the boy facing camera in
+  the new ending → focus moved to his bear drawing (f/2), the boy and teddy soft in the foreground (build v26).
+- Final: `RealWinnie_v201_60fps_v2.blend` (95.0 MB, md5 39bfd1373b7430f381d979b53ac54159; open PASS, seat 0, limb 0),
+  `RealWinnie_v201_preview_v2.mp4` (540×960, 46.0 s, VO+SFX+captions, peak −6.5 dB), `RealWinnie_v201_2K_v2.mp4`; style PASS 5/5.

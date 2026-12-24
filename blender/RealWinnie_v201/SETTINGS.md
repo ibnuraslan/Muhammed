@@ -2,7 +2,7 @@
 
 | Setting | Value |
 |---|---|
-| File | `RealWinnie_v201_60fps.blend` (all textures, fonts and the VO packed), 94.1 MB, md5 c8d93b29e83ece480c5ba6d9c4de3cbf (build v21) |
+| File | `RealWinnie_v201_60fps_v2.blend` (all textures, fonts and the VO packed), 95.0 MB, md5 39bfd1373b7430f381d979b53ac54159 (build v26) |
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
 | Frame range | **1–2760** (46.0 s; VO 0.00–44.28 s starts at frame 1, loop tail after the last word) |
@@ -14,6 +14,6 @@
 | Output | PNG RGB 8-bit, `//render/RealWinnie_####.png` |
 | Post grade (final assembly) | apply to the rendered PNG sequence, together with VO/SFX/captions: ffmpeg `curves=all='0/0 0.12/0.10 0.45/0.54 0.8/0.89 1/1'` (display-space contrast/brightness lift; exactly what the preview and 2K carry; style gate PASS 5/5 with it). Blender's view curve acts before the view transform, so this cannot be baked into the .blend exactly |
 | Audio | VO strip in the sequencer at frame 1 (sync reference). Final mix = VO + `review/sfx_mix.wav` (SFX on visible actions) |
-| Logo frames | DA KRAS FILMS stencil on the dock crate f895–985 (sharp, unobstructed); ink stamp on the page f2646–2760 (end card kept whole in frame to the last frame) |
+| Logo frames | DA KRAS FILMS stencil flat on the dock crate's face f895–960 (sharp, in the foreground with MAIN, Winnie and the soldiers); ink stamp on the page f2646–2760 (end card kept whole in frame to the last frame) |
 | Set switches | keyed scene property `setid` (CONSTANT) drives the world HDRI mix and the sun; simple-expression drivers only (no auto-run needed) |
 | Credit line (final video) | ONLY on the end card (director rule Dec 24): 44.2–46.0 s = f2653–2760 at 60 fps (1.8 s), small, under the captions (see CREDITS.md); never mid-film |

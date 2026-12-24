@@ -6,9 +6,9 @@ director review first. Nothing has been sent to the client.**
 ## Files
 | File | What |
 |---|---|
-| `RealWinnie_v201_60fps.blend` | packed RenderStreet file: 1080×1920, 60 fps, frames 1–2760, Cycles, VO packed in the sequencer. See `SETTINGS.md` |
-| `RealWinnie_v201_preview.mp4` | 540×960 30 fps preview with the VO, the SFX mix and the fixed-style captions (odd film frames rendered) |
-| `RealWinnie_v201_2K.mp4` | 1440×2560 upscale of the preview (captions redrawn at 2K) |
+| `RealWinnie_v201_60fps_v2.blend` | packed RenderStreet file: 1080×1920, 60 fps, frames 1–2760, Cycles, VO packed in the sequencer. See `SETTINGS.md` |
+| `RealWinnie_v201_preview_v2.mp4` | 540×960 30 fps preview with the VO, the SFX mix and the fixed-style captions (odd film frames rendered) |
+| `RealWinnie_v201_2K_v2.mp4` | 1440×2560 upscale of the preview (captions redrawn at 2K) |
 | `RealWinnie_v201_VO.mp3` | the client's VO |
 | `review/sfx_mix.wav` | VO + SFX mix used in the preview (mix the SFX into the final video) |
 | `CREDITS.md` | every asset, author, licence and URL (Sketchfab CC-BY, Poly Haven CC0, Freesound CC0, OFL font) |
@@ -17,6 +17,18 @@ director review first. Nothing has been sent to the client.**
 | `scripts/` | full rebuild: `set.py` → `film.py` → `package.py`; renderers, captions, SFX mix, assembly |
 
 Plan: `blender/director/plans/RealWinnie_v201_PLAN.md` (audited PASS).
+
+## _v2 (Dec 24, director rules + director review of the 02:43 preview)
+- No coloured/glowing outlines anywhere (all seven D2 compositor outlines removed; only the two plan rings on "cub" and
+  "Christopher" remain); a hue scan of every preview frame finds no lime outline pixel outside the rings.
+- Aqua, cloud-free sky on every exterior (camera-only gradient; the lighting still comes from the set HDRIs).
+- No near-empty frames: no fog veils (straight cuts); the dock opens on the DA KRAS crate (logo now flat on the crate face) with
+  MAIN, Winnie and the boarding soldiers; the crane ends on the soldiers on the gangway (no sky-only frame).
+- No translucent ghost: B14 goes straight to the drawing; the film ends on Christopher (soft, focus on his bear drawing) hugging his
+  teddy in front of the drawing, then the 1.8 s end card (the credit line appears only there).
+- Audio: peak −6.5 dBFS, SFX ≥6 dB under the VO peak, ambience beds low (no constant hiss).
+- Hook rule: the first 2 s are a moving 3D shot with characters on screen (push-in on the hunter at the shot, over his shoulder
+  onto the bear and her cub).
 
 ## Cast and roles (brief: batch3_nl/CAST_AND_BRIEF.md)
 - **MAIN = the soldier** (Lt. Colebourn, not named): khaki tunic recolour + sleeve, puttee and boot overlays shrunk onto his own
@@ -38,16 +50,16 @@ desk, pen, rifle from C28 v101), `sketch.png`, `Caveat.ttf`. `main_rig.blend` = 
 | Check | Result |
 |---|---|
 | Watched every preview frame (contact pages of all 1380 rendered frames, every changed range re-watched after each fix) | done; every fault found is listed with its fix in STATUS.md |
-| `style/style_check.py` on the preview | **PASS 5/5** (saturation 0.56, vivid 0.56, contrast 0.209, highlights 0.006, brightness 0.301, cool-blue 28 %) with the post grade (see SETTINGS: one display-space curve applied in the final assembly, same as the preview). Without it the rendered frames score 3/5 (contrast 0.169, brightness 0.276): the earlier 4/5 had been inflated by the view curve being applied twice in the old preview assembly |
-| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard, chair) | **0 hits** on the delivered build v21 (`checks/rig_limb_check_v21.json`, 460 frames); earlier builds had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
+| `style/style_check.py` on the preview | **PASS 5/5** (saturation 0.50, vivid 0.50, contrast 0.270, highlights 0.005, brightness 0.370, cool-blue 41 %) with the post grade (see SETTINGS) |
+| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard, chair) | **0 hits** on the delivered _v2 build (`checks/rig_limb_check_v27.json`, 460 frames); earlier builds had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
 | NATURAL POSTURE RULE (low poses, front/side/¾ stills) | no kneeling anywhere: the hunter stands and bends at the hips over the cub (B3a); MAIN's two crouches are real squats with the free hand on the knee (B4 fixed in v14: the free arm had folded up over his shoulder off camera) (`checks/posture_v13_hunter_main.jpg`, `checks/posture_v14_main_squat.jpg`) |
 | `pipeline/body_prop_cross.py` | 0 visible crossings |
 | SEATING RULE (father at the desk, f2158–2391; the only seated set-up) | chair faces the desk, pelvis on the seat (seat 0.45 m, hips 0.55 m), back clear of the backrest; body-vs-chair check **0** on every 6th seated frame (`checks/seat_check.txt`); front/side/¾ stills checked by eye (`checks/seating_front_side_34.jpg`) |
 | `pipeline/limb_check.py` | finds no MPFB rig in this film (Mixamo/landmark rigs): not applicable; replaced by the cast-rig limb check |
 | `pipeline/clip_scan.py` | only "self" hits on the fused Tripo meshes (known false positives of the MPFB group heuristics, see C27 v201); no clothes/other hits |
 | Open check (`--factory-startup`): libraries, packing, fonts, VO, camera, resolution, fps, range, output, drivers | **PASS** (`checks/open_check.txt`): 0 libraries, all images/fonts/VO packed, FilmCam, 1080×1920 @100 %, 60 fps, 1–2760, PNG to `//render/`, all drivers simple expressions |
-| Render check: full-res frames from the packed v21 file (hook f31, end f2701) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_v21_*.jpg`, side by side in `render_check_v21_vs_preview.jpg`). 326 s / 166 s per frame on 4 shared container CPU threads (the forest hook is the heaviest set) |
-| Packed size | 94.1 MB, md5 c8d93b29e83ece480c5ba6d9c4de3cbf (build v21) |
+| Render check: full-res frames from the packed _v2 file (hook f31, bedroom teddy f2061, ending f2601) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_v2_*.jpg`). It caught a packaging fault: the teddy mesh had been decimated and rendered speckled in the packed file only; fixed (no decimation of the teddy). 399 s / 134 s / 147 s per frame on 4 shared container CPU threads |
+| Packed size | 95.0 MB, md5 39bfd1373b7430f381d979b53ac54159 (build v26 packaged, _v2) |
 
 Render check: PASS
 
@@ -56,15 +68,15 @@ Render check: PASS
 2. The father's pen sits against his closed fist rather than clearly between the fingers (writing close-ups f2158–2391, medium framing).
 3. The child is the free CC-BY cartoon-style asset: per the director review he is only seen from behind and soft (ride: focus on Winnie, f/2.2; bedroom: focus on the drawing, f/2.2). In the bedroom (f1983–2059) the edge of his cheek and one eye show, out of focus.
 4. Bedroom close-up (f1975–2157): the boy's profile is partly visible behind the teddy.
-5. The ending: the camera arcs over the page (ghost of the soldier and the bear rising from the drawing), then a gentle push onto "Winnie" + the logo stamp (end card the last 1.8 s, both kept whole in frame); not the planned dissolve into frame 1 (dropped: simplify rule).
+5. The ending: the camera arcs over the drawing, then Christopher hugging his teddy, soft in the foreground with the focus on his bear drawing, slow push (f2500–2649), then the end card ("Winnie" + the logo stamp, the last 1.8 s); not the planned dissolve into frame 1 (dropped: simplify rule). The boy holds one hug pose (camera-only motion).
 6. Size compromises in the packed file only (to stay under 95 MB): background trees, station, locomotive and the hunter mesh were
    decimated (the hunter's mesh re-shaded smooth after a facet fault was found in the render check), sky HDRIs reduced to 512×256, background textures to 512 px, baked bear clips thinned to 30 keys/s. The render-check frames
    from the packed file were compared with the preview (see checks/).
 7. The marching rank and boarding soldiers are copies of MAIN seen from behind or legs-only (no caps on the rank).
 8. Render cost: 161–379 s per 1080×1920 frame on 4 shared container CPU threads (48 max samples, adaptive 0.05). That is above the
    earlier packages (79–105 s/4-core); the snowy-forest hook (f1–414) is the heaviest. A farm test frame is advised before the full job.
-9. The preview frames were rendered from successive builds while faults were fixed; every range was re-rendered from the build whose
-   content there is identical to the delivered file v21 (f13–191 and f395–414 from v21, f193–240 and f337–393 from v20 (identical there),
-   B4 f527–641 from v14, end f2651–2760 from v15; v12–v21 differ only in those ranges). Every preview frame carries the display curve exactly once (baked by the render; the 24 older frames f353–399 had it applied in ffmpeg with the identical curve).
+9. (_v2) The preview frames were rendered from successive builds while faults were fixed; every range was re-rendered from the build whose
+   content there is identical to the delivered file v25: f1–1867, the outline ranges and f2365–2649 were re-rendered from v23–v25 (identical
+   outside the dock f895–1149, which is from v25); the rest (interiors without sky) are unchanged frames from v12–v21. Every preview frame carries the display curve exactly once (baked by the render; the 24 older frames f353–399 had it applied in ffmpeg with the identical curve).
 10. Hook: as the camera lifts off the hunter's shoulder and moves to the mother (f63–71), a soft out-of-focus pine branch brushes past
     the lens for about 0.15 s (reads as a foreground wipe; left in to keep the deadline).

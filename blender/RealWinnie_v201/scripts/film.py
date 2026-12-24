@@ -1284,9 +1284,10 @@ ck(14, 2392, PCN + V((0.55, -0.3, 0.45)), PCN + V((0.1, -0.02, 0.1)), 32, 8)
 ck(14, 2440, PCN + V((-0.38, -0.36, 0.42)), PCN + V((0, 0, 0.06)), 36, 8)
 ck(14, 2499, PCN + V((-0.42, 0.08, 0.36)), PCN + V((0, 0, 0.04)), 38, 8)
 # ending: Christopher (from behind, soft) hugging his teddy, slow push onto the teddy's face over his shoulder
-ck(141, 2500, KB + V((-1.4, -0.4, 1.35)), tedw, 32, 2.6)
-ck(141, 2575, KB + V((-1.2, -0.28, 1.28)), tedw, 36, 2.4)
-ck(141, 2649, KB + V((-1.0, -0.15, 1.22)), tedw, 40, 2.4)
+# the boy faces camera here: per the child rule he stays SOFT (focus on his bear drawing on the wall, f/1.8)
+ck(141, 2500, KB + V((-1.4, -0.4, 1.35)), (tedw + DRW) / 2, 32, 1.8, DRW)
+ck(141, 2575, KB + V((-1.2, -0.28, 1.28)), (tedw + DRW) / 2, 36, 1.8, DRW)
+ck(141, 2649, KB + V((-1.0, -0.15, 1.22)), (tedw + DRW) / 2, 40, 1.8, DRW)
 ck(142, 2650, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
 ck(142, FEND, WN + V((0.027, -0.18, 0.378)), WN + V((0.005, 0, 0)), 43, 8)   # gentle push only: 'Winnie' + the stamp stay whole in frame
 
