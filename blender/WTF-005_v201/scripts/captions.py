@@ -61,20 +61,25 @@ for W, H in ((540, 960), (1440, 2560)):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
-# CC-BY credit line (client rule): small, centred under the captions, shown 5 s from (end - 10 s) to (end - 5 s)
-END_S = float(os.environ.get('FILM_END_S', '29.0'))
+# CC-BY credit line: director rule (Dec 24) = ONLY on a 2 s end card after the film, never mid-film.
 CREDIT = ('3D models CC BY 4.0 (Sketchfab): lionclaw0612, Konstantin_Keller, Naked Singularity Studio, Filip')
+from PIL import Image as _I2
 for W, H in ((540, 960), (1440, 2560)):
-    k = H / 960.0; font = ImageFont.truetype(FP, max(8, round(H * 0.0125)))
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    k = H / 960.0
+    card = _I2.new('RGB', (W, H)); px = card.load()
+    top, bot = (0x4f, 0xc3, 0xd0), (0x13, 0x86, 0xa8)
+    for y in range(H):
+        t = y / (H - 1); c = tuple(round(top[i] * (1 - t) + bot[i] * t) for i in range(3))
+        for x in range(W): px[x, y] = c
+    lg = _I2.open(os.path.join(os.path.dirname(FP), "..", "brand", "DaKrasFilms_logo_white.png")).convert("RGBA")
+    s_ = 0.62 * W / lg.width; lg = lg.resize((round(lg.width * s_), round(lg.height * s_)), _I2.LANCZOS)
+    card.paste(lg, ((W - lg.width) // 2, round(H * 0.38)), lg)
+    d = ImageDraw.Draw(card); font = ImageFont.truetype(FP, max(8, round(H * 0.0135)))
     x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
-    if x1 - x0 > 0.94 * W:
-        font = ImageFont.truetype(FP, max(7, int(round(H * 0.0125) * 0.94 * W / (x1 - x0)))); x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
-    d.text(((W - (x1 - x0)) / 2 - x0, H * 0.905), CREDIT, font=font, fill=(255, 255, 255, 235), stroke_width=max(1, round(k)), stroke_fill=(20, 20, 20, 220))
-    n = len(caps) + 1; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
-    f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
-    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END_S - 10:.3f},{END_S - 5:.3f})'[v{n}]"
-    open(f, 'w').write(g)
+    if x1 - x0 > 0.92 * W:
+        font = ImageFont.truetype(FP, max(7, int(round(H * 0.0135) * 0.92 * W / (x1 - x0)))); x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
+    d.text(((W - (x1 - x0)) / 2 - x0, H * 0.62), CREDIT, font=font, fill=(255, 255, 255))
+    card.save(os.path.join(OUT, f"endcard_{W}.png"))
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
 print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)
 
@@ -84,7 +89,7 @@ LOGO = os.path.join(os.path.dirname(FP), "..", "brand", "DaKrasFilms_logo_white.
 for W, H in ((540, 960), (1440, 2560)):
     lg = _I.open(LOGO).convert("RGBA"); s_ = 0.46 * W / lg.width; lg = lg.resize((round(lg.width * s_), round(lg.height * s_)), _I.LANCZOS)
     im = _I.new("RGBA", (W, H), (0, 0, 0, 0)); im.paste(lg, ((W - lg.width) // 2, round(H * 0.06)), lg)
-    n = len(caps) + 2; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
+    n = len(caps) + 1; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
     f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
     g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,26.600,28.500)'[v{n}]"
     open(f, 'w').write(g)

@@ -40,7 +40,7 @@ C = []
 # WTF-005 (VO-timed film frames). Visible sources only: the knob, MAIN's clothes/laugh, camera moves (soft air), the tag pops,
 # the gel colony (growth bloop, cell divisions, bulge squish, tear pop, bubbles, babies swishing out), the monitor card flip.
 C += [(1, 'whoosh2', -26), (8, 'knob', -22, 0.0, 0.5), (30, 'knob', -23, 0.0, 0.5), (40, 'cloth', -27)]
-C += [(85, 'whoosh2', -23), (140, 'tick', -21), (242, 'tick', -21), (255, 'bloop', -22)]
+C += [(122, 'whoosh2', -23), (140, 'tick', -21), (242, 'tick', -21), (255, 'bloop', -22)]
 C += [(317, 'whoosh2', -25), (440, 'whoosh2', -25), (497, 'tick', -21), (506, 'bloop', -24), (542, 'bloop', -24), (578, 'bloop', -24)]
 C += [(647, 'whoosh2', -25), (655, 'cloth', -25), (700, 'whoosh', -27), (735, 'cloth', -27)]
 C += [(792, 'whoosh2', -23), (800, 'tick', -21), (818, 'tick', -21), (836, 'tick', -21)]

@@ -47,3 +47,12 @@ Branch `claude/wtf-005-v201`. Nothing has been sent to the client. No paid rende
 - Watched start to finish (every 2nd preview frame + full-size zooms). Open items for the director's review: S10 laugh (jaw open,
   lower teeth showing: watch that it reads as laughing, not a grimace); S5 GRANDBABY tag edge-clip for ~0.3 s at f805–821.
 - Nothing sent to the client. No paid renders.
+
+## 03:17 UTC: director rules (Dec 24) applied
+- HOOK rule: S1 extended to f1–121 (2.0 s of MAIN at the eyepieces, camera pushing in), cut to the micro world on "smaller"
+  (S1 re-rendered and spliced; S2 frames from f122 unchanged).
+- Credit line moved off the film onto a **2 s end card** (logo + CC-BY line, brand teal) appended after f1740: previews are 31.0 s.
+  The .blend render range stays f1–1740 (the end card is a post overlay, `timing/captions/endcard_*.png`).
+- Checked: no stray outlines (only the plan's MOTHER/BABY/GRANDBABY rings + tags), audio peak −7.7 dBFS, SFX 8–12 dB under the VO,
+  no ambience bed (no hiss); no sky in this film.
+- Final package md5 c8993d2dcfdc44933d8f3da1d86bbc49. Previews re-assembled; style gate PASS 4/5. Opening re-watched.

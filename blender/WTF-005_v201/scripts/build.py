@@ -15,7 +15,7 @@ for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 sc.frame_start, sc.frame_end = 1, FEND; sc.render.fps = 60
 
 # ---------------- shots (film frames, VO word onsets)
-SH = {1: (1, 84), 2: (85, 316), 3: (317, 646), 4: (647, 791), 5: (792, 1023), 6: (1024, 1146), 7: (1147, 1260),
+SH = {1: (1, 121), 2: (122, 316), 3: (317, 646), 4: (647, 791), 5: (792, 1023), 6: (1024, 1146), 7: (1147, 1260),
       8: (1261, 1461), 9: (1462, 1556), 10: (1557, FEND)}
 LAB_SHOTS = (1, 4, 6, 10)
 

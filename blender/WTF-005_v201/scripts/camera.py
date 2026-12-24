@@ -8,6 +8,7 @@ def ck(s, f, loc, tgt, lens=35.0): K[s].append((f, V(loc), V(tgt), lens))
 M = MC0
 # S1 lab hook: front-right of MAIN at the eyepieces, knob hand + monitor in frame, fast push
 ck(1, 1, (1.38, -0.98, 1.52), (0.48, 0.10, 1.28), 24); ck(1, 84, (1.12, -0.76, 1.46), (0.46, 0.14, 1.28), 24)
+ck(1, 121, (0.98, -0.64, 1.42), (0.45, 0.16, 1.28), 24)   # hook rule: MAIN + moving camera for the first 2 s
 # S2 micro: orbit 25 deg + push 15 %, the mother ~70 % of the width
 for f, a, d, h in ((85, -26, 4.5, 0.55), (200, -4, 3.95, 0.4), (316, 18, 3.55, 0.3)):
     r = math.radians(a); ck(2, f, M + V((math.sin(r) * d, -math.cos(r) * d, h)), M + V((0, -0.12, 0.05)), 30)
