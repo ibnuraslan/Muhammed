@@ -23,3 +23,10 @@ Source version `ESC-002_v201` is untouched. Fixes (scripts in `scripts/`, same b
   (~0:22.5) now keep the pitch in frame; lap, "IT FITS!", cutter, sky chain read. Still faulty: the 1 cm tray close-up (~0:29.75) was
   soft (f/11 at 0.4 m = ±1 cm focus) → re-staged at 0.6 m, 40 mm, f/16: tray + piece sharp (test frames). Packed file updated;
   f1735–1879 (73 frames, camera diff) queued after the current pass. 1051/1371 frames valid; ETA ≈12:45 UTC.
+
+## 15:05 UTC: v202 COMPLETE (director re-review pending)
+- Further fixes found while watching: the Earth-line hold re-staged as a dolly toward Earth; the first space sequence relit (the
+  camera sat in the terminator plane = a half-dark Earth, also present in v201) and fully re-rendered.
+- All 1371 preview frames present; 4 lossless segments; `ESC-002_v202_preview.mp4` (47.7 s) + `ESC-002_v202_2K.mp4` (76 MB).
+  Watched the re-rendered pages + the assembled video at 2 fps; style_check PASS 5/5; audio peak −6.5 dBFS.
+- A direct reply to the director session was refused by the platform earlier (elevated session); the report is this file + README.md.
