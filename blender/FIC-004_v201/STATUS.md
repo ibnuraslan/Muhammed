@@ -129,3 +129,6 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
   - f2311–2358: the "ERASED: CROSSWALK INCIDENT" replay panel was cut off; he and the panel are now both in frame.
   - f1545–1607 (dream panels): the panels now face the camera with open fronts.
 - Range 4 (f2413–3215) is rendering, about 75 min. After the queued re-renders come the lossless re-encode of all segments, then assembly with VO, SFX and captions, the full watch, and the 2K.
+
+## 04:37 UTC
+- Range 4: 269/402, watched to f2837 (no blocking faults). Then queued re-renders (about 110 frames), assembly, final watch, 2K.
