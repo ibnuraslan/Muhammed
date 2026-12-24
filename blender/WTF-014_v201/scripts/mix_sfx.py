@@ -26,30 +26,24 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
-W = lambda *fs: [(f, 'whoosh', -21) for f in fs]
-# B1 clap (palms meet f41), robot twitch, whip to the tank
-C += [(41, 'clap', -13), (45, 'splash', -26), (96, 'swish', -20)]
-# B2 tail flicks, swimming
-C += [(177, 'splash', -24), (198, 'waterswish', -20), (225, 'waterswish', -26)]
-# B3 over the rim; head shake
-C += [(255, 'waterswish', -28), (334, 'cloth', -25)]
-# B4 tail strokes (2.2 Hz) on the visible tails, push into the fibres
-C += [(f, 'splash', -31) for f in range(372, 540, 27)] + W(530)
-# B5 pull out from the dish; he straightens at the microscope
-C += W(640) + [(680, 'cloth', -24)]
-# B6 frame settles; contraction / stretch squeaks (visible strips)
-C += [(731, 'click', -24), (823, 'elastic', -24, 0.0, 0.6), (883, 'rubber', -22), (943, 'elastic', -26, 0.0, 0.6)]
-# B7 time-lapse: fast clock ticks (visible hands), page flips (visible pages), fast pumping
-C += [(975, 'tickfast', -27, 0.0, 3.9), (1210, 'tickfast', -30, 0.0, 0.7)] + [(990 + 30 * i, 'page', -22, 0.0, 0.6) for i in range(6)]
-C += [(f, 'rubber', -32) for f in range(1205, 1250, 16)]
-# B8 hands open (cloth)
-C += [(1288, 'cloth', -25), (1362, 'cloth', -27)]
-# B9 tweezers: release tick, tails flex
-C += [(1470, 'click', -22), (1548, 'waterswish', -28)]
-# B10 button click, signal zaps at the electrodes (visible glow), robot turns
-C += [(1653, 'button', -17), (1702, 'zap', -26), (1714, 'zap', -28), (1741, 'zap', -26), (1730, 'waterswish', -24), (1758, 'waterswish', -24)]
-# B11 the race: water swishes, pull-out whoosh, his nod (cloth)
-C += [(1800, 'zap', -30), (1832, 'waterswish', -18), (1880, 'waterswish', -22)] + W(1990) + [(2012, 'cloth', -27), (2075, 'cloth', -26)]
+W = lambda *fs: [(f, 'whoosh', -24) for f in fs]
+# B1 boy turns his head under the blanket, MAIN leans in, camera pulls up
+C += [(4, 'sheets', -25, 0.0, 1.2), (40, 'cloth', -28), (80, 'sheets', -28, 0.3, 1.0)] + W(95)
+# B2 couch motor (visible slide f178-292), gantry ring lights up, couch stops
+C += [(178, 'servo', -20, 0.0, 1.9), (205, 'hum', -25, 0.0, 1.6), (292, 'click', -22)]
+# whip to the monitor wall; scan image appears; the second skeleton lights
+C += [(298, 'whoosh2', -21), (318, 'blip', -22), (381, 'beep', -19)]
+# B4 abdomen view, MAIN points, 14 cm bar, mass ring, mass lifts out, intestines ring, hand lowers
+C += [(506, 'blip', -25), (548, 'cloth', -25), (574, 'blip', -27), (633, 'pop', -24), (642, 'roll', -31, 0.0, 0.8), (693, 'pop', -24), (705, 'cloth', -28)]
+# B5 camera arc over the tray ; B6 rings on limbs, hair, nails, spine
+C += W(765) + [(887, 'pop', -23), (939, 'pop', -23), (973, 'pop', -23), (1059, 'pop', -22)]
+# B7 MAIN turns to the screen, womb graphic, womb ring ; B8 twin ring, trapped ring, nods
+C += [(1125, 'cloth', -27), (1131, 'blip', -24), (1297, 'beep', -24), (1344, 'pop', -24), (1398, 'pop', -22), (1440, 'cloth', -29)]
+# B9 MAIN turns, palm press on the console (f1588), screen changes to the DNA
+C += [(1505, 'cloth', -27), (1572, 'cloth', -26), (1588, 'click', -15), (1592, 'blip', -23)]
+# B10 tumour ring ; B11 icon pops, whip to the boy, blanket breathing / head turn
+C += [(1767, 'beep', -21), (1878, 'pop', -21), (1926, 'pop', -21), (1967, 'pop', -21), (2024, 'pop', -20), (2030, 'whoosh2', -21),
+      (2045, 'sheets', -27, 0.0, 1.0), (2082, 'sheets', -28, 0.4, 0.9)]
 for c in C: cue(*c)
 # no room-tone bed (director rule: no constant hiss)
 pk = np.abs(mix).max()
@@ -57,4 +51,4 @@ mix *= 0.5 / pk   # peak exactly -6 dBFS (director rule)
 mix = mix[:len(vo) + SR // 2]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
-print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
+print('PEAK_DBFS', round(20*np.log10(np.abs(mix).max()+1e-9),2)); print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

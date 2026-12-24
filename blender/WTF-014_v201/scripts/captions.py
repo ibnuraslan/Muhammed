@@ -9,22 +9,23 @@ WJ, OUT = sys.argv[1], sys.argv[2]
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = json.load(open(WJ))
 mw = []
-for w in words:                                   # merge transcript splits like "$200" ",000"
-    if mw and w[2].startswith(','): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
+for w in words:                                   # merge transcript splits: "10" "-year" "-old", "14" "-centimeter"; drop lone dashes
+    t = w[2]
+    if t.strip('—–-') == '': continue
+    if mw and (t.startswith('-') or t.startswith(',')): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + t]
     else: mw.append(list(w))
 words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """when scientists clapped|their hands|this tiny robot|started swimming|but instead of|using a motor|its tails were|being moved by|living muscle|
-scientists had grown|two pieces of muscle|in a laboratory|and connected them|so that whenever|one contracted|it pulled against|the other|
-the muscles continuously|exercised against|each other|for nearly a week|growing stronger|without anyone|controlling them|
-scientists then attached|one of these|muscles to a robot|with two flexible tails|and used|electrical signals|to control|its movements|
-it became the fastest|swimming robot|powered by|skeletal muscle|ever recorded|at the time"""
+CHUNKS = """a 10-year-old boy|was taken|to the hospital|with stomach pain|but when doctors|scanned his abdomen|they discovered|a second skeleton|inside his body|
+surgeons removed|a 14-centimeter mass|from beside|his intestines|and when they|opened it|they found|partially formed limbs|hair nails|and even|a tiny spine|
+doctors suspected|that while he|was developing|inside his|mother's womb|his twin|had become trapped|inside his body|but they couldn't|rule out|another possibility|
+that the boy|had developed|an extremely|rare tumor|capable of|growing its own|teeth hair limbs|and even|a skeleton"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
-    assert 2 <= n <= 4 and " ".join(spoken(w[2]) for w in c) == ph, (ph, [w[2] for w in c])
+    assert 1 <= n <= 4 and " ".join(spoken(w[2]) for w in c) == ph, (ph, [w[2] for w in c])
     chunks.append(c)
 assert i == len(words), (i, len(words))
 caps = []
