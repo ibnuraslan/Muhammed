@@ -94,3 +94,12 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
 - Range 1 (f1–803) is rendered and every frame watched.
 - Camera patch 1: f559–722 re-aimed (the canister macro had a console-bezel lens blocker; the console close-up cropped DELETE). Those frames are re-rendering now from the patched blend.
 - No helper segments on the branch yet.
+
+## 01:45 UTC: range 2 rendering locally (no helper segments have appeared)
+- Range 1 is pushed as lossless parts (`segments/seg_1_803_p00..02.mkv`) and every frame is watched.
+- No helper segments yet, so this session is rendering range 2 (f805–1607): 163/402 frames.
+- Watched f805–1103. Fixes in the packed blend (camera patches in `review/cam_patch*.json`):
+  - f830–872: the pull-back crossed the glass partition with a dark lens blocker; it now starts on the lobby side.
+  - f914–953: after the retime, $250,000 never showed on the price board; the board states are now 24 frames earlier, so $250,000 and its lime glow read before his eyes bug out.
+  - f1086–1131: in the signature macro his fist hovered off the screen with no stylus visible while the scribble appeared. Under the simplify rule, this is now a low front view of his face while he signs (hands below the counter edge).
+  These sub-ranges are re-rendered after range 2 finishes.
