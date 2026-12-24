@@ -275,6 +275,19 @@ rest('R', 4258); CH.grip(RIG, 4186, 'R', 'point'); CH.grip(RIG, 4250, 'R', 'poin
 look_at(4200, ARCH_TOP); look_at(4250, W(4250, 3, -0.8, 1.6)); look_at(FEND, W(FEND, 3, -0.8, 1.6))
 fb(3952, 'focus', 8); fb(4050, 'hopeful', 10); fb(4190, 'aha', 6); fb(4214, 'smile_s', 10); fb(4250, 'grin', 10)
 
+# IK/hand-rotation influence: hold across long gaps (no slow drift toward a pose keyed for a later beat), ease in over 12 frames
+def hold_ik_gaps(rig, gap=24, ease=12):
+    ad = rig.animation_data
+    for fc in iter_fcurves(ad.action):
+        if 'constraints' not in fc.data_path or not fc.data_path.endswith('influence'): continue
+        pts = sorted([(k.co.x, k.co.y) for k in fc.keyframe_points])
+        adds = []
+        for (f0, v0), (f1, v1) in zip(pts, pts[1:]):
+            if f1 - f0 > gap and abs(v1 - v0) > 1e-4: adds.append((f1 - ease, v0))
+        for f, v in adds: fc.keyframe_points.insert(f, v)
+        for k in fc.keyframe_points: k.interpolation = 'LINEAR'
+        fc.update()
+hold_ik_gaps(RIG)
 # key the FK body poses + breathing between them
 fr = sorted(BP)
 for f in fr: CH.key_pose(RIG, f, BP[f])

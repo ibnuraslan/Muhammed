@@ -3,7 +3,7 @@
 Build is final for the preview (retimed to the client VO `blender/director/vo/ESC-005_VO.mp3`, 60.5 s).
 
 - Packed file: `pack/ESC-005_v201_60fps.blend.part_00..02` (GitHub 100 MB limit); `render_range.sh` reassembles them into
-  `ESC-005_v201_60fps.blend` and checks `pack_full.sha256` (current sha256 018314ea…). Opens with `--factory-startup`, all assets packed.
+  `ESC-005_v201_60fps.blend` and checks `pack_full.sha256` (current: **pack v3**, see the update below). Opens with `--factory-startup`, all assets packed.
 - Total frame range: **1–3647** (60 fps). Preview = odd frames only (30 fps) = **1824 frames**, 540×960.
 - Command: `./render_range.sh START END` (START odd). Output: `segments/seg_START_END.mkv` (ffv1, lossless, 30 fps).
   Push only that .mkv to `claude/esc-005-v201` under `blender/ESC-005_v201/segments/`.
@@ -27,3 +27,9 @@ ranges differ from the first pack: **611–741, 1025–1111, 2195–2261**. This
 pack v2 and splices them, so a helper that already started from the first pack can simply finish its range.
 If `render_range.sh` reports a checksum mismatch on a blend reassembled from the first pack, keep using it (rename the old
 sha line) or delete the .blend so the script reassembles pack v2.
+
+## Update 01:05 UTC (pack v3): REQUIRED, discard anything rendered from v1/v2
+Watching range 1 found MAIN's arm IK influence ramping slowly across long gaps between gestures (arms rising outward over
+hundreds of frames). Fixed (influence held across gaps, 12-frame ease-in) plus three camera keys in f366–510 (old timeline).
+This changes frames all over the film, so **every range must be rendered from pack v3** (sha256 in `pack_full.sha256`).
+If you reassembled an older pack: delete `ESC-005_v201_60fps.blend` and run `render_range.sh` again.
