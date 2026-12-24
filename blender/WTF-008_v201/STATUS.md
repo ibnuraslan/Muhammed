@@ -64,3 +64,13 @@ Branch `claude/wtf-008-v201`. Nothing sent to the client. No paid renders.
 - SFX re-cued: cloth on the head snap (f14), UI pop on the 4 cm insert (f91).
 - Every new frame watched (288). `WTF-008_v201_preview_v3.mp4` (16.3 MB) + `WTF-008_v201_2K_v3.mp4` (47.3 MB), keeping the v2
   end card (credit on the final shot only) and the ruler push-in. Style gate PASS 5/5. Package `WTF-008_v201_60fps.blend` updated (92.9 MB).
+
+## 04:05 UTC Dec 24: director review of v3 → v4 (re-rendered only the affected frames, 358)
+- 20.0–21.0 s: the scope-view monitor insert trimmed to 1 s (f1181–1240); MAIN's frown starts at f1241.
+- 25.0–27.3 s: the X-ray beat is no longer a full-frame monitor: f1500–1560 the monitor in the room (patient in the foreground,
+  camera moving), f1561–1600 MAIN's reaction close-up, f1601–1640 the FOUND frame in the room again (each ≤1 s).
+- 35.5–38.3 s: the ruler ending is a real 3D ~35° orbit + push (the v2 post zoom removed); MAIN's push in S10b is stronger.
+- Bug fixed: the needle "neon" was keyed on the SUR set's shared `Steel` material (table rails glowed yellow, the needles never did);
+  it now keys the needles' own material (`Steel.001`), so the needles glow on the key words (S4a, S5, S8, S9, S11).
+- SFX: the 90° X-ray pop (f1568) removed (its monitor is no longer on screen then). Audio peak −7.6 dB.
+- Every re-rendered frame watched. `WTF-008_v201_preview_v4.mp4` (17.0 MB) + `WTF-008_v201_2K_v4.mp4` (49.3 MB). Package updated.
