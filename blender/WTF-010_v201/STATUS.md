@@ -57,3 +57,16 @@
   the dive onto the robot, the tail-flex profile, the cable follow and the robot's turns all read.
 - When B finishes (~02:40) it re-renders f1389-1469 (tweezer fix) and then takes the top half of A's remaining frames.
   ETA for all frames ~02:55, then concat, captions, VO+SFX, full watch, 2K.
+
+## 03:16 UTC: PREVIEW DONE AND WATCHED
+- All 1043 preview frames rendered in this container (no helper could start; see 00:45). `WTF-010_v201_preview.mp4` (540x960, 30 fps,
+  34.77 s, VO + SFX + captions) and `WTF-010_v201_2K.mp4` (1440x2560) assembled with `scripts/assemble.sh`.
+- Watched every preview frame on contact pages, and the final MP4 on 0.2 s pages with captions (`checks/preview_contact_*.jpg`).
+  Fault found and fixed on the final MP4: a leftover CC-BY credit block (HighwayHouse's text, from the copied captions script) appeared
+  under the captions in the last seconds. Removed and the preview re-assembled. This film needs no credit line (all CC0).
+- Director rules (02:38, 02:51) checked: highlights are only the planned lime ring pops on named objects (no outlines on people); no credit
+  line; audio peak -6.1 dB, SFX under the VO, no constant bed; the opening is a moving 3D shot of MAIN mid-clap.
+- Style gate on the final preview: PASS 4/5 (`checks/style_check.txt`). Limb check: 0 hits.
+- Known, accepted (reasons above): brief torso-only camera passes during fast transitions (f379-385, f961-981, f1357-1371); the race in B11
+  reads more as an overtake than a burst of speed; the mug's logo does not read (the box logo carries the logo rule twice).
+- Status for FINAL_PACKAGES.md: ON HOLD pending the director's review (not edited from this session).

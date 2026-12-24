@@ -1,11 +1,11 @@
 # WTF-010_v201: "A Robot Powered by Living Muscle" (TRUE WTF sheet, Dec 23)
 
-**Status: built; full preview rendering in this container. NOT client-approved. Director review first. Nothing has been sent to the client.**
+**Status: built and preview WATCHED start to finish (every preview frame, plus 0.2 s caption pages of the final MP4). NOT client-approved: director review first. Nothing has been sent to the client.**
 
 ## Files
 - `WTF-010_v201_60fps.blend`: packed RenderStreet file (1080x1920, 60 fps, frames 1-2085). See `SETTINGS.md`.
 - `WTF-010_v201_VO.mp3`: the client's VO (identical to `blender/director/vo/WTF-010_VO.mp3`). `TIMING.md`: beat frames.
-- `WTF-010_v201_preview.mp4` / `WTF-010_v201_2K.mp4`: 540x960 30 fps preview with VO, SFX and captions, plus its 1440x2560 upscale (added when watched).
+- `WTF-010_v201_preview.mp4` (540x960, 30 fps, 34.77 s) / `WTF-010_v201_2K.mp4` (1440x2560 upscale): VO, SFX and the fixed-style captions. Preview render: 3 spp + OIDN, no motion blur (the .blend keeps the final farm settings).
 - `CREDITS.md`: Poly Haven CC0 models and Freesound CC0 SFX. `STATUS.md`: build log. `RENDER_READY.md`: split-render ranges.
 - `scripts/`: `set.py` (lab set + story props) -> `film.py` (+ `base.py`, `char.py`, `camera.py`) rebuild the film in ~5 s from
   the rig file; `render_range.py` / `../render_range.sh` (preview segments), `captions.py`, `mix_sfx.py`, `assemble.sh`.
@@ -24,4 +24,7 @@ the robot turns -> it races past its pale untrained twin -> MAIN nods, hands ris
 | Cast-rig limb check (arm vs torso, L vs R arm, hands vs box and desk), every 6th frame | **0 hits** (`checks/rig_limb_check.json`) |
 | style_check.py (15 frames across the film) | **PASS 4/5** (`checks/style_check.txt`) |
 | Packed / factory-startup / camera / range / VO strip | PASS (no unpacked images, no libraries) |
-| Watched | full sweep every 10th frame plus re-sweeps of fixed ranges; the full preview watch is logged in STATUS.md |
+| Watched | every one of the 1043 preview frames (contact pages during the render), plus 0.2 s pages of the final MP4 with captions (`checks/preview_contact_*.jpg`) |
+| Audio | VO + 48 CC0 SFX cues on visible actions, no constant bed, peak -6.1 dBFS |
+| Hook | f1 opens on MAIN mid-action (hands rising to clap), camera pushing in; bright frame |
+| Credit line | none (every asset is CC0) |
