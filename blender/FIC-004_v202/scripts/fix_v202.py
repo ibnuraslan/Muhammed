@@ -176,8 +176,8 @@ def pov_patch(a, b, l0, l1):
         for k in fc.keyframe_points:
             if abs(k.co.x - b) < 0.01: k.interpolation = 'CONSTANT'     # clean cut out of the patch, no smear frame
     print('POV_PATCH', a, b)
-pov_patch(1737, 1765, 30, 45)
-pov_patch(1791, 1811, 55, 70)
+pov_patch(1737, 1765, 85, 95)
+pov_patch(1791, 1811, 85, 100)
 
 # ---------------------------------------------------------------- 3. close-ups: dolly back x2, lens x2 (same framing)
 MAIN = OB['Main_Rig']; HB = MAIN.pose.bones[P + 'Head']
