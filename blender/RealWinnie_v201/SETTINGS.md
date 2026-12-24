@@ -2,7 +2,7 @@
 
 | Setting | Value |
 |---|---|
-| File | `RealWinnie_v201_60fps_v2.blend` (all textures, fonts and the VO packed), 95.0 MB, md5 39bfd1373b7430f381d979b53ac54159 (build v26) |
+| File | `RealWinnie_v201_60fps_v3.blend` (all textures, fonts and the VO packed), 94.8 MB, md5 bb596183cdf170b44aef33e64f2d3b58 (build v30) |
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
 | Frame range | **1–2760** (46.0 s; VO 0.00–44.28 s starts at frame 1, loop tail after the last word) |

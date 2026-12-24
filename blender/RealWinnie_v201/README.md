@@ -6,9 +6,9 @@ director review first. Nothing has been sent to the client.**
 ## Files
 | File | What |
 |---|---|
-| `RealWinnie_v201_60fps_v2.blend` | packed RenderStreet file: 1080×1920, 60 fps, frames 1–2760, Cycles, VO packed in the sequencer. See `SETTINGS.md` |
-| `RealWinnie_v201_preview_v2.mp4` | 540×960 30 fps preview with the VO, the SFX mix and the fixed-style captions (odd film frames rendered) |
-| `RealWinnie_v201_2K_v2.mp4` | 1440×2560 upscale of the preview (captions redrawn at 2K) |
+| `RealWinnie_v201_60fps_v3.blend` | packed RenderStreet file: 1080×1920, 60 fps, frames 1–2760, Cycles, VO packed in the sequencer. See `SETTINGS.md` |
+| `RealWinnie_v201_preview_v3.mp4` | 540×960 30 fps preview with the VO, the SFX mix and the fixed-style captions (odd film frames rendered) |
+| `RealWinnie_v201_2K_v3.mp4` | 1440×2560 upscale of the preview (captions redrawn at 2K) |
 | `RealWinnie_v201_VO.mp3` | the client's VO |
 | `review/sfx_mix.wav` | VO + SFX mix used in the preview (mix the SFX into the final video) |
 | `CREDITS.md` | every asset, author, licence and URL (Sketchfab CC-BY, Poly Haven CC0, Freesound CC0, OFL font) |
@@ -17,6 +17,14 @@ director review first. Nothing has been sent to the client.**
 | `scripts/` | full rebuild: `set.py` → `film.py` → `package.py`; renderers, captions, SFX mix, assembly |
 
 Plan: `blender/director/plans/RealWinnie_v201_PLAN.md` (audited PASS).
+
+## _v3 (Dec 24, director review of _v2)
+- Christopher is the studio's real 3D kid (CHILD_OVERALLS, rigged here, 1.12 m); the cartoon CC-BY boy is removed from the file.
+  His face is shown on the ride ("named Christopher", front three-quarter) and through the bedroom and the ending.
+- Bedroom re-shot: wide on him, his teddy and his bear drawing → push in to his face looking at it → the hug → move to the drawing
+  (no static drawing-only stretch). Ending: push in to his face as he hugs his teddy, then the 1.8 s end card.
+- Platform: the slow pans that showed empty ground and the railing are quick whips (one transitional frame each).
+- Pose stills of the ride and the hug: `checks/kid_poses_v3.jpg`; kid vs bear: 0 vertices >2 cm inside.
 
 ## _v2 (Dec 24, director rules + director review of the 02:43 preview)
 - No coloured/glowing outlines anywhere (all seven D2 compositor outlines removed; only the two plan rings on "cub" and
@@ -51,23 +59,22 @@ desk, pen, rifle from C28 v101), `sketch.png`, `Caveat.ttf`. `main_rig.blend` = 
 |---|---|
 | Watched every preview frame (contact pages of all 1380 rendered frames, every changed range re-watched after each fix) | done; every fault found is listed with its fix in STATUS.md |
 | `style/style_check.py` on the preview | **PASS 5/5** (saturation 0.50, vivid 0.50, contrast 0.270, highlights 0.005, brightness 0.370, cool-blue 41 %) with the post grade (see SETTINGS) |
-| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard, chair) | **0 hits** on the delivered _v2 build (`checks/rig_limb_check_v27.json`, 460 frames); earlier builds had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
+| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard, chair) | **0 hits** on the delivered _v3 build (`checks/rig_limb_check_v30.json`, 460 frames); earlier builds had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
 | NATURAL POSTURE RULE (low poses, front/side/¾ stills) | no kneeling anywhere: the hunter stands and bends at the hips over the cub (B3a); MAIN's two crouches are real squats with the free hand on the knee (B4 fixed in v14: the free arm had folded up over his shoulder off camera) (`checks/posture_v13_hunter_main.jpg`, `checks/posture_v14_main_squat.jpg`) |
 | `pipeline/body_prop_cross.py` | 0 visible crossings |
 | SEATING RULE (father at the desk, f2158–2391; the only seated set-up) | chair faces the desk, pelvis on the seat (seat 0.45 m, hips 0.55 m), back clear of the backrest; body-vs-chair check **0** on every 6th seated frame (`checks/seat_check.txt`); front/side/¾ stills checked by eye (`checks/seating_front_side_34.jpg`) |
 | `pipeline/limb_check.py` | finds no MPFB rig in this film (Mixamo/landmark rigs): not applicable; replaced by the cast-rig limb check |
 | `pipeline/clip_scan.py` | only "self" hits on the fused Tripo meshes (known false positives of the MPFB group heuristics, see C27 v201); no clothes/other hits |
 | Open check (`--factory-startup`): libraries, packing, fonts, VO, camera, resolution, fps, range, output, drivers | **PASS** (`checks/open_check.txt`): 0 libraries, all images/fonts/VO packed, FilmCam, 1080×1920 @100 %, 60 fps, 1–2760, PNG to `//render/`, all drivers simple expressions |
-| Render check: full-res frames from the packed _v2 file (hook f31, bedroom teddy f2061, ending f2601) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_v2_*.jpg`). It caught a packaging fault: the teddy mesh had been decimated and rendered speckled in the packed file only; fixed (no decimation of the teddy). 399 s / 134 s / 147 s per frame on 4 shared container CPU threads |
-| Packed size | 95.0 MB, md5 39bfd1373b7430f381d979b53ac54159 (build v26 packaged, _v2) |
+| Render check: full-res frames from the packed _v3 file (ride f1791, bedroom f1951, ending f2621) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_v3_*.jpg`). 195 s / 153 s / 163 s per frame on 4 shared container CPU threads |
+| Packed size | 94.8 MB, md5 bb596183cdf170b44aef33e64f2d3b58 (build v30, _v3) |
 
 Render check: PASS
 
 ## Known limits (honest list for the director)
 1. The hunter's quick rig has no face keys: his guilty close-up (f241–330) acts with head and neck only.
 2. The father's pen sits against his closed fist rather than clearly between the fingers (writing close-ups f2158–2391, medium framing).
-3. The child is the free CC-BY cartoon-style asset: per the director review he is only seen from behind and soft (ride: focus on Winnie, f/2.2; bedroom: focus on the drawing, f/2.2). In the bedroom (f1983–2059) the edge of his cheek and one eye show, out of focus.
-4. Bedroom close-up (f1975–2157): the boy's profile is partly visible behind the teddy.
+3. (_v3) Christopher holds two poses (seated astride, standing hug) with small spine/head changes; no lip or face animation (the kid rig has no face keys).
 5. The ending: the camera arcs over the drawing, then Christopher hugging his teddy, soft in the foreground with the focus on his bear drawing, slow push (f2500–2649), then the end card ("Winnie" + the logo stamp, the last 1.8 s); not the planned dissolve into frame 1 (dropped: simplify rule). The boy holds one hug pose (camera-only motion).
 6. Size compromises in the packed file only (to stay under 95 MB): background trees, station, locomotive and the hunter mesh were
    decimated (the hunter's mesh re-shaded smooth after a facet fault was found in the render check), sky HDRIs reduced to 512×256, background textures to 512 px, baked bear clips thinned to 30 keys/s. The render-check frames

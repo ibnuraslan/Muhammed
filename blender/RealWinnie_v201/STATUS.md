@@ -200,3 +200,6 @@ Faults and fixes (build v10, md5 1132d438…):
 - Ending (f2500–2649): push in to his face as he hugs his teddy, then the end card.
 - Platform: the two slow pans (empty ground f455–463, blurred railing f487–491) are now quick whips (one transitional frame each).
 - Package v29: 94.8 MB (two far tree meshes decimated a little more), open PASS, seat 0. Re-rendering f445–499, 1483–2157, 2500–2649.
+- 10:40 UTC _v3 pushed: watched the assembled preview f1440–2760 (ride, bedroom, study, ending) plus the platform whips; ride orbit
+  fixed (the camera had passed through his face, f1745–1751; now ≥1.78 m). Package v30 94.8 MB: open PASS, seat 0, limb 0,
+  full-res check PASS (f1791, f1951, f2621). Style PASS 5/5, audio peak −6.5 dB. _v2 files replaced by _v3 (repository size quota).
