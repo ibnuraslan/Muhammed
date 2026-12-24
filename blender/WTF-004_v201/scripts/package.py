@@ -40,7 +40,7 @@ for im in list(bpy.data.images):
     if im.size[0] * im.size[1] == 0 or im.name.startswith(('Main_', 'Woman_')): continue
     if im.name.endswith('.hdr') or im.filepath.endswith('.hdr'):
         if im.size[0] > 1024:
-            im.scale(1024, 512); p = os.path.join(TMP, 'hdri_1k.hdr'); im.file_format = 'HDR'; im.save(filepath=p)
+            im.scale(1024, 512); p = os.path.join(TMP, os.path.splitext(os.path.basename(im.filepath) or im.name)[0] + '_1k.hdr'); im.file_format = 'HDR'; im.save(filepath=p)
             new = bpy.data.images.load(p); im.user_remap(new); new.name = im.name + '_1k'
         continue
     nm_ = im.name.lower()

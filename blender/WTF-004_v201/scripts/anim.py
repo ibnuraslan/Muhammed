@@ -97,9 +97,11 @@ rodhand(144, (0.42, -0.21, 1.03), (0.6, 0.2, -0.8), (0.0, 1.0, 0.0))
 M.rest('L', 1); M.grip(1, 'L', 'relaxed')
 # pain: left palm cups over (not on) the left eye after the hit, then drops
 M.rest('L', 40)
-for f, lc in ((48, (0.27, 0.10, 1.60)), (70, (0.28, 0.10, 1.605)), (100, (0.28, 0.11, 1.60)), (126, (0.27, 0.10, 1.59))):
+for f, lc in ((48, (0.26, 0.15, 1.60)), (66, (0.27, 0.16, 1.605))):
     M.hand_local('L', f, lc, (-0.15, -0.45, 0.9), (-1.0, 0.1, 0.0), 1.0, 'out'); M.grip(f, 'L', 'cup')
-M.rest('L', 140); M.grip(140, 'L', 'relaxed')
+for f, lc in ((80, (0.24, 0.20, 1.40)), (100, (0.22, 0.21, 1.30))):
+    M.hand_local('L', f, lc, (0.2, -0.3, 0.9), (-0.8, -0.2, 0.0), 1.0, 'out'); M.grip(f, 'L', 'relaxed')
+M.rest('L', 118); M.grip(140, 'L', 'relaxed')
 M.body(1, 2, -4, 6); M.body(20, 4, -6, 10); M.body(36, 3, 2, 4); M.body(42, -4, -8, 26, 8)   # flinch away from the branch on "struck"
 M.body(50, -3, 6, 22, 6); M.body(88, 1, 4, 16, 4); M.body(110, 2, 2, 8, 2); M.body(144, 2, 0, 4, 0)
 for f, e, r in ((1, 'concentrate', 6), (24, 'focus', 6), (41, 'surprise', 3), (46, 'hurt', 4), (70, 'concern_peak', 8), (110, 'hurt', 8)):

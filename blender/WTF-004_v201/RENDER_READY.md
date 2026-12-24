@@ -1,5 +1,7 @@
 # RENDER_READY: WTF-004_v201 (split rendering, director protocol)
 
+**File re-packaged at 00:13 UTC (commit after 974f21b). The .blend pushed at 00:00 rendered the river with the wrong HDRI (packaging bug, fixed in scripts/package.py). Use only the current file.**
+
 - File: `WTF-004_v201_60fps.blend` (89 MB, everything packed incl. the VO; opens with `--factory-startup`).
 - Script: `bash render_range.sh START END` (run from this folder). It renders the ODD film frames START..END (the 30 fps preview)
   at 540x960, 4 spp + OIDN, motion blur, compositor on CPU (`scripts/range_render.py`), checks the frame count, and writes

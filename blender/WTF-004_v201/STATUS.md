@@ -21,3 +21,9 @@
 - Measured from the packed file, 4 threads: 8–10 s/frame river, 14–16 s clinic, 13 s eye macro. 1005 preview frames.
 - Split render: see RENDER_READY.md. This session renders range 1–503 now (ETA ~00:40 UTC).
 - Captions (34 chunks, fixed style), SFX mix (29 cues on visible actions + river / room beds) and the CC-BY credit line are ready.
+
+## 00:13 UTC (T+1:40)
+- Watching range 1 frames from the PACKED file showed the river with the hospital HDRI: package.py wrote both HDRIs to the same temp
+  name. Fixed (unique names), re-packaged (90.7 MB), verified 5 frames rendered from the package (river, pain beat, wide, calendar, clinic).
+- Pain beat: the palm now covers the eye only f48-66, then drops, so his face reads.
+- No helper segments on the branch yet. This session renders range 1 now, then queues 1509-2010, 1007-1507, 505-1005 (skipping any range a helper pushes).
