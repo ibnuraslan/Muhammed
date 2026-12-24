@@ -20,7 +20,7 @@ def norm(x):
 vo = dec(VO)
 N = max(len(vo) + SR, int(46.2 * SR))   # at least the film length (2742 f = 45.7 s) + margin
 mix = np.zeros((N, 2))
-mix[:len(vo)] += vo
+sfxbus = np.zeros((N, 2))
 def fade(x, fi=0.004, fo=0.05):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     a[:i] = np.linspace(0, 1, i) if i else 1; a[n - o:] = np.linspace(1, 0, o) if o else 1; return x * a[:, None]
@@ -33,14 +33,14 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     x = clip(name, start, dur) * 10 ** (db / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
     i = int((WF(frame) - 1) / 60 * SR)
-    j = min(N, i + len(x)); mix[i:j] += x[:j - i]
+    j = min(N, i + len(x)); sfxbus[i:j] += x[:j - i]
 def bed(f0, f1, name, db, fi=0.25, fo=0.4):
     """looped bed under a visible source from film frame f0 to f1"""
     f0, f1 = WF(f0), WF(f1)
     x = norm(dec(f'{SFX}/{name}.mp3')); n = int((f1 - f0) / 60 * SR)
     x = np.tile(x, (int(np.ceil(n / len(x))) + 1, 1))[:n] * 10 ** (db / 20)
     a = np.ones(n); i_ = min(n, int(fi * SR)); o_ = min(n, int(fo * SR)); a[:i_] = np.linspace(0, 1, i_); a[n - o_:] = np.linspace(1, 0, o_)
-    i = int((f0 - 1) / 60 * SR); j = min(N, i + n); mix[i:j] += (x * a[:, None])[:j - i]
+    i = int((f0 - 1) / 60 * SR); j = min(N, i + n); sfxbus[i:j] += (x * a[:, None])[:j - i]
 C = []
 W = lambda *fs: [(f, 'whoosh', -20) for f in fs]
 WB = lambda *fs: [(f, 'whoosh_big', -18) for f in fs]
@@ -69,8 +69,14 @@ C += WB(2800) + W(2840) + [(2930, 'pat', -16), (2944, 'pat', -17), (2990, 'tick'
 # number counters (visible source: the label itself changes)
 C += [(f, 'tick', -28) for f in (690, 700, 710, 720, 730, 740, 750, 770, 2510, 2530, 2550, 2570, 2590, 2610, 2653, 2759)]
 for c in C: cue(*c)
-pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+def rms(x):
+    s = x[np.abs(x).max(axis=1) > 1e-4]
+    return float(np.sqrt((s ** 2).mean())) if len(s) else 1e-9
+vo_r = rms(vo); sfx_r = rms(sfxbus)
+g = (vo_r * 10 ** (-6 / 20)) / sfx_r                 # director rule: SFX ~6 dB under the VO
+mix[:len(vo)] += vo; mix += sfxbus * g
+pk = np.abs(mix).max(); mix *= 10 ** (-6.5 / 20) / pk  # master peak -6.5 dBFS (rule: <= -6 dB)
+print('LEVELS vo_rms', round(20 * np.log10(vo_r), 1), 'sfx_rms_after', round(20 * np.log10(sfx_r * g), 1), 'sfx_gain_db', round(20 * np.log10(g), 1))
 mix = mix[:int(2742 / 60 * SR) + SR // 10]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())

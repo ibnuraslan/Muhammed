@@ -62,16 +62,15 @@ for W, H in ((540, 960), (1440, 2560)):  # noqa
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
-    # CC-BY credit line (client rule): small, centred under the captions, shown 5 s from (end-10 s) to (end-5 s)
-    nc = len(caps) + 1
-    k = H / 960.0; cf = ImageFont.truetype(FP, round(H * 0.0135))
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-    for li, line in enumerate(CREDIT):
-        x0, y0, x1, y1 = dr.textbbox((0, 0), line, font=cf)
-        x = (W - (x1 - x0)) / 2 - x0; y = H * 0.862 + li * H * 0.019 - y0
-        dr.text((x + k, y + k), line, font=cf, fill=(0, 0, 0, 170)); dr.text((x, y), line, font=cf, fill=(255, 255, 255, 230))
-    im.save(os.path.join(d, f"c_{nc:02d}.png"))
-    g.append(f"[v{nc - 1}][{nc}:v]overlay=0:0:enable='between(t,{END - 10:.3f},{END - 5:.3f})'[v{nc}]")
+    # CC-BY credit line: ONLY on the 2 s end card (director rule, Dec 24) -> endcard_{W}.png, appended by assemble_final.sh
+    k = H / 960.0; cf = ImageFont.truetype(FP, round(H * 0.017)); tf = ImageFont.truetype(FP, round(H * 0.03))
+    im = Image.new("RGB", (W, H), (14, 22, 30)); dr = ImageDraw.Draw(im)
+    lines = [("CREDITS", tf), ("Golf cart model (CC BY 4.0):", cf), ("maxdragonn, Sketchfab", cf), ("Earth textures (CC BY 4.0):", cf), ("Solar System Scope", cf), ("Textures & models: Poly Haven (CC0)", cf), ("Sound effects: Freesound (CC0)", cf)]
+    y = H * 0.40
+    for line, fnt in lines:
+        x0, y0, x1, y1 = dr.textbbox((0, 0), line, font=fnt); dr.text(((W - (x1 - x0)) / 2 - x0, y - y0), line, font=fnt, fill=(235, 240, 245)); y += (y1 - y0) + H * 0.025
+    assert all(dr.textbbox((0, 0), l, font=f_)[2] < 0.9 * W for l, f_ in lines)
+    im.save(os.path.join(OUT, f"endcard_{W}.png"))
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")

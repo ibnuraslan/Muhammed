@@ -105,3 +105,12 @@
   RENDER_READY.md for the one-line re-encode if a helper already rendered.
 - Still no helper segments (01:57). As insurance this session now renders the rest of range 2 (f687–695 + f959–1371; f697–957 is
   already done from the fix render), ≈02:45 UTC.
+
+## 02:45 UTC: director rules (Dec 24) applied
+1) No stray outlines: none in this film; the only glows are the plan's devices (fan coils, town-field outlines, lap trail).
+2) Credit line moved to a 2 s end card appended by `assemble_final.sh` (no mid-film credit overlay any more).
+3) Audio: VO and SFX buses mixed separately; SFX RMS set 6 dB under the VO RMS; master peak −6.5 dBFS (measured), no constant beds
+   outside their visible sources.
+4) **Aqua no-cloud sky: NOT met.** The world uses a partly-cloudy sky HDRI (mill skylight, the climb, the stadium); changing it needs a
+   full re-render of every sky frame, not possible before 03:04. Flagged for the next pass.
+- Range 2 (f687–1371) rendering here: 299/343. Still no helper segments on the branch.
