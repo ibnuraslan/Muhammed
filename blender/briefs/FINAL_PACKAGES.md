@@ -165,4 +165,4 @@ Batch 1 status: 35/35 READY.
 Batch 3 status: 14/33 READY. Batch 3 RESUMED by client; 540x960 30fps finals rendering in sessions "Render 540 G1–G6" (branches claude/render540-group1..6). (C17 WIP at f35a7cf.) (C06 PenguinReturns ON HOLD after final pass: cap-like grey hair, stiff mannequin arms.) (C18 JungleSoldier ON HOLD after its final round: rifle hand-over and logo time failed, d020db9.) (C19 pulled back by the client: fingers sink into the CG table, f1421-1611.)
 
 ## Sheet Dec 23, WTF set 2
-| WTF-013 | CaterpillarVictimParts | claude/wtf-013-v201: blender/WTF-013_v201/WTF-013_v201_60fps.blend (md5 aeae2c55e30c95a1a3a7a1d9f4fb90c5; built to the client VO, full assembled preview watched, style 5/5, peak -6.9 dBFS, limb check 0): **ON HOLD pending director review** | 1–1700 |
+| WTF-013 | CaterpillarVictimParts | claude/wtf-013-v201: blender/WTF-013_v202/WTF-013_v202_60fps.blend (md5 2b024a0bae9c006b6e61c76e76271301; v202 = director fixes on v201: hair close-ups, pushed-in disguise shots; preview watched, style 5/5, peak -6.9 dBFS, limb check 0): **ON HOLD pending director review** (v201 superseded) | 1–1700 |

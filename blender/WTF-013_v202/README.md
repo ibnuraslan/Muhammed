@@ -1,0 +1,36 @@
+# WTF-013_v202 "The Caterpillar That Wears Its Victims' Body Parts"
+
+Vertical explainer, 1080×1920, 60 fps, Cycles, one camera, built to the client VO from the start (26.59 s; transcript = script,
+87 words). Plan: `blender/director/plans/WTF-013_PLAN.md` (audited, pass 2 PASS). Build: `scripts/film.py` (set → critters →
+anim → cast → camera, ~20 s), packaging `scripts/package.py`. See SETTINGS.md (frame range 1–1700, render settings) and CREDITS.md.
+
+## Story on screen
+- MAIN (our main man, mustard tee) is the field naturalist, the viewer's stand-in: he leans over a magnifier clamped on a gooseneck
+  (no hand contact anywhere). Hook f1: his face behind the lens with the case-bearing caterpillar crawling up the dewy web in front.
+- Macro: the caterpillar chews through a silk strand (it snaps), reaches a trapped fly and eats it (the fly's abdomen shrinks, no fluids).
+- A garden orb-weaver comes down from the hub; the caterpillar pulls its head in; MAIN leans back, wary.
+- "builds a protective casing": it swings its head and a new silk sleeve grows from the case mouth (case glows briefly on
+  "casing" and "body").
+- "attaches the severed heads, wings, and legs": it takes the eaten fly's head, bends back over its case and presses it on; the
+  camera slides along the case while heads, wings and legs each glow on their word. MAIN is impressed.
+- "Disguised as a pile of the spider's previous victims": side view: the case among silk-wrapped victims; the spider walks down,
+  taps the case three times and leaves.
+- "remain inside the web and feed": a moth flies in, hits the web (the web bounces) and sticks; the caterpillar crawls over and bites.
+- "another caterpillar of its own species": a rival case-bearer crawls in along the strand; the two heads rear up face to face.
+- "attack and eat that one too": lunge, both roll around the strand (whip), one case is left chewing while a wing and a leg fall away.
+  MAIN aghast, slow head shake; the camera keeps pushing in under the end-card panel (logo + CC0 credits, last 2 s, film still moving).
+
+## v202 changes (director review)
+- Reaction close-ups (f446–505, f800–914): head up as at the end, eye-height camera, softer hair shading in those spans only (no clay look).
+- S7 + S8 (f918–1230): pushed in, the disguised case fills about a third of the frame.
+
+## Checks
+- Watched every rendered frame as contact pages (all four ranges and the re-rendered span) and the assembled preview (see STATUS.md).
+- Rig limb check (scripts/rig_limb_check.py, every 20th frame): MAIN arms vs torso/legs/each other and vs the magnifier, gooseneck,
+  clamp: 0 hits. No seats, no kneeling, no grips.
+- Style gate on the full preview: PASS 5/5 (checks/style_check.txt). Audio peak −6.9 dBFS (checks/audio_levels.txt). Credits only on the end-card panel (last 2 s, film still moving).
+
+## Known limits
+- The critters are procedural (stylised but clean); the moth's wings read flat. The caterpillar case is enlarged (~2.6 cm) for
+  readability, no size is stated on screen; no species name on screen (the real one is an undescribed Hawaiian *Hyposmocoma*).
+- In the S8 wide (f1088–1230) the back of MAIN's head sits at the right frame edge.
