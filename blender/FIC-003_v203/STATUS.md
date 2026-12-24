@@ -227,3 +227,10 @@
   eye level (3/4 view, like the 0:25 close-up that passed), 85 mm at 0.94 m, focus on the face, cut hold kept;
   brows_sad x0.55, vis_M x0.25, sad x0.75 in that shot only. The −25° side was rejected (camera inside a wall).
 - Test frames 2727/2748/2769: natural nose, mouth and brows. Re-render of the 22 changed preview frames started 21:19.
+
+## v203 — 2026-12-24 21:50 UTC — re-rendered, assembled, watched
+- 22 insert frames re-rendered and watched on every-frame pages (2715–2781): 3/4 portrait from slightly above, natural
+  nose/mouth/brows, sharp, clean cuts on both sides.
+- Assembled preview + 2K. Frame diff vs v202: changes only at 45.4–46.1 s. Full preview watched start to finish.
+- style_check PASS 5/5; audio unchanged (true peak −7.0 dBFS); package opens with factory startup (92.8 MB).
+- **NOT client-approved; nothing sent to the client.** Ready for director re-review.
