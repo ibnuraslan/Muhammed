@@ -118,9 +118,6 @@ for f, e, r in ((145, 'squint', 6), (180, 'hurt', 6), (220, 'exhale', 8), (250, 
     M.fb(f, e, r)
 # S5 (364-474) flicks the sliver off his fingertip, shrugs on "nothing", grins, picks the rod up and recasts
 M.rest('R', 364); M.rest('L', 364); M.grip(364, 'R', 'relaxed'); M.grip(364, 'L', 'relaxed')
-for f, z in ((396, 1.02), (412, 1.04)):                       # open-palm shrug on "nothing more of it"
-    M.hand_local('R', f, (0.30, -0.26, z), (1.0, -0.15, 0.1), (0.0, 0.0, 1.0), 1.0, 'low'); M.grip(f, 'R', 'flat')
-    M.hand_local('L', f, (0.30, 0.26, z), (1.0, 0.15, 0.1), (0.0, 0.0, 1.0), 1.0, 'low'); M.grip(f, 'L', 'flat')
 M.rest('R', 380); M.rest('L', 380); M.rest('L', 426)
 rodhand(424, (0.40, -0.20, 1.08), (0.5, 0.2, -0.85), (0.0, 1.0, 0.0)); rodhand(440, (0.36, -0.20, 1.36), (0.1, 0.3, -1.0), (0.0, 1.0, 0.1))
 rodhand(456, (0.48, -0.18, 1.12), (0.6, 0.2, -0.8), (0.0, 1.0, 0.0)); rodhand(474, (0.44, -0.20, 1.04), (0.6, 0.2, -0.8), (0.0, 1.0, 0.0))
