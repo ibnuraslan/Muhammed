@@ -1,0 +1,1 @@
+S19 children crossing check (scripts/kid_cross.py, film_r12, every 6th frame 1775-1857): 0 crossings (children vs each other, lockers, floor, all props).

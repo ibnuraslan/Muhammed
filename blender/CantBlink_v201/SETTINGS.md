@@ -19,6 +19,9 @@
 - The VO is in the sequencer for sync reference only. The finished mix (VO + 67 CC0 SFX cues on visible actions + room tone /
   school walla beds) is `scripts/mix_sfx.py`; captions in the client's fixed style are `scripts/captions.py`; the CC-BY credit
   line (end−10 s … end−5 s only) is `scripts/credit_overlay.py`; `scripts/assemble_preview.sh` composites all of them.
+- **End card (2 s, post):** `scripts/end_card.py` makes 60 preview frames (f2291–2409 at 30 fps) from the last film frame: soft blur
+  plus a white card with the Da Kras Films logo and the CC-BY credit line. The credit line appears ONLY there (assemble with
+  `CREDIT=none`; the mix is padded by 2 s). For the final, run `end_card.py` on the last final-res frame and append its frames.
 - For the final: render the PNG frames, then run `assemble_preview.sh` at width 1440 (or 1080) with the same captions and mix.
 
 ## Preview

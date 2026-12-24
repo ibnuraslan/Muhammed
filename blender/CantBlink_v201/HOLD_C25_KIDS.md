@@ -1,4 +1,4 @@
-# C25 CantBlink v201: ON HOLD (client rejected the silhouette children). Do not render.
+# C25 CantBlink v201: silhouette children (client rejection). RESOLVED 02:58 UTC, see README/STATUS.
 
 ## Every shot with silhouettes, stand-ins or faceless figures (measured on the final build, film_r11)
 | Shot | Film frames (60 fps) | Time | What | Objects / scripts |

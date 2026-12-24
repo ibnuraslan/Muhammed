@@ -113,3 +113,12 @@
 - Inventory and plan in `HOLD_C25_KIDS.md`: the only silhouette/faceless figures are the 4 kid cards + 5 whisper bubbles in S19,
   f1777–1855 (29.6–30.9 s). The credit window (28.17–33.17 s) overlapped them; the film has no end card (decision needed, see file).
 - `assemble_preview.sh` credit window is now configurable (CREDIT_T0/CREDIT_T1 or CREDIT=none).
+
+## 02:58 UTC: GO order done (real children + end card)
+- S19: the 4 silhouette cards are replaced by 4 real 3D children (director's TEE / OVERALLS Tripo models, two each, mirrored and
+  rescaled, ~30 k verts, rigged, acting with head turns / whisper lean). Arms stay at rest: raised arms tore the fused Tripo
+  meshes (tried and rejected on stills). Crossing check: 0. Re-rendered f1775–1857 only (42 preview frames) and watched.
+- Credit line: removed from 28–33 s; now only on a new 2 s end card (logo + credit, bright) after the final eye loop.
+  Preview is 40.17 s (38.17 s film + 2 s card; audio padded).
+- Packed .blend re-made (98.4 MB, film_r12); an S19 frame from it matches the preview (RMSE 3.4). style_check PASS 5/5.
+- Late vs the 01:55 deadline: the GO message reached this session at 02:10 UTC.

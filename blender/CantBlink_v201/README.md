@@ -1,6 +1,6 @@
 # CantBlink_v201: C25 "She Was Born Without The Ability To Blink" (Batch 3, next-level rebuild)
 
-**Status: ON HOLD. Client rejected the silhouette children in S19 (see HOLD_C25_KIDS.md).** Previous status: built and self-reviewed, not client-approved. The director reviews it before anything goes to the client and
+**Status: rebuilt after the client's rejection (real 3D children in S19, credit line on a 2-second end card), self-reviewed, NOT client-approved.** The director reviews it before anything goes to the client.
 updates `blender/briefs/FINAL_PACKAGES.md`. Nothing has been sent to the client and no paid render was used.
 
 Plan: `blender/director/plans/CantBlink_PLAN.md` (Visual Storytelling Director, audit PASS; 25 shots, f1–2290).
@@ -8,7 +8,7 @@ Plan: `blender/director/plans/CantBlink_PLAN.md` (Visual Storytelling Director, 
 ## Files
 | File | What |
 |---|---|
-| `CantBlink_v201_60fps.blend` | Render file, 1080×1920, 60 fps, f1–2290, Cycles, everything packed (90.2 MB, from film_r11). Opens with factory startup; frames rendered from it match the preview in every set (RMSE 0.9–3.0 / 255). |
+| `CantBlink_v201_60fps.blend` | Render file, 1080×1920, 60 fps, f1–2290, Cycles, everything packed (98.4 MB, from film_r12 = r11 + children). Opens with factory startup; frames rendered from it match the preview in every set (RMSE 0.9–3.0 / 255). |
 | `CantBlink_v201_preview.mp4` | 540×960 30 fps preview (every 2nd frame, 6 spp + OIDN) with VO, 67 SFX cues + beds, captions, credit line. **Watched start to finish**; after the seating fixes every re-rendered frame (760, all exam/OR/bedroom/office shots) was watched again. |
 | `CantBlink_v201_2K.mp4` | 1440×2560 version of that same preview (upscaled from the 540 frames, 75.6 MB). It is not a final-quality render. |
 | `CantBlink_v201_VO.mp3` | Client VO (38.17 s). |
@@ -25,12 +25,16 @@ Plan: `blender/director/plans/CantBlink_PLAN.md` (Visual Storytelling Director, 
   official one (`claude/cast-nl-rigs`, `blender/characters/cast_nl/woman/Woman_rig.blend`) has since been marked READY and fixes
   two limits seen here: light specks on the sleeves (visible in the corridor walk, f1631–1705) and boxy closed lids.
   Swapping it in is a director call (same bone names; shots would need a re-check and a re-render).
-- Kids in the corridor are flat dark silhouette cards with outlines (whispers), by design in the plan.
+- **Children (S19, f1775–1857):** four real 3D children from the director's Tripo models (`child_tee.glb`, `child_overalls.glb`,
+  kids_nl on claude/beautiful-ptolemy-c5vrcq): TEE at 1.40 m and 1.33 m (mirrored), OVERALLS at 1.15 m and 1.21 m (mirrored),
+  decimated to ~30 k verts, Mixamo-named skeletons with nearest-bone weights (heat weighting failed on the multi-island meshes),
+  `scripts/kids_nl.py`. Their arms stay in the natural standing pose (the Tripo arms are fused to shirt and legs and tear when
+  raised); acting is head turns, leaning in to whisper, small body sway, plus the whisper bubbles. The silhouette cards are deleted.
 
 ## Build order
 `make_tex.py` (system python, PIL) → `set_build.py` → `eye_nl.py` → `film.py` (appends rigs, wardrobe, screens) →
 `shots.py` (performances) → `eye_anim.py` (macro eye, rings, hearts, compositor) → `camera.py` (camera, lights, render
-settings, saves) → `package.py` (pack + size budget). Preview: `queue_render.py` workers → `captions.py`, `mix_sfx.py`,
+settings, saves) → `kids_nl.py` (real children, on the saved film file) → `package.py` (pack + size budget). Preview: `queue_render.py` workers → `captions.py`, `mix_sfx.py`,
 `credit_overlay.py` → `assemble_preview.sh`.
 
 ## Checks (on the final file / final preview)
