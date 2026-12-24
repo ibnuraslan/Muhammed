@@ -65,3 +65,9 @@
   pinch, the shrug, the board rack. Faults fixed: the top-down walk showed only the back of his head for ~1.3 s (camera now in
   front of him, face + trail), and his face sat half off the left edge in the board rack (reframed). Both verified at low res.
   Redo list: f237–605, f791–905, f880–1115, f1515–1610, f1715–1800.
+
+## 02:45 UTC
+- Range 3 at ~200/422. Watched f1789–2051 (the lone reader: front 3/4 reading, the timer). Fault: the move to the desk timer
+  put the lens beside his right arm (forearm swept across the frame, face cropped) and the timer only read from his side →
+  timer turned to face north, bigger readout, macro shot from the open side; verified ("0:05 → 0:00" readable).
+  Redo list: f237–605, f791–905, f880–1115, f1515–1610, f1715–1800, f1900–2045.
