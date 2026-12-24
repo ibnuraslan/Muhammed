@@ -169,17 +169,20 @@ if MON:
         _lo = V(map(min, *_bb)); _hi = V(map(max, *_bb)); mon_c = (_lo + _hi) / 2 + V((0, 0, 0.04))
         _dd = LOC(BO, 0.9, 1.0, 1.45) - mon_c; _dd.z = 0; _dd.normalize()
         MON_EXT = max(_dd.dot(c_ - mon_c) for c_ in _bb) + 0.006
+        # the monitor's screen faces the technicians (+Y); the camera comes from -Y: the face image sits flush on the camera-side
+        # face and the push ENDS square to it (an oblique end put the monitor's corner across half the frame)
+        MON_EXT = (mon_c.y - _lo.y) + 0.006
         print('MONITOR centre', tuple(round(x, 2) for x in mon_c), 'front', round(MON_EXT, 3))
 ck(261, lambda f: LOC(BO, 0.9, 1.0, 1.45), lambda f, m=mon_c: m, 35, 5.6)                        # push toward the monitor
-ck(316, lambda f, m=mon_c: m + (LOC(BO, 0.9, 1.0, 1.45) - m).normalized() * 0.42, lambda f, m=mon_c: m, 40, 8)
+ck(316, lambda f, m=mon_c: m + V((0, -0.42, 0)), lambda f, m=mon_c: m, 40, 8)
 for nm, loc, e, col in (('CartLight', LOC(BO, -0.4, 2.6, 2.4), 140, '#CFE6FF'), ('CartLight2', LOC(BO, 0.6, 3.4, 1.6), 60, '#FFE2C4')):
     l_ = OB.new(nm, bpy.data.lights.new(nm, 'AREA')); C_BOOTH.objects.link(l_); l_.location = loc; l_.data.size = 1.2; l_.data.energy = e
     l_.data.color = srgb(col); l_.rotation_euler = (LOC(BO, -0.7, 3.1, 0.8) - loc).to_track_quat('-Z', 'Y').to_euler()
 # screen on the booth cart monitor (same face-mesh image as EMP's monitor: the S1 -> S2 portal match)
 from set_office import plane_uv, img_mat
 _d = (LOC(BO, 0.9, 1.0, 1.45) - mon_c); _d.z = 0; _d.normalize()
-BMS = plane_uv('BoothMonitorScreen', 0.56, 0.32, C_BOOTH); BMS.location = mon_c + _d * MON_EXT
-BMS.rotation_euler = (0, 0, math.atan2(_d.y, _d.x) + math.radians(90))
+BMS = plane_uv('BoothMonitorScreen', 0.56, 0.32, C_BOOTH); BMS.location = mon_c + V((0, -MON_EXT, 0))
+BMS.rotation_euler = (0, 0, 0)
 BMS.data.materials.append(img_mat('BoothMonitorScreen_m', U('emp_monitor.png'), emit=2.4))
 # =====================================================================================================================
 # S2 · f317–703 · THE DEAL (office): LEAD seated across the desk, EMP behind it
