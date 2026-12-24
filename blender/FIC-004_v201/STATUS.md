@@ -83,3 +83,5 @@
   - teeth and tongue hidden, mouth interior darkened, and the frown held on f1–45, which fixes a red lip-slit mark under the moustache on the hook frame;
   - camera raised 5 cm on the opening framing.
 - My range 1 (f1–803) is rendering: about 12 s/frame, ETA about 02:55 UTC. Ranges 2–4 are for the helper sessions.
+
+## 00:13 UTC: range 1 at 155/402 frames (f1-309), about 13 s/frame, ETA about 03:00 UTC. Watched f1-191: clean. No helper segments on the branch yet.
