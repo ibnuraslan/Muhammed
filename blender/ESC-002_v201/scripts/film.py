@@ -361,7 +361,7 @@ TRAIL = OB['WireTrail']
 for f in range(LAP_A, LAP_B + 1, 2):
     TRAIL.data.bevel_factor_end = ease((f - LAP_A) / (LAP_B - LAP_A)); TRAIL.data.keyframe_insert('bevel_factor_end', frame=f)
 TRAIL.data.bevel_factor_end = 0.0; TRAIL.data.keyframe_insert('bevel_factor_end', frame=1)
-show_ranges(TRAIL, [(LAP_A - 4, J_SPACE2 - 1), (J_STAD2, FEND)])
+show_ranges(TRAIL, [(LAP_A - 4, 1992)])   # only while it is being laid + the loop closing (a glowing band on the ground near the camera otherwise)
 # MAIN root while seated: follow the cart (keys every 2 frames)
 def cart_world(f, local):
     sc.frame_set(f); vl.update(); return CARTR.matrix_world @ V(local), math.degrees(CARTR.matrix_world.to_euler().z)

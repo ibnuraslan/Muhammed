@@ -145,3 +145,9 @@
   dive back read. Fixed: the lap trail ("wrap it around a football field") was invisible from the aerial (thin, on the white touchline)
   → thick lime-glowing trail that visibly draws around the pitch. Packed file updated; every rendered frame showing the trail cleared
   (f1547–2057, f2405–2742) and both workers restarted. 260/685 second-half frames valid → ETA ≈06:20 UTC, then watch + assemble + push.
+
+## 05:48 UTC
+- Watched f1613–1665 (the lap now visibly draws round the pitch) and f2405–2597 (dive back, MAIN beside the spool, "360 m LEFT").
+  Fault: with the thicker glowing trail, the near-ground shots showed a big glowing band across the ground at the cart (director
+  rule 1: no stray glows) → the trail is shown only while it is laid and the loop closes (hidden after the brake). Packed file updated;
+  affected frames (f1679–2057, f2405–2742) cleared, workers restarted. 321/685 valid → ETA ≈07:05 UTC.
