@@ -41,13 +41,13 @@ C = []
 # camera moves (soft air on whips and the push-throughs); the yellow ring pops; the sea (S7-S8, water on screen); the drone (S7, on
 # screen); the drone camera's shutter as the viewfinder brackets flash (S8).
 C += [(1, 'whoosh2', -28), (40, 'cloth', -29), (90, 'cloth', -29), (140, 'cloth', -29)]
-C += [(212, 'cloth', -25), (216, 'whoosh', -21), (300, 'whoosh2', -30)]
+C += [(212, 'cloth', -25), (216, 'whoosh', -21), (316, 'cloth', -28), (346, 'cloth', -29)]
 C += [(432, 'whoosh2', -27), (457, 'tick', -21), (524, 'cloth', -26), (570, 'cloth', -25), (614, 'tick', -21)]
 C += [(659, 'whoosh2', -27), (700, 'cloth', -27), (740, 'cloth', -28), (780, 'whoosh2', -29), (803, 'tick', -21)]
 C += [(869, 'whoosh2', -28), (917, 'tick', -21), (975, 'whoosh2', -27), (1010, 'cloth', -28)]
 C += [(1080, 'cloth', -24), (1250, 'whoosh', -22)]
-C += [(1297, 'whoosh2', -20), (1297, 'waves2', -25, 0.0, 8.15), (1300, 'drone', -23, 0.0, 3.55), (1440, 'whoosh2', -29)]
-C += [(1586, 'tick', -24), (1626, 'shutter', -15), (1734, 'whoosh2', -30)]
+C += [(1297, 'whoosh2', -20), (1297, 'waves2', -25, 0.0, 1.8), (1300, 'drone', -23, 0.0, 1.75), (1490, 'cloth', -28)]
+C += [(1576, 'waves2', -25, 3.0, 1.2), (1580, 'tick', -24), (1626, 'shutter', -15), (1648, 'cloth', -28), (1745, 'cloth', -28)]
 C += [(1787, 'whoosh2', -22), (1900, 'cloth', -28), (2003, 'tick', -21), (2025, 'cloth', -26), (2045, 'cloth', -29), (2078, 'cloth', -29)]
 for c in C: cue(*c)
 pk = np.abs(mix).max()

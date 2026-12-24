@@ -53,3 +53,20 @@ Branch `claude/wtf-016-v201`. Nothing has been sent to the client. No paid rende
   3. S4 two-shot (f659–735) is a similar slow push before the move into the print.
 - MAIN screen share: S1–S3, S6, S9 + the young MAIN in the print/flashback ≈ 70 % of the film.
 - Nothing sent to the client. No paid renders. Package unchanged since md5 d4b373ad716fa4d6931fc84b30a0b9f9.
+
+# v202 (director review of v201: FAIL on pacing/opening) — 22:18 UTC Dec 24
+v201 left untouched. v202 = the v201 package patched by `scripts/v202_patch.py` (md5 d600addc2b02f363d3a96802e381e4cf); only the changed ranges were re-rendered
+(f1–431, f521–657, f1251–1849: 585 preview frames, 4 helper sessions + this session) and spliced into the v201 segments (`segments/`;
+originals and patches kept locally in segments/orig, segments/patches).
+- **0:00–0:01 opened on legs** → S1 now opens on MAIN's upper body/face in the doorway with a push-in (f1–186).
+- **5.25–10.0 s: ~4.75 s of print/swimmers without a character** → print push f238–315 (1.3 s, ends 5.25 s), NEW S2b f316–431 =
+  MAIN's reaction close-up (push-in, brows up/stunned), print push + ring 1 f432–520 (**1.5 s**), side-by-side with MAIN + the point from f521.
+- **21.25–30.0 s: ~9 s of aerial** → aerial cut to **3.0 s in two moving pieces**: S7 f1297–1405 (1.8 s, rising with the drone) and S8
+  f1576–1647 (1.2 s, drone POV rising, brackets close, shutter on "captured"), intercut with the family reacting in the room: S7b f1406–1575
+  MAIN on the call looks up at the print (push-in), S8b f1648–1786 the daughter turns to her father and laughs (push-in). The phone stays in
+  his hand through these shots (released on the cut to S9). Brackets now only in S8.
+- MAIN's teeth sit visibly between his lips in tight frontal close-ups (rig trait, also faintly in v201 S6): hidden only in S2b and S7b;
+  expressions there are brow-only (eyes_wide made the eyes look googly). SFX re-timed to the new cuts (waves/drone only while on screen).
+- Watched: every frame of the six re-rendered patches (contact pages) + the assembled preview at each new cut. Style gate **PASS 4/5**,
+  audio peak −6.6 dBFS, 37.0 s. Previews: `WTF-016_v202_preview_540.mp4`, `WTF-016_v202_preview_2K.mp4`.
+- Still open from v201 (not in this review): the S6 phone hand reads slightly chunky; the S9 wide is a slow drift.
