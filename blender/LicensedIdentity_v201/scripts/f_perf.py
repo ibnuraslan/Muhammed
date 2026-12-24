@@ -32,7 +32,7 @@ LID.rotation_euler = (math.radians(-12), 0, 0)
 # put the laptop on the apartment coffee table (screen toward the couch, +Y), hide the set's GLB laptop + screen
 if APT['laptop']: APT['laptop'].hide_render = True
 APT['lscreen'].hide_render = True
-LAP.location = LOC(AO, 0, 0.50, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))   # 12 cm onto the table: after the seat fit his knees reached the old spot
+LAP.location = LOC(AO, 0, 0.62, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))
 # pad + EMP monitor atlases on the office set
 PADS = PR.screen_multi('Pad_Screen', 0.12, 0.2, 0.0, [U('pad_idle.png'), U('pad_invalid.png'), U('pad_ok.png')], C_PROP, 2.5)
 PADS.location = LOC(OO, OFF['PADX'], OFF['Y0'] + 0.054, 1.25); PADS.rotation_euler = (math.radians(90), 0, math.radians(180))
@@ -401,7 +401,7 @@ def typing(f0, f1, step=5):
     for f in range(f0, f1 + 1, step):
         for s, sg in (('R', -1), ('L', 1)):
             up = 0.012 if (k + (s == 'L')) % 2 else 0.0
-            LEAD.hand(s, f, LAPC + V((sg * 0.07 * -1 + 0.01 * math.sin(k), 0.02, 0.0)) + V((0, 0, KEYZ - LAPC.z + 0.03 + up)), V((0, -1, -0.35)), V((0, 0, -1)), 1.0, 'out')
+            LEAD.hand(s, f, LAPC + V((sg * 0.07 * -1 + 0.01 * math.sin(k), 0.07, 0.0)) + V((0, 0, KEYZ - LAPC.z + 0.03 + up)), V((0, -1, -0.35)), V((0, 0, -1)), 1.0, 'out')
             LEAD.grip(f, s, 'relaxed')
         k += 1
 def lap_rest(f):

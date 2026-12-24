@@ -238,3 +238,18 @@ Plan:
 - Range 1 is nearly complete (685/725, last chunk running). Watched: booth, office S2, street, café, thief scene.
 - No helper segments on the branch. Ranges 2–4 alone ≈ 2170 frames × ~15 s ≈ 9 h → full preview ≈ 13:00 UTC.
 - The final packed blend is re-made from the final build once all frames are watched (package.py now verified identical to its build).
+
+## 04:45 UTC (T+16:58): draft scan before full render
+- Range 1 is complete and pushed (`segments/seg_317_1765.mkv`).
+- Apartment, from watching:
+  - his knees had reached the laptop after the seat fit, and the typing hands couldn't reach the keys;
+  - moving the laptop broke the screen close-ups (the camera ended up inside his body), so that move is reverted;
+  - fix: deeper lean for the typing shot, hands on the near-edge keys, and both laptop close-ups from a low side angle (one camera sat inside his knees).
+  - Build 20 is running.
+- New step: a **draft scan** (270 px, 2 spp, every 12th frame) of ranges 2–4 before the full render, so camera/framing faults are fixed in one batch instead of after hours of rendering.
+  - The first office drafts (f2503–2700) already show 3 faults to fix:
+    - a white glare over his eyes through the glass at f2503–2515;
+    - one arm out sideways at f2527–2539;
+    - the top of his head cropped at f2599–2623.
+  - The office section f2503–6005 (58% of the film) has not been watched yet in any build.
+- Honest ETA: draft scan + fixes ≈ 2 h, then ranges 2–4 ≈ 9 h of rendering here → full watched preview ≈ 16:00 UTC Dec 24, unless helper segments arrive (none on the branch).
