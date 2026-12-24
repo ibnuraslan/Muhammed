@@ -17,3 +17,16 @@ Director review of the v201 preview (03:36) failed it; v202 re-renders only the 
 - Audio: -6.0 dBFS peak, extended with silence under the end card.
 - Re-rendered (odd film frames): 1-431, 757-1293, 1399-1459, 1557-1605, 1799-1847, 1999-2171 (653 preview frames); the rest is v201.
 - Not changed: the style gate (v201 scored 3/5; the aqua sky should help the cool-blue metric; re-measured on the v202 preview).
+
+## 05:30 UTC: v202 preview + 2K done (watched)
+- All 653 re-rendered preview frames watched on contact pages; every v201/v202 segment join checked (no jumps); the end card checked.
+- `WTF-011_v202_preview_540.mp4` (37.7 s = 36.2 s film + 1.5 s end card, VO + SFX + captions, peak -6.1 dB), `WTF-011_v202_2K_1440x2560.mp4` (66 MB).
+- Verified: aqua sky with no clouds in the exteriors; no outlines anywhere; OLDER on screen through the stretches that were flagged (f125-179
+  over his shoulder, f180-340 on the phone); MAIN in frame through the cable beat; the ending is a character beat (MAIN in dread under the
+  beams, pull-out to both floors with WOMAN above), then the end card.
+- **Style gate still 3/5:** cool-blue frames up from 3% to 16% (25% needed), contrast up from 0.176 to 0.181 (0.185 needed). Only the
+  re-rendered frames carry the new sky, and the interiors are warm. Passing needs a cooler interior palette (sky-blue upstairs walls,
+  cooler den fill) and a steeper curve, applied to the whole film, which means a full re-render (~2.2 h).
+- Remaining brief glimpses (as v201): MAIN's legs under the floor slab at f1181-1193 while the camera rises; MAIN's head out of frame for
+  ~2 preview frames at f1075 during a camera move; the f341-376 hatch hold (shudder + police wash) has no character.
+- Status: ON HOLD (style gate). Nothing sent to the client; no paid renders.
