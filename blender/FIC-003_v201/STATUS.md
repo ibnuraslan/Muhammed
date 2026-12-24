@@ -154,3 +154,12 @@
   brown noise at -42 dB on interiors only (no hiss); hook checked: frame 1 is MAIN mid-action with a push-in (passes).
   Aqua sky rule: not applicable (the film is in orbit, with no sky).
 - Re-render: range 1 redo from 333 (queued, from v13) covers 357-520; range 2 frames 1079-1247 queued for a patch from v13.
+
+## 08:41 UTC: range 4 first half watched, mother fault found
+- Watched 2359-2737 (v12): the home build-up and the porch/door push read well, but at 2607-2613 the opening door leaf
+  sweeps THROUGH the mother (she stood 0.83 m from the hinge of a 1.16 m leaf), and she glides onto the porch with no leg
+  motion, during "and his mother" rather than on "steps outside".
+- Fix (build v14, scripts/patch_mother_walk.py on the retimed package): she waits 1.53 m from the hinge (clear of the
+  arc), then walks three real steps from 2690, crossing the threshold on "steps outside" (2783-2823) and stopping on her
+  old porch mark at 2800 (later framing unchanged). Test frames rendering now; range 4 frames from 2541 to ~2830 will be
+  re-rendered from v14.
