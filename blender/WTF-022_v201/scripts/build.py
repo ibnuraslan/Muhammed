@@ -535,7 +535,9 @@ relaxed('L', 1069)
 # --- S9 (1304-1605): one finger up for "one second", follows the sweep ring with his head
 relaxed('R', 1304); relaxed('R', 1460); key_ik('R', 1495, (0.30, -0.24, 1.42), pole=(-0.2, -0.7, 0.9)); key_ik('R', 1560, (0.31, -0.23, 1.44), pole=(-0.2, -0.7, 0.9)); relaxed('R', 1600)
 CH.grip(rig, 1304, 'R', 'relaxed'); CH.grip(rig, 1470, 'R', 'relaxed'); CH.grip(rig, 1492, 'R', 'point'); CH.grip(rig, 1565, 'R', 'point'); CH.grip(rig, 1595, 'R', 'relaxed')
-body_pose(1304, (0, 0, 0), (-4, 4, 0), (-6, 6, 0)); body_pose(1340, (0, 0, 0), (-8, 8, 0), (-12, 12, 0)); body_pose(1370, (0, 0, 0), (-2, 2, 0), (4, 0, 0)); body_pose(1400, (0, 0, 0), (-6, 10, 0), (-8, 14, 0)); body_pose(1440, (0, 0, 0), (-8, 4, 0), (-12, 6, 0)); body_pose(1500, (0, 0, 0), (-6, 0, 0), (-8, 2, 0)); body_pose(1600, (0, 0, 0), (-4, 6, 0), (-6, 8, 0))
+body_pose(1304, (0, 0, 0), (-4, 4, 0), (-6, 6, 0)); body_pose(1335, (-3, -7, 0), (-8, -6, 0), (-12, -10, 0)); body_pose(1362, (2, 5, 0), (-2, 6, 0), (6, 10, 0))
+body_pose(1390, (-4, -6, 0), (-6, -4, 0), (-10, -8, 0)); body_pose(1415, (1, 6, 0), (-4, 8, 0), (-6, 12, 0)); body_pose(1440, (-2, 0, 0), (-8, 4, 0), (-12, 6, 0))
+kp(1370, {'LeftShoulder': (0, 0, 0), 'RightShoulder': (0, 0, 0)}); kp(1387, {'LeftShoulder': (0, 0, 6), 'RightShoulder': (0, 0, -6)}); kp(1410, {'LeftShoulder': (0, 0, 0), 'RightShoulder': (0, 0, 0)}); body_pose(1500, (0, 0, 0), (-6, 0, 0), (-8, 2, 0)); body_pose(1600, (0, 0, 0), (-4, 6, 0), (-6, 8, 0))
 # --- S10 (1606-1823) at P2 facing the bench: bends to the eyepiece, palms flat on the desk either side
 DESK_Z = 0.91
 relaxed('R', 1606); relaxed('L', 1606); body_pose(1606, (0, 0, 0), (0, 0, 0), (0, 0, 0))
