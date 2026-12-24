@@ -41,3 +41,10 @@
   overhang); bottle cap now off while pouring. Ranges f145-435 are re-rendered from the final package.
 - Progress: 472 / 1005 preview frames (range 4 nearly done, range 3 at 52/251, range 2 starts next). Measured ~7 frames/min with
   2-3 local workers. ETA all frames ~03:15 UTC, then join, mix, captions, watch every frame, 2K. About 30 min past the 4-hour target.
+
+## 02:35 UTC (T+3:40)
+- Watched f505-611 (calendar, bed), f1007-1105 (POV chart, penlight two-shot) and f1873-2009 (ending): fixed the mirrored month name on
+  the back of the flipping calendar pages and the 0.3 s empty tilt to the pillows (hard cut to MAIN at f575). Re-packaged; verified the
+  file is identical to the rendered frames from f596 on (camera / rig < 1 mm).
+- Segment 1509-2010 pushed. Range 1 is being re-rendered for the cap fix (f145-261). The two queue workers were stopped by the 2 h
+  background limit; restarted (they resume from the frames on disk). Remaining ~425 preview frames, ETA ~03:45 UTC, then assembly.
