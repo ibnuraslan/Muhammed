@@ -87,7 +87,8 @@ shot([(961, HW(-2.22, 0.02, 1.80), HW(-2.6, 1.35, 1.36), 30, 5.0),
 bpy.context.view_layer.update(); SCRW = scr.matrix_world.translation.copy(); SCRN = (scr.matrix_world.to_3x3() @ V((0, 0, 1))).normalized()
 shot([(1075, HW(0.60, -1.30, 1.95), EYE(1075), 30, 4.5),
       (1150, HW(0.68, -1.33, 1.92), EYE(1150), 30, 4.5),
-      (1190, HW(0.75, -1.30, 1.85), SCRW, 32, 5.0),
+      (1189, HW(0.70, -1.34, 1.92), EYE(1189), 31, 4.5)])
+shot([(1190, SCRW + SCRN * 1.75 + Z * 0.20 + (HL.to_3x3() @ V((0.35, 0, 0))), SCRW, 35, 5.6),
       (1240, SCRW + SCRN * 1.45 + Z * 0.15 + (HL.to_3x3() @ V((0.25, 0, 0))), SCRW, 35, 5.6),
       (1296, SCRW + SCRN * 1.02 + Z * 0.05 + (HL.to_3x3() @ V((0.08, 0, 0))), SCRW, 35, 5.6)])
 # ---- Sh8 truck along the sideboard photos (tags pop), then his face from the sideboard side
