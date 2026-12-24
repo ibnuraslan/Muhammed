@@ -121,3 +121,15 @@
   with the pour for the first 2 s, rising to the ladle with MAIN still in frame (checked on test frames). Packed file updated
   (change confined to f1–131); the opening is re-rendering now (≈03:15) and will replace those frames in seg_1_685.
 - Known limits logged for review: aqua no-cloud sky rule not met (cloudy HDRI); in the "360 m" beat MAIN sits at the left frame edge.
+
+## 03:15 UTC: PARTIAL preview pushed (first half only; NOT a delivery)
+- Opening re-rendered for the client HOOK rule (push-in on MAIN + the pour for the first 2 s) and spliced into `segments/seg_1_685.mkv`
+  (new frames converge pixel-exactly with the old ones by f161).
+- `ESC-002_v201_preview_PARTIAL_f1-1371.mp4` (540×960, 24.9 s = film f1–1371 + the 2 s credit end card) and
+  `ESC-002_v201_2K_PARTIAL_f1-1371.mp4` (1440×2560 upscale), with the client VO (cut at 22.9 s), SFX (−6 dB under the VO, −6.5 dB
+  peak) and the fixed-style captions. Every source frame watched; assembled video checked at 2 fps (captions on their beats, seamless
+  join, end card); style_check **PASS 5/5**.
+- **Missing: f1373–2742 (ranges 3–4).** No helper segments reached the branch. The full preview + 2K follow as soon as those
+  segments exist (`scripts/assemble_final.sh segments/ CAPS MIX.wav OUT`); this session can render them itself in ≈4 h.
+- Known limits: aqua no-cloud sky rule not met (cloudy HDRI); "360 m" beat has MAIN at the left frame edge; the line-in-space holds a
+  similar framing for ≈3.5 s (slow drift).
