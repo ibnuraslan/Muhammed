@@ -85,3 +85,9 @@
   updated again (change confined to f371–395, range 1); f371–395 re-render chained after range 1.
 - Timeline: range 1 ≈01:35, fix ranges (f371–395 + f697–957 over the helper segment) ≈02:15, then concat + watch + 2K.
 - **No helper segments on the branch yet (00:40).** Without ranges 687–2742 the preview cannot be completed by 03:04.
+
+## 01:05 UTC
+- Watched range 1 f211–571: pool, wire shot, macro, the look-down on MAIN and the sky/space transition read; one more fault fixed —
+  the climb through the skylight brushed the roof truss and the yellow pulley (≈0.3 s of blur, f511–529) → routed 1 m clear.
+  Packed file updated (change confined to f473–553); f371–395 + f473–553 re-render chained after range 1 (≈01:20).
+- Range 1: 233/343 valid. Fix range f697–957 (over the helper segment) chained too. **Still no helper segments (01:05).**
