@@ -32,7 +32,7 @@ LID.rotation_euler = (math.radians(-12), 0, 0)
 # put the laptop on the apartment coffee table (screen toward the couch, +Y), hide the set's GLB laptop + screen
 if APT['laptop']: APT['laptop'].hide_render = True
 APT['lscreen'].hide_render = True
-LAP.location = LOC(AO, 0, 0.62, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))
+LAP.location = LOC(AO, 0, 0.50, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))   # 12 cm onto the table: after the seat fit his knees reached the old spot
 # pad + EMP monitor atlases on the office set
 PADS = PR.screen_multi('Pad_Screen', 0.12, 0.2, 0.0, [U('pad_idle.png'), U('pad_invalid.png'), U('pad_ok.png')], C_PROP, 2.5)
 PADS.location = LOC(OO, OFF['PADX'], OFF['Y0'] + 0.054, 1.25); PADS.rotation_euler = (math.radians(90), 0, math.radians(180))
@@ -408,12 +408,12 @@ def lap_rest(f):
     for s, sg in (('R', -1), ('L', 1)):
         LEAD.hand(s, f, LAPC + V((sg * -0.10, -0.06, 0.04)), V((0, -1, -0.3)), V((0, 0, -1)), 1.0, 'out'); LEAD.grip(f, s, 'relaxed')
 typing(1631, 1765); lap_rest(1775); lap_rest(2154)
-LEAD.body(1631, 26, 10, 0, 0); head_drift(LEAD, 1640, 1815, (0, 14, 0, 0), (3, 5, 2), 18, 21, lean=28)
+LEAD.body(1631, 34, 10, 0, 0); head_drift(LEAD, 1640, 1815, (0, 14, 0, 0), (3, 5, 2), 18, 21, lean=36)
 fseq(LEAD, 1631, 1815, 'confused', 18); LEAD.fb(1700, 'frown_s', 6); LEAD.fb(1760, 'annoyed_s', 6); LEAD.fb(1790, 'eyeswide', 5)
 blinks_every(LEAD, 1631, 2502)
 PR.set_state(LAPS, 1, 0); PR.set_state(LAPS, 1766, 1); PR.set_state(LAPS, 1786, 2)
 # S9 g / S10: horror, finger frozen over the trackpad, hand over mouth, slam f2490
-LEAD.body(2091, 18, 6, 0, 0); LEAD.body(2110, 10, 2, 0, -2); LEAD.body(2150, 12, 4, 0, 0)
+LEAD.body(2091, 26, 6, 0, 0); LEAD.body(2110, 18, 2, 0, -2); LEAD.body(2150, 20, 4, 0, 0)
 fseq(LEAD, 2091, 2154, 'fear', 16); LEAD.fb(2105, 'horror', 5)
 TPAD = LAPC + V((0, 0.065, 0.0)) * -1 * -1
 for f in (2155, 2195, 2240):
@@ -433,8 +433,8 @@ for s, sg in (('R', -1), ('L', 1)):
 LID.rotation_euler = (math.radians(-12), 0, 0); LID.keyframe_insert('rotation_euler', frame=1); LID.keyframe_insert('rotation_euler', frame=2484)
 LID.rotation_euler = (math.radians(-95), 0, 0); LID.keyframe_insert('rotation_euler', frame=2491)
 PR.set_state(LAPS, 2246, 3)
-LEAD.body(2155, 20, 14, 0, 0); LEAD.body(2200, 16, 8, -6, 2); LEAD.body(2230, 14, 4, 6, -2); LEAD.body(2290, 20, 16, 0, 0)
-LEAD.body(2350, 4, -6, 0, 0); LEAD.body(2400, 6, 2, -4, 2); LEAD.body(2440, 18, 14, 0, 0); LEAD.body(2470, 22, 6, 0, 0); LEAD.body(2492, 26, 10, 0, 0)
+LEAD.body(2155, 28, 14, 0, 0); LEAD.body(2200, 24, 8, -6, 2); LEAD.body(2230, 22, 4, 6, -2); LEAD.body(2290, 28, 16, 0, 0)
+LEAD.body(2350, 12, -6, 0, 0); LEAD.body(2400, 14, 2, -4, 2); LEAD.body(2440, 26, 14, 0, 0); LEAD.body(2470, 30, 6, 0, 0); LEAD.body(2492, 34, 10, 0, 0)
 fseq(LEAD, 2155, 2502, 'fear', 15); LEAD.fb(2230, 'sad_s', 5); LEAD.fb(2296, 'eyeswide', 5); LEAD.fb(2377, 'horror', 6); LEAD.fb(2454, 'surprise_peak', 5); LEAD.fb(2470, 'horror', 5)
 # ---- S9 bank (CCTV) with the hoodie copy (DOUBLE in 'hoodie' mode)
 for o in DMP.values():
