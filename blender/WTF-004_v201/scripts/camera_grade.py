@@ -34,8 +34,9 @@ ck(5, 436, R + V((1.3, 0.2, 1.55)), R + V((0.4, 2.2, 0.6)), 30, 5.6); ck(5, 474,
 # S6 bedroom calendar, tilt down to the bed
 CALP = OB['Calendar'].location.copy()
 ck(6, 475, CALP + V((0.05, -1.10, -0.15)), CALP + V((0, 0, -0.2)), 45, 5.6); ck(6, 560, CALP + V((0.0, -1.00, -0.18)), CALP + V((0, 0, -0.22)), 48, 5.6)
-ck(6, 594, CALP + V((-0.2, -1.05, -0.35)), CALP + V((-0.6, -0.4, -0.75)), 40, 4)
+ck(6, 574, CALP + V((-0.05, -1.04, -0.22)), CALP + V((-0.15, 0, -0.30)), 46, 5.6)
 # S7 MAIN waking: high side, push in
+ck(65, 575, V((80.85, 1.25, 1.50)) + V((0.05, -0.04, 0.03)), hm(595, 0.0, 0.0), 38, 4); ck(65, 594, V((80.85, 1.25, 1.50)) + V((0.01, -0.01, 0.006)), hm(595, 0.0, 0.0), 39.6, 4)
 ck(7, 595, V((80.85, 1.25, 1.50)), hm(595, 0.0, 0.0), 40, 4); ck(7, 726, V((80.60, 1.45, 1.42)), hm(726, 0.0, 0.0), 58, 4)
 # S8 clinic: over his shoulder to the chart, dolly round to profile
 CH = OB['EX_eyechart'].matrix_world.translation if False else V((22.78, 1.40, 1.60))

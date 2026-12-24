@@ -23,9 +23,9 @@ def vis(o, ranges):
         for a, b in ranges: key_hide(ch_, a, False); key_hide(ch_, b + 1, True)
 
 # ---------------------------------------------------------------- shots (film frames)
-SH = {1: (1, 88), 2: (89, 144), 3: (145, 262), 4: (263, 363), 5: (364, 474), 6: (475, 594), 7: (595, 726), 8: (727, 864),
+SH = {1: (1, 88), 2: (89, 144), 3: (145, 262), 4: (263, 363), 5: (364, 474), 6: (475, 574), 65: (575, 594), 7: (595, 726), 8: (727, 864),
       9: (865, 1017), 10: (1018, 1149), 11: (1150, 1353), 12: (1354, 1554), 13: (1555, 1689), 14: (1690, 1899), 15: (1900, FEND)}
-SET_OF = {1: 'RIVER', 2: 'RIVER', 3: 'RIVER', 4: 'EYE', 5: 'RIVER', 6: 'BED', 7: 'BED', 8: 'EXAM', 9: 'EXAM', 10: 'EXAM',
+SET_OF = {1: 'RIVER', 2: 'RIVER', 3: 'RIVER', 4: 'EYE', 5: 'RIVER', 6: 'BED', 65: 'BED', 7: 'BED', 8: 'EXAM', 9: 'EXAM', 10: 'EXAM',
           11: 'EYE', 12: 'EYE', 13: 'EYE', 14: 'EYE', 15: 'EYE'}
 
 # ---------------------------------------------------------------- characters (reuse the IK set-up saved in the C25 file)
@@ -58,8 +58,8 @@ M_BED = (79.93, 0.42, 0.665, -90, -84)              # lying on his back, head on
 M_STOOL = (19.45, 0.75, 0, 0)                       # exam stool (C25 measured seat), facing the chart (+X)
 W_DOC0 = (18.75, 1.95, 0, -40)                      # by the desk (background, S8)
 W_EXAM = (19.98, 1.22, 0, -135)                     # beside his left shoulder, facing his face (S10)
-M.stance(1, *M_RIV); M.stance(595, *M_BED); M.stance(727, *M_STOOL); M.stance(1150, *M_STOOL)
-M.legs(1, 'stand'); M.legs(594, 'stand'); M.legs(595, 'lie'); M.legs(726, 'lie'); M.legs(727, 'sit_stool'); M.legs(FEND, 'sit_stool')
+M.stance(1, *M_RIV); M.stance(575, *M_BED); M.stance(727, *M_STOOL); M.stance(1150, *M_STOOL)
+M.legs(1, 'stand'); M.legs(574, 'stand'); M.legs(575, 'lie'); M.legs(726, 'lie'); M.legs(727, 'sit_stool'); M.legs(FEND, 'sit_stool')
 W.stance(1, 18.75, 1.95, 0, -40); W.stance(1018, *W_EXAM)
 W.legs(1, 'stand'); W.legs(FEND, 'stand')
 # blanket: legs to the waist only, raised so the legs stay under it; hide the bedroom asset laptop
@@ -108,7 +108,7 @@ for f, e, r in ((1, 'concentrate', 6), (24, 'focus', 6), (41, 'surprise', 3), (4
     M.fb(f, e, r)
 M.BLINKS = [12, 150, 330, 450, 560, 700, 760, 840, 990, 1080, 1140]
 M.lid_hold = {1: (0.0, 0.0), 41: (0.95, 0.15), 60: (0.85, 0.1), 140: (0.55, 0.05), 263: (0.45, 0.0), 364: (0.12, 0.0), 475: (0.0, 0.0),
-              595: (1.0, 1.0), 640: (0.0, 0.0), 727: (0.35, 0.0), 1018: (0.0, 0.0)}
+              575: (1.0, 1.0), 595: (1.0, 1.0), 640: (0.0, 0.0), 727: (0.35, 0.0), 1018: (0.0, 0.0)}
 # S3 (145-262) rod set down in a forked stick (hard cut), right fist pours the bottle over his tilted left eye
 for f, lc in ((145, (0.30, 0.14, 1.72)), (175, (0.26, 0.10, 1.86)), (230, (0.26, 0.10, 1.87)), (262, (0.28, 0.12, 1.80))):
     M.hand_local('L', f, lc, (0.3, -0.5, -0.8), (0.0, 1.0, 0.0), 1.0, 'out'); M.grip(f, 'L', 'fist')
@@ -153,13 +153,20 @@ for i, f0 in enumerate((T(8.30), T(8.62), T(8.94))):
     for f, a in ((1, 0.0), (f0, 0.0), (f0 + 9, 120.0), (f0 + 14, 178.0)):
         hg.rotation_euler = (math.radians(-a), 0, 0); hg.keyframe_insert('rotation_euler', frame=f)
     vis(hg, [(1, f0 + 14)])
-vis(CAL, [(475, 594)])
+vis(CAL, [(475, 574)])
+for i in range(4):                                   # page backs are plain paper (no mirrored month name)
+    m_ = OB[f'CalPage{i}'].data.materials[0]; Nm = m_.node_tree.nodes; Lm = m_.node_tree.links
+    pb_ = Nm['Principled BSDF']; geo = Nm.new('ShaderNodeNewGeometry'); src_ = pb_.inputs['Base Color'].links[0].from_socket
+    mx_ = Nm.new('ShaderNodeMix'); mx_.data_type = 'RGBA'; Lm.new(geo.outputs['Backfacing'], mx_.inputs['Factor'])
+    Lm.new(src_, mx_.inputs[6]); mx_.inputs[7].default_value = (0.93, 0.92, 0.89, 1); Lm.new(mx_.outputs[2], pb_.inputs['Base Color'])
+    if pb_.inputs['Emission Color'].links: Lm.new(mx_.outputs[2], pb_.inputs['Emission Color'])
 # MAIN in bed (595-726): eyes shut -> wince awake on "waking up" -> right palm hovers over the forehead on "headaches"
+M.rest('R', 575); M.rest('L', 575); M.grip(575, 'R', 'relaxed'); M.grip(575, 'L', 'relaxed')
 M.rest('R', 595); M.rest('L', 595); M.grip(595, 'R', 'relaxed'); M.grip(595, 'L', 'relaxed')
-M.body(595, 0, 0, 0); M.body(626, 0, -6, -8); M.body(660, 2, -10, -14, -4); M.body(700, 2, -12, -10, -4); M.body(726, 2, -10, -12, -3)
+M.body(575, 0, 0, 0); M.body(595, 0, 0, 0); M.body(626, 0, -6, -8); M.body(660, 2, -10, -14, -4); M.body(700, 2, -12, -10, -4); M.body(726, 2, -10, -12, -3)
 for f, lc in ((650, (0.10, -0.06, 1.70)), (668, (0.12, -0.05, 1.72)), (700, (0.12, -0.05, 1.715)), (726, (0.11, -0.05, 1.71))):
     M.hand_local('R', f, lc, (-0.2, 0.9, 0.4), (0.9, 0.0, -0.3), 1.0, 'high'); M.grip(f, 'R', 'cup')
-for f, e, r in ((595, 'neutral', 2), (626, 'squint', 8), (650, 'hurt', 6), (668, 'concern_peak', 6), (700, 'hurt', 8)):
+for f, e, r in ((575, 'neutral', 2), (595, 'neutral', 2), (626, 'squint', 8), (650, 'hurt', 6), (668, 'concern_peak', 6), (700, 'hurt', 8)):
     M.fb(f, e, r)
 # ================================================================ S8-S10 clinic
 # S8 (727-864): squints at the chart from the stool; S10 (1018-1149) the doctor shines the penlight into his left eye
