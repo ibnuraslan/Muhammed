@@ -297,3 +297,12 @@ branch claude/c27-fortyfruit-v201 with the hair/skin fix from claude/c32-highway
 meaningfully. He plays the lead wherever the story allows. When the story's lead must be someone else (e.g. a woman), he is
 written in as a visible on-screen role (neighbour, doctor, witness, scientist, official, narrator-on-screen), never a background
 extra. Every director plan must state his role and his screen share. A film without him fails review.
+
+## Camera rotation keys: use quaternions, not Euler (C29, Dec 24 2026)
+A look-at camera keyed per frame with `to_track_quat().to_euler()` can jump to the twin Euler solution (x>90° vs y=±180°)
+between two frames. The pose on each frame is identical, but the in-between rotation spins the camera. With motion blur, that
+renders a whole frame of streaks (C29 f377, f1447–1451, f1518). `make_compatible()` does not catch it. Key
+`rotation_quaternion` with sign continuity (`if prev.dot(q) < 0: q.negate()`). Check: compare slerp(f, f+1) with the
+sub-frame rotation at f+0.5 over the whole film; only shot cuts may differ.
+When moving characters for a posture change, re-check every low or close camera in that shot: C29's S07 feet camera
+ended up inside a squatting student who had replaced a crawling one.
