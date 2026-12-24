@@ -517,7 +517,7 @@ try:
     HAT = AS.glb('partyhat', 0.15, 'z')
 except Exception as e: print('hat', e); HAT = None
 HATS = []
-for a, f_from, f_to, tint in ((wA, 1367, 3510, None), (sA, 1, 2897, None)):
+for a, f_from, f_to, tint in ((wA, 1367, 2582, None), (sA, 1, 2582, None)):
     if HAT is None: break
     h = AS.place(HAT, C_P, (0, 0, 0), name='Hat_' + a.name); tint_mats(h)
     rig = a.rig
@@ -812,4 +812,12 @@ if CAR:
     consts_ok = True
 for o_ in CAR_MESHES:
     if o_.name.startswith('Object_51'): show_ranges(o_, [(1, 2835)])      # side glass shatters at the impact
+# actors exist only in their own scenes (sets are 40 m apart; a hidden room would leave its actors standing in the open)
+def _hide_actor(a, ranges):
+    for o_ in a.rig.children_recursive:
+        if o_.type == 'MESH' and not o_.hide_render:
+            show_ranges(o_, ranges)
+_hide_actor(wA, [(1, 2582)])
+_hide_actor(sA, [(1, 2582), (2898, 3510)])
+_hide_actor(oA, [(1, 1366)])
 print('PERF_DONE')

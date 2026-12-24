@@ -104,3 +104,12 @@
   ≈ 6.5 frames/min → all frames ≈ 04:00 UTC, then assemble (VO + SFX + captions), full watch, 2K, package from build 10.
 - Watched so far, all clean: the over-the-head move (no lens blocker now), chef carry/set-down, the matched cake top-down
   (no head intrusion), panic CU, car/red light/impact/airbag (ending pending).
+
+## 02:00 UTC
+- New SEATING / NATURAL POSTURE rules read (CAST_AND_BRIEF 2369d772). Seated set-ups checked with stills from the side, 3/4-back
+  and front (`work/seat/`): restaurant (MAIN, soup woman), party table (MAIN), car (MAIN, passenger-side and rear views). All pass:
+  chair fronts match the facing, the pelvis sits on the seat surface, the thighs are on the cushion, the back is clear of or touching
+  the backrest (never inside it), the feet are on the floor. No kneeling anywhere in the film (the only low poses are seated).
+- The car stills exposed a fault: the daughter and the guest stood visible 40 m away through the cross street during the car scenes
+  (their room is hidden, the actors were not). Fixed in build 12: every actor is visible only in its own scenes. Re-render VO
+  f2029–2297 from the rebuilt file (film13) once it is ready.
