@@ -1,4 +1,4 @@
-[0:v]scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0[v0];
+[0:v]zoompan=z='if(gte(it,36.75),1+0.10*min((it-36.75)/1.58,1),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=540x960:fps=30,scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0[v0];
 [v0][1:v]overlay=0:0:enable='between(t,0.000,0.879)'[v1];
 [v1][2:v]overlay=0:0:enable='between(t,0.880,1.959)'[v2];
 [v2][3:v]overlay=0:0:enable='between(t,1.960,2.699)'[v3];
@@ -38,4 +38,4 @@
 [v36][37:v]overlay=0:0:enable='between(t,34.120,34.599)'[v37];
 [v37][38:v]overlay=0:0:enable='between(t,34.600,35.739)'[v38];
 [v38][39:v]overlay=0:0:enable='between(t,35.740,37.159)'[v39];
-[v39][40:v]overlay=0:0:enable='between(t,28.330,33.330)'[v40]
+[v39][40:v]overlay=0:0:enable='between(t,36.667,38.330)'[v40]

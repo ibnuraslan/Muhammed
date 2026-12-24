@@ -45,3 +45,10 @@ Branch `claude/wtf-008-v201`. Nothing sent to the client. No paid renders.
 - Package `WTF-008_v201_60fps.blend` (92.9 MB) is the exact file the preview frames came from (preview settings in render_range.sh:
   4 spp, no motion blur; the package renders at 96 spp + motion blur, 1080×1920, f1–2300).
 - Not sent to the client. `briefs/FINAL_PACKAGES.md` left for the director to update.
+
+## 02:45 UTC Dec 24: director review → v2 (post only, no re-render)
+- CC-BY credit line removed from 27.5–33 s; it now shows only on the end card = the final tray/ruler shot (f2201–2300, 36.67–38.33 s).
+  NOTE: this replaces the LESSONS_LEARNED client rule (credit end−10…end−5 s, last 5 s clean) on the director's instruction.
+- Slow digital push-in (+10 %, ffmpeg zoompan) on the static ruler ending, 36.75 s → end.
+- `WTF-008_v201_preview_v2.mp4` (14.3 MB) + `WTF-008_v201_2K_v2.mp4` (42.2 MB). Same segments, VO/SFX mix and captions as v1.
+  The ending push is in post only (the .blend's final shot keeps its own slow camera arc).

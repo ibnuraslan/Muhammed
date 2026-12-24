@@ -52,13 +52,15 @@ for W, H in ((540, 960), (1440, 2560)):
     for f in os.listdir(d): os.remove(os.path.join(d, f))
     ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
     assert max(ws) <= 0.86 * W, max(ws)                        # one line, never touching the edges
-    pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
+    # director review v2: slow digital push-in on the static tray/ruler ending (36.75 s -> end, +10 %)
+    zp = "zoompan=z='if(gte(it,36.75),1+0.10*min((it-36.75)/1.58,1),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=540x960:fps=30"
+    pre = zp + (",scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "")
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
-# CC-BY credit line (client rule): small, centred under the captions, shown 5 s from (end - 10 s) to (end - 5 s)
+# CC-BY credit line: small, centred under the captions, on the end card only = the final tray/ruler shot, f2201-2300 (director review v2, Dec 24; replaces the end-10..end-5 window)
 END_S = float(os.environ.get('FILM_END_S', '38.33'))
 CREDIT = os.environ.get('CREDIT_LINE', '3D models CC BY 4.0 (Sketchfab): Somar52, foxart3d')
 for W, H in ((540, 960), (1440, 2560)):
@@ -70,7 +72,7 @@ for W, H in ((540, 960), (1440, 2560)):
     d.text(((W - (x1 - x0)) / 2 - x0, H * 0.905), CREDIT, font=font, fill=(255, 255, 255, 235), stroke_width=max(1, round(k)), stroke_fill=(20, 20, 20, 220))
     n = len(caps) + 1; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
     f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
-    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END_S - 10:.3f},{END_S - 5:.3f})'[v{n}]"
+    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{(2201 - 1) / 60:.3f},{END_S:.3f})'[v{n}]"
     open(f, 'w').write(g)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
 print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)
