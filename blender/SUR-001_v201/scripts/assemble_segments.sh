@@ -5,11 +5,15 @@
 set -e
 SEG=$1; CAP=$2; AUD=$3; OUT=$4; W=${5:-540}
 T=$(mktemp -d); L=$T/list.txt
-for f in $(ls $SEG/seg_*.mkv | sort -t_ -k2 -n); do echo "file '$(readlink -f $f)'" >> $L; done
+for f in $(cd $SEG && ls seg_*.mkv | sort -t_ -k2,2n | sed "s|^|$SEG/|"); do echo "file '$(readlink -f $f)'" >> $L; done
 INP=""; for p in $(ls $CAP/$W/c_*.png | sort); do INP="$INP -i $p"; done
 NC=$(ls $CAP/$W/c_*.png | wc -l)
+# GRADE: ffmpeg emulation of the compositor post grade in the .blend (HueSat sat 1.25 / value 1.07, BrightContrast +6),
+# fitted on 5 test frames rendered both ways; applied to the film only, before the captions. GRADE=null disables it.
+GRADE=${GRADE:-eq=saturation=1.60:contrast=1.10:brightness=-0.04:gamma=1.03}
+sed "1s/\[0:v\]null\[v0\]/[0:v]$GRADE[v0]/" $CAP/filter_$W.txt > $T/filter.txt
 CRF=18; [ "$W" = "1440" ] && CRF=${CRF2K:-20}
-ffmpeg -v error -y -f concat -safe 0 -i $L $INP -filter_complex_script $CAP/filter_$W.txt -map "[v$NC]" -c:v ffv1 -level 3 -pix_fmt yuv420p -r 30 $T/film.mkv
+ffmpeg -v error -y -f concat -safe 0 -i $L $INP -filter_complex_script $T/filter.txt -map "[v$NC]" -c:v ffv1 -level 3 -pix_fmt yuv420p -r 30 $T/film.mkv
 H=$((W * 16 / 9))
 ffmpeg -v error -y -loop 1 -t 2 -framerate 30 -i $CAP/endcard_$W.png -vf "scale=$W:$H,format=yuv420p" -c:v ffv1 -level 3 $T/end.mkv
 printf "file '%s'\nfile '%s'\n" $T/film.mkv $T/end.mkv > $T/l2.txt

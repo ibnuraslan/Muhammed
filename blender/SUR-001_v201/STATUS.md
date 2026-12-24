@@ -212,3 +212,14 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - fix_r4b queued: once range 4 and range 3 finish, it re-renders f3001–3185 (ward crane) and f3585–3655 clean from v13.
 - Noted, not a blocker: the foot end of the scanned bed looks slightly faceted in close ward shots.
 - Renders: r4 at f3721/3745, r3 clean 269/434.
+
+### 13:30 UTC
+- All 4 segments rendered and watched frame by frame. fix_r4b re-rendered f3001–3185 (ward crane) and f3585–3655 (ward swing) clean from v13; both checked.
+- Assembly bug fixed: `assemble_segments.sh` sorted the segments lexicographically when given an absolute path (1875, 1, 2811, 939). It now sorts numerically on the start frame.
+- **Style gate:** the ungraded render failed (2/5). Added the STYLE_BIBLE post grade to the .blend (v14): compositor `SUR_Grade` with HueSat 1.25 / value 1.07 and BrightContrast +6. The compositor device is saved as CPU; GPU-less headless Blender exits silently otherwise.
+  The preview applies a fitted ffmpeg emulation of that grade. **style_check: PASS 5/5.**
+- Audio: peak −6.5 dB, mean −27.6 dB.
+- Full watch of the assembled 540 preview (VO, SFX, captions, end card), contact pages at 10 fps over the whole film: order, sync and captions OK; the end card has the credit line only.
+- Checked and accepted: a dark slit as the bone flap lifts (f1749–1761). Ray-cast shows it is the unlit skull cavity, not a missing material.
+- 2K made: 1440×2560, 85 MB. Full-res test frames from the final file: f203 clean (804 s on a shared CPU); f1753 and f3619 rendering.
+- Status: **ON HOLD for director review.** Nothing sent to the client.

@@ -1,4 +1,10 @@
-# TIMING: SUR-001_v201 (no VO yet)
+# TIMING: SUR-001_v201
+
+> **Superseded: the film is now retimed to the client VO.** Final range **1–3745 @ 60 fps** (VO 0.00–59.30 s + a 2.8 s S17 tail).
+> Anchors: `timing/SUR-001.anchors.json`; transcript: `timing/SUR-001_VO.words.json`. The VO stops after "...move his arms and legs";
+> the last two script lines (B26–B27) are not in the recording, so S17 is a short tail. The pre-VO table below is kept for reference.
+
+## Pre-VO timing (script-timed)
 The client has not recorded the VO. The film is timed from the script as the brief says: **2.7 words/s + 0.4 s per line break**,
 starting at 0.0 s (205 words, 27 lines → speech 0.00–86.33 s, plus a 2.0 s logo tail). Frames: **1–5301 @ 60 fps** (frame = 1 + round(s × 60)).
 Word timings: `timing/words_script_timed.json`; caption chunks: `timing/captions.json`. Beat table: `blender/director/plans/SUR-001_PLAN.md`.
