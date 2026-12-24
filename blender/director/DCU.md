@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- WTF-015 Voices/Brain Tumor (Dec 24 2026): no DCU appearances (client rule: narrated story only). Cast: WOMAN lead, MAIN husband, OLDER psychiatrist.
