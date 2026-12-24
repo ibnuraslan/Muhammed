@@ -48,3 +48,10 @@
   file is identical to the rendered frames from f596 on (camera / rig < 1 mm).
 - Segment 1509-2010 pushed. Range 1 is being re-rendered for the cap fix (f145-261). The two queue workers were stopped by the 2 h
   background limit; restarted (they resume from the frames on disk). Remaining ~425 preview frames, ETA ~03:45 UTC, then assembly.
+
+## 02:56 UTC (T+4:01): deadline reached, not finished yet
+- Watched f361-459 from the re-rendered range: the open-palm shrug flung his LEFT arm up over his head (f387-397) and the recast shot
+  ended on ~0.4 s of empty water. Fixed (no shrug hand move: shoulders + face only; recast = wide with MAIN, rod, line, bobber),
+  re-packaged, f365-473 re-rendering. Watched f595-633 (bed) and f761-793 (clinic squint): OK.
+- Remaining ~300 preview frames on 4 local processes; ETA all frames ~03:40 UTC, then join, VO/SFX/captions, watch every frame, 2K, push.
+- The preview is NOT delivered yet; nothing is approved until the full moving preview has been watched.
