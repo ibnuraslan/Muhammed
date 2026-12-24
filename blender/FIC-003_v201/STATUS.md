@@ -81,3 +81,12 @@
 - No helper segments on the branch; ranges 2-4 are chained to render here after range 1 (chain.sh skips any range a helper
   pushes). Measured ~4-5 preview frames/min. ETA: range 1 ~01:20, all ranges ~05:00 UTC, then concat + VO/SFX/captions +
   watch + 2K.
+
+## 01:25 UTC
+- Range 1 (1-785) rendered and watched start to finish. Found: the Oldsmobile model's baked black ground plane rendered as a
+  black panel under the car (Sh3, the suburb glide). Build v5 hides it (pushed, commit 305a0f8). Range 1 frames 441-785 are
+  re-rendered from v5 at the end of the queue. Everything else in range 1 passed (hook, wrist read, whip, house reveal,
+  crane over the bright Earth with MAIN small at bottom-left, lawn / car / mailbox glide).
+- Queue (this container, 4 cores, ~4-5 preview frames/min): range 2 restarted from v5 at 01:27 (ETA ~02:50), range 3
+  (~04:10), range 4 (~05:30), range-1 re-render (~06:10); then concat + VO/SFX/captions, the full watch and the 2K.
+  The 4-hour director deadline (~03:13) cannot be met here without the helper sessions (none have pushed a segment).
