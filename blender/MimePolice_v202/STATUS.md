@@ -198,3 +198,4 @@
 # v202 STATUS
 ## 02:20 UTC — director FAIL on v201 (outlines, credit line, empty road, audio peak). Fixes in v202 (README). Package v202 md5 11053c01785debaf0c8d4101981c369f. Final 540 (12 spp) restarted from the v202 package with the 78 affected frames removed: 396/1350 kept, ETA ≈ 05:20 UTC.
 - 02:55 UTC — HOOK rule: opening f1–119 rebuilt as one push-in (cop + driver arm + note; driver face never in frame), stills checked. Package v202 rebuilt, md5 0b04cb6bea54061596d0dca6b52f6e81; frames 1–119 re-rendering. 522/1350 final frames kept; ETA ≈ 05:40 UTC.
+- 03:51 UTC — final 540: 775/1350 (measured 4.6 frames/min, 2 workers ≈ 26 s/frame each); ETA ≈ 05:55 UTC.
