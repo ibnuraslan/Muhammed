@@ -406,7 +406,6 @@ for k in range(23):
     pg = box(f'CalPage{k}', (0.004, 3.2, 3.3), (0, 0, -1.65), mat_basic('CalPage', '#FBF8F0', 0.6), coll_=C_CAL); pg.parent = piv
     f0 = 3020 + round(k * 130 / 23)
     keyv(piv, 'rotation_euler', [(1, (0, math.radians(-35), 0)), (f0, (0, math.radians(-35), 0)), (f0 + 3, (0, math.radians(-190), 0))])
-    show_ranges(pg, [(2800, f0 + 7)])
     CAL_PG.append(pg)
 PODIUM_P = V((-22.9, 2.4, 0.0))
 box('Podium', (0.45, 0.45, 1.1), PODIUM_P + V((0, 0, 0.55)), M_YELLOW, coll_=C_FIELD, bev=0.02)

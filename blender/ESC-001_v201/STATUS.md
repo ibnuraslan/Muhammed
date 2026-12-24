@@ -94,3 +94,10 @@
   dolly down the aisle. Fault: the dust/cobweb planes read as see-through overlays near the lens (f2217–2289, f2353–2361) →
   removed (no see-through layers; the year counter, clock and his exhausted acting carry the beat). Pack v17 for the redo pass
   (992 frames).
+
+## 04:00 UTC
+- Range 4 at ~250/421. Watched f2533–2915: aisle dolly, calendar 1→23 DAYS, podium button + fist pump, READ ✓, push on the frozen
+  smile. Faults fixed: the aisle dolly read static for ~3 s (now pans across the readers' faces); the whips to the calendar and to
+  the podium flew through reader figures (now routed above their heads); the calendar page flaps were still visible (a stale
+  visibility key in props.py overrode the hide: removed); the READ ✓ shot was mostly ceiling (now board + MAIN at the podium).
+  Pack v18; redo list 1,145 preview frames incl. f2501–2905.

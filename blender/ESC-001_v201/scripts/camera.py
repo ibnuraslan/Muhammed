@@ -113,15 +113,17 @@ ck(4, 2760, V((-17.6, 1.4, 2.2)), V((-21.0, 0.0, 2.8)), 22, 8)
 ck(4, 2796, V((-20.0, 0.5, 3.0)), V((-40.0, 0.0, 1.2)), 22, 8)                   # over the desk, through the opening
 ck(4, 2832, V((-23.5, 0.1, 4.6)), V((-60.0, 0.0, 0.0)), 22, 8)                   # the field of readers
 ck(4, 2870, V((-25.5, 0.25, 1.30)), V((-40.0, -0.6, 1.0)), 24, 8)               # low dolly down the centre aisle
-ck(4, 2940, V((-31.0, 0.20, 1.10)), V((-48.0, 1.2, 0.95)), 24, 8)
-ck(4, 3012, V((-36.0, 0.10, 1.20)), V((-52.0, -1.0, 1.0)), 24, 8)
+ck(4, 2940, V((-31.0, 0.20, 1.10)), V((-36.0, 6.5, 0.95)), 26, 8)               # pan across the readers' faces (right rows)
+ck(4, 3012, V((-36.0, 0.10, 1.20)), V((-41.0, -6.5, 1.0)), 26, 8)                # ...then the left rows
+ck(4, 3026, V((-30.0, -4.0, 4.2)), CAL_P + V((0.1, 0, 2.6)), 24, 8)              # rise ABOVE the readers on the way to the calendar
 ck(4, 3040, V((-22.6, -9.8, 1.7)), V((-25.9, -6.1, 2.2)), 24, 8)             # the calendar (23 pages) + MAIN in profile
 ck(4, 3100, V((-22.4, -10.2, 2.6)), V((-26.2, -6.3, 2.7)), 24, 8)
 ck(4, 3166, V((-22.3, -10.4, 3.0)), V((-26.3, -6.4, 2.9)), 24, 8)
+ck(4, 3178, V((-23.6, -1.2, 3.3)), PODIUM_P + V((0, 0, 1.3)), 24, 8)            # above the readers to the podium
 ck(4, 3190, V((-24.25, 3.55, 1.55)), FACE_P(3190) + V((0.0, -0.25, -0.1)), 26, 5.6)   # podium: face + button + board above
 ck(4, 3250, V((-23.75, 3.10, 1.42)), BTN_FIELD.location + V((0.1, 0, 0.1)), 32, 8)
 ck(4, 3290, V((-23.80, 3.15, 1.40)), BTN_FIELD.location + V((0.1, 0, 0.12)), 34, 8)
-ck(4, 3320, V((-24.8, 3.2, 1.35)), FB_P + V((0, 0, -0.6)), 26, 8)                 # READ turns green on the beam board
+ck(4, 3320, V((-26.6, 3.6, 1.5)), FB_P + V((0, 1.4, -3.0)), 22, 8)                 # READ turns green on the beam board (board + MAIN)
 ck(4, 3360, V((-24.2, 3.0, 1.50)), FACE_P(3360), 30, 5.6)
 ck(4, 3391, V((-23.55, 2.85, 1.62)), FACE_P(3391), 40, 5.6)                      # slow push on the frozen smile
 ck(4, 3444, V((-23.25, 2.62, 1.63)), FACE_P(3444), 50, 5.6)
