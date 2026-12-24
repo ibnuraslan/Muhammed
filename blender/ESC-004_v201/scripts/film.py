@@ -1248,8 +1248,8 @@ ck(5240, WR + V((2.6, -1.4, 1.0)), WR + V((1.0, 0, 0.8)), 28)
 ck(5300, V((-420.0, -320.0, 160.0)), V((0.0, 0.0, 0.0)), 22)
 ck(5326, V((-60.0, -470.0, 30.0)), POLE_P, 22)
 # ---- B13 low at the pole: the fill rises to the 5 FT mark, MAIN looks down, push out over the flat filter plain
-ck(5333, POLE_P + V((1.6, 3.2, 0.5)), POLE_P + V((0.4, 0, 0.2)), 26, jump=True)
-ck(5420, POLE_P + V((1.2, 2.4, 0.35)), POLE_P + V((0.6, -0.6, 0.4)), 26)
+ck(5333, POLE_P + V((2.6, 4.2, 0.9)), (POLE_P + SR) / 2 + V((0, 0, 0.6)), 24, jump=True)   # MAIN + pole both in frame
+ck(5420, POLE_P + V((2.2, 3.6, 0.7)), (POLE_P + SR) / 2 + V((0, 0, 0.5)), 24)
 ck(5480, POLE_P + V((1.4, 2.6, 0.9)), face(5480, 1.5), 28)
 ck(5530, POLE_P + V((6.0, 18.0, 5.0)), POLE_P + V((0, -2, 0.5)), 22)
 ck(5578, POLE_P + V((20.0, 60.0, 24.0)), POLE_P + V((0, -1, 0)), 22)
