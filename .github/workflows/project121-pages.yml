@@ -1,0 +1,66 @@
+# Builds, tests and deploys PROJECT 121 (in ./project121) to GitHub Pages.
+# Runs only on pushes to main or when started manually. Requires:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: PROJECT 121 — test & deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['project121/**', '.github/workflows/project121-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: project121
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: project121/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: End-to-end tests (mobile Chromium, served under /repo/)
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+        env:
+          CI: 'true'
+      - name: Privacy check — no images other than app icons in the bundle
+        run: |
+          if find dist -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.heic' \) | grep -q .; then
+            echo "Unexpected photo files in dist"; exit 1; fi
+      - name: Keep the existing class-exercise pages available under /classes/
+        run: |
+          mkdir -p dist/classes
+          cp ../*.html ../*.css dist/classes/ 2>/dev/null || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: project121/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

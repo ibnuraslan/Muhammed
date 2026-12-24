@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pose harness</title>
+    <style>
+      body { margin: 0; background: #0b1118; color: #c9d3dc; font: 13px system-ui, sans-serif; }
+      body.light { background: #f6f8fa; color: #1f2933; --fig-near: #1f2933; --fig-far: #8a96a3; --fig-prop: #c3ccd5; --fig-arrow: #0f8b7d; --fig-floor: #9aa5b1; --fig-text: #334155; }
+      .grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 10px; padding: 10px; }
+      .card { border: 1px solid #263241; border-radius: 8px; padding: 6px; }
+      .card h3 { margin: 0 0 4px; font-size: 13px; }
+      .frames { display: flex; gap: 4px; }
+      .frames > div { flex: 1; min-width: 0; }
+      .frames svg { width: 100%; height: auto; display: block; background: rgba(255,255,255,0.03); }
+      .cap { font-size: 10px; text-align: center; }
+      .live { width: 320px; padding: 8px; border: 1px solid #263241; margin: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
