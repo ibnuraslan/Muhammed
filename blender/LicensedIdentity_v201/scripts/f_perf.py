@@ -491,7 +491,7 @@ ck(1721, rel(EA, (-0.05, -0.72, -0.10)), rel(EA, (0, 0, -0.02)), 60, 2.8)       
 ck(1765, rel(EA, (0.12, -0.55, -0.08)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 LSC = lambda f: (sc.frame_set(f), LAPS.matrix_world.translation.copy())[1]
 LSN = lambda f: (sc.frame_set(f), (LAPS.matrix_world.to_3x3() @ V((0, 0, 1))).normalized())[1]
-ck(1766, rel(EA, (-0.16, 0.24, 0.10)), LSC, 40, 8)                       # results grid over his shoulder (in front of the screen the camera hit his hands)
+ck(1766, rel(EA, (-0.26, 0.32, 0.15)), LSC, 40, 8)                       # results grid over his shoulder (in front of the screen the camera hit his hands)
 ck(1800, rel(EA, (-0.12, 0.18, 0.07)), lambda f: LSC(f) + V((-0.04, 0, 0.02)), 55, 8)
 ck(1815, rel(EA, (-0.08, 0.12, 0.05)), lambda f: LSC(f) + V((-0.045, 0, 0.025)), 70, 8)
 CM = BANK['cctv_mark']
