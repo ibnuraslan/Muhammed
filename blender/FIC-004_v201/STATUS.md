@@ -118,3 +118,6 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
 - The render chain then runs the range-2 re-renders (about 142 frames), range 3, then range 4, all from the fixed file.
   Estimated finish for all frames is about 05:30 UTC, then the assembly with VO, SFX and captions, the final watch and the 2K.
 - No helper segments have arrived.
+
+## 03:32 UTC
+- Range 2 is complete (re-render of f1545-1607 for the dream panels is queued). Range 3: 267/402, watched f1609-1975, clean. Range 4 next. No helper segments arrived.
