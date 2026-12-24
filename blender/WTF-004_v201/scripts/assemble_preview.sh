@@ -7,7 +7,7 @@ TMP=$(mktemp -d); i=0
 for f in $(ls $FR/f_*.jpg | sort); do i=$((i+1)); ln -s "$(readlink -f $f)" $TMP/s_$(printf %05d $i).jpg; done
 INP=""; for p in $(ls $CAP/$W/c_*.png | sort); do INP="$INP -i $p"; done
 NC=$(ls $CAP/$W/c_*.png | wc -l)
-DUR=$(python3 -c "print($i/30)"); C0=$(python3 -c "print(round($i/30-10,3))"); C1=$(python3 -c "print(round($i/30-5,3))")
+DUR=$(python3 -c "print($i/30)"); C0=$(python3 -c "print(round($i/30-2,3))"); C1=$(python3 -c "print(round($i/30,3))")   # director rule Dec 24: credit only on the last 2 s
 cp $CAP/filter_$W.txt $TMP/filter.txt
 echo ";[v$NC][$((NC+1)):v]overlay=0:0:enable='between(t,$C0,$C1)'[vout]" >> $TMP/filter.txt
 ffmpeg -v error -y -framerate 30 -i $TMP/s_%05d.jpg $INP -i $CAP/credit_$W.png -i $AUD -filter_complex_script $TMP/filter.txt \

@@ -72,3 +72,12 @@
 - Process notes for LESSONS: (1) package.py wrote every HDRI to one temp name -> wrong sky in the package; always render a test frame
   from the PACKAGE before splitting. (2) A POV camera at the eye point sits inside the head mesh -> black frames. (3) Background
   queue jobs die at the 2 h background limit; restart them (range_render skips finished frames).
+
+## 04:20 UTC: director rules (messages of 02:38 / 02:51, read after delivery)
+- Credit line moved to the last 2 s only (31.5-33.5 s); preview + 2K re-assembled (video frames unchanged, checked).
+- Audio: mix peak -6.3 dB, SFX cues 15+ dB under the VO, beds at -33..-37 dB, silent tail: compliant.
+- Outlines: only the plan's highlight devices on the seed / root / bark / needle; none on people: compliant.
+- Hook: frame 1 = MAIN mid-action on the riverbank, camera pushing in, branch strikes on "struck" (f42): compliant.
+- NOT compliant: "aqua no-cloud sky". The river shots use the Monbachtal riverbank HDRI (forest with a pale, partly cloudy sky
+  through the trees). Fixing it means a new sky on the world and re-rendering the river ranges (f1-262, f364-474, ~185 preview
+  frames, ~30 min here). Left for the director's call.
