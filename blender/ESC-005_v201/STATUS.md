@@ -137,3 +137,8 @@
   f1647–1823 is clean.
 - Range 1 re-render from v6 started 04:10 (≈ 85 min → ≈ 05:35). Then range 3, range 4 (≈ 85 min each) unless a
   helper pushes them. Full preview ETA ≈ 08:30 UTC, then assembly + watch + 2K.
+
+## 04:50 UTC
+- Near-geometry scan of ranges 3–4 (before rendering) found 2 faults, both fixed in pack v7 and verified by test renders:
+  camera crossing the hall doorway at the top trim (f2467) and the jet token sweeping across the lens (f3285–3293).
+- Range 1 re-render from v6: in progress (unaffected by v7). Ranges 3–4 will render from v7.

@@ -55,3 +55,10 @@ renders those itself). sha256 1a35dfa6… in `pack_full.sha256`.
 v6 = v5 + `scripts/fix_xraycam.py`: the camera skimmed the x-ray housing top at f1347–1365. Dolly-back + lift on
 f1337–1377 only; **every other frame is identical to v4/v5**. This session re-renders f1337–1377 itself.
 sha256 ad61e9d6… in `pack_full.sha256`.
+
+## Update 04:50 UTC (pack v7)
+A near-geometry scan of every preview frame in ranges 3–4 (camera rays blocked within 1.3 m) found two more faults before
+they were rendered: the camera crossing the hall doorway at its top trim (f2467) and the orbiting jet token sweeping across
+the lens on the globe (f3285–3293). v7 = v6 + `scripts/fix_doorcam.py` (camera lowered 0.9 m on f2451–2483; jet hidden
+for render on f3284–3294, out of frame on both sides). Frames ≤ 2450 are identical to v6. sha256 f09dd9c0… in
+`pack_full.sha256`. **Ranges 3 and 4 must come from v7.**
