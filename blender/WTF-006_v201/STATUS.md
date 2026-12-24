@@ -23,3 +23,9 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
   (CC0 Freesound, visible sources only) ready: `scripts/captions.py`, `scripts/mix_sfx.py`, `scripts/assemble_segments.sh`.
 - Limb checks on the packed file (arm/hand vs torso/head/legs, L vs R arm, body/hands vs tray, towel, table pads; every 4th frame, in-frustum): **MAIN 0, OLDER 0, SECOND 0** (`checks/limb_*.json`) after lifting MAIN's legs 2.5° + (his heels sank 3.7 cm into the leg pad).
 - **Range 1 (f1–409) rendering here since 00:14 UTC.** Ranges 2–4 open for helpers (RENDER_READY.md).
+
+## 00:26 UTC (T+1:00)
+- Measured preview speed alone on this 4-core box: ~10 s/frame (OR), ~8.5 s/frame (stage); persistent data and motion blur don't change it.
+- Three helper sessions created for ranges 2–4 ("WTF-006 split render helper: …"), but their start was refused for a session limit (pending).
+  So this session renders everything itself, in the order 1, 4, 3, 2 (`segments/queue.sh` skips any range a helper pushes first).
+  820 frames × ~9.5 s ≈ 2 h 05 → **all segments ≈ 02:35 UTC**, then assemble (VO + SFX + captions), watch every frame, 2K.
