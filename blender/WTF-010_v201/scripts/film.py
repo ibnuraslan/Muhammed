@@ -271,7 +271,7 @@ def ring(name, loc, r, f0, f1, rot=(0, 0, 0), parent=None):
         o.scale = (s, s, s); o.keyframe_insert('scale', frame=f)
     key_hide(o, 1, True); key_hide(o, f0, False); key_hide(o, f1 + 1, True)
     return o
-ring('RingRobot', (0.0, 0.0, 0.012), 0.042, 152, 240, parent=R1)
+ring('RingRobot', (0.0, 0.0, 0.012), 0.042, 152, 196, parent=R1)
 ring('RingMotor', ob('Motor').location + V((0, 0, 0.0)), 0.030, 314, 362)
 ring('RingTails', (-0.045, 0.0, 0.006), 0.035, 368, 440, parent=R1)
 ring('RingStripA', SA.location + V((0, 0, 0.004)), 0.048, 592, 650, rot=(0, 0, 0))

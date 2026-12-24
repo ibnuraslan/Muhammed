@@ -37,3 +37,9 @@
 - MAIN's 'concentrate' and 'squint' faces softened: they read as angry.
 - Full preview render started 00:45 as 2 workers x 2 threads (film 1-1043 and 1044-2085). ETA ~02:30. Then concat, captions, VO+SFX,
   watch every frame, fix ranges, 2K.
+
+## 01:12 UTC: watching the preview frames as they render
+- Watched f1-229 and f1045-1321 frame by frame. Clean except B2 (f161-251): the camera was level with the tank floor, so the robot read
+  edge-on and the lime ring covered it. Fixed: camera raised ~10 cm to look down on the robot, ring shortened to f152-196.
+  The packed file is updated; frames 97-317 (the range the spline change touches) are re-rendered after the main pass and spliced in.
+- Combined render rate ~7.8 s/frame (2 workers). ETA for the main pass ~02:45, then the re-render, assembly and the full watch.
