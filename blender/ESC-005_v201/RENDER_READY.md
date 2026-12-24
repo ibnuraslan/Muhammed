@@ -80,3 +80,9 @@ behind him (f3379–3537): the VO retime had left globe-stage keys on his left-f
 An IK-reach scan of every rig and frame found one more case (the green-shirt woman's feet, f2545–2555, tail key inside
 her concourse stand). Stray keys removed (scan re-run on v10). Also a camera truck-left + dolly-back on f3377–3647 so
 MAIN stays in frame while the woman walks through the arch. sha256 a6ab205a… in `pack_full.sha256`.
+
+## Update 09:10 UTC (pack v11, final)
+v10 rebuilt (same patch, plus the stray key on the woman's root `W_ROOT_G` found by a spike scan of every location curve:
+0 left), then v11 = v10 + `scripts/fix_press.py`: body_prop_cross + a depth probe found MAIN's right fingertips sinking into
+the green button domes (≤ 1.1 cm at f1063–1073, ≤ 4.4 cm at f2220–2228). Right-hand IK target lifted over each press;
+depth now 0 (0.04 cm at f1064); test renders show the fingers resting on the domes. sha256 ec287539… in `pack_full.sha256`.

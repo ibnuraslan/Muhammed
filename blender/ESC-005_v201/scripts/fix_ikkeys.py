@@ -30,6 +30,7 @@ def drop(name, frames):
 drop('FootIK_L', (3376.5, 3390.0))
 drop('FootIK_R.001', (2544.4, 2545.0))
 drop('FootIK_L.001', (2544.4, 2545.0))
+drop('W_ROOT_G', (2544.4, 2545.0))   # same stray tail key on her root (found by a spike scan of every location curve)
 exec(open(__file__.replace('fix_ikkeys.py', 'fix_ikkeys_cam.py')).read()) if __import__('os').path.exists(__file__.replace('fix_ikkeys.py', 'fix_ikkeys_cam.py')) else None
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 if argv and argv[0].endswith('.blend'):
