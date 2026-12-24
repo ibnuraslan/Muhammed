@@ -105,6 +105,14 @@ def fire_mat(name, seed=0, hot='#FFE27A', mid='#FF7A1A', strength=9.0, f0=1, f1=
     ab = N.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; L.new(ax.outputs[0], ab.inputs[0])
     w = N.new('ShaderNodeMath'); w.operation = 'MULTIPLY_ADD'; w.inputs[1].default_value = 1.6; L.new(ab.outputs[0], w.inputs[0]); L.new(gr.outputs['Y'], w.inputs[2])
     sh = N.new('ShaderNodeMath'); sh.operation = 'SUBTRACT'; L.new(nz.outputs['Fac'], sh.inputs[0]); L.new(w.outputs[0], sh.inputs[1])
+    # soft card edges: fade toward the sides and the bottom so no rectangular border ever shows
+    ed = N.new('ShaderNodeMath'); ed.operation = 'MULTIPLY_ADD'; ed.inputs[1].default_value = 2.0; ed.inputs[2].default_value = -0.55; L.new(ab.outputs[0], ed.inputs[0])
+    ec = N.new('ShaderNodeMath'); ec.operation = 'MAXIMUM'; ec.inputs[1].default_value = 0.0; L.new(ed.outputs[0], ec.inputs[0])
+    eb = N.new('ShaderNodeMath'); eb.operation = 'SUBTRACT'; eb.inputs[0].default_value = 0.12; L.new(gr.outputs['Y'], eb.inputs[1])
+    ebm = N.new('ShaderNodeMath'); ebm.operation = 'MAXIMUM'; ebm.inputs[1].default_value = 0.0; L.new(eb.outputs[0], ebm.inputs[0])
+    ebs = N.new('ShaderNodeMath'); ebs.operation = 'MULTIPLY'; ebs.inputs[1].default_value = 5.0; L.new(ebm.outputs[0], ebs.inputs[0])
+    et = N.new('ShaderNodeMath'); et.operation = 'ADD'; L.new(ec.outputs[0], et.inputs[0]); L.new(ebs.outputs[0], et.inputs[1])
+    sh2 = N.new('ShaderNodeMath'); sh2.operation = 'SUBTRACT'; L.new(sh.outputs[0], sh2.inputs[0]); L.new(et.outputs[0], sh2.inputs[1]); sh = sh2
     cr = N.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = -0.45; cr.inputs['From Max'].default_value = -0.05; L.new(sh.outputs[0], cr.inputs['Value'])
     ramp = N.new('ShaderNodeValToRGB'); L.new(cr.outputs['Result'], ramp.inputs['Fac'])
     ramp.color_ramp.elements[0].color = (*srgb('#C21A05'), 1); ramp.color_ramp.elements[1].color = (*srgb(hot), 1)

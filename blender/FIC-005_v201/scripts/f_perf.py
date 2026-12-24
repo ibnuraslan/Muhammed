@@ -122,7 +122,8 @@ L_.body(2560, yaw=10, lean=0, pitch=-8); L_.fb(2560, 'horror', 8); L_.body(2640,
 # S11 (2678-2834): runs to the door, inside he waves visitors toward the exit
 walkto(L_, 2690, 2728, (13.15, -2.95), (12.45, -3.7), 225, kind='stride', sps=2.6)
 wave_run(L_, 2690, 2728)
-walkto(L_, 2731, 2780, (11.55, -3.4), (9.95, -0.85), 120, kind='stride', sps=2.6)
+walkto(L_, 2731, 2758, (11.55, -3.4), (11.05, -1.0), 100, kind='stride', sps=2.6)
+walkto(L_, 2759, 2780, (11.05, -1.0), (9.95, -0.85), 175, kind='stride', sps=2.6)
 wave_run(L_, 2731, 2780)
 L_.stance(2781, 9.95, -0.85, 0, 150); idle(L_, 2781)
 L_.handL('R', 2786, (0.42, -0.30, 1.30), (1, -0.4, 0.15), (0, 0.3, -1), pk='out'); L_.grip(2786, 'R', 'point')
