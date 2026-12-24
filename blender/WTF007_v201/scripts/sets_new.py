@@ -233,6 +233,13 @@ for n in list(N):
 t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(TEX + 'logo_screen.png'); t.extension = 'CLIP'
 e = N.new('ShaderNodeEmission'); e.inputs[1].default_value = 1.6; L.new(t.outputs['Color'], e.inputs[0]); L.new(e.outputs[0], N['Material Output'].inputs['Surface'])
 ms_ = OB['EX_mon_screen']; ms_.data.materials.clear(); ms_.data.materials.append(lm)
+# the eye chart behind the patient's chair becomes a portrait logo panel (seen behind her in the over-the-shoulder shots)
+lp = lm.copy(); lp.name = 'LogoPanel'; lp.node_tree.nodes['Image Texture'].image = bpy.data.images.load(TEX + 'logo_panel.png')
+for o_ in [OB['EX_eyechart']] + ([OB['EX_chart_frame']] if OB.get('EX_chart_frame') else []):
+    o_.hide_render = True; o_.hide_viewport = True
+LPAN = plane_uv('EX_logo_panel', 0.60, 0.90, V((22.772, 1.22, 1.60)), (math.radians(90), 0, math.radians(-90)), lp, C_NEW)
+for lp_ in LPAN.data.uv_layers.active.data: lp_.uv = (lp_.uv[0] / 0.60, lp_.uv[1] / 0.90)
+LPF = box('EX_logo_panel_frame', (0.02, 0.64, 0.94), V((22.785, 1.22, 1.60)), flat('PanelFrame', '#2B2F33', 0.4), C_NEW, 0.005)
 # desk globe (public-domain NASA Blue Marble texture), on the free end of the desk, Nigeria toward the doctor
 GLOBE_C = V((18.42, 2.17, 0.67 + 0.27)); GR_ = 0.15
 gm = bpy.data.materials.new('Globe'); gm.use_nodes = True; N = gm.node_tree.nodes; L = gm.node_tree.links; p = N['Principled BSDF']

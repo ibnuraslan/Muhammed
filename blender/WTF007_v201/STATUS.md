@@ -15,3 +15,16 @@
 - New assets: CC-BY vanity (Sketchfab via Objaverse), CC0 Musca fly scan, Poly Haven CC0 tiles/plant/vase/basket, NASA Blue
   Marble (public domain) for the globe. See CREDITS.md.
 - Next: blocking preview, fixes, then the split-render package.
+
+## 00:16 UTC (T+0:46)
+- Build r8 packaged (`WTF007_v201_60fps.blend`, 85.3 MB, factory-startup clean, 0 missing images, VO packed).
+- Blocking passes r1-r7 (270-360 px, every 12-24 frames, watched) fixed: cropped forehead (S1), empty-wall arc (S2), plant in
+  the mirror shot, she now looks INTO the mirror, two-shots that could not hold both people in a vertical frame (restaged as
+  over-the-shoulder shots: MAIN's face with the window behind, her face with the logo panel behind), worm curves with
+  spiky silhouettes (bezier handles did not follow keyed points -> NURBS), camera rising into the empty backdrop after the
+  extraction, black wedge in the dish shots (desk notepads, hidden), back-of-head framings of MAIN (front wall added, cameras
+  moved to the desk side), the unlit ruler-glow strip, her arm IK left on in S12.
+- Render cost cut from ~13 to ~5 s/frame (4 cores) without changing the look much: compositor Fog Glow removed, SSS Burley.
+- Seat check (`checks/seat_check.json`, every 12th seated frame, packed file): 0 body-seat crossings.
+- Split render: RENDER_READY.md + render_range.sh pushed. No helper segments yet, so this session renders all four ranges
+  (2 workers x 2 threads, ~10 s/frame/worker). **ETA preview frames ~01:35 UTC**, then assemble, watch every frame, fix, 2K.

@@ -24,10 +24,11 @@ ck(2, 335, hw(335) + V((0.22, -0.16, 0.065)), refl(hw(335)) + V((0.03, 0, -0.012
 # ---- S3 (336-412) macro: the worm slides under the membrane; drift with it; the lid closes
 ck(3, 336, em(0.16, -1.00, 0.05), em(0.07, 0.0, 0.0), 100); ck(3, 375, em(0.11, -0.86, 0.03), em(0.06, 0.0, -0.005), 100)
 ck(3, 412, em(0.07, -0.80, 0.03), em(0.04, 0.0, 0.0), 100)
-# ---- S4 (413-499) her face as the eye opens, pull back to the diagonal exam two-shot: the doctor leaning in, the logo screen behind
+# ---- S4 (413-499) her face as the eye opens (logo panel behind her), arc round in front of her to behind her left shoulder:
+# the doctor leaning in, examining her eye (his face to camera, the bright window behind him)
 TS_CAM = V((19.05, -0.85, 1.62)); TS_TGT = V((20.05, 1.60, 1.50))
-ck(4, 413, hw(413) + V((-0.40, -0.32, 0.04)), hw(413) + V((0, 0, 0.02)), 55); ck(4, 445, hw(445) + V((-0.70, -0.85, 0.06)), mid(hw(445), TS_TGT, 0.4), 38)
-ck(4, 499, TS_CAM + V((0.05, -0.12, 0.02)), TS_TGT, 26)
+ck(4, 413, V((19.80, 0.40, 1.32)), hw(413) + V((0, 0, 0.02)), 70); ck(4, 452, V((19.88, 0.36, 1.31)), hw(452) + V((0, 0, 0.0)), 64)
+ck(4, 455, V((21.30, 0.36, 1.48)), hm(455) + V((0, 0, -0.06)), 44); ck(4, 499, V((21.36, 0.50, 1.50)), hm(499) + V((0, 0, -0.02)), 56)
 # ---- S5 (500-757) fast push back into the macro: needle draws the slit, membrane arc, forceps draw the worm out, rise with it
 ck(5, 500, em(0.30, -1.15, 0.02), em(0.08, 0.0, -0.01), 100); ck(5, 520, em(0.20, -0.72, -0.01), em(0.085, 0.0, -0.02), 100)
 ck(5, 560, em(0.17, -0.66, -0.02), em(0.08, 0.0, -0.02), 100); ck(5, 600, em(0.20, -0.64, 0.00), em(0.08, 0.0, -0.02), 100)
@@ -48,9 +49,10 @@ ck(7, 1253, CX + V((-0.42, -1.35, 0.55)), CX + V((0.25, -0.45, 0.30)), 40)
 ck(8, 1254, V((17.80, 1.05, 1.25)), mid(TOUCH, hm(1254), 0.30), 46); ck(8, 1290, V((18.10, 1.52, 1.08)), TOUCH + V((0, 0, 0.03)), 70)
 ck(8, 1336, V((18.02, 1.55, 1.20)), GLOBE_C + V((0, 0, 0.05)), 56); ck(8, 1376, V((17.86, 1.95, 1.30)), GLOBE_C + V((0, 0, 0.08)), 44)
 ck(8, 1430, V((17.92, 2.62, 1.52)), mid(GLOBE_C, hm(1430), 0.60), 34)
-# ---- S9 (1431-1671) diagonal exam two-shot (logo screen behind), his open palm toward her; then over his shoulder onto her
-ck(9, 1431, TS_CAM + V((0.0, -0.18, 0.02)), TS_TGT, 27); ck(9, 1490, TS_CAM + V((0.08, -0.06, 0.02)), TS_TGT + V((0, 0, -0.03)), 28)
-ck(9, 1532, TS_CAM + V((0.16, 0.08, 0.03)), TS_TGT + V((0.05, -0.05, -0.05)), 30)
+# ---- S9 (1431-1671) behind her left shoulder onto the doctor: his open palm toward her ("inside her body"); then over his
+# shoulder onto her (logo panel behind her): recoil, disbelief, head shakes
+ck(9, 1431, V((21.42, 0.30, 1.47)), hm(1431) + V((0, 0, -0.08)), 42); ck(9, 1490, V((21.35, 0.34, 1.46)), hm(1490) + V((0.1, 0, -0.10)), 40)
+ck(9, 1532, V((21.30, 0.38, 1.46)), hm(1532) + V((0, 0, -0.04)), 48)
 ck(9, 1535, V((19.05, 0.42, 1.48)), hw(1535), 80); ck(9, 1671, V((19.16, 0.40, 1.47)), hw(1671), 92)
 # ---- S10 (1672-1710) the clean eye (healed slit), push; the lid closes
 ck(10, 1672, em(-0.05, -1.25, 0.06), em(0.04, 0.0, 0.01), 100); ck(10, 1710, em(0.0, -0.95, 0.03), em(0.04, 0.0, 0.0), 100)

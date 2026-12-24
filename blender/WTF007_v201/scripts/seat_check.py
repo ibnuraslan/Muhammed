@@ -6,7 +6,7 @@ from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 a = sys.argv[sys.argv.index('--') + 1:]; OUT, STEP = a[0], int(a[1])
 sc = bpy.context.scene; OB = bpy.data.objects
-RANGES = {'Main': [(606, 947), (948, 2098), (2099, 2290)], 'Woman': [(1, 605), (606, 947), (948, 1630), (1933, 2290)]}
+RANGES = {'Main': [(413, 499), (1431, 1671)], 'Woman': [(413, 499), (758, 905), (1254, 1671)]}
 CH = {'Main': ['Main_Body', 'Main_Shirt', 'Main_Trousers'], 'Woman': ['Woman_Body', 'Woman_Shirt', 'Woman_Trousers']}
 RIG = {'Main': 'Main_Rig', 'Woman': 'Woman_Rig'}
 PAT = re.compile(r'chair|stool|seat|sofa|bench|table|bed|desk|cushion|pillow|mattress|drape', re.I)

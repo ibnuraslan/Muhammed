@@ -4,7 +4,7 @@ import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'fonts', 'Montserrat-ExtraBold.ttf')
-TXT = '3d models (cc by): chenchanchong, house doctor, bralunit, hilman mauludin'
+TXT = '3d model (cc by): allenbranch'
 for W, H in ((540, 960), (1440, 2560)):
     k = H / 960.0; font = ImageFont.truetype(FP, round(H * 0.0122))
     x0, y0, x1, y1 = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox((0, 0), TXT, font=font)

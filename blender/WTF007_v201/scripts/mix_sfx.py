@@ -1,4 +1,4 @@
-"""(from C27, cues re-written for C25) SFX for every visible action (LESSONS Dec 16), CC0 Freesound clips, mixed under the client's VO.
+"""(from C27/C25, cues re-written for WTF-007) SFX for every visible action (LESSONS Dec 16), CC0 Freesound clips, mixed under the client's VO.
 python3 mix_sfx.py SFX_DIR VO.mp3 OUT.wav     (cue frames are film frames at 60 fps)"""
 import sys, subprocess, numpy as np, wave
 SR = 48000
@@ -26,42 +26,35 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
-# S01-S02 eye macro: lid strain ticks, the window opens, the ghost muscle flickers
-C += [(20, 'pop2', -30), (49, 'pop2', -30), (72, 'whoosh2', -23), (94, 'chime', -27)]
-# S03-S04 monitor pull-back, MAIN points (cloth), she shifts in the chair, whip to her face
-C += [(150, 'whoosh', -25), (162, 'cloth2', -25), (240, 'chair', -30, 2.0, 0.6), (281, 'whoosh', -21)]
-# S05 blink falls (tick) + pink alarm ring; S05b-S06 whip round MAIN, the tablet swipe
-C += [(343, 'pop2', -26), (344, 'pop', -25), (425, 'whoosh', -22), (460, 'swipe', -17)]
-# S07 lime loop draws on the tablet, nod, whip out to the OR
-C += [(515, 'zip', -26), (575, 'cloth2', -27), (600, 'whoosh', -19), (606, 'whoosh2', -21)]
-# S08-S09 OR: MAIN leans, coil outline, rise to the eye
-C += [(625, 'cloth', -28), (686, 'chime', -26), (740, 'whoosh2', -23)]
-# S10 the sling grows (thread zip), the frontalis lights, the knot
-C += [(760, 'zip', -21), (803, 'zip', -22), (851, 'chime', -25), (862, 'pop', -22)]
-# S11 plaster outline, MAIN sits back; S12 chair, palms lift
-C += [(888, 'chime', -28), (905, 'cloth', -26), (950, 'chair', -31, 4.0, 0.6), (978, 'cloth2', -24)]
-# S13-S16 macro: chevrons climb the sling, the lid opens / closes, the insert blink
-C += [(1100, 'zip', -25), (1135, 'whoosh2', -27), (1310, 'whoosh2', -28), (1452, 'whoosh2', -27)]
-# S17 rings hop eye -> brow, MAIN offers his palm, whip out
-C += [(1514, 'pop', -25), (1532, 'pop', -25), (1575, 'cloth2', -24), (1620, 'whoosh', -19)]
-# S18-S19 corridor: her footsteps, pink ring, whips to the kids and back, whisper bubbles pop
-C += [(1631, 'steps', -21, 0.4, 1.25), (1704, 'pop', -24), (1776, 'whoosh', -20), (1852, 'whoosh', -20), (1880, 'steps', -24, 0.4, 0.9)]
-C += [(f, 'pop', -24) for f in (1817, 1830, 1845, 1860, 1875)]
-# S20-S21 bedroom: typing, the Share ring, the trackpad click
-C += [(1933, 'whoosh', -22), (1940, 'typing', -23, 0.5, 2.0), (2011, 'pop', -25), (2062, 'click', -17)]
-# S22 the tap on the touchscreen, the heart pops out
-C += [(2160, 'click', -18), (2163, 'chime', -21)]
-# S23-S24 hearts + comments stream out of her screen, the loop glint
-C += [(2184, 'whoosh', -22)] + [(2186 + 6 * j, 'pop', -25 - (j % 2)) for j in range(9)] + [(2196 + 9 * j, 'pop2', -26) for j in range(4)]
-C += [(2263, 'whoosh2', -24), (2268, 'pop', -24)]
+# S1 flinch (cloth rustle on the shoulder jerk), the eye outline pops, the second jerk
+C += [(4, 'cloth', -24), (74, 'cloth2', -27), (150, 'pop', -26)]
+# S2 she leans to the mirror (cloth), the camera swings round her (soft whoosh), the mirror outline
+C += [(200, 'cloth', -27), (210, 'whoosh2', -27), (246, 'pop', -27)]
+# S3 macro: the worm moves under the membrane (low wet slither x3), outline chime, the blink
+C += [(338, 'slither', -30), (350, 'chime', -29), (366, 'slither', -31), (390, 'slither', -31), (404, 'whoosh2', -27)]
+# S4 pull back in the clinic, the doctor leans in (cloth)
+C += [(425, 'whoosh', -24), (440, 'cloth2', -29)]
+# S5 push into the macro, needle touch, forceps close on the worm, the worm slides out (slither), held up
+C += [(500, 'whoosh', -22), (514, 'tick', -27, 0.0, 0.5), (640, 'whoosh2', -28), (667, 'click', -22), (672, 'slither', -26),
+      (690, 'slither', -27), (706, 'slither', -28), (720, 'chime', -29), (735, 'slither', -32)]
+# S6 the dish: ruler glow (pop), the doctor's nod (cloth), push down
+C += [(806, 'pop', -25), (840, 'cloth', -29), (872, 'whoosh2', -27)]
+# S7 cutaway: worm outline, the fly buzzes in, lands (tap), bite, larvae slip in (slither), lifts off (buzz), glide, skin outline, whip
+C += [(906, 'whoosh', -24), (931, 'chime', -29), (940, 'buzz', -27, 0.0, 1.6), (1000, 'buzz', -25, 0.0, 1.0), (1040, 'tap', -28),
+      (1046, 'tick', -30, 0.0, 0.4), (1064, 'slither', -29), (1080, 'pop', -27), (1100, 'buzz', -26, 0.0, 1.2),
+      (1132, 'slither', -30), (1170, 'slither', -31), (1196, 'pop', -27), (1236, 'whoosh', -20)]
+# S8 globe: spin settles, fingertip tap, Nigeria glows, the arc travels (whoosh), four ring pops
+C += [(1238, 'spin', -27), (1262, 'tap', -22), (1272, 'chime', -28), (1298, 'whoosh2', -27)] + [(f, 'pop', -25) for f in (1336, 1356, 1376, 1396)]
+# S9 two-shot: his palm toward her (cloth), she recoils in the armchair (creak), head shakes (cloth)
+C += [(1476, 'cloth2', -27), (1500, 'chair', -31, 0.0, 0.8), (1590, 'cloth', -31), (1620, 'cloth', -32)]
+# S10-S12 macro push, the blink, the worm again (slither), back in the bathroom: the flinch
+C += [(1672, 'whoosh', -24), (1706, 'whoosh2', -27), (1724, 'slither', -30), (1748, 'slither', -31), (1766, 'whoosh2', -27), (1784, 'cloth', -25)]
 for c in C: cue(*c)
 def bed(name, f0, f1, db):
     x = norm(dec(f'{SFX}/{name}.mp3')); i = int((f0 - 1) / 60 * SR); j = min(N, int((f1 - 1) / 60 * SR))
     n = j - i; reps = int(np.ceil(n / len(x))) + 1; y = np.tile(x, (reps, 1))[:n]
     mix[i:j] += fade(y, 0.3, 0.3) * 10 ** (db / 20)
-for f0, f1 in ((133, 338), (401, 605), (948, 1079), (1256, 1300), (1341, 1445), (1477, 1630), (2099, 2183)): bed('room', f0, f1, -34)
-bed('room', 606, 947, -32)
-bed('walla', 1631, 1932, -29)
+for f0, f1 in ((1, 335), (413, 499), (758, 905), (1254, 1671), (1766, 1800)): bed('room', f0, f1, -36)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
 mix = mix[:len(vo) + SR // 2]
