@@ -205,3 +205,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   sliding out past the gauze ring and the mm ruler, only a glove edge at the top) and range-4 f3424–3565 (S16 talking close-up,
   arms lift with the hands opening, the feet flex at the blanket edge, the logo on the gown): clean.
 - Expected: all frames ≈ 12:45 UTC, then assembly with VO/SFX/captions/end card, the full watch, the 2K and the final push.
+
+### 11:45 UTC
+- Watched r4 f3566–3689 and r3 f2340–2447. FAULT found: in the ward S16→S17 swing (f3612–3624) the camera passed through OLDER's head (0.05 m; f3619 is a full-frame skin blur).
+- Fixed in package v13: the baked camera path is lifted over him with a cos² bump (+0.70 m at f3619). Focus point and DOF are kept, so the move re-aims and refocuses. Clearance is now ≥0.71 m. Test frames f3605–3633 are clean: the camera passes over his cap.
+- fix_r4b queued: once range 4 and range 3 finish, it re-renders f3001–3185 (ward crane) and f3585–3655 clean from v13.
+- Noted, not a blocker: the foot end of the scanned bed looks slightly faceted in close ward shots.
+- Renders: r4 at f3721/3745, r3 clean 269/434.
