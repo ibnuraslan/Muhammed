@@ -31,3 +31,10 @@
   looks at the house), camera 3/4 front, OLDER's expressions use `vis_A` / `vis_E` only, neighbour's house in mint siding.
   Re-packaged (same frame range and settings, new sha256); range 1 restarted from scratch. Limb checks (every 10th frame, on camera):
   MAIN 0, OLDER 0, WOMAN 0.
+
+## 00:50 UTC
+- (Clock note: the previous entry's "00:40" was really 00:25.) Range 1 watched up to f447: hook, sneak, hatch push, call, police
+  wash, the push to the hatch all read. Fault: MAIN started moving into the 1 m hatch at f127-133 while still on camera (upper body
+  would pass through the wall above it). Fix: he stays bent at the hatch until the camera has craned away (walk 146-170, den from 172).
+  Re-packaged (sha256 2d50fb6c...); only film frames 121-179 change, re-rendered and spliced into range 1. No helper segments yet:
+  this session renders ranges 2-4 itself after range 1 (ETA ~02:35 UTC) unless helper segments land first.
