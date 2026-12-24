@@ -10,3 +10,10 @@ Source version `ESC-002_v201` is untouched. Fixes (scripts in `scripts/`, same b
 - Re-render list computed, not guessed: per-frame camera diff v201→v202 (463 frames) ∪ frames whose camera sees sky (ray test,
   490) ∪ the old cloud-card ranges (55) ∪ the new ending → 742 of 1371 preview frames; the other 629 are the watched v201 frames.
 - Render started 09:05 UTC (2 workers × 2 threads), ETA ≈11:50 UTC; then watch, assemble, push the v202 preview + 2K.
+
+## 09:48 UTC
+- Watched the first re-rendered pages (f271–577). More fixes: the over-shoulder wire shot drifted MAIN out of frame (rail only again)
+  → MAIN held framed left throughout; the space shot opened skimming Earth's cloud layer (read as a cloudy sky = the flagged
+  0:09.25–10 frames) → it opens at orbit distance, and both Earth dives now stop above the cloud layer; the climb routed further
+  from the pulley. Packed file updated; re-render list recomputed (camera diff + sky test): 777 frames, workers restarted 09:46,
+  ETA ≈12:40 UTC.
