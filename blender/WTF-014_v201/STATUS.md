@@ -30,3 +30,11 @@
 - Accepted with a reason: MAIN enters frame headless for 3 preview frames at f61-65 (swing-in); the over-the-shoulder at f317-380 shows the back of
   his head for about 1 s (planned framing, his face follows at f394); in the end whip the blanket shows without the head for about 0.2 s (f2037-2041).
 - Render ETA ~12:05 UTC, then assembly with VO, SFX and captions, a watch of the final MP4, the style check and the 2K.
+
+## 12:31 UTC: PREVIEW DONE AND WATCHED
+- All 1055 preview frames rendered here (no helper; messaging the director session was refused by the platform). `WTF-014_v201_preview.mp4`
+  (540x960, 35.0 s, VO + SFX + captions) and `WTF-014_v201_2K.mp4` assembled with `scripts/assemble.sh`.
+- Watched every preview frame on contact pages, and the final MP4 on 0.2 s pages. Later fixes: tray macros held through "limbs" (the face detour
+  was cut), hold + whip down to the console, MAIN's mouth-corner keys removed.
+- style_check PASS 4/5; limb check 0 hits; audio peak -6.1 dB. Known, unfixed items are listed in README.md.
+- Status for FINAL_PACKAGES.md: ON HOLD pending the director's review (not edited from this session).
