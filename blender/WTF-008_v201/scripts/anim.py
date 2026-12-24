@@ -147,7 +147,7 @@ eyelid(WBODY, ['blink_L', 'blink_R'], [(566, 0.0), (567, 0.0), (590, 0.15), (612
 # ================================================================== MAIN (lead surgeon)
 MAIN_CT = (-0.72, 0.55, 8)          # S1/S3: across the table from the boom monitor, facing it
 MAIN_OR = (-0.66, 0.02, 0)          # S6/S9: at her left side, at the abdomen
-MAIN_AWAY = (-1.6, -1.8, 30)        # off the gantry path
+MAIN_AWAY = (-3.2, -3.3, 45)        # off the gantry path, behind the S2 camera
 MAIN_END = (-0.72, 0.55, 8)       # S10b/S11: at the Mayo tray side, by the table
 stance(MR, [(1, *MAIN_CT), (S['2'][0], *MAIN_AWAY), (S['3'][0], *MAIN_CT), (S['4a'][0], *MAIN_AWAY), (S['6a'][0], *MAIN_OR),
             (S['7a'][0], -1.25, -1.05, 25), (S['7b'][0], *MAIN_CT), (S['9'][0], *MAIN_OR), (S['10b'][0], *MAIN_CT), (S['11'][0], *MAIN_END)])

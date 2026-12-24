@@ -11,7 +11,7 @@ hs = N.new('CompositorNodeHueSat')
 def setin(node, names, v):
     for nm in names:
         if nm in node.inputs: node.inputs[nm].default_value = v; return
-setin(hs, ('Saturation',), 1.45)
+setin(hs, ('Saturation',), 1.30)
 bc = N.new('CompositorNodeBrightContrast'); setin(bc, ('Contrast',), 12.0)
 gm = N.new('ShaderNodeGamma'); setin(gm, ('Gamma',), 0.97)
 out = N.new('NodeGroupOutput')

@@ -9,10 +9,10 @@ it matches the WTF_SCRIPTS.md text word for word). Transcript `timing/WTF-008_VO
 
 | Range | Film frames | Preview frames | Who |
 |---|---|---|---|
-| 1 | 1–575 | 288 | **this build session (started)** |
-| 2 | 577–1151 | 288 | helper |
-| 3 | 1153–1727 | 288 | helper |
-| 4 | 1729–2300 | 286 | helper |
+| 1 | 1–575 | 288 | this build session (done ~00:45) |
+| 2 | 577–1151 | 288 | this build session (no helpers started) |
+| 3 | 1153–1727 | 288 | this build session |
+| 4 | 1729–2300 | 286 | this build session |
 
 Expected speed: **~11 s/frame with 4 CPU threads** (measured, film frame 1101) → ~53 min per range on a 4-core container.
 Settings inside the script (+ the compositor style grade stored in the file, CPU compositor): Cycles 6 spp + OIDN, bounces 4/2/2/8, motion blur 0.5 (start), persistent data on, JPEG q95 → ffv1.
