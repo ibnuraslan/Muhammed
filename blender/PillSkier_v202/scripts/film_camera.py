@@ -1,0 +1,149 @@
+# exec'd by film.py: the one camera. Runs of monotone-cubic keys; a run ends at a hard reframe (whip), where the previous frame
+# holds so motion blur never straddles the jump (C27 lesson). Focus follows the target; f-stop f/8-f/10 on macros.
+CAMK = []
+UPS = {}
+def K(f, loc, tgt, lens, fs=4.0, cut=False, up=None):
+    CAMK.append((f, Vector(loc), Vector(tgt), lens, fs, cut))
+    if up is not None: UPS[f] = Vector(up)
+def KT(f0, f1, fn_loc, fn_tgt, lens, fs=4.5, step=6, cut=True, up=None):
+    """tracking keys sampled every `step` frames (faces that bob while skiing)"""
+    fr = list(range(f0, f1, step)) + [f1]
+    for i, f in enumerate(fr):
+        L_ = lens(f) if callable(lens) else lens
+        K(f, fn_loc(f), fn_tgt(f), L_, fs, cut and i == 0, up)
+def look_up(loc, tgt, up):
+    fwd = (tgt - loc).normalized(); r = fwd.cross(up).normalized(); u = r.cross(fwd)
+    return Matrix((r, u, -fwd)).transposed().to_euler('XYZ')
+
+def bone_w(f, bone, local=None, tail=False):
+    sc.frame_set(f); vl.update()
+    pb = rig.pose.bones['mixamorig:' + bone]
+    if local is None: return rig.matrix_world @ (pb.tail if tail else pb.head)
+    b_ = rig.data.bones['mixamorig:' + bone]
+    return rig.matrix_world @ (pb.matrix @ (b_.matrix_local.inverted() @ local.to_4d())).to_3d()
+EYE_R = Vector((0.0965, -0.038, 1.6365)); EYE_L = Vector((0.0965, 0.027, 1.6365)); FACE = Vector((0.10, -0.005, 1.60)); CHIN = Vector((0.10, 0, 1.53))
+def face(f, d=Vector()): return bone_w(f, 'Head', FACE) + d
+def eyeR(f, d=Vector()): return bone_w(f, 'Head', EYE_R) + d
+def handR(f, d=Vector()): return bone_w(f, 'RightHand') + d
+def plane_at(f):
+    sc.frame_set(f); vl.update(); return proot.matrix_world.translation.copy()
+
+# ---------------- A: camp (macro cameras on the +X+Y side, away from his right arm)
+TINC = Vector((0.40, -0.13, 0.84))
+K(1, (0.64, 0.16, 1.03), TINC, 50, 9)
+K(40, (0.60, 0.12, 1.00), TINC, 52, 9)
+K(50, (1.10, 0.26, 1.32), (0.45, -0.04, 0.95), 42, 6)
+K(60, (3.10, 0.38, 1.10), (0.70, 0.0, 0.64), 32, 4.5)
+K(84, (3.40, 0.38, 1.05), (0.70, 0.0, 0.62), 32, 4.5)
+K(118, (2.80, 0.30, 1.20), (0.45, 0.0, 0.56), 31, 4)
+K(150, (2.40, 0.25, 1.25), (0.40, 0.0, 0.52), 30, 4)
+K(159, (1.05, 0.24, 1.56), face(155), 44, 4)
+K(160, (0.62, 0.12, 1.01), TINC + Vector((0, 0, -0.02)), 60, 9, cut=True)
+K(209, (0.56, 0.06, 0.97), TINC + Vector((0, 0, -0.02)), 64, 9)
+KT(211, 278, lambda f: face(f, Vector((0.62, 0.10 + 0.14 * (f - 211) / 67, 0.04))), lambda f: face(f, Vector((0, 0.0, 0.02))), 58, 5.0, 12)
+K(279, (-1.05, -0.62, 0.40), (0.02, 0.0, 0.12), 32, 5, cut=True)
+K(329, (-0.98, -0.70, 0.38), (0.02, 0.0, 0.12), 34, 5)
+K(348, (-0.30, -1.40, 0.95), (0.05, 0.0, 0.95), 34, 4.5)
+K(367, (0.62, -0.95, 1.52), face(367), 40, 4)
+K(368, (0.88, 0.36, 1.26), (0.38, -0.10, 0.92), 42, 5.6, cut=True)
+K(465, (0.80, 0.30, 1.20), (0.38, -0.11, 0.92), 46, 5.6)
+KT(466, 567, lambda f: handR(f, Vector((0.62, 0.22, 0.10))), lambda f: handR(f, Vector((0.10, 0.0, -0.05))), 42, 8, 10)
+K(590, handR(590, Vector((0.62, 0.20, 0.14))), handR(590, Vector((0.08, 0.0, -0.02))), 42, 8)
+K(612, (0.84, -0.02, 1.34), PALM, 50, 8)
+K(640, (0.68, -0.14, 1.42), PALM, 55, 9)
+K(698, (0.66, -0.12, 1.44), PALM, 58, 9)
+KT(699, 749, lambda f: face(f, Vector((0.55, 0.14, 0.0))), lambda f: face(f), 50, 4.5, 8)
+KT(750, 865, lambda f: face(f, Vector((0.08, -0.80, -0.02))), lambda f: face(f, Vector((0.02, 0, -0.03))), 46, 5, 8)
+KT(866, 908, lambda f: eyeR(f, Vector((0.42 - 0.27 * min(1, (f - 866) / 30), -0.16 + 0.10 * min(1, (f - 866) / 30), 0.0))), lambda f: eyeR(f),
+   lambda f: 70 + 30 * min(1, (f - 866) / 30), 10, 6)
+# ---------------- B: forest run (root-relative)
+K(909, RB(909, 1.7, -1.5, 0.85), RB(909, 0.2, 0, 0.85), 28, 4, cut=True)
+K(950, RB(950, 1.3, -1.9, 0.80), RB(950, 0.2, 0, 0.90), 28, 4)
+K(986, RB(986, 1.4, -2.4, 1.1), RB(986, 0.2, 0, 1.0), 28, 4)
+K(987, RB(987, 0.8, -1.6, 1.45), Vector((rxB(1015) - 23, 0.8, 1.05)), 85, 4, cut=True)
+K(1042, RB(1042, 0.9, -1.7, 1.45), Vector((rxB(1015) - 23, 0.6, 1.10)), 105, 4)
+K(1043, RB(1043, 4.0, -1.8, 1.8), RB(1043, -4.0, 0, 1.0), 28, 4, cut=True)
+K(1114, RB(1114, 5.5, -2.6, 3.6), RB(1114, -5.0, 0, 0.8), 26, 4)
+K(1115, RB(1115, -3.0, -0.6, 2.9), RB(1115, 6.0, 0.70, 0.4), 26, 4, cut=True)
+K(1160, RB(1160, -2.5, -0.7, 2.4), RB(1160, 6.0, 0.80, 0.6), 26, 4)
+K(1200, RB(1200, -2.0, -0.8, 2.0), RB(1200, 5.0, 0.95, 0.8), 28, 4)
+K(1201, RB(1201, 0.95, -0.85, 1.52), RB(1201, 0.20, 0, 1.38), 40, 4, cut=True)
+K(1286, RB(1286, 1.05, -0.35, 1.50), RB(1286, 0.20, 0, 1.40), 40, 4)
+KT(1287, 1352, lambda f: face(f, Vector((0.70 - 0.2 * (f - 1287) / 65, -0.42 + 0.1 * (f - 1287) / 65, 0.02))), lambda f: face(f), 58, 4.5, 6)
+K(1353, RB(1353, 3.5, -1.8, 1.9), RB(1353, -5.0, 0, 1.0), 28, 4, cut=True)
+K(1484, RB(1484, 4.8, -2.0, 2.5), RB(1484, -6.5, 0, 0.95), 26, 4)
+K(1485, RB(1485, -3.2, -1.1, 2.4), RB(1485, 4, 0, 0.9), 32, 4, cut=True)
+K(1585, RB(1585, -2.8, -0.9, 2.2), RB(1585, 4, 0, 1.0), 32, 4)
+K(1586, RB(1586, 2.5, -2.7, 1.35), RB(1586, 0.4, -0.35, 1.55), 32, 4, cut=True)
+K(1689, RB(1689, 2.0, -3.0, 1.45), RB(1689, 0.3, -0.35, 1.60), 32, 4)
+K(1690, RB(1690, 3.0, -3.0, 2.4), RB(1690, 0, 0, 0.7), 30, 4, cut=True)
+K(1811, RB(1811, 4.2, -3.8, 4.0), RB(1811, 0, 0, 0.7), 30, 4)
+K(1812, RB(1812, 0.6, -2.3, 1.5), RB(1812, 0.3, 0, 1.35), 35, 4, cut=True)
+KT(1850, 1990, lambda f: face(f, Vector((0.62, -0.75, 0.0))), lambda f: face(f), lambda f: 40 + 10 * min(1, (f - 1850) / 60), 4.5, 8, cut=False)
+K(1991, RB(1991, 2.5, -3.0, 2.2), RB(1991, 0.6, -0.7, 1.9), 30, 4, cut=True)
+K(2102, RB(2102, 4.0, -5.0, 3.5), RB(2102, 0.6, -0.8, 1.9), 30, 4)
+K(2103, RB(2103, 1.6, -1.0, 0.5), RB(2103, 0, 0, 0.8), 28, 4, cut=True)
+K(2156, RB(2156, 0.6, -1.4, 0.7), RB(2156, -0.4, 0, 0.9), 28, 4)
+# ---------------- C: field
+K(2157, MINE + Vector((0.95, -0.60, 0.26)), MINE + Vector((-0.25, 0.0, 0.08)), 35, 6, cut=True)
+K(2196, MINE + Vector((0.85, -0.55, 0.24)), MINE + Vector((-0.05, 0.0, 0.06)), 38, 6)
+K(2208, MINE + Vector((1.35, -1.25, 0.70)), Vector((MINE.x - 0.05, CC.y, 0.85)), 32, 5)
+K(2222, MINE + Vector((6.0, -6.0, 2.6)), MINE + Vector((-0.5, 0, 1.4)), 28, 4)
+K(2246, MINE + Vector((2.5, -4.6, 2.2)), LY + Vector((-0.6, 0, 0.3)), 30, 4)
+K(2290, face(2290, Vector((0.6, -1.0, 0.9))), face(2290), 40, 4)
+K(2326, face(2326, Vector((0.35, -0.6, 0.65))), face(2326), 45, 4)
+K(2327, face(2330, Vector((0.25, -0.85, 0.75))), face(2330), 40, 4.5, cut=True)
+K(2370, face(2370, Vector((0.50, -0.72, 0.80))), face(2370), 42, 4.5)
+K(2400, face(2400, Vector((0.55, -0.85, 0.75))), tin2.location.lerp(face(2400), 0.35), 40, 6)
+K(2429, face(2429, Vector((0.55, -0.88, 0.72))), tin2.location.lerp(face(2429), 0.30), 40, 6)
+K(2430, face(2440, Vector((0.30, -0.70, 0.62))), face(2440), 45, 5, cut=True)
+K(2516, face(2510, Vector((0.40, -0.62, 0.70))), face(2510), 47, 5)
+K(2517, face(2520, Vector((0.45, -0.75, 0.55))), face(2520), 40, 4, cut=True)
+K(2570, face(2570, Vector((1.1, -1.0, 1.0))), face(2570, Vector((0.3, 0, -0.05))), 37, 4)
+K(2622, face(2610, Vector((1.0, -1.7, 1.5))), face(2610, Vector((0.6, 0, -0.1))), 35, 4)
+KT(2623, 2650, lambda f: face(f, Vector((0.32, -0.42, 0.38))), lambda f: face(f), 45, 4.5, 6)
+KT(2651, 2678, lambda f: face(2651, Vector((0.10, -0.22, 0.32))), lambda f: plane_at(f + 3), 75, 4, 6)
+KT(2679, 2717, lambda f: face(f, Vector((0.55, -1.05, 0.30))), lambda f: plane_at(f + 2), 30, 4, 6)
+HC = LY + Vector((-0.95, -0.72, 0.62))     # between his raised hand and the rescuer's
+RSPc = Vector((LY.x - 1.22, LY.y - 0.98, 0.0))     # rescuer seen from behind (face never shown), MAIN's face toward the camera
+K(2718, RSPc + Vector((-0.75, -1.55, 1.85)), HC + Vector((-0.25, 0.25, -0.05)), 32, 4, cut=True)
+K(2756, RSPc + Vector((-0.85, -1.45, 1.95)), HC + Vector((-0.25, 0.30, 0.0)), 34, 4)
+K(2790, LY + Vector((2.8, -4.5, 3.4)), LY + Vector((-0.9, -0.6, 0.4)), 30, 4)
+K(FEND, LY + Vector((3.4, -5.4, 4.2)), LY + Vector((-0.9, -0.6, 0.5)), 30, 4)
+
+# ---------------- build
+CAMK.sort(key=lambda k: k[0])
+runs = []; cur = []
+for k in CAMK:
+    if k[5] and cur: runs.append(cur); cur = []
+    cur.append(k)
+runs.append(cur)
+foc = bpy.data.objects.new('CamFocus', None); C_DEV.objects.link(foc)
+CAM.data.dof.use_dof = True; CAM.data.dof.focus_object = foc
+CAM.data.sensor_fit = 'AUTO'; CAM.data.clip_start = 0.02; CAM.data.clip_end = 1500
+prev = None
+for ri, run in enumerate(runs):
+    f0 = run[0][0]; f1 = (runs[ri + 1][0][0] - 1) if ri + 1 < len(runs) else FEND
+    fr = [k[0] for k in run]
+    if len(run) == 1:
+        run = run + [(f1, run[0][1], run[0][2], run[0][3], run[0][4], False)]; fr = [f0, f1]
+    ch = [pchip(fr, [k[1][i] for k in run]) for i in range(3)]
+    ct = [pchip(fr, [k[2][i] for k in run]) for i in range(3)]
+    cl = pchip(fr, [k[3] for k in run]); cf = pchip(fr, [k[4] for k in run])
+    for f in range(f0, f1 + 1):
+        loc = Vector([c(f) for c in ch]); tgt = Vector([c(f) for c in ct])
+        upv = UPS.get(run[0][0])
+        e = look_up(loc, tgt, upv) if upv is not None else look_euler(loc, tgt)
+        if prev is not None: e.make_compatible(prev)
+        prev = e
+        CAM.location = loc; CAM.rotation_euler = e; CAM.data.lens = cl(f); CAM.data.dof.aperture_fstop = cf(f)
+        foc.location = tgt
+        CAM.keyframe_insert('location', frame=f); CAM.keyframe_insert('rotation_euler', frame=f)
+        CAM.data.keyframe_insert('lens', frame=f); CAM.data.keyframe_insert('dof.aperture_fstop', frame=f); foc.keyframe_insert('location', frame=f)
+ENDS = set(r_[0] - 1 for r_ in [rr[0] for rr in runs[1:]])
+for idb in (CAM, CAM.data, foc):
+    for fc in iter_fcurves(idb.animation_data.action):
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT' if int(round(k.co.x)) in ENDS else 'LINEAR'
+CUTS = [r[0][0] for r in runs[1:]]
+print('CAMERA runs', len(runs), 'cuts', CUTS)
+sc['cuts'] = CUTS
