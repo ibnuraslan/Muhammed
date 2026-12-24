@@ -9,9 +9,10 @@ def dec(p, start=0.0, dur=None):
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
 N = int(DUR * SR) + SR
-mix = np.zeros((N, 2))
+mix = np.zeros((N, 2))          # SFX bus (VO bus added at the end)
+vob = np.zeros((N, 2))
 if VO != 'none':
-    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
+    vo = dec(VO); vob[:min(N, len(vo))] += vo[:N]
 def fade(x, fi=0.004, fo=0.06):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
@@ -61,8 +62,17 @@ C += [(3300, 'chime', -16), (3312, 'confirm', -18), (3360, 'riser', -16, 0.0, 2.
 C += [(3360, 'hum', -30, 5.0, 5.8)]
 for c in C: cue(*c)
 for j, n, db in JC: cue(j, n, db, raw=True)
-mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-pk = np.abs(mix).max(); mix = mix / pk * 0.89 if pk > 0.89 else mix
+# director rule (Dec 24): SFX about 6 dB under the VO, final peak <= -6 dBFS, no limiter/saturation
+def arms(x):
+    a = np.abs(x).max(axis=1); v = x[a > 0.01]
+    return np.sqrt(np.mean(v ** 2)) if len(v) else 0.0
+if VO != 'none' and arms(mix) > 0:
+    mix *= (arms(vob) * 10 ** (-6 / 20)) / arms(mix)
+    pv = np.abs(vob).max(); ps = np.abs(mix).max()
+    if ps > pv * 10 ** (-6 / 20): mix *= pv * 10 ** (-6 / 20) / ps      # no SFX transient louder than VO peak -6 dB
+mix = mix + vob
+pk = np.abs(mix).max(); mix = mix / pk * 10 ** (-6.2 / 20)
+print('LEVELS vo_rms_dB', round(20 * np.log10(arms(vob) + 1e-9), 1), 'final_peak_dB', round(20 * np.log10(np.abs(mix).max()), 1))
 pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
 import wave
 w = wave.open(OUT, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()

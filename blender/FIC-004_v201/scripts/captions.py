@@ -58,7 +58,7 @@ for W, H in ((540, 960), (1440, 2560)):
     g = [f"[0:v]{pre}[v0]"]
     for n, (a, b, _) in enumerate(caps, 1):
         g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
-    if CREDIT:        # CC-BY credit line: small, centred near the bottom (under the captions), end-10 s .. end-5 s only
+    if CREDIT:        # CC-BY credit line: small, centred near the bottom (under the captions), director rule Dec 24: only on the 2 s end card
         k = H / 960.0; font = ImageFont.truetype(FP, round(H * 0.0135)); im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
         words_ = CREDIT.split(' '); lines_ = ['']
         for w_ in words_:
@@ -67,7 +67,7 @@ for W, H in ((540, 960), (1440, 2560)):
         for li, t_ in enumerate(lines_):
             tw = dd.textlength(t_, font=font); dd.text(((W - tw) / 2, H * 0.885 + li * H * 0.018), t_, font=font, fill=(255, 255, 255, 220), stroke_width=max(1, round(k)), stroke_fill=(0, 0, 0, 200))
         n = len(caps) + 1; im.save(os.path.join(d, f"c_{n:03d}.png"))
-        g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END - 10:.3f},{END - 5:.3f})'[v{n}]")
+        g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END - 2:.3f},{END:.3f})'[v{n}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")

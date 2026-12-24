@@ -168,3 +168,22 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
      - "his procedure" over the card's last line (35.0–35.5 s).
   3. Shot 12 has no palm cup (the plan's fallback). The end of the street run before the door (about 43.5 s) is dim but readable.
 - **Still open:** a listen to the audio mix (VO + SFX), which this session cannot do.
+
+## 05:58 UTC Dec 24: director rules received late (queued 22:54–02:51, delivered 05:40). Compliance pass, re-render running
+- Seating / natural posture: compliant (no one through chairs, no kneeling).
+- Outlines: only the plan's specific highlights (lime star, lime plate, UI glows). No stray outlines on people.
+- **Audio (fixed):** separate VO/SFX buses, SFX active level 6 dB under the VO, final peak -6.2 dBFS, no saturation stage, noise floor about -70 dB (no hiss). This is `review/FIC-004_v201_mix.wav`.
+- **Credit line (fixed):** now only on the 2 s end card (51.6–53.6 s).
+- **Sky (fixing):** the world HDRI was a cloudy city sky. It is replaced with a cloudless aqua gradient (`scripts/aqua_sky.py`); the penthouse windows now show aqua sky, not the skyline.
+- **Hook / info screens (fixing):** the opening is a moving 3D shot on his face (compliant). The screen-only shots longer than 1 s get a character in frame:
+  - f173–247: over his shoulder onto the GUILT ad;
+  - f248–358: Victor in the chair with the card monitor and meter;
+  - f673–722: a room wide, not the console screen.
+  This is `review/cam_patch12.json`.
+- **Re-rendering now** (all from the updated packed blend):
+  - range 1: f173–358 and f673–722;
+  - range 2: f1463–1544 (hospital window);
+  - range 3: f1700–1967 (street) and f2153–2411 (hospital);
+  - range 4: all of it (street run and penthouse).
+  About 825 preview frames, ETA about 08:20 UTC. Then re-encode, re-assemble, a full frame-by-frame watch of the changed ranges, and the 2K.
+  The preview and 2K currently on the branch are the pre-fix version.
