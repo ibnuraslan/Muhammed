@@ -1,15 +1,15 @@
 # PillSkier_v202: C30 "He Accidentally Took 30 Meth Pills During A War"
 
-**Status: built, preview watched start to finish by the build session (every frame, contact pages, on the exact frames in the
-delivered MP4). NOT client-approved: director review first. Nothing has been sent to the client.**
+**Status: v202 built; the delivered preview MP4 was watched start to finish by the build session (13 contact pages, every frame).
+NOT client-approved: director review first. Nothing has been sent to the client.**
 
 ## v202 = director review fixes on v201 (only the affected frames were changed and re-rendered)
 | Director note | Fix in v202 | Frames re-rendered |
 |---|---|---|
-| 0:01.0–2.25 DA KRAS FILMS sign collides with the captions | camera aims for the camp wide lowered (targets z 0.92–1.00 → 0.52–0.64) so the crate plate sits at 56–71 % of frame height, clear of the caption band (76–81 %) | camp run f1–159 |
+| 0:01.0–2.25 DA KRAS FILMS sign collides with the captions | camp wide re-aimed lower and kept back through the push-in (f60–159), so the logo plate stays above the caption band (captions at 76–81 % of frame height) in every frame; checked with the captions composited | f51–159 |
 | 0:24.75–26.25 and 0:29.5–30.0 near-empty snow wides | both shots moved in on the skier (distance roughly halved, lower camera); he fills the frame | f1485–1585, f1690–1811 |
-| 0:40.5–41.75 face close-up, hollow white eyes, loose mouth | the eye macro is replaced by a wider 3/4 face shot (45–47 mm at ~1 m); the mouth is held closed (fight-sleep beat instead of the open breath) | f2430–2525 |
-| 0:45.25–46.75 faceless brown mannequin rescuer | option 2 of the note: the rescuer is framed from behind (his face never shows), MAIN's face toward the camera, then the shot pulls back to a far wide with the plane | f2716–2820 |
+| 0:40.5–41.75 face close-up, hollow white eyes, loose mouth | the eye macro is replaced by a wider 3/4 face shot (45–47 mm at ~1 m). Cause of the hollow eyes found: this rig's blink shape leaves white crescents at close range, so the shot has no blink at all; eyes open with clear pupils, no eyes-wide key, lips pressed (`weary` expressions) | f2430–2531 |
+| 0:45.25–46.75 faceless brown mannequin rescuer | option 2 of the note: the rescuer is framed from behind (his face never shows) until f2789, then a cut to a far high wide from the plane side (plane + logo in frame, rescuer too small for a face to read). The real-rig option (OLDER/SECOND) was not taken | f2716–2820 |
 
 **Director rules applied in v202** (message "apply my C30 fix order plus all the director rules (hook, outlines, end-card credits, -6 dB,
 no clouds)". No written definition of these rules was found on any branch, so this is how each was read and met):
@@ -21,13 +21,16 @@ no clouds)". No written definition of these rules was found on any branch, so th
 | −6 dB | the whole SFX bus is 6 dB lower under the VO and the master peaks at −6.0 dBFS (VO untouched; `mix_sfx.py`) |
 | No clouds | every sky is the clean gradient (day, dusk, moonlit night, plane shots); checked on the frames, no cloud anywhere |
 
-Everything else is frame-identical to v201. Scripts in `scripts/` are the v202 versions (`film_camera.py`, `film.py` changed).
+Everything else is frame-identical to v201 (plus the 34 plane-rim frames). Scripts in `scripts/` are the v202 versions (`film_camera.py`, `film.py`, `char.py`, `film_devices.py`, `captions.py`, `mix_sfx.py` changed).
+
+**v202 checks:** style_check PASS 4/5 (`checks/style_check_v202.txt`); grade pooled luma 122.8, SD 57.1, clip 0 %, colourfulness 36.4 (`checks/grade_metrics_v202.txt`); limb check and body_prop_cross unchanged from v201 (no body or prop animation changed, only cameras, face shapes, a material glow and audio); packed blend factory-startup check PASS, full-res test frames f2471/f2801 clean (`checks/package_test_frames_f2471_f2801.jpg`).
 
 ## Files
 - `PillSkier_v202_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2820, 94.8 MB). See `SETTINGS.md`.
 - `PillSkier_v202_preview.mp4`: 540×960 30 fps preview (every 2nd film frame, 4–6 spp + OIDN, motion blur) with the client's VO,
   CC0 SFX on visible actions, the fixed-style captions and the 2 s credits end card (47.1–49.3 s).
-- `PillSkier_v202_2K.mp4`: 1440×2560 upscale of that preview (77 MB).
+- `PillSkier_v202_2K.mp4`: 1440×2560 upscale of that preview (80 MB).
+- `END_CARD_1080x1920.png`: the credits end card for the edit.
 - `PillSkier_v202_VO.mp3`: the client's VO (46.46 s). `CREDITS.md`: assets (CC0 + 3 CC-BY models) and SFX. `STATUS.md`: build log.
 - `checks/`: style check, NL-K grade numbers, limb check, contact sample, SFX credits.
 - `scripts/`: everything that rebuilds the film: `set.py` (sets) → `film.py` (+ `film_world.py`, `film_devices.py`, `film_camera.py`,
@@ -76,3 +79,5 @@ in f368–567.)
 6. "Keep moving" (b5) is the boots stamping beside the crate: literal but a quiet shot.
 7. The boot soles sit ~1.5 cm into the ski planks (body_prop_cross); it does not read in any frame (the boot covers the plank and the
    straps cover the joint), but a v202 would lift the skis by 1.5 cm (all ski shots re-render).
+8. (v202) The blink shape of this rig leaves white crescents at close range. The lying face shot has no blink now; the two front close-ups at 0:04 and 0:12.7 still blink once each (reads as a squint at that size; not flagged in review).
+9. (v202) The five director rules were applied as read (no written definition found); see the table above.

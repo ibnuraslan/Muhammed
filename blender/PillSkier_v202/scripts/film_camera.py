@@ -35,8 +35,8 @@ K(40, (0.60, 0.12, 1.00), TINC, 52, 9)
 K(50, (1.10, 0.26, 1.32), (0.45, -0.04, 0.95), 42, 6)
 K(60, (3.10, 0.38, 1.10), (0.70, 0.0, 0.64), 32, 4.5)
 K(84, (3.40, 0.38, 1.05), (0.70, 0.0, 0.62), 32, 4.5)
-K(118, (2.80, 0.30, 1.20), (0.45, 0.0, 0.56), 31, 4)
-K(150, (2.40, 0.25, 1.25), (0.40, 0.0, 0.52), 30, 4)
+K(118, (3.00, 0.30, 1.15), (0.45, 0.0, 0.50), 31, 4)
+K(150, (2.90, 0.25, 1.20), (0.40, 0.0, 0.44), 30, 4)       # stays back: the logo plate never grows into the caption band
 K(159, (1.05, 0.24, 1.56), face(155), 44, 4)
 K(160, (0.62, 0.12, 1.01), TINC + Vector((0, 0, -0.02)), 60, 9, cut=True)
 K(209, (0.56, 0.06, 0.97), TINC + Vector((0, 0, -0.02)), 64, 9)
@@ -108,8 +108,10 @@ HC = LY + Vector((-0.95, -0.72, 0.62))     # between his raised hand and the res
 RSPc = Vector((LY.x - 1.22, LY.y - 0.98, 0.0))     # rescuer seen from behind (face never shown), MAIN's face toward the camera
 K(2718, RSPc + Vector((-0.75, -1.55, 1.85)), HC + Vector((-0.25, 0.25, -0.05)), 32, 4, cut=True)
 K(2756, RSPc + Vector((-0.85, -1.45, 1.95)), HC + Vector((-0.25, 0.30, 0.0)), 34, 4)
-K(2790, LY + Vector((2.8, -4.5, 3.4)), LY + Vector((-0.9, -0.6, 0.4)), 30, 4)
-K(FEND, LY + Vector((3.4, -5.4, 4.2)), LY + Vector((-0.9, -0.6, 0.5)), 30, 4)
+K(2789, RSPc + Vector((-0.90, -1.40, 2.00)), HC + Vector((-0.25, 0.32, 0.02)), 34, 4)
+# far high wide from the plane side (plane + logo in frame); the rescuer is too small for a face to read
+K(2790, LY + Vector((1.0, 6.8, 4.2)), LY + Vector((-0.8, -3.0, 0.7)), 30, 4, cut=True)
+K(FEND, LY + Vector((1.3, 7.8, 4.8)), LY + Vector((-0.8, -3.6, 0.8)), 30, 4)
 
 # ---------------- build
 CAMK.sort(key=lambda k: k[0])

@@ -325,13 +325,14 @@ FB = [
     (2050, 'stare', 8), (2080, 'exhausted', 8), (2110, 'breath', 8), (2140, 'stare', 8), (2160, 'exhausted', 8),
     (2185, 'curious', 6), (2200, 'stare', 4), (2209, 'pain_peak', 4), (2230, 'pain_peak', 6), (2252, 'pain', 8), (2275, 'pain_peak', 8),
     (2300, 'pain', 8), (2327, 'stare', 8), (2350, 'fight_sleep', 8), (2372, 'stare', 8), (2395, 'breath', 8), (2418, 'fight_sleep', 8),
-    (2440, 'stare', 8), (2462, 'fight_sleep', 6), (2484, 'stare', 6), (2500, 'fight_sleep', 8), (2522, 'listen', 8), (2550, 'stare', 8),
+    (2440, 'weary', 8), (2462, 'weary_fight', 6), (2484, 'weary', 6), (2500, 'weary_fight', 8), (2522, 'listen', 8), (2550, 'stare', 8),
     (2575, 'listen', 8), (2600, 'stare', 8), (2630, 'hope', 8), (2660, 'listen', 6), (2685, 'hope', 8), (2705, 'relief', 8),
     (2730, 'hope', 8), (2752, 'relief', 8), (2775, 'smile_tired', 10), (2800, 'relief', 8)]
 face_beats(body, FB, FEND)
 # blinks: none between 2327 and 2516 except the slow fought blink at 2462 (he can't sleep)
-BL = [70, 140, (236, 'slow'), 360, 520, 650, 760, 860, 1000, 1130, 1260, 1380, 1530, 1660, 1790, 1920, 2050, 2170, (2462, 'slow'), 2580, 2700, 2790]
+BL = [70, 140, (236, 'slow'), 360, 520, 650, 760, 860, 1000, 1130, 1260, 1380, 1530, 1660, 1790, 1920, 2050, 2170, 2580, 2700, 2790]
 blinks(body, BL)
+# v202: no blink at all in the lying face shot (f2430-2516): this rig's blink shape leaves white crescents at close range
 # pupils: normal -> dilated at f870-895, stay dilated
 eye = bpy.data.materials['Main_Eye'].node_tree.nodes['Color Ramp'].color_ramp
 for f, p1, p2 in ((1, 0.19, 0.23), (868, 0.19, 0.23), (895, 0.42, 0.46), (FEND, 0.42, 0.46)):

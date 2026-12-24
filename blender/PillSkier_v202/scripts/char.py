@@ -373,6 +373,8 @@ EXPR = {
     'pain': {'brows_sad': 0.8, 'brows_down': 0.5, 'vis_E': 0.6, 'regret': 0.4},
     'pain_peak': {'brows_sad': 1.2, 'brows_down': 0.6, 'vis_E': 0.9, 'regret': 0.6, 'angry': 0.3},
     'fight_sleep': {'brows_up': 0.9, 'eyes_wide': 0.4, 'brows_sad': 0.3},
+    'weary': {'brows_sad': 0.45, 'brows_up': 0.25, 'vis_M': 0.55},                 # v202: lips pressed, no wide eyes
+    'weary_fight': {'brows_up': 0.8, 'brows_sad': 0.3, 'vis_M': 0.55},
     'listen': {'brows_up': 0.55, 'vis_O': 0.15, 'eyes_wide': 0.4},
     'hope': {'brows_sad': 0.4, 'brows_up': 0.6, 'vis_O': 0.35, 'eyes_wide': 0.5},
     'relief': {'happy': 0.7, 'brows_up': 0.5, 'brows_sad': 0.2},
