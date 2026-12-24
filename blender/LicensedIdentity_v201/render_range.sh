@@ -25,7 +25,7 @@ for pass in 1 2 3; do
       need=0; for ((f=c; f<=ce; f+=2)); do [ -f "$FR/$(printf 'f_%04d.jpg' $f)" ] || { need=1; break; }; done
       [ $need -eq 1 ] || continue
       echo "== pass $pass frames $c-$ce texlim $tl"
-      LI_TEXLIM=$tl LI_MB=1 "$BL" -b "$BLEND" -t $T --python "$D/scripts/render_frames.py" -- "$FR" 6 540 "$c-$ce" 2>&1 | grep -E "FRAME|RANGE_DONE|Error|Traceback" || true
+      LI_TEXLIM=$tl LI_MB=1 LI_PERSIST=${LI_PERSIST:-1} "$BL" -b "$BLEND" -t $T --python "$D/scripts/render_frames.py" -- "$FR" 6 540 "$c-$ce" 2>&1 | grep -E "FRAME|RANGE_DONE|Error|Traceback" || true
     done
   done; unset IFS
 done

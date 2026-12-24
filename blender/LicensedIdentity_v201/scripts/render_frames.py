@@ -13,7 +13,7 @@ sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = rx, rx * 16 // 9, 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transmission_bounces = 4; sc.cycles.transparent_max_bounces = 8
-r.use_persistent_data = True; r.use_motion_blur = os.environ.get('LI_MB', '1') == '1'; r.compositor_device = 'CPU'
+r.use_persistent_data = os.environ.get('LI_PERSIST', '1') == '1'; r.use_motion_blur = os.environ.get('LI_MB', '1') == '1'; r.compositor_device = 'CPU'
 r.use_simplify = True; sc.cycles.texture_limit_render = os.environ.get('LI_TEXLIM', '512')
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 93
 # static set visibility for this range (the keyed per-shot visibility makes every set object 'animated' -> full re-sync)
