@@ -39,6 +39,23 @@ test('guided workout: readiness → log → rest timer survives reload → finis
   await expect(page.getByText('Main', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: /^Log (set|left side)$/ }).click();
   await expect(page.getByRole('timer')).toBeVisible();
+  // Wait until the rest end time is committed to IndexedDB (the UI updates before the write finishes).
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise<boolean>((resolve) => {
+            const req = indexedDB.open('project121');
+            req.onsuccess = () => {
+              const all = req.result.transaction('sessions').objectStore('sessions').getAll();
+              all.onsuccess = () => resolve((all.result as { restEndsAt: string | null }[]).some((x) => !!x.restEndsAt));
+              all.onerror = () => resolve(false);
+            };
+            req.onerror = () => resolve(false);
+          }),
+      ),
+    )
+    .toBe(true);
   // Close/reopen: state and timer come back from storage.
   await page.reload();
   await expect(page.getByRole('timer')).toBeVisible();
