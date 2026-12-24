@@ -39,9 +39,12 @@ ck(8, 1191, M + V((-0.6, -4.4, 5.0)), M + V((0.0, 0.5, 0.0)), 30); ck(8, 1420, M
 ck(9, 1421, (TFX + 1.10, 0.46, 1.40), (TFX - 0.12, -0.02, 1.40), 32); ck(9, 1525, (TFX + 0.92, 0.38, 1.38), (TFX - 0.05, -0.02, 1.36), 33)
 # S10 macro: the three stolon tails, slow 40 deg orbit
 sp = sum((s[0].location for s in STOL), V()) / 3
-st0 = STOL[0][0].location.copy()
-for f, a, dd in ((1526, -25, 0.75), (1640, -8, 0.5), (1730, 5, 0.48), (1810, 15, 0.6)):
-    r = math.radians(a); c = st0.lerp(sp, 0.35); ck(10, f, c + V((math.sin(r) * dd, -math.cos(r) * dd, dd * 0.6)), c + V((0, 0, 0.02)), 34)
+r0 = STOL[0][0]; sc.frame_set(1); ang0 = r0.rotation_euler.z
+d0 = V((math.cos(ang0), math.sin(ang0), 0)); sd0 = V((-math.sin(ang0), math.cos(ang0), 0))
+def mid(f): return wpos(r0, f) + d0 * 0.27
+for f, sdist, up, back in ((1526, 0.80, 0.55, 0.30), (1600, 0.52, 0.38, 0.15), (1660, 0.40, 0.30, 0.08), (1731, 0.38, 0.28, 0.05),
+                           (1765, 0.45, 0.30, 0.10), (1810, 0.55, 0.34, 0.18)):
+    m = mid(f); ck(10, f, m + sd0 * sdist + V((0, 0, up)) - d0 * back, m, 34)
 # S11: low, looking up as the stolons swim off into the water
 s0 = lambda f: wpos(STOL[0][0], f)
 ck(11, 1811, sp + V((0.15, -0.80, 0.30)), s0(1811).lerp(sp, 0.3), 30); ck(11, 1845, sp + V((0.1, -0.85, 0.36)), s0(1845).lerp(sp, 0.35), 30)

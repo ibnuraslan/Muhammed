@@ -474,7 +474,7 @@ def ring_dev(name, target, r_world, col, on_off, label=None, tag_xy=(0, 0.3), ta
 ring_dev('R_Head', hroot, 0.16, '#ffd21f', [(468, 553)], 'ONE HEAD', tag_xy=(0.0, 0.27), tag_size=0.055, front=0.1)
 gut_fork = bpy.data.objects.new('GutForkPt', None); C_GUT.objects.link(gut_fork); gut_fork.location = G0V + V((0.05, 0, -0.2))
 ring_dev('R_Gut', gut_fork, 0.62, '#22e6ff', [(1100, 1190)], 'GUT', tag_xy=(0.0, 0.95), tag_size=0.16, front=0.2)
-ring_dev('R_Eyes', STOL[0][0], 0.15, '#ffd21f', [(1667, 1745)], 'EYES', tag_xy=(0.0, 0.2), tag_size=0.045, front=0.1)
+ring_dev('R_Eyes', STOL[0][2][0], 0.07, '#ffd21f', [(1667, 1745)], 'EYES', tag_xy=(0.0, 0.085), tag_size=0.026, front=0.05)
 # counter (S8): 1 -> 2 -> 4 ... 256 -> 500+, doubling, child of the camera, top of the frame
 CNT = ['1', '2', '4', '8', '16', '32', '64', '128', '256', '500+']
 cnt_piv = bpy.data.objects.new('Counter', None); C_DEV.objects.link(cnt_piv); cnt_piv.parent = CAM; cnt_piv.location = (0, 0.36, -1.0)
