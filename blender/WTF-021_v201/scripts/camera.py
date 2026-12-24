@@ -28,9 +28,9 @@ ck(6.7, (1.04, -0.04, 1.30), mix(B(6.7), HEAD(6.7), 0.62), 30, 8)
 # 5 crane down past the ball to the array; first rings; his pointing hand
 ck(7.4, (1.05, -0.18, 1.42), mix(B(7.4), HEAD(7.4), 0.35), 28, 8)
 ck(8.2, (1.08, -0.40, 1.48), mix(ARRC + V((0, 0, 0.10)), HEAD(8.2), 0.62), 22, 8)
-ck(9.0, (0.95, -0.26, 1.32), ARRC + V((-0.03, 0.0, 0.0)), 28, 10)
+ck(9.0, (0.72, -0.42, 1.56), ARRC + V((0.0, 0.02, 0.0)), 28, 11)
 # 6 macro glide over the 256 transducers (f/16), rise to the full grid + label from his side
-ck(9.6, (AX + 0.16, AY - 0.13, GRID_Z + 0.13), ARRC + V((-0.02, 0.0, 0.0)), 30, 22)
+ck(9.6, (AX + 0.13, AY - 0.15, GRID_Z + 0.25), ARRC + V((0.0, 0.0, 0.0)), 30, 22)
 ck(10.4, (AX + 0.10, AY + 0.13, GRID_Z + 0.15), ARRC + V((-0.05, 0.0, 0.0)), 30, 22)
 ck(11.0, (AX + 0.12, AY - 0.33, GRID_Z + 0.25), ARRC + V((0.0, 0.02, 0.02)), 28, 13)
 ck(11.6, (1.06, -0.46, 1.34), mix(ARRC + V((0, 0, 0.10)), HEAD(11.6), 0.55), 23, 10)
