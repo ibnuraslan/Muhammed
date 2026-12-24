@@ -1,4 +1,6 @@
-# ESC-003 v202 (director review of v201: FAIL) - build status
+# ESC-003 v203 (director review of v202: FAIL "close") - build status
+
+(v202 history below; v202 folder untouched.)
 
 ## 02:10 UTC Dec 24
 Fixes from the director's review (all in scripts, v201 untouched):
@@ -31,3 +33,17 @@ All director items fixed and watched in the assembled preview (every 6th frame o
   delivery (apply in the edit with the captions/VO); the preview and 2K have it.
 Files: ESC-003_v202_60fps.blend (packed), ESC-003_v202_preview.mp4, ESC-003_v202_2K.mp4 (<95 MB), VO, LUT, SETTINGS/README/CREDITS.
 Nothing sent to the client.
+
+## 10:00 UTC Dec 24: v203 DONE (report to the director)
+All items from the v202 review are fixed and were watched as moving video: every frame of each re-rendered range, plus every 6th frame of the final MP4 from start to finish.
+- Near-empty frames: "drains sewers" (0:08.8-0:10) is now an over-the-shoulder shot of MAIN with the street and taxis. "drain tunnel / sewer outlet"
+  (0:14.4-0:15.8) stays on MAIN after the stomp, then rises. "taller than the / empire state building" (0:23-0:25) looks down on the wall walkway, with the Da Kras sign
+  and MAIN in frame.
+- Dive panel 0:52.5-1:03: the camera moves across the panel, cuts to MAIN's reaction ("grab it instantly", 0:58-0:59.6), then returns to the panel.
+- Ending: the camera pushes in to a close shot of MAIN from 1:16 to 1:20.7 and never pulls away. The 2 s CREDITS card then holds on MAIN.
+- Other changes: S12 opens on MAIN in the boat, and the roof transfer is framed on the mast.
+Checks: preview 82.7 s with audio peak -6.2 dBFS, style_check 5/5 (finishing LUT grade/ESC-003_v203_finish.cube). 2K 1440x2560, 90.4 MB, decodes
+clean. The packed .blend is 1080x1920, 60 fps, frames 1-4843, VO strip at f19, CPU compositor.
+Files: ESC-003_v203_60fps.blend, ESC-003_v203_preview.mp4, ESC-003_v203_2K.mp4, ESC-003_v203_VO.mp3, LUT, README/SETTINGS/CREDITS.
+Known and accepted: a brief top-down view of the wall and river at 0:23.2-0:23.6, and the subway shot (0:10-0:11) is seen from behind MAIN.
+Nothing was sent to the client. No paid renders.

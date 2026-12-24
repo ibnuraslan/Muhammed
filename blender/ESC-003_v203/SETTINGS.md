@@ -1,8 +1,8 @@
-# ESC-003 v202: render settings (RenderStreet)
+# ESC-003 v203: render settings (RenderStreet)
 
 | Setting | Value |
 |---|---|
-| File | `ESC-003_v202_60fps.blend` (all textures packed) |
+| File | `ESC-003_v203_60fps.blend` (all textures packed) |
 | Resolution | 1080 x 1920, 100 % |
 | Frame rate | 60 fps |
 | Frame range | **1 - 4843** (80.7 s, timed to the client VO; VO strip at f19) |
@@ -19,7 +19,7 @@ Logo (DA KRAS FILMS): wall-top sign plate (approach f1420-1500, large and sharp 
 Measured full-res test frames (4-core CPU): f1 292 s, f2422 620 s, f4843 248 s (see README "Render check").
 
 ## Finishing grade (apply in the edit, like the captions and VO)
-`grade/ESC-003_v202_finish.cube` (33^3, display-referred sRGB in/out): sigmoidal contrast 5.5 around 0.42 + vibrance 0.12.
+`grade/ESC-003_v203_finish.cube` (33^3, display-referred sRGB in/out): sigmoidal contrast 5.5 around 0.42 + vibrance 0.12.
 The watched preview and the 2K have it applied before the captions (ffmpeg `lut3d`). Apply the same LUT to the RenderStreet PNGs in
 the editor (Premiere/Resolve/CapCut all read .cube). With it the film passes style_check 5/5; without it 3/5 (the fixed aqua sky is pale).
 Edit timeline: film frames 1-4843 (80.7 s) + a 2 s end card (last frame held, CREDITS card). Audio peak -6.2 dBFS.

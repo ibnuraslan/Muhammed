@@ -1,12 +1,12 @@
-# ESC-003 v202: "Pour One Year of Human Urine Over Manhattan" (Da Kras Films, vertical scale explainer)
+# ESC-003 v203: "Pour One Year of Human Urine Over Manhattan" (Da Kras Films, vertical scale explainer)
 
 | File | What |
 |---|---|
-| `ESC-003_v202_60fps.blend` | RenderStreet package: 1080x1920, 60 fps, Cycles, **frames 1-4843**, all assets packed, VO strip at f19 |
-| `ESC-003_v202_VO.mp3` | the client's VO (79.6 s), starts at film frame 19 (0.30 s pre-roll for the hook) |
-| `ESC-003_v202_preview.mp4` | watched preview: 540x960, 30 fps, VO + SFX + captions + finishing LUT, then a 2 s CREDITS end card (82.7 s) |
-| `ESC-003_v202_2K.mp4` | the same preview at 1440x2560 (lanczos + light sharpen), captions re-drawn at 2K |
-| `grade/ESC-003_v202_finish.cube` | the finishing grade LUT (see SETTINGS.md) |
+| `ESC-003_v203_60fps.blend` | RenderStreet package: 1080x1920, 60 fps, Cycles, **frames 1-4843**, all assets packed, VO strip at f19 |
+| `ESC-003_v203_VO.mp3` | the client's VO (79.6 s), starts at film frame 19 (0.30 s pre-roll for the hook) |
+| `ESC-003_v203_preview.mp4` | watched preview: 540x960, 30 fps, VO + SFX + captions + finishing LUT, then a 2 s CREDITS end card (82.7 s) |
+| `ESC-003_v203_2K.mp4` | the same preview at 1440x2560 (lanczos + light sharpen), captions re-drawn at 2K |
+| `grade/ESC-003_v203_finish.cube` | the finishing grade LUT (see SETTINGS.md) |
 | `SETTINGS.md`, `CREDITS.md`, `TIMING.md`, `STATUS.md` | render settings, asset credits, VO timing, build log |
 | `scripts/` | full rebuild: `set.py` -> `film.py` (+`film_devices.py`, `film_camera.py`) -> `retime_to_vo.py` with `anchors.json` -> `package.py` |
 
@@ -25,7 +25,14 @@ dive panel fully in frame; push-ins/orbits on the static stretches (0:40-0:51, 1
 audio peak -6.2 dBFS; client hook rule (frame 1 = a moving push-in on MAIN). Also: pools orbit re-staged (no pool walls filling the frame),
 steeper wall approach. style_check: 5/5 with the finishing LUT.
 
-## Render check (v202 packed file)
+## v203 = v202 after the director's second review ("close", Dec 24)
+- Near-empty frames removed: "drains sewers" is now an over-the-shoulder shot of MAIN with the street and taxis; "drain tunnel / sewer outlet"
+  stays on MAIN after the stomp; "taller than the / empire state building" frames the wall walkway from above with the Da Kras sign.
+- Dive panel (0:52-1:03): the camera drifts across the panel, then cuts to MAIN's reaction and back; it is never static.
+- S12 opens on MAIN in the boat. The roof transfer is framed on the mast.
+- Ending: the camera pushes in to a close shot of MAIN (no pull-away). The 2 s credits card follows on MAIN's last frame.
+
+## Render check (v203 packed file)
 Same settings and checks as v201 (factory startup, no missing files, VO strip f19, frames 1-4843, 1080x1920 60 fps, CPU compositor).
-The v201 full-res test frames (f1 292 s, f2422 620 s, f4843 248 s on a 4-core CPU) apply: v202 only changes the world shader, camera keys
+The v201 full-res test frames (f1 292 s, f2422 620 s, f4843 248 s on a 4-core CPU) apply: v202/v203 only change the world shader, camera keys
 and the pill/decal fixes. Preview frames (540x960, 2 spp) rendered from this exact packed file.
