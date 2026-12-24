@@ -78,3 +78,10 @@ written (brief instruction). The client should confirm the title, or send the in
   the 4 m boundary ribbon flooded the frame at low angles (now 1.5 m, dimmer). The new package renders identically outside
   B01 (frame 3069 new vs old: RMSE 2.7 = JPEG noise), so R3's segment stays valid.
 - R1 restarted 23:40 (~5 s/frame → ≈00:45 UTC), then R2 (≈01:50).
+
+## 00:10 UTC Dec 24 (T+4:05)
+- Watched R1 f1–481: B01 crane still had a ~2.6 s slow wide over the square, the ribbon flooded the frame at rim level and
+  f461–465 cropped MAIN's helmet → camera shortened/descends earlier, ribbon hidden after the "1 km²" beat (f470 script
+  time), B02 framing fixed. Package rebuilt (changes only before script f600 = VO f520). R1 restarted 00:05 (≈01:06 UTC).
+- No helper segment on the branch yet (R3 is said to be running). Chain: R1 → R2 (≈02:10) → R4, which renders at 15 fps
+  if it starts after 02:00 UTC (time limit); `render_range.sh` gained a STEP option.
