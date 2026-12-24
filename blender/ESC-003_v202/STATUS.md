@@ -16,3 +16,18 @@ Full preview re-render started (the sky changes almost every frame).
   throughout, then the pull-back into the dive. No flat screens or graphics open the film (the pill is a small top-third label on a 3D shot).
   Frames 1-151 are re-rendered from the updated package after the main pass.
 - Main v202 pass: 2 workers, ~8 s/frame each, ETA ~04:40 UTC.
+
+## 06:05 UTC: v202 DONE (report)
+All director items fixed and watched in the assembled preview (every 6th frame of the final MP4 + every frame of all fixed ranges):
+- Sky: cloud-free aqua #2CD3D9 + #B8D8E0 glow everywhere (camera and reflections). HDRI kept for lighting only.
+- 0:10.25 bare wall -> subway entrance fills the frame (a 2-frame whip remains at 10.4 s); 0:21 -> the aerial aims into the city.
+- '75 m DOWN' panel fully in frame (0:51-1:03); MAIN at the left edge of that frame.
+- Credits: only on a 2 s end card after the last frame (film 80.7 s + card = 82.7 s).
+- Static stretches: push-in/orbit 0:40-0:51, sweeping pool orbit 1:01-1:09, push-in + rising orbit on the ending.
+- Audio peak -6.2 dBFS (measured with volumedetect on the MP4).
+- Client hook rule: the first second is a moving push-in on MAIN on the roof; no flat screen/graphic opens the film.
+- Extra fixes found while watching: pool walls filling the frame (1:07-1:09) -> camera stays high/west; wall approach steeper.
+- style_check: the pale fixed sky dropped it to 3/5 -> finishing LUT (grade/ESC-003_v202_finish.cube) -> 5/5. The LUT is part of the
+  delivery (apply in the edit with the captions/VO); the preview and 2K have it.
+Files: ESC-003_v202_60fps.blend (packed), ESC-003_v202_preview.mp4, ESC-003_v202_2K.mp4 (<95 MB), VO, LUT, SETTINGS/README/CREDITS.
+Nothing sent to the client.

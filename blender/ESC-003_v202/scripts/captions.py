@@ -59,7 +59,7 @@ def draw(W, H, txt, path):
     return x1 - x0 + 2 * sw
 
 END = 4843 / 60.0
-CREDIT = ["CREDITS", "3D models (Sketchfab, CC BY 4.0): NanoRay, Harry van Alst,", "novusod, Funky, own.guest, Alt, Spellkaze, Albn, RedC130",
+CREDIT = ["CREDITS", "3D models (Sketchfab, CC BY 4.0):", "NanoRay, Harry van Alst, novusod, Funky,", "own.guest, Alt, Spellkaze, Albn, RedC130",
           "Textures + HDRI: Poly Haven (CC0)", "Sound effects: Freesound (CC0)"]
 CARD = 2.0     # director (Dec 24): credits only on a 2 s end card after the last frame (the last frame is held)
 for W, H in ((540, 960), (1440, 2560)):
@@ -78,8 +78,9 @@ for W, H in ((540, 960), (1440, 2560)):
     dr.rounded_rectangle((W * 0.07, H * 0.33, W * 0.93, H * 0.62), round(24 * k), fill=(14, 22, 32, 225), outline=(56, 232, 240, 255), width=max(2, round(3 * k)))
     y = H * 0.36
     for li, line in enumerate(CREDIT):
-        f_ = ImageFont.truetype(FP, round(H * (0.034 if li == 0 else 0.0175)))
+        f_ = ImageFont.truetype(FP, round(H * (0.034 if li == 0 else 0.0165)))
         x0, y0, x1, y1 = dr.textbbox((0, 0), line, font=f_)
+        assert x1 - x0 <= W * 0.80, (line, x1 - x0)          # every credit line fits inside the card
         dr.text(((W - (x1 - x0)) / 2 - x0, y - y0), line, font=f_, fill=(255, 255, 255, 255) if li else (56, 232, 240, 255))
         y += (y1 - y0) + H * (0.03 if li == 0 else 0.018)
     im.save(os.path.join(d, f"c_{nc:02d}.png"))
