@@ -9,7 +9,7 @@ Vertical 1080x1920, 60 fps, Cycles, built to the client VO (`WTF-015_v201_VO.mp3
 | `WTF-015_v201_preview.mp4` | 540x960 30 fps preview with VO, SFX, captions and end card (every frame watched) |
 | `WTF-015_v201_2K.mp4` | 1440x2560 upscale of the preview |
 | `SETTINGS.md`, `CREDITS.md`, `STATUS.md`, `RENDER_READY.md` | render settings, credits, build log, split-render notes |
-| `checks/` | limb checks (3 rigs, 0 hits), clip_scan (0 hits into clothes/other characters), body_prop_cross (0 through f1525 at push) |
+| `checks/` | limb checks (3 rigs, 0 hits), clip_scan (0 hits into clothes/other characters), body_prop_cross (crossings in the recovery bed f2101-2785, see STATUS) |
 | `scripts/` | rebuild: `make_tex.py` -> `set.py` -> `film.py` -> review patches -> `package.py`; post: `captions.py`, `mix_sfx.py`, `assemble_segments.sh` |
 
 Story staging: the two voices are small glowing orbs at her head (cyan A, gold B; 1 -> 0 -> 2), the rings pulse while a voice speaks.

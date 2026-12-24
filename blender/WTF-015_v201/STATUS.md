@@ -48,3 +48,12 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
 - Not done: a full-resolution 96 spp test render from the packed file (out of time; the 540x960 preview renders come from the same
   packed file with only resolution/samples overridden, and it opens with factory startup and no missing files).
 - Delivered 16 min past the 12:50 target. Nothing sent to the client. No paid renders.
+
+## 14:15 UTC Dec 24: body_prop_cross finished (step 12): crossings in the recovery bed, NOT fixed
+- 56 sampled frames with visible crossings, all in the recovery block (f2101-2785); 0 everywhere else (hospital, MRI table, desk, rail, car).
+- What crosses: her back/spine and head sink into the mattress (Object_3.007) and the Pillow; legs into the bed frame (Object_9.001);
+  forearms dip into the Blanket where they rest on it; shoe toes poke through the Blanket's foot end (visible in the wide shots).
+- In the preview the sinking into mattress/pillow reads as lying on a soft bed, but the toes through the blanket and the forearms
+  dipping into it are real faults by the rules. Proposed fix (not done, needs a new version): raise her root ~4 cm and move the hands
+  ~2 cm up off the blanket, and lengthen the Blanket past her feet; re-render f2095-2791.
+- Result: checks/body_prop_cross.json.
