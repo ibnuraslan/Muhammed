@@ -9,7 +9,7 @@ Vertical 1080x1920, 60 fps, Cycles, built to the client VO (`WTF-015_v201_VO.mp3
 | `WTF-015_v201_preview.mp4` | 540x960 30 fps preview with VO, SFX, captions and end card (every frame watched) |
 | `WTF-015_v201_2K.mp4` | 1440x2560 upscale of the preview |
 | `SETTINGS.md`, `CREDITS.md`, `STATUS.md`, `RENDER_READY.md` | render settings, credits, build log, split-render notes |
-| `checks/` | limb checks (3 rigs, 0 hits), clip_scan, body_prop_cross |
+| `checks/` | limb checks (3 rigs, 0 hits), clip_scan (0 hits into clothes/other characters), body_prop_cross (0 through f1525 at push) |
 | `scripts/` | rebuild: `make_tex.py` -> `set.py` -> `film.py` -> review patches -> `package.py`; post: `captions.py`, `mix_sfx.py`, `assemble_segments.sh` |
 
 Story staging: the two voices are small glowing orbs at her head (cyan A, gold B; 1 -> 0 -> 2), the rings pulse while a voice speaks.
@@ -17,3 +17,6 @@ Sets: reading corner (logo on the book) -> psychiatrist office -> seaside balcon
 DA KRAS FILMS door -> hospital with the hologram brain and its amber midline dot -> MRI scan finding the same dot -> recovery room
 (the quote as in-scene text, the orbs fly out of the window on "Goodbye", she waves) -> end card.
 Cast: WOMAN = lead, MAIN = husband, OLDER = psychiatrist.
+
+Checks at delivery: full preview watched frame by frame; style gate 9/12 sampled frames PASS; audio peak -7.0 dB; factory-startup
+open with no missing files. Full-resolution 96 spp test render from the packed file: **not done** (out of time); see STATUS.md.

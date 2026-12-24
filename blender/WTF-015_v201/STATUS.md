@@ -34,3 +34,17 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
   frame including the neutral standing pose of f1 (Woman 3745 at f1): the tool's region labels expect MPFB bones and these rigs are
   Mixamo-named, so the self count is a baseline artefact, not a finding. rig_limb_check (built for these rigs): 0 hits on all three.
 - Range 4 (f2095-2791) at 49/349, ETA ~12:50 UTC.
+
+## 13:06 UTC Dec 24: preview + 2K done; ON HOLD pending director review
+- All four ranges rendered here (no helper segments arrived). Full preview assembled (46.53 s, 1396 frames, VO + SFX + captions +
+  end card) and watched start to finish frame by frame; faults found were fixed and re-watched (see above). Range 4 has no hard
+  faults: she wakes, the in-scene quote, orbs fly out of the window on "Goodbye", the wave continues under the end card (no static end).
+- Weak points left for the director: the in-scene quote is small and tilted on the wall above the window; the bare-wall MRI swings;
+  the recovery wide shots are mostly wall + sky with small figures; green horizon strip on the balcony/car.
+- Style gate on 12 frames of the graded preview: 9/12 PASS (4-5/5); the 3 fails are the pale MRI/recovery rooms (low saturation).
+- Audio: max -7.0 dB in the preview (rule: <= -6 dB). 2K: 1440x2560, 47.9 MB.
+- Checks: limb 0/0/0; clip_scan clothes/other 0 (self = baseline artefact, see 12:12); body_prop_cross 0 crossings through f1525
+  (step 12, still running at push time; result goes to checks/body_prop_cross.json).
+- Not done: a full-resolution 96 spp test render from the packed file (out of time; the 540x960 preview renders come from the same
+  packed file with only resolution/samples overridden, and it opens with factory startup and no missing files).
+- Delivered 16 min past the 12:50 target. Nothing sent to the client. No paid renders.
