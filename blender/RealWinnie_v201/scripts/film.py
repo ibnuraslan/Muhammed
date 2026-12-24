@@ -1287,6 +1287,11 @@ for f, a_ in ((1690, 165), (1730, 185)):
     setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((1.9 * math.cos(r(a_)), 1.9 * math.sin(r(a_)), 1.45)), KIDP(f), 36, 2.2, BH(WINR_ARM, f))
 # director review _v2: show Christopher's face: orbit to his front three-quarter for "named Christopher" (focus on his face)
 _FA = math.degrees(math.atan2(_hd.y, _hd.x))
+_d = ((_FA + 80) - 185 + 180) % 360 - 180          # go round the short way, along the circle (never through him)
+for f, t_ in ((1742, 0.25), (1750, 0.5), (1759, 0.75)):
+    setf(f); p_ = WINR.matrix_world.translation.copy(); a_ = 185 + _d * t_
+    ck(11, f, p_ + V((2.1 * math.cos(r(a_)), 2.1 * math.sin(r(a_)), 1.45)), KIDP(f), 37, 3.0, KIDP(f))
+print('RIDE_ARC', _FA, _d)
 for f, da, lens in ((1768, 80, 38), (1795, 42, 42), (1820, 34, 46), (1845, 30, 48)):
     setf(f); p_ = WINR.matrix_world.translation.copy()
     ck(11, f, p_ + V((2.1 * math.cos(r(_FA + da)), 2.1 * math.sin(r(_FA + da)), 1.4)), KIDP(f), lens, 4.0, KIDP(f))
