@@ -1,6 +1,6 @@
 # CantBlink_v201: C25 "She Was Born Without The Ability To Blink" (Batch 3, next-level rebuild)
 
-**Status: ON HOLD. Client rejected the silhouette children in S19 (see HOLD_C25_KIDS.md).** Previous status: built and self-reviewed, NOT client-approved.** The director reviews it before anything goes to the client and
+**Status: ON HOLD. Client rejected the silhouette children in S19 (see HOLD_C25_KIDS.md).** Previous status: built and self-reviewed, not client-approved. The director reviews it before anything goes to the client and
 updates `blender/briefs/FINAL_PACKAGES.md`. Nothing has been sent to the client and no paid render was used.
 
 Plan: `blender/director/plans/CantBlink_PLAN.md` (Visual Storytelling Director, audit PASS; 25 shots, f1–2290).
