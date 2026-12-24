@@ -126,7 +126,7 @@
   startup OK, frames 1-2825, VO packed); package re-render vs preview RMSE 1.2-3.2 % on 10 frames.
 - Status: ON HOLD until the director reviews. Nothing sent to the client.
 
-## 00:30 UTC: SEATING RULE (director message, commit 23e87173) applied; seated ranges re-rendering
+## 00:12 UTC: SEATING RULE (director message, commit 23e87173) applied; seated ranges re-rendering
 - Measured every seated set-up against its seat mesh (BVH, 1 cm, then 5 mm depth): the son sank 5.8 cm into the corner stool,
   SECOND 3.3 cm and the trainer 5.8 cm into the cot mattress/blanket. Fixed: seat lift +6.5 cm on the stool (hands follow),
   cot rebuilt (top 0.32, blanket folded at the foot end), per-sitter lift/thigh/knee/foot searched by harness, trainer's right
