@@ -42,7 +42,7 @@ C = []
 # screen); the drone camera's shutter as the viewfinder brackets flash (S8).
 C += [(1, 'whoosh2', -28), (40, 'cloth', -29), (90, 'cloth', -29), (140, 'cloth', -29)]
 C += [(212, 'cloth', -25), (216, 'whoosh', -21), (300, 'whoosh2', -30)]
-C += [(432, 'whoosh2', -27), (457, 'tick', -21), (524, 'cloth', -26), (548, 'cloth', -25), (614, 'tick', -21)]
+C += [(432, 'whoosh2', -27), (457, 'tick', -21), (524, 'cloth', -26), (570, 'cloth', -25), (614, 'tick', -21)]
 C += [(659, 'whoosh2', -27), (700, 'cloth', -27), (740, 'cloth', -28), (780, 'whoosh2', -29), (803, 'tick', -21)]
 C += [(869, 'whoosh2', -28), (917, 'tick', -21), (975, 'whoosh2', -27), (1010, 'cloth', -28)]
 C += [(1080, 'cloth', -24), (1250, 'whoosh', -22)]

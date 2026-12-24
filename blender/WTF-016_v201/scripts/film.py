@@ -110,14 +110,14 @@ grip(MRIG, 1, 'L', 'relaxed'); grip(MRIG, 1, 'R', 'relaxed')
 def fwd_of(rz): return V((math.cos(math.radians(rz)), math.sin(math.radians(rz)), 0))
 # S3 point at the young-MAIN figure on the print (f548 up, hold, f620 down)
 PT = ground_to_canvas(YR.location)
-def point_at(f, tgt, reach=0.30):
+def point_at(f, tgt, reach=0.25):
     sc.frame_set(f); sh = shoulder(MRIG, 'L'); d = (tgt - sh).normalized()
     tip = sh + d * reach
     M = mperf.hand_rot('L', d, V((0, 0, -1)))
     key_ik_m(TM, 'L', f, tip, M, sh + V((0, 0, -0.45)) + fwd_of(ROT_B - 90) * 0.25)
-relax(TM, 'L', 540)
-point_at(556, PT); point_at(600, PT); grip(MRIG, 540, 'L', 'relaxed'); grip(MRIG, 556, 'L', 'point'); grip(MRIG, 600, 'L', 'point')
-relax(TM, 'L', 626); grip(MRIG, 626, 'L', 'relaxed')
+relax(TM, 'L', 562)
+point_at(578, PT); point_at(606, PT); grip(MRIG, 562, 'L', 'relaxed'); grip(MRIG, 578, 'L', 'point'); grip(MRIG, 606, 'L', 'point')
+relax(TM, 'L', 632); grip(MRIG, 632, 'L', 'relaxed')
 # S6 phone: in the right hand from the start of S6, raised to the right ear by f1150, held to f1296
 def head_pt(off):
     bpy.context.view_layer.update(); hb = MRIG.pose.bones['mixamorig:Head']; Mh = MRIG.matrix_world @ hb.matrix
@@ -193,12 +193,12 @@ FBM = [(2, 'smile', 8), (40, 'grin', 10), (100, 'warm', 10), (150, 'halfsmile', 
        (1080, 'worried', 6), (1110, 'focus', 6), (1150, 'worried', 6), (1190, 'think', 8), (1230, 'talk_O', 6), (1260, 'eyeswide', 6),
        (1787, 'disbelief', 6), (1850, 'eyeswide', 6), (1900, 'talk_O', 6), (1950, 'delight', 6), (2000, 'disbelief', 6), (2025, 'grin', 6),
        (2060, 'smile', 8), (2120, 'grin', 8), (2180, 'smile', 8)]
-face_beats(MBODY, FBM, FEND)
+face_beats(MBODY, FBM, FEND, cap={'happy': 0.6, 'eyes_wide': 0.7})
 blinks(MBODY, [70, 160, 300, 420, 520, 700, 900, 1040, 1180, 1270, 1830, 1940, 2090, 2190])
 FBW = [(2, 'smile', 8), (100, 'warm', 8), (432, 'focus', 6), (660, 'eyeswide', 6), (702, 'surprise', 6), (746, 'delight', 6), (770, 'laugh', 6),
        (808, 'grin', 6), (870, 'focus', 6), (920, 'eyeswide', 6), (975, 'delight', 6), (1010, 'laugh', 6), (1050, 'smile', 8),
        (1080, 'think', 8), (1200, 'focus', 8), (1787, 'eyeswide', 6), (1905, 'laugh', 6), (1960, 'grin', 6), (2010, 'delight', 6), (2060, 'laugh', 6), (2120, 'smile', 8)]
-face_beats(WBODY, FBW, FEND)
+face_beats(WBODY, FBW, FEND, cap={'happy': 0.7, 'eyes_wide': 0.7})
 blinks(WBODY, [50, 250, 480, 690, 860, 1000, 1150, 1830, 1990, 2150])
 JAW = MRIG.pose.bones.get('mixamorig:Jaw')
 if JAW:
