@@ -66,3 +66,11 @@
 - Split rendering (director protocol): FIC-003_v201_60fps.blend (92.4 MB) + render_range.sh + RENDER_READY.md pushed.
   Could not message the director session from here (cross-session messaging refused for this session); RENDER_READY.md is on the
   branch. Rendering range 1 (1-785) here now. Captions (from the VO words) and the VO+SFX mix are ready.
+
+## 00:10 UTC
+- Watching range 1 of the first render showed motion-blur smear on the first frame of each shot (the cut hold landed one
+  frame early; sparse keys could also cross a cut). Fixed in retime_fic.py (holds on the true cut frame, every warped key
+  clamped to its own shot), verified on motion-blur renders of 8 shot starts, repacked and pushed as **build v2**
+  (commit a7d28c1; RENDER_READY.md says to use only this blend). Range 1 restarted 23:50 UTC from build v2.
+- Measured: ~4 preview frames/min here (2 workers x 2 threads, EVA frames). No helper segments on the branch yet; if none
+  arrive, ranges 2-4 are rendered here in sequence after range 1 (ETA then ~05:30 UTC).
