@@ -3,7 +3,7 @@
 **Build is final and timed to the client VO** (`blender/director/vo/WTF-009_VO.mp3`, commit 4edf328; transcript
 `timing/WTF-009_VO.words.json` matches the WTF_SCRIPTS.md text word for word, 94 words, 0.00–31.24 s).
 
-- File: `WTF-009_v201_60fps.blend` (md5 2954ed377fc27925149fdf25dae3508f, 27.6 MB, everything packed incl. the VO; opens with `--factory-startup`, no libraries).
+- File: `WTF-009_v201_60fps.blend` (md5 6c1d564ee6b0bfac355de5274f0d3459, 27.6 MB, everything packed incl. the VO; opens with `--factory-startup`, no libraries).
 - Total range: **film frames 1–2014 @ 60 fps** (33.55 s: VO to f1894 + a 2 s moving tail for the end-card overlay).
   The preview renders every 2nd frame (odd frames) → **1007 frames @ 30 fps**, 540×960.
 - Render a range: `./render_range.sh START END` → `segments/seg_START_END.mkv` (ffv1 lossless). Push only the .mkv (frames are git-ignored).
@@ -18,3 +18,7 @@
 Expected speed (4 CPU threads, 540×960, 8 spp + OIDN): about 15–20 s per lab frame and 20–30 s per artery frame (measured at 270 px: 4.4 s lab, 6–7 s artery),
 so roughly 1.3–1.8 h per range on a 4-core container.
 Settings inside the script: Cycles 8 spp + OIDN, bounces 6 (diffuse 2, glossy 2, transmission 4, transparent 16), motion blur 0.5 (start), persistent data on.
+
+**Package update 10:03 UTC:** the S5 control box was made shallower so MAIN's curled fingers clear it (limb check now 0 hits).
+Only S5 (f867–1018, range 2) changed. Range 1 (f1–503) is identical in both packages: the box is never in frame there (checked by projection).
+Render ranges 2–4 from the current package (md5 6c1d564e…).

@@ -119,13 +119,13 @@ cyl('Magnet_Post', 0.012, RING_C.z - 0.081 - top, V((RING_C.x, RING_C.y, top + (
 cyl('Magnet_Foot', 0.035, 0.012, V((RING_C.x, RING_C.y, top + 0.006)), mat=teal)
 # control box with dial (right of MAIN), DA KRAS logo on its camera-facing front
 CB = V((0.47, DY - 0.30, top + 0.045))
-box('Ctrl_Box', (0.12, 0.17, 0.09), CB, white, 0.012)
-box('Ctrl_Panel', (0.004, 0.15, 0.05), CB + V((0.061, 0, 0.008)), teal, 0.002)
-DIAL = CB + V((-0.005, 0.02, 0.045 + 0.012))
+box('Ctrl_Box', (0.085, 0.17, 0.09), CB + V((-0.0175, 0, 0)), white, 0.012)
+box('Ctrl_Panel', (0.004, 0.15, 0.05), CB + V((0.026, 0, 0.008)), teal, 0.002)
+DIAL = CB + V((-0.02, 0.02, 0.045 + 0.012))
 dial = cyl('Ctrl_Dial', 0.024, 0.024, DIAL, mat=mat_basic('DialGrey', '#3a4148', rough=0.3, metal=0.4))
 nub = box('Ctrl_DialMark', (0.004, 0.018, 0.004), DIAL + V((0, 0.012, 0.013)), emit_mat('DialMark', '#38f2ff', 4.0), 0); nub.parent = dial
 nub.matrix_parent_inverse = dial.matrix_world.inverted()
-led = box('Ctrl_LED', (0.004, 0.11, 0.008), CB + V((0.064, 0, 0.026)), coil_m, 0)
+led = box('Ctrl_LED', (0.004, 0.11, 0.008), CB + V((0.029, 0, 0.026)), coil_m, 0)
 logo_img = bpy.data.images.load(os.path.join(ROOT, 'blender/assets/brand/DaKrasFilms_logo_dark.png'))
 def logo_plane(name, w, loc, rot):
     bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.name = name; link_to(o, C_DEV)
@@ -134,7 +134,7 @@ def logo_plane(name, w, loc, rot):
     t = N.new('ShaderNodeTexImage'); t.image = logo_img; Lk.new(t.outputs['Color'], P.inputs['Base Color']); Lk.new(t.outputs['Alpha'], P.inputs['Alpha'])
     P.inputs['Roughness'].default_value = 0.4
     o.data.materials.append(m); return o
-logo_plane('Logo_Ctrl', 0.13, CB + V((0.0634, 0, -0.022)), (math.pi / 2, 0, math.pi / 2))
+logo_plane('Logo_Ctrl', 0.13, CB + V((0.0284, 0, -0.022)), (math.pi / 2, 0, math.pi / 2))
 # 6x / 1x result tags (emissive, face the camera side +X)
 def tag_text(name, txt, loc, col, size):
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = txt; cu.size = size; cu.align_x = 'CENTER'; cu.extrude = size * 0.06
@@ -230,15 +230,15 @@ grip(MRIG, 1, 'R', 'pinch'); grip(MRIG, 1, 'L', 'flat')
 def on_dial(f, turn=0.0):
     M = mperf.hand_rot('R', V((0.85, 0.35, -0.25)), V((0.15, 0.1, -1.0)))
     M = Matrix.Rotation(math.radians(turn), 3, V((0, 0, 1))) @ M
-    key_ik_m(T, 'R', f, DIAL + V((-0.012, 0.0, 0.028)), M, shoulder('R') + V((-0.3, -0.4, -0.35)))
-for f, t in ((867, 0), (890, 0), (912, 35), (1018, 35)):
+    key_ik_m(T, 'R', f, DIAL + V((-0.016, 0.0, 0.05)), M, shoulder('R') + V((-0.3, -0.4, -0.35)))
+for f, t in ((867, 0), (890, 0), (912, 22), (1018, 22)):
     bpy.context.scene.frame_set(f); on_dial(f, t)
 grip(MRIG, 867, 'R', 'pinch')
 for f in (867, 1018):
     bpy.context.scene.frame_set(f); palm_down('L', f, (0.45, DY + 0.30, top + 0.032), (0.9, 0.35, 0))
 grip(MRIG, 867, 'L', 'flat')
 dial.rotation_mode = 'XYZ'
-for f, t in ((890, 0), (912, 35)):
+for f, t in ((890, 0), (912, 22)):
     dial.rotation_euler = (0, 0, math.radians(t)); dial.keyframe_insert('rotation_euler', frame=f)
 # S7: both palms flat on the bench edge (hands apart)
 for f in (1511, 1640, 1735, 1800, 1880, FEND):
