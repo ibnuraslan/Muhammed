@@ -108,3 +108,8 @@
 - Final-quality s/frame: being measured on the packed file; follow-up commit.
 - Final-quality timing (packed file, factory startup, 1080×1920, 96 spp, 3 CPU threads): **1055 s/frame** (f1201). That is about 670
   CPU-hours for 2290 frames on this machine (CPU reference only; a GPU farm is much faster). Delivery complete; awaiting director review.
+
+## 00:54 UTC: CLIENT REJECTED (silhouette children). ON HOLD, no re-render.
+- Inventory and plan in `HOLD_C25_KIDS.md`: the only silhouette/faceless figures are the 4 kid cards + 5 whisper bubbles in S19,
+  f1777–1855 (29.6–30.9 s). The credit window (28.17–33.17 s) overlapped them; the film has no end card (decision needed, see file).
+- `assemble_preview.sh` credit window is now configurable (CREDIT_T0/CREDIT_T1 or CREDIT=none).
