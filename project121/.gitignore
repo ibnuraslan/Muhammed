@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+playwright-report
+test-results
+tools/out
+*.local
+# Never commit private material
+private/
+*.p121backup.json

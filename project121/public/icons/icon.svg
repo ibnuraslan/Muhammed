@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b1118"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#1f2c3b" stroke-width="28"/>
+  <path d="M256 88 a168 168 0 1 1 -145.5 84" fill="none" stroke="#2bb3a3" stroke-width="28" stroke-linecap="round"/>
+  <text x="256" y="300" text-anchor="middle" font-family="system-ui, Segoe UI, Roboto, sans-serif" font-size="132" font-weight="800" fill="#e6edf3" letter-spacing="-4">121</text>
+</svg>
