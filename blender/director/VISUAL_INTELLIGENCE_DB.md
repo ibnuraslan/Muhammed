@@ -79,3 +79,7 @@ Why: driving every shape key from one `depth` float keeps a slow, uncomfortable 
 - **VI-137** · #density · ≥45% of frames are hand/prop/face inserts; ≥3 depth layers with a soft foreground occluder; ≥25 props in interiors; acting extras in public scenes. · competitor ref
 - **VI-138** · #acting · Caricature peak on the key word (bug-eyes, disgust, tears, jaw drop) at 1.2–1.5× natural shape keys, held 12–22 frames; gesture library = shrug, no-palm, praying hands, peace, thumbs-up, point, hand to mouth, hands on head, present-to-lens. · competitor ref + Batch 02
 - **VI-139** · #negative · REJECTED look (client's low-quality example and our C32): bright milky grade, holds of 6–7 s, near-static camera (flow 0.3), untextured blobs, idle faces, no device on named objects, a static ending. Fail criteria F1–F13. · reference/negative
+
+### VI-WTF21-01 · Self-moving obstacle on a visible motor rail · tags: hands, staging, anticipation
+Source: WTF-021 plan (Dec 24 2026). When a prop must enter the frame and hand contact is risky, motorise it on a visible rail
+(the motor is also a legitimate SFX source). Pair it with a 1 cm "near-fail" dip so the entry plays as suspense, not routine.
