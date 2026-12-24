@@ -1,0 +1,415 @@
+{
+ "step": 10,
+ "frames_checked": 259,
+ "hits": {
+  "1": {
+   "body>LegSlab": 69
+  },
+  "11": {
+   "body>LegSlab": 69
+  },
+  "21": {
+   "body>LegSlab": 69
+  },
+  "31": {
+   "body>LegSlab": 69
+  },
+  "41": {
+   "body>LegSlab": 69
+  },
+  "51": {
+   "body>LegSlab": 69
+  },
+  "61": {
+   "body>LegSlab": 69
+  },
+  "71": {
+   "body>LegSlab": 69
+  },
+  "81": {
+   "body>LegSlab": 69
+  },
+  "101": {
+   "body>LegSlab": 69
+  },
+  "111": {
+   "body>LegSlab": 69
+  },
+  "121": {
+   "body>LegSlab": 69
+  },
+  "131": {
+   "body>LegSlab": 69
+  },
+  "141": {
+   "body>LegSlab": 69
+  },
+  "151": {
+   "body>LegSlab": 69
+  },
+  "161": {
+   "body>LegSlab": 69
+  },
+  "171": {
+   "body>LegSlab": 69
+  },
+  "181": {
+   "body>LegSlab": 69
+  },
+  "461": {
+   "body>LegSlab": 69,
+   "body>ArmRest": 5
+  },
+  "471": {
+   "body>LegSlab": 69,
+   "body>ArmRest": 5
+  },
+  "481": {
+   "body>LegSlab": 69,
+   "body>ArmRest": 5
+  },
+  "491": {
+   "body>LegSlab": 69,
+   "body>ArmRest": 4
+  },
+  "501": {
+   "body>LegSlab": 69,
+   "body>ArmRest": 4
+  },
+  "761": {
+   "body>LegSlab": 69
+  },
+  "1101": {
+   "body>LegSlab": 69
+  },
+  "1111": {
+   "body>LegSlab": 69
+  },
+  "1121": {
+   "body>LegSlab": 69
+  },
+  "1131": {
+   "body>LegSlab": 69
+  },
+  "1141": {
+   "body>LegSlab": 69
+  },
+  "1151": {
+   "body>LegSlab": 69
+  },
+  "1161": {
+   "body>LegSlab": 69
+  },
+  "1171": {
+   "body>LegSlab": 69
+  },
+  "1181": {
+   "body>LegSlab": 69
+  },
+  "1191": {
+   "body>LegSlab": 69
+  },
+  "1201": {
+   "body>LegSlab": 69
+  },
+  "1211": {
+   "body>LegSlab": 69
+  },
+  "1221": {
+   "body>LegSlab": 69
+  },
+  "1231": {
+   "body>LegSlab": 69
+  },
+  "1241": {
+   "body>LegSlab": 69
+  },
+  "1251": {
+   "body>LegSlab": 69
+  },
+  "1261": {
+   "body>LegSlab": 69
+  },
+  "1271": {
+   "body>LegSlab": 69
+  },
+  "1281": {
+   "body>LegSlab": 69
+  },
+  "1291": {
+   "body>LegSlab": 69
+  },
+  "1301": {
+   "body>LegSlab": 69
+  },
+  "1311": {
+   "body>LegSlab": 69
+  },
+  "1321": {
+   "body>LegSlab": 69
+  },
+  "1431": {
+   "body>LegSlab": 69
+  },
+  "1441": {
+   "body>LegSlab": 69
+  },
+  "1451": {
+   "body>LegSlab": 69
+  },
+  "1461": {
+   "body>LegSlab": 69
+  },
+  "1471": {
+   "body>LegSlab": 69
+  },
+  "1481": {
+   "body>LegSlab": 69
+  },
+  "1491": {
+   "body>LegSlab": 69
+  },
+  "1501": {
+   "body>LegSlab": 69
+  },
+  "1511": {
+   "body>LegSlab": 69
+  },
+  "1521": {
+   "body>LegSlab": 69
+  },
+  "1531": {
+   "body>LegSlab": 69
+  },
+  "1541": {
+   "body>LegSlab": 69
+  },
+  "1551": {
+   "body>LegSlab": 69
+  },
+  "1561": {
+   "body>LegSlab": 69
+  },
+  "1571": {
+   "body>LegSlab": 69
+  },
+  "1581": {
+   "body>LegSlab": 69
+  },
+  "1591": {
+   "body>LegSlab": 69
+  },
+  "1601": {
+   "body>LegSlab": 69
+  },
+  "1611": {
+   "body>LegSlab": 69
+  },
+  "1621": {
+   "body>LegSlab": 69
+  },
+  "1631": {
+   "body>LegSlab": 69
+  },
+  "1641": {
+   "body>LegSlab": 69
+  },
+  "1651": {
+   "body>LegSlab": 69
+  },
+  "1661": {
+   "body>LegSlab": 69
+  },
+  "1671": {
+   "body>LegSlab": 69
+  },
+  "1681": {
+   "body>LegSlab": 69
+  },
+  "1691": {
+   "body>LegSlab": 69
+  },
+  "1701": {
+   "body>LegSlab": 69
+  },
+  "1711": {
+   "body>LegSlab": 69
+  },
+  "1721": {
+   "body>LegSlab": 69
+  },
+  "1731": {
+   "body>LegSlab": 69
+  },
+  "1741": {
+   "body>LegSlab": 69
+  },
+  "1841": {
+   "body>LegSlab": 69
+  },
+  "1851": {
+   "body>LegSlab": 69
+  },
+  "1861": {
+   "body>LegSlab": 69
+  },
+  "2101": {
+   "body>LegSlab": 69
+  },
+  "2111": {
+   "body>LegSlab": 69
+  },
+  "2121": {
+   "body>LegSlab": 69
+  },
+  "2131": {
+   "body>LegSlab": 69
+  },
+  "2141": {
+   "body>LegSlab": 69
+  },
+  "2151": {
+   "body>LegSlab": 69
+  },
+  "2161": {
+   "body>LegSlab": 69
+  },
+  "2171": {
+   "body>LegSlab": 69
+  },
+  "2181": {
+   "body>LegSlab": 69
+  },
+  "2191": {
+   "body>LegSlab": 69
+  },
+  "2201": {
+   "body>LegSlab": 69
+  },
+  "2211": {
+   "body>LegSlab": 69
+  },
+  "2221": {
+   "body>LegSlab": 69
+  },
+  "2231": {
+   "body>LegSlab": 69
+  },
+  "2241": {
+   "body>LegSlab": 69
+  },
+  "2251": {
+   "body>LegSlab": 69
+  },
+  "2261": {
+   "body>LegSlab": 69
+  },
+  "2271": {
+   "body>LegSlab": 69
+  },
+  "2281": {
+   "body>LegSlab": 69
+  },
+  "2291": {
+   "body>LegSlab": 69
+  },
+  "2391": {
+   "body>LegSlab": 69
+  },
+  "2401": {
+   "body>LegSlab": 69
+  },
+  "2411": {
+   "body>LegSlab": 69
+  },
+  "2421": {
+   "body>LegSlab": 69
+  },
+  "2431": {
+   "body>LegSlab": 69
+  },
+  "2441": {
+   "body>LegSlab": 69
+  },
+  "2451": {
+   "body>LegSlab": 69
+  },
+  "2461": {
+   "body>LegSlab": 69
+  },
+  "2471": {
+   "body>LegSlab": 69
+  },
+  "2481": {
+   "body>LegSlab": 69
+  },
+  "2491": {
+   "body>LegSlab": 69
+  },
+  "2501": {
+   "body>LegSlab": 69
+  },
+  "2511": {
+   "body>LegSlab": 69
+  },
+  "2521": {
+   "body>LegSlab": 69
+  },
+  "2531": {
+   "body>LegSlab": 69
+  },
+  "2541": {
+   "body>LegSlab": 69
+  },
+  "2551": {
+   "body>LegSlab": 69
+  },
+  "2561": {
+   "body>LegSlab": 69
+  },
+  "2571": {
+   "body>LegSlab": 69
+  },
+  "2581": {
+   "body>LegSlab": 69
+  }
+ },
+ "ranges": [
+  [
+   1,
+   81
+  ],
+  [
+   101,
+   181
+  ],
+  [
+   461,
+   501
+  ],
+  [
+   761,
+   761
+  ],
+  [
+   1101,
+   1321
+  ],
+  [
+   1431,
+   1741
+  ],
+  [
+   1841,
+   1861
+  ],
+  [
+   2101,
+   2291
+  ],
+  [
+   2391,
+   2581
+  ]
+ ]
+}
