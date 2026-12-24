@@ -190,3 +190,9 @@
 - Checks on v11: style_check PASS 5/5, rig_limb_check 0, body_prop_cross 0 after the fix, clip_scan 0 (other/clothes),
   IK reach 0, key spikes 0, Scene Time 0. Render check PASS (f1/f1824/f3647 at 1080 × 1920: 266/320/284 s on CPU).
 - Known limit: the .blend is ≈ 250 MB (above the 95 MB guidance), delivered as 3 × 90 MB parts + checksum.
+
+## 10:30 UTC
+- Director rule messages from 02:38/02:51 UTC were delivered to this session only at 10:12. Checked: no outlines (OK),
+  hook is a moving 3D shot on MAIN (OK). Fixed without re-render: credit line moved to a 2 s end card (MP4s now 62.8 s),
+  audio peak −5.2 → −6.6 dB (SFX ≈ 7 dB under VO, bed −44 dB RMS). **Not met: aqua no-cloud sky** (cloudy HDRI); needs
+  a full re-render + full watch (≈ 7–8 h on this machine); waiting for a go-ahead.

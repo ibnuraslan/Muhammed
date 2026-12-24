@@ -20,7 +20,7 @@ def dec(p, start=0.0, dur=None):
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
-N = int((FEND / FPS + 1.0) * SR)
+N = int((FEND / FPS + 2.2) * SR)   # covers the 2 s end card (credit line)
 mix = np.zeros((N, 2))
 if VO:
     vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
@@ -87,7 +87,8 @@ def bed(name, ranges, db):
 mix += bed('terminal', [(1, 940), (1070, 2724), (3949, 4270)], -30)
 mix += bed('wind', [(2725, 3164)], -27)
 pk = np.abs(mix).max()
-if pk > 0.95: mix *= 0.95 / pk
+PEAK = 10 ** (-6.5 / 20)          # director rule: master peak <= -6 dB
+if pk > 0: mix *= PEAK / pk
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-print('MIX', OUT, round(N / SR, 2), 's peak', round(pk, 3))
+print('MIX', OUT, round(N / SR, 2), 's, raw peak', round(pk, 3), '-> normalised to -6.5 dBFS')

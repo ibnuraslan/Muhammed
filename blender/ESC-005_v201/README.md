@@ -12,8 +12,8 @@ Plan: `blender/director/plans/ESC005_OneLine_PLAN.md` (director audit PASS). Sta
 |---|---|
 | `pack/ESC-005_v201_60fps.blend.part_00..02` | the packed render file (v11), split into 90 MB parts for GitHub |
 | `pack_full.sha256` | checksum of the reassembled file |
-| `ESC-005_v201_preview_540.mp4` | watched preview: 540 × 960, 30 fps, VO + SFX + captions (39 MB) |
-| `ESC-005_v201_2K.mp4` | 1440 × 2560 version of that preview, ≤ 95 MB (88 MB). Upscaled from the 540 × 960 preview render; the true 1080 × 1920 frames come from the farm |
+| `ESC-005_v201_preview_540.mp4` | watched preview: 540 × 960, 30 fps, VO + SFX + captions, 60.8 s film + 2 s credit end card (39 MB) |
+| `ESC-005_v201_2K.mp4` | 1440 × 2560 version of that preview, ≤ 95 MB (89 MB, two-pass). Upscaled from the 540 × 960 preview render; the true 1080 × 1920 frames come from the farm |
 | `ESC-005_v201_VO.mp3` | client VO (also packed in the .blend as the `VO` sequencer strip) |
 | `SETTINGS.md` | farm settings, frame range, logo frames |
 | `CREDITS.md` | CC BY model credits (description line), CC0 assets, SFX |
@@ -73,6 +73,16 @@ no add-ons or auto-run scripts are needed. Settings are stored in the file (see 
 | v9 | oversized jet token covering MAIN on the globe (scaled to 0.35) |
 | v10 | stray IK/root keys left by the VO retime: MAIN's left leg stuck out behind him (f3379–3537), the woman's feet/root (f2545–2555); finale camera keeps MAIN in frame |
 | v11 | MAIN's fingertips sinking into both green button domes (≤ 1.1 cm and ≤ 4.4 cm) |
+
+## Director rules (messages of 02:38 / 02:51 UTC, received after the first push; checked 10:30 UTC)
+
+| Rule | Status |
+|---|---|
+| No stray glowing/coloured outlines | OK: no outline or rim-highlight passes in the file; none seen in the watched frames |
+| Credit line only on a 2 s end card | FIXED: the mid-film credit line is removed; a 2 s end card (final frame held, darkened, credit text) follows the film in the MP4s |
+| Audio peak ≤ −6 dB, SFX ≈ 6 dB under VO, no constant hiss | FIXED/OK: master peak −6.6 dB (was −5.2); SFX events ≈ 7 dB under the VO; ambience bed −44 dB RMS |
+| Hook: dynamic 3D shot, character on screen, camera moving | OK: opens on a close-up of MAIN with the camera moving (pull-back as he walks), no graphic |
+| Aqua no-cloud sky | **NOT MET**: the sky is a partly-cloudy HDRI (seen through the glass wall and outdoors). Changing it alters lighting and reflections in every frame, so it needs a full re-render (≈ 6–7 h on this CPU) and a new full watch |
 
 ## Known limits (honest)
 
