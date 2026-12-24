@@ -368,8 +368,8 @@ show_ranges(SF, [(1, F_IMP - 1)])
 
 # ---------------- the charger: appears out of the blue haze, accelerates, rams the fish head-first, glides through the cloud
 CHEAD = 74.5 * CS
-C_PATH = path_fn([(2.8, Vector((-25, 12.5, -4.3))), (4.2, Vector((-22, 10.5, -4.7))), (5.6, Vector((-19, 8.2, -5.1))),
-                  (7.2, Vector((-15.6, 5.2, -5.6))), (8.9, Vector((-11.3, 2.0, -5.9))), (10.2, Vector((-6.6, SC.y * 0.4, SC.z))),
+C_PATH = path_fn([(2.8, Vector((-18.5, 9.5, -4.4))), (4.2, Vector((-16.5, 8.2, -4.8))), (5.6, Vector((-14.0, 6.4, -5.2))),
+                  (7.2, Vector((-11.0, 4.2, -5.6))), (8.9, Vector((-7.8, 1.7, -5.9))), (10.2, Vector((-5.4, SC.y * 0.4, SC.z))),
                   (T_IMP, SC - Vector((CHEAD - 0.15, 0, 0))), (T_IMP + 0.6, SC + Vector((-CHEAD + 2.6, 0.2, 0.15))),
                   (T_IMP + 1.8, SC + Vector((1.5, 1.2, 0.6))), (T_IMP + 3.2, SC + Vector((5.5, 4.5, 0.2))), (T_IMP + 5.0, SC + Vector((9, 11, -2.5))),
                   (T_IMP + 7.0, SC + Vector((10, 22, -5)))])
@@ -379,15 +379,16 @@ hide_outside([CBODY], [(F(2.8), F(T_IMP + 7.0))])
 # ---------------- the juvenile: swims into the cloud, snaps at pieces, later surfaces by the ship and blows
 J_PATH = path_fn([(14.6, Vector((-15, 9, -8.5))), (16.2, Vector((-6.5, 3.5, -7.0))), (17.3, Vector((-2.2, 0.8, -6.3))),
                   (18.5, Vector((1.6, -0.4, -5.9))), (19.8, Vector((4.0, 1.5, -4.8))), (21.4, Vector((4.6, 4.6, -2.6))),
-                  (22.6, Vector((5.4, 6.5, -0.42))), (24.2, Vector((9.4, 7.0, -0.38))), (25.4, Vector((13.0, 6.2, -2.8))), (27.0, Vector((20, 4, -6)))])
+                  (22.6, Vector((5.4, 6.5, -0.42))), (24.2, Vector((9.4, 7.0, -0.38))), (25.4, Vector((13.0, 6.2, -2.8))), (27.0, Vector((20, 4, -6))),
+                  (28.6, Vector((13.5, 4.4, -3.0))), (29.6, Vector((9.0, 5.7, -0.45))), (30.9, Vector((4.2, 6.1, -0.45)))])
 def juv_rot(t):
     r = look_rot(vel(J_PATH, t))
     snap = sum(math.exp(-((t - ts) / 0.12) ** 2) for ts in (17.25, 17.95, 18.45, 19.05))      # head snaps at pieces ("eating")
     r.z += math.radians(14) * snap * math.sin(t * 9); r.y += math.radians(-8) * snap
-    if 22.4 < t < 24.4: r.y = math.radians(2.0 * math.sin(t * 3)); r.x = 0
+    if 22.4 < t < 24.4 or t > 29.4: r.y = math.radians(2.0 * math.sin(t * 3)); r.x = 0
     return r
-key_orca(JUV, JRIG, J_PATH, juv_rot, 14.6, 27.0)
-hide_outside([JBODY], [(F(14.6), F(27.0))])
+key_orca(JUV, JRIG, J_PATH, juv_rot, 14.6, 30.9)
+hide_outside([JBODY], [(F(14.6), FEND)])
 
 # ======================================================================= FX: point-burst node group (fragments, bubbles, splash, specks)
 def burst_group():
@@ -523,15 +524,15 @@ for k, ts in enumerate((17.25, 17.95, 18.45, 19.05)):
     bubbles(f'Bub_snap{k}', J_PATH(ts) + look_rot(vel(J_PATH, ts)).to_matrix() @ Vector((1.6, 0, 0)), 40, ts, spread=0.25)
 # exhale streams from the blowholes while swimming (supports the action, visible source)
 # ---- impact shockwave ring (stylised, bright, 0.35 s) + a small flash disc
-bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.05, major_segments=64, minor_segments=8)
+bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.025, major_segments=64, minor_segments=8)
 ring = bpy.context.object; ring.name = 'Shockwave'; link_to(ring, C_FX)
 rm = bpy.data.materials.new('ShockRing'); rm.use_nodes = True; rN = rm.node_tree.nodes; rL = rm.node_tree.links
 for n_ in list(rN):
     if n_.type == 'BSDF_PRINCIPLED': rN.remove(n_)
 tr = rN.new('ShaderNodeBsdfTransparent'); em = rN.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*srgb('#DFFBFF'), 1); em.name = 'E'
 ad = rN.new('ShaderNodeAddShader'); rL.new(tr.outputs[0], ad.inputs[0]); rL.new(em.outputs[0], ad.inputs[1]); rL.new(ad.outputs[0], rN['Material Output'].inputs['Surface'])
-ring.data.materials.append(rm); ring.location = SC; ring.rotation_euler = (0, math.radians(90), 0)
-for f, s_, e_ in ((F_IMP, 0.3, 3.0), (F_IMP + 8, 2.2, 1.6), (F_IMP + 21, 4.2, 0.0)):
+ring.data.materials.append(rm); ring.location = SC; ring.rotation_euler = (math.radians(90), 0, 0)   # faces the camera (-Y)
+for f, s_, e_ in ((F_IMP, 0.3, 1.8), (F_IMP + 8, 2.2, 0.9), (F_IMP + 21, 4.2, 0.0)):
     ring.scale = (s_, s_, s_); ring.keyframe_insert('scale', frame=f); em.inputs['Strength'].default_value = e_; em.inputs['Strength'].keyframe_insert('default_value', frame=f)
 show_ranges(ring, [(F_IMP, F_IMP + 21)])
 for o in (ring,):
@@ -604,38 +605,42 @@ tc_ = cam.constraints.new('TRACK_TO'); tc_.target = tgt; tc_.track_axis = 'TRACK
 MH = lambda: (MR.matrix_world @ (MRIG.matrix_world.inverted() @ MRIG.matrix_world) @ Vector((0, 0, 0)))
 MHEAD = MPOS + Vector((0, 0, 1.62))
 def chead(t): return C_PATH(t) + look_rot(vel(C_PATH, t)).to_matrix() @ Vector((CHEAD * 0.75, 0, 0))
+def chase(t, back, up, side=3.2):
+    d = vel(C_PATH, t).normalized(); perp = d.cross(Vector((0, 0, 1))).normalized()     # perp = the charger's right (camera side, -Y)
+    return chead(t) - d * back + perp * side + Vector((0, 0, up))
 def jhead(t): return J_PATH(t) + look_rot(vel(J_PATH, t)).to_matrix() @ Vector((74.5 * JS * 0.7, 0, 0))
 V = Vector
 CAM = [  # (t, position, target, lens)
     (0.00, M0 + V((1.5, -5.0, 0.55)), M0 + V((0.35, 0, -0.1)), 30),          # HOOK: jaws clamped on the sunfish tail, mid-yank
     (1.25, M0 + V((-0.9, -3.9, 0.6)), M0 + V((-0.7, 0, -0.05)), 30),           # slide along the limp dead fish
     (2.55, V((2.0, -8.6, -4.7)), V((2.3, 0, -5.6)), 26),                         # wide: holder + fish, hull shadow above
-    (3.85, V((0.8, -8.2, -4.8)), V((-18, 9.5, -4.9)), 34),                         # pivot: "another orca" far off in the blue
+    (3.85, V((5.5, -4.2, -5.0)), V((-6.0, 3.5, -5.4)), 28),                    # holder + fish foreground, the charger coming in the blue                         # pivot: "another orca" far off in the blue
     (5.35, chead(5.35) + V((5.2, -4.4, 0.7)), chead(5.35), 30),                  # in front of the charger, dollying back
     (6.55, chead(6.55) + V((5.0, -4.6, 0.5)), chead(6.55), 30),                  # "accelerated toward it"
-    (7.65, V((-9.0, -7.6, -5.2)), V((-7.0, 0.8, -5.9)), 26),                     # whip to the side: charger heading for the fish
-    (8.75, REL_TIP + V((0.2, -4.4, 0.35)), REL_TIP + V((0.1, 0, 0)), 30),         # "released": jaws let go
-    (9.90, V((-0.8, -7.6, -5.4)), V((-2.6, 0, -6.0)), 24),                       # side wide: charger enters frame
+    (7.10, chead(7.10) + V((1.0, -8.5, 1.5)), chead(7.10), 26),                   # swing wide round the charger's right side
+    (7.75, chase(7.75, 4.0, 1.9, 4.5), (chead(7.75) + SC) * 0.5, 26),           # behind-right: charger and the fish ahead in one frame
+    (8.75, chase(8.75, 6.5, 1.8, 3.6), SC + V((0.5, 0, 0)), 26),                       # "released": the holder lets go right ahead of it
+    (9.90, V((-1.8, -9.0, -5.3)), V((-2.0, 0, -5.9)), 22),                       # side wide: charger closing on the drifting fish
     (T_IMP, SC + V((-0.4, -7.2, 0.45)), SC + V((0, 0, 0)), 24),                  # SLAM
     (12.20, SC + V((1.6, -6.2, 1.3)), SC + V((0.6, 0, 0)), 22),                  # the cloud explodes outward
     (13.70, SC + V((5.8, -1.6, 2.4)), SC + V((0.6, 0.5, 0)), 22),                # orbit right, above the cloud
     (15.20, SC + V((2.8, -6.2, 1.8)), V((-5.5, 3.2, -6.8)), 24),                 # "a younger orca" enters, left
     (16.90, V((-1.8, -4.6, -5.4)), jhead(16.9), 28),                             # into the cloud
     (18.40, jhead(18.4) + V((0.7, -4.3, 0.75)), jhead(18.4), 30),                 # eating the smaller pieces
-    (19.55, V((3.6, -5.0, -3.6)), V((4.0, 2.0, -3.8)), 26),                      # start rising
-    (20.10, V((5.0, -1.8, -0.55)), V((6.4, 6.0, 1.4)), 26),                      # just under the surface, hull + light above
+    (19.55, V((3.6, -5.0, -3.6)), jhead(19.55), 26),                             # start rising with the juvenile
+    (20.10, V((5.0, -1.8, -0.55)), jhead(20.1) + V((0.3, 0.6, 1.6)), 26),                      # just under the surface, hull + light above
     (20.45, V((5.3, -1.4, 0.75)), MHEAD + V((0, 0, -0.1)), 28),                  # breaks the surface: the research ship, MAIN at the rail
     (21.60, V((6.4, 4.4, 2.9)), MHEAD, 34),                                      # "Scientists believe"
     (22.35, V((10.6, 7.6, 4.7)), MHEAD + V((-0.5, -1.0, -0.6)), 30),             # up and over, clear of the bulwark
     (23.15, V((9.7, MPOS.y + 1.9, DECKZ + 3.15)), J_PATH(23.0) + V((1.4, 1.5, 1.3)), 24),   # over MAIN's shoulder: the juvenile surfaces and blows
-    (23.95, V((10.7, 9.4, DECKZ + 2.7)), MHEAD + V((-0.6, -1.4, -0.4)), 30),     # swing out past his shoulder
+    (23.95, V((9.9, 7.2, 4.4)), MHEAD, 32),                                       # swing out in front of him
     (24.70, V((7.1, 6.6, 3.85)), MHEAD, 40),                                     # "although there's another possibility"
     (25.90, V((-1.4, 0.6, 2.4)), V((4.8, 6.6, 2.4)), 24),                       # wide two-shot: the water bulges beside the ship
     (27.30, V((-1.0, 1.0, 2.9)), V((4.6, 6.6, 2.9)), 24),
     (27.85, V((1.0, 1.5, 3.9)), MHEAD + V((-0.5, -0.5, -0.2)), 28),                       # the breach, MAIN at the rail behind
     (28.30, V((8.4, 7.25, 3.75)), MHEAD + V((0, 0, -0.05)), 34),                 # "for fun": MAIN laughs
-    (29.30, V((8.6, 4.8, 6.4)), V((7.0, 8.0, 2.4)), 30),                         # rise
-    (30.90, V((5.5, -2.5, 14.0)), V((5.5, 5.0, 0.0)), 24),                       # high overhead, still moving (end card)
+    (29.30, V((9.6, 4.6, 5.6)), V((7.4, 8.4, 2.8)), 30),                         # rise
+    (30.90, V((11.5, 1.0, 5.2)), V((7.2, 8.2, 2.6)), 28),                        # end card: MAIN at the rail, the juvenile's fin cruising past
 ]
 ts = [c[0] for c in CAM]
 fcx = [pchip(ts, [c[1][i] for c in CAM]) for i in range(3)]; ftx = [pchip(ts, [c[2][i] for c in CAM]) for i in range(3)]; fl = pchip(ts, [c[3] for c in CAM])
