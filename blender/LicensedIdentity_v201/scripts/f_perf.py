@@ -413,7 +413,7 @@ fseq(LEAD, 1631, 1815, 'confused', 18); LEAD.fb(1700, 'frown_s', 6); LEAD.fb(176
 blinks_every(LEAD, 1631, 2502)
 PR.set_state(LAPS, 1, 0); PR.set_state(LAPS, 1766, 1); PR.set_state(LAPS, 1786, 2)
 # S9 g / S10: horror, finger frozen over the trackpad, hand over mouth, slam f2490
-LEAD.body(2091, 26, 6, 0, 0); LEAD.body(2110, 18, 2, 0, -2); LEAD.body(2150, 20, 4, 0, 0)
+LEAD.body(2091, 18, 6, 0, 0); LEAD.body(2110, 10, 2, 0, -2); LEAD.body(2150, 12, 4, 0, 0)
 fseq(LEAD, 2091, 2154, 'fear', 16); LEAD.fb(2105, 'horror', 5)
 TPAD = LAPC + V((0, 0.065, 0.0)) * -1 * -1
 for f in (2155, 2195, 2240):
@@ -433,8 +433,8 @@ for s, sg in (('R', -1), ('L', 1)):
 LID.rotation_euler = (math.radians(-12), 0, 0); LID.keyframe_insert('rotation_euler', frame=1); LID.keyframe_insert('rotation_euler', frame=2484)
 LID.rotation_euler = (math.radians(-95), 0, 0); LID.keyframe_insert('rotation_euler', frame=2491)
 PR.set_state(LAPS, 2246, 3)
-LEAD.body(2155, 28, 14, 0, 0); LEAD.body(2200, 24, 8, -6, 2); LEAD.body(2230, 22, 4, 6, -2); LEAD.body(2290, 28, 16, 0, 0)
-LEAD.body(2350, 12, -6, 0, 0); LEAD.body(2400, 14, 2, -4, 2); LEAD.body(2440, 26, 14, 0, 0); LEAD.body(2470, 30, 6, 0, 0); LEAD.body(2492, 34, 10, 0, 0)
+LEAD.body(2155, 20, 14, 0, 0); LEAD.body(2200, 16, 8, -6, 2); LEAD.body(2230, 14, 4, 6, -2); LEAD.body(2290, 20, 16, 0, 0)
+LEAD.body(2350, 4, -6, 0, 0); LEAD.body(2400, 6, 2, -4, 2); LEAD.body(2440, 18, 14, 0, 0); LEAD.body(2470, 22, 6, 0, 0); LEAD.body(2492, 26, 10, 0, 0)
 fseq(LEAD, 2155, 2502, 'fear', 15); LEAD.fb(2230, 'sad_s', 5); LEAD.fb(2296, 'eyeswide', 5); LEAD.fb(2377, 'horror', 6); LEAD.fb(2454, 'surprise_peak', 5); LEAD.fb(2470, 'horror', 5)
 # ---- S9 bank (CCTV) with the hoodie copy (DOUBLE in 'hoodie' mode)
 for o in DMP.values():
@@ -484,8 +484,8 @@ ck(1631, lambda f: LOC(AO, 0.50, -6.0, 1.75), lambda f: LOC(AO, 0.2, 0.8, 0.95),
 ck(1660, lambda f: LOC(AO, 0.50, -3.0, 1.55), lambda f: LOC(AO, 0.2, 0.8, 0.95), 35, 8)
 ck(1675, lambda f: LOC(AO, 0.45, -1.6, 1.35), lambda f: LOC(AO, 0.1, 0.9, 0.85), 32, 8)        # through the pane
 key_hide(PANE, 1665, True); key_hide(PANE, 2502, False)
-ck(1676, lambda f: LAPC + V((0.40, -0.12, 0.26)), lambda f: LAPC + V((0, 0.03, 0.03)), 40, 8)   # hands typing
-ck(1720, lambda f: LAPC + V((0.34, -0.16, 0.24)), lambda f: LAPC + V((0, 0.03, 0.03)), 40, 8)
+ck(1676, lambda f: LAPC + V((0.38, 0.10, 0.22)), lambda f: LAPC + V((0, 0.04, 0.03)), 40, 8)   # hands typing, from his side (front-high looked across the lid edge)
+ck(1720, lambda f: LAPC + V((0.34, 0.06, 0.22)), lambda f: LAPC + V((0, 0.04, 0.03)), 40, 8)
 ck(1721, rel(EA, (-0.05, -0.72, -0.10)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # face, cool screen fill
 ck(1765, rel(EA, (0.12, -0.55, -0.08)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 LSC = lambda f: (sc.frame_set(f), LAPS.matrix_world.translation.copy())[1]
@@ -506,8 +506,8 @@ ck(2090, lambda f: LOC(RO, 1.6, 5.6, 1.66), lambda f: LOC(RO, 1.15, 3.2, 1.6), 4
 ck(2091, lambda f: LSC(f) + LSN(f) * 0.14, LSC, 50, 8)                                          # pull out of the laptop
 ck(2112, rel(EA, (0.10, -0.62, -0.10)), rel(EA, (0, 0, -0.02)), 55, 2.8)
 ck(2154, rel(EA, (0.05, -0.50, -0.08)), rel(EA, (0, 0, -0.02)), 60, 2.8)
-ck(2155, lambda f: LAPC + V((0.16, 0.18, 0.14)), lambda f: LAPC + V((0, 0.08, 0.06)), 55, 8)  # finger frozen over the pad
-ck(2200, lambda f: LAPC + V((0.12, 0.20, 0.12)), lambda f: LAPC + V((0, 0.08, 0.06)), 58, 8)
+ck(2155, lambda f: LAPC + V((0.32, 0.02, 0.12)), lambda f: LAPC + V((0, 0.08, 0.05)), 55, 8)  # finger frozen over the pad, low side angle (the old spot was inside his knees)
+ck(2200, lambda f: LAPC + V((0.28, 0.04, 0.11)), lambda f: LAPC + V((0, 0.08, 0.05)), 58, 8)
 ck(2201, rel(EA, (-0.18, -0.58, -0.06)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 ck(2245, rel(EA, (-0.08, -0.48, -0.05)), rel(EA, (0, 0, -0.02)), 65, 2.8)
 ck(2246, lambda f: LSC(f) + LSN(f) * 0.40, LSC, 42, 8)                                          # bulletin
