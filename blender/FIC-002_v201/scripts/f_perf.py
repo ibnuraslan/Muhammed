@@ -622,7 +622,7 @@ for f, on in ((1, 0), (1461, 0), (1462, 1)):
     M['sl'].node_tree.nodes['E'].inputs['Strength'].keyframe_insert('default_value', frame=f)
     for lt, e in ((H_KEY, 320), (H_FILL, 150), (H_CEIL, 260)):
         lt.data.energy = e * on; lt.data.keyframe_insert('energy', frame=f)
-    H_DUSK.data.energy = 260 if not on else 60; H_DUSK.data.keyframe_insert('energy', frame=f)
+    H_DUSK.data.energy = 420 if not on else 60; H_DUSK.data.keyframe_insert('energy', frame=f)
     SW.rotation_euler = (math.radians(-8 if on else 8), 0, 0); SW.keyframe_insert('rotation_euler', frame=f)
 consts(M['sl'].node_tree); consts(SW)
 for lt in (H_KEY, H_FILL, H_CEIL, H_DUSK): consts(lt.data)

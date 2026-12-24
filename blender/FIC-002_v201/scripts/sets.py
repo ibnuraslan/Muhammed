@@ -223,7 +223,7 @@ except Exception as e: print('home chairs', e)
 H_LAMP = point('H_Lamp', (HX + 3.4, 2.1, 1.0), 120, '#FFB86B', 0.1, C_H)
 H_KEY = area('H_Key', (HX + 0.4, 2.1, 2.7), (HX, 0, 1.2), 0.0, 2.6, '#FFF0DE', C_H)
 H_FILL = area('H_Fill', (HX - 2.0, -2.0, 2.6), (HX, 0.4, 1.0), 0.0, 3.0, '#FFE4C8', C_H)
-H_DUSK = area('H_Dusk', (HX - 2.2, 2.2, 1.8), (HX, -0.5, 1.2), 260, 1.6, '#6E9BFF', C_H)
+H_DUSK = area('H_Dusk', (HX - 2.2, 2.2, 1.8), (HX, -0.5, 1.2), 420, 1.6, '#6E9BFF', C_H)
 H_CEIL = area('H_Ceil1', (HX, -0.6, 2.9), (HX, -0.6, 0), 0.0, 3.5, '#FFE9CF', C_H)
 
 # ================================================================== C: car + junction (x = CX)
