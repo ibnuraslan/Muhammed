@@ -10,8 +10,9 @@ def MB(f): return seat_world(f) + V((0, 0, 1.25)) - V((0, 0, level(f)))      # h
 mb = V((0.45, -5.65, 1.45))       # his face in boat/lev space while tied at the stoop
 CK = [
     # S0/S1 hook on the deck, pull back past the parapet, rewind dive down the ESB's south side into 34th St
-    (1, DKF + V((0.8, -2.2, 0.95)), FACE_D + V((0, 0, -0.35)), 28, 'abs'),
-    (60, DKF + V((0.9, -2.3, 1.2)), FACE_D + V((0, 0, -0.2)), 28, 'abs'),
+    (1, DKF + V((1.6, -4.6, 1.35)), FACE_D + V((0, 0, -0.45)), 24, 'abs'),      # HOOK: a fast push-in on the moment
+    (60, DKF + V((0.55, -1.75, 1.4)), FACE_D + V((0, 0, -0.12)), 32, 'abs'),
+    (84, DKF + V((0.5, -1.65, 1.45)), FACE_D + V((0, 0, -0.08)), 33, 'abs'),
     (110, V((E.x + 0.5, E.y - 24.0, DECK + 4.0)), FACE_D, 26, 'abs'),
     (150, V((E.x, E.y - 52.0, 300.0)), V((E.x, E.y - 18.0, 230.0)), 24, 'abs'),
     (220, V((E.x - 20.0, E.y - 46.0, 170.0)), V((E.x - 12.0, E.y - 20.0, 95.0)), 24, 'abs'),

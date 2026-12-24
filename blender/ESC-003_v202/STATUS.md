@@ -10,3 +10,9 @@ Fixes from the director's review (all in scripts, v201 untouched):
 - Audio peak limited to -6.2 dBFS (was -5.8).
 Also carried from v201: one-sided boat decal, "YEAR 1" pill, seating/posture rules, VO timing f1-4843 (+2 s end card in the edit).
 Full preview re-render started (the sky changes almost every frame).
+
+## 02:58 UTC: client HOOK rule applied
+- First 2 s: now a fast push-in from a full figure to a close shot of MAIN on the roof (grimace, slide lifted off the ripple), camera moving
+  throughout, then the pull-back into the dive. No flat screens or graphics open the film (the pill is a small top-third label on a 3D shot).
+  Frames 1-151 are re-rendered from the updated package after the main pass.
+- Main v202 pass: 2 workers, ~8 s/frame each, ETA ~04:40 UTC.
