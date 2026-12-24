@@ -86,3 +86,9 @@
   4 cores busy. **No helper segments have arrived on the branch.** If none arrive, the remaining ≈ 1000 frames (ranges 2–4) need
   ≈ 2.7 h here → the full watched preview would land ≈ 03:50 UTC, past the 4 h deadline. Ranges 2/3 start locally the moment
   range 1 finishes (≈ 01:10). Helpers can still take ranges 2 and 3 with `render_range.sh` (package b57a4da).
+
+## 01:12 UTC
+- Watched range-1 frames (build 9). Two lens blockers found and fixed in build 10: MAIN's head filling the frame as the camera
+  passed behind him (VO f247–263; new over-the-head key) and the soup woman's lifted cloche swinging into the lens (VO f597–607;
+  it is now set down in front of the chef). Build 10 → retime → film11 in progress; then re-render VO f215–285 + f551–1391
+  (range 1 tail + range 2) from film11. Ranges 3 and 4 are unaffected and are rendering locally from film9 (no helpers so far).

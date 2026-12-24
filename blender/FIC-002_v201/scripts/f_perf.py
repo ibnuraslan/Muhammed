@@ -291,12 +291,12 @@ for side, key in (('L', 'W'), ('R', 'M')):
 CARRY_REL = {}
 # lift the WOMAN's cloche with the left hand (pinch on the knob) 750-830, set it down on the counter behind (0.95,0.86)
 KNOB = lambda c: c + V((0, 0, 0.205 + 0.03))
-CLO_W_DOWN = V((1.30, 0.80, TOPZ)); CLO_M_DOWN = V((-0.50, 0.80, TOPZ))
+CLO_W_DOWN = V((0.62, 0.84, TOPZ)); CLO_M_DOWN = V((-0.50, 0.80, TOPZ))
 def knob_hand(side, f, kpos):
     o.hand(side, f, kpos + V((0, 0, 0.045)), V((0.0, -0.4, -1)), V((0, 0, -1)), 1.0, 'low')
 knob_hand('L', 740, KNOB(CL['W']) + V((0, 0.05, 0.10))); o.grip(740, 'L', 'relaxed')
 knob_hand('L', 755, KNOB(CL['W'])); o.grip(755, 'L', 'pinch')
-knob_hand('L', 790, KNOB(CL['W']) + V((0.12, 0.10, 0.25)))
+knob_hand('L', 790, KNOB(CL['W']) + V((-0.04, 0.12, 0.22)))
 knob_hand('L', 830, KNOB(CLO_W_DOWN)); o.grip(830, 'L', 'pinch'); o.grip(838, 'L', 'relaxed')
 knob_hand('L', 850, KNOB(CLO_W_DOWN) + V((0, 0.05, 0.12))); o.handL('L', 880, (0.26, 0.28, TZ + 0.025), (0.9, -0.2, -0.1), (0, 0, -1), 1.0, 'low'); o.grip(880, 'L', 'relaxed')
 knob_hand('R', 975, KNOB(CL['M']) + V((0, 0.05, 0.10))); o.grip(975, 'R', 'relaxed')
