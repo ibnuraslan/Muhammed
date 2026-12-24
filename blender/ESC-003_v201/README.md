@@ -18,3 +18,12 @@ ESB crown, and ends standing on the roof surrounded by the sea. Non-graphic: nob
 Logo: DA KRAS FILMS sign on the wall walkway (film f1420-1500, ~1.3 s sharp + approach) and the boat-tube decal (S7-S11, many seconds).
 Rules applied: SEATING (boat seat: thighs on the tube, feet on the hull floor; checked front/side/3-4/top), NATURAL POSTURE (no kneeling:
 he stands and stamps the mat), fewest hand contacts (flat palms only, no grips), SFX only from visible sources.
+
+## Render check: PASS (Dec 24 2026, 01:40 UTC, on the exact packed file)
+- Opens with `blender --factory-startup -b ESC-003_v201_60fps.blend`: no missing images, no libraries, no driver/Python errors, scripts not needed.
+- Scene camera FilmCam, 1080x1920 @ 100 %, 60 fps, frames 1-4843, PNG output `//render/ESC003_`, VO strip at f19 (packed).
+- Full-resolution test frames (64 spp adaptive, OIDN, motion blur, compositor on CPU): f1, f2422, f4843 rendered clean
+  (not black, not empty, no pink/missing textures). Measured on a 4-core CPU container: 292 s, 620 s, 248 s per frame
+  (a GPU/many-core farm node is far faster; f2422 is the heaviest: the sea's transmission + volume close to the boat).
+- The f2422 check caught a mirrored boat-logo decal (its back face seen across the boat). Fixed (one-sided decal) and the
+  487 affected preview frames re-rendered before the final preview was assembled.

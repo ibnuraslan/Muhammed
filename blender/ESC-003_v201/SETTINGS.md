@@ -5,7 +5,7 @@
 | File | `ESC-003_v201_60fps.blend` (all textures packed) |
 | Resolution | 1080 x 1920, 100 % |
 | Frame rate | 60 fps |
-| Frame range | **1 - 5916** (98.6 s; provisional script timing, no VO yet) |
+| Frame range | **1 - 4843** (80.7 s, timed to the client VO; VO strip at f19) |
 | Engine | Cycles, CPU or GPU |
 | Samples | 64, adaptive (threshold 0.03), OpenImageDenoise |
 | Light paths | max 6 bounces (diffuse 3, glossy 3, transmission 6, transparent 12), caustics off |
@@ -15,5 +15,5 @@
 | Output | PNG RGB 8-bit to `//render/ESC003_####.png` |
 | Audio | sound strip in the sequencer for sync (scratch SFX until the client's VO; replace with the VO) |
 
-Logo (DA KRAS FILMS): wall-top sign plate f1560-1650 (~1.5 s, sharp at f1600-1650), boat tube decal f2150-5916 (readable in S7-S11).
-Measured render time per test frame: see README "Render check".
+Logo (DA KRAS FILMS): wall-top sign plate (approach f1420-1500, large and sharp f1440-1495), boat-tube decal (readable through S7-S11, one-sided).
+Measured full-res test frames (4-core CPU): f1 292 s, f2422 620 s, f4843 248 s (see README "Render check").

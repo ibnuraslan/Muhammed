@@ -26,7 +26,7 @@ def ring(name, loc, radius, col, f_in, f_out, minor=0.02, strength=8.0, normal=(
     if parent: o.parent = parent
     pop(o, f_in, 8, f_out=f_out, over=1.25)
     return o
-def plane_img(name, path, width, loc, rot, c=C_DEV, emit=1.0):
+def plane_img(name, path, width, loc, rot, c=C_DEV, emit=1.0, one_sided=False):
     img = bpy.data.images.load(path, check_existing=True)
     m = bpy.data.materials.new(name + '_M'); m.use_nodes = True; N_ = m.node_tree.nodes; L_ = m.node_tree.links
     for n in list(N_):
@@ -34,7 +34,12 @@ def plane_img(name, path, width, loc, rot, c=C_DEV, emit=1.0):
     ti = N_.new('ShaderNodeTexImage'); ti.image = img; ti.extension = 'CLIP'
     em = N_.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = emit; L_.new(ti.outputs['Color'], em.inputs['Color'])
     tr = N_.new('ShaderNodeBsdfTransparent'); mx = N_.new('ShaderNodeMixShader')
-    L_.new(ti.outputs['Alpha'], mx.inputs['Fac']); L_.new(tr.outputs[0], mx.inputs[1]); L_.new(em.outputs[0], mx.inputs[2])
+    alpha = ti.outputs['Alpha']
+    if one_sided:      # the back face is fully transparent (never shows mirrored text)
+        geo = N_.new('ShaderNodeNewGeometry'); inv = N_.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+        L_.new(geo.outputs['Backfacing'], inv.inputs[1]); mul = N_.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
+        L_.new(ti.outputs['Alpha'], mul.inputs[0]); L_.new(inv.outputs[0], mul.inputs[1]); alpha = mul.outputs[0]
+    L_.new(alpha, mx.inputs['Fac']); L_.new(tr.outputs[0], mx.inputs[1]); L_.new(em.outputs[0], mx.inputs[2])
     L_.new(mx.outputs[0], N_['Material Output'].inputs['Surface'])
     asp = img.size[1] / max(1, img.size[0])
     bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
@@ -356,7 +361,7 @@ note.data.materials.append(mat_basic('NoteInk', '#14263A', 0.5)); note.location 
 no_shadow(note); show_ranges(note, [(4760, 5000)])
 
 # ================================================================== the boat's logo decal (hull side, faces the camera side +Y)
-BL, bl_h = plane_img('BoatLogo', os.path.join(HERE, '..', '..', 'assets', 'brand', 'DaKrasFilms_logo_dark.png'), 0.8, (0, 0, 0), (0, 0, 0), emit=0.9)
+BL, bl_h = plane_img('BoatLogo', os.path.join(HERE, '..', '..', 'assets', 'brand', 'DaKrasFilms_logo_dark.png'), 0.8, (0, 0, 0), (0, 0, 0), emit=0.9, one_sided=True)
 # on the north tube's outer face (boat local +X, the side the S10-S11 camera sees), centred on the tube's widest line
 BL.parent = BOAT; BL.matrix_parent_inverse = Matrix.Identity(4)
 BL.location = (V((0.805, -0.35, 0.45)) - B_OFF) / B_SCALE.x; BL.rotation_euler = (math.radians(90), 0, math.radians(90))
