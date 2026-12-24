@@ -22,3 +22,9 @@
 
 ## Logo
 - DA KRAS FILMS plate on the chamber stand, readable full and sharp f237–357 (2.0 s), plus a partial view f359–391.
+
+## Measured render time
+- Final settings, 1080×1920, 64 spp adaptive, frame 1301 (lab, MAIN + chamber + hologram), from the packed file with
+  `--factory-startup`: **8 min 38 s on 2 CPU threads** of a 4-core cloud machine shared with other jobs, 757 MB RAM.
+  Frame checked: clean (no black, empty or pink areas). A GPU farm node is typically 10–30× faster.
+- Preview (540×960, 8 spp + OIDN): ~13–15 s per frame per 2-thread worker for lab shots, ~5 s for macro shots.
