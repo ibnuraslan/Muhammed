@@ -7,6 +7,8 @@ Fixes found by watching range 4 (v12/v13):
   2. She glided onto the porch with no leg motion, and early (during "and his mother"). She now walks three real steps
      (hip/knee/foot cycle, body bob, counter arm swing) from f2690, through MAIN's insert, crossing the threshold on
      "steps outside" (f2783-2823) and stopping on her old porch mark at f2800, so all later framing is unchanged.
+  3. The warm hall-glow card (1.1 m inside) would hide her at the new spot: moved behind her (1.95 m; back wall 3.95 m).
+  4. MAIN's grief insert: tighter lens (42 mm), aimed at the nose (the collar hole under his chin read as a floating head).
 """
 import bpy, sys, math
 from mathutils import Vector as V, Euler
@@ -119,6 +121,57 @@ for s_, other in (('L', 'Right'), ('R', 'Left')):
     c.keyframe_points.insert(F_ARRIVE + 16, base)
     for k in c.keyframe_points: k.interpolation = 'BEZIER'; k.handle_left_type = k.handle_right_type = 'AUTO_CLAMPED'
     c.update()
+
+# ---------------------------------------------------------------- the warm hall-glow card stood at 1.1 m inside, in front of her
+# new waiting spot (1.40 m): move it behind her, in front of the hall's back wall (found by raycast)
+g = bpy.data.objects['HomeHallGlow']; hv = g.hide_viewport; g.hide_viewport = True; bpy.context.view_layer.update()
+dg = bpy.context.evaluated_depsgraph_get()
+o_ = HINGE + EY * 0.62 + V((0, 0, 2.5)) - EX * 0.2
+p_ = o_.copy()
+for _ in range(20):
+    hit = sc.ray_cast(dg, p_, -EX, distance=6.0)
+    if hit[0] and hit[4].name.startswith('Woman'): p_ = hit[1] - EX * 0.01; continue
+    break
+wall = (hit[1] - o_).dot(-EX) + 0.2 if hit[0] else 9.0
+print('BACK WALL at local x -%.2f (%s)' % (wall, hit[4].name if hit[0] else 'none'))
+g.hide_viewport = hv
+gx = -min(1.95, wall - 0.06)
+assert -gx > 1.40 + 0.30, 'no room behind her for the glow card'
+cur = (g.matrix_world.translation - HINGE).dot(EX)
+mw = g.matrix_world.copy(); mw.translation += EX * (gx - cur); g.matrix_world = mw
+print('GLOW moved from local x %.2f to %.2f' % (cur, gx))
+
+# ---------------------------------------------------------------- MAIN's grief insert (~2726-2772): the 30 mm lens at 0.48 m showed the
+# collar ring's hole under his chin (a "floating head" read). Tighten to 42 mm and aim at the nose, so the face fills the frame.
+cam = sc.camera; rigM = bpy.data.objects['Main_Rig']
+cad = cam.animation_data; ccb = anim_utils.action_get_channelbag_for_slot(cad.action, cad.action_slot)
+loc_c = [ccb.fcurves.find('location', index=i) for i in range(3)]
+rm = cam.rotation_mode
+rot_c = [ccb.fcurves.find('rotation_quaternion' if rm == 'QUATERNION' else 'rotation_euler', index=i) for i in range(4 if rm == 'QUATERNION' else 3)]
+dcb = None
+for ad_owner in (cam.data,):
+    if ad_owner.animation_data and ad_owner.animation_data.action:
+        dcb = anim_utils.action_get_channelbag_for_slot(ad_owner.animation_data.action, ad_owner.animation_data.action_slot)
+lens_c = dcb.fcurves.find('lens') if dcb else None
+times = sorted({round(k.co.x, 3) for k in rot_c[0].keyframe_points if 2716 <= k.co.x <= 2784})
+n_ins = 0; prev_e = None
+for t in times:
+    sc.frame_set(int(t), subframe=t - int(t))
+    c = V([fc_.evaluate(t) for fc_ in loc_c]); hd = rigM.matrix_world @ rigM.pose.bones[P + 'Head'].head
+    if (c - hd).length > 1.0: continue
+    q = (hd + V((0, 0, 0.075)) - c).to_track_quat('-Z', 'Y')
+    if rm == 'QUATERNION': vals = list(q)
+    else:
+        e = q.to_euler(rm, prev_e) if prev_e else q.to_euler(rm); prev_e = e; vals = list(e)
+    for fc_, v in zip(rot_c, vals):
+        for k in fc_.keyframe_points:
+            if abs(k.co.x - t) < 1e-3: k.co.y = v; k.handle_left.y = v; k.handle_right.y = v
+    if lens_c:
+        for k in lens_c.keyframe_points:
+            if abs(k.co.x - t) < 1e-3: k.co.y = k.handle_left.y = k.handle_right.y = 42.0
+    n_ins += 1
+for fc_ in rot_c + ([lens_c] if lens_c else []): fc_.update()
+print('INSERT keys re-aimed', n_ins, 'of', len(times), 'lens fcurve', bool(lens_c), 'rot mode', rm)
 
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print('SAVED', OUT)
