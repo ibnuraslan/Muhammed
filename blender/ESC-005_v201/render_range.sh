@@ -12,6 +12,7 @@ if [ ! -f "$B" ]; then cat "$D"/pack/ESC-005_v201_60fps.blend.part_* > "$B"; fi
 ( cd "$D" && sha256sum -c pack_full.sha256 ) || { echo "reassembled blend checksum mismatch"; exit 1; }
 BL=${BLENDER:-/opt/blender/blender-5.2.2-linux-x64/blender}
 OUT=$D/segments/frames_${S}_${E}; mkdir -p "$OUT"
+rm -f "$OUT"/*.lock   # stale locks from a killed run (one process per range)
 QR_FMT=PNG "$BL" --factory-startup -b "$B" -t 0 --python "$D/scripts/qrender.py" -- "$OUT" 2 5 540 0 ${S}-${E}
 N=$(ls "$OUT"/f_*.png | wc -l); X=$(( (E - S) / 2 + 1 ))
 [ "$N" -eq "$X" ] || { echo "only $N of $X frames"; exit 1; }
