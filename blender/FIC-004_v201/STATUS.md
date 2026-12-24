@@ -132,3 +132,25 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
 
 ## 04:37 UTC
 - Range 4: 269/402, watched to f2837 (no blocking faults). Then queued re-renders (about 110 frames), assembly, final watch, 2K.
+
+## 05:35 UTC Dec 24: preview + 2K pushed (sampled review done; full frame-by-frame watch still open)
+- **`FIC-004_v201_preview.mp4`**: 540×960, 30 fps, 1608 frames, 53.6 s, VO + 88 SFX cues + captions + the 5 s CC-BY credit line (43.6–48.6 s), 21.7 MB.
+  **`FIC-004_v201_2K.mp4`**: 1440×2560 lanczos upscale of the same preview, 59 MB.
+- Rendering: all 4 ranges were rendered here (no helper segments arrived). They are pushed as lossless FFV1 parts in `segments/`.
+- **What was watched, exactly:**
+  - Rendered frames were reviewed as contact pages in range order, sampled every 2nd preview frame (every 4th film frame) for most of the film. Some stretches were sampled every 4th preview frame: f1727–1977, f1979–2141, f2153–2289 and f3061–3215.
+  - The assembled MP4 was reviewed at 2 frames per second (107 frames), for captions, segment joins and order.
+  - **This is not every single frame.** A full frame-by-frame pass of the preview is still open, and so is a listen to the audio mix (not possible from this session).
+  - Faults found in the sampled review were fixed and their ranges re-rendered: camera patches 1–10 in `review/`, the car fix, the dream panels, the thought-panel image and the price-board timing.
+- **Packed blend:** `FIC-004_v201_60fps.blend` (94.6 MB, factory-startup OK, frames 1–3216, VO packed) contains every patch used by the rendered frames.
+- **Checks:**
+  - style_check on the preview: **PASS 5/5** (saturation 0.469, vivid 0.442, contrast 0.207, highlights 0.004, teal frames 63%);
+  - cast-rig arm check: 0 arm/torso hits on MAIN and SECOND (`checks/`);
+  - clip_scan "self" hits are the known Tripo-rig false positives;
+  - pipeline limb_check and body_prop_cross select MPFB rigs only, so they don't apply.
+- **Known minor issues, left as they are:**
+  1. Shot 12 shows the star close-up and his lean toward it, but no palm cup (the plan's own fallback).
+  2. At 35.0–35.5 s the caption band overlaps the last line of the card ("RECIPIENT: SAM KOVAC"), which is readable a moment earlier.
+  3. The door push at the tower (about 43.5 s) is dim blue but readable.
+  4. Section speeds after the VO retime run 0.71–1.26×.
+- **Status: not READY.** It needs the full frame-by-frame watch and an audio listen first. Nothing was sent to the client, and FINAL_PACKAGES.md is not edited.
