@@ -1,6 +1,6 @@
 # WTF-006_v201: "Doctors Found 30 Keys and 2 Magnets Inside One Man's Stomach"
 Vertical 1080×1920, 60 fps, Cycles, one continuous camera (two monitor portals), timed to the client VO (0.00–25.96 s), frames 1–1640.
-Status: **IN REVIEW** (preview rendering; not sent to the client). Plan: `blender/director/plans/WTF-006_PLAN.md`; deviations in STATUS.md.
+Status: **watched by the build session start to finish** (540×960 preview with VO, SFX, captions, end card). Not sent to the client; director review pending. Plan: `blender/director/plans/WTF-006_PLAN.md`; deviations in STATUS.md.
 
 ## Files
 - `WTF-006_v201_60fps.blend`: the packed package (VO strip, all images and portal stills packed; factory-startup safe).
@@ -17,3 +17,14 @@ monitor → cross-section of MAIN's own body: the scope enters the mouth, runs d
 
 ## Known notes
 - SFX are CC0 (Freesound), one per visible action; the rings get no sound. Captions: client fixed style, 30 chunks.
+
+## Preview + 2K
+- `review/WTF-006_v201_preview_540.mp4` (540×960 30 fps, VO + SFX + captions + 2 s credit end card, 29.4 s) — every frame watched.
+- `review/WTF-006_v201_2K_1440.mp4` (1440×2560 upscale, 40 MB). `review/sfx_mix.wav` = the VO + SFX mix (peak −6.4 dBFS).
+- Style gate (`style/style_check.py` on the preview): **PASS 4/5** (contrast 0.147 is the low metric).
+
+## Render check: PASS
+- `blender --factory-startup -b WTF-006_v201_60fps.blend`: loads clean, 0 libraries, 0 unpacked images, VO strip present.
+- 1080×1920 @ 100 %, 60 fps, frames 1–1640, PNG output `//render/WTF006_####`, scene camera FilmCam.
+- Full-res test frames from the packed file (96 spp adaptive, OIDN, this 4-core CPU box): f1 568 s, f800 307 s, f1600 518 s; none black,
+  empty or pink (`review/check/full_*.jpg`). On a farm GPU/CPU node expect well under the 60 s target.

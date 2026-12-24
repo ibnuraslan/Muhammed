@@ -57,3 +57,10 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
 - Ranges 2 and 3 done (segments pushed). Range-4 redo (f1231–1571) running, then f1–365 re-render.
   **ETA all frames ≈ 03:50 UTC**, preview assembled + watched ≈ 04:05 UTC (≈ 40 min past the 4-hour mark, because of the late hook rule
   and the fixes from watching range 4).
+
+## 04:30 UTC: preview watched, package final
+- All 4 segments rendered here (f1–365 and f1231–1571 re-rendered after the hook rule and the range-4 fixes). Assembled with the VO, SFX,
+  captions and the 2 s credit end card: `review/WTF-006_v201_preview_540.mp4`. **Watched every frame** (881 frames, 30 fps): no faults
+  found; notes: the scanner shell fills ~1 s of the push-in (belly + hand stay the subject), the grab macro holds ~1.8 s with slow motion.
+- 2K: `review/WTF-006_v201_2K_1440.mp4` (40 MB). Style gate PASS 4/5. Render check PASS (3 full-res frames from the packed file).
+- Finished ≈ 65 min past the 4-hour mark (late client hook rule + the range-4 fixes + a dead render process at 00:56).
