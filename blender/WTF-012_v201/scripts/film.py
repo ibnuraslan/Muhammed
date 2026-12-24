@@ -209,6 +209,7 @@ V = Vector
 K = [
  (0.00, HEAD + V((0.22, -0.62, -0.06)), HEAD + V((0.10, 0, -0.10)), 42, 8),      # hook: MAIN's face mid-reaction, pointing
  (1.60, HEAD + V((0.18, -0.74, -0.10)), HEAD + V((0.07, 0, -0.14)), 40, 8),
+ (2.15, V((0.10, -1.05, 1.52)), CHIP + V((0.0, 0.0, 0.06)), 45, 11),          # swing right, clear of MAIN, then descend
  (2.62, CHIP + V((-0.10, -0.32, 0.30)), CHIP + V((0, 0, 0.0)), 50, 11),          # living human brain cells on a chip
  (4.40, CHIP + V((0.02, -0.18, 0.17)), CHIP + V((0, 0.0, 0.0)), 50, 11),
  (5.40, CHIP + V((0.05, -0.80, 0.32)), (CHIP * 0.6 + SG * 0.4), 32, 11),                  # follow the ribbon to the game
