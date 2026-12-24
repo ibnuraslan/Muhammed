@@ -333,9 +333,11 @@ look_phone(LEAD, 1251); look_phone(LEAD, 1292)
 LEAD.handL('L', 1251, (0.06, 0.24, 0.84), (0.2, 0.05, -1), (0, -1, 0), 1.0, 'back'); LEAD.grip(1251, 'L', 'relaxed')
 for f, z in ((1300, 1.55), (1312, 1.80), (1324, 1.62), (1336, 1.40)):
     LEAD.handL('R', f, (0.18, -0.24, z), (0.1, 0, 1), (-1, 0, 0), 1.0, 'out'); LEAD.grip(f, 'R', 'fist')
-arms_down(LEAD, 1350); arms_down(LEAD, 1390)
-for k, f in enumerate(range(1341, 1391, 10)):
-    LEAD.stance(f, SO.x + 24.0, SO.y + 5.0, 0.12, 36 * (k + 1))
+# the happy turn on the spot (f1341-1390): smooth (a key every 2 frames, not 36 deg snaps) and the hands re-keyed with the body
+# every 4 frames (world-fixed hand targets wrapped his arm behind his hips while he turned)
+for f in range(1341, 1391, 2):
+    LEAD.stance(f, SO.x + 24.0, SO.y + 5.0, 0.12, 36 + 144 * (f - 1341) / 49.0)
+for f in range(1341, 1393, 4): arms_down(LEAD, f)
 LEAD.body(1251, 10, 22, 0, 0); LEAD.body(1290, 8, 18, 0, 0); LEAD.body(1306, -4, -14, 0, 4); LEAD.body(1330, -2, -8, 0, -3); LEAD.body(1360, 0, -6, 0, 0)
 fseq(LEAD, 1251, 1390, 'happy', 16); LEAD.fb(1272, 'eyeswide', 5); LEAD.fb(1306, 'happy_peak', 5); LEAD.fb(1322, 'laugh', 6)
 # the phone in his right hand f1240-1340 (attached under the table edge at f1240 in S5)
@@ -374,6 +376,15 @@ if MV:
     for f, x in ((704, -40), (845, -5), (870, 3), (900, 14)):
         MV.location = LOC(SO, x, 1.8, 0); MV.keyframe_insert('location', frame=f)   # far lane: the near lane drove through the low camera (f853-865 black)
     set_interp(MV, 'LINEAR')
+# the 'storefront' model has a blank navy sign band (read as an empty wall behind the S7 walk): an ad sign panel over it
+from set_office import plane_uv as _pu, img_mat as _im
+for k_, sn_ in ((0, 'Shop0'), (2, 'Shop2')):
+    so_ = OB.get(sn_)
+    if not so_: continue
+    vl.update(); bb_ = [so_.matrix_world @ V(c_) for c_ in so_.bound_box]
+    lo_ = V(map(min, *bb_)); hi_ = V(map(max, *bb_)); H_ = hi_.z - lo_.z
+    sg_ = _pu(sn_ + '_Sign', (hi_.x - lo_.x) * 0.9, H_ * 0.30, C_ST); sg_.location = V(((lo_.x + hi_.x) / 2, lo_.y - 0.03, lo_.z + H_ * 0.74)); sg_.rotation_euler = (0, 0, 0)
+    sg_.data.materials.append(_im(sn_ + '_Sign_m', U('ad_%02d.png' % (3 + k_)), emit=0.6))
 # S5 palm shot from inside the arcade (f973-1030): the lens sits 5 cm from the game screen/bezel -> black out-of-focus arc. Hide them.
 for n_ in ('GameScreen', 'GameScreen_frame'):
     o_ = OB.get(n_)
