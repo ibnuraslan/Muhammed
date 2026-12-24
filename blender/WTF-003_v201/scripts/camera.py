@@ -68,18 +68,16 @@ ck(899, F7 + V((0.06, -0.62, 0.02)), F7 + V((0, 0, 0.04)), 36, 8)
 sc.frame_set(935); vl.update(); BP7, _ = belly_pt(fwd=0.14)
 ck(935, BP7 + V((0.14, -0.62, 0.10)), BP7, 36, 8)
 ck(WH['s8'] - WL, BP7 + V((0.22, -0.75, 0.20)), (BP7 + F7) / 2, 32, 8)
-# ---------------------------------------------------------------- S8 OR scanner (975-1056): low slide along the rails with the gantry
-ck(WH['s8'] + WL, V((1.95, 1.10, 1.55)), V((0.0, 1.30, 1.15)), 26, 8)
-ck(1010, V((1.85, -0.30, 1.75)), V((0.0, 0.90, 1.15)), 26, 8)
-ck(1048, V((1.35, -1.35, 1.95)), V((0.0, 0.50, 1.15)), 26, 8)
-# S9 (1057-1146): OLDER's face beside the monitor, then the X-ray image builds
-OF = face(ORIG, OR_, 1060)
-ck(1062, V((0.95, 1.20, 1.62)), OF + V((0, 0, -0.03)), 30, 16)
-ck(1092, V((0.62, 0.90, 1.72)), (OF + V((1.02, 0.78, 1.78))) / 2, 28, 16)
+# ---------------------------------------------------------------- S8 OR scanner (975-1052): from the foot of the table, the gantry rolls over
+# his abdomen (laser line); OLDER watches at the head end
+ck(WH['s8'] + WL, V((0.30, -1.75, 1.95)), V((0.0, 0.55, 1.10)), 26, 8)
+ck(1012, V((0.05, -1.55, 1.90)), V((0.0, 0.50, 1.12)), 27, 8)
+ck(WH['s9'] - WL, V((-0.25, -1.30, 1.82)), V((0.0, 0.45, 1.15)), 28, 8)
+# S9 (1057-1146): front-left of the boom monitor (clear of the parked gantry ring, y > 0.85): OLDER in profile at right, the X-ray builds
 BC = V((1.02, 0.78, 1.78))
-BN = V((-0.96, -0.27, 0.1)).normalized()
-ck(1118, BC + BN * 1.25 + V((0.0, 0.05, -0.05)), BC, 30, 8)
-ck(WH['s9s'] - WL, BC + BN * 1.05 + V((0.0, 0.02, -0.03)), BC, 32, 8)
+ck(WH['s9'] + WL, V((-0.12, 1.12, 1.86)), (BC + face(ORIG, OR_, 1066)) / 2, 26, 11)
+ck(1100, V((0.05, 1.04, 1.84)), BC * 0.75 + face(ORIG, OR_, 1100) * 0.25, 28, 11)
+ck(WH['s9s'] - WL, V((0.22, 0.98, 1.82)), BC, 32, 11)
 # slice: the broken clamp macro (1154-1308)
 ck(WH['s9s'] + WL, CL + V((0.38, -0.62, 0.22)), CL, 36, 9)
 ck(1200, CL + V((0.14, -0.46, 0.12)), CL, 38, 10)

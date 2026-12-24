@@ -328,7 +328,7 @@ MUG_H.matrix_world = Matrix.Translation(MUG_POS)
 MUG.matrix_world = Matrix.Translation(MUG_POS)
 # gantry: parked behind the head; rolls over the abdomen on "scanned" (f985-1040), back by f1300 (off camera)
 GN = OB['Gantry']
-for f, y in ((1, 2.55), (982, 2.55), (1040, 0.40), (1072, 0.40), (1108, 2.55)):
+for f, y in ((1, 2.55), (982, 2.55), (1040, 0.40), (1150, 0.40), (1290, 2.55)):
     GN.location.y = y; GN.keyframe_insert('location', frame=f)
 LZ = OB.get('Gantry_LaserLine')
 if LZ: show_ranges(LZ, [(985, 1075)], FEND)

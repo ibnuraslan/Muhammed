@@ -24,7 +24,7 @@ rnd = random.Random(3)
 # S1 1-215 stitch | S2 216-277 slot | S3 278-467 slice (clamp) | S4 468-575 ward recovered | S5 576-648 kitchen mug
 # S6 649-828 pat belly -> slice (crack) | S7 829-970 kitchen pain (age 54) | S8 971-1056 scanner | S9 1057-1313 monitor -> slice break
 # S10 1314-1476 surgery 3 h + dish | S11 1477-1860 ward at 54 -> 1998 OR loop
-WH = {'s3': 274, 's4': 464, 's5': 572, 's6s': 716, 's7': 824, 's8': 967, 's9s': 1146, 's10': 1308, 's11': 1473, 's11b': 1662}
+WH = {'s3': 274, 's4': 464, 's5': 572, 's6s': 716, 's7': 824, 's8': 967, 's9': 1055, 's9s': 1146, 's10': 1308, 's11': 1473, 's11b': 1662}
 WL = 8          # whip half-length (frames)
 
 def ease(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
