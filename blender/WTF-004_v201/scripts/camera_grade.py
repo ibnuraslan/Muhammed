@@ -42,7 +42,8 @@ ck(7, 595, V((80.85, 1.25, 1.50)), hm(595, 0.0, 0.0), 40, 4); ck(7, 726, V((80.6
 CH = OB['EX_eyechart'].matrix_world.translation if False else V((22.78, 1.40, 1.60))
 ck(8, 727, V((20.35, 0.10, 1.38)), hm(727, 0.0, 0.0), 40, 4); ck(8, 864, V((20.15, 0.28, 1.36)), hm(864, 0.0, 0.0), 55, 4)
 # S9 POV double vision of the chart
-ck(9, 865, hm(865, 0.0, 0.06), CH, 50, 8); ck(9, 1017, hm(865, 0.0, 0.06) + V((0.12, 0, 0)), CH, 62, 8)
+POV0 = hm(865, 0.0, 0.0) + (CH - hm(865, 0.0, 0.0)).normalized() * 0.30   # in front of his eyes (never inside the head)
+ck(9, 865, POV0, CH, 50, 8); ck(9, 1017, POV0 + V((0.12, 0, 0)), CH, 62, 8)
 # S10 doctor + penlight: two-shot from his front-right, then her face reacting
 ck(10, 1018, V((20.55, 0.05, 1.45)), mid(hm(1018), hw(1018), 0.5), 32, 4); ck(10, 1100, V((20.45, 0.15, 1.42)), mid(hm(1100), hw(1100), 0.5), 36, 4)
 wdir = V((math.cos(math.radians(-135 + 45)), math.sin(math.radians(-135 + 45)), 0))

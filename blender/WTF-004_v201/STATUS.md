@@ -55,3 +55,20 @@
   re-packaged, f365-473 re-rendering. Watched f595-633 (bed) and f761-793 (clinic squint): OK.
 - Remaining ~300 preview frames on 4 local processes; ETA all frames ~03:40 UTC, then join, VO/SFX/captions, watch every frame, 2K, push.
 - The preview is NOT delivered yet; nothing is approved until the full moving preview has been watched.
+
+## 04:12 UTC (T+5:17): preview DONE and watched
+- All 4 segments rendered here (no helper sessions were available), joined losslessly (1005 frames, 33.5 s), VO + 29 SFX cues +
+  river/room beds, 34 caption chunks (fixed style), CC-BY credit line 23.5-28.5 s only, assembly grade.
+- Watched EVERY frame of the assembled preview (14 contact pages, 72 frames each). Found and fixed one more fault: the POV shot opened
+  with ~0.5 s of black (camera inside MAIN's head, f865-895) -> camera 30 cm in front of his eyes; f865-1017 re-rendered, re-assembled,
+  that range watched again. Frame scan: no black/empty frames (the only low-mean frames are the two river wides, which have a dark
+  canopy at the top but MAIN, rod, water and grass are bright).
+- style_check on the final preview: PASS 5/5 (checks/style_check.txt). limb_check: only expected contacts (fist on the bottle, legs
+  under the blanket, seated hands resting on the thighs, out of frame).
+- Delivered: WTF-004_v201_preview.mp4 (540x960 30 fps), WTF-004_v201_2K.mp4 (1440x2560, 78 MB), packed WTF-004_v201_60fps.blend
+  (90.7 MB, matches the watched preview), segments/ (lossless). Nothing sent to the client.
+- Known soft points (not faults): S10 the doctor's penlight hand is held toward him from ~40 cm (reads as examining, not a close
+  slit-lamp exam); the river wides have a darker canopy at the top; plan deviations listed at T+1:05.
+- Process notes for LESSONS: (1) package.py wrote every HDRI to one temp name -> wrong sky in the package; always render a test frame
+  from the PACKAGE before splitting. (2) A POV camera at the eye point sits inside the head mesh -> black frames. (3) Background
+  queue jobs die at the 2 h background limit; restart them (range_render skips finished frames).

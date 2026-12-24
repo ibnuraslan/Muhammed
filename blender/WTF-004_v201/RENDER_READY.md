@@ -20,3 +20,6 @@
 
 If a range has no segment by the time this session's own range finishes, this session renders it as well (no gap).
 After all segments land: lossless concat, VO + SFX + captions, watch every frame, fix ranges, 2K, push.
+
+## DONE 04:12 UTC
+All four segments are in segments/ (rendered by this session; no helpers were available). The preview is assembled and watched.
