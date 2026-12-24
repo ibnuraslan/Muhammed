@@ -140,3 +140,7 @@
 - Hook re-render watched (f1–43: push-in over MAIN's shoulder onto the menu, character + moving camera from frame 1). Progress:
   629–1391 252/457 · 1393–2027 289/318 · film15 52 (1–129 nearly done, then 2029–2781). ≈ 620 frames left at ≈ 6/min →
   all frames ≈ 05:10 UTC, then assemble + full watch + 2K + package.
+
+## 04:11 UTC
+- Range 3 done. film15 car/wreck frames watched as they land (aqua sky reads; no stray actors). Progress: 629–1391 334/457,
+  film15 203/442. ≈ 360 frames left → all frames ≈ 05:10 UTC.
