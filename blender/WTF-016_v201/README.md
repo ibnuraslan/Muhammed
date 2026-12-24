@@ -9,3 +9,9 @@ Vertical 1080×1920, 60 fps, Cycles, timed to the client VO. Plan: `blender/dire
   daughter's rugby shirt; S6 f1080–1296 the call to the owner (phone on the palm), push into the print; S7 f1297–1513 the live beach, the drone
   rises and banks; S8 f1514–1786 drone POV, viewfinder brackets, shutter flash, settles into the photo's composition; S9 f1787–2220 out of the
   print into the same room, callback ring, MAIN turns to camera.
+
+## Render check (packed file, md5 d4b373ad716fa4d6931fc84b30a0b9f9)
+- Opens with `--factory-startup`: no missing images, no libraries; camera `Cam`, 1080×1920 @ 100 %, 60 fps, f1–2220, VO strip present.
+- Test frames rendered from the packed file at preview settings (540×960, 8 spp): f101, f901, f1401, f2051 → all correct (none black,
+  empty or pink); 8–16 s/frame on 4 threads. The full 1110-frame preview was rendered from this file and watched.
+- A 1080×1920 / 96 spp farm-settings test frame was **not** run in this session (time); do one before submitting a farm job.

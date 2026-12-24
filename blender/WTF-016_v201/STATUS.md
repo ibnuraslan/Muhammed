@@ -34,3 +34,22 @@ Branch `claude/wtf-016-v201`. Nothing has been sent to the client. No paid rende
 - Package pushed (5e235c5; md5 b98bfc50…; 92.6 MB after de-duplicating shared prop meshes/textures). Split render: range 1 rendering here
   (~14.6 s/frame → ETA 11:15). Three helper sessions for ranges 2–4 were created but **refused to start (account session limit)**;
   retrying them later, otherwise this session renders ranges 2–4 after range 1 (single-machine ETA ≈ 14:20 UTC).
+
+## 12:30 UTC (T+3:40): preview done
+- All four lossless segments in `segments/`: 1–555 (this session), 557–1111 and 1113–1667 (helper sessions, on md5 d4b373ad…),
+  1669–2220 (this session; its helper never got a start slot and was archived). Full 540×960 30 fps preview assembled
+  (`WTF-016_v201_preview_540.mp4`, 37.0 s, 1110 frames, VO + SFX + captions + translucent 2 s end card) and the 2K
+  (`WTF-016_v201_preview_2K.mp4`, 1440×2560, 52.8 MB).
+- **Watched every frame**: contact pages of every preview frame of all four segments (22 pages) + full-size zooms (doormat logo, plaque,
+  faces, the point, the phone hand) + the assembled file at every caption change and the end card.
+- Fixed during the render: the welcome plaque board sat behind the wall (logo read as floating text) → package fixed (md5 d4b373ad716fa4d6931fc84b30a0b9f9),
+  range 1 re-rendered from f187, helpers restarted on the fixed file before rendering their ranges.
+- Style gate on the final preview: **PASS 4/5** (saturation 0.43, vivid 33 %, highlights 19 %, brightness 0.68, teal 89 %; contrast 0.16 low).
+  Audio peak −6.6 dBFS. Limb check 0/0. Credits only on the end card; the last shot keeps moving under it; aqua sky, no clouds.
+- **Open items for the director's review** (watch these in the preview):
+  1. S6 phone hand (f1080–1296): fingers wrap round the far edge of the phone (a one-hand hold); they read slightly chunky in the
+     close-up. A flat-palm variant clipped the thumb through the phone, so the original was kept.
+  2. S9 wide two-shot (f1905–1990, ~1.4 s of film, 2.5 s incl. the run-up) is a slow drift with head turns: the slowest stretch of the film.
+  3. S4 two-shot (f659–735) is a similar slow push before the move into the print.
+- MAIN screen share: S1–S3, S6, S9 + the young MAIN in the print/flashback ≈ 70 % of the film.
+- Nothing sent to the client. No paid renders. Package unchanged since md5 d4b373ad716fa4d6931fc84b30a0b9f9.
