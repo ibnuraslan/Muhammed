@@ -39,7 +39,7 @@ desk, pen, rifle from C28 v101), `sketch.png`, `Caveat.ttf`. `main_rig.blend` = 
 |---|---|
 | Watched every preview frame (contact pages of all 1380 rendered frames, every changed range re-watched after each fix) | done; every fault found is listed with its fix in STATUS.md |
 | `style/style_check.py` on the preview | **PASS 4/5** (saturation 0.47, vivid 0.40, contrast ≥0.185 after the display curve, highlights, brightness ≥0.30; cool-blue 17 % is the one low metric) |
-| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard, chair) | **0 hits** on the delivered build v19 (`checks/rig_limb_check_v19.json`, 460 frames); earlier builds had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
+| Cast-rig limb check (`scripts/rig_limb_check.py`, MAIN, every 6th frame: arm/hand vs torso/head/legs, L vs R arm, body vs suitcase, note, bollard, chair) | **0 hits** on the delivered build v20 (`checks/rig_limb_check_v20.json`, 460 frames); earlier builds had knees in the bollard (f1051–1099) and a knee touching the suitcase (f595), both fixed and re-rendered |
 | NATURAL POSTURE RULE (low poses, front/side/¾ stills) | no kneeling anywhere: the hunter stands and bends at the hips over the cub (B3a); MAIN's two crouches are real squats with the free hand on the knee (B4 fixed in v14: the free arm had folded up over his shoulder off camera) (`checks/posture_v13_hunter_main.jpg`, `checks/posture_v14_main_squat.jpg`) |
 | `pipeline/body_prop_cross.py` | 0 visible crossings |
 | SEATING RULE (father at the desk, f2158–2391; the only seated set-up) | chair faces the desk, pelvis on the seat (seat 0.45 m, hips 0.55 m), back clear of the backrest; body-vs-chair check **0** on every 6th seated frame (`checks/seat_check.txt`); front/side/¾ stills checked by eye (`checks/seating_front_side_34.jpg`) |
@@ -47,7 +47,7 @@ desk, pen, rifle from C28 v101), `sketch.png`, `Caveat.ttf`. `main_rig.blend` = 
 | `pipeline/clip_scan.py` | only "self" hits on the fused Tripo meshes (known false positives of the MPFB group heuristics, see C27 v201); no clothes/other hits |
 | Open check (`--factory-startup`): libraries, packing, fonts, VO, camera, resolution, fps, range, output, drivers | **PASS** (`checks/open_check.txt`): 0 libraries, all images/fonts/VO packed, FilmCam, 1080×1920 @100 %, 60 fps, 1–2760, PNG to `//render/`, all drivers simple expressions |
 | Render check: 3 full-res frames from the packed file (f1, f1301, f2701) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_*.jpg`). Measured 379 s / 175 s / 174 s per frame on 4 shared container CPU threads (the forest hook is the heaviest set) |
-| Packed size | 94.1 MB, md5 158cda22849d8158a337fa42dd780114 (build v19) |
+| Packed size | 94.1 MB, md5 ef3594d64000e61cbc76c664151cc78d (build v20) |
 
 Render check: PASS
 
@@ -64,5 +64,5 @@ Render check: PASS
 8. Render cost: 161–379 s per 1080×1920 frame on 4 shared container CPU threads (48 max samples, adaptive 0.05). That is above the
    earlier packages (79–105 s/4-core); the snowy-forest hook (f1–414) is the heaviest. A farm test frame is advised before the full job.
 9. The preview frames were rendered from successive builds while faults were fixed; every range was re-rendered from the build whose
-   content there is identical to the delivered file v19 (hook f13–240 and f337–414 from v19, B4 f527–641 from v14, end f2651–2760 from v15; v12–v19 differ only
+   content there is identical to the delivered file v20 (f13–173 from v19, f175–240 and f337–414 from v20, B4 f527–641 from v14, end f2651–2760 from v15; v12–v20 differ only
    in those ranges). Every preview frame carries the display curve exactly once (baked by the render; the 24 older frames f353–399 had it applied in ffmpeg with the identical curve).
