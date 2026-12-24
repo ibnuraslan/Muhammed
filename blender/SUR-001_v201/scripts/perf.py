@@ -112,7 +112,7 @@ eyelid(MBODY, ['blink_L'], [(OR_PREP - 1, 0.0), (OR_PREP, 1.0), (3521, 1.0)])
 OLD_HEAD = (-0.40, 1.04, -30)        # head-right, facing his face across the top corner of the table
 stance(OR_, [(1, -0.66, 1.32, -62), (1101, -1.32, 1.12, -40), (1450, *OLD_HEAD), (WARD_F, WARD.x + 0.55, WARD.y + 5.33, 95)])
 SEC_ACROSS = (0.95, -0.25, 175)
-stance(SR, [(1, *SEC_ACROSS), (1101, 1.47, 2.42, 180), (1450, 0.86, 0.02, 175), (WARD_F, WARD.x + 2.10, WARD.y + 6.45, 180)])
+stance(SR, [(1, 1.47, 2.42, 180), (1101, 1.47, 2.42, 180), (1450, 0.86, 0.02, 175), (WARD_F, WARD.x + 2.10, WARD.y + 6.45, 180)])
 for f in (1, 1101, 1450, WARD_F, FEND):
     stand_legs(ORIG, f); stand_legs(SRIG, f)
 # OLDER arms: relaxed by default; S3/S4 small gesture while asking; S8 reach (stops 8 cm short); S11-S13 knife

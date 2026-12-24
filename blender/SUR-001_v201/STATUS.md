@@ -73,3 +73,12 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Ranges 2–4 are queued to render here automatically after range 1 (each is skipped if a helper has pushed it first).
 - Watched range-1 frames f471–653 (S3 wide + talking close-up, S4 face → hands): clean. Note: f617–621 the forearm lift is quick after the
   retime (a short motion blur on the rising arm, no lens sweep); hands open/close read; arms connect to his body in frame.
+
+## 01:37 UTC (T+5:32)
+- Watched range-1 frames f654–821. Faults → fixed in the build (scripts + package re-pushed; ranges 2–4 are unchanged by these fixes):
+  - S4 feet close-up (≈f655–709): SECOND stood behind with his head out of frame (a headless torso) → SECOND waits at the CT gantry
+    from frame 1 (where he presses start in S6), and the feet shot is a steady top-down view (pad + floor behind);
+  - S5 (≈f789–860): the frontal angle foreshortened the handle so it seemed to lie across his nose → 3/4 angle (handle reads).
+- SECOND's move touches 435/469 range-1 frames, so range 1 is re-rendered in full from the new package (the old range-1 frames are
+  discarded). Queue here: range 2 (rendering since 01:34, ~15 s/frame) → range 1 → range 3 → range 4, each skipped if a helper
+  pushes it first. Still no helper segments on the branch.

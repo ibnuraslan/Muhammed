@@ -10,8 +10,8 @@
 
 | Range | Film frames | Preview frames | Who |
 |---|---|---|---|
-| 1 | 1–937 | 469 | **this build session (started)** |
-| 2 | 939–1873 | 468 | helper |
+| 1 | 1–937 | 469 | **this build session (queued after range 2)** |
+| 2 | 939–1873 | 468 | **this build session (rendering since 01:34 UTC)**, unless a helper pushes it first |
 | 3 | 1875–2809 | 468 | helper |
 | 4 | 2811–3745 | 468 | helper |
 

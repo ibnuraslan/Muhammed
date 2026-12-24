@@ -42,11 +42,11 @@ l, t = around(640, 60, 4, 0.62); ck(640, l, t, 34, 8); l, t = around(700, 62, 6,
 sc.frame_set(770); vl.update(); HC = (IKM['R'][0].matrix_world.translation + IKM['L'][0].matrix_world.translation) / 2
 ck(745, HC + V((-0.44, -0.22, 0.16)), HC + V((0, 0, 0.02)), 38, 8); ck(790, HC + V((-0.40, -0.26, 0.14)), HC + V((0, -0.02, 0.0)), 38, 8)
 sc.frame_set(825); vl.update(); FT = (MRIG.matrix_world @ MRIG.pose.bones[P + 'RightFoot'].head + MRIG.matrix_world @ MRIG.pose.bones[P + 'LeftFoot'].head) / 2
-ck(812, FT + V((-0.70, 0.05, 0.28)), FT + V((0, 0, 0.04)), 32, 8); ck(853, FT + V((-0.66, 0.18, 0.30)), FT + V((0, 0.05, 0.05)), 32, 8)
+ck(812, FT + V((-0.40, -0.02, 0.50)), FT + V((0.02, 0, 0.0)), 30, 8); ck(853, FT + V((-0.38, 0.03, 0.52)), FT + V((0.02, 0.0, 0.0)), 30, 8)   # top-down: background = pad + floor
 # S5: rise to the handle macro (f/11), pull back to the face front CU; the back lowers (f1000-1090)
 sc.frame_set(900); vl.update(); KM5 = KPV.matrix_world.copy(); HD5 = KM5.translation - KM5.col[1].xyz.normalized() * 0.07
 ck(880, HD5 + V((-0.30, -0.18, 0.04)), HD5, 45, 11); ck(950, HD5 + V((-0.27, -0.12, 0.06)), HD5, 48, 11)
-l, t = around(1000, 20, 6, 0.55); ck(1000, l, t, 34, 8); l, t = around(1057, 55, 15, 0.60); ck(1057, l, t, 34, 8)
+l, t = around(1000, 50, 10, 0.55); ck(1000, l, t, 34, 8); l, t = around(1057, 55, 15, 0.60); ck(1057, l, t, 34, 8)
 l, t = around(1100, 30, 8, 0.75); ck(1100, l, t, 30, 8)
 # S6: medium-wide from the right-foot diagonal (gantry behind the head), truck back, whip right to the boom monitor at f1280
 ck(1114, (-1.85, -1.05, 1.80), (0.25, 1.20, 1.10), 22, 8); ck(1200, (-2.05, -1.35, 1.85), (0.30, 1.25, 1.10), 22, 8)
