@@ -144,3 +144,10 @@
   v2 preview was watched start to finish. 2K is 78 MB. The package is 90.4 MB, factory-startup clean, RMSE 0.3–1.6 %, and the
   full-res f2601 renders in 128 s.
 - Nothing has been sent to the client. No paid renders, no Tripo credits.
+
+## 04:20 UTC: _v3 pushed (blender/SmootBridge_v203) after the director's v202 review ("much better", two small fixes)
+- Stack ground (0:39–0:45): city grid (asphalt streets, pavements, concrete/lawn blocks) plus 3,425 low buildings, keyed on from f2256.
+- River clouds: glossy rays see the aqua sky. Re-rendered every river shot plus the stack: 122–193, 999–1021, 1260–1373, 1651–1704,
+  2256–2729 (~370 frames, 2 workers, ~40 min). I watched the whole v3 preview. 2K is 78 MB. The package is 90.9 MB,
+  factory-startup clean, RMSE 0.6–1.1 %, and the full-res f2551 renders in 101 s.
+- Nothing has been sent to the client. No paid renders, no Tripo credits.

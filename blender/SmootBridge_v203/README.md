@@ -1,7 +1,14 @@
-# SmootBridge_v202 (_v2): C29 "A College Student Became A Unit Of Measurement" (Batch 3 next-level rebuild)
+# SmootBridge_v203 (_v3): C29 "A College Student Became A Unit Of Measurement" (Batch 3 next-level rebuild)
 
-**Status: _v2 after the director's review (FAIL on v201). Every flagged frame re-rendered and watched. NOT client-approved.**
-v201 (the reviewed version) is kept untouched in `blender/SmootBridge_v201/`.
+**Status: _v3 after the director's v202 review ("much better", two small fixes). Re-rendered and watched. NOT client-approved.**
+v201 and v202 are kept untouched in their folders.
+
+## Director v3 fixes
+| Director note | Fix | Frames re-rendered |
+|---|---|---|
+| 0:39–0:45: the ground under the stack is a flat pixel-grid green plane | From f2256 the far bank switches (keyed) to a city: asphalt street grid with pale pavements, concrete blocks with some lawn, and 3,425 low buildings (glass, white, brick, stone). Earlier frames keep the original bank. | 2256–2729 |
+| 0:13–0:15: the river reflects clouds | Glossy rays now see the aqua camera sky, not the cloudy lighting HDRI, so water (and every reflection) shows no clouds. I re-rendered every shot where the river is in view. | 122–193, 999–1021, 1260–1373, 1651–1704 (+ the stack range) |
+Note: f781–901 (0:13–0:15 at 60 fps) shows no water; the clouds were visible in the river shots listed (S02, S09 end, S11, TODAY, the stack ride).
 
 ## Director review fixes (v2)
 | Director note (time in the v201 preview) | Fix in v2 | Film frames re-rendered |
@@ -20,10 +27,10 @@ rests on his knee while he chalks, and he stands back out of MAIN's face close-u
 Nothing has been sent to the client. Plan: `blender/director/plans/SmootBridge_v201_PLAN.md` (audited, pass 2).
 
 ## Files
-- `SmootBridge_v202_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2820). See `SETTINGS.md`.
-- `SmootBridge_v202_preview.mp4`: 540×960 30 fps preview with the VO, SFX and the fixed-style captions (every 2nd frame rendered).
-- `SmootBridge_v202_2K.mp4`: 1440×2560 upscale of that preview (≤95 MB).
-- `SmootBridge_v202_VO.mp3`: the client's VO. `CREDITS.md`: assets + SFX. `STATUS.md`: build log with timings.
+- `SmootBridge_v203_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2820). See `SETTINGS.md`.
+- `SmootBridge_v203_preview.mp4`: 540×960 30 fps preview with the VO, SFX and the fixed-style captions (every 2nd frame rendered).
+- `SmootBridge_v203_2K.mp4`: 1440×2560 upscale of that preview (≤95 MB).
+- `SmootBridge_v203_VO.mp3`: the client's VO. `CREDITS.md`: assets + SFX. `STATUS.md`: build log with timings.
 - `checks/`: limb/arm/prop checks, style check, grade numbers, contact samples.
 - `scripts/`: everything that rebuilds the film: `set.py` (bridge set) → `film.py` → `film_props.py` → `film_devices.py` →
   `film_camera.py`; `body.py` + `poses.py` (FK pose solver with arm IK and contact locks), `hands_face.py`, `rig_young.py`
@@ -65,10 +72,16 @@ down to lie flat, and the script asks for it ("he lay down"). Squats were checke
 | Package vs preview | frames re-rendered from the packed file at preview settings: RMSE 0.5–3.4 % (`checks/package_vs_preview_rmse.txt`) |
 | Logo | DA KRAS FILMS paint-can label: S10 close-up f1100–1130 (dip) + beside MAIN at the stack base f2290–2402 and f2730–2820 |
 
-## v2 checks (this version)
+## v3 checks
+- Watched the assembled v3 preview start to finish (12 contact pages, every frame, captions on; samples in `checks/v3/`).
+- Packed file: factory-startup clean, 90.9 MB, all packed, output `//render/SmootBridge_v203_`. Package vs preview RMSE 0.6–1.1 %
+  (f1301, f2551). Full-res test frame f2551 from the package: 101 s on 4 CPU cores, clean.
+- Audio unchanged from v2 (peak −6.9 dBFS).
+
+## v2 checks
 - **Watched the assembled v2 preview start to finish** (every frame, captions on; 12 contact pages, samples in `checks/v2/`), plus every
   re-rendered range as it landed.
-- Packed file (`--factory-startup`): 1080×1920, 60 fps, 1–2820, FilmCam, PNG → `//render/SmootBridge_v202_`, 0 libraries, all packed.
+- Packed file (`--factory-startup`): 1080×1920, 60 fps, 1–2820, FilmCam, PNG → `//render/SmootBridge_v203_`, 0 libraries, all packed.
 - Package vs preview RMSE 0.3–1.6 % (f1675, f2601). Full-res test frame f2601 from the package: 128 s on 4 CPU cores, clean.
 - Rig keys: teleport holds (CONSTANT before a jump) survive the package's key thinning; the packed file matches the film at f2255/2256.
 - Limb check on MAIN's new TODAY walk: 0 hits. Audio: peak −6.9 dBFS, 3–5.5 kHz share −4.2 dB vs v201.
