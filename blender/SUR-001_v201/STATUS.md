@@ -142,3 +142,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Range-2 S7 fix (f969–1409) done and watched (the 3D composite, S8 reach, the push into the monitor under the lamp): clean. The S10
   re-render (f1585–1873, newest package) is running. Range 3 started 04:49 (persistent data on; the table is static there — watched
   frame by frame for the same glitch, any stretch with it re-renders clean).
+
+## 05:22 UTC (T+9:17)
+- Range 1 clean re-render: 46/394 (f151–937) — watched f151–239: the table pad is blue again (glitch gone).
+- Range-2 S10 re-render: 96/145 — watched f1585–1773: the new angle reads (skull top, dotted cut line,
+  flap lifting); the gap under the lifting flap shows as a dark shadow for ~0.5 s (f1745–1761: the shadowed space between bone and brain).
+- Range 3: 62/468 (newest package) — watched f1875–1995: window close-up with the green access ring,
+  portal back to the OR (f1941/1943 match), the prepped OR with OLDER's gloved grip on the knife. No persistent-data glitch.
