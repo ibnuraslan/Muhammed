@@ -314,8 +314,8 @@ READ_PILE = box('ReadPile', (0.21, 0.297, 0.02), TRAY_P + V((0, 0, 0.03)), M_STA
 keyv(READ_PILE, 'scale', [(2053, (1, 1, 0.2)), (2630, (1, 1, 3.5)), (2654, (1, 1, 3.5))])
 # timer on the desk (LCD readout added in devices.py)
 TIMER_P = V((-18.36, 0.42, DT))
-box('Timer', (0.08, 0.12, 0.07), TIMER_P + V((0, 0, 0.035)), mat_basic('TimerBody', '#E8B33A', 0.35), coll_=C_READ, bev=0.008)
-TIMER_LCD = plane('TimerLCD', 0.10, 0.045, TIMER_P + V((0.0405, 0, 0.038)), emit_mat('TimerLCDm', '#1D2B25', 0.5), coll_=C_READ, rot=(math.pi / 2, 0, math.pi / 2))
+box('Timer', (0.12, 0.08, 0.07), TIMER_P + V((0, 0, 0.035)), mat_basic('TimerBody', '#E8B33A', 0.35), coll_=C_READ, bev=0.008)
+TIMER_LCD = plane('TimerLCD', 0.10, 0.045, TIMER_P + V((0, 0.0605, 0.038)), emit_mat('TimerLCDm', '#1D2B25', 0.5), coll_=C_READ, rot=(math.pi / 2, 0, math.pi))   # faces +Y (north): readable from the open side
 # sheets on the stand: each one comes out of the feeder slot, slides onto the stand, is read, then slides into the tray
 STAND_M = STAND.matrix_world
 def stand_frame(f):

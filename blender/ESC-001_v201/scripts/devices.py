@@ -131,7 +131,7 @@ for o in C_GRID.objects: show_ranges(o, [(840, 1320)])
 tk = [(1, 5)]
 for a in (2208, 2300, 2350):
     tk += [(a + i * 16, 5 - i) for i in range(6)]
-counter('TimerCount', TIMER_LCD.location + V((0.002, 0, 0)), (1, 0, 0), 0.034, M_LCD_TXT, '0:0', '', tk, C_READ)
+counter('TimerCount', TIMER_LCD.location + V((0, 0.002, 0)), (0, 1, 0), 0.040, M_LCD_TXT, '0:0', '', tk, C_READ)
 show_ranges(OB['TimerCount'], [(2041, 2690)])
 # ---------------------------------------------------------------- year counter on the partition (B16) 0 -> 60,000 YEARS
 YC_P = V((-18.95, -1.99, 1.95))
