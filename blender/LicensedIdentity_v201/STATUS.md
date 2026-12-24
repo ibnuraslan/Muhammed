@@ -173,3 +173,24 @@ Render:
 - Deadline note: a quarter range is ~725 frames × ~16 s ≈ 3.2 h on 4 cores. With helpers in parallel, all segments ≈ 03:00 UTC. Then concatenation, VO/SFX/captions, watch, 2K: ~45 min.
 - Size: the packed blend is 395 MB (146 MB textures, plus meshes, shape keys and animation). Cutting it to the ≤95 MB deliverable is next, while the segments render.
 - A cross-session reply to the director was blocked by this session's permission classifier, so this file is the status channel.
+
+## 00:32 UTC (T+12:45): watching range 1 + booth, fixes, build 16
+Faults found by watching, and fixed (several were already in build 8):
+- **f853–865 black frames:** the moving car drove through the low street camera. Its lane moved to the far side.
+- **f977–1021 black arc:** the lens sat 5 cm from the arcade game screen and bezel. Both are hidden for that shot.
+- **f131–159 head cut off:** after the seat lift, the stool close-up cropped at the chin. Re-framed higher.
+- **f299–315 dark monitor body filling the frame:** the push aimed at the GLB origin, beside the monitor. It now aims at the bounding-box centre, with the screen flush on the front.
+- **f317–337 shoulder blob:** the portal pull-back went straight through the employee's shoulder. It now moves up and out over the shoulder.
+- **f471–505 blue blur:** the face push-in started inside the employee's monitor. It now starts beside it (the f661/688 framings too).
+
+Render notes:
+- render_range.sh renders 24-frame chunks per process: memory creeps up inside one process and office was OOM-killed after ~35 frames. Pushed for the helpers.
+- None of these fixes touch helper ranges 2–4: the pushed build-15 package is still valid for f1767+.
+
+Plan:
+- Build 16 (all fixes) is running now. Then:
+  - re-render booth f127–169 and f261–315;
+  - re-render the S2 shots;
+  - finish range 1 (street, apartment).
+- Then concatenate with the helper segments, add VO/SFX/captions, watch, and make the 2K.
+- Range 1 ETA ≈ 02:45 UTC. No helper segments on the branch yet.
