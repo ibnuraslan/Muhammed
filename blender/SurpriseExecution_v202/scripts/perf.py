@@ -70,6 +70,9 @@ CH.EXPR.update({
     'sad_s': {'sad': 0.75, 'brows_sad': 0.5}, 'regret_s': {'regret': 0.85, 'brows_sad': 0.4}, 'dawn': {'brows_up': 0.8, 'eyes_wide': 0.4, 'vis_O': 0.2},
     'exhale': {'sad': 0.3, 'vis_O': 0.4, 'brows_sad': 0.3}, 'soft_smile': {'smile': 0.35, 'happy': 0.25}, 'vis_O_s': {'vis_O': 0.5, 'brows_up': 0.3},
     'neutral': {},
+    # v202: corridor close-ups without the regret lump on the brow or lips parting onto a white tooth block
+    'sad_c': {'sad': 0.5, 'brows_sad': 0.35}, 'dawn_c': {'brows_up': 0.7, 'eyes_wide': 0.35}, 'surp_c': {'eyes_wide': 0.6, 'brows_up': 0.6},
+    'eyes_c': {'eyes_wide': 0.8, 'brows_up': 0.5},   # (no mouth keys: the lip keys pout the lower lip in this side view)
 })
 
 # ================================================================== JUDGE (seated behind the bench, facing -Y)
@@ -364,10 +367,10 @@ def cor_pos(f): return COR0 + V((-SPD * (min(f, COR_STOP) - 2725) / 60.0, 0, 0))
 rkey(MAIN, 2725, COR0, (0, 0, 180), 'LINEAR'); rkey(MAIN, COR_STOP, cor_pos(COR_STOP), (0, 0, 180))
 walk_cycle(MAIN, 2725, COR_STOP, 1.8); legs(MAIN, COR_STOP + 6, 'stand')
 for f, ln, pt, yw, tl, tw in ((2725, 2, -2, 0, 0, 0), (2762, 2, 2, -8, 0, 0), (2796, 2, 0, 0, 0, 0), (2951, 0, -2, 45, 0, 12), (2975, 0, -4, 55, 2, 16),
-                              (2990, 4, 10, 0, 0, 0), (3020, 6, 16, 0, -3, 0), (3081, 2, 2, 0, 0, 0), (3153, 0, -2, 40, 0, 10), (3180, 0, -6, 62, 2, 18), (FEND, 0, -6, 62, 2, 18)):
+                              (2990, 4, 10, 0, 0, 0), (3020, 6, 16, 0, -3, 0), (3081, 2, 2, 0, 0, 0), (3153, 0, 2, 40, 0, 10), (3180, 0, 4, 55, 2, 16), (FEND, 0, 4, 55, 2, 16)):
     body(MAIN, f, ln, pt, yw, tl, tw)
 for f, n_ in ((2725, 'sad_s'), (2742, 'annoyed_s'), (2762, 'vis_O_s'), (2775, 'regret_s'), (2951, 'dawn'), (2966, 'squint'), (2980, 'annoyed_s'),
-              (2990, 'frown_s'), (3006, 'sad_s'), (3081, 'stubborn_s'), (3098, 'regret_s'), (3153, 'eyeswide'), (3166, 'dawn'), (3176, 'surprise_peak'), (3200, 'eyeswide')):
+              (2990, 'frown_s'), (3006, 'sad_s'), (3081, 'stubborn_s'), (3098, 'sad_c'), (3153, 'eyes_c'), (3166, 'dawn_c'), (3176, 'surp_c'), (3200, 'eyes_c')):
     fb(f, n_, 6)
 for s_ in ('R', 'L'): rest(MAIN, s_, 2600); grip(MAIN, 2600, s_, 'relaxed')
 
@@ -533,4 +536,14 @@ bl = [96, 180, 262, 352, 418, 560, 640, 700, 760, 822, 975, 1046, 1104, 1190, 12
       2560, 2626, 2700, 2785, 2860, 2940, 3020, 3110, 3240]
 CH.blinks(BODY, bl)
 print('PERF_OK')
+# v202: the teeth are separate meshes that ignore the lip shape keys; in the corridor look-back (side view, lips closed) they
+# poked through the lips as a white block. Hidden for that close-up only.
+for _tn in ('Main_TeethUpper', 'Main_TeethLower', 'Main_Tongue'):
+    _t = bpy.data.objects.get(_tn)
+    if _t:
+        for _f, _h in ((1, False), (3140, True), (3210, False)):
+            _t.hide_render = _h; _t.keyframe_insert('hide_render', frame=_f)
+        for _fc in _t.animation_data.action.fcurves if hasattr(_t.animation_data.action, 'fcurves') else []:
+            for _k in _fc.keyframe_points: _k.interpolation = 'CONSTANT'
+        _t.hide_render = False
 exec(open(os.path.join(HERE, 'cam.py')).read())
