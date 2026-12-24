@@ -1,0 +1,1 @@
+WOMAN rig: blender/characters/cast_nl/woman/Woman_rig.blend on branch claude/cast-nl-rigs (pulled 15:05 UTC). It is packed into the final .blend.
