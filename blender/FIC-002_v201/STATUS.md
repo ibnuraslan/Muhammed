@@ -126,3 +126,12 @@
   black frame). Re-routed (straight in through the open passenger-window gap) → build 14 / film15 in progress; range 4 from VO f2379
   will be re-rendered from film15. Other workers continue (629–1391, 1393–2027, then the car fix 2029–2297).
 - Remaining ≈ 700 frames → all frames ≈ 04:30 UTC.
+
+## 03:00 UTC
+- Director rules applied: (1) outlines only the plan's single highlights, on objects (none on people); (2) credit line removed from
+  the film, now a 2 s end card (blurred last frame + credits) appended in assembly; (3) audio: room-tone/traffic beds removed
+  (hiss), SFX bus at VO peak −6 dB, master peak −6.0 dBFS (measured); (4) aqua, cloudless sky on the junction set. Client hook rule:
+  stronger push-in over MAIN's shoulder from frame 1 (character + moving camera in the first 2 s).
+- film15 (build 14: aqua sky, wreck camera through the window gap, hook push-in, actors hidden outside their scenes) rendering
+  1–129 and 2029–2781; film13 workers finishing 629–1391 and 1393–2027. ≈ 800 frames left → all frames ≈ 05:00 UTC, then assemble,
+  full watch, 2K, package from build 14.
