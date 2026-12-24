@@ -61,3 +61,13 @@
   (86 cues + 5 beds) warped through the same anchors as the picture, padded to the full 45.7 s; `scripts/assemble_final.sh`
   ready (lossless concat → captions + mix → preview 540×960 and 2K 1440×2560).
 - style_check on frames sampled across the packed VO file: **PASS 5/5**. Full-film rig limb check on the packed file running.
+
+## 00:10 UTC, Dec 24
+- Watched range 1 as it renders: the wire shot (VO f271–471) was faulty — the "race along the wire" ran into the capstan (a blurred
+  grey cylinder filled the frame, then an orange blur) and the 1 cm macro was dominated by blurred rail bars with an illegible 3D label.
+  Re-staged: a clean high 3/4 of the die → glowing tip → capstan (wire rising to the roof), and a steep 1 cm macro over the clean floor
+  with a compositor label "1 cm THICK". Packed file updated (40.4 MB; the change is confined to f271–471 = range 1, so helper ranges
+  rendered from the e32183c/8c74733 pack stay valid). Range 1 restarted 00:08, ETA ≈01:15 UTC.
+- Full-film rig limb check on the packed VO file: only fingers 1–2 cm into the lever knob in f1–133 (the intended fist grip, checked
+  visually); 0 elsewhere (seated range 0).
+- No helper segments on the branch yet.

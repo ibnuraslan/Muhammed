@@ -57,9 +57,10 @@ tcu = bpy.data.curves.new('CalText', 'FONT'); tcu.body = '1 cm'; tcu.align_x = '
 tcu.font = bpy.data.fonts.load(os.path.join(HERE, '..', '..', 'assets', 'fonts', 'Montserrat-ExtraBold.ttf'))
 txo = OB.new('CalText', tcu); C_DEV.objects.link(txo); tcu.materials.append(M_LIME); txo.parent = cal
 txo.location = (0.0, 0.0, 0.014); txo.visible_shadow = False
-CALCAM = V((CALX, TR_Y, 0.92)) + (V((CALX, TR_Y, 0.92)) - V((6.25, -0.25, 1.64))).normalized() * 0.24
+CALCAM = V((CALX, TR_Y, 0.92)) + V((0.05, 0.12, 0.26))   # steep, from above the open side: only the clean floor behind the wire
 cal.rotation_euler = (CALCAM - cal.location).to_track_quat('Z', 'Y').to_euler()
 for o in [cal] + list(cal.children): show_ranges(o, [(470, 551)])
+show_ranges(txo, [(FEND + 5, FEND + 6)])   # the 1 cm text is a compositor label instead (legible at preview size)
 
 # ================================================================== SPACE props
 EPIV = OB['EarthSpin']
@@ -317,7 +318,7 @@ vm = Nn.new('ShaderNodeMapRange'); Ln.new(blv.outputs['Image'], vm.inputs['Value
 vx = Nn.new('ShaderNodeMix'); vx.data_type = 'RGBA'; vx.blend_type = 'MULTIPLY'; vx.inputs['Factor'].default_value = 1.0
 Ln.new(hs.outputs['Image'], vx.inputs[6]); Ln.new(vm.outputs['Result'], vx.inputs[7]); cur = vx.outputs[2]
 LABELS = [   # key, f_in, f_out, y (px from frame centre, +up, 1080x1920 design), scale
-    ('year', 150, 329, 560, 1.0),
+    ('year', 150, 329, 560, 1.0), ('cmthick', 466, 551, 560, 1.0),
     ('cnt3_0', 690, 699, 600, 1.0), ('cnt3_1', 700, 709, 600, 1.0), ('cnt3_2', 710, 719, 600, 1.0), ('cnt3_3', 720, 729, 600, 1.0),
     ('cnt3_4', 730, 739, 600, 1.0), ('cnt3_5', 740, 749, 600, 1.0), ('cnt3_6', 750, 769, 600, 1.0), ('bn3', 770, 870, 600, 1.0),
     ('div', 985, 1085, 600, 1.0),

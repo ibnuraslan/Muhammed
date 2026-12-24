@@ -34,6 +34,7 @@ label('m360', '360 m', 170, LIME, 'EACH', WHITE)
 label('m346', '346 m', 150, WHITE, 'AROUND A PITCH', CYAN)
 label('fits', '360 m > 346 m', 112, LIME, 'IT FITS!', WHITE)
 label('cm1', '1 cm', 170, CYAN, 'FROM EVERYONE', WHITE)
+label('cmthick', '1 cm', 180, LIME, 'THICK', WHITE)
 for k, v in enumerate(['0', '9,000', '27,000', '48,000', '66,000', '80,000']):
     label(f'cnt8_{k}', v, 150, WHITE, 'KM', CYAN)
 label('x1', '×1', 200, WHITE, 'AROUND EARTH', CYAN)
