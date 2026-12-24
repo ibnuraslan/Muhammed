@@ -347,10 +347,9 @@ def show_only(o, ranges): show_ranges(o, ranges, FEND)
 show_only(s_nested, [(1, 1023), (1147, 1566)])
 show_only(s_crowd, [(1024, 1146)])
 show_only(s_gma, [(1567, FEND)])
-for f, ry in ((1559, 0), (1566, 88)):
-    s_nested.rotation_euler = (math.radians(90), 0, math.radians(-90 + ry)); s_nested.keyframe_insert('rotation_euler', frame=f)
-for f, ry in ((1567, -88), (1575, 0)):
-    s_gma.rotation_euler = (math.radians(90), 0, math.radians(-90 + ry)); s_gma.keyframe_insert('rotation_euler', frame=f)
+# hard swap on f1567 (a rotating card showed the black bezel = a black panel); the new screen pops 4 % and settles
+for f, k in ((1567, 1.05), (1571, 1.0)):
+    s_gma.scale = (k, k, 1); s_gma.keyframe_insert('scale', frame=f)
 
 # ================= CAMERA
 exec(open(os.path.join(HERE, 'camera.py')).read())
