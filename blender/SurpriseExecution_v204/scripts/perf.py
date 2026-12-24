@@ -289,7 +289,7 @@ for f, ln, pt, yw, tl, tw in ((980, 2, -12, 0, 0, 0), (1031, 2, -8, 0, 0, 0), (1
                               (1855, 0, -14, 6, 0, 2), (1898, 0, -14, -14, 0, -4), (1931, -4, -12, 0, 0, 0), (1977, 0, -4, 0, 0, 0), (2000, 2, 10, 0, 0, 0), (2022, 2, 14, 0, 0, 0)):
     body(MAIN, f, ln, pt, yw, tl, tw)
 for f, n_ in ((980, 'sly'), (996, 'think'), (1012, 'brows_up'), (1031, 'brows_up'), (1046, 'smug'), (1063, 'stubborn_s'), (1080, 'squint'), (1094, 'stubborn_s'),
-              (1112, 'squint'), (1127, 'grin'), (1141, 'concern'), (1158, 'concern2'), (1176, 'concern'), (1192, 'smug'), (1212, 'think'), (1237, 'frown_s'),
+              (1112, 'squint'), (1127, 'concern'), (1141, 'concern'), (1158, 'concern2'), (1176, 'concern'), (1192, 'smug'), (1212, 'think'), (1237, 'frown_s'),
               (1291, 'think'), (1308, 'brows_up'), (1322, 'vis_O_s'), (1338, 'think'), (1356, 'squint'), (1372, 'dawn'), (1397, 'brows_up'), (1414, 'vis_O_s'),
               (1430, 'think'), (1448, 'sly'), (1466, 'squint'), (1486, 'sly_L'), (1510, 'sly_L'), (1528, 'smug'), (1551, 'smug'), (1568, 'happy_s'), (1586, 'smug'),
               (1604, 'stubborn_s'), (1622, 'grin'), (1646, 'happy_peak'), (1663, 'happy_s'), (1680, 'eyeswide'), (1696, 'grin'), (1712, 'smug'), (1723, 'stubborn_s'),

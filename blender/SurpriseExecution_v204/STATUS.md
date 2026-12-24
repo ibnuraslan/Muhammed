@@ -174,3 +174,9 @@
 - 0:52.5–52.75: the mouth warp came from the big look-back neck twist (it pulled the lower lip out under the moustache); the head
   turn is removed and the camera is nearer frontal. Checked at full resolution (1080×1920) before re-rendering.
 - Re-rendering only f1135–1181 and f3081–3211 (≈90 preview frames).
+
+## 22:00 UTC: v204 delivered (pushed)
+- f1111–1181 and f3081–3211 re-rendered (≈110 preview frames) and watched; the assembled MP4 checked at 0:19.0–19.75 and
+  0:52.5–52.75. Extra fix on the watch: the grin beat at f1127 still ramped into the first frames of the 0:19 close-up → concerned.
+- Checks: style_check PASS 4/5; grade unchanged (luma 93 / p2 18 / SD 51 / colourfulness 51); audio peak −6.5 dBFS; packed .blend
+  91.4 MB, factory-startup renders of f1143/f3171 match the preview (mean diff 1.0–1.5 / 255); 2K 56 MB.

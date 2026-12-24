@@ -1,8 +1,15 @@
-# SurpriseExecution_v203 (_v3): C24 "He Used Logic To Prove He Couldn't Be Executed"
+# SurpriseExecution_v204 (_v4): C24 "He Used Logic To Prove He Couldn't Be Executed"
 
-**Status: v3 = director-review fixes on v202 (table below), on top of the v2 fixes on v201. Fixed frames re-rendered only; the assembled preview watched start to finish
+**Status: v4 = director face fixes on v203 (table below), on top of the v3/v2 fixes. Fixed frames re-rendered only; the assembled preview watched start to finish
 (contact pages every 0.25 s, plus every re-rendered frame). NOT client-approved. Nothing has been sent to the client.**
-`SurpriseExecution_v201/` and `SurpriseExecution_v202/` are kept untouched.
+v201–v203 are kept untouched.
+
+## v4 fixes (director review of v203: faces only)
+| Director note | Fix | Preview frames re-rendered |
+|---|---|---|
+| 0:19.0–19.75 ("be the day"): one eye squeezed shut, moustache/mouth skewed | the grin / executed / happy peaks (f1127–1176) replaced by neutral-concerned faces (brows_sad 0.2–0.3, frown ≤0.15) | 1111–1181 |
+| 0:52.5–52.75 ("he had made it"): deformed moustache, dark blob on lip/chin | cause: the big look-back neck twist pulled the lower lip out under the moustache (not a shape key); head turn removed, camera nearer frontal | 3081–3211 |
+| Check at full resolution | 1080×1920 stills of both shots checked before re-rendering: `checks/fullres_faces_0m19_0m52.jpg` | — |
 
 ## v3 fixes (director review of v202)
 | Director note | Fix | Preview frames re-rendered |
@@ -28,10 +35,10 @@
 | NO CLOUDS | no sky texture anywhere (the cell window is a flat pale-blue emission) | — |
 | Found on our own watch | cropped "THU" header; brow lump at 51.7 s (softer face); white tooth block in both corridor look-backs at 49.25 s and 52.7–53.0 s (the teeth are separate meshes that ignore the lip keys: hidden in those two close-ups) | 2943–3013, 3081–3211 |
 ## Files
-- `SurpriseExecution_v203_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames **1–3270**). See `SETTINGS.md`.
-- `SurpriseExecution_v203_preview.mp4`: 540×960 30 fps preview with the client VO, SFX and the fixed-style captions (every 2nd frame), 56.5 s = 54.5 s film + 2 s end card.
-- `SurpriseExecution_v203_2K.mp4`: 1440×2560 upscale of that preview (≤95 MB).
-- `SurpriseExecution_v203_VO.mp3`: the client VO. `CREDITS.md`: assets + sounds. `STATUS.md`: build log.
+- `SurpriseExecution_v204_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames **1–3270**). See `SETTINGS.md`.
+- `SurpriseExecution_v204_preview.mp4`: 540×960 30 fps preview with the client VO, SFX and the fixed-style captions (every 2nd frame), 56.5 s = 54.5 s film + 2 s end card.
+- `SurpriseExecution_v204_2K.mp4`: 1440×2560 upscale of that preview (≤95 MB).
+- `SurpriseExecution_v204_VO.mp3`: the client VO. `CREDITS.md`: assets + sounds. `STATUS.md`: build log.
 - `checks/`: grade numbers, style check, limb/contact checks, contact sample.
 - `scripts/`: everything that rebuilds the film: `set.py` (sets) → `film.py` (cast, wardrobe, lights, calendar devices) → `perf.py`
   (performance) → `cam.py` (camera, compositor devices, grade, render settings). Cast prep: `extract_main.py` (MAIN from the C27
@@ -51,8 +58,8 @@
 | Check | Result |
 |---|---|
 | Watched every frame (contact pages of all 1635 preview frames, every fixed range re-watched after its re-render; captions/sync checked on the assembled MP4) | done; 20+ faults found and fixed during the pass (see STATUS.md) |
-| style_check.py (preview MP4) | **PASS 4/5** on the v3 preview (sat 0.38, vivid 27%, contrast 0.21, highlights 0.4%, brightness 0.39; teal-sky metric low: interiors) |
-| NL-K grade (every 6th frame, above the caption band) | v3: luma 93 (90–120), p2 18 (8–25), p98 195 (195–220), SD 51 (≥48), colourfulness 51 (38–70), S 0.34 |
+| style_check.py (preview MP4) | **PASS 4/5** on the v4 preview (sat 0.38, vivid 27%, contrast 0.21, highlights 0.4%, brightness 0.39; teal-sky metric low: interiors) |
+| NL-K grade (every 6th frame, above the caption band) | v4: luma 93 (90–120), p2 18 (8–25), p98 195 (195–220), SD 51 (≥48), colourfulness 51 (38–70), S 0.34 |
 | Seat check (SEATING RULE): MAIN vs court chair + cot, judge vs his chair + bench | **0** crossings (MAIN, f1–900); judge 0 after the fix (he had sat 1,585 verts into the seat) |
 | Limb/contact check (cast-rig, `rig_limb_check.py`): MAIN arms vs torso/legs/other arm | 0 arm-vs-body hits; head sinks ~2 cm into the soft pillow while lying (intended soft contact); legs pass the mattress edge for ~6 frames while he sits up (f2509–2515, out of frame: face MCU) |
 | Guards' hands vs MAIN | guard A max 4 verts; guard B up to 48 verts (≈2 cm into the sleeve = a firm grip) during the escort |
