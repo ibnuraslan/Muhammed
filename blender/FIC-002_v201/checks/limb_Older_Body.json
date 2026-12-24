@@ -1,0 +1,80 @@
+{
+ "step": 10,
+ "frames_checked": 351,
+ "hits": {
+  "101": {
+   "body>PlateM": 35
+  },
+  "181": {
+   "body>PlateM": 23
+  },
+  "191": {
+   "body>PlateM": 59
+  },
+  "201": {
+   "body>PlateM": 34
+  },
+  "211": {
+   "body>PlateM": 36
+  },
+  "221": {
+   "body>PlateM": 36
+  },
+  "231": {
+   "body>PlateM": 79
+  },
+  "241": {
+   "body>PlateM": 19
+  },
+  "251": {
+   "body>PlateM": 79
+  },
+  "261": {
+   "body>PlateM": 19
+  },
+  "271": {
+   "body>PlateM": 19
+  },
+  "281": {
+   "body>PlateM": 23
+  },
+  "291": {
+   "body>PlateM": 34
+  },
+  "301": {
+   "body>PlateM": 34
+  },
+  "311": {
+   "body>PlateM": 73
+  },
+  "321": {
+   "body>PlateM": 20
+  },
+  "331": {
+   "body>PlateM": 22
+  },
+  "391": {
+   "body>PlateM": 51
+  },
+  "401": {
+   "body>PlateM": 48
+  },
+  "411": {
+   "body>PlateM": 47
+  }
+ },
+ "ranges": [
+  [
+   101,
+   101
+  ],
+  [
+   181,
+   331
+  ],
+  [
+   391,
+   411
+  ]
+ ]
+}
