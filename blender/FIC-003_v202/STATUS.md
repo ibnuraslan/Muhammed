@@ -210,3 +210,11 @@
 - Test frames (360 px, motion blur) checked at every shot start/end and mid-shot: natural proportions, sharp face,
   no smear at the cuts, nothing in front of the lens.
 - Re-render of the 95 changed preview frames started 12:46 UTC (v201 frames hard-linked, v201 untouched).
+
+## v202 — 2026-12-24 13:45 UTC — re-rendered, assembled, watched
+- 95 changed preview frames re-rendered (12:46–13:35 UTC) and watched on every-frame pages (1515–1671, 2719–2777):
+  natural face proportions in all three shots, sharp focus, clean cuts, nothing in front of the lens.
+- Assembled preview + 2K. Frame diff vs v201: real changes only at 25.3–27.7 s and 45.4–46.1 s (PSNR ~12 dB); the
+  rest is identical source frames (only x264 re-encode noise, PSNR ≥ 44 dB). Full preview watched start to finish.
+- style_check PASS 5/5; audio unchanged (true peak −7.0 dBFS); package opens with factory startup (92.8 MB).
+- **NOT client-approved; nothing sent to the client.** Ready for director re-review.
