@@ -49,14 +49,14 @@ for W, H in ((540, 960), (1440, 2560)):
     ws = [draw(W, H, t, os.path.join(d, f"c_{n:02d}.png")) for n, (_, _, t) in enumerate(caps, 1)]
     assert max(ws) <= 0.86 * W, max(ws)
     pre = "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" if W == 1440 else "null"
-    g = [f"[0:v]{pre}[v0]"]
+    g = [f"[0:v]tpad=stop_mode=clone:stop_duration=2,{pre}[v0]"]   # 2 s end card after the film (director rule)
     for n, (a, b, _) in enumerate(caps, 1): g.append(f"[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{a:.3f},{b - 0.001:.3f})'[v{n}]")
-    nc = len(caps) + 1; k = H / 960.0; cf = ImageFont.truetype(FP, round(H * 0.0135))
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    nc = len(caps) + 1; k = H / 960.0; cf = ImageFont.truetype(FP, round(H * 0.019))
+    im = Image.new("RGBA", (W, H), (44, 211, 217, 240)); dr = ImageDraw.Draw(im)      # end card: aqua panel over the held last frame
     for li, line in enumerate(CREDIT):
-        x0, y0, x1, y1 = dr.textbbox((0, 0), line, font=cf); x = (W - (x1 - x0)) / 2 - x0; y = H * 0.862 + li * H * 0.019 - y0
-        dr.text((x + k, y + k), line, font=cf, fill=(0, 0, 0, 170)); dr.text((x, y), line, font=cf, fill=(255, 255, 255, 230))
+        x0, y0, x1, y1 = dr.textbbox((0, 0), line, font=cf); x = (W - (x1 - x0)) / 2 - x0; y = H * 0.47 + li * H * 0.03 - y0
+        dr.text((x + k, y + k), line, font=cf, fill=(0, 0, 0, 120)); dr.text((x, y), line, font=cf, fill=(255, 255, 255, 255))
     im.save(os.path.join(d, f"c_{nc:02d}.png"))
-    g.append(f"[v{nc - 1}][{nc}:v]overlay=0:0:enable='between(t,{END - 10:.3f},{END - 5:.3f})'[v{nc}]")
+    g.append(f"[v{nc - 1}][{nc}:v]overlay=0:0:enable='gte(t,{END:.3f})'[v{nc}]")
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
 print("CAPTIONS", len(caps), "widest px@540", max(ws) if False else "ok")

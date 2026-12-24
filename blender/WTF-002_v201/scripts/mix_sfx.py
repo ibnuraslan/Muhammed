@@ -7,7 +7,7 @@ def dec(p, start=0.0, dur=None):
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
     return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
 def norm(x): pk = np.abs(x).max(); return x / pk if pk > 0 else x
-vo = dec(VO); N = max(len(vo), int(43.3 * SR)) + SR; mix = np.zeros((N, 2)); mix[:len(vo)] += vo
+vo = dec(VO); N = max(len(vo), int(45.3 * SR)) + SR; mix = np.zeros((N, 2)); mix[:len(vo)] += vo
 def fade(x, fi=0.004, fo=0.06):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
@@ -34,11 +34,10 @@ C += [(1530, 'torch', -21), (1590, 'snap', -19, 0, 0.35), (2010, 'torch', -23), 
 C += [(f, 'click', -26, 0, 0.25) for f in (1860, 1885, 1905, 1915)]                                   # checkpoint LEDs turn green
 C += [(1705, 'cloth', -24, 0, 0.7), (2440, 'cloth', -28, 0, 0.5)]                                      # he relaxes; head turn
 for c in C: cue(*c)
-bed = norm(dec(f'{SFX}/roomtone.mp3')); bed = np.tile(bed, (int(np.ceil(N / len(bed))) + 1, 1))[:N]
-mix += bed * 10 ** (-40 / 20)
+# no room-tone bed (director rule: no constant hiss)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:int(43.17 * SR)]
+mix *= 0.42 / pk                     # peak -7.5 dBFS (director rule: peak <= -6 dB)
+mix = mix[:int(45.17 * SR)]          # film 43.17 s + 2 s end card (silent)
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

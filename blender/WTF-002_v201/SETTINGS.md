@@ -15,8 +15,8 @@
 | Camera | `FilmCam` (one camera, one continuous move) |
 
 ## Audio and captions (not inside the render)
-The VO strip is in the sequencer for sync. The finished mix (VO + CC0 SFX cues on visible actions + a very low room tone) is
-`scripts/mix_sfx.py`; captions (client fixed style) + the 5 s CC-BY credit line: `scripts/captions.py`; composite with
+The VO strip is in the sequencer for sync. The finished mix (VO + CC0 SFX cues on visible actions, peak −7.5 dBFS, no room tone) is
+`scripts/mix_sfx.py`; captions (client fixed style) + the 2 s CC-BY end card after the film: `scripts/captions.py`; composite with
 `scripts/assemble_segments.sh` at 540 or 1440 width.
 
 ## Measured render time

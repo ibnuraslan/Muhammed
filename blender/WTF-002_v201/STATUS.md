@@ -72,3 +72,9 @@
 - Known limits (not faults): f300–470 the roach is small in frame at the crack; checkpoint LEDs bloom white-green; the gel-pad
   test reads at medium size; 3 brief transitional frames (≤0.13 s) of white set geometry on the portal rises; the rescuer above
   the gap reads small.
+
+## 03:41 UTC: director rules applied
+- Credit line moved to a 2 s end card after the film (aqua panel over the held last frame); nothing mid-film.
+- Audio: room-tone bed removed (no constant hiss), mix peak normalised to −7.5 dBFS (measured on both MP4s), SFX ≥ 6 dB under the VO.
+- Already compliant: no outline/rim highlights anywhere; aqua no-cloud backdrop; the first 2 s are a moving 3D shot of MAIN pushing the slab.
+- Previews re-assembled (no re-render): preview 45.17 s, 2K 84.6 MB.

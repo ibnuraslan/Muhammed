@@ -24,7 +24,7 @@ Plan: `blender/director/plans/WTF-002_PLAN.md` (audited). Build: `scripts/film.p
   VO strip present; preview frames rendered from the packed file across the whole range (no black/pink frames).
 
 ## Preview
-`WTF-002_v201_preview.mp4` (540×960, 30 fps, VO + SFX + captions + 5 s CC-BY credit line), `WTF-002_v201_2K.mp4` (1440×2560).
+`WTF-002_v201_preview.mp4` (540×960, 30 fps, 45.17 s = film 43.17 s + 2 s CC-BY end card; VO + SFX + captions; audio peak −7.5 dBFS, no room tone), `WTF-002_v201_2K.mp4` (1440×2560).
 Split rendering: `render_range.sh`, `RENDER_READY.md`, lossless segments in `segments/` (Git LFS).
 
 ## Render check: PASS
