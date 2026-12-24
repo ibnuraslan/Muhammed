@@ -788,7 +788,7 @@ LEAD.stance(5320, D0.x, D0.y, 0.0, 330 - 360)
 LEAD.walk(5345, 5600, (D0.x, D0.y), (D1.x, D1.y)); LEAD.walk_cycle(5345, 5600, 'back', 1.8)
 LEAD.stance(5345, D0.x, D0.y, 0.0, -10); LEAD.stance(5601, D1.x, D1.y, 0.0, -10); LEAD.legs(5601, 'stand')
 for f in range(5345, 5634, 12):
-    LEAD.handL('R', f, (0.48 + 0.04 * math.sin(f * 0.2), -0.16, 1.36 + 0.03 * math.sin(f * 0.13)), (1, 0.05, 0.1), (0, 0.3, -1), 1.0, 'low'); LEAD.grip(f, 'R', 'flat')
+    LEAD.handL('R', f, (0.30 + 0.03 * math.sin(f * 0.2), -0.20, 1.15 + 0.03 * math.sin(f * 0.13)), (0.8, 0.1, 0.4), (0, 0.3, -1), 1.0, 'low'); LEAD.grip(f, 'R', 'flat')   # bent pleading reach (the straight arm read as flung)
     LEAD.handL('L', f, (0.10, 0.22, 0.90), (0.25, 0.05, -1), (0, -1, 0), 1.0, 'low'); LEAD.grip(f, 'L', 'relaxed')
 LEAD.body(5345, -8, -6, 0, 0); LEAD.body(5400, -10, -8, 6, 3); LEAD.body(5488, -12, -14, 0, 0); LEAD.body(5540, -10, -8, -6, -3); LEAD.body(5600, -8, -6, 0, 0)
 fseq(LEAD, 5341, 5634, 'sad', 14); LEAD.fb(5376, 'angry_peak', 5); LEAD.fb(5488, 'scream', 5); LEAD.fb(5520, 'despair', 6); LEAD.fb(5544, 'scream', 5); LEAD.fb(5590, 'despair', 6)
