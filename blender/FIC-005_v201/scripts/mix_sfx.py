@@ -31,7 +31,7 @@ def cue(frame, name, db, start=0.0, dur=None, loop=False):
         n = int(dur * SR)
         if loop and len(x) < n: x = np.concatenate([x] * (n // len(x) + 1))
         x = x[:n]
-    x = fade(x) * 10 ** (db / 20)
+    x = fade(x) * 10 ** ((min(db, -12) + 4) / 20)   # director rule: SFX about 6 dB under the VO
     i = int((frame - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 N = int(FEND / 60 * SR) + SR
 mix = np.zeros((N, 2))
@@ -70,7 +70,7 @@ cue(3262, 'cloth', -27); cue(3334, 'ui_pop', -24)
 for f in (3372, 3390, 3420, 3440): cue(f, 'glitch', -22)
 cue(3451, 'shimmer', -17); cue(3452, 'ui_pop', -20)
 pk = np.abs(mix).max()
-if pk > 0.95: mix *= 0.95 / pk
+if pk > 0: mix *= 0.5 / pk   # director rule: peak at -6 dBFS
 w = wave.open(OUT, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
 print('MIX', OUT, len(mix) / SR, 's')

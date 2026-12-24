@@ -299,9 +299,6 @@ for o in [H['trophy']] + [x for x in OB if x.name.startswith('TrophyHandle')]:
 DEV = []
 def dev(name, c, w, h, rot, f0, f1, col='#3FE0FF'):
     o = PR.outline(name, c, w, h, C_FX, rot=rot, col=col); PR.pop(o, f0, f1, FEND); DEV.append(o); return o
-dev('HL_Phone', H['phone'].location + V((0.02, 0, 0)), 0.12, 0.22, (90, 0, 90), 336, 420)
-dev('HL_Patch', TEE_C + V((0.06, -0.05, 0.03)), 0.12, 0.1, (0, 0, 90), 1560, 1630, col='#FF3B3B')
-dev('HL_Stitch', TEE_C + V((-0.05, 0.05, 0.03)), 0.12, 0.07, (0, 0, 90), 1640, 1700)
 dev('HL_Label', H['empty_v']['label'].location + V((0, -0.006, 0)), 0.38, 0.21, (90, 0, 0), 3452, FEND, col='#6CFFB0')
 # end label: blank flickers by itself, then EXHIBIT ACQUIRED
 lb = H['empty_v']['label']; lacq = lb.copy(); lacq.data = lb.data.copy(); lacq.data.materials.clear(); lacq.data.materials.append(SM.M['lab_acq'])

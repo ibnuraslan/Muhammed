@@ -84,7 +84,7 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - All four ranges spliced (range 1 here, R2–R4 helpers, plus 460 re-rendered fix frames from builds 6–7). Assembled with the VO,
   SFX and captions: `FIC-005_v201_preview.mp4` (52.3 s, 23 MB) and `FIC-005_v201_2K.mp4` (1440×2560, 73 MB).
 - Watched the final preview start to finish (every frame, contact pages): no seams, stray frames or flashes. Style gate PASS 5/5.
-- Package = build 8 (the exact source of every re-rendered frame). Known limits are listed in README.md.
+- Package = build 10 (the exact source of every re-rendered frame). Known limits are listed in README.md.
 - Not sent to the client.
 
 ## 02:50 UTC, Dec 24: NATURAL POSTURE RULE applied
@@ -93,3 +93,12 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
   and the script doesn't call for kneeling. He now staggers and hunches standing (knees slightly bent, bent at the hips, hands
   braced at his thighs). Build 8: f2499–2559 re-rendered and spliced, preview + 2K re-encoded, and that section watched frame by
   frame (seams clean). Package = build 8.
+
+## 03:28 UTC, Dec 24: director rules for all films applied
+- Outlines: the phone, patch and stitch highlight frames were removed; the only one left is the end-label payoff the plan calls for.
+- Credit line: none needed (CC0 assets only).
+- Audio: mix peak -6.1 dBFS; SFX about 9.5 dB under the VO (90th-percentile window RMS) with peaks under the VO; noise floor -61 dB, no hiss.
+- Sky: the camera now sees a clean aqua gradient (no clouds) while the HDRI still lights the scene. Sky is visible only in a corner
+  of the time-lapse (f1707–1731), which was re-rendered.
+- Re-rendered and spliced: f289–387, f1383–1503, f1705–1733; preview + 2K re-encoded; those ranges watched frame by frame.
+  Style gate PASS. Package = build 10.

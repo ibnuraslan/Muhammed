@@ -18,7 +18,7 @@ match); OLDER = the curator (planted at "Nobody knows", returns at the end); SEC
 WOMAN/SECOND/MAIN copies = baked visitors. Logo: DA KRAS FILMS banners in the hall, sharp at about f60–260 (first wide).
 
 ## Checks
-- Style gate `style_check.py` on the preview: **PASS 5/5**.
+- Style gate `style_check.py` on the preview: **PASS 5/5**. Director rules: one highlight only (end label), no credit line, audio peak -6 dBFS with SFX under the VO, aqua cloudless sky.
 - `rig_limb_check` (Leo, curator): Leo's two hit ranges fixed (plinth contact at the scoop, the cut tee under the blanket);
   curator 0 hits. SECOND check log is in the scratch run only (not re-run on build 7).
 - Opens with `--factory-startup`: no warnings, no missing files, 0 libraries.

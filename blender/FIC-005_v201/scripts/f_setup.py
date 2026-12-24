@@ -141,6 +141,14 @@ w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True; N = w.node_t
 t = N.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(os.path.join(A.PH, 'hdri', 'kloofendal_48d_partly_cloudy_puresky_2k.hdr'))
 mp_ = N.new('ShaderNodeMapping'); tc = N.new('ShaderNodeTexCoord'); L.new(tc.outputs['Generated'], mp_.inputs['Vector']); L.new(mp_.outputs[0], t.inputs[0])
 L.new(t.outputs[0], N['Background'].inputs[0]); N['Background'].inputs[1].default_value = 1.0
+# director rule: the sky the camera sees is a clean aqua gradient, no clouds (the HDRI still lights the scene)
+lp_ = N.new('ShaderNodeLightPath'); gz = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], gz.inputs[0])
+rp = N.new('ShaderNodeValToRGB'); L.new(gz.outputs['Z'], rp.inputs['Fac'])
+rp.color_ramp.elements[0].position = 0.5; rp.color_ramp.elements[0].color = (*srgb('#E8F7FF'), 1)
+rp.color_ramp.elements[1].position = 0.8; rp.color_ramp.elements[1].color = (*srgb('#4FC3F7'), 1)
+bg2 = N.new('ShaderNodeBackground'); L.new(rp.outputs['Color'], bg2.inputs['Color']); bg2.inputs['Strength'].default_value = 1.0
+msk = N.new('ShaderNodeMixShader'); L.new(lp_.outputs['Is Camera Ray'], msk.inputs[0]); L.new(N['Background'].outputs[0], msk.inputs[1]); L.new(bg2.outputs[0], msk.inputs[2])
+L.new(msk.outputs[0], N['World Output'].inputs['Surface'])
 WROT = mp_.inputs['Rotation']
 for o in bpy.data.collections['LIB'].all_objects:   # asset-library masters (instances are placed copies)
     o.hide_render = True; o.hide_viewport = True; o.location = (0, 0, -200)
