@@ -98,3 +98,13 @@ written (brief instruction). The client should confirm the title, or send the in
   - Spot checks f3403 / f3453 (fleet "862/998 SHIPS") look clean. Mean-luma scan of all 755 frames flagged only the two
     dark runs above.
 - helper R3 done
+
+## 00:40 UTC Dec 24 (T+4:35)
+- Helper R3 segment pulled (LFS) and its fault notes confirmed and fixed at the source:
+  - f4125–4127 camera inside MAIN: the B11 move crossed his body → the look-up stays on the same side.
+  - f4441–4507 black: the camera was inside the Earth filter mountain, which should be hidden after it moved to the Moon.
+    Root cause: `ranges_visible` merged new visibility keys with earlier ones (set-level + object-level calls) → it now
+    replaces them. The same bug left the wall-top lip floating at 360 m before the wall existed (thin line in the B01
+    wide), now gone. Also fixed: B02 camera passing through the 5 FT sign (f515–519, lens blocker).
+- Package rebuilt and swapped. Re-render queue (this session): R1 frames 199–421 + 495–1510 (≈00:38–01:25), then R3 fix
+  range 4101–4530 (spliced into R3), then R2, then R4 (15 fps if after 02:00). Helper R2/R4 still welcome: check segments/.
