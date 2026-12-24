@@ -85,3 +85,16 @@ written (brief instruction). The client should confirm the title, or send the in
   time), B02 framing fixed. Package rebuilt (changes only before script f600 = VO f520). R1 restarted 00:05 (≈01:06 UTC).
 - No helper segment on the branch yet (R3 is said to be running). Chain: R1 → R2 (≈02:10) → R4, which renders at 15 fps
   if it starts after 02:00 UTC (time limit); `render_range.sh` gained a STEP option.
+
+## 00:25 UTC Dec 24: helper R3 (3021–4530)
+- `segments/seg_3021_4530.mkv` pushed (755 frames, 540×960, 30 fps FFV1, `render_range.sh 3021 4530` unchanged, the
+  pre-23:45 package; per the 23:45 note it is identical after VO f520). ~2.8 s/frame. **Stored in Git LFS** (132 MB > GitHub's
+  100 MB limit; `.gitattributes` now tracks `blender/ESC-004_v201/segments/*.mkv`), so R2/R4 segments will go to LFS too.
+- **Faults seen in this range (B09/B10 camera path, needs a fix in the .blend):**
+  - f4125: a black frame with only the caption ("SAME MONTH"); f4127 the camera is inside MAIN's body/arm (skin + yellow suit
+    filling the frame).
+  - f4441: camera clipping a wall/ship (flat grey + orange planes), then **f4443–4507 black (~1.1 s)** with only "+375 BILLION",
+    back to the iron-ring shot at f4509. Breaks "no camera in mesh / never an empty black frame" (LESSONS_LEARNED, plan l.39).
+  - Spot checks f3403 / f3453 (fleet "862/998 SHIPS") look clean. Mean-luma scan of all 755 frames flagged only the two
+    dark runs above.
+- helper R3 done
