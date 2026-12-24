@@ -98,3 +98,9 @@
   (8 done), range 3 from film9 (35/348), range 4 from film9 (95/346). Throughput ≈ 6 frames/min → the full watched preview
   lands ≈ 04:10 UTC, about 1 h past the 4 h deadline, unless helpers take ranges 3/4 (`render_range.sh`, package b57a4da is valid
   for 1393–2781). No helper segments have arrived.
+
+## 01:47 UTC
+- Rendering continues (3 local workers): film11 VO f215–285 + f551–1391: 66/457; range 3 (film9): 93/348; range 4 (film9): 139/346.
+  ≈ 6.5 frames/min → all frames ≈ 04:00 UTC, then assemble (VO + SFX + captions), full watch, 2K, package from build 10.
+- Watched so far, all clean: the over-the-head move (no lens blocker now), chef carry/set-down, the matched cake top-down
+  (no head intrusion), panic CU, car/red light/impact/airbag (ending pending).
