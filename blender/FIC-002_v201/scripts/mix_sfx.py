@@ -17,8 +17,9 @@ def dec(p, start=0.0, dur=None):
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
 N = int(FEND / 60 * SR) + SR
-mix = np.zeros((N, 2))
-if VO: v = dec(VO); mix[:len(v)] += v
+mix = np.zeros((N, 2))          # SFX bus (VO is added at the end)
+vo_bus = np.zeros((N, 2))
+if VO: v = dec(VO); vo_bus[:len(v)] += v[:N]
 def fade(x, fi=0.004, fo=0.05):
     n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
     if i: a[:i] = np.linspace(0, 1, i)
@@ -40,7 +41,7 @@ def bed(name, f0, f1, db, start=0.0):
     i = int((f0 - 1) / 60 * SR); j = min(N, i + len(x)); mix[i:j] += x[:j - i]
 C = []
 # beds: restaurant room (quiet), home room tone, night street (from the car), each only while its set is on screen
-bed('bed_rest', 1, 1367, -30); bed('bed_home', 1367, 2583, -32); bed('bed_night', 2583, 3510, -30, 3.0)
+bed('bed_rest', 1, 1367, -34)   # director rule: no constant hiss -> room-tone and traffic beds removed; quiet restaurant walla only
 # B1 menu: leather creak as the cover lifts, the page falls open
 C += [(4, 'leather', -22), (98, 'pageflip', -18, 0.0, 0.6)]
 # B2 the chef's steps behind the counter (205-335), the two plates set down (410)
@@ -71,7 +72,13 @@ C += [(2940, 'glass', -34, 4.0, 0.4), (2976, 'glass', -34, 4.6, 0.4), (2960, 'to
 x = dec(f'{CL}/onroad.mp3', 0.0, (warp(2836) - warp(2583)) / 60); x = fade(norm(x), 0.3, 0.05) * 10 ** (-26 / 20)
 i = int((warp(2583) - 1) / 60 * SR); mix[i:i + len(x)] += x[:N - i]
 for c in C: cue(*c)
-pk = np.abs(mix).max(); mix = mix / max(pk, 1.0) * 0.95 if pk > 1.0 else mix
+# director rule: SFX ~6 dB under the VO, master peak <= -6 dBFS
+vo_pk = np.abs(vo_bus).max() if VO else 1.0
+sfx_pk = np.abs(mix).max()
+if sfx_pk > 0: mix *= (vo_pk * 0.5) / sfx_pk
+mix += vo_bus
+pk = np.abs(mix).max(); mix *= 0.5 / pk
+print('VO peak', round(float(vo_pk), 3), 'SFX bus scaled to', round(float(vo_pk * 0.5), 3), 'master peak -6 dBFS')
 import wave
 w = wave.open(OUT, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

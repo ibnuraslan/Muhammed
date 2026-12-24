@@ -295,10 +295,9 @@ for n in list(N):
     if n.type == 'BSDF_PRINCIPLED': N.remove(n)
 gc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(gc.outputs['Object'], sep.inputs[0])
 rp = N.new('ShaderNodeValToRGB'); L.new(sep.outputs['Z'], rp.inputs['Fac'])
-rp.color_ramp.elements[0].color = (*srgb('#F2A65A'), 1); rp.color_ramp.elements[0].position = 0.0
-rp.color_ramp.elements[1].color = (*srgb('#1E3FA0'), 1); rp.color_ramp.elements[1].position = 0.5
-e_ = rp.color_ramp.elements.new(0.15); e_.color = (*srgb('#6C7FD8'), 1)
-em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.6; L.new(rp.outputs['Color'], em.inputs['Color'])
+rp.color_ramp.elements[0].color = (*srgb('#E8F7FF'), 1); rp.color_ramp.elements[0].position = 0.0     # director rule: aqua, no clouds
+rp.color_ramp.elements[1].color = (*srgb('#4FC3F7'), 1); rp.color_ramp.elements[1].position = 0.45
+em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.2; L.new(rp.outputs['Color'], em.inputs['Color'])
 L.new(em.outputs[0], N['Material Output'].inputs[0])
 bpy.ops.mesh.primitive_uv_sphere_add(radius=90, location=(CX, 0, 0), segments=32, ring_count=16)
 dome = bpy.context.object; dome.name = 'C_Sky'; dome.data.materials.append(skm); link_to(dome, C_C)
