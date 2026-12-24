@@ -15,7 +15,7 @@
 | 3 | 933–1397 | 233 | helper |
 | 4 | 1399–1860 | 231 | helper |
 
-Expected speed: **~7.5 s/frame with 4 CPU threads** (measured at film frames 1101–1107, persistent data on; the first frame of a
+Expected speed: **~6–10 s/frame with 4 CPU threads** (measured at film frames 1101–1107, persistent data on; the first frame of a
 run costs ~19 s) → **~30 min per range** on a 4-core container.
-Settings inside the script: Cycles 6 spp + OIDN, bounces 4/2/2/8, camera/object motion blur 0.5 (start; deformation blur off),
+Settings inside the script: Cycles 3 spp + OIDN, bounces 4/2/2/8, camera/object motion blur 0.5 (start; deformation blur off),
 persistent data on.

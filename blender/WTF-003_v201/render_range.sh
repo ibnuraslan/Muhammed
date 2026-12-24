@@ -2,7 +2,7 @@
 # WTF-003_v201 split preview render (director SPLIT RENDERING protocol).
 # usage: render_range.sh START END   (film frames at 60 fps; renders every 2nd frame starting at an odd frame -> 30 fps preview)
 # output: segments/seg_START_END.mkv (ffv1 lossless, 540x960, 30 fps) next to this script.
-# Settings = the build session's preview settings: 540x960, Cycles 6 spp + OpenImageDenoise, max bounces 4 (diffuse 2, glossy 2,
+# Settings = the build session's preview settings: 540x960, Cycles 3 spp + OpenImageDenoise, max bounces 4 (diffuse 2, glossy 2,
 # transparent 8), motion blur 0.5 (start; the whip-pans need it), persistent data OFF (a known glitch with this set), JPEG q95 -> ffv1.
 set -e
 A=$1; Z=$2; HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -14,7 +14,7 @@ OUT="$HERE/segments/frames_${A}_${Z}"; mkdir -p "$OUT"
 import bpy, os, time
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
-sc.cycles.samples = 6; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.samples = 3; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
 r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = 0.5; r.motion_blur_position = 'START'
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 95
