@@ -31,3 +31,11 @@
   trench (pit floor added); strata showed a black underside while dropping (now grow up from below).
 - Re-rendering only the changed frames (287–329, 379, 405, 445, 565, 871–1213, 1321, 1345, 1681, 1691–1731, 1849–1945, 2075)
   from the final package; 871–1041 by a helper. Then: splice, VO + SFX + captions, watch the full preview, 2K.
+
+## 11:35 UTC (T+2:43)
+- All segments in (1–535, 537–803 here; 805–1071, 1073–1607, 1609–2140 + the 871–1041 fix span by helpers); 272 fix frames rendered
+  from the final package and spliced (`scripts/assemble_final.sh`: 1070/1070 frames, every odd frame checked).
+- Final preview (VO + SFX + captions + 2 s end card) watched frame by frame: hook, reveals, evidence, past, rebuild, section, strata
+  and the loop all read; captions in sync; audio peak −6.6 dBFS. Style gate on the final preview PASS 5/5. 2K re-encoded to 78.7 MB.
+- Package `WTF-017_v201_60fps.blend` (31.9 MB) is the file every delivered frame came from (unchanged frames verified bit-identical
+  across the repacks). FINAL_PACKAGES: ON HOLD pending director review.

@@ -15,3 +15,4 @@
   so ≈ 30–40 min per range.
 - Push the segment to `segments/` on branch `claude/wtf-017-v201` (Git LFS, `*.mkv` is tracked by .gitattributes). Do not push frames.
 - If no helper picks up a range, this session renders it after range 1 (chain).
+- DONE (11:30 UTC): all ranges rendered, fix frames re-rendered from the final package and spliced; see README.md.

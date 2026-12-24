@@ -33,9 +33,24 @@ from the MAIN rig + the asset folder), packaging `scripts/package.py`. See SETTI
 - Style gate (`blender/style/style_check.py`): **PASS 4/5** (saturation 0.56, vivid 0.48, contrast 0.192, teal frames 40 %).
 - Package: opens with `--factory-startup`, 0 unpacked images, no libraries, FilmCam, 1080×1920, 60 fps, 1–2140, VO strip present.
 
+## Preview (watched start to finish, every frame)
+`WTF-017_v201_preview.mp4` (540×960, 30 fps, 37.67 s = film 35.67 s + 2 s CC-BY end card; VO + SFX + captions; audio peak
+−6.6 dBFS, no room tone or bed), `WTF-017_v201_2K.mp4` (1440×2560, 78.7 MB). Built by `scripts/assemble_final.sh` from the
+lossless segments in `segments/` (Git LFS) + the re-rendered fix frames, `scripts/captions.py` and `scripts/mix_sfx.py`.
+Split rendering: this session rendered 1–535 and 537–803 and the fix frames; helper sessions rendered 805–1071, 871–1041 (fix),
+1073–1607 and 1609–2140. Every segment and the assembled preview were watched frame by frame (contact pages of every preview frame).
+Style gate on the final preview: **PASS 5/5** (`checks/style_check_preview.txt`).
+
 ## Known limits
 - The past and section beats (f1216–2106) have no person on purpose (plan); MAIN is on screen ≈ 57 % of the film.
 - The skeleton is a game-ready CC-BY model re-posed by script; in the section view a few bones and the ash disc sit slightly in
   front of the cut plane (reads as a diorama).
-- Flames are emissive cards (no volumes, for render time); the section reveal has ≈ 0.3 s where the dropping front half shows a
-  sliver of sky below the trench.
+- Flames are emissive cards (no volumes, for render time); embers are tiny at preview size.
+- Rings fade in/out over one preview frame each, so their first/last visible frame is a dim ring (not black).
+- Hairline dark seams for a few frames: the edge of each stratum as it settles (f1851–1855, 1891, 1931) and two small dark gaps at
+  the section's side edges while the front half drops (f1693–1711).
+- The top-down skeleton shot (f557–770) and the past/section beats have no MAIN in frame by design (MAIN ≈ 55 % of the film).
+
+## Render check: PASS
+The packed file opened with `--factory-startup` rendered frame 1 at the final settings (1080×1920, 64 spp adaptive, motion blur):
+4 min 14 s on the 4-core cloud CPU; clean hand and brush contact, sharp textures. Every preview frame came from this package.

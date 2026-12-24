@@ -16,5 +16,5 @@ for f in $(seq 1 2 2139); do [ -f "$T/f_$(printf %04d $f).png" ] || { echo "MISS
 [ "$N" -eq 1070 ] || { echo "UNEXPECTED COUNT"; exit 1; }
 ffmpeg -v error -y -framerate 30 -pattern_type glob -i "$T/f_*.png" -c:v ffv1 -level 3 -pix_fmt bgr0 "$T/all.mkv"
 bash "$HERE/scripts/assemble_segments.sh" "${OUT}_preview.mp4" "$CAP" "$AUD" 540 "$T/all.mkv"
-bash "$HERE/scripts/assemble_segments.sh" "${OUT}_2K.mp4" "$CAP" "$AUD" 1440 "$T/all.mkv"
+CRF=21 bash "$HERE/scripts/assemble_segments.sh" "${OUT}_2K.mp4" "$CAP" "$AUD" 1440 "$T/all.mkv"
 echo "FRAMES_DIR $T"
