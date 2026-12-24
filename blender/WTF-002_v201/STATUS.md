@@ -61,3 +61,14 @@
 - Range 2 segment encoded (its f759–879 get replaced by the redo). Range 3 rendering here (~50%, ETA ≈ 02:40), reviewed so far:
   whip to the crack, roach #2 emerging, climbing the forearm, injector macro all read clean.
 - Range 4 helper started at 02:05 (session limit cleared); the range-3 helper was archived (redundant).
+
+## 03:36 UTC: preview complete
+- All 1295 preview frames rendered (ranges 1–3 and 4 here; the range-4 helper also finished, and its segment was replaced by
+  the local one after the ending fix). Watched while rendering, every contact page, ranges 1–4.
+- Final watch fix: f2440–2540 held his arm and torso with the face out of frame ("no head" fault class). Reframed (f2470, f2537)
+  so face + roach on the forearm share the frame; f2351–2590 re-rendered. Re-packed (76.6 MB).
+- `WTF-002_v201_preview.mp4` (540×960, 30 fps, 43.17 s, VO + 41 SFX cues + 47 caption chunks + 5 s CC-BY line) and
+  `WTF-002_v201_2K.mp4` (1440×2560, 84.5 MB). Style gate on the full preview: **PASS 5/5**.
+- Known limits (not faults): f300–470 the roach is small in frame at the crack; checkpoint LEDs bloom white-green; the gel-pad
+  test reads at medium size; 3 brief transitional frames (≤0.13 s) of white set geometry on the portal rises; the rescuer above
+  the gap reads small.
