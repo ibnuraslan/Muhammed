@@ -433,8 +433,8 @@ def lap_points(n=400, off=1.2):
         for i in range(8): a_ = math.radians(a0 + 90 * i / 8); per.append(V((cx + rr * math.cos(a_), cy + rr * math.sin(a_), 0)))
     return [T + p + V((0, 0, 0.03)) for p in per]
 LAP = lap_points()
-M_TRAIL = mat_basic('WireTrail', '#E6ECF2', 0.25, 1.0, emit=1.2, emit_col='#B6FF3A')
-trail = curve_obj('WireTrail', [tuple(p) for p in LAP] + [tuple(LAP[0])], 0.18, M_TRAIL, C_STAD)
+M_TRAIL = mat_basic('WireTrail', '#E6ECF2', 0.25, 1.0, emit=7.0, emit_col='#B6FF3A')
+trail = curve_obj('WireTrail', [tuple(p) for p in LAP] + [tuple(LAP[0])], 0.55, M_TRAIL, C_STAD)
 trail.data.bevel_factor_end = 0.0
 sc['LAP'] = [[p.x, p.y, p.z] for p in LAP]
 # town pitches around the stadium (each with a glowing perimeter keyed in film.py) + houses

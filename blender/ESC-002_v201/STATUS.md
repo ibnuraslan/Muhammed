@@ -139,3 +139,9 @@
   roof + town reveal read. Fixed the 80,000 km / ×2 shot (VO f2059–2393): the chain was a hair-line and the camera nearly static for
   2.5 s, and the counter blinked out between values → thicker brighter chain, a ~95° orbit, hard counter swaps. Packed file updated
   (change confined to that shot); range 4 restarted from f2059 on it. ETA for the full film ≈06:00 UTC, then watch + assemble + push.
+
+## 04:45 UTC
+- Watched second-half frames f1373–1629 and f2059–2407: flag beat, climb to the aerial, the orbit with the twice-around chain and the
+  dive back read. Fixed: the lap trail ("wrap it around a football field") was invisible from the aerial (thin, on the white touchline)
+  → thick lime-glowing trail that visibly draws around the pitch. Packed file updated; every rendered frame showing the trail cleared
+  (f1547–2057, f2405–2742) and both workers restarted. 260/685 second-half frames valid → ETA ≈06:20 UTC, then watch + assemble + push.
