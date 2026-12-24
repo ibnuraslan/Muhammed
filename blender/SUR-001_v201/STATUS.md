@@ -166,3 +166,9 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 ## 06:58 UTC (T+10:53)
 - Range 1 clean 263/394, range 3 283/468. Watched range-1 f506–673 (S3 wide with SECOND at the
   gantry, S4 talking close-up, arms lift + hands open/close, the top-down feet shot): clean (both earlier fixes hold).
+
+## 07:35 UTC (T+11:30)
+- Watched range-1 f674–807 (feet, swing up, the yellow knife rim close-up, the S5 3/4 angle): clean. Range-3 f2427–2599: **S12's crane held
+  ~3 s on wall + monitor with MAIN squeezed into a corner** → restaged as a slow mid-shot push on OLDER's grip + MAIN (the red ghost
+  blade on the eye reads; f2420–2600 checked). Range-3 re-render after range 3 widened to f2245–2605 (package v9).
+- Progress: range 1 clean 341/394, range 3 377/468.
