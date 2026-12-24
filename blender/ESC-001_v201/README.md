@@ -29,3 +29,10 @@ hands the job to a million readers and faces 9 trillion more. Plan: `blender/dir
 - 392 billion/day is Radicati's 2026 forecast and counts emails sent *and received*.
 - DC → "almost" Miami holds for ~17 m trucks (US 21–23 m semis would pass Miami); no km figure is shown.
 - "More than 9 trillion" ≈ 9.0 trillion (borderline); the on-screen counter shows 9,000,000,000,000.
+
+## Render check: PASS
+- Opened with `blender --factory-startup -b ESC-001_v201_60fps.blend`: no missing files or errors. The only warning is the CUDA
+  library being absent, which is expected on a CPU-only machine.
+- 1080×1920, final settings (96 spp adaptive, OIDN, motion blur, compositor), rendered from the packed file:
+  f2, f1700 and f3300. None is black, empty or pink, and the faces, logo box and TALLY board render correctly
+  (`checks/render_check_fullres.jpg`). Measured 488 / 500 / 543 s per frame on the 4-core cloud CPU.

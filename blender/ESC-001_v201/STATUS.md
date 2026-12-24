@@ -137,4 +137,4 @@
   "100,000" caption sits over the painted "100,000" on the yard (legible, busy).
 - `ESC-001_v201_2K.mp4` 1440×2560 (93.9 MB): a lanczos upscale of the 540 render, not a native 2K render.
 - style_check PASS 5/5; audio peak −6.0 dBFS. Final rig limb check on the packed file: 3 frames, all intended contacts.
-- Full-res render check (1080×1920, final settings, packed file): f2 rendered OK in 488 s on the 4-core CPU; f1700/f3300 running.
+- Full-res render check (1080×1920, final settings, packed file): f2, f1700 and f3300 all OK (488–543 s each). Render check: PASS.
