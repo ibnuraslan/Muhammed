@@ -15,4 +15,4 @@ it matches the WTF_SCRIPTS.md text word for word). Transcript `timing/WTF-008_VO
 | 4 | 1729–2300 | 286 | helper |
 
 Expected speed: **~11 s/frame with 4 CPU threads** (measured, film frame 1101) → ~53 min per range on a 4-core container.
-Settings inside the script: Cycles 6 spp + OIDN, bounces 4/2/2/8, motion blur 0.5 (start), persistent data on, JPEG q95 → ffv1.
+Settings inside the script (+ the compositor style grade stored in the file, CPU compositor): Cycles 6 spp + OIDN, bounces 4/2/2/8, motion blur 0.5 (start), persistent data on, JPEG q95 → ffv1.
