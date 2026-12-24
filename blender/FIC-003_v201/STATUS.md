@@ -170,3 +170,10 @@
   grief insert is tighter (face fills the frame, no collar hole).
 - Queue (v14): range 4 from 2583 (281 frames, ~1.7 h at the measured ~2.8 frames/min), then range 1 redo 333-785
   (outlines gone), then the range 2 patch 1079-1247. Rough ETA for all segments: ~13:00 UTC; then assembly and the full watch.
+
+## 2026-12-24 10:45 UTC — range 4 (v14) rendered and watched
+- seg_2359_3143 rebuilt (393 frames). Watched every page 2359–3143: door opens clear of the mother (2605–2690),
+  she waits deep in the hall, then a real three-step walk 2690–2725 (legs, bob), 42 mm grief insert 2727–2769
+  (face fills frame), cut back to her at the threshold, lip sync opens on "You took longer than the others"
+  (2853–2950), then the pull-out to the floating suburb over Earth to 3143. No outlines, no clipping.
+- Queue continues: range 1 redo 333–785, then range 2 patch 1079–1247. Then assembly + full watch.
