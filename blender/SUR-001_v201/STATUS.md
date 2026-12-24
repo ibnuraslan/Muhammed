@@ -179,3 +179,11 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Watched range-3 f2606–2809: **S13: OLDER showed the knife on a near-straight arm; the portal-2 push passed under the lamp (dome over the
   top ~0.3 s)** → a small upward lift (elbow bent) and the push re-routed under the lamp (f2700–2808 checked). (A broken edit to the lift
   expression was caught on the test sheet and repaired before any render.)
+
+## 09:12 UTC (T+13:07)
+- Watched range-4 f2811–3041 (portal-2 exit, the pull back to OLDER at the bed, the window light change): clean.
+- **OLDER's knife grip read as a thumbs-up beside the handle all through S11–S13** (also in the mid shots). Root cause: the wrap preset
+  rotated this rig's thumb the wrong way (−X raises it; +X folds it over the fingers — measured on a 7-way axis test). Fixed in
+  `char.py` (thumb folded over), palm moved closer to the handle; the hand now reads as a fist round the handle (f2100/2249/2255/2405/
+  2600/2750 checked). The S12 macro also whips in/out quickly. **Range 3 f1943–2809 is re-rendering clean** from the new package
+  (started 09:10); range 4 continues (its frames have no knife grip).

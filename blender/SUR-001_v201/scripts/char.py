@@ -64,7 +64,7 @@ def key_pose(rig, f, pose):
 FINGERS = ['Index', 'Middle', 'Ring', 'Pinky']
 GRIPS = {'relaxed': (12, 14, 10, 8, (10, 5, 5)),
          'fist': (80, 95, 70, 85, (25, 30, 25)),
-         'wrap': (62, 70, 50, 70, (30, 25, 15)),          # wrap grip on a handle
+         'wrap': (66, 74, 55, 70, (-50, -35, -25)),       # wrap grip on a handle: thumb folded over (+X on this rig)
          'pinch': (45, 40, 25, 60, (30, 25, 20)),
          'cup': (30, 30, 20, 25, (20, 10, 10)),
          'flat': (4, 4, 2, 2, (5, 0, 0)),

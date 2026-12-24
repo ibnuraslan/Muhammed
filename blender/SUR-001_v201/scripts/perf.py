@@ -155,7 +155,7 @@ for f in range(OR_PREP, 3522, 3):
     M = knife_world(f); KF_PV.matrix_world = M; KF_PV.keyframe_insert('location', frame=f); KF_PV.keyframe_insert('rotation_euler', frame=f)
     kt = M.col[1].xyz.normalized(); hc = M.translation - kt * 0.065
     sd = grip_side.copy(); sd = (sd - sd.dot(kt) * kt).normalized()
-    palm_c = hc + sd * 0.024
+    palm_c = hc + sd * 0.017
     hand_world(IKO, OR_, 'R', f, palm_c, kt.cross(sd) * -1, -sd, V((-1.3, 1.7, 1.1)))
 for fc in iter_fcurves(KF_PV.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'LINEAR'
