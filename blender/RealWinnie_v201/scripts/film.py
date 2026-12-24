@@ -357,7 +357,7 @@ KNEELC = dict(KNEELH)
 SQZ = 0.0
 HIPZ = HUNT.data.bones['hips'].head_local.z
 opose(HUNT, 1, RIFLE_UP, root=(H1, 180)); opose(HUNT, 8, RIFLE_UP); opose(HUNT, 11, RIFLE_KICK); opose(HUNT, 22, RIFLE_UP)
-opose(HUNT, 60, RIFLE_UP); opose(HUNT, 110, RIFLE_LOW); opose(HUNT, 240, RIFLE_LOW)
+opose(HUNT, 34, RIFLE_LOW); opose(HUNT, 60, RIFLE_LOW); opose(HUNT, 110, RIFLE_LOW); opose(HUNT, 240, RIFLE_LOW)
 # B3a: kneeling in front of the log, facing the camera side (rz 0 = faces -Y... rig faces -Y; 180 = faces +Y)
 HK = V((x1 + 0.7, 7.3, 0.0))
 opose(HUNT, 241, KNEELC, root=(HK - V((0, 0, SQZ)), 180 + 160))
@@ -386,8 +386,9 @@ rd = RIFLE.dimensions; RIFLE.scale = (1.1 / max(rd),) * 3 if max(rd) > 0 else (1
 RIFLE.location = H1 + V((0.13, 0.42, 1.36)); RIFLE.rotation_euler = (0, 0, r(180)); upd()
 child_of(RIFLE, HUNT, 'handR', 1)
 show_ranges(RIFLE, [(1, 240)])
-# mother: lying still behind the log (flank only, never whole)
-MOTH, MOTH_ARM, MOTH_M = bear('Mother', 0.95, LOGP + V((1.9, 0.8, 0.0)), 100)
+# mother: lying still in the open snow IN FRONT of the log (director: the hook must land on a readable bear; behind the log she read as a lump)
+DM = V((0.0, -1.4, 0.0))
+MOTH, MOTH_ARM, MOTH_M = bear('Mother', 0.95, LOGP + V((1.9, 0.8, 0.0)) + DM, 100)
 nla_hold(MOTH_ARM, ACT['Lying_Idle_01'], 1, 420, 1)
 show_tree([MOTH] + MOTH_M, [(1, 414)])
 # cub in the forest: hidden behind the mother, pops up on "cub" (f185-191), looks around
@@ -1155,20 +1156,20 @@ f1 = OF(1)
 ck(1, 1, f1 + V((0.55, 0.05, 0.02)), f1 + V((0, 0.05, -0.02)), 50, 8)
 ck(1, 8, f1 + V((0.50, 0.04, 0.02)), f1 + V((0, 0.05, -0.02)), 52, 8)
 ck(1, 12, f1 + V((0.55, 0.0, 0.08)), f1 + V((0, 0.08, 0.02)), 50, 8)
-MOTH_C = LOGP + V((1.9, 0.8, 0.35))
+MOTH_C = LOGP + V((1.9, 0.8, 0.35)) + DM
 # hook (measured on the posed meshes): the lying mother's body centre BC is 9.8 m from his head; the camera sits high behind
 # him, just right of the head->bear line, so his cap + shoulder + rifle frame the lower left and the bear sits mid-frame above it
-BC = LOGP + V((2.08, 0.2, 0.25))
+BC = LOGP + V((2.08, 0.2, 0.25)) + DM
 _u = (BC - f1); _u.z = 0; _u.normalize(); _rt = V((_u.y, -_u.x, 0))
 ck(1, 22, f1 + _rt * 0.15 - _u * 0.90 + V((0, 0, 0.35)), BC, 40, 8)
 ck(1, 45, f1 + _rt * 0.20 - _u * 0.75 + V((0, 0, 0.30)), BC, 43, 8)
 ck(1, 58, f1 + _rt * 0.70 + _u * 0.05 + V((0, 0, 0.45)), BC, 40, 8)      # lifts out past his right shoulder (>0.5 m clear)
-ck(1, 72, H1 + V((1.9, 3.0, 1.1)), MOTH_C, 40, 8)
-ck(1, 94, LOGP + V((1.2, -3.0, 1.0)), MOTH_C, 32, 8)
+ck(1, 72, H1 + V((1.9, 3.0, 1.1)) + DM, MOTH_C, 40, 8)
+ck(1, 94, LOGP + V((1.2, -3.0, 1.0)) + DM, MOTH_C, 32, 8)
 # --- B2 orbit round the mother (flank, still) at snow level; the cub pops up behind her
-ck(2, 95, LOGP + V((1.15, -2.9, 1.0)), MOTH_C, 32, 8)
-ck(2, 140, LOGP + V((3.2, -2.3, 0.95)), MOTH_C + V((0, 0.2, 0)), 34, 8)
-ck(2, 172, LOGP + V((3.2, -0.7, 0.9)), MOTH_C + V((-0.1, 0.5, 0.05)), 40, 8)
+ck(2, 95, LOGP + V((1.15, -2.9, 1.0)) + DM, MOTH_C, 32, 8)
+ck(2, 140, LOGP + V((3.2, -2.3, 0.95)) + DM, MOTH_C + V((0, 0.2, 0)), 34, 8)
+ck(2, 172, LOGP + V((3.2, -0.7, 0.9)) + DM, MOTH_C + V((-0.1, 0.5, 0.05)), 40, 8)
 cubh = BH(CUBF_ARM, 200)
 ck(2, 184, cubh + V((0.6, -1.9, 0.75)), cubh, 40, 8)
 ck(2, 196, cubh + V((0.35, -1.3, 0.5)), cubh, 50, 8)

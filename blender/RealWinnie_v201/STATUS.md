@@ -122,3 +122,7 @@ Faults and fixes (build v10, md5 1132d438…):
   him just right of the head→bear line (lens 40–43), so his cap + shoulder + rifle hold the lower left and the bear is mid-frame
   (projected x 0.30–0.70, 100 % in frame, f19–61), then lifts out past his right shoulder (≥0.6 m clear) into the move to the log
   (build v16). f13–240 re-rendering. Everything else unchanged.
+- 00:37: the v16 hook render showed (1) his left hand floating above the rifle after the shot, reading as a wave, and (2) the mother
+  still a lump: she lay BEHIND the log, which hid her body from the camera. Build v17: he lowers the rifle after the recoil (f22→34),
+  and the mother lies in the open snow in front of the log (moved 1.4 m; every camera key and aim that referenced her moved with her,
+  so the B2 orbit framings are kept; measured: clear of the log, camera ≥0.77 m from her, in frame f19–160). f13–240 re-rendering.
