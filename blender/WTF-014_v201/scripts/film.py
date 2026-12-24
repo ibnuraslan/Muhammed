@@ -110,8 +110,8 @@ char.grip(rig, 1548, 'R', 'relaxed'); char.grip(rig, 1570, 'R', 'flat'); char.gr
 fingers(FEND, 'relaxed')
 # face (softened: 'focus'/'concentrate' read angry and bared teeth in the stills)
 char.EXPR['focus'] = {'brows_down': 0.12, 'brows_up': 0.15}
-char.EXPR['concentrate'] = {'brows_up': 0.3, 'smile_L': 0.15}
-char.EXPR['knowing'] = {'smile_L': 0.25, 'brows_up': 0.4}
+char.EXPR['concentrate'] = {'brows_up': 0.3}
+char.EXPR['knowing'] = {'brows_up': 0.45}
 char.EXPR['hopeful'] = {'brows_up': 0.55, 'brows_sad': 0.15}
 char.EXPR['aha'] = {'brows_up': 0.9, 'eyes_wide': 0.45, 'vis_O': 0.15}
 char.EXPR['awe_smile'] = {'surprised': 0.45, 'happy': 0.35, 'brows_up': 0.6}
