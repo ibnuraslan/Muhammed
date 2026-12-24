@@ -120,7 +120,7 @@ hud_text('Count1', '', 0.19, TOPY, CYAN, f_in=901, f_out=1024, gn_count=cnt, suf
 hud_text('CountEnd', '364.4 SMOOTS', 0.17, TOPY, CYAN, f_in=1025, f_out=1063)
 hud_text('CountEar', '± 1 EAR', 0.15, TOPY - 0.2, LIME, f_in=1040, f_out=1063)
 for i, (yr, f0, f1) in enumerate((('1958', 1465, 1540), ('1972', 1541, 1576), ('1989', 1577, 1612), ('2008', 1613, 1648), ('TODAY', 1649, 1704))):
-    hud_text('Year%d' % i, yr, 0.22, TOPY, CYAN, f_in=f0, f_out=f1)
+    hud_text('Year%d' % i, yr, 0.22, (TOPY - 1.08) if yr != 'TODAY' else TOPY, CYAN, f_in=f0, f_out=f1)   # low, over the ground, just above the captions (A's squatting head fills the top)
 cnt2 = [(2140, 0)] + [(f, round(12400 * ((f - 2140) / 55) ** 1.5)) for f in range(2142, 2196, 2)] + [(2196, 12400)]
 hud_text('CountMap', '', 0.15, TOPY, CYAN, f_in=2140, f_out=2230, gn_count=cnt2, prefix='≈ ', suffix=' SMOOTS')
 hud_text('ChipOne2', '1 SMOOT', 0.17, TOPY, CYAN, f_in=2297, f_out=2350)
