@@ -19,3 +19,15 @@ Branch `claude/wtf-019-v201`. Nothing has been sent to the client. No paid rende
 - Packed `WTF-019_v201_60fps.blend` 38 MB (factory-startup OK, all images + VO packed, f1-1855, 1080x1920 60 fps).
 - Split render: `render_range.sh` + `RENDER_READY.md` pushed. Messaging the director session was refused by the platform from this session,
   so `scripts/range_queue.sh` renders all 4 ranges here in order (skipping any range whose segment a helper pushes). ~8.3 s/frame -> ETA ~11:35 UTC.
+
+## 10:18 UTC (range 1 rendered and watched)
+- A fast full-film proxy pass (135x240, every 6th frame) before committing to the render found 6 weak ranges, all fixed in one rebuild:
+  3.0-3.6 s near-empty pan (now holder head + fish foreground, charger in the blue); 7.3-8.3 s empty whip (now an orbit round the
+  charger into a behind-right chase view with the release ahead); 8.9-9.2 s camera skimming the charger's fin (re-routed, side offset);
+  9.5-9.8 s near-empty side wide (re-framed); 11.0-11.2 s shockwave ring edge-on as a white bar (now faces the camera, thinner, dimmer);
+  19.7-20.1 s flat teal under the hull (now follows the juvenile up to the light); 24.0-24.2 s empty swing (now in front of MAIN);
+  end card had MAIN out of frame (now MAIN at the rail + the juvenile's fin cruising past).
+- Camera proximity scan (every 3rd frame, camera vs every orca/sunfish/MAIN vertex): **0 frames under 0.6 m**.
+- Range 1 (f1-463, 0-7.7 s) watched on contact pages of every frame: hook (jaws on the tail, yank, bubbles), slide along the dead fish,
+  wide with the hull shadow, charger in the blue, head-on dolly, orbit start. Clean. Segment pushed. Measured 7.7 s/frame.
+- Ranges 2-4 rendering here (no helper segments on the branch). ETA ~11:50 UTC.
