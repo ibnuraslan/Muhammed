@@ -135,3 +135,8 @@
 - film15 (build 14: aqua sky, wreck camera through the window gap, hook push-in, actors hidden outside their scenes) rendering
   1–129 and 2029–2781; film13 workers finishing 629–1391 and 1393–2027. ≈ 800 frames left → all frames ≈ 05:00 UTC, then assemble,
   full watch, 2K, package from build 14.
+
+## 03:25 UTC
+- Hook re-render watched (f1–43: push-in over MAIN's shoulder onto the menu, character + moving camera from frame 1). Progress:
+  629–1391 252/457 · 1393–2027 289/318 · film15 52 (1–129 nearly done, then 2029–2781). ≈ 620 frames left at ≈ 6/min →
+  all frames ≈ 05:10 UTC, then assemble + full watch + 2K + package.
