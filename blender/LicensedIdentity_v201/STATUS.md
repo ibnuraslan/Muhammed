@@ -194,3 +194,13 @@ Plan:
   - finish range 1 (street, apartment).
 - Then concatenate with the helper segments, add VO/SFX/captions, watch, and make the 2K.
 - Range 1 ETA ≈ 02:45 UTC. No helper segments on the branch yet.
+
+## 01:33 UTC (T+13:46)
+- Build 16 + patch (16p) is the source for my renders and the deliverable. It contains every fix so far, and the source scripts match it.
+- Watched after the fixes:
+  - booth f1–315 complete: segment `segments/seg_1_315.mkv` encoded (stool close-up with head in frame; monitor push ends square on the screen, matching the S2 portal);
+  - S2 pull-back is a clean over-the-shoulder reveal;
+  - face push-in and grin shots clear of the monitor.
+- Range 1 (317–1765): 382/725 frames. Office done; street, café and apartment rendering at ~12–17 s/frame. **ETA ≈ 02:50 UTC.**
+- Helper segments for ranges 2–4: none on the branch yet. RENDER_READY.md and the chunked render_range.sh are pushed.
+- Deliverable blend: the packed final (309 MB, with unused shape keys, the hidden source rig and PNG bulk removed) goes up as parts + join script. The ≤95 MB limit applies to the 2K video.
