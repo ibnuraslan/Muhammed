@@ -30,3 +30,10 @@ WOMAN and OLDER (cast_nl rigs, claude/cast-nl-rigs), MAIN (studio cast, from the
 
 ## Description credit line (CC-BY)
 Models: "Bookshelf [CC0]" by Crew Froebel; "Open Book" by Inuciian; "Floor Lamp" by Agha.Najam; "Monstera Deliciosa Potted Mid-Century plant" by Giora; "[FREE] Pothos Potted Plant - Money Plant" by AllQuad; "Office desk" by ms_Butor; "Office Desk With Drawers" by Blaž Mraz; "Pill Bottle" by stfuaahil; "Palm Tree" by Surya; "Young Palm" by The_Structure_World; "Beach umbrella" by damien59492; "Sun lounger 3D" by rodestrela; "Volvo 240 styled sedan car downloadable" by Libau Media; "Hospital Building" by zercz; "MRI Scanner | M04/20210001" by METAS Studio; "Simple Hospital Bed" by Yvo Pors; "Human Brain" by AH (CC BY 4.0, Sketchfab).
+
+## SFX (Freesound, CC0; same files as ESC-003 / WTF-006)
+- cloth: "Jacket/Cloth Rustle 3" (#494789) by brandondelehoy; whoosh: "Swishes_9_hill_curve_stronger.wav" (#614169) by videofueralle;
+  wash (sea): "BFNK_ISQ_RiverWavesWall_H1n_20260426" (#851906) by Biofonik.
+- cloth2 (blanket): "Blanket Movement 6" (#320144) by OwlStorm; roll (MRI table): "auto window down servo.flac" (#453747) by kyles;
+  hum (scanner): "Whirr_industrial_2.WAV" (#148957) by deleted_user_2104797.
+- Car pass: synthesised in scripts/mix_sfx.py (original).
