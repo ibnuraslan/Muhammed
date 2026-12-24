@@ -68,3 +68,8 @@ v8 = v7 + `scripts/fix_palm.py`: in MAIN's open-palm gesture toward the queue (f
 the screen line of the orange belt behind him and read as gripping the rope (no 3D contact; the belt is 1.4 m behind).
 The hand target is lifted 0.14 m on f2083–2177 only; **every other frame is identical to v7**. sha256 8a267f98… in
 `pack_full.sha256`. This session re-renders f2083–2177 itself.
+
+## Update 08:00 UTC (pack v9)
+v9 = v8 + `scripts/fix_jet.py`: on the globe the orbiting jet token was so large that its wing swept across MAIN and the
+lens (f3159–3165, f3223–3237). Scaled to 0.35 (same orbit, same timing). Frames before f3130 are identical to v8.
+sha256 452563aa… in `pack_full.sha256`. This session re-renders f3131–3647.

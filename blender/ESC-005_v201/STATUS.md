@@ -165,3 +165,11 @@
   with the WAIT board counting to 1.5 years. Segment `seg_1825_2735.mkv` done.
 - 3 of 4 ranges done (1368 / 1824 preview frames). Range 4 (v8) started 07:04 → ≈ 08:35, then assembly, full watch
   from the final MP4, 2K, packaging. No helper segments arrived.
+
+## 08:00 UTC
+- Range 4 watched f2737–3329 as it rendered. Fault: on the globe the jet token (orbit 1.5 m above a 6 m globe) was huge,
+  its wing sweeping across MAIN and the lens → pack v9 (jet scaled to 0.35; tests at f3161/f3229 show a small airliner
+  circling the globe). Range 4 frames ≥ 3131 deleted and re-rendering from v9 (≈ 50 min → ≈ 08:50).
+- Checks on v8: clip_scan: 0 hand-into-other-character and 0 hand-into-clothes hits over the whole film (its "self"
+  category flags every frame even at rest, because it is built for MPFB rigs and does not fit these Mixamo meshes; self
+  contact is covered by rig_limb_check: 0 hits). body_prop_cross running per area.
