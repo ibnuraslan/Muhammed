@@ -122,9 +122,10 @@ shot([(1975, HW(-2.35, -1.05, 2.70), EYE(1975), 26, 5.6),
       (2130, HW(1.10, -0.90, 2.25), HW(3.3, -0.7, 2.05), 28, 4.5)])
 # ---- Sh13 over his right shoulder through the window at the station; slide to his profile as it dissolves
 STC = V((0.0, 0.0, 0.0))
-shot([(2131, HW(1.55, -1.18, 2.36), STC, 32, 5.6),
-      (2250, HW(1.75, -1.24, 2.32), STC, 36, 5.6),
-      (2298, HW(2.50, -1.45, 2.42), EYE(2298) + HL.to_3x3() @ V((0.06, 0, 0)), 32, 4.0),
+shot([(2131, OTS(2131, STC, 0.55, 0.30, 0.10), STC, 40, 6.3),
+      (2250, OTS(2250, STC, 0.42, 0.28, 0.08), STC, 55, 6.3),
+      (2318, OTS(2318, STC, 0.36, 0.28, 0.08), STC, 60, 6.3)])
+shot([(2319, HW(2.50, -1.45, 2.42), EYE(2319) + HL.to_3x3() @ V((0.06, 0, 0)), 32, 4.0),
       (2352, HW(2.52, -1.42, 2.40), EYE(2352) + HL.to_3x3() @ V((0.06, 0, 0)), 34, 4.0)])
 # ---- Sh14 telephoto past his shoulder: the house materialises where the station was
 HOMEC = OB['LotHome'].location + V((0, 0, 5.0))

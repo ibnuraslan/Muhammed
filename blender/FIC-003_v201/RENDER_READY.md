@@ -1,4 +1,4 @@
-# FIC-003_v201: RENDER READY (preview, split rendering) — build v11
+# FIC-003_v201: RENDER READY (preview, split rendering) — build v12
 
 **Use the .blend from the latest commit only.** The first pushed blend (commit a1e820b) had motion-blur smear on the first
 frame of each shot (cut hold one frame early); fixed since build v2. v3-v4 only change film frames 161-517 (range 1,
@@ -32,3 +32,4 @@ rendered here), so ranges 2-4 are identical in v2, v3 and v4.
 - Build v9: the rush camera pulled back (a blurred chair filled the lens) and the window profile centred. Range 3 only.
 - Build v10: helmet orbit ends at his side + earlier cut to a stronger photo push (the orbit swept a backpack corner into the lens; the push held 2.7 s). Range 3 only.
 - Build v11: window frame bars hidden while we look out (a mullion split the frame), wider childhood-home door (hinge gap). Ranges 3 (>=2097) and 4.
+- Build v12: window shot over his shoulder (station fills the frame while it dissolves, then his profile), no glass reflections / outside lights in view. Range 3 (>=2097) + lights in range 4.

@@ -427,7 +427,7 @@ for n in list(N):
     if n.type == 'BSDF_PRINCIPLED': N.remove(n)
 trn = N.new('ShaderNodeBsdfTransparent'); gln = N.new('ShaderNodeBsdfGlossy'); gln.inputs['Roughness'].default_value = 0.03
 lwn = N.new('ShaderNodeLayerWeight'); lwn.inputs['Blend'].default_value = 0.12
-mrn = N.new('ShaderNodeMapRange'); L.new(lwn.outputs['Fresnel'], mrn.inputs['Value']); mrn.inputs['To Min'].default_value = 0.03; mrn.inputs['To Max'].default_value = 0.5
+mrn = N.new('ShaderNodeMapRange'); L.new(lwn.outputs['Fresnel'], mrn.inputs['Value']); mrn.inputs['To Min'].default_value = 0.01; mrn.inputs['To Max'].default_value = 0.12
 mxn = N.new('ShaderNodeMixShader'); L.new(mrn.outputs['Result'], mxn.inputs[0]); L.new(trn.outputs[0], mxn.inputs[1]); L.new(gln.outputs[0], mxn.inputs[2])
 L.new(mxn.outputs[0], N['Material Output'].inputs[0])
 for o in mint_ms:

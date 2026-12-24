@@ -606,8 +606,21 @@ outline('Ghost', [o for o in cw.objects if o.type == 'MESH' and any(k in o.name 
 hinv = HL.inverted(); bpy.context.view_layer.update()
 for o in [o for o in bpy.data.collections['MINT'].all_objects if o.type == 'MESH']:
     bb = [hinv @ (o.matrix_world @ V(c)) for c in o.bound_box]
-    if min(p.x for p in bb) > 3.05 and max(p.z for p in bb) < 3.05 and min(p.z for p in bb) > 1.0 and min(p.y for p in bb) > -2.1 and max(p.y for p in bb) < 0.7:
+    if min(p.x for p in bb) > 3.05 and min(p.z for p in bb) < 3.05 and min(p.y for p in bb) > -2.2 and max(p.y for p in bb) < 1.5 and (max(p.x for p in bb) - min(p.x for p in bb)) < 0.6:
         if o.name.startswith('Cube_3_6'): continue           # keep the clear glass (his palm rests on it)
         show_ranges(o, [(1, 2130), (2533, FEND)])            # mullions/frame bars hidden while we look out (pillar blockers)
+# lights that sit in camera view through the window / at the porch must not render as glowing rectangles
+for _n in ('DissolveGlow', 'PorchKey', 'PorchFill', 'FaceLED'):
+    _o = OB.get(_n)
+    if _o: _o.visible_camera = False
+# the clear window glass reflects the room's lights as white bars across the view out: no glass reflection while we look out
+_g = bpy.data.materials.get('ClearGlass')
+if _g:
+    _mr = next(n for n in _g.node_tree.nodes if n.type == 'MAP_RANGE')
+    for _f, _v in ((1, 0.12), (2130, 0.12), (2131, 0.0), (2532, 0.0), (2533, 0.12)):
+        _mr.inputs['To Max'].default_value = _v; _mr.inputs['To Max'].keyframe_insert('default_value', frame=_f)
+        _mr.inputs['To Min'].default_value = 0.01 if _v else 0.0; _mr.inputs['To Min'].keyframe_insert('default_value', frame=_f)
+    for _fc in iter_fcurves(_g.node_tree.animation_data.action):
+        for _k in _fc.keyframe_points: _k.interpolation = 'CONSTANT'
 sc['ROOTK_DONE'] = 1
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cam.py')).read())
