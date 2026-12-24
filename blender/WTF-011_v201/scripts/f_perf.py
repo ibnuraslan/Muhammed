@@ -104,7 +104,8 @@ m.legs(699, 'stand'); m.stance(700, 0.0, 2.6, LO, -121); m.stance(730, 0.0, 2.6,
 m.fb(716, 'proud', 8); m.fb(760, 'grin', 8); m.fb(820, 'proud', 8); m.fb(890, 'nervous', 8); m.fb(935, 'awe_smile', 8); m.fb(1000, 'content', 8)
 m.blink(800, 980)
 # 1110: (off camera, the cable shot) he is under the living room spot, facing the cut side; looks up listening 1345-1611
-m.stance(1110, 3.4, 3.0, LO, 20); TELE['MAIN'].add(1110)
+m.stance(1110, 0.4, 3.0, LO, 20); TELE['MAIN'].add(1110)
+m.stance(1260, 3.4, 3.0, LO, 20); TELE['MAIN'].add(1260)
 for f, le, pi, ya, ti in ((1110, 2, 0, 0, 0), (1345, 0, -22, 10, 8), (1400, -2, -30, 18, 14), (1460, -2, -34, 22, 16), (1530, -3, -32, 14, 12),
                           (1611, -2, -26, 10, 8), (1651, 4, -4, -30, 0), (1670, -4, -8, -10, 0), (1700, -2, -6, 0, 3), (1760, -2, -8, 0, -2),
                           (1837, -3, -10, 0, 2), (1900, -2, -6, 0, 0), (1969, 2, 2, 10, 0), (2060, 4, 4, 14, 0), (2172, 3, 2, 8, 0)):
