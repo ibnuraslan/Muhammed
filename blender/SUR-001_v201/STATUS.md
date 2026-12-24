@@ -103,3 +103,12 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   logo, credit line) in `scripts/assemble_segments.sh`; the audio gets 2 s of silence.
 - 3) Mix normalised to **peak −6.5 dBFS** (mean −27.5 dB); SFX sit ~11 dB under the VO peaks; no beds or constant tones.
 - 4) Sky: interiors only (window = plain light sky, no clouds).
+
+## 03:05 UTC (T+7:00): client HOOK rule applied
+- Opening: now a clear push-in from a medium (0.85 m) onto MAIN's face + the knife handle over the first 2 s (character on screen,
+  camera moving; f1/30/60 checked).
+- Info screens only as <=1 s inserts: the S6–S7 stretch held ~4 s on the CT monitor alone → restaged as a 3D shot from MAIN's
+  right-foot side: his face and the knife handle in the foreground, the boom monitor (scan reveal, artery rings) behind
+  (f1030–1290 checked; an intermediate path went through OLDER → moved clear).
+- Package updated + re-pushed. Range 2 (463/468 frames) finishes now; its f969–1409 re-render from the new package automatically.
+  Range 1 starts next from the new package. No helper segments on the branch.

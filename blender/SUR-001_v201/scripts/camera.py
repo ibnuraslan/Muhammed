@@ -29,7 +29,7 @@ def screen_fill(screen, lens):
     dist = 0.853 * lens / 36.0
     return c + n * dist, c
 # ----------------------------------------------------------------- S1 hook: low 3/4 from his right, arc 12 deg toward the front + push
-for f, az, el, d, ln in ((1, 52, -8, 0.50, 30), (60, 48, -6, 0.46, 30), (120, 44, -5, 0.43, 31), (202, 40, -3, 0.41, 32)):
+for f, az, el, d, ln in ((1, 58, -10, 0.85, 30), (60, 50, -7, 0.58, 30), (120, 45, -5, 0.45, 31), (202, 40, -3, 0.41, 32)):   # hook: a clear push-in
     l, t = around(f, az, el, d); ck(f, l, t, ln, 8)
 # S2: rise + drift to his right profile (the panel pops in upper third)
 for f, az, el, d, ln in ((250, 62, 6, 0.50, 32), (320, 74, 10, 0.55, 32), (381, 80, 12, 0.60, 30)):
@@ -52,9 +52,10 @@ l, t = around(1100, 30, 8, 0.75); ck(1100, l, t, 30, 8)
 ck(1114, (-1.85, -1.05, 1.80), (0.25, 1.20, 1.10), 22, 8); ck(1200, (-2.05, -1.35, 1.85), (0.30, 1.25, 1.10), 22, 8)
 ck(1276, (-2.15, -1.50, 1.88), (0.35, 1.30, 1.15), 22, 8)
 MC_, MN_ = screen_geo(OB['BoomMon_Screen'])
-ck(1284, MC_ + MN_ * 1.65 + V((0, -0.25, -0.05)), MC_, 30, 8); ck(1412, MC_ + MN_ * 1.45 + V((0, -0.18, -0.03)), MC_, 32, 8)
-# S7: push onto the screen (80% of the frame), small orbit
-ck(1500, MC_ + MN_ * 1.30 + V((0.0, -0.10, 0.0)), MC_ + V((0, 0, -0.02)), 40, 8); ck(1592, MC_ + MN_ * 1.18 + V((0, 0.04, 0.0)), MC_, 42, 8)
+# S6 end / S7 (client hook rule: info screens only as <=1 s inserts): a 3D shot across MAIN's face + the knife handle (foreground)
+# to the boom monitor (scan reveal, artery rings) behind him; slow push, his eye on the screen
+ck(1290, (-0.86, 0.24, 1.42), (0.55, 0.84, 1.50), 24, 8); ck(1412, (-0.81, 0.27, 1.41), (0.60, 0.83, 1.52), 25, 8)
+ck(1500, (-0.75, 0.31, 1.40), (0.66, 0.82, 1.54), 26, 8); ck(1592, (-0.71, 0.33, 1.40), (0.70, 0.81, 1.55), 27, 8)   # from his right-foot side (clear of OLDER)
 # S8: whip down-left to his right side: hand, handle and face in frame
 ck(1602, (-1.00, 0.18, 1.62), (-0.12, 0.88, 1.24), 32, 8); ck(1680, (-0.95, 0.28, 1.60), (-0.14, 0.88, 1.25), 34, 8)
 ck(1749, (-0.85, 0.40, 1.62), (0.20, 0.82, 1.45), 32, 8)
