@@ -1,7 +1,7 @@
 import bpy, json, sys
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
-sc=bpy.context.scene; ch=bpy.data.objects['Chair7']; fr=bpy.data.objects['Father_Rig']
+sc=bpy.context.scene; ch=bpy.data.objects['Chair7']; fr=bpy.data.objects.get('Father_Rig') or bpy.data.objects['Father_rig']
 bodies=[o for o in bpy.data.objects if o.parent==fr and o.type=='MESH' and not o.hide_render]
 res={}
 for f in range(2158, 2392, 6):
@@ -17,6 +17,6 @@ for f in range(2158, 2392, 6):
             loc,nor,i,d=bvh.find_nearest(p)
             if loc is not None and d<0.03 and (p-loc).dot(nor)<-0.005: n+=1
         be.to_mesh_clear()
-    hips=fr.matrix_world@fr.pose.bones['mixamorig:Hips'].head
+    hips=fr.matrix_world@(fr.pose.bones.get('mixamorig:Hips') or fr.pose.bones['hips']).head
     res[f]=n
 print('SEATCHK', json.dumps({k:v for k,v in res.items() if v}), 'frames', len(res), 'hips', [round(x,3) for x in hips])

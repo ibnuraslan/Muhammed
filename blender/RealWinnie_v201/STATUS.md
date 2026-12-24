@@ -203,3 +203,11 @@ Faults and fixes (build v10, md5 1132d438…):
 - 10:40 UTC _v3 pushed: watched the assembled preview f1440–2760 (ride, bedroom, study, ending) plus the platform whips; ride orbit
   fixed (the camera had passed through his face, f1745–1751; now ≥1.78 m). Package v30 94.8 MB: open PASS, seat 0, limb 0,
   full-res check PASS (f1791, f1951, f2621). Style PASS 5/5, audio peak −6.5 dB. _v2 files replaced by _v3 (repository size quota).
+
+## 12:35 UTC: director review of v3 (FAIL on the desk + one empty frame) → build v32
+- The father is now SEEN: an OLDER cast-rig copy seated on the chair (pelvis on the seat, seat check 0), arms reaching the page by
+  IK (elbows down; tested on side/front stills), the pen fixed to his right hand. Camera from his front-right (the lamp had hidden
+  his face from the left): his face → a 0.6 s pen-and-page insert on "stories" → his face as he looks up → the teddy.
+- The desk was 1.0 m high (never noticed while the father was hands-only); lowered to 0.78 m with the lamp, books and inkwell.
+- Bedroom end: the move to the drawing now pulls back with Christopher in frame (no empty room corner).
+- Package v32: 93.3 MB. Re-rendering f2091–2499 and f2650–2760 (the desk moved, so the page and end-card frames too).

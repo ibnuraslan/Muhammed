@@ -882,43 +882,51 @@ for l in DRAW.data.uv_layers[0].data: l.uv = (l.uv[0] / 0.84 + 0.5, l.uv[1] / 0.
 
 # ================================================================== B13–B14  S7 the desk: hands write; pages flutter; push into the ink
 DT = sc['DESK_TOP']
-FATH, FATH_M = main_copy('Father')
-M_NAVY = cloth_mat('NavyCuff', '#1F2A44')
-for o in FATH_M:
-    if 'Sleeves' in o.name: o.hide_render = True; o.hide_viewport = True; continue   # director: ragged cuff -> short sleeves
-    if 'Shirt' in o.name:
-        for sl in o.material_slots: sl.link = 'OBJECT'; sl.material = M_NAVY
+# director review v3: the father is seen at the desk, so the desk must be a real desk height (it was 1.0 m): lower it to 0.78 m
+# with everything standing on it (lamp, books, inkwell, loose pages); window and walls stay
+DT_NEW = 0.78
+_dk = OB['Desk7']; upd()
+_bb = [_dk.matrix_world @ V(c) for c in _dk.bound_box]; _x0 = min(p.x for p in _bb) - 0.05; _x1 = max(p.x for p in _bb) + 0.05
+_y0 = min(p.y for p in _bb) - 0.05; _y1 = max(p.y for p in _bb) + 0.05; _z0 = min(p.z for p in _bb)
+for _o in [o for o in bpy.data.collections['S7'].all_objects if o.type == 'MESH' and o is not _dk and o.parent is None]:
+    _ob = [_o.matrix_world @ V(c) for c in _o.bound_box]
+    if min(p.z for p in _ob) >= DT - 0.03 and max(p.z for p in _ob) < 2.0 and _x0 <= sum(p.x for p in _ob) / 8 <= _x1 and _y0 <= sum(p.y for p in _ob) / 8 <= _y1:
+        _o.location.z -= (DT - DT_NEW); print('DESK_ITEM', _o.name)
+_dk.scale.z *= (DT_NEW - _z0) / (DT - _z0); upd()
+DT = DT_NEW; sc['DESK_TOP'] = DT
+F_DY = 0.0; F_HIP = 0.56      # father's pelvis over the seat (seat top 0.45)
+# director review v3: the father is SEEN (OLDER cast rig), seated at the desk, face visible; the arms reach the page by IK
+FATH, FATHB = char_copy(HUNT, HUNTB, 'Father')
 FIK = {}
-for s, S_ in (('R', 'Right'), ('L', 'Left')):
-    tgt = bpy.data.objects.new('FIK_' + s, None); C_CH.objects.link(tgt); pol = bpy.data.objects.new('FPole_' + s, None); C_CH.objects.link(pol)
-    fa = FATH.pose.bones[P + S_ + 'ForeArm']; ik = fa.constraints.new('IK'); ik.target = tgt; ik.pole_target = pol; ik.chain_count = 2; ik.use_tail = True
-    hb = FATH.pose.bones[P + S_ + 'Hand']; cr = hb.constraints.new('COPY_ROTATION'); cr.target = tgt
-    FIK[s] = (tgt, pol, ik, cr)
+for s_ in ('R', 'L'):
+    tgt = bpy.data.objects.new('FIK_' + s_, None); C_CH.objects.link(tgt); pol = bpy.data.objects.new('FPole_' + s_, None); C_CH.objects.link(pol)
+    ik = FATH.pose.bones['forearm' + s_].constraints.new('IK'); ik.target = tgt; ik.pole_target = pol; ik.chain_count = 2; ik.use_tail = True; ik.pole_angle = r(-90)
+    FIK[s_] = (tgt, pol)
 FS = V((x7, 0.88, 0.0))           # seated, facing +Y toward the desk
-FATH.location = FS + V((0, 0, -0.37)); FATH.rotation_euler = (0, 0, r(90))
-# SEATING RULE: the chair faces the desk like him (backrest behind him, checked in front/side/3-4 stills), seat centre under his pelvis, back clear of the backrest
+FHIPZ = FATH.data.bones['hips'].head_local.z
+FATH.location = (FS.x, FS.y + F_DY, F_HIP - FHIPZ); FATH.rotation_euler = (0, 0, r(180))     # the rig faces -Y at rz 0
+# SEATING RULE: the chair faces the desk like him (backrest behind him), seat centre under his pelvis
 CH7 = OB['Chair7']; CH7.rotation_mode = 'XYZ'; CH7.rotation_euler = (0, 0, r(180)); CH7.location = (x7, FS.y + 0.03, CH7.location.z)
-key_pose(FATH, 2158, {'LeftUpLeg': (86, 0, 0), 'RightUpLeg': (86, 0, 0), 'LeftLeg': (-88, 0, 0), 'RightLeg': (-88, 0, 0), 'Spine': (6, 0, 0), 'Spine1': (8, 0, 0), 'Head': (22, 0, 0)})
+FSEAT = OP(thighL=(90, 0, 4), thighR=(90, 0, -4), shinL=(-90, 0, 0), shinR=(-90, 0, 0), spine=(8, 0, 0), spine1=(4, 0, 0), chest=(2, 0, 0), neck=(4, 0, 0), head=(16, 0, 0))
+FLOOK = dict(FSEAT); FLOOK['head'] = (2, 0, 6); FLOOK['neck'] = (0, 0, 0)          # looks up from the page, a small smile of thought
+for f, pz in ((2158, FSEAT), (2290, FSEAT), (2304, FLOOK), (2345, FLOOK), (2360, FSEAT), (2391, FSEAT)): opose(FATH, f, pz)
 PAGE_C = V((x7 + 0.02, 1.42, DT + 0.002))
-def fhand(side, f, palm_c, fingers, palm):
-    tgt, pol, ik, cr = FIK[side]
-    M = handM(side, fingers, palm); tgt.location = wrist_for(palm_c, M, side); tgt.rotation_euler = M.to_euler('XYZ')
-    sg = -1 if side == 'R' else 1
-    pol.location = FS + V((sg * 0.9, -0.3, 0.6))
-    tgt.keyframe_insert('location', frame=f); tgt.keyframe_insert('rotation_euler', frame=f); pol.keyframe_insert('location', frame=f)
+def fhand(side, f, wrist):
+    tgt, pol = FIK[side]; sg = 1 if side == 'R' else -1     # facing +Y: his right is +X
+    tgt.location = wrist; pol.location = FS + V((sg * 0.6, 0.1, 0.4))
+    tgt.keyframe_insert('location', frame=f); pol.keyframe_insert('location', frame=f)
 for f in range(2158, 2392, 6):
     k = (f - 2158) / 6
     wob = V((0.012 * math.sin(k * 1.9), 0.006 * math.cos(k * 2.7), 0.004 * abs(math.sin(k * 1.3))))
     travel = V((min(0.12, max(-0.06, -0.06 + (f - 2216) * 0.0012)) if f > 2216 else -0.06, 0, 0))
     lift = V((0, 0, 0.025)) if 2276 <= f <= 2290 else V((0, 0, 0))
-    fhand('R', f, PAGE_C + V((0.05, -0.05, 0.035)) + travel + wob + lift, V((0.1, 1, -0.6)), V((-0.6, 0, -1)))
-    fhand('L', f, PAGE_C + V((-0.16, 0.02, 0.012)), V((0.3, 1, -0.05)), V((0, 0, -1)))
-grip(FATH, 2158, 'R', 'pinch'); grip(FATH, 2158, 'L', 'flat')
-show_tree([FATH] + [o for o in FATH_M if 'Sleeves' not in o.name], [(2158, 2391)])
+    fhand('R', f, PAGE_C + V((0.07, -0.16, 0.05)) + travel + wob + lift)
+    fhand('L', f, PAGE_C + V((-0.2, -0.12, 0.03)))
+show_tree([FATH, FATHB], [(2158, 2391)])
 PEN = relink(OB['pen'], C_FX); PEN.parent = None; pd = PEN.dimensions; PEN.scale = (0.14 / max(pd),) * 3
-setf(2158); hb = FATH.pose.bones[P + 'RightHandIndex2']; hp_ = FATH.matrix_world @ hb.head
-PEN.location = hp_ + V((0, 0.02, -0.03)); PEN.rotation_euler = (r(-55), 0, r(10)); upd()
-child_of(PEN, FATH, P + 'RightHand', 2158)
+setf(2158); _hb = FATH.pose.bones['handR']; _ht = FATH.matrix_world @ _hb.tail; _hh = FATH.matrix_world @ _hb.head
+PEN.location = _hh + (_ht - _hh) * 0.75 + V((0, 0, -0.01)); PEN.rotation_euler = (r(-55), 0, r(10)); upd()
+child_of(PEN, FATH, 'handR', 2158)
 show_ranges(PEN, [(2158, 2391)])
 # the pages: the sketch page (real bear among snowy pines), handwritten line "Christopher", loose pages that flutter
 M_PAGE = bpy.data.materials.new('Page'); M_PAGE.use_nodes = True
@@ -1306,13 +1314,16 @@ ck(12, 1950, KB + V((0.2, -1.05, 1.02)), KHD(1950), 45, 2.8, KHD(1950))         
 ck(12, 1990, KB + V((0.1, -0.9, 0.92)), tagw + V((0, 0, 0.06)), 45, 2.8, tagw)            # the tag: Edward struck out, Winnie written
 ck(12, 2040, KB + V((0.15, -0.95, 1.0)), (KHD(2040) + tagw) / 2, 42, 2.8, KHD(2040))
 ck(12, 2090, KB + V((0.45, -1.15, 1.08)), KHD(2090), 40, 2.8, KHD(2090))                    # "his own teddy bear": the hug
-ck(12, 2157, KB + V((0.85, -1.35, 1.2)), DRW, 32, 4, DRW)                                   # move on to the drawing
+ck(12, 2157, KB + V((0.6, -1.55, 1.15)), (KHD(2157) + DRW) / 2, 30, 4, KHD(2157))   # pull back: Christopher with his drawing (never an empty corner)
 # --- B13 over his right shoulder-side onto the page and the hands; push to the nib; pan along the line; arc to the teddy
-ck(13, 2158, PAGE_C + V((0.8, -0.3, 0.75)), PAGE_C + V((0, -0.02, 0.03)), 35, 5.6)
-ck(13, 2216, PAGE_C + V((0.72, -0.15, 0.68)), PAGE_C + V((0.0, -0.04, 0.02)), 36, 5.6)
-ck(13, 2270, PAGE_C + V((0.66, 0.02, 0.62)), PAGE_C + V((0.02, -0.05, 0.02)), 38, 5.6)
-ck(13, 2330, PAGE_C + V((0.62, 0.15, 0.6)), PAGE_C + V((0.03, -0.05, 0.02)), 38, 5.6)
-ck(13, 2391, PAGE_C + V((0.55, -0.4, 0.5)), V((x7 + 0.58, 1.74, DT + 0.14)), 34, 8)
+FHD = lambda f: HB(FATH, 'head', f, (0, 0.04, 0.02))
+ck(13, 2158, V((x7 + 1.3, 1.5, 1.15)), FHD(2158), 32, 4, FHD(2158))          # the father at his desk, front three-quarter (his face)
+ck(13, 2216, V((x7 + 1.05, 1.62, 1.1)), FHD(2216), 38, 3.2, FHD(2216))      # "father"
+ck(13, 2250, V((x7 + 0.9, 1.7, 1.08)), (FHD(2250) + PAGE_C) / 2, 38, 4, FHD(2250))
+ck(13, 2262, PAGE_C + V((0.45, 0.28, 0.34)), PAGE_C + V((0.06, -0.08, 0.04)), 40, 4)   # "stories": a short insert of pen and page (< 1.5 s)
+ck(13, 2300, PAGE_C + V((0.4, 0.32, 0.3)), PAGE_C + V((0.1, -0.08, 0.04)), 42, 4)
+ck(13, 2322, V((x7 + 0.85, 1.72, 1.08)), FHD(2322), 42, 3.2, FHD(2322))        # back to his face as he looks up ("Christopher and his bear")
+ck(13, 2391, V((x7 + 1.25, 1.25, 1.15)), V((x7 + 0.58, 1.74, DT + 0.14)), 34, 4)   # to the teddy on the desk
 # --- B14 rise with the fluttering pages, arc down to the page (ghost), push onto the underlined "Winnie" and the stamp
 WN = PAGE_C + V((0.05, 0.20, 0.0))
 PCN = PAGE_C + V((0.05, 0.12, 0.0))
