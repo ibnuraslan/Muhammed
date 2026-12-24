@@ -98,3 +98,10 @@
   the space-line fix (f697–957) are rendering now (≈02:05). Then range 1 is encoded to `segments/seg_1_685.mkv` and pushed.
 - **No helper segments on the branch at 01:25.** Rendering ranges 687–2742 here alone would take ≈4 h on this 4-core container,
   so the 03:04 deadline depends on the helpers.
+
+## 02:00 UTC
+- **Range 1 pushed:** `segments/seg_1_685.mkv` (343 frames, FFV1, 73 MB), watched end to end with the fixes spliced in.
+- Bug found and fixed in `render_range.sh`: it encoded only the first frame (numbered pattern vs odd frames) → glob input; see
+  RENDER_READY.md for the one-line re-encode if a helper already rendered.
+- Still no helper segments (01:57). As insurance this session now renders the rest of range 2 (f687–695 + f959–1371; f697–957 is
+  already done from the fix render), ≈02:45 UTC.
