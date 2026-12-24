@@ -15,3 +15,8 @@ Fixes (scripts in `scripts/`, v201 untouched):
 Re-render: the material/pose changes reach every arena shot, so f1-2114 (all of it) plus the cell/cutaway frames with
 the removed outlines (f2266-2352, 2520-2642, 2662-2742); 1201 preview frames, measured ~25 s/frame per worker x 2 =
 12.5 s/frame, ETA ~07:15 UTC. The rest (212 frames, no crowd/outlines/MAIN) reused from the watched v201 preview.
+
+## 04:37 UTC (hourly)
+- 706/1413 preview frames valid. Measured 5.4 frames/min overall (~11 s/frame), ETA ~07:00 UTC.
+- Watched so far (f1-457, f1131-1499, f1501-1657): real-colour crowd, no outlines or highlight rings, MAIN standing at
+  his son's side with a hand on his shoulder. Clean.
