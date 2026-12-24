@@ -1,6 +1,6 @@
 # RENDER_READY: C28 RealWinnie_v201 (split rendering, director protocol of Dec 24)
 
-- **File:** `RealWinnie_v201_60fps.blend` (packed, opens with factory startup; build v12, md5 c69e7700b530a45cde13a61b841e8a05).
+- **File:** `RealWinnie_v201_60fps.blend` (packed, opens with factory startup; now build v19, md5 158cda22849d8158a337fa42dd780114).
   It carries every director-review fix (blank veils, hook framing, no cap, child from behind/soft, writing framing, ending motion,
   cooler interiors), the seating rule (father's chair) and the natural-posture rule (hunter stands and bends; ghost stands).
 - **Script:** `./render_range.sh START END [THREADS]` renders the 540×960 preview frames (odd film frames = 30 fps, 4 spp + OIDN, only
@@ -9,6 +9,9 @@
 - **Total film range:** 1–2760 (60 fps). Preview frames needed: the odd frames.
 - **Already rendered by the build session (do not re-render):** 1–240, 241–352 (rendering now), 353–399, 1301–1745.
   The build session renders **range 0 = 400–850** and **range 4 = 2431–2760** itself now (helpers: take ranges 1–3).
+
+**Update 00:50 UTC:** no helper segments arrived, so the build session is rendering every range itself (3 local workers); all
+ranges are covered and nothing is needed from helpers now.
 
 ## The four helper ranges (frames still to render)
 | Range | Film frames | Preview frames | Set(s) | Expected s/frame (540×960, 2 threads) |
