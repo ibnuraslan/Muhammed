@@ -2,10 +2,10 @@
 
 | Setting | Value |
 |---|---|
-| File | `ESC-004_v201_60fps.blend` (everything packed; opens with factory startup, no external libraries) |
+| File | `ESC-004_v201_60fps.blend` (38.8 MB, everything packed incl. the client VO; opens with factory startup, no external libraries) |
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
-| **Frame range** | **1 – 6889** (114.80 s; script-timed speech ends 113.04 s = f6783, logo tail to f6889) |
+| **Frame range** | **1 – 6037** (100.6 s; client VO speech ends 98.84 s = f5932, logo tail to f6037) |
 | Engine | Cycles, CPU or GPU |
 | Samples | 96, adaptive (threshold 0.02), OpenImageDenoise |
 | Light paths | max 6, diffuse 3, glossy 3, transmission 6, transparent 12; caustics off |
@@ -15,9 +15,9 @@
 | Camera | `FilmCam` (one camera, keyed every frame; HUD counters are parented to it) |
 
 ## Timing / VO
-No VO yet. The film is timed from the script (2.7 words/s + 0.4 s per sentence break, `TIMING.md`, `words.json`).
-When `blender/director/vo/ESC-004_VO.mp3` lands: transcribe, build anchors per sentence, run
-`blender/pipeline/retime_to_vo.py`, then `fix_scene_time.py` (the film uses no Scene Time nodes; all GN values are keyed).
+Retimed to the client VO (`ESC-004_v201_VO.mp3`, 99.24 s): script words aligned to the VO transcript (`vo.words.json`),
+31 sentence anchors (`ESC-004.anchors.json`), `blender/pipeline/retime_to_vo.py` (all keys warped; no Scene Time nodes).
+The VO strip is in the sequencer for sync reference.
 
 ## Audio and captions (not inside the render)
 SFX mix: `scripts/mix_sfx.py` (visible-source cues, CC0). Captions: `scripts/captions.py` (client's fixed style).
