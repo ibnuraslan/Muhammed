@@ -49,3 +49,11 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
   green belly ring), each only on its word; no rim/outline on people. Sky: the stage cyc is a plain aqua gradient, no clouds.
 - Credit line moved off the film onto a 2 s aqua end card (assemble_segments.sh). Mix peak capped at −6.4 dBFS; SFX sit ≥ 6 dB under the VO.
 - Range 3 watched: clean. Range 2 rendering, then f1231–1571 again.
+
+## 03:00 UTC: client hook rule
+- Opening restaged: f1–150 is a dynamic push-in on MAIN (swollen belly, scanner sweeping), his face on "discovered", OLDER reacts (f170–290),
+  then a ≤1.3 s insert into the X-ray (ring on the mass) and the portal; the X-ray is no longer a ~3 s hold. Camera kept outside the scanner
+  shell (frustum check: 0 frames inside).
+- Ranges 2 and 3 done (segments pushed). Range-4 redo (f1231–1571) running, then f1–365 re-render.
+  **ETA all frames ≈ 03:50 UTC**, preview assembled + watched ≈ 04:05 UTC (≈ 40 min past the 4-hour mark, because of the late hook rule
+  and the fixes from watching range 4).

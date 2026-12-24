@@ -141,8 +141,8 @@ for nm in ('portal_in', 'portal_out'):
     if nm in bpy.data.images: bpy.data.images.remove(bpy.data.images[nm])
     im_ = bpy.data.images.new(nm, 64, 64, float_buffer=True); im_.generated_color = (0.3, 0.6, 0.8, 1)
 BOOM_S = OB['BoomMon_Screen']; VIT_S = OB['VitalsMon_Screen']
-screen_switch(BOOM_S, [(1, 'xray_empty.png'), (150, 'xray_keys.png'), (196, 'xray_ring.png'), (300, 'xray_keys.png'),
-                       (318, '@portal_in'), (P_OUT + 1, '@portal_out'), (1290, 'xray_empty.png')])
+screen_switch(BOOM_S, [(1, 'xray_empty.png'), (150, 'xray_keys.png'), (296, 'xray_ring.png'),
+                       (336, '@portal_in'), (P_OUT + 1, '@portal_out'), (1290, 'xray_empty.png')])
 screen_switch(VIT_S, [(1, 'scope_view.png')])
 
 exec(open(os.path.join(HERE, 'stage.py')).read())

@@ -30,13 +30,14 @@ def st(focus, dist, az, el=0.0):
 def wpos(o, f):
     sc.frame_set(f); vl.update(); return o.matrix_world.translation.copy()
 # ---------------------------------------------------------------- S1 hook + scan (OR, MAIN flat, swollen), S2 the X-ray monitor
-ck(1, (0.62, 0.02, 1.68), (0.0, 0.50, 1.15), 30)
-ck(60, (0.64, -0.18, 1.66), (0.0, 0.48, 1.15), 30)
-ck(120, (0.78, -0.42, 1.48), (0.06, 0.32, 1.18), 27)
-ck(190, (0.22, -0.30, 1.64), (0.80, 0.95, 1.62), 27)
-ck(260, (0.36, 0.22, 1.74), (0.97, 0.78, 1.78), 29)
+ck(1, (0.98, -0.52, 1.90), (0.0, 0.45, 1.14), 26)          # hook: dynamic push-in on MAIN + the scanner sweeping his belly
+ck(60, (0.74, -0.18, 1.70), (0.0, 0.48, 1.15), 29)
+ck(110, (0.58, -0.12, 1.56), (0.0, 0.62, 1.14), 32)
+ck(150, (0.52, -0.02, 1.62), (0.02, 0.74, 1.15), 32)         # his face: eyes wide on "discovered"
+ck(205, (0.30, 0.30, 1.76), (0.55, 1.28, 1.58), 30)         # OLDER reacts (monitor at the frame edge)
+ck(255, (0.22, 0.24, 1.78), (0.72, 1.08, 1.64), 28)
 PL_, PT_ = screen_fill(BOOM_S, 30)
-ck(320, PL_ + (PL_ - PT_).normalized() * 0.25 + V((0, -0.05, 0)), PT_, 30)
+ck(292, PL_ + (PL_ - PT_).normalized() * 0.42 + V((0, -0.06, 0)), PT_, 30)   # <= 1.3 s insert into the X-ray
 ck(P_IN, PL_, PT_, 30)
 # ---------------------------------------------------------------- stage (portal in at 367)
 MOUTH = OES[0]; NECKW = V((OES[3].x, PL_Y, OES[3].z))
