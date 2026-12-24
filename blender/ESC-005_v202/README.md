@@ -32,7 +32,7 @@ sha256sum -c pack_full.sha256
 Open `ESC-005_v202_60fps.blend` and render the animation (f1–3647, PNG to `//render/`). Everything is packed;
 no add-ons or auto-run scripts are needed. Settings are stored in the file (see `SETTINGS.md`).
 
-### Render check: PASS (v12, sha256 e3794063…, run 17:55 UTC Dec 24)
+### Render check: PASS (v12, sha256 e3794063…, run 17:40 UTC Dec 24)
 
 - Opened with `blender --factory-startup -b ESC-005_v202_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
   0 unpacked images, VO strip `VO` present, camera `Camera.001`, 1080 × 1920 @ 100 %, 60 fps, f1–3647,
