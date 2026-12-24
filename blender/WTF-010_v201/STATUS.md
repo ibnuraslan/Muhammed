@@ -23,3 +23,9 @@
   in B7 (now leans on the bench with head and face beats), lens blockers at f1711-1731, glass reflections (mirrored logo) and the dark tank.
 - Measured preview cost: ~12 s per frame (540x960, 6 spp, 4 threads). 1043 preview frames: 4 ranges of ~52 min each.
 - Rendering range 1 (film frames 1-521) myself now. Ranges 2-4 are for helpers: `./render_range.sh 522 1043`, `1044 1565`, `1566 2085`.
+
+## 00:30 UTC: style gate fixed before the split render (REPLACES the 00:15 file)
+- The 00:15 file failed `style_check.py` (1/5: pastel, low saturation and contrast). Fixed with set colours, not a skin-shifting grade:
+  aqua walls #18AEBB, teal floor, blue lab desk (tinted CC0 texture), stronger tank gel, plus a light compositor grade (sat 1.25, contrast 22, CPU
+  compositor) and exposure -0.7. Skin and the mustard tee are unchanged. Style check on 15 frames across the film: **PASS 4/5**
+  (`checks/style_check.txt`). Only the 00:30 file may be rendered. Range 1 restarted on it.

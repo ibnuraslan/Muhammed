@@ -317,6 +317,40 @@ for i in range(6):
     pv.rotation_euler.x = math.radians(-12 - 192); pv.keyframe_insert('rotation_euler', index=0, frame=f0 + 20)
 # ======================================================================= camera
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'camera.py')).read())
+# ======================================================================= look: richer set colours (style gate) + moderate grade (skin untouched)
+def brick_cols(mn, c1, mortar):
+    m = bpy.data.materials[mn]
+    for n in m.node_tree.nodes:
+        if n.type == 'TEX_BRICK':
+            n.inputs['Color1'].default_value = (*srgb(c1), 1); n.inputs['Color2'].default_value = (*[c * 0.9 for c in srgb(c1)], 1)
+            n.inputs['Mortar'].default_value = (*srgb(mortar), 1)
+brick_cols('WallTile', '#18AEBB', '#DDF3F4'); brick_cols('WallTile2', '#1596A3', '#DDF3F4')
+bpy.data.materials['Floor'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*srgb('#3F8C96'), 1)
+bpy.data.materials['GelTank'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*srgb('#46D3DB'), 1)
+bpy.data.materials['Ceiling'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*srgb('#BFEFF2'), 1)
+def tint_obj_mats(prefix, hexc, fac):
+    done = set()
+    for o in bpy.data.objects:
+        if not o.name.startswith(prefix) or o.type != 'MESH': continue
+        for sl in o.material_slots:
+            m = sl.material
+            if not m or m.name in done or not m.use_nodes: continue
+            done.add(m.name); P_ = m.node_tree.nodes.get('Principled BSDF')
+            if not P_ or not P_.inputs['Base Color'].links: continue
+            src = P_.inputs['Base Color'].links[0].from_socket
+            mx = m.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = fac
+            mx.inputs[7].default_value = (*srgb(hexc), 1); m.node_tree.links.new(src, mx.inputs[6]); m.node_tree.links.new(mx.outputs[2], P_.inputs['Base Color'])
+tint_obj_mats('metal_office_desk', '#3D86D6', 0.9)
+for mn, hc in (('TankGlass', '#EEFCFD'), ('WaterSurf', '#EAFBFC')):
+    for n in bpy.data.materials[mn].node_tree.nodes:
+        if n.type == 'BSDF_TRANSPARENT': n.inputs['Color'].default_value = (*srgb(hc), 1)
+sc.render.compositor_device = 'CPU'
+ng = bpy.data.node_groups.new('Grade', 'CompositorNodeTree'); sc.compositing_node_group = ng
+ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+_ri = ng.nodes.new('CompositorNodeRLayers'); _go = ng.nodes.new('NodeGroupOutput')
+_hs = ng.nodes.new('CompositorNodeHueSat'); _bc = ng.nodes.new('CompositorNodeBrightContrast')
+ng.links.new(_ri.outputs['Image'], _hs.inputs['Image']); ng.links.new(_hs.outputs['Image'], _bc.inputs['Image']); ng.links.new(_bc.outputs['Image'], _go.inputs[0])
+_hs.inputs['Saturation'].default_value = 1.25; _bc.inputs['Contrast'].default_value = 22
 # ======================================================================= render settings
 r = sc.render
 r.engine = 'CYCLES'; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
@@ -326,7 +360,7 @@ sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 6
 sc.cycles.transparent_max_bounces = 12; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = 0.35
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = -0.35
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = -0.7
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.filepath = '//render/f_'
 sc.render.use_simplify = True; sc.render.simplify_subdivision_render = 2
 # VO strip
