@@ -128,3 +128,9 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Watched new range-1 f1–99 (hook push-in onto his face, yellow rim on the handle, eye-ring pop; SECOND in the background) and new
   range-2 f969–1127 (S6 wide, the swing to S7 with a one-frame lamp blur, then the 3D composite: MAIN's face in front, the CT reveal on
   the monitor behind, SECOND at the left): clean.
+
+## 04:25 UTC (T+8:20)
+- Watched new range-1 f100–293 and range-2 f1128–1273 (S7 composite). **Fault: range-1 f163–239 show a solid black area (bottom-left):
+  the table back-pad renders black.** A fresh render of the same frame is correct, so it is a Cycles *persistent data* glitch in the
+  sequence render (stale state). Those frames (f151–241) re-render with persistent data OFF (`render_range_clean.sh`) right after range 1
+  is encoded. Every frame from the persistent-data renders is being watched for this (only this one stretch so far).
