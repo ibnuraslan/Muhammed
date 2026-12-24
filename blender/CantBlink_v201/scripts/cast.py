@@ -31,6 +31,7 @@ EXPR = {
     'proud': {'happy': 0.95, 'brows_up': 0.45, 'smile': 0.3}, 'proud_peak': {'happy': 1.35, 'brows_up': 0.7, 'eyes_wide': 0.25},
     'browsup_peak': {'brows_up': 1.4, 'eyes_wide': 0.9, 'vis_O': 0.3, 'smile': 0.2},
     'delight_peak': {'happy': 1.35, 'surprised': 0.45, 'brows_up': 0.9, 'eyes_wide': 0.4},
+    'stare': {'eyes_wide': 0.75, 'brows_up': 0.35}, 'stare_hard': {'eyes_wide': 1.0, 'brows_up': 0.55, 'frown': 0.15},
     'surprise': {'surprised': 1.0}, 'sad': {'sad': 0.85, 'brows_sad': 0.4}, 'sad_peak': {'sad': 1.3, 'brows_sad': 1.0, 'frown': 0.5},
     'hurt': {'sad': 0.6, 'brows_sad': 0.8, 'frown': 0.4}, 'shy': {'smile': 0.35, 'brows_sad': 0.35, 'sad': 0.15},
     'strain': {'brows_up': 1.2, 'eyes_wide': 0.3, 'frown': 0.25, 'vis_E': 0.2}, 'grin': {'happy': 1.1, 'smile': 0.4, 'brows_up': 0.5},

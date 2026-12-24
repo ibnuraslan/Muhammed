@@ -20,11 +20,14 @@ def hw(f, up=0.07, fwd=0.05):
 E = V((0, 0, 1.5))
 def em(dx, dy, dz): return E + V((dx, dy, dz))       # eye-macro helper (eye centre at 0,0,1.5; face looks -Y)
 # ---- S01 hook: extreme close-up of the drooping lid straining, slow push + 10 deg arc
-ck(1, 1, em(0.19, -1.95, 0.12), em(0.0, 0.0, 0.12), 100, 9); ck(1, 70, em(0.03, -1.59, 0.14), em(0.0, 0.0, 0.14), 100, 9)
-# ---- S02 push toward the window as it opens over the empty slot
-ck(2, 71, em(0.03, -1.56, 0.16), em(0.0, 0.0, 0.17), 100, 9); ck(2, 100, em(-0.02, -1.28, 0.22), em(0.0, 0.0, 0.22), 100, 10)
-ck(2, 132, em(-0.08, -1.10, 0.25), em(0.0, 0.0, 0.23), 100, 10)
-# ---- S03 cut: the same diagram on MAIN's wall monitor, pull back to the room, arc to MAIN
+# S01-S02 HOOK (0-2.2 s, director fix Dec 24): fast push-in on her real face, eyes wide open, unable to blink; the camera arcs in
+# from head-and-shoulders to her eyes. (The isolated-eyelid macro opening was rejected.) The wall-monitor diagram follows at 133.
+def hook(f, fwd, side, up=0.075): return hw(f, up, fwd) + V((0, side, 0))
+ck(1, 1, hook(1, 1.05, 0.22, 0.10), hw(1, 0.05), 40, 2.8); ck(1, 36, hook(36, 0.80, 0.12, 0.085), hw(36, 0.06), 48, 2.8)
+ck(1, 70, hook(70, 0.64, 0.05), hw(70, 0.07), 60, 2.8)
+ck(2, 71, hook(71, 0.636, 0.048), hw(71, 0.07), 60, 2.8); ck(2, 100, hook(100, 0.54, 0.0), hw(100, 0.075), 74, 3.2)
+ck(2, 132, hook(132, 0.48, -0.03), hw(132, 0.075), 88, 3.5)
+
 ck(3, 133, (20.1, 1.98, 1.70), (20.1, 2.915, 1.70), 50, 5.6); ck(3, 150, (20.15, 1.55, 1.68), (20.1, 2.9, 1.68), 45, 5.6)
 ck(3, 190, (21.62, 0.42, 1.46), (19.75, 1.85, 1.42), 30, 4); ck(3, 222, (21.55, 0.36, 1.48), (19.6, 1.9, 1.45), 34, 4)
 ck(3, 250, (19.95, -0.35, 1.58), hm(250), 48, 2.8); ck(3, 280, (19.85, -0.05, 1.60), hm(280), 55, 2.8)

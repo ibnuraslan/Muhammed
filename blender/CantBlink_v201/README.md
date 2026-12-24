@@ -1,6 +1,6 @@
 # CantBlink_v201: C25 "She Was Born Without The Ability To Blink" (Batch 3, next-level rebuild)
 
-**Status: rebuilt after the client's rejection (real 3D children in S19, credit line on a 2-second end card), self-reviewed, NOT client-approved.** The director reviews it before anything goes to the client.
+**Status (v2): rebuilt after the client's rejection (real 3D children in S19, credit line on a 2-second end card) and a new HOOK (0–2.2 s: fast camera push-in on her real face, eyes wide open, unable to blink), self-reviewed, NOT client-approved.** The director reviews it before anything goes to the client.
 updates `blender/briefs/FINAL_PACKAGES.md`. Nothing has been sent to the client and no paid render was used.
 
 Plan: `blender/director/plans/CantBlink_PLAN.md` (Visual Storytelling Director, audit PASS; 25 shots, f1–2290).
@@ -8,9 +8,9 @@ Plan: `blender/director/plans/CantBlink_PLAN.md` (Visual Storytelling Director, 
 ## Files
 | File | What |
 |---|---|
-| `CantBlink_v201_60fps.blend` | Render file, 1080×1920, 60 fps, f1–2290, Cycles, everything packed (98.4 MB, from film_r12 = r11 + children). Opens with factory startup; frames rendered from it match the preview in every set (RMSE 0.9–3.0 / 255). |
-| `CantBlink_v201_preview.mp4` | 540×960 30 fps preview (every 2nd frame, 6 spp + OIDN) with VO, 67 SFX cues + beds, captions, credit line. **Watched start to finish**; after the seating fixes every re-rendered frame (760, all exam/OR/bedroom/office shots) was watched again. |
-| `CantBlink_v201_2K.mp4` | 1440×2560 version of that same preview (upscaled from the 540 frames, 75.6 MB). It is not a final-quality render. |
+| `CantBlink_v201_60fps.blend` | Render file, 1080×1920, 60 fps, f1–2290, Cycles, everything packed (98.4 MB, from film_r14 = new hook + children). Opens with factory startup; frames rendered from it match the preview in every set (RMSE 0.9–3.0 / 255). |
+| `CantBlink_v201_preview_v2.mp4` | 540×960 30 fps preview (every 2nd frame, 6 spp + OIDN) with VO, 67 SFX cues + beds, captions, credit line. **Watched start to finish**; after the seating fixes every re-rendered frame (760, all exam/OR/bedroom/office shots) was watched again. |
+| `CantBlink_v201_2K_v2.mp4` | 1440×2560 version of that same preview (upscaled from the 540 frames, 75.6 MB). It is not a final-quality render. |
 | `CantBlink_v201_VO.mp3` | Client VO (38.17 s). |
 | `SETTINGS.md`, `CREDITS.md`, `STATUS.md` | Render settings, attributions (4 CC-BY models must be credited), hourly log. |
 | `checks/` | style_check, grade metrics, limb check and seat check results (see below). |

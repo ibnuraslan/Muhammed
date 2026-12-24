@@ -148,7 +148,7 @@ LIME, PINK, CYAN = '#B6FF3A', '#FF5FB0', '#38E8F0'
 ring('MonLidRing', V((20.1, 2.905, 1.70)), V((0, -1, 0)), 0.15, LIME, 222, 266, 0.006)
 # S17 / S18 rings on her real face (in front of the face, never touching it)
 if W:
-    def face_ring(name, f_in, f_out, up, fwd, radius, hexc):
+    def face_ring(name, f_in, f_out, up, fwd, radius, hexc, across_off=0.0, glow=9.0):
         sc.frame_set(f_in + 4); bpy.context.view_layer.update()
         pb = W.rig.pose.bones[cast.P + 'Head']; Mh = W.rig.matrix_world @ pb.matrix
         def eye_c(nm):
@@ -158,9 +158,10 @@ if W:
         em_ = (el + er) / 2; fwv = em_ - Mh.translation; across = (el - er).normalized()
         fwv = (fwv - fwv.dot(across) * across); upv = (Mh.to_3x3() @ V((0, 1, 0))).normalized()
         fwv = (fwv - fwv.dot(upv) * upv).normalized()
-        o = ring(name, em_ + upv * (up - 0.075) + fwv * (fwd - 0.09), fwv, radius, hexc, f_in, f_out, 0.0022, 9.0)
+        o = ring(name, em_ + across * across_off + upv * (up - 0.075) + fwv * (fwd - 0.09), fwv, radius, hexc, f_in, f_out, 0.0022, glow)
         child_of(o, W.rig, cast.P + 'Head', f_in + 4)
         return o
+    face_ring('EyeRingS01', 84, 145, 0.075, 0.12, 0.024, PINK, across_off=0.032, glow=4.0)  # shrinks after the cut, off screen   # HOOK: the eyes that never blink
     face_ring('EyeRingS17', 1514, 1531, 0.075, 0.15, 0.04, LIME)
     face_ring('BrowRingS17', 1532, 1549, 0.115, 0.15, 0.04, LIME)
     face_ring('EyesRingS18', 1704, 1760, 0.075, 0.16, 0.06, PINK)

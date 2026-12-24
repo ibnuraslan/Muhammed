@@ -122,3 +122,12 @@
   Preview is 40.17 s (38.17 s film + 2 s card; audio padded).
 - Packed .blend re-made (98.4 MB, film_r12); an S19 frame from it matches the preview (RMSE 3.4). style_check PASS 5/5.
 - Late vs the 01:55 deadline: the GO message reached this session at 02:10 UTC.
+
+## v2: HOOK replaced (director fix)
+- 0–2.2 s (f1–132) was an isolated eyelid macro and a diagram. It is now a fast push-in on her real face in the exam chair:
+  the camera arcs in from head-and-shoulders (40 mm) to a tight shot of her eyes (88 mm), eyes held wide open (no blinks,
+  `stare` expression), with a small pink ring locking onto her eye from f85. The wall-monitor diagram follows at f133 for ~0.55 s,
+  then the existing whip to MAIN.
+- Re-rendered only f1–132 (66 preview frames) and watched. Untouched frames match the previous build (RMSE 0.1–1.9).
+  Packed .blend re-made (98.4 MB, film_r14); a hook frame from it matches the preview (RMSE 2.1). style_check PASS 5/5.
+- Pushed as `CantBlink_v201_preview_v2.mp4` and `CantBlink_v201_2K_v2.mp4` (40.17 s, with the end card).

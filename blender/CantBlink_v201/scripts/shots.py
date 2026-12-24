@@ -155,11 +155,12 @@ if W:
     W.EXTRA['walk_starts'] = [1631, 1880]
     W.walk_cycle(1631, 1705, 1.9); W.legs(1706, 'stand'); W.legs(1879, 'stand'); W.walk_cycle(1880, 1932, 1.6)
     # ptosis look: heavy lids before surgery (left heavier), lighter after; blinks complete from that baseline
-    W.lid_hold = {1: (0.30, 0.16), 606: (1.0, 1.0), 948: (0.16, 0.10), 1341: (0.04, 0.02), 1631: (0.18, 0.06), 1933: (0.06, 0.03)}
+    W.lid_hold = {1: (0.0, 0.0), 133: (0.30, 0.16), 606: (1.0, 1.0), 948: (0.16, 0.10), 1341: (0.04, 0.02), 1631: (0.18, 0.06), 1933: (0.06, 0.03)}
     # S03/S04 exam (1-338): seated, listens; S04 chin up + brows up to see (the real ptosis sign)
     seat_hands(W, 1, fwd=0.24, z=0.555); seat_hands(W, 338, fwd=0.24, z=0.555)  # palms resting on her thighs
     W.body(1, 4, 2, 0); W.body(140, 4, -2, -20, 0); W.body(200, 4, -10, -30, 2); W.body(240, 4, 0, 14, 0); W.body(270, 4, -4, 8, -2)
     W.body(281, 3, -6, 4, 0); W.body(296, 2, -16, 2, 3); W.body(312, 2, -20, 0, 4); W.body(326, 2, -14, -4, 2); W.body(338, 3, -10, -2, 0)
+    W.fb(1, 'stare', 2); W.fb(60, 'stare_hard', 20); W.fb(126, 'stare_hard', 2)  # HOOK: eyes wide, cannot blink
     for f, e, r in ((133, 'calm', 6), (170, 'hopeful', 8), (200, 'strain', 8), (230, 'shy', 8), (256, 'hopeful', 8), (281, 'calm', 4),
                     (292, 'strain', 6), (306, 'strain', 4), (318, 'hurt', 6), (330, 'strain', 6)):
         W.fb(f, e, r)
@@ -201,7 +202,7 @@ if W:
                     (2075, 'shy', 8), (2100, 'calm', 6), (2184, 'surprise', 6), (2196, 'halfsmile', 6), (2210, 'smile_w', 6), (2226, 'smile_w2', 8),
                     (2244, 'smile_w', 6), (2258, 'smile_w2', 6)):
         W.fb(f, e, r)
-    W.BLINKS = [90, 180, 262, 330, 1000, 1110, 1180, 1270, 1352, 1410, 1480, 1530, 1600, 1650, 1720, 1790, 1845, 1910, 1960, 2030, 2090, 2150, 2214, 2250]
+    W.BLINKS = [180, 262, 330, 1000, 1110, 1180, 1270, 1352, 1410, 1480, 1530, 1600, 1650, 1720, 1790, 1845, 1910, 1960, 2030, 2090, 2150, 2214, 2250]
 
 M.finish(FEND, 3)
 if W: W.finish(FEND, 5)
