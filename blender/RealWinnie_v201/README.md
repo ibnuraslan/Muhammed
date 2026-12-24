@@ -46,7 +46,7 @@ desk, pen, rifle from C28 v101), `sketch.png`, `Caveat.ttf`. `main_rig.blend` = 
 | `pipeline/limb_check.py` | finds no MPFB rig in this film (Mixamo/landmark rigs): not applicable; replaced by the cast-rig limb check |
 | `pipeline/clip_scan.py` | only "self" hits on the fused Tripo meshes (known false positives of the MPFB group heuristics, see C27 v201); no clothes/other hits |
 | Open check (`--factory-startup`): libraries, packing, fonts, VO, camera, resolution, fps, range, output, drivers | **PASS** (`checks/open_check.txt`): 0 libraries, all images/fonts/VO packed, FilmCam, 1080×1920 @100 %, 60 fps, 1–2760, PNG to `//render/`, all drivers simple expressions |
-| Render check: 3 full-res frames from the packed file (f1, f1301, f2701) | (on build v9; being repeated on v21, see STATUS) **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_*.jpg`). Measured 379 s / 175 s / 174 s per frame on 4 shared container CPU threads (the forest hook is the heaviest set) |
+| Render check: full-res frames from the packed v21 file (hook f31, end f2701) | **PASS**: none black, empty or pink; content matches the preview (`checks/render_check_v21_*.jpg`, side by side in `render_check_v21_vs_preview.jpg`). 326 s / 166 s per frame on 4 shared container CPU threads (the forest hook is the heaviest set) |
 | Packed size | 94.1 MB, md5 c8d93b29e83ece480c5ba6d9c4de3cbf (build v21) |
 
 Render check: PASS

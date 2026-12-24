@@ -150,5 +150,5 @@ Faults and fixes (build v10, md5 1132d438…):
 - Watched the assembled preview start to finish (contact pages of every 2nd frame of the MP4: grade, captions, credit line, end card).
 - Delivered: `RealWinnie_v201_60fps.blend` v21 (94.1 MB, md5 c8d93b29e83ece480c5ba6d9c4de3cbf; open PASS, seat 0, limb 0),
   `RealWinnie_v201_preview.mp4` (540×960 30 fps, 46.0 s, VO+SFX+captions), `RealWinnie_v201_2K.mp4` (1440×2560, 65 MB).
-- Still running: full-res render check of the v21 package (hook f31 + end f2701), result appended here.
+- Full-res render check of the v21 package: hook f31 326 s, end f2701 166 s (4 threads); both match the preview, none black/pink.
 - Deadline note: finals land ~10 min after the 3-hour target; the extra hook iterations (bear readable, cub not clipping) took it.
