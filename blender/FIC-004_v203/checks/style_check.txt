@@ -1,5 +1,5 @@
-blender/FIC-004_v202/FIC-004_v202_preview.mp4
-  pass mean saturation: 0.462 (reference ≥ 0.3)
+blender/FIC-004_v203/FIC-004_v203_preview.mp4
+  pass mean saturation: 0.458 (reference ≥ 0.3)
   pass share of vivid pixels (sat>0.5): 0.447 (reference ≥ 0.15)
   pass contrast (luma std): 0.196 (reference ≥ 0.185)
   pass share of bright highlights (luma>0.85): 0.004 (reference ≥ 0.003)

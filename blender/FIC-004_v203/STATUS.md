@@ -262,3 +262,12 @@ Fixes, in `scripts/fix_v202.py` + `review/cam_patch13.json`, applied to the v201
 1. **MAIN's close-ups at 0:22.25–0:22.5 and 0:41.25–0:42.0** (film f1310–1365, f2450–2543): replaced by a constant medium close-up. Same view direction, the head 1.6–1.7 m away at 65 mm, aim dropped 12 cm so the head sits high in frame. The camera no longer pushes in toward the eyes. Test frames show natural proportions.
 2. **The girl's face at 0:30.25–0:31.5** (low shot f1813–1901): a soft low front fill (40 W area light, invisible to camera) takes her eyes out of the sun's shadow, and the shot is framed wider (38–44 mm, was 50–60).
 - Built from the v201 package with `scripts/fix_v203.py` + `review/cam_patch13.json`. Re-rendering only f1309–1367, f1813–1901 and f2447–2547 (about 100 preview frames).
+
+## 22:03 UTC: v203 rendered, assembled and checked
+- Re-rendered f1309–1367, f1813–1901 and f2447–2547 (126 preview frames), and watched every new frame on contact sheets and in the assembled preview.
+  - MAIN: a steady medium close-up (head to chest) at 65 mm, natural proportions, no huge brows or squashed features.
+  - Girl: framed wider and lit on her face, so her eyes no longer sit in shadow.
+- The rest of the film is frame-identical to v202, which was watched in full. `checks/full_watch` holds the v203 contact pages (all 1608 frames).
+- **style_check:** PASS 5/5. Preview audio peak −6.21 dBFS.
+- **Package:** `FIC-004_v203_60fps.blend` 94.3 MB (factory-startup safe), `FIC-004_v203_preview.mp4`, `FIC-004_v203_2K.mp4`.
+- **Not READY:** a person still needs to listen to the audio mix.
