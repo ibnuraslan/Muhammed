@@ -1,4 +1,4 @@
-"""(from C27) SUR-001 captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
+"""(from C27 via SUR-001) WTF-005 captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
 Montserrat ExtraBold, all lowercase as spoken, 2-4 words, ONE line, font px = H*0.034, white fill, 1 px dark stroke,
 soft drop shadow (+1,+3 px, blur 3, black 80%), centred, text top at y = H*0.765. 2K: all values x2.667.
 Each chunk is drawn once as a transparent overlay PNG per size; assemble_preview.sh composites them with ffmpeg.
@@ -16,14 +16,10 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """the knife went|straight through|his right eye|and buried itself|deep inside|his brain|but instead|of collapsing|the man|kept talking|
-he could answer|questions and move|his arms and legs|and the knife|was still sticking|out of his face|doctors scanned|his head and found|
-the blade had gone|through his brain|stopping dangerously|close to|a major artery|they couldn't|just pull it out|because even|
-the slightest movement|could slice|the artery open|inside his skull|so surgeons removed|part of his skull|around the blade|giving them access|
-to the blood vessels|beside it|then they began|sliding the knife|backwards through|the exact path|it had entered|millimeter by|millimeter|
-because if the blade|shifted sideways|even once|it could cut|into the artery|eventually the entire|knife was pulled free|then the doctors|
-had to wait|because surviving|the surgery didn't|mean his brain|still worked|but the next morning|he opened his eyes|he could speak|normally|
-he could understand|everything around him|and he could still|move his arms|and legs"""
+CHUNKS = """this microscopic creature|grows a smaller|version of itself|inside its own body|but before|the baby|is even born|it can start|
+developing another|baby inside itself|so under|a microscope|scientists could see|three generations|of the same creature|living inside|one another|
+and when|the offspring|are ready|to come out|the mother's body|bursts open|releasing babies|that are already|carrying babies|of their own|
+meaning this creature|can become|a grandmother|before it has|even given birth"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n
@@ -66,8 +62,8 @@ for W, H in ((540, 960), (1440, 2560)):
     open(os.path.join(OUT, f"filter_{W}.txt"), "w").write(";\n".join(g))
     if W == 540: wmax = max(ws)
 # CC-BY credit line (client rule): small, centred under the captions, shown 5 s from (end - 10 s) to (end - 5 s)
-END_S = float(os.environ.get('FILM_END_S', '62.4'))
-CREDIT = ('3D models CC BY 4.0 (Sketchfab): The Center for Digital Humanities UArizona, Somar52, foxart3d, Oldmode, Yu, FrankJohansson')
+END_S = float(os.environ.get('FILM_END_S', '29.0'))
+CREDIT = ('3D models CC BY 4.0 (Sketchfab): lionclaw0612, Konstantin_Keller, Naked Singularity Studio, Filip')
 for W, H in ((540, 960), (1440, 2560)):
     k = H / 960.0; font = ImageFont.truetype(FP, max(8, round(H * 0.0125)))
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -81,3 +77,15 @@ for W, H in ((540, 960), (1440, 2560)):
     open(f, 'w').write(g)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
 print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)
+
+# DA KRAS FILMS logo (plan S10): top area, 26.6-28.5 s, clear of the captions
+from PIL import Image as _I
+LOGO = os.path.join(os.path.dirname(FP), "..", "brand", "DaKrasFilms_logo_white.png")
+for W, H in ((540, 960), (1440, 2560)):
+    lg = _I.open(LOGO).convert("RGBA"); s_ = 0.46 * W / lg.width; lg = lg.resize((round(lg.width * s_), round(lg.height * s_)), _I.LANCZOS)
+    im = _I.new("RGBA", (W, H), (0, 0, 0, 0)); im.paste(lg, ((W - lg.width) // 2, round(H * 0.06)), lg)
+    n = len(caps) + 2; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
+    f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
+    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,26.600,28.500)'[v{n}]"
+    open(f, 'w').write(g)
+print("LOGO overlay 26.6-28.5 s")

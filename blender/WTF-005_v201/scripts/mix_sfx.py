@@ -2,7 +2,7 @@
 python3 mix_sfx.py SFX_DIR VO.mp3|none OUT.wav [FEND]   (cue frames are film frames at 60 fps; plan timing until the VO lands)"""
 import sys, os, subprocess, numpy as np, wave
 SR = 48000
-SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; FEND = int(sys.argv[4]) if len(sys.argv) > 4 else 5301
+SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; FEND = int(sys.argv[4]) if len(sys.argv) > 4 else 1740
 ANCH = sys.argv[5] if len(sys.argv) > 5 else None          # retime anchors: cue frames are warped like the keyframes
 import json
 if ANCH:
@@ -37,18 +37,18 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((warp(frame) - 1) / 60 * SR); j = min(N, i + len(x))
     if i < N: mix[i:j] += x[:j - i]
 C = []
-# vitals monitor beep (the monitor is on screen in the OR) and the ward monitor beep, every 50 f
-C += [(f, 'beep', -30) for f in range(120, 1750, 50)] + [(f, 'beep', -31) for f in range(2540, 3520, 50)]
-C += [(f, 'beep', -31) for f in range(3600, 4800, 72)]
-# cloth on visible moves: head shift, gesture, nods, arm lift, reach/withdraw, ward head turn, arm lift, feet, thumbs-up
-C += [(f, 'cloth', -26) for f in (40, 540, 660, 690, 1610, 1700, 3700, 4200, 4560, 5155)] + [(f, 'cloth2', -27) for f in (560, 760, 815, 4070, 4330, 4605, 4700)]
-# UI pops on visible devices: sticker panel in/out, eye ring, brain regions on the ward monitor
-C += [(247, 'pop', -21), (366, 'pop', -24), (148, 'pop', -26), (5113, 'pop', -22), (5137, 'pop', -22), (5161, 'pop', -21)]
-# table back lowers (motor), gantry start button, gantry roll + rotor hum, camera whips and portal push-throughs
-C += [(1000, 'motor', -28, 0.5, 1.6), (1110, 'click', -18), (1125, 'roll', -22, 1.0, 1.8), (1140, 'hum', -27, 0.0, 2.2)]
-C += [(1278, 'whoosh', -17), (1292, 'hum', -29, 0.5, 1.8), (1588, 'whoosh', -18), (1796, 'whoosh2', -18), (2506, 'whoosh2', -18), (3536, 'whoosh2', -18)]
-# the knife: glove creak on the grip, faint steel slide as it moves, clear of the eye, glove release
-C += [(2600, 'glove', -27, 0.0, 0.8), (2650, 'metal', -32, 0.0, 1.2), (2905, 'metal', -30, 0.2, 1.0), (3455, 'metal', -24, 0.0, 1.2), (3505, 'glove', -27, 0.3, 0.6)]
+# WTF-005 (VO-timed film frames). Visible sources only: the knob, MAIN's clothes/laugh, camera moves (soft air), the tag pops,
+# the gel colony (growth bloop, cell divisions, bulge squish, tear pop, bubbles, babies swishing out), the monitor card flip.
+C += [(1, 'whoosh2', -26), (8, 'knob', -22, 0.0, 0.5), (30, 'knob', -23, 0.0, 0.5), (40, 'cloth', -27)]
+C += [(85, 'whoosh2', -23), (140, 'tick', -21), (242, 'tick', -21), (255, 'bloop', -22)]
+C += [(317, 'whoosh2', -25), (440, 'whoosh2', -25), (497, 'tick', -21), (506, 'bloop', -24), (542, 'bloop', -24), (578, 'bloop', -24)]
+C += [(647, 'whoosh2', -25), (655, 'cloth', -25), (700, 'whoosh', -27), (735, 'cloth', -27)]
+C += [(792, 'whoosh2', -23), (800, 'tick', -21), (818, 'tick', -21), (836, 'tick', -21)]
+C += [(1028, 'cloth', -25)]
+C += [(1150, 'squish', -20), (1188, 'tear', -16), (1192, 'whoosh2', -22), (1194, 'bubbles', -22), (1212, 'bubbles2', -24)]
+C += [(f, 'swish', -25) for f in (1205, 1223, 1241, 1259)] + [(1275, 'tick', -21), (1300, 'whoosh2', -25), (1349, 'tick', -21)]
+C += [(1462, 'whoosh2', -24), (1470, 'tick', -21), (1480, 'tick', -21), (1490, 'tick', -21)]
+C += [(1559, 'flip', -18), (1574, 'laugh_m', -25), (1578, 'cloth', -27), (1680, 'whoosh2', -24)]
 for c in C: cue(*c)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk
