@@ -75,3 +75,8 @@
 - Both faults are inside f1–741 only, so the helpers' ranges 2–4 from the pushed package stay valid except 697–741, which this
   session re-renders. Build 8 → retime → film9 running; then this session renders 1–741 (≈ 370 preview frames, ETA ≈ 01:50 UTC).
 - The packed .blend will be re-pushed from build 9 (same split-part scheme) before the client package is final.
+
+## 00:20 UTC
+- Build 9 package re-pushed (b57a4da; factory-startup check clean). Range 1 (1–741) re-rendering from build 9: 152/371 frames,
+  ~6 frames/min (2 workers) → ETA ≈ 00:55 UTC. Watched so far: menu hook (arm now stays below the head), chef MCU, smirk.
+- No helper segments on the branch yet. As a fallback this session also started range 4 (2089–2781) locally (third worker).
