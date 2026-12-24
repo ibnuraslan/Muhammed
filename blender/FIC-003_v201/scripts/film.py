@@ -607,6 +607,7 @@ hinv = HL.inverted(); bpy.context.view_layer.update()
 for o in [o for o in bpy.data.collections['MINT'].all_objects if o.type == 'MESH']:
     bb = [hinv @ (o.matrix_world @ V(c)) for c in o.bound_box]
     if min(p.x for p in bb) > 3.05 and max(p.z for p in bb) < 3.05 and min(p.z for p in bb) > 1.0 and min(p.y for p in bb) > -2.1 and max(p.y for p in bb) < 0.7:
-        show_ranges(o, [(1, 2352), (2533, FEND)])
+        if o.name.startswith('Cube_3_6'): continue           # keep the clear glass (his palm rests on it)
+        show_ranges(o, [(1, 2130), (2533, FEND)])            # mullions/frame bars hidden while we look out (pillar blockers)
 sc['ROOTK_DONE'] = 1
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cam.py')).read())

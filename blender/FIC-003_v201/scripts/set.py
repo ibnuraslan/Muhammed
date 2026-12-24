@@ -578,7 +578,7 @@ for o in hms:
         bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free()
 teal = smat('TealDoor', '#178A86', 0.35)
 H5 = home_piv.matrix_world @ Matrix.Translation(HOFF)
-home_door = door_leaf('HomeDoor', 1.06, 2.18, 0.05, teal, C_HOME, None, H5 @ Matrix.Translation(V((3.40, 0.22, 1.53))), parent=home_piv)
+home_door = door_leaf('HomeDoor', 1.16, 2.20, 0.05, teal, C_HOME, None, H5 @ Matrix.Translation(V((3.40, 0.13, 1.52))), parent=home_piv)
 # warm hall behind the door: emissive back wall + warm light
 bpy.ops.mesh.primitive_plane_add(size=1); hb = bpy.context.active_object; hb.name = 'HomeHallGlow'; link_to(hb, C_HOME)
 hb.scale = (1.0, 1.6, 2.4); hb.parent = HF; hb.location = (2.3, 0.9, 2.65); hb.rotation_euler = (0, math.radians(90), 0)
