@@ -204,3 +204,17 @@ Plan:
 - Range 1 (317–1765): 382/725 frames. Office done; street, café and apartment rendering at ~12–17 s/frame. **ETA ≈ 02:50 UTC.**
 - Helper segments for ranges 2–4: none on the branch yet. RENDER_READY.md and the chunked render_range.sh are pushed.
 - Deliverable blend: the packed final (309 MB, with unused shape keys, the hidden source rig and PNG bulk removed) goes up as parts + join script. The ≤95 MB limit applies to the 2K video.
+
+## 02:25 UTC (T+14:38)
+- **Packaging bug found and fixed.** package.py (inherited from C27) changed the look of the delivered file:
+  - it de-duplicated images by file name/path, which swapped GLB-packed textures that share names;
+  - it re-encoded textures to JPEG.
+  - Result: character close-ups rendered differently from the build (mean 6.8/255 on face/eyes).
+  - Found by rendering f1131 from the packed file against the build and bisecting every package step.
+  - Now: no dedupe and no re-encode by default; the packed file renders identically (0.01/255).
+  - **The build-15 parts pushed at 23:42 had this fault. They are replaced by the faithful build-16q package (8 parts, join_blend.sh verified, sha256 in RENDER_READY.md).** Any helper segment rendered from the old parts must be re-rendered.
+- Fixed by watching: the café phone shot cut the friend's face at the eyes. It now uses a wider lens with his whole head in frame.
+- Range 1: 566/725 frames, ETA ≈ 03:00 UTC. Booth segment seg_1_315.mkv pushed.
+- No helper segments on the branch. Unless segments appear, this session continues with range 2 after range 1.
+  - Ranges 2–4 alone = ~2170 frames × ~15 s ≈ 9 h on 4 cores.
+- The client's 3-hour window (~02:05) has passed without a full watched preview. Nothing will be delivered before every frame is watched.
