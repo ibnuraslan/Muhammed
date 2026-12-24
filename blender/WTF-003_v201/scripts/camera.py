@@ -22,7 +22,9 @@ LS = LAST_ST.location.copy()
 ck(1, LS + V((-0.21, -0.17, 0.07)), LS + V((0.02, 0.0, 0.012)), 45, 11)
 ck(30, LS + V((-0.24, -0.12, 0.08)), LS + V((0.02, 0.01, 0.02)), 44, 11)
 sc.frame_set(60); vl.update(); SF = face(SRIG, SR, 60)
-ck(62, LS + V((-0.38, -0.34, 0.30)), (LS + SF) / 2 + V((0, 0, 0.05)), 32, 8)
+ck(62, SF + V((-0.45, -0.30, 0.02)), SF + V((0.0, 0.0, -0.06)), 40, 8)
+MF86 = face(MRIG, MR, 86)
+ck(86, MF86 + V((-0.50, -0.30, 0.55)), MF86 + V((0.05, -0.15, 0.0)), 34, 8)
 MF = face(MRIG, MR, 110)
 ck(108, MF + V((-0.42, -0.10, 0.62)), MF + V((0.10, -0.12, -0.08)), 30, 8)
 ck(150, MF + V((-0.62, -0.50, 0.30)), MF + V((0.06, 0.16, 0.18)), 30, 8)
@@ -144,6 +146,11 @@ def key_camera():
                 k.interpolation = 'CONSTANT' if int(round(k.co.x)) + 1 in WHIPS else 'LINEAR'
 key_camera()
 print('WHIPS', WHIPS)
+# the car card faces the camera while it is up (its face plane normal is the card's -Y)
+for f in (142, 177, 212):
+    sc.frame_set(f); vl.update()
+    CARD.rotation_mode = 'QUATERNION'; CARD.rotation_quaternion = (cam.matrix_world.translation - CARD.matrix_world.translation).to_track_quat('-Y', 'Z')
+    CARD.keyframe_insert('rotation_quaternion', frame=f)
 
 for l_ in [o for o in OB if o.type == 'LIGHT']:
     l_.visible_camera = False

@@ -102,7 +102,7 @@ def mug_palm(mug_base):                     # right palm on the mug's -X side, m
 FING_MUG = V((0.15, -1.0, 0.0)); PALM_MUG = V((1.0, 0.0, 0.0))
 POLE_R = V((-0.25, -0.55, 1.0))             # root space: elbow out/back
 G0, G1, G2, G3, G4 = fk + 10, fk + 30, fk + 76, fk + 100, fk + 112          # reach, grab-lift, hold.., set down, release
-LIFT = V((KIT.x - 0.12, ISL_Y0 - 0.06 - 0.10, 1.13))
+LIFT = V((KIT.x - 0.14, ISL_Y0 + 0.02, 1.08))           # close to the chest, elbow bent (was a straight-arm hold)
 # arms idle on the counter (left hand flat on the top; right hand near the mug)
 def left_counter(f, x=0.20, y=-0.36):
     hand_world(IKM, MR, 'L', f, V((KIT.x + x, KIT.y + y, ISL_TOP + 0.012)), V((0.1, -1, 0)), V((0, 0, -1)), V((0.3, 0.6, 1.0)))
@@ -203,10 +203,13 @@ for f in (1, WH['s3'], WH['s10'], WH['s11b'], FEND): stand_legs(SRIG, f)
 def stitch_anim(f0, done=True):
     ls = LAST_ST.location
     seq = [(f0, ls + V((0.07, 0.0, 0.13)), 'cup'), (f0 + 25, ls + V((0.10, 0.02, 0.17)), 'cup'), (f0 + 50, ls + V((0.13, 0.03, 0.22)), 'cup'),
-           (f0 + 62, ls + V((0.13, 0.03, 0.22)), 'cup'), (f0 + 75, ls + V((0.16, 0.06, 0.24)), 'relaxed')]
+           (f0 + 62, ls + V((0.13, 0.03, 0.22)), 'cup')]
     for f, pc, g in seq:
         hand_world(IKS, SR, 'R', f, pc, V((-0.8, 0.2, -0.5)), V((0.0, -0.3, -1.0)), V((SX + 0.2, INC_Y - 0.7, 1.1)))
         grip(SRIG, f, 'R', g)
+    for f in (f0 + 82, f0 + 140):                      # then rests flat on the drape, clear of the field (no hand left hanging)
+        hand_world(IKS, SR, 'R', f, V((0.20, INC_Y - 0.24, PZ + 0.0)), V((-0.9, -0.3, 0)), V((0, 0, -1)), V((SX + 0.2, INC_Y - 0.7, 1.1)))
+        grip(SRIG, f, 'R', 'flat')
     # left hand rests on the drape edge beside the field (flat), clear of the patient's body midline
     for f in (f0, f0 + 120):
         hand_world(IKS, SR, 'L', f, V((0.20, INC_Y + 0.27, PZ + 0.0)), V((-0.9, 0.3, 0)), V((0, 0, -1)), V((SX + 0.2, INC_Y + 0.7, 1.1)))

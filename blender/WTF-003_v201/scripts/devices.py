@@ -140,7 +140,7 @@ if BT:
         if o.type == 'MESH' and not o.hide_render: show_ranges(o, [(WH['s11'], WH['s11b'] - 1)], FEND)
 
 # ---- eye tape while MAIN is under anaesthesia (both OR surgeries): two small white strips on the closed lids, on the head bone
-M_TAPE = mat_basic('EyeTape', '#F4F1EA', rough=0.6)
+M_TAPE = mat_basic('EyeTape', '#E7C3A1', rough=0.55)          # skin-tone medical tape (white read as blank eyes)
 sc.frame_set(110); vl.update()
 c_, fr_, rt_, up_ = basis(MRIG, MR, 110) if 'basis' in globals() else (None, None, None, None)
 Rm_ = MR.matrix_world.to_3x3(); frw = (Rm_ @ V((1, 0, 0))).normalized()

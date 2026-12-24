@@ -10,11 +10,11 @@ BL=${BLENDER:-/opt/blender/blender-5.2.2-linux-x64/blender}
 T=${THREADS:-0}
 [ $((A % 2)) -eq 0 ] && A=$((A + 1))
 OUT="$HERE/segments/frames_${A}_${Z}"; mkdir -p "$OUT"
-"$BL" -b --factory-startup "$HERE/WTF-003_v201_60fps.blend" -t $T --python-expr "
+SPP=${SPP:-2} "$BL" -b --factory-startup "$HERE/WTF-003_v201_60fps.blend" -t $T --python-expr "
 import bpy, os, time
 sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
-sc.cycles.samples = 3; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+sc.cycles.samples = int(os.environ.get('SPP', '2')); sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
 r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = 0.5; r.motion_blur_position = 'START'
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 95
