@@ -14,3 +14,21 @@ Branch `claude/wtf-009-v201`. Nothing has been sent to the client. No paid rende
 - Test sheets fixed: camera passing through cells (GN shrinks instances within ~2 units of the lens), clot buried under the cell pile
   (thin pile only), black seam on the cells, black coil before switch-on, field rings cutting through the robots (rings moved inward).
 - Captions (client style), VO+SFX mix (51 visible-source cues, peak −6.4 dBFS), end card overlay ready.
+
+## 10:20 UTC
+- Proxy (270 px, every 8th frame) watched start to finish; fixes: S1 face visible from frame 1, S2 camera kept above the robots' drift,
+  S5/S7 end framings keep MAIN's head, S6 camera off the wall (robots no longer pass the lens), field rings replaced by rotating cyan
+  dash bands painted on the artery wall (no geometry near the lens or the robots), medicine deeper amber, bigger 6× tag, 1× moved off it.
+- Limb check (arms/hands vs torso/head/legs, arm vs arm, hands vs bench/box/dial/tubes/ring, every 4th frame in frustum): 0 hits after
+  two fixes (fingers over the control box edge in S5; right hand behind the clear tubes in S7 → now on the box top).
+- Glass tubes re-shaded (they read as metal). Style gate with the per-shot grade in `scripts/assemble.sh`: PASS 4/5 (contrast 0.167 low).
+- Final preview package md5 042c3ee81a91c2baeb642b9a967dc7a5 (27.6 MB, factory-startup OK, VO packed). RENDER_READY.md written.
+- Split render: range 1 here (16 s lab / 21–30 s artery frames at 540×960; ETA 11:25), helper sessions started 10:13 for ranges
+  2 (505–1007), 3 (1009–1511), 4 (1513–2014). S1 (f1–157) will be re-rendered here from the final package (glass change) and spliced.
+
+## 10:55 UTC (hourly status)
+- Range 1 (f1–503) here: frame 323/503, measured 16 s/frame (lab) and 24–28 s/frame (artery) at 540×960 → ETA 11:40, then S1
+  (f1–157) re-render from the final package (~20 min, ETA 12:00).
+- Helpers (started 10:13, rendering since ~10:22): ranges 2, 3, 4 → expected 12:00–12:20 at the same speed.
+- Assembly dry-run on the proxy OK (grade, captions, end card overlay with logo + CC-BY line on the moving tail, VO+SFX mux).
+- Then: concatenate, WATCH EVERY FRAME, fix ranges if needed, 2K, push.
