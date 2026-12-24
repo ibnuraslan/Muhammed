@@ -79,9 +79,9 @@ def box(name, size, loc, mat=None, bev=0.006, C=C_DEV):
     return o
 glass = bpy.data.materials.new('Glass9'); glass.use_nodes = True
 gp = glass.node_tree.nodes['Principled BSDF']; gp.inputs['Transmission Weight'].default_value = 1.0; gp.inputs['Roughness'].default_value = 0.04
-gp.inputs['IOR'].default_value = 1.45; gp.inputs['Base Color'].default_value = (*srgb('#eafcff'), 1)
-plasma = mat_basic('Plasma9', '#ffd9c2', rough=0.2); pp = plasma.node_tree.nodes['Principled BSDF']
-pp.inputs['Transmission Weight'].default_value = 0.85; pp.inputs['IOR'].default_value = 1.33
+gp.inputs['IOR'].default_value = 1.08; gp.inputs['Base Color'].default_value = (*srgb('#f2feff'), 1); gp.inputs['Specular IOR Level'].default_value = 0.6
+plasma = mat_basic('Plasma9', '#ffe6d8', rough=0.15); pp = plasma.node_tree.nodes['Principled BSDF']
+pp.inputs['Transmission Weight'].default_value = 0.9; pp.inputs['IOR'].default_value = 1.02
 white = mat_basic('DevWhite', '#f4f7f8', rough=0.35, coat=0.4)
 teal = mat_basic('DevTeal', '#14a8b8', rough=0.3, coat=0.5)
 clotm = mat_basic('LabClot', '#8e0a1e', rough=0.45, coat=0.3)
@@ -142,7 +142,7 @@ def tag_text(name, txt, loc, col, size):
     o = bpy.data.objects.new(name, cu); C_DEV.objects.link(o); o.location = loc; o.rotation_euler = (math.pi / 2, 0, math.radians(90 - 28))
     o.data.materials.append(emit_mat(name + 'M', col, 5.0)); return o
 T6 = tag_text('Tag_6x', '6\u00d7', TA + V((0.02, 0.06, 0.06)), '#a8ff3e', 0.11)
-T1 = tag_text('Tag_1x', '1\u00d7', TB + V((0.0, 0.06, 0.07)), '#ffffff', 0.05)
+T1 = tag_text('Tag_1x', '1\u00d7', TB + V((0.0, -0.12, 0.075)), '#ffffff', 0.06)
 def pop(o, f, s1=1.0):
     for ff, s in ((f - 1, 0.0), (f, 0.0), (f + 8, 1.18 * s1), (f + 14, 0.95 * s1), (f + 20, s1)):
         o.scale = (s, s, s); o.keyframe_insert('scale', frame=ff)
@@ -243,7 +243,7 @@ for f, t in ((890, 0), (912, 22)):
 # S7: both palms flat on the bench edge (hands apart)
 for f in (1511, 1640, 1735, 1800, 1880, FEND):
     bpy.context.scene.frame_set(f)
-    palm_down('L', f, (0.44, DY + 0.30, top + 0.032), (0.9, 0.4, 0)); palm_down('R', f, (0.44, DY - 0.12, top + 0.032), (1, 0.2, 0))
+    palm_down('L', f, (0.44, DY + 0.30, top + 0.032), (0.9, 0.4, 0)); palm_down('R', f, (0.44, DY - 0.31, top + 0.09 + 0.032), (1, 0.1, 0))
 grip(MRIG, 1511, 'R', 'flat'); grip(MRIG, 1511, 'L', 'flat')
 set_interp(MRIG, 'BEZIER')
 for s in 'LR':
