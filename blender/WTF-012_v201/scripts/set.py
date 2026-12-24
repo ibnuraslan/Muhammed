@@ -188,7 +188,7 @@ for gi, (ox, oy) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)]):
     m_.blend_method = 'BLEND' if hasattr(m_, 'blend_method') else None
     # glow = emission mixed with transparent so the film reads under it
     Nn = m_.node_tree.nodes; Ln = m_.node_tree.links
-    Nn['E'].inputs['Strength'].default_value = 8.0
+    Nn['E'].inputs['Strength'].default_value = 2.2
     tr = Nn.new('ShaderNodeBsdfTransparent'); mx = Nn.new('ShaderNodeMixShader'); mx.name = 'ZMIX'; mx.inputs[0].default_value = 0.0
     Ln.new(tr.outputs[0], mx.inputs[1]); Ln.new(Nn['E'].outputs[0], mx.inputs[2]); Ln.new(mx.outputs[0], Nn['Material Output'].inputs[0])
     z.data.materials.append(m_)

@@ -28,3 +28,13 @@ Branch `claude/wtf-012-v201`. Nothing has been sent to the client. No paid rende
   (a lens blocker plus a no-head fault). Fixed with an extra camera key at 2.15 s that swings right, clear of him, before descending to the chip.
   The package was re-pushed (camera only; the PCHIP neighbours 0-4.4 s change slightly, so range 1 restarted from scratch; ranges 2-4 are unaffected).
 - Hook frames (0-1.6 s): bright ECU, readable eyes, expressions change. Chip macro 2.6-5.4 s: clean, readable.
+
+## 01:20 UTC (watched range 1 complete + range 2 to 14.3 s)
+- Range 1 (f1-519) watched page by page: clean (hook ECU, chip macro, ribbon move, game monitor boot/idle). Segment pushed.
+- Fault in range 2: 13.5-14.3 s, the chip->MAIN move whipped past his left arm (shoulder fills the frame, head cut, ~0.3 s, heavy blur).
+  Fixed with a key at 13.85 s that pulls out front-right before approaching him (chip key moved to 13.2 s for a slower move).
+- A camera-to-body proximity scan over the whole film (`checks`: every 3rd frame, bones within 0.62 m) found the camera passing THROUGH MAIN
+  at 23.3-23.8 s (0.18 m). Fixed before rendering (detour key at 23.35 s). The remaining flags are frames where the camera is near a body but
+  looks away from it (chip/tube macros), confirmed in the renders.
+- Electrode-group glows rendered as white squares (AgX clipped the emission) -> emission 8 -> 2.2, now read cyan.
+- Re-packed; range 2 re-renders from f655 (8.7-10.9 s kept), ranges 3-4 unaffected so far (not rendered yet).

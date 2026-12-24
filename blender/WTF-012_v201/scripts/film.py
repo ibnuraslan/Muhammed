@@ -217,13 +217,15 @@ K = [
  (8.28, SG + V((0.00, -0.88, 0.0)), SG, 35, 11),
  (10.30, SG + V((0.02, -0.80, 0.0)), SG, 35, 11),                                 # enemy appears
  (11.20, CHIP + V((0.16, -0.20, 0.16)), CHIP, 50, 11),                            # signals to groups of cells
- (13.50, CHIP + V((0.10, -0.12, 0.20)), CHIP, 50, 11),
+ (13.20, CHIP + V((0.10, -0.12, 0.20)), CHIP, 50, 11),
+ (13.85, V((0.20, -1.30, 1.45)), V((-0.45, -0.25, 1.38)), 32, 8),            # pull out front-right, clear of MAIN, then to him
  (14.30, HEAD + V((-0.10, -1.10, -0.28)), (HEAD + SN) / 2 + V((0.05, 0, 0.0)), 30, 8),  # how those cells responded (MAIN + culture monitor)
  (16.00, HEAD + V((-0.08, -1.00, -0.26)), (HEAD + SN) / 2 + V((0.05, 0, 0.0)), 30, 8),
  (16.70, SG + V((-0.04, -0.82, 0.0)), SG, 35, 11),                                # turn / move forward / shoot
  (19.20, SG + V((0.00, -0.74, 0.0)), SG, 35, 11),
  (20.00, V((-1.25, -2.00, 1.52)), V((0.0, 0.2, 1.25)), 24, 8),                  # hands-off proof: MAIN + game monitor
  (22.90, V((-1.15, -1.85, 1.52)), V((0.0, 0.2, 1.27)), 24, 8),
+ (23.35, V((0.30, -1.25, 1.50)), V((-0.10, 0.10, 1.10)), 32, 11),            # detour front-right, clear of MAIN
  (23.80, CHIP + V((0.02, -0.10, 0.15)), CHIP, 70, 16),                            # no eyes, ears or hands: the cells
  (25.40, CHIP + V((-0.02, -0.08, 0.13)), CHIP, 70, 16),
  (26.40, V((0.45, -1.75, 1.52)), V((-0.50, -0.10, 1.42)), 30, 8),                         # never inside a human brain
