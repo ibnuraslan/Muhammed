@@ -99,3 +99,8 @@
 - Watched range 2 frames 979-1287 (v5): the push through the doorway put his backpack + the door edge in the lens (f1059-1083),
   the TV shot opened on his backpack and then he drifted past the lens (f1165-1200), the steam was barely visible. Fixed in
   build v6 (pushed), verified on test frames; range 2 frames 1041-1301 re-rendering now. Queue continues after range 2.
+
+## 03:01 UTC
+- Range 2: 251/393 (v6 redo of 1041-1301 in progress). Interior frames ~3 frames/min. Revised ETA: range 2 ~03:50,
+  range 3 ~05:40, range 4 ~07:30, range-1 redo ~08:20, then assembly + full watch + 2K. The 4-hour deadline (~03:13) is
+  missed: no helper segments arrived and I cannot message the director session from here.
