@@ -33,3 +33,13 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
 ## 00:55 UTC
 - Range 1 done at ~7.3 s/frame; watched it (hook + scan, X-ray monitor + ring, OLDER, push into the monitor onto the stage): no faults found.
 - Local speed makes helpers unnecessary (all ranges ≈ 02:10 UTC), so the three pending helper sessions were archived (no duplicate renders).
+
+## 02:05 UTC
+- 00:56: the render queue process died with no error (when a scheduled check fired); restarted 01:20 as a tracked job (lost ~25 min).
+- Range 4 watched → fixed and rebuilt (packed file updated, 88.4 MB; ranges 1–3 frames unchanged):
+  - the camera swung low over MAIN out of the monitor (blurred body filling the frame, f1279–1287) → slow pull-back via his left to a wide from
+    the foot end, then onto OLDER and the tray;
+  - the overhead tray macro showed OLDER's legs/torso without his head (f1327–1399) → OLDER moved to the tray's far side (−X, facing it),
+    macro is straight overhead (tray, keys, magnets, logo only); his presenting hand removed (no hover over the keys);
+  - the green "no incision" ring was parented to the bone before its transform updated (it sat at the world origin) → fixed, it reads.
+  Frames 1231–1571 deleted; they re-render after ranges 3 and 2. ETA all frames ≈ 03:20 UTC (about 15–20 min past the 4-hour mark).

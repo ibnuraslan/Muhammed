@@ -81,6 +81,6 @@ sc.frame_set(1520); vl.update()
 spM = MRIG.matrix_world @ MRIG.pose.bones[P + 'Spine'].matrix
 fr_w = MR.matrix_world.to_3x3() @ V((1, 0, 0))
 GR = ring('Dev_BellyRing', 0.13, 0.0035, GREEN, 1500, 1570, loc=spM.translation + fr_w.normalized() * 0.15, normal=fr_w)
-mw = GR.matrix_world.copy(); parent_to_bone(GR, MRIG, 'Spine')
+vl.update()   # MAIN is still during S8 (no bone parent: it read the transform before the update)
 for l_ in [o for o in OB if o.type == 'LIGHT']:
     if not l_.name.startswith('ST_Scope'): l_.visible_camera = False

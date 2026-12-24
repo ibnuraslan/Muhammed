@@ -97,7 +97,7 @@ for o_ in (OB['Gantry_LaserLine'],):
 
 # ================================================================== doctors
 OLD_MON = (0.42, 1.52, -58)          # beside the monitor's left edge, facing it
-OLD_TRAY = (-1.00, 0.26, -95)       # behind the tray, facing the camera side (-Y)
+OLD_TRAY = (-1.47, -0.56, 0)       # behind the tray, facing the camera side (-Y)
 stance(OR_, [(1, *OLD_MON), (P_IN + 1, *OLD_TRAY)])
 SEC_PANEL = (1.48, 0.25, 175)
 SEC_FOOT = (0.62, -1.02, 125)
@@ -110,8 +110,7 @@ hand_local(IKO, 'R', 200, (0.36, -0.22, 1.08), (0.85, 0.15, 0.25), (0.1, 0.25, 1
 hand_local(IKO, 'R', 250, (0.38, -0.21, 1.10), (0.85, 0.15, 0.25), (0.1, 0.25, 1.0), (-0.15, -0.6, 0.95))
 stand_arms(IKO, 300); grip(ORIG, 1, 'R', 'relaxed'); grip(ORIG, 300, 'R', 'relaxed'); grip(ORIG, 1, 'L', 'relaxed'); grip(ORIG, FEND, 'L', 'relaxed')
 # OLDER at the tray: open-hand presentation over the tray on "30 metal keys" (hand 25 cm above the keys, no contact)
-hand_local(IKO, 'L', 1300, (0.34, 0.20, 1.17), (0.75, 0.2, -0.25), (0.2, 0.3, -1.0), (-0.1, 0.6, 0.95)); grip(ORIG, 1300, 'L', 'open')
-hand_local(IKO, 'L', 1400, (0.36, 0.18, 1.17), (0.75, 0.2, -0.25), (0.2, 0.3, -1.0), (-0.1, 0.6, 0.95))
+stand_arms(IKO, 1300); stand_arms(IKO, 1400)
 stand_arms(IKO, 1450); grip(ORIG, 1450, 'L', 'relaxed'); grip(ORIG, 1217, 'R', 'relaxed'); grip(ORIG, FEND, 'R', 'relaxed')
 for f in (1, FEND): grip(SRIG, f, 'R', 'relaxed'); grip(SRIG, f, 'L', 'relaxed')
 for f, p_, y_, t_, ln in [(1, 6, 0, 0, 0), (120, 8, 6, 0, 0), (151, 6, 0, 0, 6), (200, 4, 4, 0, 14), (260, 6, -2, 0, 12), (330, 8, -16, 0, 4),
