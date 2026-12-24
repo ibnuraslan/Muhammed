@@ -18,3 +18,16 @@
   (S3, S4, S6), smoke cards reading as clouds (removed), flame cards, glass, bones, sandbag leaking into the past, an axis line in
   the section cavity, floating drop-in blocks.
 - Packed `WTF-017_v201_60fps.blend` (31.9 MB) + `render_range.sh` + RENDER_READY.md pushed. Range 1 renders here now.
+
+## 11:10 UTC (T+2:18)
+- Split rendering: range 1 (1–535) and 537–803 rendered here (≈ 8.8 s/frame with 2×2-thread workers); helpers rendered 1609–2140
+  and 805–1071 (≈ 4–6 s/frame) and 1073–1607 (≈ 10 s/frame). One helper start (537–1071) was refused by the session limit, so that
+  range was split between this session and a helper.
+- Watched every segment frame by frame as it arrived. Fixed (repacked; unchanged frames verified bit-identical against the first
+  package, so the helper segments stay valid): S5 glass/bones beats hid MAIN behind the jar and the lid hid the bones (re-framed:
+  glass from the right with MAIN beside the jar, bones from a high left angle with MAIN over the jar); S6 showed an empty black
+  mouth (now a steep look in: skeleton + ash ring, MAIN's face over the far rim); rings showed a dark torus on their first/last
+  frame (hidden at zero emission); the jar ring grew through MAIN's legs (smaller); the section drop-away showed sky below the
+  trench (pit floor added); strata showed a black underside while dropping (now grow up from below).
+- Re-rendering only the changed frames (287–329, 379, 405, 445, 565, 871–1213, 1321, 1345, 1681, 1691–1731, 1849–1945, 2075)
+  from the final package; 871–1041 by a helper. Then: splice, VO + SFX + captions, watch the full preview, 2K.
