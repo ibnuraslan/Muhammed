@@ -1,0 +1,25 @@
+{
+ "step": 6,
+ "frames_checked": 563,
+ "hits": {
+  "1183": {
+   "body>PedestalTop": 341
+  },
+  "2365": {
+   "body>Chair": 508
+  },
+  "2371": {
+   "body>Chair": 239
+  }
+ },
+ "ranges": [
+  [
+   1183,
+   1183
+  ],
+  [
+   2365,
+   2371
+  ]
+ ]
+}

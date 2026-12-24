@@ -129,3 +129,12 @@
   assembly + full watch + 2K.
 - Watched the redone f1579–2259: front-facing walk, shrug with the board, the reading shots, the timer counting 0:05 → 0:00
   (readable), the spinning wall clock, the year counter; no dust/web overlays. No new faults.
+
+## 08:45 UTC: preview + 2K delivered to the branch (NOT sent to the client)
+- All redo passes done (1,302 + 51 frames); a pixel scan of every preview frame finds no old sky; segments re-encoded losslessly.
+- `ESC-001_v201_preview.mp4` (540×960, 58.2 s incl. the 2 s credit end card) assembled with the VO, 95 SFX cues and captions,
+  and WATCHED start to finish (699 contact frames at 12 fps, captions burned in). Soft point left as is: at 16–18 s the
+  "100,000" caption sits over the painted "100,000" on the yard (legible, busy).
+- `ESC-001_v201_2K.mp4` 1440×2560 (93.9 MB): a lanczos upscale of the 540 render, not a native 2K render.
+- style_check PASS 5/5; audio peak −6.0 dBFS. Final rig limb check on the packed file: 3 frames, all intended contacts.
+- Full-res render check (1080×1920, final settings, packed file): f2 rendered OK in 488 s on the 4-core CPU; f1700/f3300 running.

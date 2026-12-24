@@ -10,5 +10,5 @@ INP=""; for p in $(ls $CAP/$W/c_*.png | sort); do INP="$INP -i $p"; done
 NC=$(ls $CAP/$W/c_*.png | wc -l)
 PRE=$(mktemp --suffix=.txt); { echo "[0:v]tpad=stop_mode=clone:stop_duration=2[pad];"; sed 's/^\[0:v\]/[pad]/' $CAP/filter_$W.txt; } > $PRE
 ffmpeg -v error -y -i $JOIN $INP -i $AUD -filter_complex_script $PRE -map "[v$NC]" -map $((NC+1)):a \
-  -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest $OUT
+  -c:v libx264 -crf ${CRF:-16} -preset slow -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest $OUT
 rm -f $LIST $JOIN $PRE; echo "FINAL $OUT"
