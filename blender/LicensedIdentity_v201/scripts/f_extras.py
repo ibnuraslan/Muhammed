@@ -52,6 +52,7 @@ def extra(pose, loc, yaw, look_i, scale=1.0, sway=True):
 k = 0
 for mk in RALLY['marks']:
     if (mk - LOC(RO, 1.6, 2.6)).length < 1.0 or (mk - LOC(RO, 2.2, 2.0)).length < 0.9: continue
+    if 0.1 < mk.x - RO.x < 3.0 and 3.1 < mk.y - RO.y < 7.2: continue   # keep the phone-video corridor to the double clear (a crowd face took the push)
     pose = rx.choice(('idle', 'sign', 'cheer', 'phone', 'sign', 'idle'))
     o = extra(pose, mk, 90 + rx.uniform(-25, 25), k)
     if pose == 'sign':
