@@ -59,7 +59,7 @@ for mk in RALLY['marks']:
         pl_.location = o.matrix_world @ V((0.22, 0.0, 2.05)); pl_.rotation_euler = (0, 0, o.rotation_euler.z + math.radians(90))
     k += 1
 for s_ in RALLY['signs'][1:]:
-    if s_.location.z < 1.0: s_.hide_render = True
+    if s_.location.z < 1.0: bpy.data.objects.remove(s_, do_unlink=True)   # unused placard: deleted (a hidden one is re-shown by the preview renderer)
 # street: people on both sidewalks (soft), a group outside the cafe, passers-by who turn on "thief"
 for i, (x, y, yaw, pose) in enumerate(((-6, 6.4, -90, 'talk'), (-5.3, 6.6, 90, 'idle'), (6.5, 6.6, 200, 'phone'), (13.5, 6.7, -80, 'idle'), (15.0, 4.9, 180, 'talk'),
                                        (23.0, 6.9, 250, 'idle'), (26.5, 6.8, 230, 'phone'), (33.0, 6.7, 160, 'look_up'), (34.0, 6.5, 200, 'phone'), (31.5, 4.6, 120, 'idle'),

@@ -30,8 +30,9 @@ ld.location = (0, 0.003, 0.105)
 LAPS = PR.screen_multi('Laptop_Screen', 0.295, 0.185, 0.0031, [U('laptop_search.png'), U('laptop_results_ads.png'), U('laptop_results_cctv.png'), U('laptop_bulletin.png')], C_PROP, 2.0); LAPS.parent = ld; LAPS.rotation_euler = (0, 0, 0)
 LID.rotation_euler = (math.radians(-12), 0, 0)
 # put the laptop on the apartment coffee table (screen toward the couch, +Y), hide the set's GLB laptop + screen
-if APT['laptop']: APT['laptop'].hide_render = True
-APT['lscreen'].hide_render = True
+# deleted, not hidden: the preview renderer re-shows every object of a set (a second FINDFACE laptop appeared)
+if APT['laptop']: bpy.data.objects.remove(APT['laptop'], do_unlink=True)
+bpy.data.objects.remove(APT['lscreen'], do_unlink=True)
 LAP.location = LOC(AO, 0, 0.62, 0.42); LAP.rotation_euler = (0, 0, math.radians(180))
 # pad + EMP monitor atlases on the office set
 PADS = PR.screen_multi('Pad_Screen', 0.12, 0.2, 0.0, [U('pad_idle.png'), U('pad_invalid.png'), U('pad_ok.png')], C_PROP, 2.5)
@@ -903,15 +904,15 @@ print('PERF_DONE')
 # =====================================================================================================================
 CASE0 = OB.get('Case0'); LOGO = OB.get('BoothLogo')
 if CASE0:
-    CASE0.location = LOC(BO, -1.55, 0.62, 0.25); _dd = V((-0.65, 0.30)).normalized()
-    CASE0.rotation_euler = (0, 0, math.atan2(_dd.y, _dd.x) + math.radians(90))
+    CASE0.location = LOC(BO, -1.20, 0.50, 0.25); _dd = V((-0.65, 0.30)).normalized()   # inside the post ring (a truss post cut the logo)
+    CASE0.rotation_euler = (0, 0, math.atan2(_dd.y, _dd.x) - math.radians(90))   # logo side faces INTO the booth (it faced the drapes)
     if LOGO: LOGO.parent = CASE0; LOGO.location = (0, -0.2775, 0.02); LOGO.rotation_euler = (math.radians(90), 0, 0)
 ELI = PR._screen_plane('ElevatorFloor', 0.36, 0.12, 0.0, U('elev_atlas.png'), C_PROP, 3.0, 13)
 ELI.location = OL(EXo, Y0o + 0.075, 2.62); ELI.rotation_euler = (math.radians(90), 0, math.radians(180))
 PR.set_atlas(ELI, 1, 12, 13)
 for k, f in enumerate(range(4640, 4704, 6)): PR.set_atlas(ELI, f, k, 13)
 PR.set_atlas(ELI, 4704, 12, 13)
-EMS.hide_render = True
+bpy.data.objects.remove(EMS, do_unlink=True)   # replaced by EMS2 (deleted, not hidden: see the apartment laptop)
 EMS2 = PR.screen_multi('EmpMonitorAtlas', 0.54, 0.31, 0.0, [U('emp_monitor.png'), U('emp_name.png')], C_PROP, 2.5)
 EMS2.location = OL(0.35, 0.335, DZ + 0.33); EMS2.rotation_euler = (math.radians(90), 0, math.radians(180))
 PR.set_state(EMS2, 1, 0); PR.set_state(EMS2, 5094, 1)
@@ -1119,8 +1120,9 @@ ck(6006, lambda f: LOC(BO, 0.95, -0.60, 1.40), lambda f: LOC(BO, -0.10, 0.0, 1.1
 ck(6050, lambda f: LOC(BO, 0.85, -0.50, 1.38), lambda f: LOC(BO, -0.10, 0.0, 1.12), 34, 4)
 LGP = obj_at(LOGO) if LOGO else (lambda f: LOC(BO, -1.55, 0.62, 0.45))
 vl.update(); LGN = (CASE0.matrix_world.to_3x3() @ V((0, -1, 0))).normalized() if CASE0 else V((0.9, -0.4, 0)).normalized()
-ck(6051, lambda f: LGP(f) + LGN * 0.95 + V((0, 0, 0.30)), LGP, 35, 5.6)
-ck(6113, lambda f: LGP(f) + LGN * 0.55 + V((0, 0, 0.14)), LGP, 42, 5.6)
+LGD = Matrix.Rotation(math.radians(35), 3, 'Z') @ LGN       # 35 deg off the logo's axis: the stool and the stranger sit on it
+ck(6051, lambda f: LGP(f) + LGD * 1.15 + V((0, 0, 0.22)), LGP, 28, 5.6)
+ck(6113, lambda f: LGP(f) + LGD * 1.03 + V((0, 0, 0.15)), LGP, 28, 5.6)   # the whole logo in frame
 sc.frame_set(6080); _lp = LGP(6080)
 LGL = OB.new('LogoKey', bpy.data.lights.new('LogoKey', 'AREA')); sc.collection.objects.link(LGL)
 LGL.location = _lp + LGN * 0.9 + V((0, 0, 0.7)); LGL.data.size = 0.8; LGL.data.energy = 30; LGL.data.color = (1.0, 0.95, 0.9)
