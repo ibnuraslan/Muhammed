@@ -18,7 +18,7 @@ Transcribed every `blender/director/vo/WTF-0*_VO.mp3` (faster-whisper small.en).
 No recording exists for **WTF-008** (sewing needle). This film uses `WTF-008_VO.mp3` (30.67 s, matches the WTF-003 script word
 for word), copied as `WTF-003_v201_VO.mp3`; words in `timing/WTF-003_VO.words.json`.
 
-## 00:55 UTC, Dec 24 (T+1:30): plan, build, split render
+## 00:25 UTC, Dec 24 (T+1:00): plan, build, split render
 - Director plan (fast, audited pass 2 = PASS): `blender/director/plans/WTF-003_PLAN.md` (11 shots, f1–1860). MAIN = the man (lead,
   every shot; 36 → 54 via a greying AGE value), SECOND = 1998 surgeon + 2016 assistant, OLDER = 2016 lead surgeon.
 - The director's VO correction (4edf328) was checked: the new `WTF-003_VO.mp3` is byte-identical to the recording already used here,
@@ -35,4 +35,15 @@ for word), copied as `WTF-003_v201_VO.mp3`; words in `timing/WTF-003_VO.words.js
   walls (OR clamp rescaled to a real 15 cm), forearm pushing into the tee, sleeping eyes showing a white sliver → eye tape.
 - Packed `WTF-003_v201_60fps.blend` 94.4 MB (factory-startup OK, 0 libraries, VO packed, f1–1860, 1080×1920 60 fps).
 - Split render: `render_range.sh` + `RENDER_READY.md`. ~7.5 s/frame (4 threads, persistent data). Range 1 (f1–465) rendering here
-  since 00:55 UTC, ETA ≈ 01:25. If no helper picks up ranges 2–4, this session renders them in order (ETA ≈ 02:55 for all four).
+  since 00:25 UTC. (Clock times in the first version of this entry were wrong by 30 min; corrected.)
+
+## 00:55 UTC (T+1:30): render
+- Three helper sessions were created for ranges 2–4, but the platform refused to start them (session limit). One restart request sent.
+- Watching the first frames found two faults, both fixed and repacked (render restarted): SECOND's pinch grip read as a claw in the
+  hook macro (restaged: the macro frames the stitches and the taut thread; the hand reads at medium distance with a loose cup grip),
+  and SUR's anaesthesia drape arch crossed the abdomen field (hidden).
+- 4 single-thread workers ran out of memory and 2×2 threads was slower than one 4-thread process. A profile showed sampling dominates
+  (6 spp 15 s, 3 spp 10 s, 1 spp 6 s at the heaviest shot) and OIDN gives the same picture at 3 spp in this bright look, so the
+  preview renders at 3 spp. All four ranges are rendering back to back here since 00:51 UTC (est. 6–12 s/frame, ETA ≈ 03:00 for
+  all 930 frames); helper segments, if they appear, are used instead.
+- Captions (34 chunks, CC-BY line at 21–26 s) and the SFX mix (57 visible-source cues, CC0) are built (`scripts/captions.py`, `scripts/mix_sfx.py`).

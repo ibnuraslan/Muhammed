@@ -264,14 +264,14 @@ stand_arms(IKO, WH['s9s'] + 4)
 DROP = 1440
 for i, f in enumerate(range(WH['s10'], 1400, 7)):
     j = 0.02 * math.sin(i * 1.3); k_ = 0.016 * math.cos(i * 2.1)
-    hand_world(IKO, OR_, 'R', f, V((-0.085 - j, INC_Y - 0.06 + k_, PZ + 0.035)), V((0.85, 0.15, -0.5)), V((-0.1, 0, -1)), V((-1.0, -0.4, 1.1)))
-    hand_world(IKO, OR_, 'L', f, V((-0.09 + k_, INC_Y + 0.09 - j, PZ + 0.03)), V((0.85, -0.1, -0.5)), V((-0.1, 0, -1)), V((-1.0, 0.8, 1.1)))
+    hand_world(IKO, OR_, 'R', f, V((-0.10 - j, INC_Y - 0.13 + k_, PZ + 0.035)), V((0.85, -0.1, -0.5)), V((-0.1, 0, -1)), V((-1.0, -0.6, 1.1)))
+    hand_world(IKO, OR_, 'L', f, V((-0.10 + k_, INC_Y + 0.14 - j, PZ + 0.03)), V((0.85, 0.1, -0.5)), V((-0.1, 0, -1)), V((-1.0, 1.0, 1.1)))
     headk(ORIG, f, 30 + 3 * math.sin(i * 0.9), 5 * math.sin(i * 0.6), 0, 22)
 grip(ORIG, WH['s10'], 'R', 'pinch'); grip(ORIG, WH['s10'], 'L', 'pinch')
 # the piece in the pinch: hand-held copy rides on the right hand (Child Of the hand bone) from f1400, swaps into the dish at DROP
 DP_IN = DPB.matrix_world.copy()
 hold_pc = DP_IN.translation + V((0.0, 0.0, 0.13))
-pc_lift = V((-0.30, INC_Y - 0.10, PZ + 0.12))
+pc_lift = V((-0.38, -0.16, PZ + 0.10))
 hand_world(IKO, OR_, 'R', 1400, pc_lift, V((0.6, -0.6, -0.6)), V((0, -0.2, -1)), V((-1.0, -0.6, 1.1)))
 hand_world(IKO, OR_, 'R', 1420, hold_pc + V((0.0, 0.0, 0.0)), V((0.5, -0.7, -0.6)), V((0, -0.2, -1)), V((-1.0, -0.8, 1.1)))
 hand_world(IKO, OR_, 'R', DROP, DP_IN.translation + V((0.0, 0.0, 0.065)), V((0.5, -0.7, -0.6)), V((0, -0.2, -1)), V((-1.0, -0.8, 1.1)))
