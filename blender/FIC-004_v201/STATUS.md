@@ -85,3 +85,5 @@
 - My range 1 (f1–803) is rendering: about 12 s/frame, ETA about 02:55 UTC. Ranges 2–4 are for the helper sessions.
 
 ## 00:13 UTC: range 1 at 155/402 frames (f1-309), about 13 s/frame, ETA about 03:00 UTC. Watched f1-191: clean. No helper segments on the branch yet.
+
+## 00:44 UTC: range 1 at 348/402 (f1-695), watched f1-561 clean. ETA for range 1 about 03:15 UTC. No helper segments on the branch yet.
