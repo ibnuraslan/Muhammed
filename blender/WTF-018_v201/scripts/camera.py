@@ -47,12 +47,13 @@ ck(4, 1420, R(0.8, -5.2, 2.9), mid(dpos4(1420), C0S, 0.5), 28)
 HP4 = lambda f: HERO.matrix_world.translation if False else None
 def hp4(f):
     sc.frame_set(f); bpy.context.view_layer.update(); return HERO.matrix_world.translation.copy()
-ck(4, 1494, hp4(1494) + V((1.0, -2.2, 0.1)), hp4(1494) + V((0.6, 0, 0)), 28)
-ck(4, 1560, hp4(1560) + V((1.3, -1.9, 0.2)), hp4(1560), 30)
-ck(4, 1630, hp4(1630) + V((0.6, -1.5, 0.15)), hp4(1630), 32)
-ck(4, 1700, hp4(1700) + V((0.2, -1.2, 0.0)), hp4(1700), 32)
-ck(4, 1735, hp4(1735) + V((0.6, -1.8, 0.1)), mid(hp4(1735), R(0, 6.0, 4.5), 0.35), 28)
-ck(4, FEND, hp4(FEND) + V((1.4, -3.2, -0.6)), R(-0.5, 7.0, 5.0), 24)
+ck(4, 1460, dpos4(1460) + V((0.5, -4.2, -0.3)), dpos4(1460), 28)
+ck(4, 1500, hp4(1500) + V((0.5, -1.7, 0.05)), mid(hp4(1500), dpos4(1500), 0.3), 29)
+ck(4, 1560, hp4(1560) + V((0.6, -1.7, 0.1)), mid(hp4(1560), dpos4(1560), 0.25), 30)
+ck(4, 1630, hp4(1630) + V((0.4, -1.5, 0.1)), mid(hp4(1630), dpos4(1630), 0.3), 30)
+ck(4, 1700, hp4(1700) + V((0.2, -1.3, 0.0)), hp4(1700), 31)
+ck(4, 1735, hp4(1735) + V((0.8, -2.2, 0.1)), mid(hp4(1735), school_center(1735), 0.35), 28)
+ck(4, FEND, hp4(FEND) + V((1.6, -3.8, -0.4)), mid(dpos4(FEND), school_center(FEND), 0.5), 25)
 
 def key_camera():
     CAM.rotation_mode = 'XYZ'; cd = CAM.data; cd.sensor_fit = 'AUTO'; cd.sensor_width = 36; cd.clip_start = 0.03; cd.clip_end = 400

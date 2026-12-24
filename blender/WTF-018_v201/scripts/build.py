@@ -343,8 +343,6 @@ for i, (x, y) in enumerate(scatter(90, 22)):
         o.location = (RF.x + x + random.uniform(-0.1, 0.1), RF.y + y + random.uniform(-0.1, 0.1), z0)
         o.rotation_euler = (0, 0, random.uniform(0, 6.28)); s = random.uniform(0.7, 1.6); o.scale = (s, s, s)
         if j == 0 and i < 1: o.data.materials.append(gm)
-        wvg = o.modifiers.new('Sway', 'WAVE'); wvg.use_x = True; wvg.use_y = False; wvg.height = 0.02; wvg.width = 0.6; wvg.speed = 0.01; wvg.use_cyclic = True
-        wvg.time_offset = random.uniform(0, 60)
 # reef lights: the shared sun + a soft top area (sun shafts look), a cool fill
 def area(name, energy, size, loc, tgt, col='#ffffff', C=C_REEF):
     l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.size = size; l.color = srgb(col)
@@ -437,8 +435,8 @@ def dol_look(f):
     return None
 dpos2 = bake_path(DOL, DK2, 60, 1010, head='-Y', look=dol_look)
 DK4 = [(1290, R(-9, -6, 4.2)), (1320, R(-6.5, -4.6, 3.8)), (1350, R(-4.0, -4.2, 3.0)), (1380, R(-2.2, -2.2, 3.6)), (1410, R(-0.2, -2.8, 3.1)),
-       (1440, R(1.4, -1.2, 3.5)), (1470, R(2.6, -2.0, 3.0)), (1500, R(3.4, -0.8, 3.2)), (1560, R(3.0, 1.2, 3.6)), (1620, R(1.6, 3.0, 3.8)),
-       (1680, R(0.2, 4.8, 3.8)), (1740, R(-1.4, 6.8, 3.9)), (1790, R(-2.6, 8.4, 4.0))]
+       (1440, R(1.4, -1.2, 3.5)), (1470, R(1.0, 1.0, 3.4)), (1500, R(0.6, 2.6, 3.4)), (1560, R(1.6, 3.0, 3.6)), (1620, R(3.0, 3.4, 3.7)),
+       (1680, R(4.4, 3.8, 3.8)), (1740, R(5.8, 4.6, 3.9)), (1790, R(6.8, 5.4, 4.0))]
 dpos4 = bake_path(DOL, DK4, 1290, 1790, head='-Y')
 DOL.keyframe_insert('location', frame=1011); DOL.keyframe_insert('location', frame=1289)
 set_interp(DOL, 'LINEAR')
@@ -457,15 +455,15 @@ def hero_look(f):
     return None
 hpos = bake_path(HERO, HK, 85, 760, head='Y', up='X', look=hero_look)
 # S4 the full-bellied trevally swims past the camera (belly scaled), from the left
-HK4 = [(1490, R(-3.2, 1.0, 3.2)), (1560, R(-1.4, 1.6, 3.3)), (1640, R(0.4, 2.0, 3.4)), (1720, R(2.2, 2.6, 3.5)), (1780, R(3.6, 3.0, 3.6))]
-bake_path(HERO, HK4, 1490, 1780, head='Y', up='X')
-HERO.keyframe_insert('location', frame=761); HERO.keyframe_insert('location', frame=1489)
-show_ranges(HERO, [(85, 760), (1490, FEND)])
+HK4 = [(1466, R(-0.9, 0.2, 3.0)), (1520, R(1.0, 0.8, 3.1)), (1580, R(2.6, 1.3, 3.3)), (1640, R(4.0, 1.9, 3.4)), (1720, R(5.6, 2.6, 3.5)), (1780, R(6.6, 3.0, 3.6))]
+bake_path(HERO, HK4, 1466, 1780, head='Y', up='X')
+HERO.keyframe_insert('location', frame=761); HERO.keyframe_insert('location', frame=1465)
+show_ranges(HERO, [(85, 760), (1466, FEND)])
 # belly swell (stress, f470-520) then deflate after the burst; full belly in S4.  Fish local: up = X -> belly = -X; scale X/Z
 s0 = HERO.scale.copy()
 def hscale(f, bx, bz=None):
     HERO.scale = (s0.x * bx, s0.y, s0.z * (bz if bz else bx)); HERO.keyframe_insert('scale', frame=f)
-for f, b in ((85, 1.0), (468, 1.0), (490, 1.12), (505, 1.2), (518, 1.28), (524, 1.05), (532, 1.0), (1480, 1.0), (1490, 1.3), (FEND, 1.3)):
+for f, b in ((85, 1.0), (468, 1.0), (490, 1.12), (505, 1.2), (518, 1.28), (524, 1.05), (532, 1.0), (1455, 1.0), (1466, 1.3), (FEND, 1.3)):
     hscale(f, b, 1.0 + (b - 1) * 1.4)
 # trembling (stressed): small fast roll jitter 440-520 on a child-free approach: offset keys on the wave amplitude + speed
 for f, a, sp in ((85, 0.06, 0.016), (222, 0.06, 0.03), (440, 0.07, 0.034), (470, 0.11, 0.05), (520, 0.12, 0.055), (560, 0.05, 0.012), (680, 0.08, 0.04), (760, 0.06, 0.03),
@@ -475,7 +473,7 @@ for f, a, sp in ((85, 0.06, 0.016), (222, 0.06, 0.03), (440, 0.07, 0.034), (470,
 SCH = []
 def school_center(f):
     if f < 1000: return R(0.6 + 0.004 * (f - 85), 0.6, 3.2 + 0.4 * math.sin(f / 90))
-    return R(-2.0 + 0.006 * (f - 1560), 9.0, 4.2 + 0.3 * math.sin(f / 80))
+    return R(6.0 + 0.006 * (f - 1560), 9.5, 4.4 + 0.3 * math.sin(f / 80))
 NS = 160
 offs = []
 for i in range(NS):
