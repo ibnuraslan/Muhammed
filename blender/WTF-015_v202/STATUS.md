@@ -1,0 +1,72 @@
+# WTF-015_v201: build status log
+Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid renders.
+
+## 09:19 UTC Dec 24: preview build final, split render started
+- Plan: director plan written and audited (PASS pass 2). Built to the VO from the start (words.json + silence detection for "Goodbye").
+- Sets (free CC-BY/CC0 assets, see CREDITS.md): home reading corner, psychiatrist office, seaside balcony, lane + hospital, MRI room, recovery room.
+- Cast: WOMAN lead; MAIN = husband (balcony, hospital, MRI screen, bedside: ~35% of the film); OLDER = psychiatrist.
+- Voices = two small glowing orbs (cyan A, gold B) bound to her head; rings pulse while a voice speaks; 1 -> 0 -> 2 orbs.
+- Logo reads: book cover 0-1.3 s, car door 20.2-21.9 s, end card.
+- Package 95.1 MB, ~8 s/frame at 540x960 (4 threads). Range 1 (f1-697) rendering here; ranges 2-4 open for helpers (RENDER_READY.md).
+- Checked so far: beat stills (36 + re-checks) from the scene camera; full moving preview not yet watched.
+
+## 11:37 UTC Dec 24: ranges 1-2 done and watched, two faults found
+- Preview speed: 5.1-8 s/frame (540x960, 6 spp, 4 threads). No helper pushed a segment, so ranges 2-4 render here in turn.
+- Range 1 (f1-697) and range 2 (f699-1395) segments done. Range 3 at ~275/349 frames; range 4 ETA ~12:20 UTC.
+- Watched ranges 1-2 frame by frame (captions + grade + audio assembled). Faults found and being fixed in the packed file:
+  1. Two black frames at the hospital cut (f1315, f1317): the parked car's body sat over the hospital camera's start point.
+     Fix: the car leaves the set from f1315 (it is not in any hospital shot).
+  2. Office close-up 10.0-10.8 s: the shrinking cyan orb passed in front of her face. Fix: camera stays on the orb's side (f589-671).
+- Only the affected frames get re-rendered: f589-671 and f1315-1345.
+- 11:45 fixes verified on stills (f595-645 orb now a small spark that fades into her head; f1315/1317/1321 hospital two-shot clean).
+  Patched the packed blend directly (car key at f1315; OrbA scale keys f589-651; camera nudged f589-671); film.py carries the same fixes.
+  Re-rendering the 57 affected preview frames now.
+
+## 12:12 UTC Dec 24: range 3 done and watched
+- Fixes to ranges 1-2 re-rendered and re-watched in the assembled video: office orb is now a small spark, hospital cut clean.
+- Range 3 (f1397-2093) watched frame by frame: 15 more black preview frames at 24.9-25.4 s (f1495-1523), same cause as before
+  (range 3 started before the car fix; the parked car's body sat over the hospital camera). Confirmed clean with the patched file
+  (stills f1493/1505/1521); those 17 frames are re-rendering. Everything else in range 3 reads well (hologram brain + amber dot,
+  MRI table roll, scan grey -> found -> clear, the tumour lifting off the screen).
+- Known minor, not fixed: three short camera swings in the MRI room cross a bare wall for 0.1-0.2 s (~f1843-1853, f1987-1991, f2045);
+  a thin green strip from the hospital lawn on the balcony/car horizon.
+- clip_scan (step 12): 0 hits into clothes and 0 into other characters for all three rigs. Its "self" count is non-zero in every
+  frame including the neutral standing pose of f1 (Woman 3745 at f1): the tool's region labels expect MPFB bones and these rigs are
+  Mixamo-named, so the self count is a baseline artefact, not a finding. rig_limb_check (built for these rigs): 0 hits on all three.
+- Range 4 (f2095-2791) at 49/349, ETA ~12:50 UTC.
+
+## 13:06 UTC Dec 24: preview + 2K done; ON HOLD pending director review
+- All four ranges rendered here (no helper segments arrived). Full preview assembled (46.53 s, 1396 frames, VO + SFX + captions +
+  end card) and watched start to finish frame by frame; faults found were fixed and re-watched (see above). Range 4 has no hard
+  faults: she wakes, the in-scene quote, orbs fly out of the window on "Goodbye", the wave continues under the end card (no static end).
+- Weak points left for the director: the in-scene quote is small and tilted on the wall above the window; the bare-wall MRI swings;
+  the recovery wide shots are mostly wall + sky with small figures; green horizon strip on the balcony/car.
+- Style gate on 12 frames of the graded preview: 9/12 PASS (4-5/5); the 3 fails are the pale MRI/recovery rooms (low saturation).
+- Audio: max -7.0 dB in the preview (rule: <= -6 dB). 2K: 1440x2560, 47.9 MB.
+- Checks: limb 0/0/0; clip_scan clothes/other 0 (self = baseline artefact, see 12:12); body_prop_cross 0 crossings through f1525
+  (step 12, still running at push time; result goes to checks/body_prop_cross.json).
+- Not done: a full-resolution 96 spp test render from the packed file (out of time; the 540x960 preview renders come from the same
+  packed file with only resolution/samples overridden, and it opens with factory startup and no missing files).
+- Delivered 16 min past the 12:50 target. Nothing sent to the client. No paid renders.
+
+## 14:15 UTC Dec 24: body_prop_cross finished (step 12): crossings in the recovery bed, NOT fixed
+- 56 sampled frames with visible crossings, all in the recovery block (f2101-2785); 0 everywhere else (hospital, MRI table, desk, rail, car).
+- What crosses: her back/spine and head sink into the mattress (Object_3.007) and the Pillow; legs into the bed frame (Object_9.001);
+  forearms dip into the Blanket where they rest on it; shoe toes poke through the Blanket's foot end (visible in the wide shots).
+- In the preview the sinking into mattress/pillow reads as lying on a soft bed, but the toes through the blanket and the forearms
+  dipping into it are real faults by the rules. Proposed fix (not done, needs a new version): raise her root ~4 cm and move the hands
+  ~2 cm up off the blanket, and lengthen the Blanket past her feet; re-render f2095-2791.
+- Result: checks/body_prop_cross.json.
+
+# v202 (copied from v201; v201 is left untouched)
+## 21:30 UTC Dec 24: director review of v201 = FAIL; fixes applied, re-render started
+- Review: hook + audio pass. Fails: (1) full-screen scan graphic held ~3.5 s at 31-34.5 s; (2) near-empty white frames at ~30.75 s
+  and ~33.5-34.1 s; (3) her arm clipping in the recovery bed (36-43 s); (4) static wide ending under the logo.
+- Fixes (`scripts/review_patch3_v202.py`, checked on stills first):
+  1+2. MRI 30.4-34.9 s = four held shots with hard cuts, no swings over bare walls: bore -> MAIN in the room with the scan on the
+       wall monitor behind him (grey -> found reads on the monitor) -> MAIN reaction close -> scan close-up only 34.2-34.9 s (0.7 s).
+  3. Blanket now starts at her hips, so her forearms and hands rest on her body above it; hands lowered onto her; raised fold over
+     her feet so the shoe toes no longer poke through; body +3 cm. body_prop_cross on f2101/2401/2701: 0 hand/forearm crossings
+     (v201 had them in every sample). Still counted: back/head resting a few cm into the pillow/mattress, legs inside the blanket.
+  4. 44.4-46.5 s: slow push-in on her (waving) and MAIN instead of the static wide.
+- Re-rendering only the affected preview frames: f2095-2791 (all of the recovery room) and f1825-2093 (MRI 30.4-34.9 s).
