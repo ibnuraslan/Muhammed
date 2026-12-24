@@ -43,3 +43,4 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 |---|---|---|
 
 - EarringBuried (Dec 22 2026): no DCU appearances (client rule: narrated story only).
+- WTF-022 (Dec 24 2026): no DCU appearances (client rule: narrated story only). MAIN = lead scientist.
