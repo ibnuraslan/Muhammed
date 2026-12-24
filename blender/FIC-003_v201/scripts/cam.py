@@ -32,18 +32,29 @@ def OTS(f, tgt, back=0.6, side=0.28, up=0.12):
     g, r = GZ(f, tgt); return EYE(f) - g * back - r * side + Z * up
 def POVCUFF(f):                       # over his left shoulder, outside the helmet, looking down at the wrist display
     return EYE(f) + LFT(f) * 0.30 + Z * 0.12 - FWD(f) * 0.04
+def WHIP(f0, f1, steps=6):
+    """camera arc around his head (radius >= 0.75 m) from in front of him to the over-shoulder on house A."""
+    e0 = EYE(f0); d0 = (FWD(f0) * 0.60 + Z * 0.12 + LFT(f0) * 0.12); d1 = OTS(f1, houseA(f1), 0.55, 0.40, 0.24) - EYE(f1)
+    q0 = d0.normalized(); q1 = d1.normalized(); r0, r1 = max(0.75, d0.length), max(0.75, d1.length); out = []
+    for i in range(steps + 1):
+        t = i / steps; f = round(f0 + (f1 - f0) * t)
+        ang = q0.angle(q1); s = smooth(t)
+        q = ((q0 * math.sin((1 - s) * ang) + q1 * math.sin(s * ang)) / math.sin(ang)).normalized()
+        r = r0 + (r1 - r0) * s + 0.15 * math.sin(math.pi * s)
+        tg = EYE(f) * (1 - s) + houseA(f) * s
+        out.append((f, EYE(f) + q * r, tg, 32 + 13 * s, 4.5 + 1.1 * s))
+    return out
 shot([(1, e1 + f1 * 0.64 + Z * 0.06 + l1 * 0.06, e1 - Z * 0.13, 24, 4.0),
       (110, EYE(110) + rotz(FWD(110), 15) * 0.62 + Z * 0.06, EYE(110) - Z * 0.13, 25, 4.0)])
 shot([(111, EYE(111) + rotz(FWD(111), 62) * 1.25 - Z * 0.20, (EYE(111) + CUFFW(111)) / 2, 35, 5.6),
       (170, EYE(170) + rotz(FWD(170), 52) * 1.05 - Z * 0.18, (EYE(170) + CUFFW(170)) / 2, 38, 5.6)])
 shot([(171, EYE(171) + FWD(171) * 0.60 + Z * 0.07, EYE(171) - Z * 0.10, 26, 4.0),
       (240, EYE(240) + FWD(240) * 0.60 + Z * 0.13 + LFT(240) * 0.06, EYE(240), 32, 4.0),
-      (262, EYE(262) + FWD(262) * 0.60 + Z * 0.12 + LFT(262) * 0.12, EYE(262), 32, 4.5),
-      (290, OTS(290, houseA(290), 0.55, 0.45, 0.24), houseA(290), 40, 5.6),
-      (354, OTS(354, houseA(354), 0.60, 0.28, 0.24), houseA(354), 50, 8.0)])
+      *WHIP(262, 292),
+      (354, OTS(354, houseA(354), 0.60, 0.28, 0.24), houseA(354), 60, 8.0)])
 # ---- Sh2 over-shoulder push toward house A (helmet in the right foreground, house fills the frame)
-shot([(355, OTS(355, houseA(355), 0.60, 0.28, 0.24), houseA(355), 50, 8.0),
-      (444, OTS(444, houseA(444), 0.25, 0.30, 0.20), houseA(444), 75, 8.0)])
+shot([(355, OTS(355, houseA(355), 0.60, 0.28, 0.24), houseA(355), 60, 8.0),
+      (444, OTS(444, houseA(444), 0.25, 0.30, 0.20), houseA(444), 85, 8.0)])
 # ---- Sh3 house B slides out from behind A: truck right/out
 shot([(445, OTS(445, houseA(445) * 0.5 + houseB(480) * 0.5, 0.45, 0.30, 0.12), houseA(445) * 0.5 + houseB(480) * 0.5, 45, 8.0),
       (513, OTS(513, houseA(513) * 0.45 + houseB(513) * 0.55, 0.70, 0.55, 0.25), houseA(513) * 0.45 + houseB(513) * 0.55, 40, 8.0)])

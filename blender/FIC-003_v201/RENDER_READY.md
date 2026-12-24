@@ -1,7 +1,8 @@
-# FIC-003_v201: RENDER READY (preview, split rendering) — build v2
+# FIC-003_v201: RENDER READY (preview, split rendering) — build v3
 
 **Use the .blend from the latest commit only.** The first pushed blend (commit a1e820b) had motion-blur smear on the first
-frame of each shot (cut hold one frame early); fixed in this build.
+frame of each shot (cut hold one frame early); fixed since build v2. v3 only changes film frames 161-440 (range 1,
+rendered here), so ranges 2-4 are identical in v2 and v3.
 
 - Packed file: `FIC-003_v201_60fps.blend` (92.4 MB, factory-startup checked, all assets + VO packed). Built to the client VO
   (`blender/director/vo/FIC-003_VO.mp3`, 49.55 s; cut-aware retime, `scripts/retime_fic.py` + `scripts/timemap.py`).
