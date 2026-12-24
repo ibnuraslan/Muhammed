@@ -44,3 +44,9 @@ pack v4** (sha256 8e62600d… in `pack_full.sha256`). If you reassembled an olde
 and `git pull` (for the new `qrender.py`) before running `render_range.sh`.
 Range 1 (v3) is finished here; this session re-renders the frames of it that see outdoors from v4 and is rendering range 2
 from v4 now.
+
+## Update 03:10 UTC (pack v5)
+v5 = v4 + `scripts/fix_archcam.py`: the camera grazed the checkpoint arch's left leg at f1083–1113 (its face filled up to
+60 % of the frame). A smooth dolly-back (delta_location, zero outside f1073–1123) fixes it. **Every frame outside
+f1073–1123 is identical to v4**, so a range rendered from v4 stays valid; only f1073–1123 must come from v5 (this session
+renders those itself). sha256 1a35dfa6… in `pack_full.sha256`.

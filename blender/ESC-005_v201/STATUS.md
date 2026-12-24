@@ -113,3 +113,12 @@
   raycast and will be re-rendered from v4.
 - Deadline: the 03:07 UTC target will be missed. With one machine, ranges 2–4 plus the range 1 fixes need ≈ 4.5 h more.
   No helper segments on the branch.
+
+## 03:10 UTC
+- Range 2 (v4): 150/456 frames, watched f913–1211. Globe beat, green-button press and walk-through clean. Found the
+  camera grazing the arch's left leg at f1083–1113 (white slab up to 60 % of the frame for 0.4 s) → pack v5 (camera
+  dolly-back on f1073–1123 only; tests at f1081–1109 show the arch reading as an arch, the woman in green visible).
+  Those 26 frames are re-rendering from v5 now.
+- SFX cues and the VO+SFX mix regenerated from the final film (54 MAIN steps, 5 crossings).
+- Queue on this machine: range 2 → range 1 (v4/v5, all of it: 346/456 frames see the outdoors through the glass) →
+  range 3 → range 4. ETA for all frames ≈ 07:30 UTC unless helpers push segments. 03:07 target missed.
