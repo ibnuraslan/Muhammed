@@ -82,3 +82,9 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - SECOND's move touches 435/469 range-1 frames, so range 1 is re-rendered in full from the new package (the old range-1 frames are
   discarded). Queue here: range 2 (rendering since 01:34, ~15 s/frame) → range 1 → range 3 → range 4, each skipped if a helper
   pushes it first. Still no helper segments on the branch.
+
+## 02:06 UTC (T+6:01)
+- Range 2 (f939–1873): 147/468 frames (~13 s/frame) → ETA ≈ 03:15 UTC; then range 1 (new package), range 3, range 4 here.
+  No helper segments on the branch.
+- Watched range-2 frames f939–1231 (S6 wide with the gantry and SECOND at the panel, the whip f1019–1021, the slice-by-slice CT reveal
+  f1023–1100 under the cyan frame, the slow push on the scan with the red artery rings): clean.
