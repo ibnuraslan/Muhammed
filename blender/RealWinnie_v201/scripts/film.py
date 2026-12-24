@@ -759,7 +759,10 @@ for fc in iter_fcurves(WINR.animation_data.action):
 show_tree([WINZ] + WINZ_M, [(1150, 1482)]); show_tree([WINR] + WINR_M, [(1483, 1845)])
 # the boy (free CC-BY child asset, rebuilt FK chain from v101) seated on her back, back three-quarter only
 KID0 = OB['Kid']
-KID_RZ_RIDE = 90; KID_RZ_BED = -90
+KID_RZ_RIDE = 90; KID_RZ_BED = 45   # bedroom: three-quarter toward his drawing and the camera
+KS_TH = ((35, 0, -55), (35, 0, 55)); KS_SH = ((-50, 0, 10), (-50, 0, -10)); KS_UA = ((40, 0, -10), (40, 0, 10)); KS_FA = ((30, 0, 0), (30, 0, 0))   # astride
+KH_UA = ((20, 0, -25), (20, 0, 25)); KH_FA = ((55, 0, -45), (55, 0, 45))   # hugging the teddy (tested on stills)
+KT_LOC = (0.0, -0.13, 0.66); KT_ROT = (0, 0, 90)
 for o in tree(KID0): o.animation_data_clear()
 def baim(ctrl, arm, f, dirs):
     setf(f)
@@ -779,36 +782,49 @@ def mirror(dd):
     return out
 SITD = {'c_spine_01.x': (0, -0.12, 1), **mirror({'thigh_stretch.l': (0.5, -0.8, -0.3), 'leg_stretch.l': (0.15, -0.15, -1), 'arm_stretch.l': (0.22, -0.35, -0.9), 'forearm_stretch.l': (0.05, -0.6, -0.8)})}
 HUGD = {'c_spine_01.x': (0, -0.55, 0.85), **mirror({'thigh_stretch.l': (0.5, -0.8, -0.3), 'leg_stretch.l': (0.15, -0.15, -1), 'arm_stretch.l': (0.35, -0.9, -0.2), 'forearm_stretch.l': (-0.55, -0.8, -0.1)})}
-KIDR = KID0
-KIDR_ARM = next(o for o in tree(KIDR) if o.type == 'ARMATURE')
+# director review _v2: the old doll child is retired; Christopher is the real 3D kid (CHILD_OVERALLS Tripo HD, landmark rig)
+show_tree(tree(KID0), [(FEND + 5, FEND + 6)])
+def append_kid(name):
+    with bpy.data.libraries.load(os.path.join(AS, 'kid_rig.blend'), link=False) as (src, dst):
+        dst.objects = ['Rig', 'Body']
+    rig, body = dst.objects
+    rig.name = name + '_rig'; body.name = name + '_body'
+    C_CH.objects.link(rig); C_CH.objects.link(body)
+    body.parent = rig; body.modifiers['Armature'].object = rig
+    for b in rig.pose.bones: b.rotation_mode = 'XYZ'
+    return rig, body
+KIDR, KIDRB = append_kid('KidRide')
+KHIPZ = KIDR.data.bones['hips'].head_local.z
 setf(1650); upd()
 cb = WINR_ARM.pose.bones['RigSpine2_012']; back = (WINR_ARM.matrix_world @ cb.matrix).translation.copy()
-KIDR.location = (0, 0, -60); upd()
 dg = bpy.context.evaluated_depsgraph_get()
 hit, hp, hn, hi, ho, hm = sc.ray_cast(dg, back + V((0, 0, 3)), V((0, 0, -1)))
 topz = hp.z if hit else back.z + 0.1
 print('BEAR_BACK', back, hit, topz, ho.name if ho else None)
-KIDR.parent = WINR; KIDR.matrix_parent_inverse = Matrix.Identity(4)
-KIDR.matrix_basis = WINR.matrix_world.inverted() @ Matrix.Translation((back.x + 0.02, back.y, topz - 0.43)) @ Matrix.Rotation(r(KID_RZ_RIDE), 4, 'Z')
+_hd = (WINR_ARM.matrix_world @ WINR_ARM.pose.bones['RigHead_021'].head) - back; _hd.z = 0
+KTH = math.atan2(_hd.x, -_hd.y)          # the rig faces -Y at rz 0; face where the bear's head points
+KIDR.matrix_world = Matrix.Translation((back.x, back.y, topz + 0.03 - KHIPZ)) @ Matrix.Rotation(KTH, 4, 'Z'); upd()
+_mw = KIDR.matrix_world.copy(); KIDR.parent = WINR; KIDR.matrix_parent_inverse = WINR.matrix_world.inverted(); KIDR.matrix_basis = _mw
 base = KIDR.location.copy()
 for f in range(1483, 1846, 12):
     bob = 0.012 * math.sin((f - 1619) / 12 * math.pi) if 1619 <= f <= 1760 else 0.0
-    KIDR.location = base + V((0, 0, bob / WINR.scale.x)); KIDR.keyframe_insert('location', frame=f)
-for f in (1483, 1640): baim(KIDR, KIDR_ARM, f, SITD)
-for f in (1700, 1845): baim(KIDR, KIDR_ARM, f, HUGD)
-show_tree(tree(KIDR), [(1483, 1845)])
+    KIDR.location = base + V((0, 0, bob)); KIDR.keyframe_insert('location', frame=f)
+KSIT = OP(thighL=KS_TH[0], thighR=KS_TH[1], shinL=KS_SH[0], shinR=KS_SH[1], spine=(6, 0, 0), spine1=(4, 0, 0), head=(-6, 0, 0),
+          upperarmL=KS_UA[0], upperarmR=KS_UA[1], forearmL=KS_FA[0], forearmR=KS_FA[1])
+KSIT2 = dict(KSIT); KSIT2['spine'] = (14, 0, 0); KSIT2['head'] = (-14, 8, 0)
+for f, pz in ((1483, KSIT), (1640, KSIT), (1700, KSIT2), (1780, KSIT), (1845, KSIT)): opose(KIDR, f, pz)
+show_tree([KIDR, KIDRB], [(1483, 1845)])
 
 # ================================================================== B12  S6 bedroom: the plain teddy renamed
-KIDB, KIDB_OBJS = dup_tree(KIDR, 'bed')
-KIDB.parent = None
-KIDB_ARM = next(o for o in KIDB_OBJS if o.type == 'ARMATURE')
-if KIDB.animation_data: KIDB.animation_data_clear()
+KIDB, KIDBB = append_kid('KidBed'); KIDB_OBJS = [KIDB, KIDBB]
+_md = KIDBB.data; KIDBB.data = KIDRB.data; bpy.data.meshes.remove(_md)          # one shared kid mesh (package size)
+for _o in tree(KID0): bpy.data.objects.remove(_o)                                    # the retired doll child leaves the file
 BEDD = sc['BED']
-KIDB.matrix_world = Matrix.Translation((x6 + 1.0, 0.35, 0.0)) @ Matrix.Rotation(r(KID_RZ_BED), 4, 'Z')
-HUGT = {'c_spine_01.x': (-0.06, 0.0, 1), **mirror({'arm_stretch.l': (0.35, -0.6, -0.7), 'forearm_stretch.l': (-0.75, -0.55, 0.35)})}
-HUGT2 = dict(HUGT); HUGT2['c_spine_01.x'] = (0.08, 0.05, 1)
-LEAN = dict(HUGT); LEAN['c_spine_01.x'] = (0.0, 0.25, 1)
-for f, pz in ((1846, HUGT), (1897, LEAN), (1960, HUGT2), (2010, HUGT), (2080, HUGT2), (2157, HUGT)): baim(KIDB, KIDB_ARM, f, pz)
+KIDB.location = (x6 + 1.0, 0.35, 0.0); KIDB.rotation_euler = (0, 0, r(KID_RZ_BED))
+KHUG = OP(upperarmL=KH_UA[0], upperarmR=KH_UA[1], forearmL=KH_FA[0], forearmR=KH_FA[1], spine=(4, 0, 0), head=(6, 0, 0))
+KHUG2 = dict(KHUG); KHUG2['head'] = (2, 0, 12); KHUG2['spine1'] = (0, 0, 4)
+KLEAN = dict(KHUG); KLEAN['head'] = (-8, 0, 0); KLEAN['spine'] = (-3, 0, 0)
+for f, pz in ((1846, KHUG), (1897, KLEAN), (1960, KHUG2), (2010, KHUG), (2080, KHUG2), (2157, KHUG), (2500, KHUG), (2575, KHUG2), (2649, KHUG)): opose(KIDB, f, pz)
 show_tree(KIDB_OBJS, [(1846, 2157), (2500, 2649)])
 TEDDY = OB['teddy'] if 'teddy' in OB else None
 TED = OB['Teddy_bears'] if 'Teddy_bears' in OB else None
@@ -821,7 +837,14 @@ for i, sl in enumerate(TB6.material_slots):
         m2 = sl.material.copy(); tint_mat(m2, '#D9B98A', 0.6); sl.link = 'OBJECT'; sl.material = m2
 d = TB.dimensions; TS = 0.36 / max(d)
 TB6.scale = (TS, TS, TS)
-TB6.parent = KIDB; TB6.matrix_parent_inverse = Matrix.Identity(4); TB6.location = (0.13, -0.14, 0.74); TB6.rotation_euler = (0, r(-10), r(75))
+TB6.parent = KIDB; TB6.matrix_parent_inverse = Matrix.Identity(4)
+TB6.rotation_mode = 'XYZ'; TB6.rotation_euler = (0, 0, r(-90)); TB6.scale = (TS * 0.30 / 0.36,) * 3   # faces out, held at his chest
+setf(1960); upd()
+_ch = KIDB.matrix_world @ KIDB.pose.bones['chest'].head; _fw = KIDB.matrix_world.to_3x3() @ V((0, -1, 0)); _fw.z = 0; _fw.normalize()
+_tg = _ch + _fw * 0.12 + V((0, 0, -0.03))
+for _ in range(2):
+    _c = sum((TB6.matrix_world @ V(b_) for b_ in TB6.bound_box), V()) / 8
+    TB6.matrix_world.translation += (_tg - _c); upd()
 show_ranges(TB6, [(1846, 2157), (2500, 2649)])
 # paper tag on a ribbon: "Edward" struck through, "Winnie" written on (stroke reveal by a moving mask)
 FONT_H = os.path.join(AS, 'Caveat.ttf')
@@ -1039,7 +1062,7 @@ def ring(name, radius, col, f_in, f_out, minor=0.004, strength=10.0, parent=None
 RINGS = []
 # D8 lime ring round the cub's head on "cub" (f191), round the boy on "Christopher" (f1776)
 RINGS.append((ring('RingCub', 0.16, LIME, 191, 236, 0.005), lambda f: bone_w(CUBF_ARM, 'RigHead_021', f)))
-RINGS.append((ring('RingBoy', 0.42, LIME, 1776, 1812, 0.008), lambda f: (KIDR.matrix_world.translation + V((0, 0, 0.55)))))
+RINGS.append((ring('RingBoy', 0.42, LIME, 1776, 1812, 0.008), lambda f: HB(KIDR, 'chest', f)))
 # D6 floating "$20" readout over the note on "sold" (f577-610)
 def readout(name, body, size, loc, f_in, f_out):
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = body; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.004
@@ -1192,7 +1215,12 @@ def WL(f, fwd, left, up): return W(f, fwd, left, up)
 ck(31, 415, W(430, -0.45, -0.38, 1.66), W(430, 2.4, 0.8, 1.35), 35, 4)
 ck(31, 445, W(445, -0.30, -0.55, 1.64), MF(445), 40, 4)
 ch_ = HB(CUBP_ARM, 'RigHead_021', 485)
+# director review _v2: the pans between his face and the cub were slow enough to show empty ground / the railing -> quick whips
+ck(31, 452, W(452, -0.22, -0.6, 1.64), MF(452), 41, 4)
+ck(31, 458, W(458, 0.15, -0.72, 1.63), ch_, 45, 5.6)
 ck(31, 478, W(478, 0.35, -0.75, 1.62), ch_, 45, 5.6)
+ck(31, 486, W(486, 0.42, -0.74, 1.62), ch_, 45, 5.6)
+ck(31, 492, W(492, 0.62, -0.6, 1.62), MF(492), 42, 4)
 ck(31, 500, W(500, 0.75, -0.55, 1.62), MF(500), 42, 4)
 ck(31, 525, W(525, 0.85, -0.45, 1.60), MF(525), 45, 4)
 # --- B4 down to the note on the crate, the flat hand; tilt up the sleeve to his grin on "soldier"
@@ -1250,27 +1278,30 @@ ck(10, 1400, mid10 + V((-1.2, -0.9, -0.05)), mid10 + V((0, 0, -0.04)), 40, 5.6)
 ck(10, 1425, mid10 + V((-1.5, -1.3, 0.05)), MF(1425), 36, 5.6)
 ck(10, 1482, V((GX + 0.3, -4.8, 2.1)), V((GX, 0.0, 1.1)), 26, 8)
 # --- B11 inside the enclosure, from behind the boy (his back only): aim at the boy, focus on Winnie's head (the boy soft)
-def KIDP(f): setf(f); return KIDR.matrix_world.translation + V((0, 0, 0.35))
+def KIDP(f): return HB(KIDR, 'head', f, (0, 0, -0.05))
 for f, o_ in ((1483, (-2.4, 0.9, 1.5)), (1540, (-2.1, 0.5, 1.45)), (1590, (-1.9, -0.3, 1.4))):
     setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V(o_), KIDP(f), 35, 2.2, BH(WINR_ARM, f))
 for f in range(1600, 1667, 16):
     setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-2.0, 0.35, 1.4)), KIDP(f), 34, 2.2, BH(WINR_ARM, f))
-for f, a_ in ((1690, 165), (1730, 185), (1775, 200)):
+for f, a_ in ((1690, 165), (1730, 185)):
     setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((1.9 * math.cos(r(a_)), 1.9 * math.sin(r(a_)), 1.45)), KIDP(f), 36, 2.2, BH(WINR_ARM, f))
-setf(1800); p_ = WINR.matrix_world.translation.copy()
-ck(11, 1805, p_ + V((-1.7, -0.5, 1.5)), KIDP(1805), 38, 2.2, BH(WINR_ARM, 1805))
-ck(11, 1845, p_ + V((-1.5, -0.4, 1.45)), KIDP(1845), 40, 2.2, BH(WINR_ARM, 1845))
+# director review _v2: show Christopher's face: orbit to his front three-quarter for "named Christopher" (focus on his face)
+_FA = math.degrees(math.atan2(_hd.y, _hd.x))
+for f, da, lens in ((1768, 80, 38), (1795, 42, 42), (1820, 34, 46), (1845, 30, 48)):
+    setf(f); p_ = WINR.matrix_world.translation.copy()
+    ck(11, f, p_ + V((2.1 * math.cos(r(_FA + da)), 2.1 * math.sin(r(_FA + da)), 1.4)), KIDP(f), lens, 4.0, KIDP(f))
 # --- B12 bedroom: from the window down to behind him; focus on the drawing and on the teddy's head over his shoulder (the boy soft)
 KB = V((x6 + 1.0, 0.35, 0.0)); DRW = V((x6 + 2.19, 0.35, 1.3))
 setf(2005); tagw = TAG6.matrix_world.translation.copy(); tedw = TB6.matrix_world.translation.copy()
+KHD = lambda f: HB(KIDB, 'head', f)
 ck(12, 1846, V((x6 - 0.6, -1.2, 2.1)), V((x6 - 0.1, 2.1, 1.9)), 26, 8)
-ck(12, 1866, KB + V((-1.5, -0.7, 1.55)), DRW + V((0, 0, -0.1)), 28, 2.8)
-ck(12, 1900, KB + V((-0.95, -0.35, 1.2)), DRW, 32, 2.2)
-ck(12, 1950, KB + V((-0.75, -0.05, 1.15)), DRW + V((0, 0, 0.05)), 36, 2.2)
-ck(12, 1990, KB + V((-0.9, 0.05, 1.15)), DRW + V((0, 0.1, 0)), 38, 2.2)
-ck(12, 2040, KB + V((-0.95, -0.12, 1.12)), DRW + V((0, -0.05, 0)), 40, 2.2)
-ck(12, 2090, KB + V((-1.1, 0.05, 1.2)), DRW, 36, 2.4)
-ck(12, 2157, KB + V((-1.4, -0.4, 1.35)), DRW, 30, 2.8)
+ck(12, 1866, KB + V((-0.45, -1.9, 1.25)), KB + V((0.5, 0.0, 0.95)), 28, 4, KHD(1866))      # wide: Christopher, his teddy, his bear drawing
+ck(12, 1900, KB + V((-0.05, -1.45, 1.1)), KHD(1900), 36, 2.8, KHD(1900))                  # push in: his face, looking at the drawing
+ck(12, 1950, KB + V((0.2, -1.05, 1.02)), KHD(1950), 45, 2.8, KHD(1950))                    # close: fascinated
+ck(12, 1990, KB + V((0.1, -0.9, 0.92)), tagw + V((0, 0, 0.06)), 45, 2.8, tagw)            # the tag: Edward struck out, Winnie written
+ck(12, 2040, KB + V((0.15, -0.95, 1.0)), (KHD(2040) + tagw) / 2, 42, 2.8, KHD(2040))
+ck(12, 2090, KB + V((0.45, -1.15, 1.08)), KHD(2090), 40, 2.8, KHD(2090))                    # "his own teddy bear": the hug
+ck(12, 2157, KB + V((0.85, -1.35, 1.2)), DRW, 32, 4, DRW)                                   # move on to the drawing
 # --- B13 over his right shoulder-side onto the page and the hands; push to the nib; pan along the line; arc to the teddy
 ck(13, 2158, PAGE_C + V((0.8, -0.3, 0.75)), PAGE_C + V((0, -0.02, 0.03)), 35, 5.6)
 ck(13, 2216, PAGE_C + V((0.72, -0.15, 0.68)), PAGE_C + V((0.0, -0.04, 0.02)), 36, 5.6)
@@ -1285,9 +1316,9 @@ ck(14, 2440, PCN + V((-0.38, -0.36, 0.42)), PCN + V((0, 0, 0.06)), 36, 8)
 ck(14, 2499, PCN + V((-0.42, 0.08, 0.36)), PCN + V((0, 0, 0.04)), 38, 8)
 # ending: Christopher (from behind, soft) hugging his teddy, slow push onto the teddy's face over his shoulder
 # the boy faces camera here: per the child rule he stays SOFT (focus on his bear drawing on the wall, f/1.8)
-ck(141, 2500, KB + V((-1.4, -0.4, 1.35)), (tedw + DRW) / 2, 32, 1.8, DRW)
-ck(141, 2575, KB + V((-1.2, -0.28, 1.28)), (tedw + DRW) / 2, 36, 1.8, DRW)
-ck(141, 2649, KB + V((-1.0, -0.15, 1.22)), (tedw + DRW) / 2, 40, 1.8, DRW)
+ck(141, 2500, KB + V((0.25, -1.65, 1.15)), KHD(2500) + V((0, 0, -0.12)), 34, 4, KHD(2500))   # ending: Christopher hugging his bear, push in to his face
+ck(141, 2575, KB + V((0.2, -1.35, 1.1)), KHD(2575) + V((0, 0, -0.08)), 38, 3.2, KHD(2575))
+ck(141, 2649, KB + V((0.15, -1.08, 1.05)), KHD(2649) + V((0, 0, -0.05)), 44, 2.8, KHD(2649))
 ck(142, 2650, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
 ck(142, FEND, WN + V((0.027, -0.18, 0.378)), WN + V((0.005, 0, 0)), 43, 8)   # gentle push only: 'Winnie' + the stamp stay whole in frame
 
@@ -1328,7 +1359,7 @@ setf(191); RINGS[0][0].location = bone_w(CUBF_ARM, 'RigHead_021', 191) + V((0, 0
 for f in range(191, 237, 6):
     RINGS[0][0].location = bone_w(CUBF_ARM, 'RigHead_021', f) + V((0, 0, 0.02)); RINGS[0][0].keyframe_insert('location', frame=f)
 for f in range(1776, 1813, 6):
-    setf(f); RINGS[1][0].location = KIDR.matrix_world.translation + V((0, 0, 0.45)); RINGS[1][0].keyframe_insert('location', frame=f)
+    RINGS[1][0].location = HB(KIDR, 'chest', f); RINGS[1][0].keyframe_insert('location', frame=f)
 
 # ================================================================== render settings (final) + VO
 rr_ = sc.render

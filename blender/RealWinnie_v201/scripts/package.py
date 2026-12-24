@@ -87,7 +87,7 @@ for a_ in bpy.data.actions:
 print('KEYS_THINNED', n_k)
 # heavy background meshes: decimate (far instanced trees, station, locomotive). NOT the teddy: decimating its fur mesh broke it into speckles in the packed file (render check, Dec 24)
 import bmesh
-DEC = {'Mesh_0': 0.55, 'NurbsPath.014': 0.07, 'NurbsPath.002': 0.07, 'NurbsPath.012': 0.08,  'Object_5.003': 0.35,
+DEC = {'Mesh_0': 0.55, 'NurbsPath.014': 0.045, 'NurbsPath.002': 0.045, 'NurbsPath.012': 0.06,  'Object_5.003': 0.35,
        'Object_0': 0.22, 'NurbsPath.008': 0.28, 'dead_tree': 0.2, 'NurbsPath.009': 0.32, 'NurbsPath.010': 0.4}
 for mn, ratio in DEC.items():
     me = bpy.data.meshes.get(mn)

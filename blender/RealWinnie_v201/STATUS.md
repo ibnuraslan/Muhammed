@@ -187,3 +187,16 @@ Faults and fixes (build v10, md5 1132d438…):
   the new ending → focus moved to his bear drawing (f/2), the boy and teddy soft in the foreground (build v26).
 - Final: `RealWinnie_v201_60fps_v2.blend` (95.0 MB, md5 39bfd1373b7430f381d979b53ac54159; open PASS, seat 0, limb 0),
   `RealWinnie_v201_preview_v2.mp4` (540×960, 46.0 s, VO+SFX+captions, peak −6.5 dB), `RealWinnie_v201_2K_v2.mp4`; style PASS 5/5.
+
+## 09:30 UTC: director review of _v2 (FAIL on the child) → build v29
+- The doll-like CC-BY child is gone (deleted from the file). Christopher is the studio kid CHILD_OVERALLS (Tripo HD GLB from
+  commit 9fa6f4a8), decimated to 58k vertices, scaled to 1.12 m, rigged with the landmark rigger (`scripts/rig_char.py`, 0 unweighted
+  vertices). One shared mesh for the ride and the bedroom.
+- Ride: seated astride Winnie, facing where her head points (legs down her flanks; first attempt read as kneeling → re-posed on
+  stills); his face shown front three-quarter on "named Christopher" (ring on him); 0 kid vertices >2 cm inside the bear.
+- Bedroom: turned three-quarter to his bear drawing; re-shot: wide (him, teddy, drawing) → push in to his face looking at it →
+  the tag reveal → the hug → move to the drawing (no static drawing-only stretch). Teddy held at his chest, facing out (it had been
+  pinned by quaternion rotation mode and a stale library action; fixed and placed by its bounding box).
+- Ending (f2500–2649): push in to his face as he hugs his teddy, then the end card.
+- Platform: the two slow pans (empty ground f455–463, blurred railing f487–491) are now quick whips (one transitional frame each).
+- Package v29: 94.8 MB (two far tree meshes decimated a little more), open PASS, seat 0. Re-rendering f445–499, 1483–2157, 2500–2649.

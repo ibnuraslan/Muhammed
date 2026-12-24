@@ -28,7 +28,7 @@ Credit line goes in the video description. On screen only on the end card (last 
 |---|---|---|---|
 | bear (all bears) | Realistic Animated Bear 3D Model | WildMesh 3D | https://sketchfab.com/3d-models/realistic-animated-bear-3d-model-bffc3c87d2d148ff8533e1cc8a11c9f1 |
 | teddy | teddy_bear | colinethille | https://sketchfab.com/3d-models/teddy-bear-459ce5b99da947438d3ea11d7c0d4225 |
-| boy | cartoon Asian Boy | giyas3dartist | https://sketchfab.com/3d-models/cartoon-asian-boy-db62a970abc549f58f8be3f53ac96f94 |
+| boy (Christopher, _v3) | CHILD_OVERALLS: studio kids cast (Tripo HD from the client refs, `blender/characters/kids_nl/child_overalls.glb`, commit 9fa6f4a8); rigged here with `scripts/rig_char.py` | studio asset | no third-party credit (replaces the earlier CC-BY cartoon boy, no longer in the file) |
 | snowy pines | Pine Snow | Esteban Dln | https://sketchfab.com/3d-models/pine-snow-e92d0f593d5c4e99a5ab82ff84766ad7 |
 | locomotive | LowPoly Steam Locomotive | Azure Rod | https://sketchfab.com/3d-models/lowpoly-steam-locomotive-1bd631c4c82d4635828b9a4803371069 |
 | desk | old desk | deea_jo | https://sketchfab.com/3d-models/old-desk-7b690bb22d874444af290267438fb9f8 |
