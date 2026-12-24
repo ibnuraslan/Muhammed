@@ -270,3 +270,14 @@ Next:
 - render ranges 2–4 from build 22.
 
 Repo note: GitHub warns that the repo is near its size quota (four packed-blend versions in history). Only the final blend will be pushed, once.
+
+## 06:30 UTC (T+18:43): build 23 = final source, full render of ranges 2–4 started
+- More faults found by test frames, fixed:
+  - **Duplicate laptop** (and the office monitor's old screen, and unused rally placards): replaced set objects were only *hidden*, but the per-shot visibility (in the preview renderer *and* in the delivered file's keyed visibility) re-showed them. They are now deleted.
+  - **Ending:** the flight case's logo faced the drapes, so it could only be seen from outside the booth. The case is now inside the post ring, facing in; the camera is 35° off its axis (the stool sits on the axis) and the whole DA KRAS FILMS logo is in frame.
+- Build 23 renders all checked shots correctly: single laptop, over-the-shoulder typing, passport page, logo end card.
+- Rendering from build 23 now:
+  - range 1 apartment f1631–1765 again (duplicate laptop), then re-encode seg_317_1765;
+  - ranges 2–4 chained.
+- Measured ~15 s/frame on average → **all segments ≈ 15:45 UTC**, then concat + VO/SFX/captions + watch + 2K + final packed blend (~1 h).
+- No helper segments on the branch.
