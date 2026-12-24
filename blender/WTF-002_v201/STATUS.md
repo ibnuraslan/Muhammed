@@ -49,3 +49,9 @@
   Partial preview (range 1 + VO + SFX + captions) assembled and checked: captions in sync, VO/SFX mix fine.
 - Range 2 rendering here (chain). Helpers for ranges 3 and 4 still refused a start by the session limit (start requests re-sent);
   the range-2 helper was archived (redundant). Solo ETA for range 4 ≈ 03:30 UTC unless a helper starts.
+
+## 01:46 UTC
+- Range 2 review: f~800 the camera clipped the ceiling-slab edge rising through the daylight gap (one solid teal frame), and
+  f723–727 the backpack macro passed 2–4 cm from the parts (blurred gold). Fixed with two framings (f722, f824). A whole-film
+  camera ray check (6 directions, 8 cm, every 2nd frame) now reports 0 near hits. Camera keys change only in f549–879
+  (ranges 1–2), which are re-rendered after ranges 3–4; ranges 3–4 are unaffected. Re-packed (75.7 MB).
