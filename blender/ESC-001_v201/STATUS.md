@@ -51,3 +51,10 @@
 - Watched f507–843: board count-up to 392,000,000,000, the scale walk-on and "2,000,000 t", the whip to the dock, pallets rolling
   into the trailer. Fault: at the dock MAIN shows only his back for ~1 s → head/chest now turn 60–70° toward the lens (3/4 face)
   while the pallets roll in. Redo list after the chain (one pass, new pack): f237–605, f791–905.
+
+## 01:15 UTC
+- Range 2 at ≈ 9.4 s/frame overall. Watched f845–1205: logo door pat (DA KRAS FILMS + MAX 20 t readable ~1.3 s), the 100,000-truck
+  grid aerial, the button press, the truck pulling away. Faults: the crane through the gap between the trailer roof and the dock
+  lintel filled the lens with the trailer for ~0.6 s, and f1005 rendered black (lens inside geometry on that path) → shot split:
+  a whip out of the dock lands on a new shot already above the yard. Verified at low res (f800–1025 clean, 3/4 face at the dock).
+  Redo list: f237–605, f791–905, f880–1115.

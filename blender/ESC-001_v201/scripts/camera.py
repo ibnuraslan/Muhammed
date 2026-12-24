@@ -15,7 +15,7 @@ def FACE_P(f, fwd=0.09, up=0.06):
 def CHEST(f):
     sc.frame_set(f); vl.update(); return RIGO.matrix_world @ RIGO.pose.bones['mixamorig:Spine2'].head
 # shots = continuous runs of the camera; whips join them
-SHOTS = {1: (1, 1157), 2: (1158, 1315), 3: (1316, 2040), 4: (2041, 3444), 5: (3445, 3772), 6: (3773, FEND)}
+SHOTS = {1: (1, 1002), 7: (1003, 1157), 2: (1158, 1315), 3: (1316, 2040), 4: (2041, 3444), 5: (3445, 3772), 6: (3773, FEND)}   # in time order
 CK = {s: [] for s in SHOTS}
 def ck(s, f, loc, tgt, lens, fs=4.0): CK[s].append((f, V(loc), V(tgt), lens, fs))
 WD_ = lambda yaw: yawM(yaw)
@@ -59,9 +59,10 @@ ck(1, 880, V((DXC + 2.4, 11.3, 2.2)), V((DXC + 0.1, Y1 + 0.6, 2.0)), 28, 8)  # p
 ck(1, 920, V((DXC + 2.2, 12.1, 2.25)), V((DXC + 0.3, Y1 + 0.5, 2.55)), 30, 8)  # the door rolls down: logo + MAX 20 t
 ck(1, 960, V((DXC + 2.35, 12.45, 1.95)), V((DXC + 0.55, Y1 + 0.4, 2.35)), 30, 8)
 ck(1, 1003, V((DXC + 1.9, 12.3, 3.3)), V((DXC + 0.2, Y1 + 6, 3.9)), 28, 8)
-ck(1, 1040, V((DXC + 0.2, Y1 + 1.4, 4.12)), V((DXC, Y1 + 22, 3.4)), 24, 8)   # through the gap over the trailer roof
-ck(1, 1090, V((DXC + 0.5, Y1 + 9.0, 15.0)), V((DXC, Y1 + 60, 0.0)), 24, 8)   # rise: the grid of trucks, "100,000" painted
-ck(1, 1157, V((DXC + 0.5, Y1 + 8.0, 30.0)), V((DXC, Y1 + 80, 0.0)), 24, 8)
+ck(7, 1003, V((DXC + 3.2, Y1 + 5.0, 5.6)), V((DXC, Y1 + 40, 1.0)), 24, 8)          # whip out: above the yard (never through the dock gap)
+ck(7, 1040, V((DXC + 1.6, Y1 + 6.5, 9.0)), V((DXC, Y1 + 55, 0.0)), 24, 8)
+ck(7, 1090, V((DXC + 0.5, Y1 + 9.0, 15.0)), V((DXC, Y1 + 60, 0.0)), 24, 8)   # rise: the grid of trucks, "100,000" painted
+ck(7, 1157, V((DXC + 0.5, Y1 + 8.0, 30.0)), V((DXC, Y1 + 80, 0.0)), 24, 8)
 # ---------------------------------------------------------------- S2: the button, the truck pulls away
 ck(2, 1158, V((DX1 + 2.6, 10.3, 1.75)), V((PED_P.x - 0.4, Y1 - 0.4, 1.35)), 30, 8)
 ck(2, 1188, V((DX1 + 2.3, 11.2, 1.75)), BTN_DOCK.location + V((0, 0.2, 0.0)), 32, 8)
@@ -139,6 +140,7 @@ ck(6, FEND, F1 + V((-0.70, -0.14, -0.03)), FACE_P(FEND), 40, 5.6)               
 WHIP = 8
 def key_camera():
     prev = None; per = {}
+    order = list(SHOTS)
     for s, (a, b) in SHOTS.items():
         ks = sorted(CK[s], key=lambda k: k[0])
         fr = [k[0] for k in ks]
@@ -150,8 +152,8 @@ def key_camera():
             d = tgt - loc
             # whips: the last WHIP frames of a shot swing right, the first WHIP frames of the next arrive from the left
             yaw_off = 0.0
-            if s < max(SHOTS) and f > b - WHIP: yaw_off = -42 * ease((f - (b - WHIP)) / WHIP)
-            if s > 1 and f < a + WHIP: yaw_off = 42 * (1 - ease((f - a) / WHIP))
+            if s != order[-1] and f > b - WHIP: yaw_off = -42 * ease((f - (b - WHIP)) / WHIP)
+            if s != order[0] and f < a + WHIP: yaw_off = 42 * (1 - ease((f - a) / WHIP))
             d = Matrix.Rotation(math.radians(yaw_off), 3, 'Z') @ d
             q = d.to_track_quat('-Z', 'Y')
             if prev is not None and q.dot(prev) < 0: q.negate()
