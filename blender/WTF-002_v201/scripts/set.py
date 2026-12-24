@@ -73,22 +73,22 @@ slab('Ceil_S', (3.4, 0.95, 0.16), (0.0, -0.30 - 0.475, 1.44), (-3, 0, -1), seed=
 slab('Ceil_W', (0.60, 0.62, 0.16), (-1.10 - 0.30, 0.0, 1.43), (0, -4, 0), seed=9)
 slab('Ceil_E', (2.1, 0.62, 0.16), (-0.44 + 1.05, 0.0, 1.45), (0, 3, 0), seed=10, mat=M_CON2)
 # the leg slab over his shins (2 cm air gap above the shins), resting on two blocks
-LEGSLAB = slab('LegSlab', (0.62, 0.95, 0.15), (0.66, 0.0, 0.31), (0, 2, 0), seed=11, disp=0.012)
-slab('LegBlock_L', (0.55, 0.20, 0.24), (0.66, 0.50, 0.11), (0, 0, 4), seed=12, mat=M_CON2)
-slab('LegBlock_R', (0.55, 0.20, 0.24), (0.66, -0.50, 0.11), (0, 0, -3), seed=13, mat=M_CON2)
+LEGSLAB = slab('LegSlab', (0.62, 0.95, 0.15), (0.66, 0.0, 0.40), (0, 2, 0), seed=11, disp=0.012)
+slab('LegBlock_L', (0.55, 0.20, 0.34), (0.66, 0.50, 0.16), (0, 0, 4), seed=12, mat=M_CON2)
+slab('LegBlock_R', (0.55, 0.20, 0.34), (0.66, -0.50, 0.16), (0, 0, -3), seed=13, mat=M_CON2)
 # the chest slab he pushes in shot 1 (tilted, underside ~0.58 over his chest)
 CHESTSLAB = slab('ChestSlab', (0.36, 0.80, 0.13), (-0.20, 0.22, 0.70), (10, -5, 2), seed=14, disp=0.010)
 slab('ChestProp_L', (0.25, 0.25, 0.62), (-0.20, 0.72, 0.31), (0, 0, 10), seed=15, mat=M_CON2)
 # rebar sticking out of the broken edges
-rebar('Rb1', [(0.95, -0.42, 0.33), (1.05, -0.55, 0.36), (1.12, -0.62, 0.45)])
-rebar('Rb2', [(0.95, 0.30, 0.34), (1.08, 0.36, 0.40), (1.15, 0.33, 0.52)])
+rebar('Rb1', [(0.95, -0.42, 0.42), (1.05, -0.55, 0.45), (1.12, -0.62, 0.54)])
+rebar('Rb2', [(0.95, 0.30, 0.43), (1.08, 0.36, 0.49), (1.15, 0.33, 0.61)])
 rebar('Rb3', [(-0.44, 0.25, 1.36), (-0.50, 0.22, 1.24), (-0.48, 0.16, 1.15)])
 rebar('Rb4', [(-1.10, -0.25, 1.37), (-1.03, -0.22, 1.25)])
 rebar('Rb5', [(0.12, 0.62, 0.62), (0.22, 0.70, 0.66), (0.30, 0.72, 0.80)])
 rebar('Rb6', [(-1.45, 0.62, 0.9), (-1.30, 0.55, 0.82), (-1.20, 0.58, 0.70)])
 rebar('Rb7', [(1.45, -0.7, 0.75), (1.30, -0.64, 0.66)])
 # forearm rest: a flat concrete chip under his right forearm (roach #2 climbs from it)
-ARMREST = slab('ArmRest', (0.34, 0.20, 0.035), (-0.10, -0.36, 0.0), (0, 0, -8), seed=16, disp=0.004, mat=M_CON2)
+ARMREST = slab('ArmRest', (0.34, 0.20, 0.03), (-0.10, -0.36, -0.022), (0, 0, -8), seed=16, disp=0.004, mat=M_CON2)
 
 # debris dressing: scanned chunks (Sketchfab CC-BY) scattered on the floor, away from MAIN and the roach path
 rub_root, rub_ms = import_glb(os.path.join(SF, 'rubble4.glb'), C_SET, 'RubbleSrc', target_size=0.30)

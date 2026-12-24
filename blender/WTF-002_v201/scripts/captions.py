@@ -1,4 +1,4 @@
-"""Captions, client's fixed style (Montserrat ExtraBold, lowercase as spoken, 2-4 words, one line, H*0.034, white, 1 px dark
+"""(from ESC-001 v201, WTF-002 chunks) Captions, client's fixed style (Montserrat ExtraBold, lowercase as spoken, 2-4 words, one line, H*0.034, white, 1 px dark
 stroke, soft shadow, text top at H*0.765). python3 captions.py WORDS.json OUT_DIR END_SECONDS
 -> OUT_DIR/captions.json, OUT_DIR/{540,1440}/c_NN.png, OUT_DIR/filter_{540,1440}.txt (+ the 5 s CC-BY credit line, end-10..end-5 s)"""
 import json, sys, os, re
@@ -8,18 +8,17 @@ FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "asset
 words = json.load(open(WJ))
 mw = []
 for w in words:                      # merge transcript splits: '100' ',000', 'fully' '-loaded', 'D' '.C.,'
-    if mw and (w[2][:1] in ',.-'):
+    if mw and (w[2][:1] in ',.-%'):
         mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
     else: mw.append(list(w))
 words = mw
 def spoken(t): return re.sub(r"[,;:!?]+$|(?<![A-Z])\.+$", "", t).lower().rstrip('.')
-CHUNKS = """if the internet|suddenly disappeared|and every email|sent around the world|in one day|had to be printed|and delivered by hand|
-you'd need roughly|392 billion|sheets of paper|weighing close to|2 million tons|even if each truck|carried 20 tons|you'd need almost|
-100,000|fully-loaded trucks|just to move|one day's emails|park them one|behind another|and if the|traffic jam started|in washington d.c|
-it could stretch|almost all the way|to miami|but delivering them|is only half|the problem|if one person|tried reading every email|
-spending just|five seconds|on each one|without ever sleeping|they'd still be reading|more than 60,000|years later|so give the job|
-to one million people|even with all|one million|reading nonstop|it would take them|around 23 days|to finish the emails|from just that|one day|
-and by then|more than 9 trillion|new emails would|already be waiting|for them|and nobody has|even started replying"""
+CHUNKS = """an earthquake|traps you beneath|a collapsed building|and through|a tiny crack|a giant cockroach|starts crawling|toward you|
+but strapped|to its back|is a camera|electronics|and a tiny needle|scientists implant|electrodes into|the cockroach|so an operator|
+can steer it|through rubble|using a controller|one cockroach|can crawl ahead|with a camera|to find you|then another follows|
+carrying medicine|once it gets|close enough|the injector|on its back|fires a needle|into your skin|and delivers the drug|in testing|
+the cockroaches|successfully reached|every checkpoint|and at close range|the injector worked|up to 95%|of the time|so in the future|
+if rescuers can't|physically reach you|the first paramedic|that gets there|might be a cockroach"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n

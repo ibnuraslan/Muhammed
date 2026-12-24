@@ -1,6 +1,6 @@
 # WTF-002_v201 "Scientists Turned Cockroaches Into Paramedics": build status log
 
-## 00:15 UTC, Dec 24 (T+1:00)
+## 00:00 UTC, Dec 24 (T+0:45)
 - Read CLAUDE.md, LESSONS_LEARNED, PRODUCTION_RULES, STYLE_ANIMATED, the sheet_dec23 BRIEF + WTF_SCRIPTS, batch3_nl CAST_AND_BRIEF
   (MAIN rule, seating, natural posture, split rendering).
 - VO confirmed: faster-whisper transcript of `WTF002_VO.mp3` (43.0 s) matches the WTF-002 script word for word (128 words).
@@ -17,3 +17,10 @@
   backdrop top edge visible (gradient cyc), hook blur (gentler shake), sun shaft moved onto his face.
 - Packed `WTF-002_v201_60fps.blend` (76.6 MB) + `render_range.sh` + RENDER_READY.md pushed. Range 1 (f1–647) renders here;
   ranges 2–4 for helper sessions. Then: concatenate, VO + SFX + captions, watch every frame, fix, 2K.
+
+## 00:22 UTC (T+1:05)
+- Limb check (scripts/rig_limb_check.py, every 10th frame): MAIN arms vs torso/legs/each other 0; SECOND 0 (bench, stand, logo board).
+  It found MAIN's toes 2+ cm inside the leg slab underside on every frame (69 probes) and 5 forearm vertices in the thin chip
+  under his arm (f450–560, f1201). Fixed: leg slab + blocks raised 9 cm (air gap over the feet), chip sunk flush with the floor.
+  Re-check every 100th frame: 0 hits. Re-packed; range 1 restarted on the fixed file (the first 50 frames were discarded).
+- Captions (47 chunks, fixed client style) and the SFX mix (41 cues, all on visible actions; 17 CC0 clips) are ready.

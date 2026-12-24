@@ -1,5 +1,5 @@
 # WTF-002_v201: RENDER READY (split rendering, director protocol Dec 24)
-- File: `WTF-002_v201_60fps.blend` (76.6 MB, everything packed incl. the client VO; opens with `--factory-startup`; test frames OK).
+- File: `WTF-002_v201_60fps.blend` (76.6 MB, everything packed incl. the client VO; opens with `--factory-startup`; test frames OK). **Use the version from commit "leg slab clear of the feet" or later** (00:20 UTC); earlier pushes had the feet touching the slab.
 - Built to the client VO from the start (WTF002_VO.mp3, 43.0 s, transcript = script word for word). Film frames **1–2590** at 60 fps;
   the preview renders the **odd** frames (30 fps) → 1295 preview frames.
 - Command (from `blender/WTF-002_v201/`): `./render_range.sh START END` → PNGs in `segments/frames_START_END/` and the lossless
