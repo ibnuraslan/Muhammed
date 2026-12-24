@@ -121,6 +121,7 @@ for c_ in TW.children: key_hide(c_, 1, True); key_hide(c_, 1388, False)
 # strip in the tips: parented to the tweezers with an offset that makes it coincide with the landed strip at f1470
 LS = ob('LooseStrip'); sc.frame_set(1470); bpy.context.view_layer.update()
 LS.parent = TW; LS.matrix_parent_inverse = Matrix.Identity(4); LS.matrix_basis = TW.matrix_world.inverted() @ STRIP_W
+LS.data = BSTW.data          # identical mesh + shape keys as the landed strip: no pop at the hand-over (f1470)
 # hand follows the tweezers: a handle empty in the fist, IK_L copies it 1388-1600
 HD = bpy.data.objects.new('TwHandle', None); sc.collection.objects.link(HD); HD.parent = TW
 sc.frame_set(1420); bpy.context.view_layer.update()

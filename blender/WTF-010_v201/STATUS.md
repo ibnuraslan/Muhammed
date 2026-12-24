@@ -43,3 +43,10 @@
   edge-on and the lime ring covered it. Fixed: camera raised ~10 cm to look down on the robot, ring shortened to f152-196.
   The packed file is updated; frames 97-317 (the range the spline change touches) are re-rendered after the main pass and spliced in.
 - Combined render rate ~7.8 s/frame (2 workers). ETA for the main pass ~02:45, then the re-render, assembly and the full watch.
+
+## 01:35 UTC
+- Watched f97-249 (B2 fix renders clean) and f1323-1499. Fault: at the tweezer hand-over (f1469->1471) the carried strip popped to a
+  thinner shape (unkeyed shape keys default to 1.0, so the carried strip had a different mix). Fixed: the carried strip now shares the
+  landed strip's mesh, so they are identical at the swap (checked: same size and position at f1471). f1389-1469 are re-rendered.
+- Accepted with a reason: f1357-1371 is a quick camera descent from MAIN to the dish (torso in frame for ~0.25 s, whip speed);
+  f1391-1399 crosses the bench (~0.15 s) between the two dishes.
