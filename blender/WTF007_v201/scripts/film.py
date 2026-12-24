@@ -75,8 +75,8 @@ M.legs(1, 'sit_stool'); M.legs(757, 'sit_stool'); M.legs(758, 'stand_w'); M.legs
 W.rest('R', 1); W.rest('L', 1)
 # S1 flinch: shoulders up, head jerks back + tilts, the right eye squeezes; then she leans to the mirror (S2)
 for f, a in ((1, (2, -6, 4, 6)), (20, (0, -10, 8, 9)), (45, (1, -4, 2, 4)), (73, (0, -9, 10, 8)), (95, (2, -3, 4, 3)),
-             (130, (3, -2, -2, 0)), (160, (4, -2, 4, -2)), (196, (6, -3, 2, 0)), (240, (9, -6, 0, -2)), (280, (11, -7, -2, -3)),
-             (335, (12, -7, -3, -2))):
+             (130, (3, -2, -2, 0)), (160, (4, -2, 4, -2)), (196, (6, -3, 2, 0)), (225, (12, -8, 0, -2)), (260, (16, -12, -2, -3)),
+             (300, (17, -13, 2, -2)), (335, (18, -14, -2, -2))):
     W.body(f, *a)
 for f, a in ((1766, (6, -2, 2, 2)), (1784, (1, -9, 9, 8)), (1800, (2, -6, 4, 6))):
     W.body(f, *a)
@@ -84,6 +84,16 @@ for f, e, r in ((1, 'hurt', 4), (24, 'strain', 6), (52, 'surprise', 6), (80, 'hu
                 (166, 'concern', 6), (200, 'concern', 6), (236, 'strain', 6), (268, 'surprise', 8), (300, 'surprise', 6), (322, 'strain', 4),
                 (1766, 'concern', 4), (1782, 'hurt', 4), (1792, 'strain', 4)):
     W.fb(f, e, r)
+# S2: she leans in to the mirror with both palms flat on the vanity counter (the plan's one contact; out of the S1 close-up)
+_hit = bpy.context.scene.ray_cast(bpy.context.view_layer.depsgraph, V((100.0, VAN_FRONT + 0.06, 1.5)), V((0, 0, -1)))
+COUNTER_Z = _hit[1].z if _hit[0] and _hit[1].z < 0.98 else 0.86
+print('COUNTER_Z', COUNTER_Z, _hit[4].name if _hit[0] else None)
+for s_, sg in (('R', 1), ('L', -1)):
+    palm = V((100.0 + sg * 0.20, VAN_FRONT + 0.075, COUNTER_Z + 0.018))
+    W.hand(s_, 206, palm + V((0, -0.06, 0.10)), V((0, 1, -0.25)), V((0, 0, -1)), 0.0, 'low'); W.grip(206, s_, 'relaxed')
+    W.hand(s_, 222, palm + V((0, -0.01, 0.02)), V((0, 1, -0.10)), V((0, 0, -1)), 1.0, 'low'); W.grip(222, s_, 'flat')
+    W.hand(s_, 230, palm, V((0, 1, -0.05)), V((0, 0, -1)), 1.0, 'low')
+    W.hand(s_, 335, palm, V((0, 1, -0.05)), V((0, 0, -1)), 1.0, 'low')
 W.lid_hold = {1: (0.10, 0.62), 40: (0.05, 0.45), 100: (0.02, 0.30), 170: (0.0, 0.12), 230: (0.0, 0.0),
               413: (0.0, 0.0), 1672: (0.0, 0.0), 1766: (0.04, 0.25), 1784: (0.10, 0.62)}
 W.BLINKS = [73, 150, 214, 310, 445, 1460, 1530, 1600, 1660]
@@ -102,8 +112,8 @@ for f, e, r in ((413, 'calm', 4), (440, 'concern', 8), (470, 'hopeful', 6),
 
 # ---------------------------------------------------------------- MAIN, exam stool (S4, S9)
 for f in (1, 413, 499):
-    seat_hands(M, f, fwd=0.24, out=0.17, z=0.60)
-for f, a in ((413, (12, 14, 2, 0)), (430, (15, 18, -3, 2)), (450, (16, 20, 2, -2)), (470, (14, 16, -4, 0)), (499, (15, 18, 0, 0))):
+    seat_hands(M, f, z=0.76, fwd=0.32)   # stool values (checked in CantBlink S12/S17; the OR values sank into his thighs)
+for f, a in ((413, (9, 3, 2, 0)), (430, (11, 5, -3, 2)), (450, (12, 6, 2, -2)), (470, (11, 3, -4, 0)), (499, (12, 5, 0, 0))):   # eyes on her eye, not his lap
     M.body(f, *a)
 for f, e, r in ((413, 'focus', 6), (432, 'concentrate', 8), (452, 'squint', 6), (472, 'focus', 6), (490, 'concern', 6)):
     M.fb(f, e, r)
@@ -121,10 +131,10 @@ for f, e, r in ((1431, 'concern', 6), (1456, 'explain', 6), (1480, 'explain_O', 
 
 # ---------------------------------------------------------------- MAIN, desk: the dish (S6) and the globe (S8)
 M.rest('R', 758); M.rest('L', 758)
-for f, a in ((758, (12, 26, -6, 0)), (790, (13, 28, -2, 2)), (821, (10, 18, -8, 0)), (836, (10, 6, -12, 2)), (848, (10, 16, -12, 0)),
-             (860, (10, 6, -12, -2)), (880, (12, 24, -4, 0)), (905, (13, 28, -2, 0))):
+for f, a in ((758, (12, 26, -6, 0)), (790, (13, 28, -2, 2)), (821, (6, 2, -8, 0)), (836, (6, -4, -12, 2)), (848, (6, 3, -12, 0)),
+             (860, (6, -3, -12, -2)), (880, (12, 24, -4, 0)), (905, (13, 28, -2, 0))):
     M.body(f, *a)
-for f, e, r in ((758, 'focus', 6), (790, 'concentrate', 6), (821, 'aha', 6), (836, 'proud', 6), (852, 'nod_ok', 6), (880, 'knowing', 6)):
+for f, e, r in ((758, 'calm', 6), (790, 'explain_O', 8), (818, 'aha', 6), (836, 'knowing', 6), (852, 'browsup_peak', 8), (880, 'calm', 6)):   # impressed, no teeth
     M.fb(f, e, r)
 # globe: spin settles with Nigeria toward him, LEFT index fingertip on Nigeria (one contact), then withdraws to rest
 bpy.context.view_layer.update()
@@ -306,9 +316,9 @@ for f in range(758, 906, 3):
     worm.key_points(DW, f, pts)
 RULG = RUL3; RULG.data.materials[0].node_tree.nodes['E'].inputs[1].default_value = 0.0
 gl_ = RULG.data.materials[0].node_tree.nodes['E'].inputs[1]
-for f, v in ((1, 0.0), (800, 0.0), (812, 6.0), (905, 6.0)):
+for f, v in ((1, 6.0), (905, 6.0)):
     gl_.default_value = v; gl_.keyframe_insert('default_value', frame=f)
-key_hide_all(RULG, [(800, 905)])
+key_hide_all(RULG, [(806, 905)])   # pops on already lit (no dark strip)
 # globe: Nigeria glow (green), the travel arc to the UK with a travelling dot, four year rings
 def gpt(lat, lon, r=GR_ * 1.006):
     return latlon(lat, lon, r)
@@ -358,9 +368,9 @@ for f, s in ((1, 1.0), (975, 1.0), (990, 0.001)):
     CW.scale = (s, s, s); CW.keyframe_insert('scale', frame=f)
 key_hide_all(CW, [(906, 990)])
 # the fly: arrives from the top right, lands at the bite point near the cut edge, bites, lifts off to the top left
-BITE = CX + V((0.18, -0.36, 0.40))
+BITE = CX + V((0.18, -0.36, 0.40))   # fly lands with its feet ON the skin: pivot lowered 5.6 cm (measured lowest leg)
 fly_keys = [(906, CX + V((2.4, -0.8, 2.4)), 0), (960, CX + V((1.3, -0.6, 1.5)), 10), (1010, CX + V((0.6, -0.42, 0.85)), 5),
-            (1040, BITE, 0), (1098, BITE, 0), (1120, CX + V((-0.5, -0.5, 1.2)), -15), (1160, CX + V((-2.2, -0.6, 2.4)), -20)]
+            (1040, BITE + V((0, 0, -0.056)), 0), (1098, BITE + V((0, 0, -0.056)), 0), (1120, CX + V((-0.5, -0.5, 1.2)), -15), (1160, CX + V((-2.2, -0.6, 2.4)), -20)]
 for f, loc, roll in fly_keys:
     FLY_PIV.location = loc; FLY_PIV.rotation_euler = (math.radians(roll * 0.5), math.radians(roll), math.radians(150))
     FLY_PIV.keyframe_insert('location', frame=f); FLY_PIV.keyframe_insert('rotation_euler', frame=f)

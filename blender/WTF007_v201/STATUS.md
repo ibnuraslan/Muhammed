@@ -28,3 +28,27 @@
 - Seat check (`checks/seat_check.json`, every 12th seated frame, packed file): 0 body-seat crossings.
 - Split render: RENDER_READY.md + render_range.sh pushed. No helper segments yet, so this session renders all four ranges
   (2 workers x 2 threads, ~10 s/frame/worker). **ETA preview frames ~01:35 UTC**, then assemble, watch every frame, fix, 2K.
+
+## 01:14 UTC (T+1:44)
+- Preview frames watched as they land (contact sheets per ~50 frames). Faults found on the real frames and fixed (r9-r13):
+  - S4: MAIN's hands sank into his thighs (limb check: 191/452 points; OR seat values) -> stool values (limb check 0);
+    his head pitched to his lap -> eyes on her eye. S4 restaged: her face CU, cut to behind her shoulder onto him.
+  - S2: in the mirror her arms hung straight (mannequin) -> she leans in with both palms flat on the vanity counter
+    (counter height ray-cast, 0.864 m); the window no longer shows in the mirror.
+  - S5: the camera arc drifted the slit and the worm's head out of frame, and the extraction camera looked 1.5 m below the
+    eye (empty backdrop) -> camera re-aimed between the slit and the worm, then on the worm as it comes out.
+  - S7: the fly hovered 5.6 cm above the skin -> it lands with its feet on the skin; camera keeps it in frame.
+- Limb check (`limb_check_cast.py`, every 6th frame): remaining hits are hands resting on her own thighs while seated and
+  sleeve-to-torso contact with her arms down (4-10 points, the known class from CantBlink), none visible as a fault.
+- Rendering: ranges 1-449 done, 451-899 and 901-1349 nearly, 1351-1800 next; fix ranges 455-499 + 1001-1131 queued.
+  ETA all preview frames ~01:55 UTC.
+
+## 02:25 UTC (T+2:55): preview complete, watched, pushed
+- All 900 preview frames rendered (this session alone: no helper segments arrived). Last fix rounds (r14–r16): ruler glow no longer
+  flashes black (pops on lit), MAIN's dish reaction no longer reads angry/teeth (head up, brows up), the travel arc to the UK stays
+  in frame, his head stays in frame as the camera rises from the globe.
+- Assembled `WTF007_v201_preview.mp4` (540×960, 30 fps, VO + 56 SFX cues + captions + CC-BY credit 20–25 s) and
+  `WTF007_v201_2K.mp4` (1440×2560 upscale). Watched start to finish: 18 pages × 50 frames (every frame), no remaining fault
+  except the small items in README "Known limits".
+- style_check PASS 5/5; grade near the NL-K band (luma 123, SD 45.7); seat check 0; limb check: no visible fault.
+- Full-resolution render check: see README "Render cost".

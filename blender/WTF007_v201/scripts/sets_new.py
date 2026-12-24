@@ -119,6 +119,7 @@ plane_uv('BA_wall_F', 3.0, 2.7, BX + V((0, -2.1, 1.35)), (math.radians(90), 0, 0
 WIN = plane_uv('BA_window', 0.9, 0.9, BX + V((1.395, -0.35, 1.75)), (math.radians(90), 0, math.radians(90)), emit_m('BathWindow', '#EAF8FF', 2.6), C_BATH)
 WINF = box('BA_window_frame', (0.03, 0.98, 0.98), BX + V((1.39, -0.35, 1.75)), flat('WinFrame', '#FFFFFF', 0.4), C_BATH, 0.006)
 WINF.modifiers.new('sol', 'SOLIDIFY')
+for o_ in (WIN, WINF): o_.visible_glossy = False   # the window lights the room but never shows in the mirror
 bpy.context.view_layer.objects.active = WINF
 # vanity (CC-BY) against the mirror wall
 VAN, vms = glb(AS + 'glb/vanity.glb', 'BA_vanity', C_BATH)

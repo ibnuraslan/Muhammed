@@ -30,11 +30,13 @@ TS_CAM = V((19.05, -0.85, 1.62)); TS_TGT = V((20.05, 1.60, 1.50))
 ck(4, 413, V((19.80, 0.40, 1.32)), hw(413) + V((0, 0, 0.02)), 70); ck(4, 452, V((19.88, 0.36, 1.31)), hw(452) + V((0, 0, 0.0)), 64)
 ck(4, 455, V((21.30, 0.36, 1.48)), hm(455) + V((0, 0, -0.06)), 44); ck(4, 499, V((21.36, 0.50, 1.50)), hm(499) + V((0, 0, -0.02)), 56)
 # ---- S5 (500-757) fast push back into the macro: needle draws the slit, membrane arc, forceps draw the worm out, rise with it
-ck(5, 500, em(0.30, -1.15, 0.02), em(0.08, 0.0, -0.01), 100); ck(5, 520, em(0.20, -0.72, -0.01), em(0.085, 0.0, -0.02), 100)
-ck(5, 560, em(0.17, -0.66, -0.02), em(0.08, 0.0, -0.02), 100); ck(5, 600, em(0.20, -0.64, 0.00), em(0.08, 0.0, -0.02), 100)
-ck(5, 632, em(0.32, -0.58, 0.03), em(0.08, 0.0, -0.015), 100); ck(5, 668, em(0.30, -0.62, 0.02), em(0.085, 0.0, -0.01), 100)
-WMID = lambda f: tip_at(f) - TIPDIR * 0.055 + V((0, 0, -0.02))
-ck(5, 712, WMID(712) + V((0.08, -0.80, 0.06)), WMID(712), 100); ck(5, 757, WMID(757) + V((0.16, -0.92, 0.10)), WMID(757), 100)
+ck(5, 500, em(0.30, -1.15, 0.02), em(0.08, 0.0, -0.01), 100); ck(5, 520, em(0.20, -0.72, -0.01), SLIT_P.lerp(base_pt(0.0, 0.0), 0.45) + E, 100)
+SLT = SLIT_P.lerp(base_pt(0.0, 0.0), 0.45) + E      # between the incision and the worm's middle (world)
+ck(5, 560, em(0.17, -0.66, -0.02), SLT, 100); ck(5, 600, em(0.20, -0.66, -0.01), SLT, 100)
+ck(5, 632, em(0.25, -0.64, 0.01), SLT, 100); ck(5, 668, em(0.24, -0.66, 0.01), SLT, 100)
+WMID = lambda f: E + tip_at(f) - TIPDIR * 0.055 + V((0, 0, -0.025))     # middle of the worm as it comes out (world)
+ck(5, 690, em(0.26, -0.70, 0.02), SLIT_P.lerp(tip_at(690), 0.5) + E, 100)
+ck(5, 712, WMID(712) + V((0.10, -0.78, 0.05)), WMID(712), 100); ck(5, 757, WMID(757) + V((0.16, -0.88, 0.09)), WMID(757), 100)
 # ---- S6 (758-905) the worm in the dish on the tick ruler (3 cm glows), from the wall side (the doctor beyond); his nod; push down
 ck(6, 758, DISH_C + V((0.06, 0.12, 0.21)), DISH_C + V((0.0, 0.0, 0.003)), 70); ck(6, 820, DISH_C + V((-0.03, 0.13, 0.21)), DISH_C + V((0.0, -0.004, 0.003)), 80)
 ck(6, 822, V((19.10, 2.62, 1.60)), hm(822) + V((0, 0, -0.04)), 48); ck(6, 870, V((19.02, 2.64, 1.62)), hm(870) + V((0, 0, -0.04)), 56)
@@ -42,13 +44,16 @@ ck(6, 872, DISH_C + V((0.004, 0.03, 0.17)), DISH_C + V((0, 0, 0.0)), 50); ck(6, 
 # ---- S7 (906-1253) gradient: the parasite floats (outline), boom down to the skin block as the fly arrives, bite, larvae, glide, whip
 ck(7, 906, FW + V((0.05, -0.55, 0.0)), FW, 50); ck(7, 950, FW + V((0.30, -0.80, 0.08)), FW + V((0.05, 0, -0.05)), 45)
 ck(7, 1000, CX + V((0.95, -2.35, 1.30)), CX + V((0.25, -0.25, 0.42)), 40); ck(7, 1040, CX + V((0.70, -1.75, 0.95)), BITE + V((0, 0, 0.12)), 42)
-ck(7, 1080, CX + V((0.50, -1.55, 0.75)), BITE + V((0, -0.05, 0.02)), 45); ck(7, 1120, CX + V((0.20, -1.45, 0.62)), CX + V((0.05, -0.45, 0.25)), 48)
+ck(7, 1080, CX + V((0.55, -1.75, 0.85)), BITE + V((0, -0.05, 0.10)), 42); ck(7, 1120, CX + V((0.20, -1.45, 0.62)), CX + V((0.05, -0.45, 0.25)), 48)
 ck(7, 1180, CX + V((-0.20, -1.40, 0.55)), CX + V((-0.25, -0.45, 0.22)), 48); ck(7, 1234, CX + V((-0.45, -1.35, 0.55)), CX + V((-0.50, -0.45, 0.22)), 48)
 ck(7, 1253, CX + V((-0.42, -1.35, 0.55)), CX + V((0.25, -0.45, 0.30)), 40)
 # ---- S8 (1254-1430) the globe: his fingertip on Nigeria (glow), arc to the UK, four rings; rise over the desk end to his face
 ck(8, 1254, V((17.80, 1.05, 1.25)), mid(TOUCH, hm(1254), 0.30), 46); ck(8, 1290, V((18.10, 1.52, 1.08)), TOUCH + V((0, 0, 0.03)), 70)
-ck(8, 1336, V((18.02, 1.55, 1.20)), GLOBE_C + V((0, 0, 0.05)), 56); ck(8, 1376, V((17.86, 1.95, 1.30)), GLOBE_C + V((0, 0, 0.08)), 44)
-ck(8, 1430, V((17.92, 2.62, 1.52)), mid(GLOBE_C, hm(1430), 0.60), 34)
+sc.frame_set(1300); bpy.context.view_layer.update()
+ARC_MID = GLB_.matrix_world @ arcp[NA // 2]; ARC_END = GLB_.matrix_world @ arcp[-1]
+ck(8, 1316, V((18.00, 1.50, 1.16)), mid(TOUCH, ARC_MID, 0.6), 58); ck(8, 1340, V((17.94, 1.50, 1.22)), mid(ARC_MID, ARC_END, 0.4), 50)
+ck(8, 1376, V((17.86, 1.95, 1.30)), GLOBE_C + V((0, 0, 0.08)), 44); ck(8, 1398, V((17.88, 2.20, 1.42)), mid(GLOBE_C, hm(1398), 0.62), 36)
+ck(8, 1430, V((17.92, 2.62, 1.52)), mid(GLOBE_C, hm(1430), 0.66), 34)   # his head stays in frame as the camera rises
 # ---- S9 (1431-1671) behind her left shoulder onto the doctor: his open palm toward her ("inside her body"); then over his
 # shoulder onto her (logo panel behind her): recoil, disbelief, head shakes
 ck(9, 1431, V((21.42, 0.30, 1.47)), hm(1431) + V((0, 0, -0.08)), 42); ck(9, 1490, V((21.35, 0.34, 1.46)), hm(1490) + V((0.1, 0, -0.10)), 40)

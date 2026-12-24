@@ -18,3 +18,8 @@
 
 If a helper does not deliver, this session's queue continues into that range (no gap). After the segments land: lossless
 concat, VO + SFX + captions, watch every frame, 2K, push.
+
+## Update 02:25 UTC
+No helper sessions delivered segments, so this session rendered all four ranges itself (2–3 local workers), plus the re-render
+ranges after each fix round. All 900 preview frames are from packages whose changes were confined to the re-rendered ranges;
+sample frames re-rendered from the final file match (RMSE ≤ 1.8/255). Preview + 2K assembled, watched, pushed.
