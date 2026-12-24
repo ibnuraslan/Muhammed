@@ -53,3 +53,4 @@ Plan: blender/director/plans/FIC005_MuseumFuture_PLAN.md (audited, pass 2 PASS).
 - Render: 323/785 range-1 frames, 5.7–9 s/frame.
 - helper R3 done (seg_1571_2353.mkv, 392 frames, Git LFS; eye check: f1775 = wall/door only, no character; f2257 = flat opaque flame cards + blurry grey smudges on wall/window, worth a look)
 helper R4 done
+helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f1273 clean (f1163 = deliberate sign close-up). NOTE: rendered from the build-3 .blend, started before build 4 (camera Euler fix) landed at 00:34; re-render R2 if the Euler fix touches f787-1569)
