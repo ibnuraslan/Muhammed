@@ -81,3 +81,9 @@
   by ray test 241, plus the fixed ranges, plus the desk-timer continuity frames) = 942 preview frames, re-rendered after range 4
   by a second chain, then the four lossless segments are re-encoded. ETA: range 4 ≈ 04:30, redo ≈ 07:10, assemble + full watch
   + 2K ≈ 08:00 UTC.
+
+## 03:00 UTC: client HOOK rule
+- Opening rebuilt per the HOOK rule: f1 is a medium shot over the laptop glow (MAIN on screen, logo box in the foreground) that
+  pushes in to an ECU on his widening eyes by ~0.9 s, then the over-the-shoulder red-X screen is a ~0.5 s insert. The tail pulls
+  back to the exact frame-1 framing (loop). Verified (f1, 21, 41, 61, 81, 3374). Pack v16 swapped in before range 4; f1–121 added
+  to the redo list (987 frames).

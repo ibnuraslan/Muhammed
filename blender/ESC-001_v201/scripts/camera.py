@@ -21,8 +21,9 @@ def ck(s, f, loc, tgt, lens, fs=4.0): CK[s].append((f, V(loc), V(tgt), lens, fs)
 WD_ = lambda yaw: yawM(yaw)
 # ---------------------------------------------------------------- S1: desk -> tower crane -> board -> scale -> dock -> crane over the yard
 F1 = FACE_P(1)
-ck(1, 1, F1 + V((-0.70, -0.14, -0.03)), F1, 40, 5.6)                       # ECU over the laptop, router behind him
-ck(1, 40, F1 + V((-0.62, -0.12, 0.02)), FACE_P(40), 42, 5.6)
+ck(1, 1, F1 + V((-1.25, -0.30, 0.10)), F1 + V((0, 0, -0.05)), 30, 5.6)                 # HOOK (client rule): medium over the laptop glow, router behind, push-in
+ck(1, 30, F1 + V((-0.88, -0.22, 0.05)), FACE_P(30), 36, 5.6)
+ck(1, 55, F1 + V((-0.60, -0.18, 0.02)), FACE_P(55), 42, 5.6)                          # ECU as his eyes widen
 ck(1, 62, F1 + V((-0.62, -0.26, 0.05)), FACE_P(62) + V((0, 0.08, 0)), 42, 5.6)   # 10 deg arc frames the router
 ck(1, 82, V((-18.25, -0.85, 1.34)), FACE_P(82) + V((-0.25, 0, -0.12)), 34, 5.6)            # round his left side (open air)
 ck(1, 100, V((-17.58, -0.42, 1.47)), LAP_P + V((-0.12, 0, 0.13)), 40, 8)                    # over his shoulder: the red-X screen
@@ -137,8 +138,8 @@ ck(5, 3772, V((DXC + 7.5, Y1 + 18.0, 12.0)), V((DXC + 0.2, Y1 + 0.5, 1.6)), 24, 
 ck(6, 3773, V((-17.75, 0.75, 1.35)), LAP_P + V((-0.10, 0, 0.13)), 45, 8)            # over his shoulder: REPLY
 ck(6, 3820, V((-17.80, 0.70, 1.33)), LAP_P + V((-0.11, 0.02, 0.13)), 50, 8)
 ck(6, 3850, V((-18.70, -0.42, 1.32)), FACE_P(3850), 36, 5.6)                        # pull to his face (slumped)
-ck(6, 3906, F1 + V((-0.70, -0.22, 0.0)), FACE_P(3906), 40, 5.6)
-ck(6, FEND, F1 + V((-0.70, -0.14, -0.03)), FACE_P(FEND), 40, 5.6)                    # = frame 1 framing (loop)
+ck(6, 3906, F1 + V((-0.80, -0.24, 0.04)), FACE_P(3906), 38, 5.6)
+ck(6, FEND, F1 + V((-1.25, -0.30, 0.10)), F1 + V((0, 0, -0.05)), 30, 5.6)          # = the frame-1 framing (loop)
 
 WHIP = 8
 def key_camera():
