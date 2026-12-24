@@ -23,3 +23,16 @@
 - Packed `WTF-013_v201_60fps.blend` (31.8 MB, factory-startup OK) + `render_range.sh` + RENDER_READY.md pushed.
   Could not reach the director session to request helpers (cross-session messaging refused), so this session renders all four
   ranges in a chain (1 → 4 → 3 → 2, skipping any segment a helper pushes). ~5 s/frame → ETA ≈ 10:45 UTC, then assemble, watch, 2K.
+
+## 11:40 UTC: preview complete (T+2:50)
+- All 850 preview frames rendered here (chain 1 → 4 → 3 → 2; no helpers could be requested). Watched every range as contact pages
+  while rendering. Two review rounds from those pages, re-rendering only the changed span (f803–1619, 409 frames, from the final
+  package; camera keys verified unchanged outside it and a frame from another range verified pixel-identical):
+  - the standoff (S9/S10) was too small in frame → tighter camera along the strand, both heads read, A always in frame;
+  - S7 "pile of victims" and the S8 wide had MAIN's dark face behind the web with the critters tiny → re-staged from the side
+    (green shrub + aqua sky behind; case, spider taps and the wrapped victims readable; the moth's arrival visible).
+- Segments rebuilt losslessly with the redo spliced in (`scripts/splice_assemble.sh`), then `WTF-013_v201_preview.mp4` (540×960,
+  30 fps, 28.33 s, VO + 41 SFX cues + 34 caption chunks + end-card panel over the moving last 2 s) and `WTF-013_v201_2K.mp4`
+  (1440×2560, 71.7 MB). Watched the assembled preview start to finish as contact pages (every 3rd frame, captions burned in).
+- Style gate on the full preview: **PASS 5/5**. Audio peak −6.9 dBFS, mean −26.6 dB, no bed. Limb check 0 hits.
+- Status: ON HOLD pending director review (FINAL_PACKAGES.md). Known limits in README.md.

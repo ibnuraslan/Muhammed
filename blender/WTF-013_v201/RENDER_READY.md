@@ -10,10 +10,10 @@
 
 | Range | START | END | preview frames | who |
 |---|---|---|---|---|
-| 1 | 1 | 425 | 213 | this session (rendering now) |
-| 2 | 427 | 851 | 213 | helper |
-| 3 | 853 | 1275 | 212 | helper |
-| 4 | 1277 | 1700 | 212 | helper |
+| 1 | 1 | 425 | 213 | this session (done) |
+| 2 | 427 | 851 | 213 | this session (done) |
+| 3 | 853 | 1275 | 212 | this session (done) |
+| 4 | 1277 | 1700 | 212 | this session (done) |
 
 Measured on the 4-core cloud CPU (packed file, factory startup, 540×960, 6 spp + OIDN, motion blur 0.3):
 4.5–6 s per frame with one 4-thread worker → **≈ 20 min per range**. If no helper has pushed a range by the time this
