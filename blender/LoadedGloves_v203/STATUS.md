@@ -19,3 +19,6 @@
 ## 11:32 UTC (hourly)
 - 1173/1413 preview frames valid (~2.7 frames/min with the strand hair, ~22 s/frame). ETA ~13:30 UTC.
 - Watched so far (f1-300, f1697-1801): the son's hair reads as real strand hair in close-ups and medium shots; bruise readable.
+
+## 12:53 UTC (hourly)
+- 1380/1413 preview frames valid, ~22 s/frame; last ~33 frames ETA ~13:25 UTC, then assembly, package, push.
