@@ -686,7 +686,7 @@ for i, (x, y) in enumerate(corners): sp_.points[i].co = (x, y, 0.06, 1)
 LINE = OB.new('BoundaryLine', cu); C_FX.objects.link(LINE); cu.materials.append(M_LINE); LINE.pass_index = 5
 cu.bevel_factor_mapping_end = 'SPLINE'
 keys(cu, 'bevel_factor_end', [(1, 0.0), (232, 0.0), (360, 1.0)], 'LINEAR')
-ranges_visible(LINE, [(232, 1110)])
+ranges_visible(LINE, [(232, 470)])   # marking device: gone before the camera drops to rim level
 # corner flags
 for k, (x, y) in enumerate(((PIT, PIT), (-PIT, PIT), (PIT, -PIT), (-PIT, -PIT))):
     bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.35, depth=24, location=(x, y, 12))
@@ -1139,11 +1139,11 @@ ck(250, V((-12.0, -503.5, 3.2)), V((0.0, -497.0, 0.6)), 24)        # behind the 
 ck(290, V((-26.0, -509.0, 14.0)), V((40.0, -499.0, 0.0)), 22)       # rise: the glowing line races east along the edge
 ck(330, V((-40.0, -540.0, 60.0)), V((60.0, -470.0, 0.0)), 22)       # diggers + MAIN small at the edge, line turning the corner
 ck(380, V((-160.0, -760.0, 300.0)), V((0.0, -250.0, 0.0)), 22)      # the square grows out of the frame
-ck(430, V((-60.0, -860.0, 470.0)), V((10.0, -60.0, 0.0)), 22)       # 1 km² : whole square, orbiting
-ck(468, V((130.0, -880.0, 440.0)), V((30.0, -40.0, 0.0)), 22)
+ck(420, V((-80.0, -820.0, 380.0)), V((10.0, -120.0, 0.0)), 22)      # 1 km² : whole square
+ck(468, V((-20.0, -700.0, 180.0)), V((0.0, -470.0, 0.0)), 22)       # already descending towards the digging line
 # ---- B02 down to rim level beside MAIN (the dig sinks), track along the edge, crane to the berm
-ck(500, V((60.0, -620.0, 60.0)), V((2.0, -497.0, 0.0)), 24)
-ck(535, V((6.0, -506.0, 2.4)), W(535, 0.2, 0.0, 1.0), 26)
+ck(500, V((20.0, -560.0, 30.0)), V((2.0, -497.0, 0.0)), 24)
+ck(535, V((5.0, -505.5, 2.0)), V((1.0, -497.5, 0.9)), 26)
 ck(590, W(590, 1.3, -1.9, 0.6), POLE_P + V((0, 0, 0.0)), 24)
 ck(650, W(650, 1.0, -1.6, 0.4), face(650, 1.3), 28)
 ck(720, V((9.0, -502.0, 1.0)), V((-2.0, -497.0, -1.0)), 22)
