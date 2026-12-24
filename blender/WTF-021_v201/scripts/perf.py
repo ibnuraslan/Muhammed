@@ -26,9 +26,11 @@ def fade_out(side, f0, f1):
     for a in (ik, cr): a.influence = 1.0; a.keyframe_insert('influence', frame=f0); a.influence = 0.0; a.keyframe_insert('influence', frame=f1)
 # 0-3.3: left palm on the bench, right arm relaxed
 for t in (0, 1.5, 3.0): bench_L(T(t))
-rest('R', 1); grip(1, 'R', 'relaxed'); grip(1, 'L', 'flat')
+# right palm flat on the bench too (a hanging hand lined up with the bead on screen and read as holding it)
+for t in (0, 1.5, 2.75): hand('R', T(t), V((0.375, 0.10, H + 0.028)), V((1, -0.05, -0.05)), V((0, 0, -1)), 1.0)
+grip(1, 'R', 'flat'); grip(1, 'L', 'flat'); grip(T(2.9), 'R', 'flat')
 # 3.3-5.2 typing (lid hides the fingers from the front cameras)
-hand('R', T(3.0), KB_R + V((0, 0, 0.12)), V((1, 0.08, -0.28)), V((0, 0, -1)), 0.0)
+hand('R', T(3.05), KB_R + V((-0.02, -0.04, 0.06)), V((1, 0.08, -0.28)), V((0, 0, -1)), 1.0)
 typing(3.35, 5.15, 1); grip(T(3.3), 'L', 'type'); grip(T(3.3), 'R', 'type')
 # 5.3-11.9 "without physically touching it": both palms flat on the bench, well away from the ball
 def bench_R(f, infl=1.0):
