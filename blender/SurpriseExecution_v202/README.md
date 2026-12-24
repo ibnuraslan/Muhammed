@@ -1,11 +1,27 @@
-# SurpriseExecution_v202: C24 "He Used Logic To Prove He Couldn't Be Executed"
+# SurpriseExecution_v202 (_v2): C24 "He Used Logic To Prove He Couldn't Be Executed"
 
-**Status: built; preview watched start to finish by the build session. NOT client-approved — director review first.**
-Nothing has been sent to the client.
+**Status: v2 = director-review fixes on v201. Fixed frames re-rendered only; the assembled preview watched start to finish
+(contact pages every 0.25 s, plus every re-rendered frame). NOT client-approved. Nothing has been sent to the client.**
+`SurpriseExecution_v201/` is kept untouched.
 
+## v2 fixes (director review of v201 + director rules)
+| Director note | Fix | Preview frames re-rendered |
+|---|---|---|
+| 0:12.25–12.5 caption over the blue NIGHT label | THU shot reframed: the whole card with its header, NIGHT label at ~45% height, clear above the caption band | 713–771 |
+| Near-empty frames 0:00.5, 0:42.25, 0:53.0 | whips cut to 0.43× and the gavel-macro whips removed; every shot change lands on a subject | camera diff (437 frames) |
+| 0:40.5–40.75 four duplicate guards + red rim outline | guards staggered (different depth, offset and head yaw); guard outline device removed | 2427–2504 |
+| 0:42.0 white disc over his eye | eyes-wide keys replaced while he sits up | 2505–2544 |
+| 0:44.0–44.5 distorted brow in the ECU | 4i pulled back to 50–52 mm, shock face toned down | 2631–2690 |
+| 0:48.0 green blob on the gavel | gavel outline device on the tap removed | 2841–2892 |
+| SFX peak ≤ −6 dB | mix normalised: **peak −6.5 dBFS** (measured on the preview MP4) | — |
+| HOOK rule | frame 1 = the judge's hand mid-swing with the gavel, push-in onto the strike | — |
+| OUTLINES | no outline on any character; thin outlines only on named objects (gavel strike, cards, door, stamp) | — |
+| END-CARD CREDITS | new 2 s end card (logo + CC-BY credit line), the only place the credit appears (`scripts/end_card.py`) | +60 card frames |
+| NO CLOUDS | no sky texture anywhere (the cell window is a flat pale-blue emission) | — |
+| Found on our own watch | cropped "THU" header; brow lump at 51.7 s (softer face); white tooth block in both corridor look-backs at 49.25 s and 52.7–53.0 s (the teeth are separate meshes that ignore the lip keys: hidden in those two close-ups) | 2943–3013, 3081–3211 |
 ## Files
 - `SurpriseExecution_v202_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames **1–3270**). See `SETTINGS.md`.
-- `SurpriseExecution_v202_preview.mp4`: 540×960 30 fps preview with the client VO, SFX and the fixed-style captions (every 2nd frame).
+- `SurpriseExecution_v202_preview.mp4`: 540×960 30 fps preview with the client VO, SFX and the fixed-style captions (every 2nd frame), 56.5 s = 54.5 s film + 2 s end card.
 - `SurpriseExecution_v202_2K.mp4`: 1440×2560 upscale of that preview (≤95 MB).
 - `SurpriseExecution_v202_VO.mp3`: the client VO. `CREDITS.md`: assets + sounds. `STATUS.md`: build log.
 - `checks/`: grade numbers, style check, limb/contact checks, contact sample.
@@ -27,8 +43,8 @@ Nothing has been sent to the client.
 | Check | Result |
 |---|---|
 | Watched every frame (contact pages of all 1635 preview frames, every fixed range re-watched after its re-render; captions/sync checked on the assembled MP4) | done; 20+ faults found and fixed during the pass (see STATUS.md) |
-| style_check.py (preview MP4) | **PASS 4/5** (sat 0.38, vivid 27%, contrast 0.20, highlights 0.4%, brightness 0.38; teal-sky metric low: interiors) |
-| NL-K grade (every 6th frame, above the caption band) | luma 91 (90–120), p2 17 (8–25), p98 193 (195–220), SD 51 (≥48), colourfulness 49 (38–70), S 0.35 |
+| style_check.py (preview MP4) | **PASS 4/5** on the v2 preview (sat 0.38, vivid 25%, contrast 0.20, highlights 0.4%, brightness 0.39; teal-sky metric low: interiors) |
+| NL-K grade (every 6th frame, above the caption band) | v2: luma 92 (90–120), p2 18 (8–25), p98 195 (195–220), SD 51 (≥48), colourfulness 51 (38–70), S 0.33 |
 | Seat check (SEATING RULE): MAIN vs court chair + cot, judge vs his chair + bench | **0** crossings (MAIN, f1–900); judge 0 after the fix (he had sat 1,585 verts into the seat) |
 | Limb/contact check (cast-rig, `rig_limb_check.py`): MAIN arms vs torso/legs/other arm | 0 arm-vs-body hits; head sinks ~2 cm into the soft pillow while lying (intended soft contact); legs pass the mattress edge for ~6 frames while he sits up (f2509–2515, out of frame: face MCU) |
 | Guards' hands vs MAIN | guard A max 4 verts; guard B up to 48 verts (≈2 cm into the sleeve = a firm grip) during the escort |

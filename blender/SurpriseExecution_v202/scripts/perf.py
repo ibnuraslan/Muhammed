@@ -537,11 +537,11 @@ bl = [96, 180, 262, 352, 418, 560, 640, 700, 760, 822, 975, 1046, 1104, 1190, 12
 CH.blinks(BODY, bl)
 print('PERF_OK')
 # v202: the teeth are separate meshes that ignore the lip shape keys; in the corridor look-back (side view, lips closed) they
-# poked through the lips as a white block. Hidden for that close-up only.
+# poked through the lips as a white block. Hidden for the two look-back close-ups only (2944-3011, 3140-3209).
 for _tn in ('Main_TeethUpper', 'Main_TeethLower', 'Main_Tongue'):
     _t = bpy.data.objects.get(_tn)
     if _t:
-        for _f, _h in ((1, False), (3140, True), (3210, False)):
+        for _f, _h in ((1, False), (2944, True), (3012, False), (3140, True), (3210, False)):
             _t.hide_render = _h; _t.keyframe_insert('hide_render', frame=_f)
         for _fc in _t.animation_data.action.fcurves if hasattr(_t.animation_data.action, 'fcurves') else []:
             for _k in _fc.keyframe_points: _k.interpolation = 'CONSTANT'

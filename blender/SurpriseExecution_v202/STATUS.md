@@ -147,3 +147,10 @@
   OUTLINES: none on any character (guard rim removed); thin outlines remain only on named objects (gavel strike, cards, door, stamp) ✔.
   END-CARD CREDITS: new 2 s end card (logo + CC-BY credit line), the only place the credit appears (`scripts/end_card.py`).
   −6 dB: mix peak −6.5 dBFS ✔. NO CLOUDS: no sky texture anywhere; the cell window is a flat pale-blue emission ✔.
+
+## 11:20 UTC: v202 delivered (pushed)
+- 459 + 96 + 36 preview frames re-rendered (≈10–12 s/frame, 4 threads); every re-rendered frame watched, then the assembled MP4
+  watched on contact pages every 0.25 s (captions, sync, end card). Extra faults found and fixed: cropped THU header, brow lump at
+  51.7 s, white tooth blocks in the two corridor look-backs.
+- Checks: style_check PASS 4/5; grade luma 92 / p2 18 / p98 195 / SD 51 / colourfulness 51 / S 0.33; audio peak −6.5 dBFS;
+  packed .blend 91.4 MB, factory-startup render of f741/f2961/f3175 matches the preview (mean diff 0.7–2.2 / 255); 2K 56 MB.
