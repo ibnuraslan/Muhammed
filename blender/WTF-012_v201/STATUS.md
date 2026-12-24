@@ -53,3 +53,14 @@ Branch `claude/wtf-012-v201`. Nothing has been sent to the client. No paid rende
   mix peak -6.0 dBFS with SFX ~6 dB under the VO, no constant bed/hiss; no sky in this film.
 - Style gate: ungraded frames 2/5 (saturation 0.263, vivid 0.057, contrast 0.139). With the post grade
   `eq=saturation=1.5:contrast=1.28:brightness=-0.03` (applied before captions; SETTINGS.md) -> **4/5 PASS** on segments 1-2.
+
+## 03:18 UTC: preview assembled and watched
+- All 4 segments rendered here (no helper sessions started; the protocol message to the director was refused by the platform).
+- Watched every preview frame range by range as it rendered (contact pages of every frame), plus the assembled preview at 6 fps with
+  captions/overlays/end card. Faults found and fixed during the watch: 4 camera passes by/through a body (1.6-2.1 s, 13.5-14.3 s, 16.0-16.7 s,
+  31.6-32.2 s) and 1 found by the proximity scan before render (23.3-23.8 s), white electrode glows. The remaining brief transit frames
+  (plain wall/bench <= 0.17 s during moves at 29.7 s and 31.4 s) are under the 0.25 s limit.
+- `WTF-012_v201_preview.mp4` (540x960 30 fps, 36.6 s incl. the 2 s end card) and `WTF-012_v201_2K.mp4` (1440x2560) pushed with
+  `WTF-012_v201_mix.wav` (peak -6.0 dBFS). Style gate on the preview: **PASS 4/5**. Limb checks MAIN 0 / OLDER 0 (pre-fix file; the fixes
+  were camera-only, no character keys changed).
+- Status: preview ready for the director's review. Not sent to the client. Not marked READY in FINAL_PACKAGES (the director approves).
