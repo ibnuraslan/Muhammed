@@ -105,7 +105,7 @@ save(im, 'g4_tumor')
 def icon(name, draw):
     im = canvas(); d = ImageDraw.Draw(im); ell(d, 800, 600, 150, 150, fill=(10, 60, 72, 230), outline=CY + (255,), w=8); draw(d); save(im, name)
 icon('g5_tooth', lambda d: (d.polygon([P(735, 520), P(865, 520), P(875, 600), P(845, 700), P(815, 640), P(785, 640), P(755, 700), P(725, 600)], fill=IV + (255,))))
-icon('g5_hair', lambda d: [line(d, [(740 + k * 22 + 30 * math.sin(t / 8 + k), 500 + t * 10) for t in range(21)], (90, 60, 40, 255), 7) for k in range(6)])
+icon('g5_hair', lambda d: [line(d, [(740 + k * 22 + 30 * math.sin(t / 8 + k), 500 + t * 10) for t in range(21)], (255, 205, 140, 255), 9) for k in range(6)])
 icon('g5_limb', lambda d: (line(d, [(720, 690), (790, 600), (850, 540)], IV + (255,), 30), ell(d, 865, 520, 32, 30, fill=IV + (255,))))
 def skel(d):
     ell(d, 800, 500, 34, 34, fill=IV + (255,)); line(d, [(800, 535), (800, 650)], IV + (255,), 12)
