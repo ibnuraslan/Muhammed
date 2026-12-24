@@ -165,3 +165,6 @@ Faults and fixes (build v10, md5 1132d438…):
   aqua gradient (#C8F6F2 → #14C3DE); lighting/reflections still come from the set HDRIs, so the light is unchanged; tested on one
   frame per set (forest, platform, camp, dock, zoo, ride, bedroom window, study window). Build v23. Re-rendering every frame where sky
   or an outline is visible (f1–1867, 2058–2084, 2250–2274, 2365–2649; ≈1100 preview frames, 2 workers, ≈1 h 50 min).
+- 03:35: CLIENT HOOK RULE checked: f1–120 (first 2 s) = 3D shot, camera always moving: push-in on the hunter's face at the rifle
+  shot (f1–12), swing over his shoulder (f13–21), push toward the bear and her cub with him in frame (f21–47), move on to the mother
+  (f47–120). Characters on screen throughout, no flat screen/graphic/static object. Complies; no change needed.
