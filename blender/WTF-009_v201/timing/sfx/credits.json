@@ -1,0 +1,106 @@
+{
+ "knob": {
+  "id": 477612,
+  "name": "Digital Radio Rack Unit Knob Turn Snap 1_1",
+  "author": "Joao_Janz",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Joao_Janz/sounds/477612/",
+  "dur": 1.00064
+ },
+ "cloth": {
+  "id": 494789,
+  "name": "Jacket/Cloth Rustle 3",
+  "author": "brandondelehoy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/brandondelehoy/sounds/494789/",
+  "dur": 0.928479
+ },
+ "whoosh2": {
+  "id": 494789,
+  "name": "Jacket/Cloth Rustle 3",
+  "author": "brandondelehoy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/brandondelehoy/sounds/494789/",
+  "dur": 0.928479
+ },
+ "puff": {
+  "id": 776443,
+  "name": "pop out, bubble, soft bursting",
+  "author": "chaferwitt",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/chaferwitt/sounds/776443/",
+  "dur": 0.406349
+ },
+ "dial": {
+  "id": 793346,
+  "name": "Metronome click",
+  "author": "Sadiquecat",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Sadiquecat/sounds/793346/",
+  "dur": 0.531656
+ },
+ "hum": {
+  "id": 222679,
+  "name": "AC-buzz 02",
+  "author": "unfa",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/unfa/sounds/222679/",
+  "dur": 1.0049
+ },
+ "tick": {
+  "id": 528561,
+  "name": "Soft UI Button Click",
+  "author": "Jummit",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Jummit/sounds/528561/",
+  "dur": 0.238413
+ },
+ "ding": {
+  "id": 879797,
+  "name": "Shine Chime",
+  "author": "Qvantor",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Qvantor/sounds/879797/",
+  "dur": 2.36729
+ },
+ "squish": {
+  "id": 578792,
+  "name": "squish 1.mp3",
+  "author": "nomiqbomi",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/nomiqbomi/sounds/578792/",
+  "dur": 0.719433
+ },
+ "laugh_m": {
+  "id": 800973,
+  "name": "Noises - Short laugh",
+  "author": "Sadiquecat",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Sadiquecat/sounds/800973/",
+  "dur": 2.20424
+ },
+ "flow": {
+  "id": 855838,
+  "name": "Whoosh - Plastic water pipe 80cmish - OS ST 4",
+  "author": "Sadiquecat",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Sadiquecat/sounds/855838/",
+  "dur": 0.493667
+ },
+ "needle": {
+  "id": 524215,
+  "name": "Schwing 1",
+  "author": "magnuswaker",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/magnuswaker/sounds/524215/",
+  "dur": 1.7976
+ },
+ "fizz": {
+  "id": 207562,
+  "name": "open 24oz soda bottle outdoors long fizz explode",
+  "author": "jwsoundfoley",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/jwsoundfoley/sounds/207562/",
+  "dur": 4.29404
+ }
+}

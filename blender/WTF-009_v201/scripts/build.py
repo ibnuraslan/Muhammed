@@ -1,0 +1,566 @@
+"""WTF-009 v201 build:
+blender -b BASE.blend --python build.py -- OUT.blend [MONITOR_IMG]
+BASE = the WTF-005_v201 package (lab set + MAIN rig with the C27/C32 hair fix); everything WTF-005-specific is removed here.
+Timed to the client VO (timing/WTF-009_VO.words.json): frame = 1 + round(s*60). Plan: blender/director/plans/WTF-009_PLAN.md
+(build deviations listed in STATUS.md)."""
+import bpy, sys, os, math, random, json
+from mathutils import Vector, Matrix, Euler, Quaternion
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from slib import *
+from char import *
+import mperf, artery as art
+V = Vector
+A = sys.argv[sys.argv.index('--') + 1:]
+OUT = os.path.abspath(A[0]); MONIMG = os.path.abspath(A[1]) if len(A) > 1 else None
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+FEND = 2014          # VO ends 31.56 s (f1894); f1895-2014 = moving end-card tail (logo + credit overlay in post)
+sc = bpy.context.scene
+
+# ---------------- shots (film frames, VO word onsets)
+SH = {1: (1, 157), 2: (158, 866), 5: (867, 1018), 6: (1019, 1510), 7: (1511, FEND)}
+LAB_SHOTS = (1, 5, 7)
+
+# ================= clean the base file
+for cn in ('MICRO', 'DEVICES'):
+    c = bpy.data.collections.get(cn)
+    if c:
+        for o in list(c.all_objects): bpy.data.objects.remove(o)
+        bpy.data.collections.remove(c)
+for o in list(bpy.data.objects):
+    if o.name.startswith(('M_IKT', 'M_IKP')) or o.type == 'CAMERA': bpy.data.objects.remove(o)
+for o in bpy.data.objects:
+    if o.animation_data: o.animation_data_clear()
+    if o.type == 'MESH' and o.data.shape_keys and o.data.shape_keys.animation_data: o.data.shape_keys.animation_data_clear()
+for m in bpy.data.materials:
+    if m.node_tree and m.node_tree.animation_data: m.node_tree.animation_data_clear()
+for l in bpy.data.lights:
+    if l.animation_data: l.animation_data_clear()
+MRIG = bpy.data.objects['Main_Rig']; MBODY = bpy.data.objects['Main_Body']; MR = bpy.data.objects['MAIN_ROOT.001']; MR.name = 'MAIN_ROOT'
+for pb in MRIG.pose.bones:
+    for cn in list(pb.constraints): pb.constraints.remove(cn)
+    pb.rotation_mode = 'QUATERNION'; pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0)
+JAWB = MRIG.pose.bones.get('mixamorig:Jaw')
+for kb in MBODY.data.shape_keys.key_blocks[1:]: kb.value = 0
+if sc.sequence_editor:
+    for s in list(sc.sequence_editor.strips_all): sc.sequence_editor.strips.remove(s)
+for im in list(bpy.data.images):
+    if im.users == 0: bpy.data.images.remove(im)
+sc.frame_start, sc.frame_end = 1, FEND; sc.render.fps = 60
+C_LAB = bpy.data.collections['LAB']; C_CH = bpy.data.collections['CHAR']
+C_DEV = coll('DEVICES9'); C_ART = coll('ARTERY')
+top = 1.0
+DY = -0.62                      # MAIN's second bench position (S5, S7)
+
+# monitor: the robot-next-to-a-red-cell still (pass 2) or a calm teal screen
+scr = [o for o in bpy.data.objects if o.name.startswith('Mon_Screen')]
+for i, o in enumerate(scr):
+    if i > 0: bpy.data.objects.remove(o); continue
+    m = bpy.data.materials.new('Mon9'); m.use_nodes = True; N = m.node_tree.nodes; Lk = m.node_tree.links
+    for n in list(N):
+        if n.type == 'BSDF_PRINCIPLED': N.remove(n)
+    e = N.new('ShaderNodeEmission'); e.inputs['Strength'].default_value = 1.6
+    if MONIMG and os.path.exists(MONIMG):
+        t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(MONIMG); Lk.new(t.outputs[0], e.inputs['Color'])
+    else: e.inputs['Color'].default_value = (*srgb('#2bb7c9'), 1)
+    Lk.new(e.outputs[0], N['Material Output'].inputs[0]); o.data.materials.clear(); o.data.materials.append(m)
+
+# ================= lab devices (S5 + S7): two clear vessel-model tubes, ring magnet on tube A, control box with dial
+def cyl(name, r, depth, loc, rot=(0, 0, 0), mat=None, verts=40, C=C_DEV):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=depth, location=loc, rotation=rot)
+    o = bpy.context.object; o.name = name; link_to(o, C)
+    for p in o.data.polygons: p.use_smooth = True
+    if mat: o.data.materials.append(mat)
+    return o
+def box(name, size, loc, mat=None, bev=0.006, C=C_DEV):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.object; o.name = name; o.scale = size
+    bpy.ops.object.transform_apply(scale=True); link_to(o, C)
+    if bev: bevel_all(o, bev, 3)
+    if mat: o.data.materials.append(mat)
+    return o
+glass = bpy.data.materials.new('Glass9'); glass.use_nodes = True
+gp = glass.node_tree.nodes['Principled BSDF']; gp.inputs['Transmission Weight'].default_value = 1.0; gp.inputs['Roughness'].default_value = 0.04
+gp.inputs['IOR'].default_value = 1.45; gp.inputs['Base Color'].default_value = (*srgb('#eafcff'), 1)
+plasma = mat_basic('Plasma9', '#ffd9c2', rough=0.2); pp = plasma.node_tree.nodes['Principled BSDF']
+pp.inputs['Transmission Weight'].default_value = 0.85; pp.inputs['IOR'].default_value = 1.33
+white = mat_basic('DevWhite', '#f4f7f8', rough=0.35, coat=0.4)
+teal = mat_basic('DevTeal', '#14a8b8', rough=0.3, coat=0.5)
+clotm = mat_basic('LabClot', '#8e0a1e', rough=0.45, coat=0.3)
+TZ = top + 0.075; TL = 0.44
+TA = V((0.80, DY, TZ)); TB = V((0.66, DY, TZ))
+for nm, c in (('TubeA', TA), ('TubeB', TB)):
+    cyl(nm, 0.022, TL, c, (math.pi / 2, 0, 0), glass, 48)
+    cyl(nm + '_Plasma', 0.0185, TL - 0.01, c, (math.pi / 2, 0, 0), plasma, 32)
+    for s in (-1, 1):
+        box(nm + '_Cradle%d' % s, (0.05, 0.03, 0.05), c + V((0, s * (TL / 2 - 0.04), -0.045)), white)
+CLOT = {}
+for nm, c in (('A', TA), ('B', TB)):
+    o = cyl('LabClot' + nm, 0.0184, 0.075, c + V((0, 0.06, 0)), (math.pi / 2, 0, 0), clotm, 32)
+    tx = bpy.data.textures.new('LabClotN', 'CLOUDS'); tx.noise_scale = 0.012
+    s = o.modifiers.new('sub', 'SUBSURF'); s.levels = 2; s.render_levels = 2
+    d = o.modifiers.new('d', 'DISPLACE'); d.texture = tx; d.strength = 0.004
+    CLOT[nm] = o
+# ring magnet around tube A (upstream of the clot), housing + rotating dashed cyan coil
+RING_C = TA + V((0, -0.09, 0))
+bpy.ops.mesh.primitive_torus_add(major_radius=0.062, minor_radius=0.019, major_segments=64, minor_segments=20, location=RING_C, rotation=(math.pi / 2, 0, 0))
+ring = bpy.context.object; ring.name = 'Magnet_Ring'; link_to(ring, C_DEV); ring.data.materials.append(white)
+for p in ring.data.polygons: p.use_smooth = True
+coil_m = emit_mat('Coil9', '#38f2ff', 0.0)
+bm_coil = []
+COIL = bpy.data.objects.new('Magnet_Coil', None); C_DEV.objects.link(COIL); COIL.location = RING_C
+for k in range(10):
+    a = 2 * math.pi * k / 10
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=0.011, location=(0, 0, 0))
+    o = bpy.context.object; o.name = 'CoilDash%d' % k; link_to(o, C_DEV); o.scale = (1.0, 0.6, 2.2)
+    o.data.materials.append(coil_m); o.parent = COIL
+    o.location = V((0.0805 * math.cos(a), -0.0 if False else 0, 0.0805 * math.sin(a)))
+    o.location = V((0.0805 * math.cos(a), 0, 0.0805 * math.sin(a))); o.rotation_euler = (0, -a, 0)
+    for p in o.data.polygons: p.use_smooth = True
+cyl('Magnet_Post', 0.012, RING_C.z - 0.081 - top, V((RING_C.x, RING_C.y, top + (RING_C.z - 0.081 - top) / 2)), mat=teal)
+cyl('Magnet_Foot', 0.035, 0.012, V((RING_C.x, RING_C.y, top + 0.006)), mat=teal)
+# control box with dial (right of MAIN), DA KRAS logo on its camera-facing front
+CB = V((0.47, DY - 0.30, top + 0.045))
+box('Ctrl_Box', (0.12, 0.17, 0.09), CB, white, 0.012)
+box('Ctrl_Panel', (0.004, 0.15, 0.05), CB + V((0.061, 0, 0.008)), teal, 0.002)
+DIAL = CB + V((-0.005, 0.02, 0.045 + 0.012))
+dial = cyl('Ctrl_Dial', 0.024, 0.024, DIAL, mat=mat_basic('DialGrey', '#3a4148', rough=0.3, metal=0.4))
+nub = box('Ctrl_DialMark', (0.004, 0.018, 0.004), DIAL + V((0, 0.012, 0.013)), emit_mat('DialMark', '#38f2ff', 4.0), 0); nub.parent = dial
+nub.matrix_parent_inverse = dial.matrix_world.inverted()
+led = box('Ctrl_LED', (0.004, 0.11, 0.008), CB + V((0.064, 0, 0.026)), coil_m, 0)
+logo_img = bpy.data.images.load(os.path.join(ROOT, 'blender/assets/brand/DaKrasFilms_logo_dark.png'))
+def logo_plane(name, w, loc, rot):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=rot); o = bpy.context.object; o.name = name; link_to(o, C_DEV)
+    ar = logo_img.size[1] / logo_img.size[0]; o.scale = (w, w * ar, 1)
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; Lk = m.node_tree.links; P = N['Principled BSDF']
+    t = N.new('ShaderNodeTexImage'); t.image = logo_img; Lk.new(t.outputs['Color'], P.inputs['Base Color']); Lk.new(t.outputs['Alpha'], P.inputs['Alpha'])
+    P.inputs['Roughness'].default_value = 0.4
+    o.data.materials.append(m); return o
+logo_plane('Logo_Ctrl', 0.13, CB + V((0.0634, 0, -0.022)), (math.pi / 2, 0, math.pi / 2))
+# 6x / 1x result tags (emissive, face the camera side +X)
+def tag_text(name, txt, loc, col, size):
+    cu = bpy.data.curves.new(name, 'FONT'); cu.body = txt; cu.size = size; cu.align_x = 'CENTER'; cu.extrude = size * 0.06
+    cu.bevel_depth = size * 0.01
+    o = bpy.data.objects.new(name, cu); C_DEV.objects.link(o); o.location = loc; o.rotation_euler = (math.pi / 2, 0, math.radians(90 - 28))
+    o.data.materials.append(emit_mat(name + 'M', col, 5.0)); return o
+T6 = tag_text('Tag_6x', '6\u00d7', TA + V((0.02, 0.06, 0.055)), '#a8ff3e', 0.075)
+T1 = tag_text('Tag_1x', '1\u00d7', TB + V((0.0, 0.06, 0.07)), '#ffffff', 0.05)
+def pop(o, f, s1=1.0):
+    for ff, s in ((f - 1, 0.0), (f, 0.0), (f + 8, 1.18 * s1), (f + 14, 0.95 * s1), (f + 20, s1)):
+        o.scale = (s, s, s); o.keyframe_insert('scale', frame=ff)
+pop(T6, 1737); pop(T1, 1846)
+# robot specks + amber medicine specks in the tubes (S5/S7 visual cue)
+spk_m = emit_mat('Speck', '#45f4ff', 6.0); med_m = emit_mat('MedSpeck', '#ffb02e', 4.0)
+SPECKS = []
+random.seed(4)
+for k in range(9):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=0.0035, location=TA)
+    o = bpy.context.object; o.name = 'TubeRobot%d' % k; link_to(o, C_DEV); o.scale = (2.0, 1, 1); o.data.materials.append(spk_m)
+    SPECKS.append((o, random.uniform(0, 6.28), random.uniform(-0.15, -0.02)))
+for k in range(14):
+    for nm, c in (('A', TA), ('B', TB)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=0.003, location=c)
+        o = bpy.context.object; o.name = 'TubeMed%s%d' % (nm, k); link_to(o, C_DEV); o.data.materials.append(med_m)
+        a = random.uniform(0, 6.28); r = random.uniform(0.002, 0.014); y0 = random.uniform(-0.12, 0.0)
+        SPECKS.append((o, a, y0, r, nm))
+
+# lights for the second bench position (lab rig lights aim at the scope; add a soft key + rim for DY)
+def area(name, energy, size, loc, tgt, col='#ffffff', C=C_DEV, shape='DISK'):
+    l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.size = size; l.color = srgb(col); l.shape = shape
+    o = bpy.data.objects.new(name, l); C.objects.link(o); o.location = loc
+    o.rotation_euler = (V(tgt) - V(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
+area('L9_Key', 240, 1.4, (1.5, DY - 1.2, 2.5), (0.5, DY, 1.15), '#fff1dc')
+area('L9_Rim', 160, 1.0, (-0.9, DY - 0.9, 2.2), (0.3, DY, 1.4), '#9fefff')
+
+# ================= MAIN
+mperf.palm_info(MRIG)
+T = add_ik(MRIG, C_CH, 'M')
+Y, Z, X = (0, 1, 0), (0, 0, 1), (1, 0, 0)
+def eyes():
+    bpy.context.view_layer.update(); r = MRIG.matrix_world; pb = MRIG.pose.bones
+    return (r @ pb['mixamorig:LeftEye'].head + r @ pb['mixamorig:RightEye'].head) / 2
+SCOPE = (0.68, 0.0)
+ms = [o for o in bpy.data.objects['Microscope'].children_recursive if o.type == 'MESH']
+pts = [o.matrix_world @ v.co for o in ms for v in o.data.vertices]
+zmax = max(p.z for p in pts); EP = sum([p for p in pts if p.z > zmax - 0.05], V()) / len([p for p in pts if p.z > zmax - 0.05])
+LEAN = [('Hips', Y, 32), ('LeftUpLeg', Y, -32), ('RightUpLeg', Y, -32), ('Spine', Y, 7), ('Spine1', Y, 5), ('Spine2', Y, 4), ('Neck', Y, 6), ('Head', Y, 10)]
+MR.location = (0, 0, 0); bpy.context.view_layer.update()
+mperf.key_body(MRIG, 1, LEAN, (-0.06, 0, -0.02))
+e = eyes(); ROOTX = EP.x - e.x - 0.045 + MR.location.x
+def root_at(f, y):
+    MR.location = (ROOTX, y, 0); MR.keyframe_insert('location', frame=f)
+root_at(1, 0.0); root_at(866, 0.0); root_at(867, DY)
+for fc in iter_fcurves(MR.animation_data.action):
+    for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+bpy.context.scene.frame_set(1)
+def lean_var(back=0.0, look_left=0.0, brow_head=0.0):
+    return [('Hips', Y, 32 - back), ('LeftUpLeg', Y, -(32 - back)), ('RightUpLeg', Y, -(32 - back)), ('Spine', Y, 7), ('Spine1', Y, 5),
+            ('Spine2', Y, 4 - back * 0.3), ('Neck', Y, 6), ('Head', Y, 10 - brow_head), ('Neck', Z, look_left * 0.4), ('Head', Z, look_left * 0.6)]
+STAND = lambda look=0.0, tilt=0.0: [('Spine1', Y, 3), ('Spine2', Z, look * 0.25), ('Neck', Z, look * 0.35), ('Head', Z, look * 0.4), ('Head', Y, tilt)]
+BENDW = lambda bend, look=0.0, tilt=0.0: [('Hips', Y, bend), ('LeftUpLeg', Y, -bend), ('RightUpLeg', Y, -bend), ('Spine', Y, 4), ('Spine1', Y, 3),
+                                          ('Spine2', Z, look * 0.25), ('Neck', Z, look * 0.35), ('Head', Z, look * 0.4), ('Head', Y, tilt)]
+LAUGH_BACK = lambda s: [('Spine', Y, 2), ('Spine1', Y, 1), ('Spine2', Z, -2), ('Neck', Z, -4 + s * 0.6), ('Head', Z, -6 + s * 0.6), ('Head', Y, -8)]
+def body(f, rots, off=(-0.06, 0, -0.02)): mperf.key_body(MRIG, f, rots, off)
+# S1 (f1-157): at the eyepieces, pulls back + looks to the camera side on "robots", eyes wide, back to the scope
+body(1, lean_var()); body(24, lean_var()); body(40, lean_var(back=5, look_left=-8, brow_head=3)); body(62, lean_var(back=10, look_left=-22, brow_head=8))
+body(92, lean_var(back=11, look_left=-26, brow_head=9)); body(120, lean_var(back=5, look_left=-8)); body(157, lean_var(back=2))
+# S5 (f867-1018): standing at the magnet rig, right hand on the dial, left palm on the bench; looks from the dial to the ring
+S5 = (0.05, 0, 0)
+body(867, BENDW(8, -10, 4), S5); body(900, BENDW(10, -6, 6), S5); body(935, BENDW(12, 8, 8), S5); body(975, BENDW(13, 14, 9), S5); body(1018, BENDW(12, 10, 8), S5)
+# S7 (f1511-2014): palms on the bench edge, leans in to the tubes, disbelief on "six", laughs, looks to the slow tube
+body(1511, BENDW(14, 6, 8), S5); body(1560, BENDW(18, 10, 10), S5); body(1640, BENDW(20, 4, 12), S5); body(1700, BENDW(21, 2, 12), S5)
+body(1735, BENDW(10, 4, 2), S5); body(1760, LAUGH_BACK(0), (0.04, 0, 0)); body(1785, LAUGH_BACK(-10), (0.04, 0, 0)); body(1810, LAUGH_BACK(8), (0.04, 0, 0))
+body(1840, BENDW(12, -14, 6), S5); body(1880, BENDW(13, -18, 7), S5); body(1930, BENDW(10, 6, 2), S5); body(1975, STAND(10, -2), (0.05, 0, 0)); body(FEND, STAND(16, -3), (0.05, 0, 0))
+
+KNOB = V((SCOPE[0] - 0.10, -0.14, top + 0.12))
+def shoulder(s):
+    bpy.context.view_layer.update(); return MRIG.matrix_world @ MRIG.pose.bones['mixamorig:' + ('Left' if s == 'L' else 'Right') + 'Arm'].head
+def palm_down(s, f, loc, fwd=(1, 0.15, 0)):
+    M = mperf.hand_rot(s, V(fwd), V((0, 0, 1)) if s == 'L' else V((0, 0, -1)))
+    key_ik_m(T, s, f, V(loc), M, shoulder(s) + V((-0.35, 0.4 if s == 'L' else -0.4, -0.35)))
+def on_knob(f, roll=0.0):
+    M = mperf.hand_rot('R', V((0.6, 0.6, -0.3)), V((0.3, 0.7, 0)))
+    M = Matrix.Rotation(math.radians(roll), 3, V((0, 1, 0))) @ M
+    key_ik_m(T, 'R', f, KNOB, M, shoulder('R') + V((-0.3, -0.35, -0.3)))
+LPALM = (0.50, 0.26, top + 0.032)
+for f, r in ((1, 0), (14, 12), (28, 0), (120, 0), (140, 10), (157, 0)):
+    bpy.context.scene.frame_set(f); on_knob(f, r)
+for f in (1, 157):
+    bpy.context.scene.frame_set(f); palm_down('L', f, LPALM)
+grip(MRIG, 1, 'R', 'pinch'); grip(MRIG, 1, 'L', 'flat')
+# S5: pinch on the dial top, turn it on "magnets" (f903)
+def on_dial(f, turn=0.0):
+    M = mperf.hand_rot('R', V((0.85, 0.35, -0.25)), V((0.15, 0.1, -1.0)))
+    M = Matrix.Rotation(math.radians(turn), 3, V((0, 0, 1))) @ M
+    key_ik_m(T, 'R', f, DIAL + V((-0.012, 0.0, 0.028)), M, shoulder('R') + V((-0.3, -0.4, -0.35)))
+for f, t in ((867, 0), (890, 0), (912, 35), (1018, 35)):
+    bpy.context.scene.frame_set(f); on_dial(f, t)
+grip(MRIG, 867, 'R', 'pinch')
+for f in (867, 1018):
+    bpy.context.scene.frame_set(f); palm_down('L', f, (0.45, DY + 0.30, top + 0.032), (0.9, 0.35, 0))
+grip(MRIG, 867, 'L', 'flat')
+dial.rotation_mode = 'XYZ'
+for f, t in ((890, 0), (912, 35)):
+    dial.rotation_euler = (0, 0, math.radians(t)); dial.keyframe_insert('rotation_euler', frame=f)
+# S7: both palms flat on the bench edge (hands apart)
+for f in (1511, 1640, 1735, 1800, 1880, FEND):
+    bpy.context.scene.frame_set(f)
+    palm_down('L', f, (0.44, DY + 0.30, top + 0.032), (0.9, 0.4, 0)); palm_down('R', f, (0.44, DY - 0.12, top + 0.032), (1, 0.2, 0))
+grip(MRIG, 1511, 'R', 'flat'); grip(MRIG, 1511, 'L', 'flat')
+set_interp(MRIG, 'BEZIER')
+for s in 'LR':
+    for o in T[s][:2]: set_interp(o, 'BEZIER')
+# cuts: hold the IK targets constant across the shot changes (no smear)
+for s in 'LR':
+    for o in T[s][:2]:
+        for fc in iter_fcurves(o.animation_data.action):
+            for k in fc.keyframe_points:
+                if int(round(k.co.x)) in (157, 1018): k.interpolation = 'CONSTANT'
+for fc in iter_fcurves(MRIG.animation_data.action):
+    for k in fc.keyframe_points:
+        if int(round(k.co.x)) in (157, 1018): k.interpolation = 'CONSTANT'
+
+# face: expressions every ~0.3 s in the lab shots, blinks, jaw
+FB = [(2, 'focus', 6), (22, 'squint', 6), (40, 'eyeswide', 6), (60, 'surprise', 6), (84, 'delight', 8), (110, 'grin', 8), (135, 'focus', 8),
+      (868, 'focus', 6), (888, 'press', 6), (905, 'eyeswide', 6), (925, 'surprise', 6), (950, 'delight', 6), (980, 'grin', 8), (1005, 'eyeswide', 6),
+      (1512, 'focus', 6), (1545, 'squint', 8), (1590, 'think', 8), (1640, 'focus', 6), (1680, 'eyeswide', 6), (1712, 'surprise', 6), (1737, 'disbelief', 5),
+      (1756, 'laugh', 6), (1785, 'grin', 6), (1812, 'laugh', 6), (1838, 'think', 6), (1870, 'halfsmile', 8), (1910, 'grin', 8), (1950, 'proud', 8), (1990, 'smile', 8)]
+for k, v in list(EXPR.items()): EXPR[k] = {kk: min(1.6, vv * 1.5) for kk, vv in v.items()}
+face_beats(MBODY, FB, FEND)
+blinks(MBODY, [50, 128, 880, 960, 1530, 1620, 1700, 1830, 1900, 1965])
+if JAWB:
+    JAWB.rotation_mode = 'QUATERNION'
+    for f, d in ((1, 0), (55, 0), (64, 5), (90, 3), (110, 1), (868, 0), (920, 6), (945, 4), (980, 2), (1511, 0), (1720, 0), (1740, 9), (1752, 5),
+                 (1764, 10), (1776, 5), (1790, 9), (1804, 4), (1818, 8), (1832, 2), (1900, 3), (1950, 4), (FEND, 3)):
+        JAWB.rotation_quaternion = Quaternion((1, 0, 0), math.radians(-d)); JAWB.keyframe_insert('rotation_quaternion', frame=f)
+
+# ---- lab device animation
+cs = coil_m.node_tree.nodes['E'].inputs['Strength']
+for f, v in ((1, 0.8), (898, 0.8), (912, 9.0), (FEND, 9.0)): cs.default_value = v; cs.keyframe_insert('default_value', frame=f)
+COIL.rotation_mode = 'XYZ'
+def phi_lab(f):   # coil rotation (rad) about the tube axis (Y)
+    if f < 905: return 0.0
+    t = (f - 905) / 60.0; return 2 * math.pi * 1.5 * (t - 0.4 * (1 - math.exp(-t / 0.4)))
+for f in range(900, FEND + 1, 2):
+    COIL.rotation_euler = (0, phi_lab(f), 0); COIL.keyframe_insert('rotation_euler', frame=f)
+# clots: A dissolves fast from "dissolve" (f1681) to "faster" (f1788); B barely shrinks
+for nm, ks in (('A', ((1, 1, 1), (1660, 1, 1), (1700, 0.62, 0.92), (1745, 0.22, 0.75), (1790, 0.0, 0.5))),
+               ('B', ((1, 1, 1), (1660, 1, 1), (1790, 0.88, 0.98), (FEND, 0.8, 0.97)))):
+    o = CLOT[nm]
+    for f, ln, rad in ks:
+        o.scale = (rad, rad, max(ln, 0.001)); o.keyframe_insert('scale', frame=f)
+    if nm == 'A':
+        o.keyframe_insert('hide_render', frame=1); o.hide_render = True; o.keyframe_insert('hide_render', frame=1791)
+# specks: robots tumble in tube A near the ring once the coil spins; medicine drifts toward the clot (fast in A after f1660)
+for it in SPECKS:
+    o = it[0]
+    for f in list(range(1, FEND + 1, 4)) + [FEND]:
+        t = f / 60.0
+        if len(it) == 3:
+            _, ph, y0 = it
+            th = phi_lab(f); adv = 0.0 if f < 905 else min(0.11, 0.006 * th)
+            y = y0 + adv; a = ph + 0.3 * math.sin(t * 2 + ph)
+            o.location = TA + V((0.015 * math.cos(a), y, 0.015 * math.sin(a))); o.rotation_euler = (0, 0, th + ph)
+            o.keyframe_insert('rotation_euler', frame=f)
+        else:
+            _, a, y0, r, nm = it; c = TA if nm == 'A' else TB
+            push = 0.0
+            if nm == 'A' and f > 905: push = min(1.0, (f - 905) / 500.0) * (0.06 - y0 * 0.5)
+            if nm == 'B': push = 0.004 * math.sin(t + a)
+            y = min(y0 + push, 0.018)
+            o.location = c + V((r * math.cos(a + 0.2 * t), y, r * math.sin(a + 0.2 * t)))
+        o.keyframe_insert('location', frame=f)
+
+cam_d = bpy.data.cameras.new('CAM'); CAMOBJ = bpy.data.objects.new('CAM', cam_d); sc.collection.objects.link(CAMOBJ); sc.camera = CAMOBJ
+# ================= ARTERY (S2 + S6)
+AO = V((200, 0, 0)); R = art.R; CX = art.CLOT_X
+tube = art.build_tube(C_ART, AO)
+for x in (0.0, art.L):    # end caps (never seen head-on, they stop the world showing through)
+    bpy.ops.mesh.primitive_circle_add(vertices=72, radius=R * 1.1, fill_type='NGON', location=AO + V((x, 0, 0)), rotation=(0, math.pi / 2, 0))
+    o = bpy.context.object; o.name = 'Art_Cap'; link_to(o, C_ART); o.data.materials.append(tube.data.materials[0])
+clot, fib = art.build_clot(C_ART, AO)
+rbc_me = art.rbc_mesh(); RBCP = art.proto(rbc_me, C_ART, 'RBC_Proto')
+rob_me = art.robot_mesh()
+med_me = bpy.data.meshes.new('MedBlob')
+bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.22); tmp = bpy.context.object; med_me = tmp.data; med_me.name = 'MedBlob'
+for p in med_me.polygons: p.use_smooth = True
+med_me.materials.append(mat_basic('Art_Med', '#ff9a00', rough=0.25, coat=0.6, emit=5.0, emit_col='#ff8c00'))
+bpy.data.objects.remove(tmp)
+MEDP = art.proto(med_me, C_ART, 'Med_Proto')
+# driver empties (keyed): FLOW.x = flow distance, FLOW.z = time (s); MED.x = medicine progress, MED.y = stop release, MED.z = time
+FLOW = bpy.data.objects.new('FLOW', None); C_ART.objects.link(FLOW)
+MED = bpy.data.objects.new('MED', None); C_ART.objects.link(MED)
+def flow_speed(f):          # units / s
+    if f < 330: return 3.5
+    if f < 790: return 3.5 * max(0.0, (790 - f) / 460.0) ** 1.3 + 0.08
+    if f < 1290: return 0.08
+    if f < 1510: return 0.08 + 1.6 * min(1.0, (f - 1290) / 90.0)
+    return 0.3
+fx = 0.0; med = 0.0
+def med_speed(f):
+    if f < 480: return 0.0
+    if f < 700: return 15.0
+    if f < 780: return 15.0 * (780 - f) / 80.0
+    if f < 860: return -1.2          # curl back
+    if f < 1290: return 0.0
+    if f < 1470: return 5.0
+    return 1.0
+for f in range(1, FEND + 1):
+    fx += flow_speed(f) / 60.0; med += med_speed(f) / 60.0
+    if f % 2 == 1 or f == FEND:
+        FLOW.location = (fx, 0, f / 60.0); FLOW.keyframe_insert('location', frame=f)
+        rel = 0.0 if f < 1300 else min(1.0, (f - 1300) / 160.0)
+        MED.location = (med, rel, f / 60.0); MED.keyframe_insert('location', frame=f)
+set_interp(FLOW, 'LINEAR'); set_interp(MED, 'LINEAR')
+random.seed(7)
+rows = []
+for k in range(300):
+    x = random.uniform(-38, CX - 24); a = random.uniform(0, 6.283); r = R * math.sqrt(random.uniform(0.0, 0.62))
+    rows.append(dict(co=(x, r * math.cos(a), r * math.sin(a)), spd=random.uniform(0.85, 1.15), ph=random.uniform(0, 6.28),
+                     rot=(random.uniform(0, 6.28), random.uniform(0, 6.28), random.uniform(0, 6.28)), scl=random.uniform(0.9, 1.1),
+                     gap=random.uniform(0.3, 1.3)))
+RBCS = art.make_pts('RBC_Flow', C_ART, AO, rows)
+art.gn_flow('GN_RBC', RBCS, RBCP, FLOW, -40, CX, stop_x=CX - 0.2, cam=CAMOBJ)
+rows = []
+for k in range(110):
+    x = random.uniform(-6, 26) - 26; a = random.uniform(0, 6.283); r = R * math.sqrt(random.uniform(0.0, 0.5))
+    rows.append(dict(co=(x, r * math.cos(a), r * math.sin(a)), spd=random.uniform(0.9, 1.1), ph=random.uniform(0, 6.28),
+                     rot=(0, 0, 0), scl=random.uniform(0.6, 1.25), gap=random.uniform(3.2, 7.5)))
+MEDS = art.make_pts('Med_Flow', C_ART, AO, rows)
+art.gn_flow('GN_MED', MEDS, MEDP, MED, -40, CX, stop_x=CX - 0.05, cam=CAMOBJ)
+# clot erosion + amber glow where the medicine arrives (S6 end)
+sk = clot.data.shape_keys.key_blocks['eroded']
+for f, v in ((1, 0), (1430, 0), (1510, 0.9)): sk.value = v; sk.keyframe_insert('value', frame=f)
+ce = clot.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+for f, v in ((1, 0), (1420, 0), (1480, 1.2), (1510, 1.6)): ce.default_value = v; ce.keyframe_insert('default_value', frame=f)
+
+# field rings (S6): dashed, rotate about the artery axis; phi drives the robots' tumble
+RINGS = [art.field_ring(C_ART, AO, x, 'FieldRing%d' % i) for i, x in enumerate((38.0, 46.0, 54.0))]
+def phi(f):
+    if f < 1030: return 0.0
+    t = (f - 1030) / 60.0; w = 2 * math.pi * 1.1
+    return w * (t - 0.5 * (1 - math.exp(-t / 0.5)))
+fe = bpy.data.materials['Art_Field'].node_tree.nodes['E'].inputs['Strength']
+for f, v in ((1, 0.0), (1022, 0.0), (1045, 4.0), (FEND, 4.0)): fe.default_value = v; fe.keyframe_insert('default_value', frame=f)
+for rg in RINGS:
+    rg.rotation_mode = 'XYZ'
+    for f in range(1019, 1512, 2):
+        rg.rotation_euler = (phi(f), 0, 0); rg.keyframe_insert('rotation_euler', frame=f)
+    show_ranges(rg, [(1019, 1510)], FEND)
+
+# needle (S2 "injected", f248): enters through the top wall, releases the robots, retracts
+needle_m = mat_basic('Needle', '#dfe6ec', rough=0.15, metal=1.0)
+NX = 12.0
+nd = cyl('Needle', 0.09, 6.0, (0, 0, 0), mat=needle_m, verts=24, C=C_ART)
+bev = nd.modifiers.new('b', 'BEVEL'); bev.width = 0.02
+# bevelled tip: cut the bottom with a slanted plane via a simple shear of the lowest ring
+for v in nd.data.vertices:
+    if v.co.z < -2.9: v.co.z -= 0.35 * (v.co.x / 0.09)
+nd.rotation_euler = (0, math.radians(-18), 0)
+for f, d in ((1, 0.0), (205, 0.0), (238, 1.35), (262, 1.35), (300, 0.0)):
+    nd.location = AO + V((NX, 0, R + 3.0 - d)) + V((0.0, 0, 0)); nd.keyframe_insert('location', frame=f)
+show_ranges(nd, [(205, 300)], FEND)
+
+# robots: 6, injected at f244-262 (out of the needle tip), carried by the flow, settle on the lower wall, idle,
+# then flip end-over-end along the wall from "flip" (driven by the field phase), arriving at the clot face by "blockage" (f1463)
+ROBOTS = []
+ANG = [-90, -66, -114, -42, -138, -90]
+X_SETTLE = [43.0, 42.0, 41.2, 40.0, 39.4, 37.6]
+HL, HT = 0.6, 0.2        # half length / half thickness of the scaled robot (length 1.2)
+PH0 = phi(1095)
+def robot_state(i, f):
+    """returns (local pos, rot matrix 3x3, scale)"""
+    a = math.radians(ANG[i]); n = V((0, math.cos(a), math.sin(a))); t = V((0, -math.sin(a), math.cos(a)))
+    tip = V((NX + 0.93 + 0.05 * i, 0.06 * (i - 2.5), R - 1.35))
+    if f < 244:
+        return None
+    if f < 262:
+        u = (f - 244) / 18.0; p = tip + V((0.25 * u * i, 0.1 * (i - 2.5) * u, -0.9 * u)); s = min(1.0, 0.2 + u)
+        th = 1.5 + u * 2; M = Matrix.Rotation(th, 3, 'Y') @ Matrix.Rotation(0.3 * i, 3, 'Z'); return p, M, s
+    wall = n * (R - HT - 0.04)
+    if f < 640:
+        u = (f - 262) / (640 - 262); w = u * u * (3 - 2 * u)
+        start = tip + V((0.25 * i, 0.1 * (i - 2.5), -0.9))
+        p = start.lerp(V((X_SETTLE[i], 0, 0)) + wall, w)
+        p.x = start.x + (X_SETTLE[i] - start.x) * (1 - (1 - u) ** 2.2)
+        spin = (1 - w) * (f / 9.0 + i); M = Matrix.Rotation(spin, 3, 'Y') @ Matrix.Rotation(spin * 0.6, 3, 'Z')
+        Mw = Matrix((V((1, 0, 0)), t, -n)).transposed()
+        Ml = M.to_quaternion().slerp(Mw.to_quaternion(), w).to_matrix()
+        return p, Ml, 1.0
+    th = max(0.0, phi(f) - PH0) + 0.35 * i * (1 if phi(f) > PH0 else 0)
+    th0 = 0.35 * i if phi(f) > PH0 else 0.0
+    adv = (th - th0) * (2 * HL / math.pi) * 0.95
+    d = HL * abs(math.sin(th)) + HT * abs(math.cos(th))
+    bob = 0.02 * math.sin(f / 13.0 + i)
+    p = V((X_SETTLE[i] + adv, 0, 0)) + n * (R - d - 0.04 + bob)
+    axis = V((1, 0, 0)) * math.cos(th) - n * math.sin(th)
+    b = axis.cross(t)
+    M = Matrix((axis, t, -b)).transposed() if False else Matrix((axis, t, axis.cross(t))).transposed()
+    return p, M, 1.0
+for i in range(6):
+    o = bpy.data.objects.new('Robot%d' % i, rob_me); C_ART.objects.link(o); o.rotation_mode = 'QUATERNION'
+    o.scale = (1.2, 1.2, 1.2)
+    for f in list(range(240, 1512)) :
+        st = robot_state(i, f)
+        if st is None: continue
+        p, M, s = st
+        if f % 2 and f not in (241, 244, 262, 640): continue
+        o.location = AO + p; o.rotation_quaternion = M.to_quaternion(); o.scale = (1.2 * s,) * 3
+        o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion', frame=f); o.keyframe_insert('scale', frame=f)
+    set_interp(o, 'LINEAR')
+    show_ranges(o, [(244, 1510)], FEND)
+    ROBOTS.append(o)
+# quaternion continuity
+for o in ROBOTS:
+    prev = None
+    for fc in iter_fcurves(o.animation_data.action): pass
+
+# gap marker (S2 end): 5 pulsing dots on the lower wall between the stalled medicine and the clot
+dot_m = emit_mat('GapDot', '#ffffff', 6.0)
+for k in range(5):
+    x = CX - 5.4 + k * 1.15
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.11, location=AO + V((x, 0, R - 0.5)))
+    o = bpy.context.object; o.name = 'GapDot%d' % k; link_to(o, C_ART); o.data.materials.append(dot_m)
+    for f in range(640, 868, 6):
+        s = 0.0 if f < 640 + k * 8 else 0.75 + 0.35 * math.sin((f - k * 8) / 5.0)
+        o.scale = (s, s, s); o.keyframe_insert('scale', frame=f)
+    show_ranges(o, [(640, 866)], FEND)
+
+# artery lights: soft warm keys along the top, cyan fill from below (fake glow, no volumes)
+for x in range(4, int(art.L), 8):
+    area('A_Key%d' % x, 260, 3.0, AO + V((x, 0, R * 0.8)), AO + V((x + 1, 0, -R)), '#fff4ea', C_ART)
+    area('A_Fill%d' % x, 120, 3.0, AO + V((x + 4, 0, -R * 0.8)), AO + V((x + 4, 0, R)), '#7fe9ff', C_ART)
+area('A_ClotKey', 420, 3.0, AO + V((56, 1.0, R * 0.8)), AO + V((60, 0, 0)), '#fff4ea', C_ART)
+for x in (40, 46, 52, 57):
+    pl = bpy.data.lights.new('A_Robo%d' % x, 'POINT'); pl.energy = 60; pl.color = srgb('#5ff3ff'); pl.shadow_soft_size = 0.5
+    o = bpy.data.objects.new('A_Robo%d' % x, pl); C_ART.objects.link(o); o.location = AO + V((x, 0, -R + 1.0))
+
+# ================= CAMERA
+CAM = CAMOBJ
+def rpos(i, f):
+    st = robot_state(i, f); return AO + st[0]
+K = {s: [] for s in SH}
+def ck(s, f, loc, tgt, lens=35.0): K[s].append((f, V(loc), V(tgt), lens))
+# S1 lab hook: front-right of MAIN at the eyepieces, fast push, slight arc
+ck(1, 1, (1.40, -1.00, 1.52), (0.48, 0.10, 1.28), 24); ck(1, 80, (1.12, -0.74, 1.46), (0.46, 0.12, 1.30), 24)
+ck(1, 157, (0.96, -0.50, 1.42), (0.45, 0.08, 1.30), 26)
+a = AO
+# S2 artery: cells streaming past -> needle -> robots carried -> fly to the clot -> medicine stalls -> gap
+ck(2, 158, a + V((6.0, 1.6, -1.2)), a + V((12.0, 0.0, -0.4)), 24)
+ck(2, 205, a + V((6.6, -1.4, 0.2)), a + V((12.0, 0.0, 1.8)), 24)
+ck(2, 250, a + V((8.0, -1.6, 0.9)), a + V((12.0, 0.0, 2.2)), 26)
+ck(2, 300, a + V((10.0, -1.8, 0.4)), a + V((16.0, 0.0, 0.6)), 26)
+ck(2, 345, a + V((14.0, 1.4, -0.6)), a + V((22.0, 0.0, -0.4)), 26)
+ck(2, 395, a + V((26.0, 1.8, 0.6)), a + V((40.0, 0.0, 0.0)), 24)
+ck(2, 440, a + V((40.0, -1.2, 1.4)), a + V((58.0, 0.0, -0.4)), 24)
+ck(2, 492, a + V((48.5, 1.6, 0.9)), a + V((59.5, 0.0, -0.3)), 26)
+ck(2, 560, a + V((44.0, -2.0, -1.0)), a + V((52.0, 0.4, -0.3)), 26)
+ck(2, 625, a + V((47.0, 2.2, 1.2)), a + V((55.0, 0.0, -0.2)), 26)
+ck(2, 700, a + V((50.0, -2.2, 1.6)), a + V((57.0, 0.0, -1.2)), 24)
+ck(2, 780, a + V((49.0, 2.0, 2.4)), a + V((57.5, 0.0, -1.8)), 24)
+ck(2, 866, a + V((47.5, -0.6, 2.6)), a + V((57.0, 0.0, -1.4)), 24)
+# S5 lab: MAIN at the magnet rig; arc in from the front-right, push to the ring as the coil spins
+ck(5, 867, (1.48, DY - 0.95, 1.46), (0.55, DY - 0.02, 1.20), 26)
+ck(5, 930, (1.30, DY - 0.62, 1.36), (0.62, DY - 0.06, 1.14), 26)
+ck(5, 1018, (1.04, DY - 0.34, 1.22), tuple(RING_C + V((0, 0.02, 0))), 30)
+# S6 artery: low on the wall beside the robots -> macro on one flipping robot -> rise to the swirl -> push to the clot face
+ck(6, 1019, a + V((37.5, -1.8, -1.8)), a + V((42.0, 0.0, -3.2)), 24)
+ck(6, 1080, a + V((38.5, 1.4, -2.0)), a + V((43.0, 0.0, -3.4)), 24)
+for f in (1140, 1180, 1225):
+    p = rpos(0, f); ck(6, f, p + V((-2.0, -1.5 + (f - 1140) * 0.02, 1.0)), p + V((0.3, 0, 0.2)), 28)
+p = rpos(0, 1270); ck(6, 1270, p + V((-3.0, 1.6, 1.8)), p + V((1.5, 0, 0.6)), 26)
+ck(6, 1330, a + V((48.0, -2.0, 1.2)), a + V((55.0, 0.0, -1.0)), 24)
+ck(6, 1400, a + V((51.0, 1.8, 0.8)), a + V((58.0, 0.0, -0.8)), 24)
+ck(6, 1460, a + V((52.5, -1.2, 1.6)), a + V((59.8, 0.0, -0.6)), 26)
+ck(6, 1510, a + V((53.8, -0.6, 1.4)), a + V((59.8, 0.0, -0.4)), 28)
+# S7 lab: close on the clots -> pull back to MAIN -> punch-in on 6x -> pan to the slow tube -> slow orbit to MAIN's face (moving end)
+CA = CLOT['A'].location; CBp = CLOT['B'].location
+ck(7, 1511, (1.04, DY - 0.32, 1.20), tuple(CA + V((0, 0, 0.0))), 30)
+ck(7, 1600, (1.42, DY - 0.72, 1.44), (0.58, DY + 0.0, 1.20), 26)
+ck(7, 1700, (1.30, DY - 0.40, 1.34), (0.66, DY + 0.02, 1.16), 28)
+ck(7, 1745, (1.12, DY - 0.26, 1.28), tuple(T6.location + V((-0.02, 0, -0.03))), 30)
+ck(7, 1800, (1.34, DY - 0.58, 1.42), (0.56, DY + 0.02, 1.24), 26)
+ck(7, 1850, (1.18, DY - 0.44, 1.30), tuple(CBp + V((0, 0, 0.03))), 30)
+ck(7, 1920, (1.38, DY - 0.20, 1.46), (0.50, DY + 0.02, 1.26), 26)
+ck(7, FEND, (1.36, DY + 0.24, 1.48), (0.44, DY + 0.0, 1.28), 26)
+def key_camera():
+    CAM.rotation_mode = 'XYZ'; cd = CAM.data; cd.sensor_fit = 'AUTO'; cd.sensor_width = 36; cd.clip_start = 0.02; cd.clip_end = 300
+    for s, (a_, b_) in SH.items():
+        ks = sorted(K[s], key=lambda k: k[0]); fs = [k[0] for k in ks]
+        if fs[0] > a_: ks.insert(0, (a_,) + ks[0][1:]); fs.insert(0, a_)
+        if fs[-1] < b_: ks.append((b_,) + ks[-1][1:]); fs.append(b_)
+        fl = [pchip(fs, [k[1][i] for k in ks]) for i in range(3)]
+        ft = [pchip(fs, [k[2][i] for k in ks]) for i in range(3)]
+        fn = pchip(fs, [k[3] for k in ks])
+        for f in range(a_, b_ + 1):
+            loc = V([g(f) for g in fl]); tgt = V([g(f) for g in ft])
+            CAM.location = loc; CAM.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+            cd.lens = fn(f); cd.dof.focus_distance = (tgt - loc).length
+            cd.dof.keyframe_insert('focus_distance', frame=f)
+            CAM.keyframe_insert('location', frame=f); CAM.keyframe_insert('rotation_euler', frame=f); cd.keyframe_insert('lens', frame=f)
+    cuts = {b_ for (a_, b_) in SH.values()}
+    for idb in (CAM, cd):
+        for fc in iter_fcurves(idb.animation_data.action):
+            for k in fc.keyframe_points:
+                k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
+    for fc in iter_fcurves(CAM.animation_data.action):
+        if fc.data_path == 'rotation_euler':
+            prev = None
+            for k in fc.keyframe_points:
+                if prev is not None:
+                    while k.co.y - prev > math.pi: k.co.y -= 2 * math.pi
+                    while k.co.y - prev < -math.pi: k.co.y += 2 * math.pi
+                prev = k.co.y
+    cd.dof.use_dof = True; cd.dof.aperture_fstop = 11.0
+key_camera()
+
+# ================= render + sound
+r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100; r.engine = 'CYCLES'
+cy = sc.cycles; cy.samples = 64; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transmission_bounces = 6; cy.transparent_max_bounces = 16; cy.caustics_reflective = False; cy.caustics_refractive = False
+r.use_persistent_data = True; r.use_simplify = True; r.simplify_subdivision_render = 2; cy.texture_limit_render = '2048'
+r.filepath = '//render/WTF-009_v201_'; r.image_settings.file_format = 'PNG'
+if not sc.sequence_editor: sc.sequence_editor_create()
+snd = sc.sequence_editor.strips.new_sound('VO', os.path.join(HERE, '..', 'WTF-009_v201_VO.mp3'), 1, 1)
+sc.frame_set(1)
+bpy.ops.file.pack_all()
+bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+print('BUILT', OUT)
