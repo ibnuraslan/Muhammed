@@ -130,7 +130,7 @@
 - Rest of f1211–1523 clean (walk-throughs, generations tower board counting up, MAIN looking up at it).
 - Queue unchanged: range 2 → range 1 → range 3 → range 4 on this machine; no helper segments on the branch.
 
-## 04:15 UTC
+## 04:10 UTC
 - **Range 2 (f913–1823) finished and watched every frame**: 456 frames, segment `seg_913_1823.mkv` (local, 160+ MB, too
   big for a plain git file; this session assembles). Includes the v5 arch and v6 x-ray camera fixes (joins clean).
   Notes: f1549–1625 MAIN stands still ≈ 2.5 s in front of the queue (VO beat, no fault); the generations walk
@@ -138,7 +138,7 @@
 - Range 1 re-render from v6 started 04:10 (≈ 85 min → ≈ 05:35). Then range 3, range 4 (≈ 85 min each) unless a
   helper pushes them. Full preview ETA ≈ 08:30 UTC, then assembly + watch + 2K.
 
-## 04:50 UTC
+## 04:35 UTC
 - Near-geometry scan of ranges 3–4 (before rendering) found 2 faults, both fixed in pack v7 and verified by test renders:
   camera crossing the hall doorway at the top trim (f2467) and the jet token sweeping across the lens (f3285–3293).
 - Range 1 re-render from v6: in progress (unaffected by v7). Ranges 3–4 will render from v7.
