@@ -380,6 +380,8 @@ if MV:
 # facade behind it shows instead
 for sn_ in ('Shop0', 'Shop2'):
     if OB.get(sn_): bpy.data.objects.remove(OB[sn_], do_unlink=True)
+# the street lamp at x=30 stood between LEAD and the street man (S7 thief two-shot): the lens sat inside it. Moved down the street.
+if OB.get('Street_street_lamp_01_30'): OB['Street_street_lamp_01_30'].location.x += 2.2
 # S5 palm shot from inside the arcade (f973-1030): the lens sits 5 cm from the game screen/bezel -> black out-of-focus arc. Hide them.
 for n_ in ('GameScreen', 'GameScreen_frame'):
     o_ = OB.get(n_)
@@ -955,8 +957,8 @@ ck(1391, lambda f: LEAD.W(f, 1.2, -1.7, 1.25), lambda f: LEAD.W(f, 0, 0, 1.25), 
 ck(1435, lambda f: LEAD.W(f, 1.1, -1.6, 1.30), lambda f: LEAD.W(f, 0, 0, 1.3), 32, 4)
 ck(1436, lambda f: EMP.W(f, -0.65, 0.22, 1.65), rel(eyes_of(LEAD), (0, 0, -0.05)), 40, 2.8)        # over the street man's soft shoulder
 ck(1485, lambda f: EMP.W(f, -0.55, 0.18, 1.62), rel(eyes_of(LEAD), (0, 0, -0.05)), 45, 2.8)
-ck(1486, lambda f: LEAD.W(f, 0.55, -0.95, 1.45), lambda f: LEAD.W(f, 0.62, 0.0, 1.40), 30, 4)          # side two-shot: the accusing palm, LEAD stopped
-ck(1530, lambda f: LEAD.W(f, 0.60, -0.90, 1.48), lambda f: LEAD.W(f, 0.62, 0.0, 1.42), 30, 4)
+ck(1486, lambda f: LEAD.W(f, 0.62, 1.35, 1.45), lambda f: LEAD.W(f, 0.62, 0.0, 1.20), 16, 4)          # side two-shot from the facade side, both in frame (0.95 m at 30 mm framed only the wall between them)
+ck(1530, lambda f: LEAD.W(f, 0.62, 1.29, 1.45), lambda f: LEAD.W(f, 0.62, 0.0, 1.20), 16, 4)
 ck(1531, rel(eyes_of(LEAD), (0.68, -0.18, -0.08)), rel(eyes_of(LEAD), (0, 0, -0.02)), 55, 2.8)
 ck(1580, rel(eyes_of(LEAD), (0.55, -0.12, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.02)), 58, 2.8)
 ck(1581, lambda f: LOC(SO, 29.0, 3.55, 1.45), lambda f: LOC(SO, 30.0, 5.25, 1.45), 24, 4)
