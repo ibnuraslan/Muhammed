@@ -125,7 +125,7 @@ for f in range(1, FEND + 1, 2):
         mode, cnt = (1, max(0, round(yrs))) if yrs >= 0.5 else (0, 0)
     else:
         l = level(f); d_ = days_at(f); dl = disp_level(l)
-        if d_ >= 365: mode, cnt = 1, int(d_ // 365.25) if d_ < 1826 else 5
+        if d_ >= 365: mode, cnt = 1, (max(1, int(d_ // 365.25)) if d_ < 1826 else 5)     # whole years, never 'YEAR 0'
         else: mode, cnt = 0, int(round(d_))
     if dl < 1.0: unit, val = 0, round(max(0.0, dl) * 100)
     else: unit, val = 1, (round(dl, 1) if dl < 10 else round(dl))
