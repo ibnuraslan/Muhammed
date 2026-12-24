@@ -9,3 +9,15 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
 - Logo reads: book cover 0-1.3 s, car door 20.2-21.9 s, end card.
 - Package 95.1 MB, ~8 s/frame at 540x960 (4 threads). Range 1 (f1-697) rendering here; ranges 2-4 open for helpers (RENDER_READY.md).
 - Checked so far: beat stills (36 + re-checks) from the scene camera; full moving preview not yet watched.
+
+## 11:37 UTC Dec 24: ranges 1-2 done and watched, two faults found
+- Preview speed: 5.1-8 s/frame (540x960, 6 spp, 4 threads). No helper pushed a segment, so ranges 2-4 render here in turn.
+- Range 1 (f1-697) and range 2 (f699-1395) segments done. Range 3 at ~275/349 frames; range 4 ETA ~12:20 UTC.
+- Watched ranges 1-2 frame by frame (captions + grade + audio assembled). Faults found and being fixed in the packed file:
+  1. Two black frames at the hospital cut (f1315, f1317): the parked car's body sat over the hospital camera's start point.
+     Fix: the car leaves the set from f1315 (it is not in any hospital shot).
+  2. Office close-up 10.0-10.8 s: the shrinking cyan orb passed in front of her face. Fix: camera stays on the orb's side (f589-671).
+- Only the affected frames get re-rendered: f589-671 and f1315-1345.
+- 11:45 fixes verified on stills (f595-645 orb now a small spark that fades into her head; f1315/1317/1321 hospital two-shot clean).
+  Patched the packed blend directly (car key at f1315; OrbA scale keys f589-651; camera nudged f589-671); film.py carries the same fixes.
+  Re-rendering the 57 affected preview frames now.

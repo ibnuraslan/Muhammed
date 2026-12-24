@@ -244,6 +244,13 @@ def orb_vis(o, spans):
         if kind == 'shrink': key_scale(o, b - 10, 1.3)
         key_scale(o, b, 0.0)
 orb_vis(OA, [(T(1.50), T(6.30), 'cut'), (T(6.30), T(10.85), 'shrink'), (T(13.72), T(19.90), 'cut'), (T(21.90), T(28.0), 'cut'), (T(38.18), T(42.55), 'cut')])
+# v201 review fix: in the office close-up her head turns into the orb; it becomes a small spark from f603 and fades into her head on "disappeared"
+def orb_spark(o):
+    fcs = [fc for fc in o.animation_data.action.fcurves if fc.data_path == 'scale'] if hasattr(o.animation_data.action, 'fcurves') else []
+    for fc in fcs:
+        for k in [k for k in fc.keyframe_points if 589 < k.co.x <= 651][::-1]: fc.keyframe_points.remove(k)
+    for f, s_ in ((589, 1.0), (603, 0.30), (640, 0.16), (651, 0.0)): key_scale(o, f, s_)
+orb_spark(OA)
 orb_vis(OB, [(T(13.86), T(19.90), 'cut'), (T(21.90), T(28.0), 'cut'), (T(38.30), T(42.55), 'cut')])
 # rings pulse while a voice speaks
 def pulses(ring, windows, step=0.26):
@@ -305,6 +312,8 @@ car.location = (137.0, -3.2, 0.0); car.keyframe_insert('location', frame=1)
 car.location = (117.0, -3.2, 0.0); car.keyframe_insert('location', frame=T(19.9) - 1)
 car.location = (137.0, -3.2, 0.0); car.keyframe_insert('location', frame=1)
 set_interp(car, 'LINEAR')
+# v201 review fix: the parked car leaves the set at the hospital cut (its body sat over the hospital camera's start: black f1315/1317)
+car.location = (137.0, -40.0, 0.0); car.keyframe_insert('location', frame=T(21.9) + 1); set_interp(car, 'LINEAR')
 # wheels spin: rotate wheel meshes about their own centres is costly to rig; the shot is a side track, motion reads from the background
 sc.frame_set(T(21.9)); bpy.context.view_layer.update()
 dg = bpy.context.evaluated_depsgraph_get()
