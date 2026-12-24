@@ -1,0 +1,1 @@
+CHECK res 1080 1920 100 fps 60 range 1 2820 cam FilmCam out //render/SmootBridge_v202_ PNG libs 0 unpacked_imgs [] fonts_unpacked [] sound ['SmootBridge_v202_VO.mp3'] packed_sound [True] strips ['VO']
