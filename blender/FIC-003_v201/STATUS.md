@@ -110,3 +110,9 @@
   (1163-1375); 290/393 done. Stale-frame audit after each build change (a camera key re-shapes its whole shot): queued
   fix-ups = range 2 frames 1023-1039, range 1 frames 333-785 (post.sh, after ranges 3-4).
 - Final assembly script tested on segment 1 (captions synced to the VO words, credit line, logo, VO+SFX; 2K encode).
+
+## 04:17 UTC
+- Range 2 rendered and watched (porch, door, dinner + steam, TV hard cut to the 1997 broadcast, MISSING tags pop on the
+  three photos). Found in the face ECU (f1521+): the open mouth showed a grey lump (lit mouth bag). Build v8 (pushed): dark
+  mouth interior, softer jaw on fear/disbelief. Queue restarted 04:18: range 2 fills its re-render gaps (1023-1039,
+  1137-1163, 1521-1571), then range 3, range 4, range 1 redo (333-785). ETA all ~09:30 UTC at ~3-4 frames/min.

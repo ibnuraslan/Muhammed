@@ -242,15 +242,21 @@ def _fill_teleports():
             have.add((fc - 1, s_)); have.add((fc, s_))
 _fill_teleports()
 # ---------------------------------------------------------------- bake MAIN root (per frame, PCHIP within S runs)
-EXTRA = {'disbelief': {'surprised': 0.6, 'brows_up': 0.55, 'eyes_wide': 0.35},
+EXTRA = {'disbelief': {'surprised': 0.3, 'brows_up': 0.6, 'eyes_wide': 0.4},
          'dread': {'brows_sad': 0.55, 'brows_down': 0.2, 'eyes_wide': 0.35, 'frown': 0.2},
-         'fear': {'eyes_wide': 0.75, 'brows_sad': 0.5, 'surprised': 0.45, 'vis_O': 0.15},
+         'fear': {'eyes_wide': 0.75, 'brows_sad': 0.55, 'surprised': 0.22},
          'panic': {'eyes_wide': 0.8, 'brows_angry': 0.25, 'brows_up': 0.3, 'vis_E': 0.3},
          'grief': {'sad': 0.65, 'brows_sad': 0.75, 'frown': 0.25},
-         'no': {'vis_O': 0.55, 'brows_sad': 0.6, 'eyes_wide': 0.4},
+         'no': {'vis_O': 0.4, 'brows_sad': 0.6, 'eyes_wide': 0.4},
          'mom': {'vis_M': 0.6, 'brows_sad': 0.7, 'sad': 0.4},
          'speak_A': {'vis_A': 0.55}, 'speak_O': {'vis_O': 0.6}, 'speak_E': {'vis_E': 0.5}, 'speak_M': {'vis_M': 0.5}}
 CH.EXPR.update(EXTRA)
+# dark mouth interior (a lit, light-grey mouth bag read as a grey lump when the jaw opens)
+for _mn, _hx in (('Main_MouthBag_mat', '#1A0C0C'), ('Main_MouthDark', '#120808'), ('Main_Tongue_mat', '#5A2A2A')):
+    _m = bpy.data.materials.get(_mn)
+    if _m and _m.use_nodes and _m.node_tree.nodes.get('Principled BSDF'):
+        _p = _m.node_tree.nodes['Principled BSDF']; _p.inputs['Base Color'].default_value = (*srgb(_hx), 1); _p.inputs['Roughness'].default_value = 0.8
+        for _l in list(_p.inputs['Base Color'].links): _m.node_tree.links.remove(_l)
 def bake_root(root_obj, keys, f0=1, f1=FEND, bob=0.012, bob_rate=0.045):
     ks = sorted(keys, key=lambda k: k[0])
     runs = []; cur = []
