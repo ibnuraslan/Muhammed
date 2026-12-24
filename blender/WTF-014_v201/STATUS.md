@@ -19,3 +19,14 @@
 - Freesound is refused by this session's proxy (403), so the SFX are the CC0 clips already in the repo (WTF-004/006/012), listed in `sfx/SFX_CREDITS.md`.
 - A message to the director session was refused by the platform (this session may not message it), so this file is the report.
 - Render ETA ~11:50 UTC (2 workers x 2 threads, ~6.8 s/frame combined).
+
+## 10:55 UTC: watching while rendering; more camera fixes
+- Watched f1-583 and f1661-2109. Fixed and re-rendered only the touched ranges:
+  - the hair icon was dark on the dark screen (recoloured);
+  - the skeleton icon popped after the camera had left the screen (screen held to f2030);
+  - B2 frames were mostly white gantry (camera pulled back: boy + MAIN in view);
+  - MAIN's set-up jump moved to f308 (he left frame naturally in the whip);
+  - the screen-to-face moves panned across empty wall for up to 0.6 s (now a hold + a 12-frame whip: f380-394, f430-444, f1420-1432, f1672-1684, f1735-1748).
+- Accepted with a reason: MAIN enters frame headless for 3 preview frames at f61-65 (swing-in); the over-the-shoulder at f317-380 shows the back of
+  his head for about 1 s (planned framing, his face follows at f394); in the end whip the blanket shows without the head for about 0.2 s (f2037-2041).
+- Render ETA ~12:05 UTC, then assembly with VO, SFX and captions, a watch of the final MP4, the style check and the 2K.
