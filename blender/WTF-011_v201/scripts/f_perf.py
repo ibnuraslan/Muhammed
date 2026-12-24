@@ -104,14 +104,14 @@ m.legs(699, 'stand'); m.stance(700, 0.0, 2.6, LO, -121); m.stance(730, 0.0, 2.6,
 m.fb(716, 'proud', 8); m.fb(760, 'grin', 8); m.fb(820, 'proud', 8); m.fb(890, 'nervous', 8); m.fb(935, 'awe_smile', 8); m.fb(1000, 'content', 8)
 m.blink(800, 980)
 # 1110: (off camera, the cable shot) he is under the living room spot, facing the cut side; looks up listening 1345-1611
-m.stance(1110, 0.4, 3.0, LO, 20); TELE['MAIN'].add(1110)
+m.stance(1110, 3.4, 3.0, LO, 20); TELE['MAIN'].add(1110)
 for f, le, pi, ya, ti in ((1110, 2, 0, 0, 0), (1345, 0, -22, 10, 8), (1400, -2, -30, 18, 14), (1460, -2, -34, 22, 16), (1530, -3, -32, 14, 12),
                           (1611, -2, -26, 10, 8), (1651, 4, -4, -30, 0), (1670, -4, -8, -10, 0), (1700, -2, -6, 0, 3), (1760, -2, -8, 0, -2),
                           (1837, -3, -10, 0, 2), (1900, -2, -6, 0, 0), (1969, 2, 2, 10, 0), (2060, 4, 4, 14, 0), (2172, 3, 2, 8, 0)):
     m.body(f, le, pi, ya, ti)
 m.fb(1345, 'curious', 8); m.fb(1400, 'listen', 10); m.fb(1480, 'smirk', 10); m.fb(1560, 'listen', 8)
 # B16 callback: the hatch bursts again at 1651, he spins toward it (yaw -60, face still to the cut side) and raises his hands
-m.legs(1650, 'stand'); m.stance(1652, 0.4, 3.0, LO, 20); m.stance(1676, 0.4, 3.0, LO, -60); m.walk_cycle(1652, 1676, 'walk', 1.8); m.legs(1678, 'stand')
+m.legs(1650, 'stand'); m.stance(1652, 3.4, 3.0, LO, 20); m.stance(1676, 3.4, 3.0, LO, -60); m.walk_cycle(1652, 1676, 'walk', 1.8); m.legs(1678, 'stand')
 for sd, sg in (('L', 1), ('R', -1)):
     m.rest(sd, 1652)
     m.handL(sd, 1666, (0.20, sg * 0.24, 1.0), (0.3, sg * 0.1, 1.0), (1, 0, 0.2), 1.0, 'low')
@@ -125,7 +125,7 @@ m.blink(1380, 1520, 1600, 1760, 1900, 2040, 2130)
 
 # ================================================================== WOMAN: the mother upstairs (1150-2172)
 w = wA
-w.stance(1, -0.6, 4.0, UP, -20); w.legs(1, 'stand')
+w.stance(1, 2.4, 4.2, UP, -20); w.legs(1, 'stand')
 for f, le, pi, ya, ti in ((1150, 4, 14, 0, 0), (1200, 6, 18, -6, 3), (1250, 5, 16, 4, -2), (1280, 2, 4, 0, 10), (1300, 0, 0, 0, 12), (1330, 2, 2, 0, 0),
                           (1440, 2, 0, 10, 0), (1480, 0, -2, 18, 4), (1530, 2, 2, 10, -3), (1570, 0, 0, 20, 3), (1611, 2, 2, 8, 0),
                           (1760, 2, 4, -10, 0), (1837, 2, 4, 0, 3), (1969, 2, 2, 6, 0), (2172, 2, 2, 0, 0)):
@@ -143,8 +143,8 @@ for f, lc in ((1455, (0.30, 0.22, 1.04)), (1480, (0.34, 0.16, 1.12)), (1505, (0.
     w.handL('L', f, lc, (0.7, -0.1, 0.4), (0.2, -0.3, 0.9), 1.0, 'low')
 w.grip(1455, 'L', 'flat'); w.rest('L', 1620)
 # the walk to the spot right above him (1330-1425), then she faces the off-screen right (+Y, the dad) and talks
-w.legs(1328, 'stand'); w.walk(1330, 1425, (-0.6, 4.0), (0.4, 3.0)); w.stance(1330, -0.6, 4.0, UP, -45); w.walk_cycle(1330, 1425, 'walk', 1.8)
-w.stance(1426, 0.4, 3.0, UP, -45); w.stance(1446, 0.4, 3.0, UP, 50); w.legs(1426, 'walk', 0.8); w.legs(1440, 'stand')
+w.legs(1328, 'stand'); w.walk(1330, 1425, (2.4, 4.2), (3.4, 3.0)); w.stance(1330, 2.4, 4.2, UP, -50); w.walk_cycle(1330, 1425, 'walk', 1.8)
+w.stance(1426, 3.4, 3.0, UP, -50); w.stance(1446, 3.4, 3.0, UP, 50); w.legs(1426, 'walk', 0.8); w.legs(1440, 'stand')
 w.fb(1150, 'puzzled', 8); w.fb(1212, 'frown_s', 8); w.fb(1250, 'confused', 8); w.fb(1280, 'puzzled', 6); w.fb(1330, 'neutral', 8)
 talk(w, 1460, 1605, ('talk_a', 'talk_e', 'talk_o', 'talk_a', 'talk_e'), 8, 'warm')
 w.fb(1760, 'warm', 8); w.fb(1837, 'content', 10); w.fb(1969, 'warm', 10)
@@ -208,7 +208,7 @@ show_ranges(BILL, [(1150, 2172)])
 # ---- flashlight beams (police, off-frame outside) through the hatch: on 330-1068 and 1651-end
 BEAM_T = bpy.data.objects.new('BeamTarget', None); C_P.objects.link(BEAM_T)
 for f, p in ((1, V((HATCH_X, 0.0, 0.5))), (378, V((HATCH_X, 0.0, 0.5))), (396, V((0.0, 2.6, 0.35))), (1068, V((0.0, 2.6, 0.35))),
-             (1651, V((0.0, 2.6, 0.35))), (1660, V((0.4, 3.0, 0.35))), (2172, V((0.4, 3.0, 0.35)))):
+             (1651, V((0.0, 2.6, 0.35))), (1660, V((3.4, 3.0, 0.35))), (2172, V((3.4, 3.0, 0.35)))):
     key_tf(BEAM_T, f, loc=p)
 BEAMS = []
 for k, p in enumerate((V((-2.2, -2.5, 0.75)), V((-1.8, -2.7, 0.95)))):
@@ -301,14 +301,14 @@ for k in range(6):
         u = (f - t0) / 44.0
         if 0 <= u <= 1:
             z = (UP + 1.45) + (LO + 1.62 - (UP + 1.45)) * u
-            r_.location = (0.42, 3.0, z); r_.scale = (0.8 + 1.6 * u,) * 3
+            r_.location = (3.42, 3.0, z); r_.scale = (0.8 + 1.6 * u,) * 3
         else:
             r_.location = (0, 0, -30); r_.scale = (1, 1, 1)
         r_.keyframe_insert('location', frame=f); r_.keyframe_insert('scale', frame=f)
     consts(r_)
 # ---- plumb line "directly above" (1860-1968): glowing thin rod from her head top down to his feet
 rod = lathe('PlumbLine', [(0, 0), (0.012, 0), (0.012, 1.0), (0, 1.0)], emit_mat('PlumbEm', '#FFF06A', 12), C_P, 16)
-rod.location = (0.62, 3.0, LO + 0.02); rod.scale = (1, 1, 0.001)
+rod.location = (3.62, 3.0, LO + 0.02); rod.scale = (1, 1, 0.001)
 for f, s_ in ((1, 0.001), (1860, 0.001), (1885, (UP + 1.95) - (LO + 0.02)), (1968, (UP + 1.95) - (LO + 0.02)), (1980, 0.001)):
     rod.scale = (1, 1, s_); rod.keyframe_insert('scale', frame=f)
 show_ranges(rod, [(1860, 1980)])

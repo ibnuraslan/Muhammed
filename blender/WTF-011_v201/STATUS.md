@@ -46,3 +46,9 @@
   key hundreds of frames later; same pattern before WOMAN's walk and MAIN's B16 turn). Fixed with 'stand' holds before every walk
   cycle; re-packaged (pushed before ranges 3-4 start, so they render clean). Frames 545-699 re-rendered from it and spliced into
   range 2; the rest of range 2 has at most a slight knee bend (accepted). No helper segments have arrived; this session renders all.
+
+## 02:15 UTC
+- Range 3 watch: in the B14/B15 cross-section the 4 m deep floor slab hid MAIN's head (characters stood at x=0.4, far from the cut).
+  Fixed: MAIN (from f1110) and WOMAN (bill spot + walk) now stand at x=3.4, right behind the cut, still directly above each other;
+  rings, plumb line, beams and camera retargeted; section camera at 1.40 m tilted up (her head and his face both in frame); a warm
+  fill near the cut. Re-packaged; frames 1181-2171 re-rendering from it (1089-1179 kept: no character on screen there).
