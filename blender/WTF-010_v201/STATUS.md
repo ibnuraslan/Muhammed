@@ -50,3 +50,10 @@
   landed strip's mesh, so they are identical at the swap (checked: same size and position at f1471). f1389-1469 are re-rendered.
 - Accepted with a reason: f1357-1371 is a quick camera descent from MAIN to the dish (torso in frame for ~0.25 s, whip speed);
   f1391-1399 crosses the bench (~0.15 s) between the two dishes.
+
+## 02:00 UTC
+- Rendered: 585/1043 preview frames. Rates: worker A ~15 s/frame, B ~17 s/frame (2 threads each; tank shots are heavier).
+- Watched f251-455 and f1501-1760: no new faults. The logo reads on the stimulator box f1643-1700. The motor beat, MAIN behind it,
+  the dive onto the robot, the tail-flex profile, the cable follow and the robot's turns all read.
+- When B finishes (~02:40) it re-renders f1389-1469 (tweezer fix) and then takes the top half of A's remaining frames.
+  ETA for all frames ~02:55, then concat, captions, VO+SFX, full watch, 2K.
