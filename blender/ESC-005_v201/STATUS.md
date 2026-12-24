@@ -142,3 +142,10 @@
 - Near-geometry scan of ranges 3–4 (before rendering) found 2 faults, both fixed in pack v7 and verified by test renders:
   camera crossing the hall doorway at the top trim (f2467) and the jet token sweeping across the lens (f3285–3293).
 - Range 1 re-render from v6: in progress (unaffected by v7). Ranges 3–4 will render from v7.
+
+## 05:45 UTC
+- **Range 1 (f1–911) re-rendered from v6 and watched every frame**: outdoor road shot fixed (green oaks, concrete apron,
+  natural grass), hall/crane/queue/globe beats clean. A stale lock from the relay restart had skipped f395; rendered and
+  `render_range.sh` now clears stale locks on resume. Segment `seg_1_911.mkv` done.
+- Ranges 1 and 2 are done (912 of 1824 preview frames). Range 3 (v7) started 05:43 → ≈ 07:10; range 4 → ≈ 08:40.
+  No helper segments on the branch. Then assembly with VO/SFX/captions, a full watch, and the 2K.
