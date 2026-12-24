@@ -177,3 +177,14 @@
 - 23:57 Director message said YOUNG is READY. Checked the source: `claude/cast-nl-rigs` head 1f16b95 (16:23 UTC), READY.md
   still lists YOUNG **NOT READY** (jacket fused to jeans, tears); only `wip/Young_rig_WIP.blend` exists. Not switching; the
   stand-in stays. A reply to the director was refused by the platform, so it is recorded here.
+
+## 00:36 UTC (T+12:11) — DELIVERED to the branch
+- All 1350 preview frames rendered (driver frames re-rendered after the re-seat). Final full-film body_prop_cross of the
+  driver vs the taxi (step 6): **0 crossing frames**. Package rebuilt from the final scene (164.3 MB, two parts + sha256,
+  verified by re-joining) and two driver frames rendered from the packed file to confirm it matches.
+- Preview assembled (VO + 132-cue SFX + captions + CC-BY line) and **watched frame by frame** (27 contact pages, 1348
+  frames from the MP4): no faults found; driver close-ups faceless, hand-over meets, arm exits over the sill.
+- 2K: 1440×2560 30 fps, CRF 19 → 85.7 MB (≤95 MB).
+- Measured: preview 12–23 s/frame per 2-thread worker; final 410.7 s/frame on 4 threads.
+- Known limit: the taxi driver is a stand-in (YOUNG still NOT READY on claude/cast-nl-rigs and absent from main); swap
+  path in README.
