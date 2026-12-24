@@ -87,6 +87,7 @@ g1.data.transform(Matrix.Translation((-cx, -cy, 0)))          # mesh centred on 
 zmin = min(v.co.z for v in g1.data.vertices)
 g1.location = (xy.x, xy.y, floor - zmin)
 g1.rotation_euler = (0, 0, math.atan2(-0.15, -1.0) - math.atan2(RIG_FWD.y, RIG_FWD.x) + math.pi)   # faces -X (toward MAIN and the camera)
+vis_range(g1, 1366, 1462)                              # on screen from the start of the orbit shot (no pop-in)
 print('VICSTAND', tuple(round(c, 2) for c in g1.location), 'floor', round(floor, 3), len(g1.data.vertices), [m.name for m in g1.data.materials][:6])
 
 # SECOND visible in his extraction chair for the RECIPIENT wide (f765-825): the transfer from his chair to the recipient chair
