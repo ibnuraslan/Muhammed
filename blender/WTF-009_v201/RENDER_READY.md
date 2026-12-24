@@ -1,0 +1,20 @@
+# RENDER_READY: WTF-009_v201 (split preview render, director protocol)
+
+**Build is final and timed to the client VO** (`blender/director/vo/WTF-009_VO.mp3`, commit 4edf328; transcript
+`timing/WTF-009_VO.words.json` matches the WTF_SCRIPTS.md text word for word, 94 words, 0.00–31.24 s).
+
+- File: `WTF-009_v201_60fps.blend` (md5 2954ed377fc27925149fdf25dae3508f, 27.6 MB, everything packed incl. the VO; opens with `--factory-startup`, no libraries).
+- Total range: **film frames 1–2014 @ 60 fps** (33.55 s: VO to f1894 + a 2 s moving tail for the end-card overlay).
+  The preview renders every 2nd frame (odd frames) → **1007 frames @ 30 fps**, 540×960.
+- Render a range: `./render_range.sh START END` → `segments/seg_START_END.mkv` (ffv1 lossless). Push only the .mkv (frames are git-ignored).
+
+| Range | Film frames | Preview frames | Content | Who |
+|---|---|---|---|---|
+| 1 | 1–503 | 252 | lab hook + artery (flow, needle, fly to the clot) | **this build session (started)** |
+| 2 | 505–1007 | 252 | artery (medicine stalls) + lab (magnet switch-on) | helper |
+| 3 | 1009–1511 | 252 | artery (robots flip, medicine to the clot) | helper |
+| 4 | 1513–2014 | 251 | lab result (6×) + moving tail | helper (or this session after range 1) |
+
+Expected speed (4 CPU threads, 540×960, 8 spp + OIDN): about 15–20 s per lab frame and 20–30 s per artery frame (measured at 270 px: 4.4 s lab, 6–7 s artery),
+so roughly 1.3–1.8 h per range on a 4-core container.
+Settings inside the script: Cycles 8 spp + OIDN, bounces 6 (diffuse 2, glossy 2, transmission 4, transparent 16), motion blur 0.5 (start), persistent data on.

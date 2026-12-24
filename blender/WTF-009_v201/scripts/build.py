@@ -141,7 +141,7 @@ def tag_text(name, txt, loc, col, size):
     cu.bevel_depth = size * 0.01
     o = bpy.data.objects.new(name, cu); C_DEV.objects.link(o); o.location = loc; o.rotation_euler = (math.pi / 2, 0, math.radians(90 - 28))
     o.data.materials.append(emit_mat(name + 'M', col, 5.0)); return o
-T6 = tag_text('Tag_6x', '6\u00d7', TA + V((0.02, 0.06, 0.055)), '#a8ff3e', 0.075)
+T6 = tag_text('Tag_6x', '6\u00d7', TA + V((0.02, 0.06, 0.06)), '#a8ff3e', 0.11)
 T1 = tag_text('Tag_1x', '1\u00d7', TB + V((0.0, 0.06, 0.07)), '#ffffff', 0.05)
 def pop(o, f, s1=1.0):
     for ff, s in ((f - 1, 0.0), (f, 0.0), (f + 8, 1.18 * s1), (f + 14, 0.95 * s1), (f + 20, s1)):
@@ -200,8 +200,8 @@ BENDW = lambda bend, look=0.0, tilt=0.0: [('Hips', Y, bend), ('LeftUpLeg', Y, -b
 LAUGH_BACK = lambda s: [('Spine', Y, 2), ('Spine1', Y, 1), ('Spine2', Z, -2), ('Neck', Z, -4 + s * 0.6), ('Head', Z, -6 + s * 0.6), ('Head', Y, -8)]
 def body(f, rots, off=(-0.06, 0, -0.02)): mperf.key_body(MRIG, f, rots, off)
 # S1 (f1-157): at the eyepieces, pulls back + looks to the camera side on "robots", eyes wide, back to the scope
-body(1, lean_var()); body(24, lean_var()); body(40, lean_var(back=5, look_left=-8, brow_head=3)); body(62, lean_var(back=10, look_left=-22, brow_head=8))
-body(92, lean_var(back=11, look_left=-26, brow_head=9)); body(120, lean_var(back=5, look_left=-8)); body(157, lean_var(back=2))
+body(1, lean_var(back=12, look_left=-24, brow_head=10)); body(26, lean_var(back=13, look_left=-28, brow_head=10)); body(50, lean_var(back=3, look_left=-6, brow_head=2))
+body(74, lean_var()); body(98, lean_var(back=6, look_left=-12, brow_head=5)); body(124, lean_var(back=13, look_left=-28, brow_head=10)); body(157, lean_var(back=14, look_left=-30, brow_head=11))
 # S5 (f867-1018): standing at the magnet rig, right hand on the dial, left palm on the bench; looks from the dial to the ring
 S5 = (0.05, 0, 0)
 body(867, BENDW(8, -10, 4), S5); body(900, BENDW(10, -6, 6), S5); body(935, BENDW(12, 8, 8), S5); body(975, BENDW(13, 14, 9), S5); body(1018, BENDW(12, 10, 8), S5)
@@ -259,7 +259,7 @@ for fc in iter_fcurves(MRIG.animation_data.action):
         if int(round(k.co.x)) in (157, 1018): k.interpolation = 'CONSTANT'
 
 # face: expressions every ~0.3 s in the lab shots, blinks, jaw
-FB = [(2, 'focus', 6), (22, 'squint', 6), (40, 'eyeswide', 6), (60, 'surprise', 6), (84, 'delight', 8), (110, 'grin', 8), (135, 'focus', 8),
+FB = [(1, 'eyeswide', 2), (18, 'delight', 6), (42, 'grin', 6), (64, 'focus', 6), (88, 'squint', 6), (110, 'eyeswide', 6), (130, 'surprise', 6), (148, 'delight', 6),
       (868, 'focus', 6), (888, 'press', 6), (905, 'eyeswide', 6), (925, 'surprise', 6), (950, 'delight', 6), (980, 'grin', 8), (1005, 'eyeswide', 6),
       (1512, 'focus', 6), (1545, 'squint', 8), (1590, 'think', 8), (1640, 'focus', 6), (1680, 'eyeswide', 6), (1712, 'surprise', 6), (1737, 'disbelief', 5),
       (1756, 'laugh', 6), (1785, 'grin', 6), (1812, 'laugh', 6), (1838, 'think', 6), (1870, 'halfsmile', 8), (1910, 'grin', 8), (1950, 'proud', 8), (1990, 'smile', 8)]
@@ -268,13 +268,13 @@ face_beats(MBODY, FB, FEND)
 blinks(MBODY, [50, 128, 880, 960, 1530, 1620, 1700, 1830, 1900, 1965])
 if JAWB:
     JAWB.rotation_mode = 'QUATERNION'
-    for f, d in ((1, 0), (55, 0), (64, 5), (90, 3), (110, 1), (868, 0), (920, 6), (945, 4), (980, 2), (1511, 0), (1720, 0), (1740, 9), (1752, 5),
+    for f, d in ((1, 3), (20, 5), (40, 1), (64, 0), (118, 0), (132, 6), (157, 4), (868, 0), (920, 6), (945, 4), (980, 2), (1511, 0), (1720, 0), (1740, 9), (1752, 5),
                  (1764, 10), (1776, 5), (1790, 9), (1804, 4), (1818, 8), (1832, 2), (1900, 3), (1950, 4), (FEND, 3)):
         JAWB.rotation_quaternion = Quaternion((1, 0, 0), math.radians(-d)); JAWB.keyframe_insert('rotation_quaternion', frame=f)
 
 # ---- lab device animation
 cs = coil_m.node_tree.nodes['E'].inputs['Strength']
-for f, v in ((1, 0.8), (898, 0.8), (912, 9.0), (FEND, 9.0)): cs.default_value = v; cs.keyframe_insert('default_value', frame=f)
+for f, v in ((1, 2.0), (898, 2.0), (912, 9.0), (FEND, 9.0)): cs.default_value = v; cs.keyframe_insert('default_value', frame=f)
 COIL.rotation_mode = 'XYZ'
 def phi_lab(f):   # coil rotation (rad) about the tube axis (Y)
     if f < 905: return 0.0
@@ -322,7 +322,7 @@ rob_me = art.robot_mesh()
 med_me = bpy.data.meshes.new('MedBlob')
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.22); tmp = bpy.context.object; med_me = tmp.data; med_me.name = 'MedBlob'
 for p in med_me.polygons: p.use_smooth = True
-med_me.materials.append(mat_basic('Art_Med', '#ff9a00', rough=0.25, coat=0.6, emit=5.0, emit_col='#ff8c00'))
+med_me.materials.append(mat_basic('Art_Med', '#ff8a00', rough=0.25, coat=0.6, emit=1.6, emit_col='#ff7a00'))
 bpy.data.objects.remove(tmp)
 MEDP = art.proto(med_me, C_ART, 'Med_Proto')
 # driver empties (keyed): FLOW.x = flow distance, FLOW.z = time (s); MED.x = medicine progress, MED.y = stop release, MED.z = time
@@ -373,13 +373,38 @@ ce = clot.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission 
 for f, v in ((1, 0), (1420, 0), (1480, 1.2), (1510, 1.6)): ce.default_value = v; ce.keyframe_insert('default_value', frame=f)
 
 # field rings (S6): dashed, rotate about the artery axis; phi drives the robots' tumble
-RINGS = [art.field_ring(C_ART, AO, x, 'FieldRing%d' % i) for i, x in enumerate((38.0, 46.0, 54.0))]
+RINGS = []
 def phi(f):
     if f < 1030: return 0.0
     t = (f - 1030) / 60.0; w = 2 * math.pi * 1.1
     return w * (t - 0.5 * (1 - math.exp(-t / 0.5)))
-fe = bpy.data.materials['Art_Field'].node_tree.nodes['E'].inputs['Strength']
-for f, v in ((1, 0.0), (1022, 0.0), (1045, 4.0), (FEND, 4.0)): fe.default_value = v; fe.keyframe_insert('default_value', frame=f)
+# rotating magnetic-field cue = cyan dash bands painted on the artery wall (x 34-60), rotating about the axis with phi
+wm = tube.data.materials[0]; N = wm.node_tree.nodes; Lk = wm.node_tree.links; P = N['Principled BSDF']
+tc = [n for n in N if n.type == 'TEX_COORD'][0]
+sx = N.new('ShaderNodeSeparateXYZ'); Lk.new(tc.outputs['Object'], sx.inputs[0])
+at = N.new('ShaderNodeMath'); at.operation = 'ARCTAN2'; Lk.new(sx.outputs[2], at.inputs[0]); Lk.new(sx.outputs[1], at.inputs[1])
+PHV = N.new('ShaderNodeValue'); PHV.name = 'PHI'; ONV = N.new('ShaderNodeValue'); ONV.name = 'FIELD_ON'
+sb = N.new('ShaderNodeMath'); sb.operation = 'SUBTRACT'; Lk.new(at.outputs[0], sb.inputs[0]); Lk.new(PHV.outputs[0], sb.inputs[1])
+m12 = N.new('ShaderNodeMath'); m12.operation = 'MULTIPLY'; Lk.new(sb.outputs[0], m12.inputs[0]); m12.inputs[1].default_value = 16.0
+sa = N.new('ShaderNodeMath'); sa.operation = 'SINE'; Lk.new(m12.outputs[0], sa.inputs[0])
+g1 = N.new('ShaderNodeMath'); g1.operation = 'GREATER_THAN'; Lk.new(sa.outputs[0], g1.inputs[0]); g1.inputs[1].default_value = 0.55
+bx = N.new('ShaderNodeMath'); bx.operation = 'MULTIPLY'; Lk.new(sx.outputs[0], bx.inputs[0]); bx.inputs[1].default_value = 0.75
+sbx = N.new('ShaderNodeMath'); sbx.operation = 'SINE'; Lk.new(bx.outputs[0], sbx.inputs[0])
+g2 = N.new('ShaderNodeMath'); g2.operation = 'GREATER_THAN'; Lk.new(sbx.outputs[0], g2.inputs[0]); g2.inputs[1].default_value = 0.93
+lo = N.new('ShaderNodeMath'); lo.operation = 'GREATER_THAN'; Lk.new(sx.outputs[0], lo.inputs[0]); lo.inputs[1].default_value = 33.0
+hi = N.new('ShaderNodeMath'); hi.operation = 'LESS_THAN'; Lk.new(sx.outputs[0], hi.inputs[0]); hi.inputs[1].default_value = 58.5
+mm = g1
+for nn in (g2, lo, hi, ONV):
+    mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; Lk.new(mm.outputs[0], mu.inputs[0]); Lk.new(nn.outputs[0], mu.inputs[1]); mm = mu
+P.inputs['Emission Color'].default_value = (*srgb('#00c8f0'), 1)
+em = N.new('ShaderNodeMath'); em.operation = 'MULTIPLY'; Lk.new(mm.outputs[0], em.inputs[0]); em.inputs[1].default_value = 0.35; Lk.new(em.outputs[0], P.inputs['Emission Strength'])
+bl = [l for l in Lk if l.to_node == P and l.to_socket.name == 'Base Color'][0]; src = bl.from_socket
+cm = N.new('ShaderNodeMix'); cm.data_type = 'RGBA'; cm.clamp_factor = True; Lk.new(src, cm.inputs[6]); cm.inputs[7].default_value = (*srgb('#00b6dc'), 1)
+Lk.new(mm.outputs[0], cm.inputs['Factor']); Lk.new(cm.outputs[2], P.inputs['Base Color'])
+for f, v in ((1, 0.0), (1030, 0.0), (1060, 1.1), (1510, 1.1), (1511, 0.0)):
+    ONV.outputs[0].default_value = v; ONV.outputs[0].keyframe_insert('default_value', frame=f)
+for f in list(range(1019, 1512, 2)) + [1, 1018]:
+    PHV.outputs[0].default_value = phi(f) if f >= 1019 else 0.0; PHV.outputs[0].keyframe_insert('default_value', frame=f)
 for rg in RINGS:
     rg.rotation_mode = 'XYZ'
     for f in range(1019, 1512, 2):
@@ -489,8 +514,8 @@ ck(2, 205, a + V((6.6, -1.4, 0.2)), a + V((12.0, 0.0, 1.8)), 24)
 ck(2, 250, a + V((8.0, -1.6, 0.9)), a + V((12.0, 0.0, 2.2)), 26)
 ck(2, 300, a + V((10.0, -1.8, 0.4)), a + V((16.0, 0.0, 0.6)), 26)
 ck(2, 345, a + V((14.0, 1.4, -0.6)), a + V((22.0, 0.0, -0.4)), 26)
-ck(2, 395, a + V((26.0, 1.8, 0.6)), a + V((40.0, 0.0, 0.0)), 24)
-ck(2, 440, a + V((40.0, -1.2, 1.4)), a + V((58.0, 0.0, -0.4)), 24)
+ck(2, 395, a + V((26.0, 0.6, 2.2)), a + V((40.0, 0.0, 0.8)), 24)
+ck(2, 440, a + V((40.0, -0.6, 2.3)), a + V((58.0, 0.0, -0.2)), 24)
 ck(2, 492, a + V((48.5, 1.6, 0.9)), a + V((59.5, 0.0, -0.3)), 26)
 ck(2, 560, a + V((44.0, -2.0, -1.0)), a + V((52.0, 0.4, -0.3)), 26)
 ck(2, 625, a + V((47.0, 2.2, 1.2)), a + V((55.0, 0.0, -0.2)), 26)
@@ -500,23 +525,23 @@ ck(2, 866, a + V((47.5, -0.6, 2.6)), a + V((57.0, 0.0, -1.4)), 24)
 # S5 lab: MAIN at the magnet rig; arc in from the front-right, push to the ring as the coil spins
 ck(5, 867, (1.48, DY - 0.95, 1.46), (0.55, DY - 0.02, 1.20), 26)
 ck(5, 930, (1.30, DY - 0.62, 1.36), (0.62, DY - 0.06, 1.14), 26)
-ck(5, 1018, (1.04, DY - 0.34, 1.22), tuple(RING_C + V((0, 0.02, 0))), 30)
+ck(5, 1018, (1.22, DY - 0.50, 1.38), (0.70, DY - 0.04, 1.20), 28)
 # S6 artery: low on the wall beside the robots -> macro on one flipping robot -> rise to the swirl -> push to the clot face
-ck(6, 1019, a + V((37.5, -1.8, -1.8)), a + V((42.0, 0.0, -3.2)), 24)
-ck(6, 1080, a + V((38.5, 1.4, -2.0)), a + V((43.0, 0.0, -3.4)), 24)
+ck(6, 1019, a + V((35.5, 0.0, -0.6)), a + V((42.0, 0.0, -3.2)), 24)
+ck(6, 1080, a + V((37.0, 0.8, -0.8)), a + V((43.0, 0.0, -3.4)), 24)
 for f in (1140, 1180, 1225):
-    p = rpos(0, f); ck(6, f, p + V((-2.0, -1.5 + (f - 1140) * 0.02, 1.0)), p + V((0.3, 0, 0.2)), 28)
-p = rpos(0, 1270); ck(6, 1270, p + V((-3.0, 1.6, 1.8)), p + V((1.5, 0, 0.6)), 26)
+    p = rpos(0, f); ck(6, f, p + V((-2.4, -0.3 + (f - 1140) * 0.008, 1.9)), p + V((0.3, 0, 0.1)), 28)
+p = rpos(0, 1270); ck(6, 1270, p + V((-3.0, 0.4, 2.4)), p + V((1.5, 0, 0.6)), 26)
 ck(6, 1330, a + V((48.0, -2.0, 1.2)), a + V((55.0, 0.0, -1.0)), 24)
 ck(6, 1400, a + V((51.0, 1.8, 0.8)), a + V((58.0, 0.0, -0.8)), 24)
-ck(6, 1460, a + V((52.5, -1.2, 1.6)), a + V((59.8, 0.0, -0.6)), 26)
-ck(6, 1510, a + V((53.8, -0.6, 1.4)), a + V((59.8, 0.0, -0.4)), 28)
+ck(6, 1460, a + V((50.5, -0.4, 1.9)), a + V((59.8, 0.0, -0.6)), 26)
+ck(6, 1510, a + V((50.0, 0.3, 2.0)), a + V((59.8, 0.0, -0.4)), 26)
 # S7 lab: close on the clots -> pull back to MAIN -> punch-in on 6x -> pan to the slow tube -> slow orbit to MAIN's face (moving end)
 CA = CLOT['A'].location; CBp = CLOT['B'].location
 ck(7, 1511, (1.04, DY - 0.32, 1.20), tuple(CA + V((0, 0, 0.0))), 30)
 ck(7, 1600, (1.42, DY - 0.72, 1.44), (0.58, DY + 0.0, 1.20), 26)
 ck(7, 1700, (1.30, DY - 0.40, 1.34), (0.66, DY + 0.02, 1.16), 28)
-ck(7, 1745, (1.12, DY - 0.26, 1.28), tuple(T6.location + V((-0.02, 0, -0.03))), 30)
+ck(7, 1745, (1.24, DY - 0.40, 1.40), (0.62, DY + 0.03, 1.22), 28)
 ck(7, 1800, (1.34, DY - 0.58, 1.42), (0.56, DY + 0.02, 1.24), 26)
 ck(7, 1850, (1.18, DY - 0.44, 1.30), tuple(CBp + V((0, 0, 0.03))), 30)
 ck(7, 1920, (1.38, DY - 0.20, 1.46), (0.50, DY + 0.02, 1.26), 26)
