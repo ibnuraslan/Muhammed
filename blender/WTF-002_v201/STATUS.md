@@ -1,0 +1,19 @@
+# WTF-002_v201 "Scientists Turned Cockroaches Into Paramedics": build status log
+
+## 00:15 UTC, Dec 24 (T+1:00)
+- Read CLAUDE.md, LESSONS_LEARNED, PRODUCTION_RULES, STYLE_ANIMATED, the sheet_dec23 BRIEF + WTF_SCRIPTS, batch3_nl CAST_AND_BRIEF
+  (MAIN rule, seating, natural posture, split rendering).
+- VO confirmed: faster-whisper transcript of `WTF002_VO.mp3` (43.0 s) matches the WTF-002 script word for word (128 words).
+- Director plan written + audited (pass 2 PASS): `blender/director/plans/WTF-002_PLAN.md`. Fact note from the plan: the real study
+  used giant burrowing cockroaches; 100% checkpoints; up to 95% injection success only at close range (staged at ~12 cm).
+- Cast: MAIN = "you", the trapped man (lead, on screen ~60%): on his back, shins under the leg slab with an air gap, pushes the chest
+  slab in the hook, turns to the roaches, relaxes after the drug. SECOND = the operator at the lab bench (hands on the controller)
+  and the rescuer whose arm can't reach through the gap. No kneeling; no seats.
+- Assets: Sketchfab CC-BY via Objaverse (cockroach with walk cycle, rubble scans, debris pile, RC transmitter), Poly Haven CC0
+  (concrete/rubble textures, Wooden Table 02). Backpacks, checkpoint posts, screens built in Blender.
+- Built by `scripts/film.py` (set → roach → cast → camera, ~2 min). Four test-sheet rounds fixed: empty white frames on the portal
+  rises (bench underside), operator head cropped, camera inside the operator's arm (elbow poles tucked, high over-shoulder screen
+  shot), roll flip on the dive (look direction kept consistent), strap rings reading as stilts (rings now hug the thorax),
+  backdrop top edge visible (gradient cyc), hook blur (gentler shake), sun shaft moved onto his face.
+- Packed `WTF-002_v201_60fps.blend` (76.6 MB) + `render_range.sh` + RENDER_READY.md pushed. Range 1 (f1–647) renders here;
+  ranges 2–4 for helper sessions. Then: concatenate, VO + SFX + captions, watch every frame, fix, 2K.
