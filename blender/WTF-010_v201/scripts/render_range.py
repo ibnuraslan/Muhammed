@@ -4,9 +4,9 @@ import bpy, sys, os, time
 a = sys.argv[sys.argv.index('--') + 1:]; out, s0, s1 = a[0], int(a[1]), int(a[2])
 os.makedirs(out, exist_ok=True); sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
-sc.cycles.samples = 6; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True
+sc.cycles.samples = 3; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
-r.use_persistent_data = True; r.use_motion_blur = True
+r.use_persistent_data = True; r.use_motion_blur = False
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'
 for f in range(s0, s1 + 1):
     if f % 2 == 0: continue

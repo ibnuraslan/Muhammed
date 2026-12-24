@@ -72,7 +72,7 @@ ph('industrial_microscope', (-0.62, 0.20, TOP), 160)
 ph('stationery_supplies', (-0.92, -0.10, TOP + 0.074), 70)
 for i, x in enumerate((-1.0, 1.0)):
     ph('mounted_fluorescent_lights', (x, 0.2, 2.995), 0, c=C_SET)
-CLOCK = ph('wall_clock', (-0.45, 1.545, 2.02), 0, scale=1.25)   # numerals-free face check: Poly Haven wall_clock has numerals? (masked below)
+CLOCK = bpy.data.objects.new('wall_clock', None); C_PROP.objects.link(CLOCK); CLOCK.location = (-0.45, 1.545, 2.02)
 
 # ---------------- materials
 def thin_glass(name, refl, tint='#F2FDFF'):
@@ -375,17 +375,21 @@ for i, hc in enumerate(PAGE_COLS):
               rot=(math.radians(90), 0, 0), verts=32, c=C_STORY)
     dot.parent = pg; dot.location = (0, -0.0008, 0.0)
     PAGES.append(piv)
-# ---------------- wall clock: hide the numeral ring (Poly Haven face texture has numerals) -> plain face disc over it
-face = cyl('ClockFace', 0.142 * 1.25, 0.002, CLOCK.location + V((0, -0.025, 0)), mat_basic('ClockFace', '#FFFFFF', rough=0.4),
-           rot=(math.radians(90), 0, 0), verts=64)
-for i in range(12):   # tick marks only
-    a = 2 * math.pi * i / 12
-    tk_ = rbox(f'ClockTick{i}', (0.006, 0.002, 0.028 if i % 3 == 0 else 0.016),
-               CLOCK.location + V((math.sin(a) * 0.15, -0.0265, math.cos(a) * 0.15)), M_BLACK, bev=0.0005)
-    tk_.rotation_euler = (0, -a, 0)
-# lift the hands in front of the plain face
-for o in CLOCK.children:
-    if 'hand' in o.name: o.location.y -= 0.004 / 1.25
+# ---------------- wall clock (procedural, no numerals): rim, face, 12 ticks, three hands on pivots (spun in film.py)
+CL0 = CLOCK.location.copy()
+rim = cyl('ClockRim', 0.185, 0.045, CL0 + V((0, -0.022, 0)), mat_basic('ClockRim', '#F2F4F5', rough=0.3, coat=0.4), rot=(math.radians(90), 0, 0), verts=96, bev=0.012)
+face = cyl('ClockFace', 0.165, 0.004, CL0 + V((0, -0.046, 0)), mat_basic('ClockFace', '#FFFFFF', rough=0.45), rot=(math.radians(90), 0, 0), verts=96)
+for i in range(12):
+    a_ = 2 * math.pi * i / 12
+    tk_ = rbox(f'ClockTick{i}', (0.007, 0.002, 0.03 if i % 3 == 0 else 0.017),
+               CL0 + V((math.sin(a_) * 0.138, -0.0492, math.cos(a_) * 0.138)), M_BLACK, bev=0.0005)
+    tk_.rotation_euler = (0, a_, 0)
+for nm, L_, W_, dy, col in (('hours', 0.075, 0.009, -0.051, '#1E2326'), ('minute', 0.115, 0.006, -0.053, '#1E2326'), ('second', 0.13, 0.0025, -0.055, '#E8262B')):
+    pv = bpy.data.objects.new(f'Clock_{nm}_hand', None); C_PROP.objects.link(pv); pv.parent = CLOCK; pv.location = (0, dy, 0)
+    h = rbox(f'ClockHand_{nm}', (W_, 0.0015, L_), (0, 0, 0), mat_basic(f'Hand_{nm}', col, rough=0.4), bev=0.0006)
+    h.parent = pv; h.location = (0, 0, L_ / 2 - 0.015)
+    pv.rotation_euler = (0, {'hours': 1.9, 'minute': 0.6, 'second': 3.5}[nm], 0)
+cap = cyl('ClockCap', 0.008, 0.004, CL0 + V((0, -0.057, 0)), M_BLACK, rot=(math.radians(90), 0, 0), verts=24)
 sc['TOP'] = TOP
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('SET_SAVED', OUT)

@@ -29,3 +29,11 @@
   aqua walls #18AEBB, teal floor, blue lab desk (tinted CC0 texture), stronger tank gel, plus a light compositor grade (sat 1.25, contrast 22, CPU
   compositor) and exposure -0.7. Skin and the mustard tee are unchanged. Style check on 15 frames across the film: **PASS 4/5**
   (`checks/style_check.txt`). Only the 00:30 file may be rendered. Range 1 restarted on it.
+
+## 00:45 UTC: render settings and two small fixes (REPLACES the 00:30 file)
+- No helper could start: the platform refused the helper session for WTF-010 on a concurrency limit, and many sibling helpers sit pending.
+  So I render the whole preview myself, made faster: 3 spp + OIDN, no motion blur. A side-by-side at f1103 looks the same, at ~6 s/frame.
+- Wall clock replaced with a procedural one with ticks only. The CC0 clock showed numerals; the plan says no numerals and no readable text.
+- MAIN's 'concentrate' and 'squint' faces softened: they read as angry.
+- Full preview render started 00:45 as 2 workers x 2 threads (film 1-1043 and 1044-2085). ETA ~02:30. Then concat, captions, VO+SFX,
+  watch every frame, fix ranges, 2K.

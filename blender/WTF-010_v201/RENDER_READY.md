@@ -1,9 +1,9 @@
 # WTF-010_v201: RENDER READY (split rendering)
 
 - File: `WTF-010_v201_60fps.blend` (packed, opens with `--factory-startup`), 1080x1920, 60 fps, **frames 1-2085**.
-- Preview render = odd film frames only (30 fps), 540x960, Cycles 6 spp + OIDN, motion blur. Settings are in `scripts/render_range.py`.
+- Preview render = odd film frames only (30 fps), 540x960, Cycles 3 spp + OIDN, no motion blur (00:45 change: same look, ~45% of the cost). Settings are in `scripts/render_range.py`.
 - Command (from this folder): `./render_range.sh START END` writes `segments/seg_START_END.mkv` (lossless FFV1).
-- Measured: **~12-13 s per preview frame** at 4 threads (4-core container). 1043 preview frames in all.
+- Measured: **~6 s per preview frame** at 4 threads (4-core container). 1043 preview frames in all.
 
 ## Suggested split (4 equal ranges, ~261 preview frames each, ~52 min each at 12 s/frame)
 | Range | Film frames | Who |
