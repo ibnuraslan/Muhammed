@@ -155,12 +155,12 @@ for si, (f0, f1, ks) in enumerate(SHOTS):
 prev = None
 for f in range(1, FEND + 1):
     loc, tgt, lens, fs, dist = CAMK[f]
-    e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
-    if prev is not None: e.make_compatible(prev)
-    prev = e
-    cam.location = loc; cam.rotation_euler = e; camd.lens = lens
+    q = (tgt - loc).to_track_quat('-Z', 'Y')   # quaternion keys: an Euler key can flip to its twin solution (f377.5 spun the lens)
+    if prev is not None and prev.dot(q) < 0: q.negate()
+    prev = q
+    cam.rotation_mode = 'QUATERNION'; cam.location = loc; cam.rotation_quaternion = q; camd.lens = lens
     camd.dof.aperture_fstop = fs; camd.dof.focus_distance = max(0.2, dist)
-    cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
+    cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
     camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f)
 # constant interpolation on the last frame of every shot (motion blur never straddles a jump), linear elsewhere
 jump_frames = set(s_[1] for s_ in SHOTS)
