@@ -61,7 +61,7 @@ C += [(1897, 'whoosh', -21), (1910, 'laugh', -25), (1945, 'laugh', -27), (1926, 
 C += [(2066, 'whoosh', -21), (2084, 'cardslide', -17), (2131, 'whoosh', -21), (2199, 'whoosh', -20), (2205, 'roar', -12)]
 C += [(2259, 'whoosh', -20), (2299, 'cloth', -19), (2301, 'cloth', -21), (2303, 'cloth', -21), (2329, 'whoosh', -20), (2335, 'skid', -21)]
 # S13 the light clicks, bars rise (grind), the last bar sinks (hum), readout ticks, bow rustle, whooshes
-C += [(2420, 'click', -21), (2487, 'whoosh', -20), (2478, 'grind', -16), (2490, 'grind', -19), (2548, 'whoosh', -20), (2562, 'hum', -18), (2590, 'hum', -20)]
+C += [(2420, 'click', -21), (2481, 'whoosh', -20), (2478, 'grind', -16), (2490, 'grind', -19), (2548, 'whoosh', -20), (2562, 'hum', -18), (2590, 'hum', -20)]
 C += [(f, 'tick', -26) for f in range(2600, 2620, 4)] + [(2641, 'whoosh', -20), (2650, 'cloth', -22)]
 for c in C: cue(*c)
 bed = norm(dec(f'{SFX}/steps.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]

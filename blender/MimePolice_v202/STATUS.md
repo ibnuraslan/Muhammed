@@ -200,3 +200,4 @@
 - 02:55 UTC — HOOK rule: opening f1–119 rebuilt as one push-in (cop + driver arm + note; driver face never in frame), stills checked. Package v202 rebuilt, md5 0b04cb6bea54061596d0dca6b52f6e81; frames 1–119 re-rendering. 522/1350 final frames kept; ETA ≈ 05:40 UTC.
 - 03:51 UTC — final 540: 775/1350 (measured 4.6 frames/min, 2 workers ≈ 26 s/frame each); ETA ≈ 05:55 UTC.
 - 04:46 UTC — final 540: 1068/1350 (5.3 frames/min); ETA ≈ 05:40 UTC.
+- 05:41 UTC — full watch of the v202 final found 2 own faults: unreadable end-card credit (font now H*0.021) and the chart frame popping into the aerial f2481–2486 (cut moved to f2481). Package rebuilt (md5 d2611ede83fada926e1965cf45c006ec, 2 parts + sha256); f2377–2510 re-rendering.

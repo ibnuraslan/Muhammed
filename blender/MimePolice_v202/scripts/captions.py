@@ -64,7 +64,7 @@ for W, H in ((540, 960), (1440, 2560)):
     # CC-BY credit line (client rule): small, centred under the captions, from (end - 10 s) to (end - 5 s) only
     CREDIT = "3D models CC BY 4.0: Daniel Zhabotinsky, aleksey.matveenko, ROH3D, JalenJacobson, AFX/CGMotion, mateochoque, Kisielev Mikhail, dudecon"
     END_S = 2700 / 60.0
-    fsz = max(9, round(H * 0.0115)); font2 = ImageFont.truetype(FP, fsz)
+    fsz = max(14, round(H * 0.021)); font2 = ImageFont.truetype(FP, fsz)   # v202: readable on the end card
     words2 = CREDIT.split(); lines = [""]
     for w_ in words2:
         t_ = (lines[-1] + " " + w_).strip()
