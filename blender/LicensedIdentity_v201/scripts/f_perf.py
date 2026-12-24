@@ -532,7 +532,7 @@ Y0o = OFF['Y0']; EXo = OFF['EX']; PADX = OFF['PADX']
 DOOR = OFF['door']; DOOR_Y0 = DOOR.location.y
 def door_key(f, open_):
     DOOR.location.y = DOOR_Y0 + (1.7 if open_ else 0.0); DOOR.keyframe_insert('location', frame=f)
-door_key(1, False); door_key(2510, False); door_key(2522, True); door_key(2600, True); door_key(2625, False)
+door_key(1, False); door_key(2502, False); door_key(2503, True); door_key(2600, True); door_key(2625, False)   # already open as the shot starts (the closed glass put a glare across his eyes)
 door_key(3533, False); door_key(3548, True); door_key(5560, True); door_key(5590, True); door_key(5612, False)
 cast.set_look(SUPA[3], frame=2503, **cast.LOOKS['emp'])
 EMP.stance(2503, OO.x + 0.1, OO.y + 0.66, 0.0, -90); EMP.legs(2503, 'sit')
@@ -540,8 +540,7 @@ emp_rest(2503); emp_rest(2740)
 head_drift(EMP, 2503, 3529, (0, 6, 0, 0), (2, 4, 2), 26, 41, lean=6); fseq(EMP, 2503, 3529, 'calm', 24)
 # S11: shoves the door (f2516), strides to the desk, palms slap the desk f2637
 LEAD.stance(2503, OO.x - 7.35, OO.y - 0.1, 0.0, 0); LEAD.legs(2503, 'stand')
-arms_down(LEAD, 2503); LEAD.handL('R', 2508, (0.35, -0.2, 1.2), (0.3, 0, 1), (1, 0, 0), 1.0, 'out'); LEAD.grip(2508, 'R', 'flat')
-LEAD.handL('R', 2516, (0.45, -0.15, 1.25), (0.2, 0, 1), (1, 0, 0), 1.0, 'out'); LEAD.grip(2516, 'R', 'flat')
+arms_down(LEAD, 2503); arms_down(LEAD, 2540)   # he walks in through the open door (the held door-push read as an arm flung sideways)
 LEAD.stance(2546, OO.x - 3.6, OO.y - 0.35, 0.0, -5)
 LEAD.walk(2546, 2628, (OO.x - 3.6, OO.y - 0.35), (OO.x - 0.05, OO.y - 0.80)); LEAD.walk_cycle(2546, 2628, 'stride', 2.3)
 arms_swing(LEAD, 2546, 2628, 2.3, 0.2)
@@ -969,8 +968,8 @@ ck(2503, lambda f: OL(-5.5, -0.05, 1.35), lambda f: OL(-7.05, -0.25, 1.30), 32, 
 ck(2545, lambda f: OL(-5.3, 0.0, 1.38), lambda f: OL(-6.9, -0.25, 1.32), 34, 4)
 ck(2546, lambda f: LEAD.W(f, -1.25, 0.25, 1.70), lambda f: LEAD.W(f, 1.6, 0, 1.40), 28, 4)
 ck(2590, lambda f: LEAD.W(f, -1.15, 0.20, 1.68), lambda f: LEAD.W(f, 1.6, 0, 1.40), 28, 4)
-ck(2591, lambda f: LEAD.W(f, 1.05, -0.45, 1.10), rel(eyes_of(LEAD), (0, 0, -0.03)), 32, 2.8)
-ck(2630, lambda f: LEAD.W(f, 0.95, -0.15, 1.12), rel(eyes_of(LEAD), (0, 0, -0.03)), 32, 2.8)
+ck(2591, lambda f: LEAD.W(f, 1.40, -0.55, 1.18), rel(eyes_of(LEAD), (0, 0, -0.06)), 32, 2.8)   # pulled back: the top of his head was cropped
+ck(2630, lambda f: LEAD.W(f, 1.30, -0.20, 1.20), rel(eyes_of(LEAD), (0, 0, -0.06)), 32, 2.8)
 ck(2631, lambda f: OL(0.75, -0.30, DZ + 0.16), lambda f: OL(0.0, -0.40, DZ + 0.02), 30, 5.6)
 ck(2675, lambda f: OL(0.65, -0.20, DZ + 0.20), lambda f: OL(0.0, -0.40, DZ + 0.05), 30, 5.6)
 ck(2676, lambda f: OL(1.55, 0.05, 1.50), rel(eyes_of(LEAD), (0, 0, -0.04)), 50, 2.8)
