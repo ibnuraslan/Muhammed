@@ -42,6 +42,11 @@ def key_const(idb):
             for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 def ranges_visible(o, rr):
     """visible only inside [(a,b),...] (keys hide_render + hide_viewport, constant)"""
+    ad_ = o.animation_data
+    if ad_ and ad_.action:          # replace (never merge with) earlier visibility keys
+        for fc in list(iter_fcurves(ad_.action)):
+            if fc.data_path in ('hide_render', 'hide_viewport'):
+                for k in reversed(list(fc.keyframe_points)): fc.keyframe_points.remove(k)
     o.hide_render = True; o.hide_viewport = True
     o.keyframe_insert('hide_render', frame=1); o.keyframe_insert('hide_viewport', frame=1)
     for a, b in rr:
@@ -1144,7 +1149,7 @@ ck(468, V((-20.0, -700.0, 180.0)), V((0.0, -470.0, 0.0)), 22)       # already de
 # ---- B02 down to rim level beside MAIN (the dig sinks), track along the edge, crane to the berm
 ck(500, V((20.0, -560.0, 30.0)), V((2.0, -497.0, 0.0)), 24)
 ck(535, V((5.0, -505.5, 2.0)), V((1.0, -497.5, 0.9)), 26)
-ck(590, W(590, 1.3, -1.9, 0.6), POLE_P + V((0, 0, 0.0)), 24)
+ck(590, V((4.6, -502.9, 0.75)), V((1.0, -497.7, 0.55)), 24)   # front-right of MAIN + pole, clear of the sign board
 ck(650, W(650, 1.0, -1.6, 0.4), face(650, 1.3), 28)
 ck(720, V((9.0, -502.0, 1.0)), V((-2.0, -497.0, -1.0)), 22)
 ck(790, V((14.0, -504.0, 1.6)), V((-6.0, -497.5, -0.8)), 22)
@@ -1230,7 +1235,7 @@ ck(4590, WT + V((-4.0, -2.0, 1.3)), face(4590), 26)
 ck(4661, WT + V((-3.0, -1.5, 1.1)), face(4661), 30)
 # ---- B11 low on MAIN looking up (north), whip up to Earth, the yard refills, orbit the new heap, push to the counter
 ck(4700, WT + V((-1.6, 2.2, 0.9)), face(4700, 1.7), 28)
-ck(4744, WT + V((0.9, -2.0, 1.2)), WT + V((0.9, -2.0, 1.2)) + (OB['SkyEarth'].location - WT).normalized() * 1000, 26)
+ck(4744, WT + V((-1.5, 2.0, 0.85)), WT + V((-1.5, 2.0, 0.85)) + (OB['SkyEarth'].location - WT).normalized() * 1000, 26)   # same side as 4700: never through MAIN
 ck(J_TO_EARTH3, EY + V((-40.0, -40.0, 160.0)), EY + V((0.0, 150.0, 30.0)), 22, jump=True)
 ck(4860, EY + V((-30.0, 30.0, 60.0)), EY + V((0.0, 150.0, 8.0)), 22)
 ck(4980, EY + V((60.0, 70.0, 40.0)), EY + V((0.0, 150.0, 8.0)), 22)
