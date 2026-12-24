@@ -90,9 +90,9 @@ g1.rotation_euler = (0, 0, math.atan2(-0.15, -1.0) - math.atan2(RIG_FWD.y, RIG_F
 vis_range(g1, 1366, 1462)                              # on screen from the start of the orbit shot (no pop-in)
 print('VICSTAND', tuple(round(c, 2) for c in g1.location), 'floor', round(floor, 3), len(g1.data.vertices), [m.name for m in g1.data.materials][:6])
 
-# SECOND visible in his extraction chair for the RECIPIENT wide (f765-825): the transfer from his chair to the recipient chair
+# SECOND visible in his extraction chair for the RECIPIENT wide (f765-830): the transfer from his chair to the recipient chair
 sc.frame_set(300); _vis = [o for o in bpy.data.collections['Rich'].all_objects if o.type == 'MESH' and not o.hide_render]
-for o in _vis: set_hidden(o, 765, 825, hidden=False)
+for o in _vis: set_hidden(o, 765, 830, hidden=False)
 print('SECOND_SHOWN', len(_vis))
 
 # ---------------------------------------------------------------- 2a. flash pulses (no long white/fog dissolves)

@@ -239,3 +239,21 @@ Fixes, in `scripts/fix_v202.py` + `review/cam_patch13.json`, applied to the v201
 - **Audio:** the street cues follow the new beat: two soft steps, tyres as she freezes (f1868), flare whoosh (f1900). Final peak −6.2 dBFS (`review/FIC-004_v202_mix.wav`).
 - **Package:** `FIC-004_v202_60fps.blend`, 94.3 MB, factory-startup safe. The girl's teeth, tongue and duplicate shoes are removed and her hair texture is at 512.
 - **Re-render** of only the affected ranges is running (about 390 preview frames).
+
+## 14:30 UTC: v202 re-render done, preview and 2K assembled, every frame watched
+- Re-rendered only the affected ranges from the v202 blend (about 420 preview frames).
+  - First contact sheets showed the girl too small, so the lenses were tightened: POV 85–100 mm, low shot 50–60 mm. Those frames were re-rendered.
+  - Standing Victor popped in mid-orbit, so he is now visible from the shot start (f1366).
+  - The RECIPIENT wide left two frames of the old close-up (f827/829). The wide now runs to f830 with Victor visible.
+- **Full watch:** all 1608 frames of the assembled preview (`checks/full_watch/p_00–p_26.jpg`).
+  - All five review points are fixed. No ghosts, no fog or white frames (only short light pulses and whips).
+  - The girl reads clearly in two shots, and no impact is shown.
+  - The close-ups are no longer distorted, MAIN shows head to toe on the platform, and the ending pushes in.
+  - The credit line sits on the end card only.
+- **style_check:** PASS 5/5 (saturation 0.462, vivid 0.447, contrast 0.196, highlights 0.004, brightness 0.478, teal 78%). Preview audio peak −6.21 dBFS.
+- **Minor, open:**
+  - In the first POV stretch (preview 868–882) the girl is still small (she is 30 m away); she is clear from 895 on.
+  - The hospital-window close-up (1225–1269) is lit by a fill light and reads a little flat.
+  - Standing Victor is in focus rather than blurred.
+- **Package:** `FIC-004_v202_60fps.blend` 94.3 MB (factory-startup safe), `FIC-004_v202_preview.mp4`, `FIC-004_v202_2K.mp4`. Segments stay local (repo quota).
+- **Not READY:** a person still needs to listen to the audio mix.
