@@ -505,6 +505,7 @@ ck(2000, lambda f: LOC(RO, 1.4, 6.8, 1.62), rel(eyes_of(DBL), (0, 0, -0.15)), 30
 ck(2045, lambda f: LOC(RO, 1.6, 6.0, 1.65), lambda f: LOC(RO, 1.15, 3.1, 1.55), 34, 5.6)
 ck(2090, lambda f: LOC(RO, 1.6, 5.6, 1.66), lambda f: LOC(RO, 1.15, 3.2, 1.6), 40, 5.6)
 ck(2091, lambda f: LSC(f) + LSN(f) * 0.14, LSC, 50, 8)                                          # pull out of the laptop
+ck(2110, lambda f: LSC(f) + LSN(f) * 0.30, LSC, 50, 8)                                          # ...stays on the screen until the cut (the move to his face passed through his arm)
 ck(2112, rel(EA, (0.10, -0.62, -0.10)), rel(EA, (0, 0, -0.02)), 55, 2.8)
 ck(2154, rel(EA, (0.05, -0.50, -0.08)), rel(EA, (0, 0, -0.02)), 60, 2.8)
 ck(2155, rel(EA, (0.22, 0.20, 0.06)), lambda f: LAPC + V((0, 0.06, 0.03)), 45, 8)  # over his shoulder: finger frozen over the pad (the low spot was inside his knees)
