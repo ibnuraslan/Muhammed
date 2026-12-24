@@ -18,7 +18,7 @@ Push only `segments/seg_START_END.mkv` to branch `claude/wtf-021-v201` (not the 
 | Range | Film frames | Preview frames | Who |
 |---|---|---|---|
 | 1a | 1 – 259 | 130 | **this build session** |
-| 1b | 261 – 518 | 129 | helper |
+| 1b | 261 – 518 | 129 | this build session (after 1a) |
 | 2 | 519 – 1036 | 259 | helper |
 | 3 | 1037 – 1554 | 259 | helper |
 | 4 | 1555 – 2070 | 258 | helper |
