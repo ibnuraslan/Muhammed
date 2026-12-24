@@ -9,3 +9,9 @@
   head); his head stays nearer level in that beat (eyes down to his son), so his face and the approved hair read normally.
 - Re-render: every frame with the son in it (f1-346, f599-720, f1595-2114 = 494 preview frames); the rest reused from the watched
   v202 preview. Measured ~45 s/frame per worker x 2 workers (hair doubles the cost) = ~22 s/frame, ETA ~12:25 UTC.
+
+## 10:21 UTC (hourly)
+- Watching the first v203 frames showed faint purple outlines of the old sculpted curls through the strands in the macro shot
+  (the bruise tint still coloured the hair mesh). Fixed: the melted hair mesh under the strands is now near-black and matte
+  (HairRegion attribute), and slightly lighter hair faces are included. Run restarted on the fixed film for every son frame
+  except the wide f41-180 (no visible difference there): 432 preview frames, ~22 s/frame, ETA ~13:00 UTC.

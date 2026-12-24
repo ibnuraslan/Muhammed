@@ -9,7 +9,7 @@ from mathutils import Vector
 def _tex_image(mat):
     for n in mat.node_tree.nodes:
         if n.type == 'TEX_IMAGE' and n.image: return n.image
-def strand_hair(body, rig, name, density=420000.0, length=0.018, curl=0.010, curl_scale=170.0, root_r=0.00035, normal_f=0.45, comb=(0.65, 0.30), smooth_iter=30, melanin=0.88, redness=0.25, lum_max=0.20, radius=0.26,
+def strand_hair(body, rig, name, density=420000.0, length=0.018, curl=0.010, curl_scale=170.0, root_r=0.00035, normal_f=0.45, comb=(0.65, 0.30), smooth_iter=30, melanin=0.88, redness=0.25, lum_max=0.30, radius=0.26,
                 up_min=0.0, front_min=0.012):
     me = body.data; img = _tex_image(me.materials[0])
     W, H = img.size; px = np.array(img.pixels[:], dtype=np.float32).reshape(H, W, img.channels)
@@ -28,18 +28,20 @@ def strand_hair(body, rig, name, density=420000.0, length=0.018, curl=0.010, cur
         if d.length < 0.16 and abs(d.dot(upl)) < 0.06 and lum(p) > 0.35: acc += d; n_ += 1
     fwd = (acc - upl * acc.dot(upl)).normalized()
     print('STRANDHAIR', name, 'forward', [round(x, 2) for x in fwd], 'from', n_)
-    keep = []
+    keep = []; edge = []
     for p in me.polygons:
         c = p.center
         if (c - hcl).length > radius: continue
         d = c - hcl
         if d.dot(upl) < up_min and d.dot(fwd) > -0.02: continue      # front/sides below the brow line (eyes, brows) stay out; the back can go lower
-        if d.dot(fwd) > 0.05 and d.dot(upl) < front_min: continue     # the fringe stays above the brow (the bruise must read)
+        if d.dot(fwd) > 0.05 and d.dot(upl) < front_min:             # the fringe stays above the brow (the bruise must read):
+            if lum(p) < lum_max: edge.append(p.index)                 # no strands there, but melted + darkened with the rest
+            continue
         if lum(p) < lum_max: keep.append(p.index)
     print('STRANDHAIR', name, 'scalp faces', len(keep))
     # melt the sculpted worm curls: weighted Laplacian smooth on the hair region, before the armature (rest pose)
     vg = body.vertex_groups.new(name='HairRegion'); vs = set()
-    for i in keep: vs.update(me.polygons[i].vertices)
+    for i in keep + edge: vs.update(me.polygons[i].vertices)
     vg.add(list(vs), 1.0, 'REPLACE')
     sm_ = body.modifiers.new('HairMelt', 'LAPLACIANSMOOTH'); sm_.vertex_group = 'HairRegion'; sm_.iterations = smooth_iter
     sm_.lambda_factor = 1.2; sm_.lambda_border = 0.0; sm_.use_volume_preserve = True; sm_.use_normalized = True
@@ -110,4 +112,15 @@ def strand_hair(body, rig, name, density=420000.0, length=0.018, curl=0.010, cur
     gm = em.modifiers.new('Strands', 'NODES'); gm.node_group = ng
     # the mesh hair underneath: darker and rougher (root layer), so the clay lumps stop reading
     mm = me.materials[0]; Nn = mm.node_tree.nodes; Ll = mm.node_tree.links; P = Nn.get('Principled BSDF')
+    # the melted mesh hair under the strands goes near-black and matte (no purple bruise tint or old curl edges showing through)
+    at = Nn.new('ShaderNodeAttribute'); at.attribute_type = 'GEOMETRY'; at.attribute_name = 'HairRegion'
+    src = P.inputs['Base Color'].links[0].from_socket
+    dk = Nn.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.blend_type = 'MIX'
+    Ll.new(at.outputs['Fac'], dk.inputs['Factor']); Ll.new(src, dk.inputs[6]); dk.inputs[7].default_value = (0.010, 0.0068, 0.0050, 1)
+    Ll.new(dk.outputs[2], P.inputs['Base Color'])
+    rsrc = P.inputs['Roughness'].links[0].from_socket if P.inputs['Roughness'].links else None
+    rr_ = Nn.new('ShaderNodeMix'); rr_.data_type = 'FLOAT'; Ll.new(at.outputs['Fac'], rr_.inputs['Factor'])
+    if rsrc: Ll.new(rsrc, rr_.inputs[2])
+    else: rr_.inputs[2].default_value = P.inputs['Roughness'].default_value
+    rr_.inputs[3].default_value = 0.85; Ll.new(rr_.outputs[0], P.inputs['Roughness'])
     return em
