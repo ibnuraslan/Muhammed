@@ -9,7 +9,8 @@ def dec(p, start=0.0, dur=None):
 def norm(x):
     pk = np.abs(x).max(); return x / pk if pk > 0 else x
 vo = dec(VO)
-N = len(vo) + SR
+END_T = 2820 / 60 + 2.1                 # v202: 2.1 s end card after the last film frame
+N = max(len(vo), int(END_T * SR)) + SR
 mix = np.zeros((N, 2))
 mix[:len(vo)] += vo
 def fade(x, fi=0.004, fo=0.05):
@@ -20,8 +21,9 @@ def clip(name, start=0.0, dur=None):
     k = (name, start, dur)
     if k not in CLIP: CLIP[k] = fade(norm(dec(f'{SFX}/{name}.mp3', start, dur)))
     return CLIP[k]
+SFX_BUS_DB = -6.0   # director rule (v202): the whole SFX bus sits 6 dB lower under the VO
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
-    x = clip(name, start, dur) * 10 ** (db / 20)
+    x = clip(name, start, dur) * 10 ** ((db + SFX_BUS_DB) / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
@@ -53,10 +55,10 @@ for f0, f1 in ((909, 2156), (2157, 2200)):
         C.append((f, 'ski', -19, 0.0, min(6.0, (f1 - f) / 60))); f += 355
 for c in C: cue(*c)
 bed = norm(dec(f'{SFX}/wind.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
-mix += fade(bed, 1.0, 1.5) * 10 ** (-32 / 20)
+mix += fade(bed, 1.0, 1.5) * 10 ** ((-32 + SFX_BUS_DB) / 20)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
-mix = mix[:len(vo) + SR // 2]
+if pk > 0.501: mix *= 0.501 / pk          # master peak <= -6 dBFS (v202 rule)
+mix = mix[:max(len(vo) + SR // 2, int(END_T * SR) + SR // 10)]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

@@ -90,3 +90,11 @@
 - Packed blend rebuilt (94.8 MB, factory-startup check: frames 1–2820, 60 fps, 1080×1920, FilmCam, Cycles, 0 unpacked, 0 libs, VO).
 - Re-rendering only the affected preview frames (f1–159, 1485–1585, 1690–1811, 2430–2525, 2716–2820; ~295 odd frames). Preview/2K follow.
 - Note: replies to the director via send_message are refused by the platform (untrusted device); this log is the report.
+
+## 2026-12-24 10:05 UTC
+- Director follow-up: "apply my C30 fix order plus all the director rules (hook, outlines, end-card credits, -6 dB, no clouds)". No written
+  definition found on any branch; applied as read (README "Director rules applied in v202"): hook already met (frame 1 hand flicks the lid);
+  plane lime Fresnel rim f2651–2717 (only named object without a highlight); credits moved to a 2 s end card (END_CARD_1080x1920.png);
+  SFX bus −6 dB, master peak −6.0 dBFS; no clouds in any sky (checked).
+- Packed blend rebuilt with the plane rim (94.8 MB; factory-startup check PASS; rim node + keys present).
+- Preview re-render of the affected ranges: 115/~295 frames at ~22–26 s/frame per worker (2 workers) + 34 rim frames → ETA ≈ 11:30 UTC.

@@ -143,6 +143,19 @@ pop_scale(mr, 2140, 2209)
 # D2 lime outline on the plane (b31 "a plane"): the biggest parts
 pl_parts = sorted([o for o in pobjs if o.type == 'MESH'], key=lambda o: -len(o.data.polygons))[:5]
 OL_P = []    # outline dropped: on the thin plane it filled the whole silhouette (read as a toy)
+# v202 outline rule: the plane still gets its highlight, as a Fresnel rim glow in its paint (no hull shell, so thin wings stay clean)
+def plane_rim(mat, hexc, f_in=2651, f_out=2717, ramp=12, strength=9.0):
+    N_ = mat.node_tree.nodes; L_ = mat.node_tree.links; P_ = N_['Principled BSDF']
+    lw = N_.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.35
+    mr_ = N_.new('ShaderNodeMapRange'); mr_.inputs['From Min'].default_value = 0.55; mr_.inputs['From Max'].default_value = 0.80
+    L_.new(lw.outputs['Facing'], mr_.inputs['Value'])
+    amt = N_.new('ShaderNodeValue'); amt.name = 'RimAmt'; amt.outputs[0].default_value = 0.0
+    mul = N_.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L_.new(mr_.outputs['Result'], mul.inputs[0]); L_.new(amt.outputs[0], mul.inputs[1])
+    L_.new(mul.outputs[0], P_.inputs['Emission Strength']); P_.inputs['Emission Color'].default_value = (*srgb(hexc), 1)
+    dp = 'nodes["RimAmt"].outputs[0].default_value'
+    for f_, v_ in ((f_in, 0.0), (f_in + ramp, strength), (f_out - ramp, strength), (f_out, 0.0)):
+        amt.outputs[0].default_value = v_; mat.node_tree.keyframe_insert(dp, frame=f_)
+plane_rim(bpy.data.materials['PlanePaint'], LIME)
 
 # ======================= SKY: day -> dusk -> moonlit night -> dawn -> day (b23-b24) =======================
 W = sc.world.node_tree; WN = W.nodes

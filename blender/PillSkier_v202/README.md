@@ -11,12 +11,22 @@ delivered MP4). NOT client-approved: director review first. Nothing has been sen
 | 0:40.5–41.75 face close-up, hollow white eyes, loose mouth | the eye macro is replaced by a wider 3/4 face shot (45–47 mm at ~1 m); the mouth is held closed (fight-sleep beat instead of the open breath) | f2430–2525 |
 | 0:45.25–46.75 faceless brown mannequin rescuer | option 2 of the note: the rescuer is framed from behind (his face never shows), MAIN's face toward the camera, then the shot pulls back to a far wide with the plane | f2716–2820 |
 
+**Director rules applied in v202** (message "apply my C30 fix order plus all the director rules (hook, outlines, end-card credits, -6 dB,
+no clouds)". No written definition of these rules was found on any branch, so this is how each was read and met):
+| Rule | v202 |
+|---|---|
+| Hook | frame 1 is a hand mid-action flicking the pill-tin lid open (macro); unchanged, already met |
+| Outlines | every named object has its highlight: tin (cyan outline), enemies (red outlines), mine (red ring), isolation (lime ring); the plane, which had none in v201, now gets a lime Fresnel rim glow while "finally a plane spotted him" plays (f2651–2717; `plane_rim` in `film_devices.py`) |
+| End-card credits | the CC-BY line no longer sits over the picture at 37–42 s; credits are on a 2 s Da Kras end card after the last film frame (preview 47.1–49.3 s; `END_CARD_1080x1920.png` for the edit) |
+| −6 dB | the whole SFX bus is 6 dB lower under the VO and the master peaks at −6.0 dBFS (VO untouched; `mix_sfx.py`) |
+| No clouds | every sky is the clean gradient (day, dusk, moonlit night, plane shots); checked on the frames, no cloud anywhere |
+
 Everything else is frame-identical to v201. Scripts in `scripts/` are the v202 versions (`film_camera.py`, `film.py` changed).
 
 ## Files
 - `PillSkier_v202_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2820, 94.8 MB). See `SETTINGS.md`.
 - `PillSkier_v202_preview.mp4`: 540×960 30 fps preview (every 2nd film frame, 4–6 spp + OIDN, motion blur) with the client's VO,
-  CC0 SFX on visible actions, the fixed-style captions and the 5 s CC-BY credit line (37–42 s).
+  CC0 SFX on visible actions, the fixed-style captions and the 2 s credits end card (47.1–49.3 s).
 - `PillSkier_v202_2K.mp4`: 1440×2560 upscale of that preview (77 MB).
 - `PillSkier_v202_VO.mp3`: the client's VO (46.46 s). `CREDITS.md`: assets (CC0 + 3 CC-BY models) and SFX. `STATUS.md`: build log.
 - `checks/`: style check, NL-K grade numbers, limb check, contact sample, SFX credits.
