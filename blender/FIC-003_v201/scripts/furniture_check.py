@@ -10,6 +10,7 @@ OUT, STEP, F0, F1 = a[0], int(a[1]), int(a[2]), int(a[3])
 sc = bpy.context.scene; cam = sc.camera; OB = bpy.data.objects
 PROP_ROOTS = ['DiningTable', 'Chair0', 'Chair2', 'Chair3', 'Sofa', 'ArmChair', 'CoffeeTable', 'TVCabinet', 'Sideboard', 'CRT', 'PlantB']
 SINGLE = ['HeroModule', 'Int_Back', 'Int_Front', 'Int_SideL', 'Int_SideR', 'Int_Floor', 'Int_Ceil', 'Int_FrontVest', 'MintDoor']
+import os; SINGLE += [n for n in os.environ.get('EXTRA_PROPS', '').split(',') if n]
 props = []
 for r in PROP_ROOTS:
     o = OB.get(r)
