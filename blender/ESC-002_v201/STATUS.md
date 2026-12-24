@@ -151,3 +151,12 @@
   Fault: with the thicker glowing trail, the near-ground shots showed a big glowing band across the ground at the cart (director
   rule 1: no stray glows) → the trail is shown only while it is laid and the loop closes (hidden after the brake). Packed file updated;
   affected frames (f1679–2057, f2405–2742) cleared, workers restarted. 321/685 valid → ETA ≈07:05 UTC.
+
+## 07:30 UTC: FULL preview + 2K pushed (director review pending)
+- Second half rendered here (no helper segments arrived); all four segments complete (343+343+343+342 = 1371 preview frames).
+- Watched every frame of the second half (contact pages) and the assembled full video at 2 fps (captions on their beats, joins clean,
+  end card). Fixes during the second half: visible chain + orbit + hard counter swaps (80,000 km beat), lap trail visible only while
+  it is laid.
+- `ESC-002_v201_preview.mp4` (47.7 s = 45.7 s film + 2 s credit end card) and `ESC-002_v201_2K.mp4` (72 MB). style_check PASS 5/5,
+  audio peak −6.5 dBFS. README/SETTINGS written; FINAL_PACKAGES.md: ESC-002 ON HOLD (director review; aqua-sky rule not met).
+  The PARTIAL files were removed.

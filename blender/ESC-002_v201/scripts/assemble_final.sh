@@ -14,7 +14,7 @@ for W in 540 1440; do
   printf ";\n[%d:v]loop=loop=-1:size=1:start=0,trim=duration=2,fps=30,scale=%d:%d,setsar=1,format=yuv420p[ec];[v%d]fps=30,format=yuv420p,setsar=1[vm];[vm][ec]concat=n=2:v=1:a=0[vout];[%d:a]apad,atrim=duration=%.3f[aout]" \
     $((NC + 1)) $W $H $NC $((NC + 2)) $(echo "$DUR + 2" | bc) >> $F
   ffmpeg -v error -y -i "$OUT/full_lossless$SUF.mkv" $INP -loop 1 -i $CAP/endcard_$W.png -i "$AUD" -filter_complex_script $F \
-    -map "[vout]" -map "[aout]" -c:v libx264 -crf $([ $W = 540 ] && echo 18 || echo 17) -preset slow -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k "$OUT/$NAME"
+    -map "[vout]" -map "[aout]" -c:v libx264 -crf $([ $W = 540 ] && echo 18 || echo ${CRF2K:-17}) -preset slow -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k "$OUT/$NAME"
   rm -f $F; echo "BUILT $OUT/$NAME $(du -h "$OUT/$NAME" | cut -f1)"
 done
 rm -f $L
