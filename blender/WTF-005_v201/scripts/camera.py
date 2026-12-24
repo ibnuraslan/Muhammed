@@ -9,8 +9,8 @@ M = MC0
 # S1 lab hook: front-right of MAIN at the eyepieces, knob hand + monitor in frame, fast push
 ck(1, 1, (1.38, -0.98, 1.52), (0.48, 0.10, 1.28), 24); ck(1, 84, (1.12, -0.76, 1.46), (0.46, 0.14, 1.28), 24)
 # S2 micro: orbit 25 deg + push 15 %, the mother ~70 % of the width
-for f, a, d, h in ((85, -16, 5.3, 0.7), (200, -4, 4.9, 0.6), (316, 9, 4.5, 0.5)):
-    r = math.radians(a); ck(2, f, M + V((math.sin(r) * d, -math.cos(r) * d, h)), M + V((0, -0.15, 0)), 35)
+for f, a, d, h in ((85, -26, 4.5, 0.55), (200, -4, 3.95, 0.4), (316, 18, 3.55, 0.3)):
+    r = math.radians(a); ck(2, f, M + V((math.sin(r) * d, -math.cos(r) * d, h)), M + V((0, -0.12, 0.05)), 30)
 # S3 micro: push toward the BABY (stays outside the shell), swing on "it can start" (f440)
 hg = lambda f: wpos(HG, f)
 hb = lambda f: wpos(HERO, f)
