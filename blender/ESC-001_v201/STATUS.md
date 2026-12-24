@@ -38,3 +38,10 @@
   deadline cannot be met on this CPU.
 - Watched f1–237 (range 1): hook, red-X laptop over the shoulder, rise over his head, wall map + envelope streams, printer,
   flip clock 23:59 → 1 DAY. No faults found.
+
+## 00:15 UTC Dec 24
+- Watched f239–505 (VO timeline). Faults fixed in the camera (the camera passed through MAIN's body on the move to the ream
+  shot and through his head on the move to the tower; the printer side filled the lens for ~0.4 s; the crane swing over the
+  partition blurred for ~0.6 s): every move now goes round behind him through open air, slower over the partition, the jaw-drop
+  face shot later. New pack pushed (same everywhere except range 1's camera); f237–521 will be re-rendered and segment 1
+  re-encoded after the chain.

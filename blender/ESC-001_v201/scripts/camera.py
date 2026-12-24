@@ -34,17 +34,20 @@ ck(1, 196, V((-16.90, 1.60, 1.60)), V((-18.40, 0.70, 1.15)), 26, 8)          # s
 ck(1, 228, V((-18.32, 0.60, 0.95)), FC_P + V((0.05, 0, 0.066)), 48, 11)      # flip clock macro ("1 DAY" at 252)
 ck(1, 262, V((-18.36, 0.55, 0.93)), FC_P + V((0.05, 0, 0.066)), 52, 11)
 ck(1, 300, V((-17.55, 0.95, 1.30)), FACE_P(300), 34, 5.6)                   # he leans toward the printer
-ck(1, 334, V((-17.62, 0.98, 1.22)), PR_OUT + V((0.1, 0, 0.0)), 34, 8)
+ck(1, 334, V((-17.30, 1.65, 1.38)), PR_OUT + V((0.1, 0, 0.0)), 28, 8)              # printer from a step back (never fills the lens)
 ck(1, 372, V((-17.35, 1.95, 1.30)), PR_OUT + V((0.25, 0, -0.2)), 30, 8)   # sheets fly onto the stack
 ck(1, 420, V((-17.40, 1.90, 1.35)), TOWER_P + V((0, 0, 0.7)), 30, 8)
+ck(1, 429, V((-17.15, 0.55, 1.80)), BOX_P + V((0.2, 0, 0.3)), 30, 8)                    # round BEHIND him, above his shoulders
 ck(1, 438, V((-17.75, -0.85, 1.35)), BOX_P + V((0.15, 0, 0.15)), 30, 8)     # tilt to the logo box, his left palm on the ream
 ck(1, 474, V((-17.80, -0.95, 1.30)), BOX_P + V((0.15, 0, 0.14)), 32, 8)
-ck(1, 510, V((-18.55, -0.95, 1.32)), FACE_P(510), 34, 5.6)                  # arc round to his face
+ck(1, 510, V((-17.60, -1.05, 1.45)), FACE_P(510), 32, 5.6)                         # his left side, face
+ck(1, 520, V((-17.15, 0.40, 1.75)), (FACE_P(520) + TOWER_P + V((0, 0, 1.5))) / 2, 26, 8)   # behind him to the tower side
 ck(1, 530, V((-16.85, 2.45, 0.85)), (FACE_P(530) + TOWER_P + V((0, 0, 2.0))) / 2, 22, 8)        # low by the tower, he looks up along it
 ck(1, 560, V((-16.55, 2.65, 3.9)), TOWER_P + V((-0.2, -0.4, 2.3)), 22, 8)         # crane up along the tower
-ck(1, 590, V((-16.2, 0.4, 7.15)), V((-8.0, -9.0, 0.5)), 22, 8)              # over the partition: pallets to the far wall
-ck(1, 604, V((-17.55, 0.75, 1.85)), FACE_P(604), 30, 4)                    # down to his upturned face: jaw drop
-ck(1, 628, V((-17.48, 0.70, 1.88)), FACE_P(628), 34, 4)
+ck(1, 584, V((-16.2, 0.6, 6.9)), V((-9.0, -8.0, 0.8)), 22, 8)                      # over the partition: pallets to the far wall
+ck(1, 600, V((-16.4, 0.5, 6.6)), V((-10.0, -8.0, 0.8)), 22, 8)
+ck(1, 618, V((-17.55, 0.75, 1.85)), FACE_P(618), 30, 4)                    # down to his upturned face: jaw drop
+ck(1, 640, V((-17.48, 0.70, 1.88)), FACE_P(640), 34, 4)
 ck(1, 660, V((-12.0, 2.6, 4.3)), BOARD_P, 22, 8)           # rise + pan to the TALLY board ("392,000,000,000")
 ck(1, 690, V((-11.6, 3.4, 4.5)), BOARD_P, 20, 8)
 ck(1, 708, V((-14.9, 1.9, 0.75)), V((-11.4, -0.5, 1.25)), 24, 8)            # low 24 mm by the scale display, he walks on
