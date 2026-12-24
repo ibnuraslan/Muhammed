@@ -187,3 +187,13 @@
   deliberately crossed arms (R forearm over L). Verified by eye: reads correctly.
 - Repo is close to GitHub's size quota (5.7 GB packed): new render segments are no longer committed; only the final
   deliverables and scripts will be.
+
+## 2026-12-24 11:55 UTC — build v14 assembled and watched start to finish
+- Range 1 redo (333–785) and range 2 patch (1079–1247) rendered and watched on every-frame pages: no outlines left on the
+  floating houses or on the pot/TV; nothing else changed.
+- Assembled preview (540x960 30 fps, 52.40 s) + 2K (1440x2560, 73.2 MB). Watched the full preview end to end: cut
+  order, captions in sync with the VO, mother's walk on "steps outside", lip sync on "You took longer than the others",
+  end card 50.4–52.4 s with logo (top) + credit (bottom) only there. Audio true peak −7.0 dBFS after AAC.
+- style_check PASS 5/5; grade_metrics in band except colourfulness 37.2 (band 38–70). Package opens with factory startup.
+- Deliverables in the folder: FIC-003_v201_60fps.blend, _preview.mp4, _2K.mp4, _VO.mp3. **NOT client-approved; nothing
+  sent to the client.** Ready for director review.
