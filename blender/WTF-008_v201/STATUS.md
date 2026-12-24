@@ -28,3 +28,20 @@ Branch `claude/wtf-008-v201`. Nothing sent to the client. No paid renders.
 - No helper sessions were started for WTF-008 (the director's earlier helpers sit PENDING; a message to the director session was refused
   by the platform), so all four ranges render here in sequence. To fit the time the preview uses 4 spp + OIDN without motion blur
   (the package keeps 96 spp + motion blur). Measured 4.5–7 s/frame → full preview ETA ≈ 01:55 UTC.
+
+## 02:25 UTC Dec 24: preview done and watched
+- All four ranges rendered in this session (no helpers were started): `segments/seg_*.mkv` (ffv1, 1150 frames @ 30 fps, 540×960).
+- **Every frame watched** on contact pages (50 frames/page). Faults found and fixed by re-rendering only the affected frames:
+  - S2 f255–319: MAIN's shoulder in the bottom-right corner (his off-set spot was next to the camera) → moved behind the camera.
+  - S4b f713–881: torso-only framing (head cut off, a claw-looking hand in close-up) → re-framed over the coffee table, her face
+    and the roll in frame.
+  - S6c f1265–1331: MAIN's "worried" frown opened his mouth into a teeth-baring grimace → brows-only concern, smaller head turn.
+  - The grade: saturation 1.45 made skin orange → 1.30 (everything re-rendered with it).
+- Known weak points left (not faults): the opening 2.5 s is a slow push on the CT monitor (MAIN's face from 2.5 s); in S4b the needle
+  is outside the frame while she rolls (it is shown in S4a and S5); in S9 the needle reads as dashes for ~0.5 s as it slides behind
+  the port wall; S11 is a plain tray/ruler ending, no logo; MAIN has no cap/mask/gloves in the OR.
+- Deliverables: `WTF-008_v201_preview.mp4` (540×960, 30 fps, VO + 38 synced SFX + captions + CC-BY line at end−10…end−5 s,
+  14.3 MB) and `WTF-008_v201_2K.mp4` (1440×2560, lanczos + unsharp from the preview, 42.1 MB). Style gate on the preview: **PASS 5/5**.
+- Package `WTF-008_v201_60fps.blend` (92.9 MB) is the exact file the preview frames came from (preview settings in render_range.sh:
+  4 spp, no motion blur; the package renders at 96 spp + motion blur, 1080×1920, f1–2300).
+- Not sent to the client. `briefs/FINAL_PACKAGES.md` left for the director to update.
