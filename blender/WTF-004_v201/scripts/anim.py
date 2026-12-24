@@ -214,8 +214,7 @@ _wm = STREAM.data.materials[0].node_tree.nodes['Principled BSDF']
 _wm.inputs['Transmission Weight'].default_value = 0.55; _wm.inputs['Base Color'].default_value = (*srgb('#BFEFFF'), 1)
 _wm.inputs['Emission Color'].default_value = (*srgb('#9FE6FF'), 1); _wm.inputs['Emission Strength'].default_value = 0.6
 STREAM.scale = (1.0, 1.0, 0.75)
-OB['BottleCap'].hide_render = OB['BottleCap'].hide_viewport = True     # cap off while pouring
-for o in (OB['BottleCap'],): key_hide(o, 1, True)
+_cap = OB['BottleCap']; _cap.animation_data_clear(); key_hide(_cap, 1, True)     # cap off while pouring (never shown)
 BK = OB['BarkSliver']
 # bobber + line (S1 lands at f60, S5 recast lands f470)
 BOB = OB['Bobber']; LINE = OB['FishLine']
