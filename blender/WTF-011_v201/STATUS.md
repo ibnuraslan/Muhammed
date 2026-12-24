@@ -56,7 +56,7 @@
 ## 03:35 UTC: preview + 2K done (watched); ON HOLD for the style gate
 - All 1086 preview frames rendered by this session (no helper segments arrived); every frame watched on contact pages as it landed;
   segment joins checked (no jumps). Preview: `WTF-011_v201_preview_540.mp4` (540x960, 30 fps, 36.2 s, VO + CC0 SFX + captions).
-  2K: `WTF-011_v201_2K_1440x2560.mp4` (lanczos upscale of the watched preview, captions redrawn at 1440).
+  2K: `WTF-011_v201_2K_1440x2560.mp4` (lanczos upscale of the watched preview, captions redrawn at 1440, CRF 23, under 95 MB).
 - Range 4 watch: B16 spin + hands up, B17 crayon family drawing, B18 plumb-line wide, B19 calendar Xs, B20 logo box (~1.6 s) all read.
 - **Style gate (blender/style/style_check.py): FAIL, 3/5** (saturation, vivid share, highlights, brightness pass; contrast 0.176 vs
   0.185; cool-blue frames 3% vs 25%: the film is warm daylight/peach interiors). Not fixed with a post-grade on the preview only, because the
