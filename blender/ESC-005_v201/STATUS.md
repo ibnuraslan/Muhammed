@@ -149,3 +149,12 @@
   `render_range.sh` now clears stale locks on resume. Segment `seg_1_911.mkv` done.
 - Ranges 1 and 2 are done (912 of 1824 preview frames). Range 3 (v7) started 05:43 → ≈ 07:10; range 4 → ≈ 08:40.
   No helper segments on the branch. Then assembly with VO/SFX/captions, a full watch, and the 2K.
+
+## 06:25 UTC
+- Half preview (ranges 1–2, 30.4 s) assembled with VO, SFX and captions and checked from the MP4: captions readable and on
+  the beats (button press on "now open just", one passenger per second on "one security gate", year counter on
+  "keep running for… more than 160 years").
+- Range 3 (v7) at 205/456, watched f1825–2210. One staging fault: MAIN's open palm sat on the belt line behind him and
+  read as gripping the rope (f2093–2168) → pack v8 (hand target lifted 0.14 m on f2083–2177), verified by test renders;
+  those 48 frames are re-rendering from v8 now.
+- ETA: range 3 ≈ 07:20, range 4 ≈ 08:50, then assembly, full watch, 2K.
