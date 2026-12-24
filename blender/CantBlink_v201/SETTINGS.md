@@ -24,4 +24,4 @@
 ## Preview
 - `CantBlink_v201_preview.mp4`: 540×960, 30 fps (every 2nd film frame), 6 spp + OIDN, motion blur, VO + SFX + captions + credit.
 - Measured preview cost on this 4-core cloud CPU: 25–33 s per frame per 2-thread worker.
-- Final-quality frame time: see README (measured on the packed file).
+- Final-quality frame time (packed file, CPU, 3 threads): 1055 s for f1201. See README.

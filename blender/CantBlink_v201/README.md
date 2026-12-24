@@ -46,7 +46,10 @@ settings, saves) → `package.py` (pack + size budget). Preview: `queue_render.p
 | `clip_scan`, `body_prop_cross`, pipeline `limb_check` | These pipeline scripts are written for MPFB characters and don't run on the Mixamo-boned Tripo rigs (same as C27). `limb_check_cast.py` covers arm–body, arm–other-character and body–prop crossing for both rigs instead. |
 
 ## Final render cost
-Being measured on the packed file (one 1080×1920 frame, final settings); added to this README and STATUS.md when done.
+Measured on the packed file, factory startup, final settings (1080×1920, 96 spp adaptive, OIDN, motion blur, compositor): frame 1201
+(eye macro) took **1055 s on 3 threads of this 4-core cloud CPU** (no GPU; partly while other jobs ran). 2290 frames would be about
+670 CPU-hours here. On a GPU render farm it is far faster; this number is only a CPU reference. The frame matches the preview grade
+(mean 147.6 vs 146.7).
 
 ## Known limits (honest list)
 - Grade median luma above the VI-128 band (see above).

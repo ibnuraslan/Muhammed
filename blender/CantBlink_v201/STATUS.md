@@ -106,3 +106,5 @@
   packed .blend (90.2 MB) matches the preview in every set.
 - Pushed: packed .blend, preview, 2K (1440×2560, 75.5 MB, upscaled from the preview frames), README/SETTINGS/CREDITS, checks.
 - Final-quality s/frame: being measured on the packed file; follow-up commit.
+- Final-quality timing (packed file, factory startup, 1080×1920, 96 spp, 3 CPU threads): **1055 s/frame** (f1201). That is about 670
+  CPU-hours for 2290 frames on this machine (CPU reference only; a GPU farm is much faster). Delivery complete; awaiting director review.
