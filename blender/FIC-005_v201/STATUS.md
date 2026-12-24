@@ -84,7 +84,7 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - All four ranges spliced (range 1 here, R2–R4 helpers, plus 460 re-rendered fix frames from builds 6–7). Assembled with the VO,
   SFX and captions: `FIC-005_v201_preview.mp4` (52.3 s, 23 MB) and `FIC-005_v201_2K.mp4` (1440×2560, 73 MB).
 - Watched the final preview start to finish (every frame, contact pages): no seams, stray frames or flashes. Style gate PASS 5/5.
-- Package = build 10 (the exact source of every re-rendered frame). Known limits are listed in README.md.
+- Package = build 11 (the exact source of every re-rendered frame). Known limits are listed in README.md.
 - Not sent to the client.
 
 ## 02:50 UTC, Dec 24: NATURAL POSTURE RULE applied
@@ -102,3 +102,10 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
   of the time-lapse (f1707–1731), which was re-rendered.
 - Re-rendered and spliced: f289–387, f1383–1503, f1705–1733; preview + 2K re-encoded; those ranges watched frame by frame.
   Style gate PASS. Package = build 10.
+
+## 03:48 UTC, Dec 24: HOOK rule applied
+- The opening was Leo's face at the case with a barely moving camera. It is now a clear push-in from a wider 3D angle onto his
+  face over the first 0.7 s, then the pull-back to the hall (camera moving the whole first 2 s, character on screen throughout).
+- Info inserts kept to 1 s or less: the "DO NOT OPEN UNTIL THURSDAY" label now cuts to Leo's reading face after about 0.85 s; the
+  TUESDAY screen is about 0.5 s.
+- Re-rendered f1–95 and f1115–1167, spliced, re-encoded, those ranges watched frame by frame. Style gate PASS. Package = build 11.
