@@ -150,7 +150,7 @@
 - Ranges 1 and 2 are done (912 of 1824 preview frames). Range 3 (v7) started 05:43 → ≈ 07:10; range 4 → ≈ 08:40.
   No helper segments on the branch. Then assembly with VO/SFX/captions, a full watch, and the 2K.
 
-## 06:25 UTC
+## 06:15 UTC
 - Half preview (ranges 1–2, 30.4 s) assembled with VO, SFX and captions and checked from the MP4: captions readable and on
   the beats (button press on "now open just", one passenger per second on "one security gate", year counter on
   "keep running for… more than 160 years").

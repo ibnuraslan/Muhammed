@@ -63,7 +63,7 @@ the lens on the globe (f3285–3293). v7 = v6 + `scripts/fix_doorcam.py` (camera
 for render on f3284–3294, out of frame on both sides). Frames ≤ 2450 are identical to v6. sha256 f09dd9c0… in
 `pack_full.sha256`. **Ranges 3 and 4 must come from v7.**
 
-## Update 06:25 UTC (pack v8)
+## Update 06:15 UTC (pack v8)
 v8 = v7 + `scripts/fix_palm.py`: in MAIN's open-palm gesture toward the queue (f2093–2168) his left hand sat exactly on
 the screen line of the orange belt behind him and read as gripping the rope (no 3D contact; the belt is 1.4 m behind).
 The hand target is lifted 0.14 m on f2083–2177 only; **every other frame is identical to v7**. sha256 8a267f98… in
