@@ -199,3 +199,9 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Range-3 clean 140/434 (from f1943); range 4 309/468. Watched range-3 f2040–2223 (S11: the fist now
   reads as a grip on the handle, no thumbs-up) and range-4 f3186–3423 (S15–S16: asleep → eye opens → talking close-ups): clean.
   Note: the ward morning frames are very bright/soft; the style/grade check runs on the assembled preview.
+
+## 10:58 UTC (T+14:53)
+- Range-3 clean 199/434; range 4 379/468. Watched range-3 f2224–2339 (quick whip into the S12 macro: blade
+  sliding out past the gauze ring and the mm ruler, only a glove edge at the top) and range-4 f3424–3565 (S16 talking close-up,
+  arms lift with the hands opening, the feet flex at the blanket edge, the logo on the gown): clean.
+- Expected: all frames ≈ 12:45 UTC, then assembly with VO/SFX/captions/end card, the full watch, the 2K and the final push.
