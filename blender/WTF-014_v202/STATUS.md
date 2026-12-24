@@ -11,3 +11,9 @@ Director notes (v201 times) and the fix in v202:
   card credits the CC0 SFX authors and the studio.
 - MAIN's hair read grey: Main_Hair base colour multiplied by a dark warm brown, specular down, coat off (now his usual dark hair).
 - Frames 1-2230. Measured ~5.5-6 s per preview frame (2 workers x 2 threads). ETA ~23:10 UTC, then watch + assemble + 2K.
+
+## 22:22 UTC: container restart survived; cabinet fault found and fixed
+- The container restarted at ~21:50; the 358 finished frames survived and the render resumed.
+- Watching the new two-shots showed MAIN's legs passing THROUGH the tall teal cabinet (its front was 5 cm inside his standing spot;
+  v201 has the same fault, mostly hidden there). The cabinet moved to x 3.13 (doors with it); checked clean at f470, f590, f1641, f1845, f1900.
+  All B-set frames (f307-2045) are re-rendered on the repacked file. ETA ~23:45 UTC.
