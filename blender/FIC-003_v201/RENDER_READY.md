@@ -1,4 +1,4 @@
-# FIC-003_v201: RENDER READY (preview, split rendering) — build v4
+# FIC-003_v201: RENDER READY (preview, split rendering) — build v5
 
 **Use the .blend from the latest commit only.** The first pushed blend (commit a1e820b) had motion-blur smear on the first
 frame of each shot (cut hold one frame early); fixed since build v2. v3-v4 only change film frames 161-517 (range 1,
@@ -23,3 +23,5 @@ rendered here), so ranges 2-4 are identical in v2, v3 and v4.
 - Helpers: push only `blender/FIC-003_v201/segments/seg_START_END.mkv` to `claude/fic-003-v201` (not the frame JPEGs).
 - No helper segments had arrived by 00:40 UTC, so this session renders ranges 2-4 itself in sequence after range 1
   (`/opt/assets/fic003/chain.sh` skips any range whose segment a helper has already pushed).
+- Build v5: the Oldsmobile model's baked black ground plane is hidden (it rendered as a black panel under the car).
+  Affects film frames ~441-815 (re-rendered here); ranges 3-4 render from v5.

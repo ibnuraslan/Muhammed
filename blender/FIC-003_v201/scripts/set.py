@@ -358,6 +358,8 @@ def car(kind, coll_):
     if kind == 'sedan': r, ms = import_glb(os.path.join(GLB, 'sedan.glb'), coll_, 'Car', 9.6)
     elif kind == 'olds': r, ms = import_glb(os.path.join(GLB, 'olds.glb'), coll_, 'Car', 5.3)
     else: r, ms = import_glb(os.path.join(GLB, 'pickup.glb'), coll_, 'Car', 5.2)
+    for o in ms:                     # baked ground/shadow planes inside the car models render as black panels
+        if o.name.startswith('ground') or 'Dome' in o.name: o.hide_render = True; o.hide_viewport = True
     return r, ms
 
 MAILBOX_COLS = ['#2B67C8', '#C8352B', '#2F8A4E', '#2B2B2B', '#E0E0E0']
