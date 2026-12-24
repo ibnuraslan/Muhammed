@@ -70,3 +70,15 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
      (v201 had them in every sample). Still counted: back/head resting a few cm into the pillow/mattress, legs inside the blanket.
   4. 44.4-46.5 s: slow push-in on her (waving) and MAIN instead of the static wide.
 - Re-rendering only the affected preview frames: f2095-2791 (all of the recovery room) and f1825-2093 (MRI 30.4-34.9 s).
+## 22:50 UTC Dec 24: v202 re-render done, preview watched, 2K made
+- Re-rendered preview frames f1825-2093 + f2095-2791 (rest reused from v201). Assembled `WTF-015_v202_preview.mp4`
+  (540x960, 46.53 s, 1396 frames, 15.9 MB) and `WTF-015_v202_2K.mp4` (1440x2560, 48.6 MB). Audio peak -7.0 dB on both.
+- Watched the changed parts frame by frame (MRI 30.2-35.1 s every frame; recovery 34.8-46.5 s every 2nd frame):
+  MRI hard cuts bore -> MAIN + wall monitor -> MAIN close -> scan close-up (0.7 s) read cleanly, no bare-wall frames;
+  recovery: forearms/hands on her body above the blanket, feet covered; ending push-in on her waving + MAIN under the logo.
+- checks/body_prop_cross_rec.json (59 sampled frames, f2095-2791): hand/forearm vs blanket = 0 except the very last frame
+  f2791 (left hand lowering onto the blanket, under the end card). Remaining counts = resting contact (back/head/upper arm into
+  pillow + mattress, legs/hips inside the blanket), not visible clipping in the watched preview.
+- Still open (pre-existing, not in the review): recovery wide 39-43 s has a big empty blue ceiling area in the top third;
+  "We are pleased to have helped you. Goodbye." wall text is small; thin green horizon strip in the window.
+- Blend md5 55ec7df90ee95b542af2710bda8d627c. Status: ON HOLD pending director re-review. Not sent to the client.
