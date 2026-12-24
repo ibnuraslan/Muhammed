@@ -29,7 +29,7 @@ ck(3, 145, R + V((-0.55, 0.95, 1.28)), hm(145, 0.12, 0.0), 30, 4); ck(3, 262, R 
 # S4 eye macro: bark sliver on the lashes, drops, slip; seed glint under the lid
 ck(4, 263, em(0.03, -1.25, -0.02), em(0.02, 0.0, -0.02), 100, 10); ck(4, 363, em(0.05, -1.10, -0.05), em(0.03, 0.0, -0.06), 100, 10)
 # S5 front medium: flick, shrug, grin; recast -> follow the line to the bobber plop
-ck(5, 364, R + V((0.25, 1.55, 1.58)), hm(364, 0.0, 0.0), 42, 4); ck(5, 430, R + V((0.30, 1.40, 1.58)), hm(430, 0.0, 0.0), 46, 4)
+ck(5, 364, R + V((-0.90, 1.35, 1.60)), hm(364, 0.0, 0.0), 38, 4); ck(5, 430, R + V((-0.78, 1.22, 1.60)), hm(430, 0.0, 0.0), 44, 4)
 ck(5, 436, R + V((1.3, 0.2, 1.55)), R + V((0.4, 2.2, 0.6)), 30, 5.6); ck(5, 474, R + V((1.1, 0.6, 1.40)), R + V((0.6, 3.8, -0.14)), 90, 8)
 # S6 bedroom calendar, tilt down to the bed
 CALP = OB['Calendar'].location.copy()
