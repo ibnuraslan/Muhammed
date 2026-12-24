@@ -101,3 +101,15 @@
 - **Pack v3 pushed** (sha256 ce85b541…); RENDER_READY.md says every range must come from v3. Range 1 restarted from v3
   (≈ 82 min → ≈ 02:30 UTC). No helper segments on the branch so far.
 - Honest deadline note: if no helper renders ranges 2–4, one machine needs ≈ 5.5 h more for the full 30 fps preview.
+
+## 02:30 UTC
+- Range 1 from v3 finished 02:14 (456 frames) and watched start to finish. Notes: hall, queue, crane and globe beats
+  clean; the arms are fixed. **Fault: the outdoor road shot (f761–827)**: black oak trees (transparent bounce limit),
+  apron blown out to flat white, neon grass.
+- Fixed as pack v4 (`scripts/fix_outdoor.py` on v3; Poly Haven CC0 concrete_pavement and grass_ground, transparent
+  bounces 64 in both the farm file and the preview script). Test renders of f781/f811 from the packed v4 under
+  factory-startup: trees green, apron reads as concrete slabs, grass natural.
+- Range 2 restarted from v4 (≈ 80 min). Range 1 frames that see outdoors (glass wall included) are being identified by
+  raycast and will be re-rendered from v4.
+- Deadline: the 03:07 UTC target will be missed. With one machine, ranges 2–4 plus the range 1 fixes need ≈ 4.5 h more.
+  No helper segments on the branch.

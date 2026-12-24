@@ -33,3 +33,14 @@ Watching range 1 found MAIN's arm IK influence ramping slowly across long gaps b
 hundreds of frames). Fixed (influence held across gaps, 12-frame ease-in) plus three camera keys in f366–510 (old timeline).
 This changes frames all over the film, so **every range must be rendered from pack v3** (sha256 in `pack_full.sha256`).
 If you reassembled an older pack: delete `ESC-005_v201_60fps.blend` and run `render_range.sh` again.
+
+## Update 02:30 UTC (pack v4): REQUIRED, discard anything rendered from v1–v3
+Watching range 1 (v3) found the outdoor shots wrong: the oak trees rendered black (leaf cards with 11 % alpha coverage ran
+out of transparent bounces: 8 in the preview script, 12 in the farm file), the apron blew out to flat white (read as snow),
+and the grass and fields were neon. v4 = v3 + `scripts/fix_outdoor.py`: transparent bounces 64 (also in `qrender.py`),
+Poly Haven CC0 concrete_pavement on the apron and grass_ground on the grass, calmer field colours, brighter leaves.
+Because the hall's glass wall shows the outdoors and the bounce limit also touches hair cards, **render every range from
+pack v4** (sha256 8e62600d… in `pack_full.sha256`). If you reassembled an older pack: delete `ESC-005_v201_60fps.blend`
+and `git pull` (for the new `qrender.py`) before running `render_range.sh`.
+Range 1 (v3) is finished here; this session re-renders the frames of it that see outdoors from v4 and is rendering range 2
+from v4 now.

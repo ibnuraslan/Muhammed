@@ -11,7 +11,7 @@ elif len(a) > 5: f0, f1 = [int(x) for x in a[5].split('-')]
 os.makedirs(out, exist_ok=True)
 r.resolution_x, r.resolution_y, r.resolution_percentage = resx, round(resx * 16 / 9), 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
+sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 64
 r.use_persistent_data = True; r.use_motion_blur = False
 r.use_simplify = True; sc.cycles.texture_limit_render = '1024' if resx <= 600 else '2048'
 FMT = os.environ.get('QR_FMT', 'JPEG')
