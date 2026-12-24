@@ -181,3 +181,12 @@
   feet, f2545–2555). All fixed in pack v10, verified by test renders (MAIN standing naturally, in frame, closing point).
 - body_prop_cross, checkpoint area f1001–1449 (arch, flaps, x-ray, conveyors, trays): 0 crossings; other areas running.
 - Re-rendering f2545–2555 and f3377–3647 from v10 (≈ 30 min), then assembly, full watch from the MP4, 2K, packaging.
+
+## 10:15 UTC: delivered to the branch (nothing sent to the client)
+- All four ranges re-rendered with every fix (packs v3–v11); the final preview MP4 (540 × 960, 30 fps, VO + SFX +
+  captions, 60.8 s) assembled from the lossless segments and **watched start to finish**; 2K (1440 × 2560) 88 MB.
+- Late finds fixed in v10/v11: stray retime keys (MAIN's left leg stuck out behind him f3379–3537; the woman's feet and
+  root f2545–2555), finale framing (MAIN kept in frame), fingertips in the button domes.
+- Checks on v11: style_check PASS 5/5, rig_limb_check 0, body_prop_cross 0 after the fix, clip_scan 0 (other/clothes),
+  IK reach 0, key spikes 0, Scene Time 0. Render check PASS (f1/f1824/f3647 at 1080 × 1920: 266/320/284 s on CPU).
+- Known limit: the .blend is ≈ 250 MB (above the 95 MB guidance), delivered as 3 × 90 MB parts + checksum.

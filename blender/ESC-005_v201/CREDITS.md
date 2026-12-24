@@ -23,6 +23,7 @@
 | Metal Trash Can | hall bins | GurJas Studios |
 | Modern Arm Chair 01 | hall seating | Vibrant Nordic |
 | Kloofendal 48d Partly Cloudy (Pure Sky) | sky HDRI | Greg Zaal, Jarod Guest |
+| Concrete Pavement, Grass Ground | apron and grass textures (added in v4) | Poly Haven |
 
 ## Characters
 
@@ -63,4 +64,3 @@ Pictogram panels (generations beat) are drawn by `scripts/pictograms.py` (our ow
 ## Description credit line (CC BY)
 
 3D models CC BY 4.0 (Sketchfab): Mauro3D, Alan Zimmerman, masterjack20, CvO, scailman, ioannapnl, Arline Tjandra, massive-graphisme.
-- Poly Haven (CC0): concrete_pavement, grass_ground textures (outdoor apron and grass, added in v4).

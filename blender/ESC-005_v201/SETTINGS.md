@@ -18,4 +18,5 @@
 Logo frames (DA KRAS FILMS, retimed): chest print f1–186 (frontal, hook), tower-base plaque f129–198, chest again
 f2074–2187 and f2200–2251 (concourse button), f3376–3647 (final).
 
-Measured render time per 1080×1920 frame: see README (test frames rendered on the packed file).
+Measured render time per 1080×1920 frame (packed v11, factory-startup, 4-core CPU, no GPU): f1 266 s, f1824 320 s,
+f3647 284 s. Faster on GPU nodes. See README "Render check".
