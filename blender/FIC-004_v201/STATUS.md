@@ -154,3 +154,17 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
   3. The door push at the tower (about 43.5 s) is dim blue but readable.
   4. Section speeds after the VO retime run 0.71–1.26×.
 - **Status: not READY.** It needs the full frame-by-frame watch and an audio listen first. Nothing was sent to the client, and FINAL_PACKAGES.md is not edited.
+
+## 05:45 UTC Dec 24: full frame-by-frame watch done
+- **All 1608 frames of the assembled preview were watched**: 27 contact pages of 60 consecutive frames each, every frame, in order. They are in `checks/full_watch/`.
+- **Found and fixed:** the door push at the tower (preview f1316–1327, film f2631–2653, about 0.4 s) was near-black. Camera patch 11 re-aims it as a wider, brighter view of the entrance (LETHE canopy sign, him pushing the door). Those 10 frames were re-rendered, segment 4 re-encoded, and the preview and 2K re-assembled.
+  style_check is still **PASS 5/5**.
+- **Minor notes from the full watch (not fixed):**
+  1. The third card (0415 FRAUD / CONFIDENTIAL) no longer comes on screen after the VO retime; "corrupt executives" plays over the INFIDELITY card.
+  2. Caption overlaps on light or white areas, all readable thanks to the stroke:
+     - "actually be destroyed" over the white console stand (about 10.5–12 s);
+     - "guilt carriers" over the white kiosk sign (about 16.5–17.5 s);
+     - "a little girl" over the white dashboard (about 29 s);
+     - "his procedure" over the card's last line (35.0–35.5 s).
+  3. Shot 12 has no palm cup (the plan's fallback). The end of the street run before the door (about 43.5 s) is dim but readable.
+- **Still open:** a listen to the audio mix (VO + SFX), which this session cannot do.
