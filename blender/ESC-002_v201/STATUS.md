@@ -78,3 +78,10 @@
   across the frame, cut ticks visible); packed file updated (change confined to f697–957). **I re-render f697–957 myself and splice
   it over the helper segment** (chained to start when range 1 finishes, ≈01:15 → ≈01:50).
 - Range 1: 150/343 frames. No helper segments on the branch yet.
+
+## 00:40 UTC
+- Watched range 1 f101–485: pour, pool (now molten), re-staged wire shot and 1 cm macro read cleanly; one fault fixed — the move
+  from the wire 3/4 into the macro passed through the safety rail (2 yellow blur frames, f381–383) → now a held reframe. Packed file
+  updated again (change confined to f371–395, range 1); f371–395 re-render chained after range 1.
+- Timeline: range 1 ≈01:35, fix ranges (f371–395 + f697–957 over the helper segment) ≈02:15, then concat + watch + 2K.
+- **No helper segments on the branch yet (00:40).** Without ranges 687–2742 the preview cannot be completed by 03:04.

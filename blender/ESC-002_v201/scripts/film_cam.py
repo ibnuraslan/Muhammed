@@ -26,7 +26,7 @@ ck(2, 330, (5.9, -2.2, 1.55), (6.9, 0.6, 1.1), 26, 6.3)
 ck(2, 370, (7.3, -1.4, 1.6), (8.2, 1.0, 0.92), 24, 6.3)
 ck(2, 395, (7.9, -1.5, 1.65), (8.9, TR_Y, 0.9), 22, 8)      # high 3/4 from the work side: the glowing tip runs die -> capstan over the teal wall
 ck(2, 446, (8.7, -1.3, 1.55), (9.8, TR_Y, 1.0), 24, 8)
-ck(2, 462, CALCAM + V((0.02, 0.02, 0.01)), (CALX, TR_Y, 0.925), 50, 11)
+ck(2, 449, CALCAM + V((0.02, 0.02, 0.01)), (CALX, TR_Y, 0.925), 50, 11)   # 3 f after the last 3/4 key = held reframe (never travels through the rail)
 ck(2, 520, CALCAM + V((-0.03, 0.04, 0.02)), (CALX, TR_Y, 0.925), 52, 11)
 ck(2, 551, CALCAM + V((0.06, 0.08, 0.12)), (CALX - 0.02, TR_Y, 0.93), 46, 11)
 # ---- S3 to orbit (552-797)
