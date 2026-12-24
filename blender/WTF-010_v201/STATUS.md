@@ -9,3 +9,17 @@
 - Decision: this film is built to the timing of the WTF-009 file, copied here as `WTF-010_v201_VO.mp3` with its word timings in `scripts/vo.words.json`.
   If the director confirms a different file, retime with `pipeline/retime_to_vo.py`.
 - Plan: visual-storytelling-director sub-agent is running (blender/director/plans/WTF-010_PLAN.md).
+
+## 00:15 UTC, Dec 24 (T+1:10): PREVIEW BUILD FINAL, RENDER READY (see RENDER_READY.md)
+- VO: the director's new `blender/director/vo/WTF-010_VO.mp3` (commit 4edf3282) is byte-identical to the WTF-009 file this film was built to
+  (md5 0d659de5...). So no retime was needed; the film is timed to the client VO, frames 1-2085.
+- Plan: `blender/director/plans/WTF-010_PLAN.md` (audited, pass 2). Built as planned. Deviations: no lab-coat overlay (cloth-shell risk on this
+  rig; latex-glove recolour only). B9 tweezers: the hand stays out of frame and only the tips enter the macro (simplify rule; fist grips
+  on this rig deform). Button pressed with a flat palm (the point preset deforms). B8 ends with hands lowered, not folded arms (no crossed arms).
+- Set: Poly Haven CC0 lab (desk, shelves, microscope, chemistry sets, clock, lights, stool, plant), aqua tiled walls, procedural tank,
+  dish, muscle strips (shape keys contract / stretch / thick), robots with bending fin tails, stimulator box with the DA KRAS FILMS logo.
+- Checks so far: rig limb check (arm vs torso / L vs R / hands vs box and desk), every 6th frame: **0 hits**. Full sweep every 10th frame
+  watched, plus a re-sweep of the fixed ranges. Fixed: headless crops at f61-91, the tiny robot in B2, the torso pass at f361-381, idle MAIN
+  in B7 (now leans on the bench with head and face beats), lens blockers at f1711-1731, glass reflections (mirrored logo) and the dark tank.
+- Measured preview cost: ~12 s per frame (540x960, 6 spp, 4 threads). 1043 preview frames: 4 ranges of ~52 min each.
+- Rendering range 1 (film frames 1-521) myself now. Ranges 2-4 are for helpers: `./render_range.sh 522 1043`, `1044 1565`, `1566 2085`.

@@ -52,6 +52,10 @@ def pose(f, spine=0, spine1=0, head_yaw=0, head_pitch=0, neck_pitch=0, arms=True
 def fingers(f, preset):
     for s in 'RL': char.grip(rig, f, s, preset)
 
+BR = {s: rx(-95) @ RREST[s] for s in 'RL'}
+def bench_hands(f, x, infl=1.0):
+    for s, sx in (('R', -1), ('L', 1)):
+        hand(s, f, (x + sx * 0.24, 0.43, TOP + 0.035), BR[s], (x + sx * 0.6, 0.9, 0.9), infl)
 # ---- B1 hook (1-118): hands already rising at f1, palms meet f41 (clean flat contact), part by f60, lower, lean toward the tank
 X0, Y0 = 0.05, 0.40
 CL = {'R': rx(-128) @ RREST['R'], 'L': rx(-128) @ RREST['L']}
@@ -72,12 +76,13 @@ pose(300, 6, 3, -6, 14); pose(322, 6, 3, -6, 16); pose(332, 6, 3, -16, 16); pose
 pose(399, 6, 3, -2, 12)
 # ---- at the dish (B): leaning to the microscope eyepiece then straightening up at 'laboratory' (f675)
 pose(400, 22, 10, 25, 10); pose(640, 22, 10, 25, 10); pose(680, 8, 4, 10, 4); pose(715, 2, 2, -8, 6); pose(760, 3, 2, -4, 18)
-pose(900, 4, 3, 4, 22); pose(1000, 4, 3, 0, 20); pose(1250, 4, 3, 2, 20)
+pose(900, 4, 3, 4, 22); pose(985, 6, 3, 0, 20)
+# B7: leans on the bench with both palms, watching the strips pump; head and face beats about every 40 f
+bench_hands(985, -0.30, 0.0); bench_hands(1003, -0.30); bench_hands(1238, -0.30); bench_hands(1256, -0.30, 0.0)
+fingers(985, 'relaxed'); fingers(1003, 'flat'); fingers(1238, 'flat'); fingers(1256, 'relaxed')
+pose(1003, 14, 6, 0, 12); pose(1040, 15, 6, 12, 8); pose(1080, 14, 6, -8, 14); pose(1120, 15, 6, 6, 8); pose(1160, 14, 6, -6, 14)
+pose(1200, 13, 6, 0, 12); pose(1240, 12, 5, 2, 14); pose(1256, 4, 3, 2, 18)
 # hands on the bench edge while leaning (contact on the top, palms down), then off
-BR = {s: rx(-95) @ RREST[s] for s in 'RL'}
-def bench_hands(f, x, infl=1.0):
-    for s, sx in (('R', -1), ('L', 1)):
-        hand(s, f, (x + sx * 0.24, 0.43, TOP + 0.035), BR[s], (x + sx * 0.6, 0.9, 0.9), infl)
 bench_hands(399, -0.30, 0.0); bench_hands(400, -0.30); bench_hands(660, -0.30); bench_hands(700, -0.30, 0.0)
 fingers(400, 'flat'); fingers(700, 'relaxed')
 # ---- B8 (1253-1387): hands-off gesture: steps back (root shift 0.12 m over 20 f, feet hidden by the bench), open palms at chest, lower
@@ -160,7 +165,7 @@ fingers(2050, 'flat')
 # face beats + blinks
 char.face_beats(body, [(1, 'concentrate', 6), (36, 'halfsmile', 6), (52, 'knowing', 10), (110, 'hopeful', 12), (200, 'awe_smile', 14),
                        (300, 'squint', 10), (330, 'annoyed', 8) if False else (330, 'concentrate', 8), (370, 'halfsmile', 10),
-                       (640, 'concentrate', 10), (690, 'aha', 10), (740, 'knowing', 12), (900, 'concentrate', 12), (1250, 'halfsmile', 10),
+                       (640, 'concentrate', 10), (690, 'aha', 10), (740, 'knowing', 12), (900, 'concentrate', 12), (1003, 'concentrate', 10), (1080, 'halfsmile', 10), (1160, 'aha', 8), (1205, 'knowing', 10), (1250, 'halfsmile', 10),
                        (1295, 'aha', 8), (1330, 'proud', 12), (1388, 'concentrate', 10), (1470, 'concentrate', 10), (1530, 'knowing', 12),
                        (1642, 'halfsmile', 8), (1660, 'aha', 8), (1720, 'awe_smile', 12), (1990, 'proud', 10), (2025, 'proud_peak', 10),
                        (2060, 'knowing', 10)], FEND)
@@ -200,7 +205,7 @@ amp(R3, [(1, 0.0), (1530, 0.0), (1548, 0.9), (1640, 0.9)])
 def rkey(r, f, x, y, yaw):
     r.location = (TK.x + x, TK.y + y, FL); r.rotation_euler = (0, 0, math.radians(yaw))
     r.keyframe_insert('location', frame=f); r.keyframe_insert('rotation_euler', frame=f)
-rkey(R1, 1, -0.13, 0.02, 0); rkey(R1, 198, -0.13, 0.02, 0); rkey(R1, 300, -0.02, 0.0, 4); rkey(R1, 360, 0.03, -0.005, 6)
+rkey(R1, 1, -0.15, 0.02, 0); rkey(R1, 198, -0.15, 0.02, 0); rkey(R1, 300, -0.02, 0.0, 4); rkey(R1, 360, 0.03, -0.005, 6)
 rkey(R1, 547, 0.10, -0.02, 10)
 rkey(R1, 548, -0.12, 0.0, 0)                                  # off camera from 548 to 1642 (dish/build beats)
 rkey(R1, 1643, -0.12, 0.0, 0); rkey(R1, 1700, -0.07, 0.0, 0); rkey(R1, 1716, -0.05, 0.0, 0); rkey(R1, 1730, -0.035, 0.015, 35)
