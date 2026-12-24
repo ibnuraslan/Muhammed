@@ -38,7 +38,7 @@ for s in 'RL': T[s][0].rotation_mode = 'QUATERNION'
 bpy.context.view_layer.update()
 # positions: A (CT, behind the couch, facing -Y) f1-305 ; B (beside the monitor bench, facing -X toward the screen) f306-
 YAW_B = 168
-char.root_keys(root, [(1, -0.88, 1.30, -90), (306, 2.58, 1.02, YAW_B)])
+char.root_keys(root, [(1, -0.88, 1.30, -90), (308, 2.58, 1.02, YAW_B)])
 def rmat(f):
     sc.frame_set(f); bpy.context.view_layer.update(); return rig.matrix_world.copy()
 RREST = {}
