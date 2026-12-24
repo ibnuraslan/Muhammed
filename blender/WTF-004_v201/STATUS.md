@@ -27,3 +27,10 @@
   name. Fixed (unique names), re-packaged (90.7 MB), verified 5 frames rendered from the package (river, pain beat, wide, calendar, clinic).
 - Pain beat: the palm now covers the eye only f48-66, then drops, so his face reads.
 - No helper segments on the branch yet. This session renders range 1 now, then queues 1509-2010, 1007-1507, 505-1005 (skipping any range a helper pushes).
+
+## 00:59 UTC (T+2:05)
+- No helper sessions are available (a helper session I tried to start was refused by the account session limit and archived),
+  so this session renders all four ranges with two 2-thread workers (~7 frames/min). Preview vignette blur switched to Fast Gaussian (same look, ~6 s/frame cheaper).
+- Watched f1-271 and f1509-1703: the pour shot (f145-262) hid his face behind his arm and the bottle, and the stream was invisible.
+  Re-staged: bottle above his eye from a low front-left camera, light-blue stream onto the eye. Re-packaged (only S3 changed);
+  f145-262 will be re-rendered and spliced into segment 1-503. ETA all frames ~02:45 UTC.

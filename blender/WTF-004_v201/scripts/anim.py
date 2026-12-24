@@ -110,7 +110,7 @@ M.BLINKS = [12, 150, 330, 450, 560, 700, 760, 840, 990, 1080, 1140]
 M.lid_hold = {1: (0.0, 0.0), 41: (0.95, 0.15), 60: (0.85, 0.1), 140: (0.55, 0.05), 263: (0.45, 0.0), 364: (0.12, 0.0), 475: (0.0, 0.0),
               595: (1.0, 1.0), 640: (0.0, 0.0), 727: (0.35, 0.0), 1018: (0.0, 0.0)}
 # S3 (145-262) rod set down in a forked stick (hard cut), right fist pours the bottle over his tilted left eye
-for f, lc in ((145, (0.32, 0.14, 1.60)), (175, (0.30, 0.10, 1.70)), (230, (0.30, 0.10, 1.71)), (262, (0.32, 0.12, 1.64))):
+for f, lc in ((145, (0.30, 0.14, 1.72)), (175, (0.26, 0.10, 1.86)), (230, (0.26, 0.10, 1.87)), (262, (0.28, 0.12, 1.80))):
     M.hand_local('L', f, lc, (0.3, -0.5, -0.8), (0.0, 1.0, 0.0), 1.0, 'out'); M.grip(f, 'L', 'fist')
 M.rest('R', 145); M.grip(145, 'R', 'relaxed')
 M.body(145, -2, -14, 0, -16); M.body(200, -2, -18, 0, -20); M.body(262, -1, -12, 0, -14)
@@ -202,12 +202,16 @@ for fc in iter_fcurves(ROD.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
 # forked stick under the rod while it rests
 stick = OB.new('RodRest', None)
-c_bot = bind(BOT, M, 'L', 175, 1.0, Euler((math.radians(-120), 0, 0)).to_matrix().to_4x4())
+c_bot = bind(BOT, M, 'L', 175, 1.0, Euler((math.radians(-120), math.radians(40), 0)).to_matrix().to_4x4())
 show_ranges = None
 vis(BOT, [(145, 262)])
 # pour stream from the bottle mouth (cap side, local +Z after the -120 deg tilt) toward the eye, only while tilted
-STREAM.parent = BOT; STREAM.matrix_parent_inverse = Matrix(); STREAM.location = (0, 0, 0.12); STREAM.rotation_euler = (math.radians(180), 0, 0)
+STREAM.parent = BOT; STREAM.matrix_parent_inverse = Matrix(); STREAM.location = (0, 0, 0.12); STREAM.rotation_euler = (0, 0, 0)
 vis(STREAM, [(182, 236)])
+_wm = STREAM.data.materials[0].node_tree.nodes['Principled BSDF']
+_wm.inputs['Transmission Weight'].default_value = 0.55; _wm.inputs['Base Color'].default_value = (*srgb('#BFEFFF'), 1)
+_wm.inputs['Emission Color'].default_value = (*srgb('#9FE6FF'), 1); _wm.inputs['Emission Strength'].default_value = 0.6
+STREAM.scale = (1.0, 1.0, 0.75)
 OB['BottleCap'].hide_render = OB['BottleCap'].hide_viewport = True     # cap off while pouring
 for o in (OB['BottleCap'],): key_hide(o, 1, True)
 BK = OB['BarkSliver']
