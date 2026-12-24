@@ -218,3 +218,14 @@ Plan:
 - No helper segments on the branch. Unless segments appear, this session continues with range 2 after range 1.
   - Ranges 2–4 alone = ~2170 frames × ~15 s ≈ 9 h on 4 cores.
 - The client's 3-hour window (~02:05) has passed without a full watched preview. Nothing will be delivered before every frame is watched.
+
+## 03:00 UTC (T+15:13)
+- Fixed by watching:
+  - **f1361–1381:** the lead's arm wrapped behind his hips while he turned on the spot. The turn was 36° snaps with world-fixed hand targets; it is now smooth, with the hands re-keyed every 4 frames.
+  - **f1393–1433:** a flat navy block (the 'storefront' model is a blank box from 1.4 m up) filled half the frame. Both copies are removed; the brick facade behind shows.
+- **Build 17b** is the single source (`scripts/` rebuilds it). The packed blend from 17b is pushed: 8 parts, join_blend.sh verified, same package.py that verified 0.01/255 on build 17.
+- Renders (all from 17b):
+  - range 1 rest: f745–817, 877–885, 1339–1765;
+  - then ranges 2, 3, 4 chained in this container.
+- Range 1 ETA ≈ 03:50; full film alone ≈ 13:00 UTC Dec 24.
+- No helper segments on the branch yet.
