@@ -37,3 +37,5 @@ hand crops at full resolution, and a frame-by-frame watch of the assembled previ
 - CC-BY credit line moved to a 2 s end card after the film (post-production; the render range stays 1–2700).
 - Audio: SFX and bed 3 dB down, look-ahead limiter, peak −6.5 dBFS (was −4.8).
 - Only the affected frames were re-rendered; everything else is identical to v201.
+- HOOK (client rule): the opening (f1–119) is now one push-in, from the cop leaning into the taxi window to the bribe
+  note: character on screen and camera moving from frame 1, no static object or graphic.

@@ -180,10 +180,11 @@ def _drop(sh, f0, f1):
     CK[sh] = [k for k in CK[sh] if not (f0 <= k[0] <= f1)]
 if FACELESS:
     # S1 hook macro: note + decal only, the window top (his face) out of frame
-    _drop(1, 1, 58)
-    ck(1, 1, TXW(1, (1.30, 1.75, 0.92)), (NOTE_P(1) + DEC_P) / 2 + V((0, 0, -0.06)), 50, 8)
-    ck(1, 30, TXW(30, (1.18, 1.65, 0.93)), (NOTE_P(30) + DEC_P) / 2 + V((0, 0, -0.05)), 50, 8)
-    ck(1, 58, TXW(58, (1.08, 1.58, 0.95)), NOTE_P(58) + V((0, 0, -0.12)), 52, 8)
+    # v202 HOOK (client rule): the first 2 s are one push-in, from the cop leaning into the taxi window to the note
+    _drop(1, 1, 119)
+    ck(1, 1, TXW(1, (3.5, 3.9, 1.95)), (TX0 + 0.3, -0.95, 1.20), 30, 5.6)
+    ck(1, 60, TXW(60, (2.5, 3.0, 1.65)), (TX0 + 0.3, -1.0, 1.18), 36, 5.6)
+    ck(1, 119, TXW(119, (1.55, 2.15, 1.38)), NOTE_P(119) + V((0, 0, 0.0)), 46, 5.6)
     # S2 hand-over macro: aimed lower (hands + note + door), his face above the frame
     _drop(2, 120, 157)
     ck(2, 120, HP2 + V((0.30, 0.55, 0.62)), HP2 + V((0, 0.02, 0)), 45, 8)
