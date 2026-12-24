@@ -298,3 +298,12 @@ Repo note: GitHub warns that the repo is near its size quota (four packed-blend 
 - **Audio:** peak ≤ −6 dBFS, SFX ~6 dB under the VO, no constant hiss. This will be measured and set at assembly.
 - **Hook:** the first 2 s are a push-in on his face (85 mm) while the flashes fire, then over a rig camera onto his face, so a character is on screen with the camera moving. Already compliant.
 - **Aqua no-cloud sky:** the street sky is cloudless but a deep blue, not aqua. Changing the world sky now would mean re-rendering the whole street (range 1). It is flagged here for the director's decision rather than changed silently.
+
+## 13:05 UTC (T+25:18)
+- Range 1 is final and pushed (billboard without outline). Range 2 is rendered and watched; three of its shots get a last re-render from the final build (laptop slam framing, head-pitch fold in the signing beat).
+- Fixed by watching range 2:
+  - extras' white eyes, rally camera onto the double;
+  - apartment screen shots: fingers in frame, blown-out bulletin, pull-out through his arm;
+  - laptop slam, and a forehead fold at high head pitch.
+- Range 3: from about f3500 the office scene (guards, several characters) OOM-killed every 24-frame chunk after 8–18 frames. It now runs in 8-frame chunks with no kills, but slower (~25 s/frame including reloads).
+- **ETA: ranges 3–4 ≈ 21:30 UTC**, then the final build 27, the few re-renders, assembly with the director rules (2 s credit end card, audio peak ≤ −6 dB), full watch, 2K, packed blend (~1.5 h).
