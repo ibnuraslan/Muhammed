@@ -413,6 +413,11 @@ LEAD.body(1631, 26, 10, 0, 0); head_drift(LEAD, 1640, 1815, (0, 14, 0, 0), (3, 5
 fseq(LEAD, 1631, 1815, 'confused', 18); LEAD.fb(1700, 'frown_s', 6); LEAD.fb(1760, 'annoyed_s', 6); LEAD.fb(1790, 'eyeswide', 5)
 blinks_every(LEAD, 1631, 2502)
 PR.set_state(LAPS, 1, 0); PR.set_state(LAPS, 1766, 1); PR.set_state(LAPS, 1786, 2)
+# bulletin close-ups: the white page at emission 2.0 blew out the photo -> 0.9 from the bulletin on
+_lp = LAPS.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+for _f, _e in ((1, 2.0), (2245, 2.0), (2246, 0.9)): _lp.default_value = _e; _lp.keyframe_insert('default_value', frame=_f)
+for _fc in iter_fcurves(LAPS.data.materials[0].node_tree.animation_data.action):
+    for _k in _fc.keyframe_points: _k.interpolation = 'CONSTANT'
 # S9 g / S10: horror, finger frozen over the trackpad, hand over mouth, slam f2490
 LEAD.body(2091, 18, 6, 0, 0); LEAD.body(2110, 10, 2, 0, -2); LEAD.body(2150, 12, 4, 0, 0)
 fseq(LEAD, 2091, 2154, 'fear', 16); LEAD.fb(2105, 'horror', 5)
@@ -512,14 +517,14 @@ ck(2155, rel(EA, (0.22, 0.20, 0.06)), lambda f: LAPC + V((0, 0.06, 0.03)), 45, 8
 ck(2200, rel(EA, (0.18, 0.18, 0.05)), lambda f: LAPC + V((0, 0.06, 0.03)), 48, 8)
 ck(2201, rel(EA, (-0.18, -0.58, -0.06)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 ck(2245, rel(EA, (-0.08, -0.48, -0.05)), rel(EA, (0, 0, -0.02)), 65, 2.8)
-ck(2246, lambda f: LSC(f) + LSN(f) * 0.40, LSC, 42, 8)                                          # bulletin
-ck(2295, lambda f: LSC(f) + LSN(f) * 0.30, LSC, 45, 8)
+ck(2246, lambda f: LSC(f) + LSN(f) * 0.20, LSC, 42, 8)   # in front of his hand (behind it the fingers filled the top of frame)                                          # bulletin
+ck(2295, lambda f: LSC(f) + LSN(f) * 0.18, LSC, 45, 8)
 ck(2296, lambda f: LSC(f) + LSN(f) * 0.15 + V((0.06, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 55, 8)
 ck(2345, lambda f: LSC(f) + LSN(f) * 0.11 + V((0.07, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 58, 8)
 ck(2346, rel(EA, (0.40, -0.45, -0.08)), rel(EA, (0, 0, -0.05)), 50, 2.8)                      # arc to his face, hand over mouth
 ck(2395, rel(EA, (-0.10, -0.62, -0.06)), rel(EA, (0, 0, -0.05)), 55, 2.8)
-ck(2396, lambda f: LSC(f) + LSN(f) * 0.32, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # tape + WANTED
-ck(2465, lambda f: LSC(f) + LSN(f) * 0.22, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 48, 8)
+ck(2396, lambda f: LSC(f) + LSN(f) * 0.20, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # tape + WANTED
+ck(2465, lambda f: LSC(f) + LSN(f) * 0.16, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 48, 8)
 ck(2466, rel(EA, (0.30, -0.40, -0.02)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # eyes wide -> slam (lid wipes the lens)
 ck(2476, rel(EA, (0.28, -0.38, -0.02)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 ck(2478, lambda f: LAPC + V((0.55, 0.20, 0.30)), lambda f: LAPC + V((0, 0.0, 0.14)), 35, 5.6)
