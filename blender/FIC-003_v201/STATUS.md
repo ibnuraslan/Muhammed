@@ -177,3 +177,13 @@
   (face fills frame), cut back to her at the threshold, lip sync opens on "You took longer than the others"
   (2853–2950), then the pull-out to the floating suburb over Earth to 3143. No outlines, no clipping.
 - Queue continues: range 1 redo 333–785, then range 2 patch 1079–1247. Then assembly + full watch.
+
+## 2026-12-24 11:05 UTC — checks on the v14 package
+- Furniture/prop-cross check (suit layers + mother vs interior props, walls, MintDoor **and HomeDoor**; every 4th frame,
+  1–3144): no hit in 2541–3143 (mother vs the home door: clean). Visible-flag frames 1053–1081 (suit beside the doorway
+  frame, hidden by the frame), 1153–1161 (1–4 vertices at the table edge), 2077–2093 (legs at the window wall, hidden by
+  his own back). All verified by eye on the rendered frames: nothing reads as a clip.
+- Limb check (MAIN arms vs torso/legs/each other + hands vs both doors, every 6th frame): 1207–1237 and 2017 = his
+  deliberately crossed arms (R forearm over L). Verified by eye: reads correctly.
+- Repo is close to GitHub's size quota (5.7 GB packed): new render segments are no longer committed; only the final
+  deliverables and scripts will be.
