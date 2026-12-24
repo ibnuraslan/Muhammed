@@ -20,8 +20,9 @@ def clip(name, start=0.0, dur=None):
     k = (name, start, dur)
     if k not in CLIP: CLIP[k] = fade(norm(dec(f'{SFX}/{name}.mp3', start, dur)))
     return CLIP[k]
+SFX_GAIN = 5.0     # director rule: SFX ~6 dB under the VO (they measured 11 dB under)
 def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
-    x = clip(name, start, dur) * 10 ** (db / 20)
+    x = clip(name, start, dur) * 10 ** ((db + SFX_GAIN) / 20)
     if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
     i = int((frame - 1) / 60 * SR)
     j = min(N, i + len(x)); mix[i:j] += x[:j - i]
@@ -65,7 +66,8 @@ C += [(4706, 'elevator_door', -17), (4755, 'shoes_dress', -18), (4800, 'shoes_dr
 C += [(f, 'tap_glass', -23) for f in range(5836, 5925, 8)] + [(5930, 'button_click', -20), (5970, 'ui_pop', -19), (6040, 'stool_creak', -22), (6035, 'shimmer', -24)]
 C += [(f, 'flash_pop', -18) for f in (6080, 6092, 6104, 6111)]
 for c in C: cue(*c)
-for bedname, ranges in (('street_bed', ((704, 1630, -27),)), ('room_tone_office', ((317, 703, -33), (2503, 6005, -33))), ('crowd_murmur', ((1956, 2090, -25),))):
+# no office room tone: a constant bed under 60 s of office reads as hiss (director rule)
+for bedname, ranges in (('street_bed', ((704, 1630, -27 + SFX_GAIN),)), ('crowd_murmur', ((1956, 2090, -25 + SFX_GAIN),))):
     bed = norm(dec(f'{SFX}/{bedname}.mp3')); reps = int(np.ceil(N / len(bed))) + 1; bed = np.tile(bed, (reps, 1))[:N]
     env = np.zeros(N)
     for (fa, fb, db) in ranges:
@@ -73,7 +75,7 @@ for bedname, ranges in (('street_bed', ((704, 1630, -27),)), ('room_tone_office'
         seg = np.ones(i1 - i0) * 10 ** (db / 20); seg[:r_] *= np.linspace(0, 1, r_); seg[-r_:] *= np.linspace(1, 0, r_); env[i0:i1] = np.maximum(env[i0:i1], seg)
     mix += bed * env[:, None]
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+mix *= 10 ** (-6.5 / 20) / pk      # director rule: peak <= -6 dBFS
 mix = mix[:len(vo) + SR // 2]
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
