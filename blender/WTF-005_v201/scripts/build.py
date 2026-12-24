@@ -158,7 +158,7 @@ mshellB = vx.shell_mat('MotherB_Shell', '#c9f7cf', '#a8fff0', alpha=0.12, rim=1.
 mcell = vx.cell_mat('Mother_Cells', '#44d23e', 0.55)
 dshell = vx.shell_mat('Daughter_Shell', '#a6e89b', '#e9ff7a', alpha=0.10, rim=1.4)
 dcell = vx.cell_mat('Daughter_Cells', '#1f9a2c', 0.4)
-gshell = vx.shell_mat('Grand_Shell', '#0c5a17', '#7dff6a', alpha=0.95, rim=1.2)
+gshell = vx.shell_mat('Grand_Shell', '#073d0d', '#a6ff4a', alpha=1.0, rim=2.6)
 gcell = vx.cell_mat('Grand_Cells', '#0a4a12', 0.15)
 RM, RD, RG = 1.0, 0.27, 0.085
 
@@ -207,12 +207,12 @@ for i, (dp, gs) in enumerate(dsA):
         if i == 0 and j == 0: vx.key_scale(g, 1, 0.0); vx.key_scale(g, 592, 0.0); vx.key_scale(g, 628, 1.0)
         else: vx.key_scale(g, 1, 0.0); vx.key_scale(g, 520 + 15 * j + 6 * i, 0.0); vx.key_scale(g, 700 + 15 * j + 6 * i, 1.0)
 # the dividing cell (1 -> 2 -> 4 -> 8), inside the hero daughter at the hero grandbaby's spot
-divm = vx.cell_mat('Divide_Cell', '#1e8f26', 0.5)
+divm = vx.cell_mat('Divide_Cell', '#b6ff3a', 1.6)
 cube = [V((x, y, z)) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
 steps = {470: [V()] * 8, 506: [V((-1, 0, 0))] * 4 + [V((1, 0, 0))] * 4,
          542: [V((-1, -1, 0)), V((-1, -1, 0)), V((-1, 1, 0)), V((-1, 1, 0)), V((1, -1, 0)), V((1, -1, 0)), V((1, 1, 0)), V((1, 1, 0))],
          578: cube}
-rad = {470: 0.034, 506: 0.027, 542: 0.022, 578: 0.018}
+rad = {470: 0.05, 506: 0.04, 542: 0.032, 578: 0.026}
 DIV = []
 for k in range(8):
     o = vx.sphere_mesh(f'Divide{k}', 1.0, 20, 10, C_MIC, divm); o.parent = HERO; o.location = GOFF[0] * 0.9
@@ -221,7 +221,7 @@ for k in range(8):
         r = rad[f]; off = pos[k] * (r * 1.0)
         vx.key_loc(o, f, GOFF[0] * 0.9 + off); vx.key_scale(o, f, r)
         vx.key_loc(o, f + 14, GOFF[0] * 0.9 + off); vx.key_scale(o, f + 14, r)
-    vx.key_scale(o, 596, 0.018); vx.key_scale(o, 618, 0.0)
+    vx.key_scale(o, 596, 0.026); vx.key_scale(o, 618, 0.0)
     DIV.append(o)
 
 # --- A: crowd toward the pole, bulge, tear, release
@@ -307,7 +307,7 @@ def ring_dev(name, target, r_world, col, on_off, label=None, label_side=1, label
         bpy.ops.object.text_add(); tx = bpy.context.object; tx.name = name + '_Tag'; link_to(tx, C_DEV)
         tx.data.body = label; tx.data.font = FONT; tx.data.size = 0.2 * tag_scale; tx.data.align_x = 'CENTER'; tx.data.align_y = 'CENTER'
         tx.data.materials.append(emit_mat(name + '_TM', '#ffffff', 2.2)); tx.parent = tagp; tx.location = (0, 0, 0.01)
-        pl = mat_basic(name + '_PM', PLATE.get(col, col), rough=0.5)
+        pl = mat_basic(name + '_PM', PLATE.get(col, col), rough=0.5, emit=0.9)
         bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object; p.name = name + '_Plate'; link_to(p, C_DEV); p.parent = tagp
         p.scale = ((0.155 * len(label) + 0.14) * tag_scale, 0.30 * tag_scale, 1); p.data.materials.append(pl)
         p.visible_shadow = False; tx.visible_shadow = False
@@ -320,9 +320,9 @@ def ring_dev(name, target, r_world, col, on_off, label=None, label_side=1, label
         vx.key_scale(t, b - 6, r_world); vx.key_scale(t, b, 0)
     return piv, t
 # S2: BABY (yellow) on "smaller version" f140, MOTHER (cyan) on "its own body" f242; S3: BABY stays, GRANDBABY (magenta) on "another baby" f497
-ring_dev('R_BabyA', HERO, RD * 1.2, '#ffd21f', [(140, 646)], 'BABY', -1, tag_scale=0.42, front=0.5, tag_xy=(-0.2, 0.25))
+ring_dev('R_BabyA', HERO, RD * 1.2, '#ffd21f', [(140, 646)], 'BABY', -1, tag_scale=0.3, front=0.42, tag_xy=(-0.15, 0.22))
 ring_dev('R_MotherA', rootA, RM * 1.12, '#22e6ff', [(242, 316)], 'MOTHER', 0, tag_scale=1.6)
-ring_dev('R_GrandA', HG, RG * 1.25 * 1.5, '#ff3fd2', [(497, 646)], 'GRANDBABY', 1, tag_scale=0.3, front=0.5, tag_xy=(0.17, -0.03))
+ring_dev('R_GrandA', HG, RG * 1.25 * 1.5, '#ff3fd2', [(497, 646)], 'GRANDBABY', 1, tag_scale=0.19, front=0.55, tag_xy=(0.08, -0.13))
 # S5: three generations, staggered pops on "three generations" (f792 ->)
 ring_dev('R_Grand5', HG, RG * 1.25 * 1.5, '#ff3fd2', [(800, 1023)], 'GRANDBABY', 1, tag_scale=0.27, front=0.5, tag_xy=(0.13, -0.02))
 ring_dev('R_Baby5', HERO, RD * 1.2, '#ffd21f', [(818, 1023)], 'BABY', -1, tag_scale=0.38, front=0.5, tag_xy=(-0.16, 0.24))
