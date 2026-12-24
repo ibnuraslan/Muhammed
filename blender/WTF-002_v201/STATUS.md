@@ -37,3 +37,15 @@
   over the block onto the legs under the slab, then a whip over empty floor to the crack (waypoints f150/f186/f226). Only
   camera keys f41–299 change (all inside range 1); ranges 2–4 are bit-identical. Re-packed (75.7 MB); range 1 continues
   from f41 on the new file. ~8 s/frame with 2 workers → range 1 done ≈ 01:15 UTC.
+
+## 00:42 UTC
+- No director helpers appeared for WTF-002, so (as sibling films do) this session created 3 helper sessions for ranges 2–4.
+  All three were refused a start by the session concurrency limit (pending; one start request sent). Fallback running:
+  this machine renders ranges 2→3→4 automatically after range 1 (chain). Solo ETA for all frames ≈ 03:05 UTC; any helper
+  that starts takes its range off the chain.
+
+## 01:17 UTC
+- Range 1 done and pushed (segments/seg_1_647.mkv, LFS, 324 frames; measured ≈ 8 s/frame with 2×2-thread workers).
+  Partial preview (range 1 + VO + SFX + captions) assembled and checked: captions in sync, VO/SFX mix fine.
+- Range 2 rendering here (chain). Helpers for ranges 3 and 4 still refused a start by the session limit (start requests re-sent);
+  the range-2 helper was archived (redundant). Solo ETA for range 4 ≈ 03:30 UTC unless a helper starts.
