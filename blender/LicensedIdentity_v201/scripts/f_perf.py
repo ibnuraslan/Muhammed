@@ -928,8 +928,8 @@ ck(931, lambda f: LOC(SO, 10.12, 7.6, 1.60), rel(eyes_of(LEAD), (0, 0, -0.02)), 
 ck(975, lambda f: LOC(SO, 10.05, 7.5, 1.62), rel(eyes_of(LEAD), (0, 0, -0.02)), 55, 2.8)
 ck(976, lambda f: LOC(SO, 10.35, 8.05, 1.50), lambda f: LOC(SO, 10.05, 7.2, 1.42), 40, 4)
 ck(1024, lambda f: LOC(SO, 10.75, 8.0, 1.52), lambda f: LOC(SO, 10.1, 7.2, 1.45), 38, 4)
-ck(1025, lambda f: LEAD.W(f, 0.42, 0.06, 1.02), obj_at(PH_F), 50, 2.8)        # friend's phone toward the lens (his face above frame)
-ck(1070, lambda f: LEAD.W(f, 0.50, 0.03, 1.02), obj_at(PH_F), 52, 2.8)
+ck(1025, lambda f: LEAD.W(f, 0.42, 0.06, 1.02), lambda f, g=obj_at(PH_F): g(f) + V((0, 0, 0.07)), 32, 2.8)   # friend holds his phone to the lens, whole head in frame (the tighter crop cut his face at the eyes)
+ck(1070, lambda f: LEAD.W(f, 0.50, 0.03, 1.02), lambda f, g=obj_at(PH_F): g(f) + V((0, 0, 0.07)), 32, 2.8)
 ck(1071, obj_at(PH_F, (0.0, 0.0, 0.24)), obj_at(PH_F), 45, 8)                                    # phone macro, assistant head
 ck(1115, obj_at(PH_F, (0.01, 0.0, 0.19)), obj_at(PH_F), 48, 8)
 ck(1116, rel(eyes_of(LEAD), (0.12, 0.70, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.04)), 55, 2.8)
