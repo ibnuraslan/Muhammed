@@ -369,7 +369,7 @@ walk_cycle(MAIN, 2725, COR_STOP, 1.8); legs(MAIN, COR_STOP + 6, 'stand')
 for f, ln, pt, yw, tl, tw in ((2725, 2, -2, 0, 0, 0), (2762, 2, 2, -8, 0, 0), (2796, 2, 0, 0, 0, 0), (2951, 0, -2, 45, 0, 12), (2975, 0, -4, 55, 2, 16),
                               (2990, 4, 10, 0, 0, 0), (3020, 6, 16, 0, -3, 0), (3081, 2, 2, 0, 0, 0), (3153, 0, 2, 40, 0, 10), (3180, 0, 4, 55, 2, 16), (FEND, 0, 4, 55, 2, 16)):
     body(MAIN, f, ln, pt, yw, tl, tw)
-for f, n_ in ((2725, 'sad_s'), (2742, 'annoyed_s'), (2762, 'vis_O_s'), (2775, 'regret_s'), (2951, 'dawn'), (2966, 'squint'), (2980, 'annoyed_s'),
+for f, n_ in ((2725, 'sad_s'), (2742, 'annoyed_s'), (2762, 'vis_O_s'), (2775, 'regret_s'), (2888, 'sad_c'), (2951, 'dawn'), (2966, 'squint'), (2980, 'annoyed_s'),
               (2990, 'frown_s'), (3006, 'sad_s'), (3081, 'stubborn_s'), (3098, 'sad_c'), (3153, 'eyes_c'), (3166, 'dawn_c'), (3176, 'surp_c'), (3200, 'eyes_c')):
     fb(f, n_, 6)
 for s_ in ('R', 'L'): rest(MAIN, s_, 2600); grip(MAIN, 2600, s_, 'relaxed')
@@ -532,7 +532,7 @@ for a in ACTORS:
 # set-change frames: everything snaps (constant) at the jumps between sets
 JUMPS = (526, 1022, 2022, 2462, 2544, 2724)
 # v203 (director): natural faces in the court/cell close-ups 0:01.25, 0:07.5 and 0:16-17 -> every key of those beats at 35 % (court) / 55 % (cell)
-TONE = ((36, 86), (430, 482), (936, 1064))
+TONE = ((36, 86), (430, 482), (936, 1064), (2880, 2960))
 for _i, (_f, _n, _r) in enumerate(MAIN.FACE):
     if any(a <= _f <= b for a, b in TONE) and _n in CH.EXPR:
         _k = 0.55 if _f > 900 else 0.35          # the 0:01-0:08 court close-ups showed the brow crease even at 55 %

@@ -162,3 +162,9 @@
   cot in the foreground; the window bars (f2319–2358) show him on the cot below them; the corridor cut-away to the empty dashed board
   (f2893–2950) is now MAIN walking between the guards (teeth hidden from f2890).
 - ≈190 preview frames re-rendering at ≈11 s/frame → ETA ≈ 12:30 UTC.
+
+## 13:40 UTC: v203 delivered (pushed)
+- 209 + 52 + 33 preview frames re-rendered (≈11 s/frame); every re-rendered frame watched; assembled MP4 checked at every director
+  timestamp. Extra fix found on the watch: the new corridor shot inherited a held "regret" brow → soft beat added and toned.
+- Checks: style_check PASS 4/5; grade luma 93 / p2 18 / p98 195 / SD 51 / colourfulness 51 / S 0.34; audio peak −6.5 dBFS;
+  packed .blend 91.4 MB, factory-startup renders of f25/f451/f2201/f2921 match the preview (mean diff 0.8–2.7 / 255); 2K 56 MB.
