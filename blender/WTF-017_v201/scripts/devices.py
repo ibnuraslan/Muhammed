@@ -8,7 +8,7 @@ def ring(name, c, r, hexc, f0, f1, facing=False, strength=7.0):
     for f, s, e in ((f0, 0.82, 0.0), (f0 + 6, 0.92, strength), (f1 - 8, 1.12, strength), (f1, 1.18, 0.0)):
         o.scale = (r * s, r * s, r * s); o.keyframe_insert('scale', frame=f)
         E.inputs['Strength'].default_value = e; E.inputs['Strength'].keyframe_insert('default_value', frame=f)
-    show_ranges(o, [(f0, f1)])
+    show_ranges(o, [(f0 + 1, f1 - 1)])           # never on screen at zero emission (no dark torus)
     if facing: FACING.append(o)
     return o
 def bar(name, p0, p1, hexc, f0, f1, strength=8.0):
@@ -20,9 +20,9 @@ def bar(name, p0, p1, hexc, f0, f1, strength=8.0):
     for f, s, e in ((f0, 0.05, 0.0), (f0 + 12, 1.0, strength), (f1 - 6, 1.0, strength), (f1, 1.0, 0.0)):
         o.scale = (1, 1, L_ * s); o.keyframe_insert('scale', frame=f)
         E.inputs['Strength'].default_value = e; E.inputs['Strength'].keyframe_insert('default_value', frame=f)
-    show_ranges(o, [(f0, f1)]); return o
+    show_ranges(o, [(f0 + 1, f1 - 1)]); return o
 CY, CREAM, ORANGE, GREEN, PURPLE, AMBER, SILVER, WARM = '#3FF0FF', '#FFF0C8', '#FF8A2A', '#4DFFA0', '#D060FF', '#FFB020', '#E8F4FF', '#FFB060'
-ring('Jar', V((0, 0, 0.72)), 0.82, CY, 287, 330)
+ring('Jar', V((0, 0, 0.72)), 0.70, CY, 287, 330)
 ring('Wine', V((1.50, -0.84, 0.20)), 0.17, PURPLE, 379, 405, facing=True)
 ring('Oil', V((1.50, -0.84, 0.43)), 0.14, AMBER, 410, 445, facing=True)
 ring('Skeleton', V((0, 0, 1.42)), 0.47, CREAM, 565, 620)
