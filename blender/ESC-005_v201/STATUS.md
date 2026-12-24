@@ -82,3 +82,12 @@
 - Package size: 250 MB packed (4 full cast rigs with face keys + baked crowd). Getting under 95 MB would need geometry
   decimation, i.e. a file different from the one being watched, so the delivered .blend will go up as one Git LFS file
   instead (LFS is set up in this repo). Flagged for the director.
+
+## 00:15 UTC
+- Hand/limb check (6 rigs, every 10th frame, then every 2nd frame on the hit ranges): 3 contacts on MAIN found and fixed
+  (hands overlapping in the "close together" gesture; right hand clipping the green button rim on the approach; forearm
+  through the concourse pedestal on the release). Re-check of 600–760, 1000–1100, 2190–2290 every 2nd frame: **0 hits**.
+  Pack v2 pushed (sha256 018314ea…); only film ranges 611–741, 1025–1111, 2195–2261 differ from pack v1 and this session
+  re-renders those itself.
+- Range 1 (f1–911): 160/456 frames, 10.8–11.7 s/frame → ETA ≈ 01:08 UTC. Watched f1–313 (every frame): clean.
+- No helper segments on the branch yet. If none have landed by ≈ 01:10 this session starts range 2 itself.
