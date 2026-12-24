@@ -1,8 +1,8 @@
-# FIC-003_v201: RENDER READY (preview, split rendering) — build v3
+# FIC-003_v201: RENDER READY (preview, split rendering) — build v4
 
 **Use the .blend from the latest commit only.** The first pushed blend (commit a1e820b) had motion-blur smear on the first
-frame of each shot (cut hold one frame early); fixed since build v2. v3 only changes film frames 161-440 (range 1,
-rendered here), so ranges 2-4 are identical in v2 and v3.
+frame of each shot (cut hold one frame early); fixed since build v2. v3-v4 only change film frames 161-517 (range 1,
+rendered here), so ranges 2-4 are identical in v2, v3 and v4.
 
 - Packed file: `FIC-003_v201_60fps.blend` (92.4 MB, factory-startup checked, all assets + VO packed). Built to the client VO
   (`blender/director/vo/FIC-003_VO.mp3`, 49.55 s; cut-aware retime, `scripts/retime_fic.py` + `scripts/timemap.py`).
@@ -21,3 +21,5 @@ rendered here), so ranges 2-4 are identical in v2 and v3.
 - Expected cost (measured here, 4 CPU cores, 2 workers x 2 threads): ~23-28 s per frame per worker on EVA frames, interior
   ~15-20 s -> about 5-7 preview frames/min per session -> **~60-80 min per range**.
 - Helpers: push only `blender/FIC-003_v201/segments/seg_START_END.mkv` to `claude/fic-003-v201` (not the frame JPEGs).
+- No helper segments had arrived by 00:40 UTC, so this session renders ranges 2-4 itself in sequence after range 1
+  (`/opt/assets/fic003/chain.sh` skips any range whose segment a helper has already pushed).

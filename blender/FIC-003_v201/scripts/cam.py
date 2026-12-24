@@ -56,8 +56,8 @@ shot([(171, EYE(171) + FWD(171) * 0.60 + Z * 0.07, EYE(171) - Z * 0.10, 26, 4.0)
 shot([(355, OTS(355, houseA(355), 0.60, 0.28, 0.24), houseA(355), 60, 8.0),
       (444, OTS(444, houseA(444), 0.25, 0.30, 0.20), houseA(444), 85, 8.0)])
 # ---- Sh3 house B slides out from behind A: truck right/out
-shot([(445, OTS(445, houseA(445) * 0.5 + houseB(480) * 0.5, 0.45, 0.30, 0.12), houseA(445) * 0.5 + houseB(480) * 0.5, 45, 8.0),
-      (513, OTS(513, houseA(513) * 0.45 + houseB(513) * 0.55, 0.70, 0.55, 0.25), houseA(513) * 0.45 + houseB(513) * 0.55, 40, 8.0)])
+shot([(445, OTS(445, houseA(445) * 0.5 + houseB(480) * 0.5, 0.45, 0.30, 0.12), houseA(445) * 0.5 + houseB(480) * 0.5, 62, 8.0),
+      (513, OTS(513, houseA(513) * 0.45 + houseB(513) * 0.55, 0.70, 0.55, 0.25), houseA(513) * 0.45 + houseB(513) * 0.55, 50, 8.0)])
 # ---- Sh4 crane up and out (MAIN small, lower left), glide through the suburb: lawn, car, mailbox, then the mint porch
 SC = V((115.0, 45.0, 6.0))
 shot([(514, EYE(514) - FWD(514) * 0.8 + LFT(514) * 1.6 + Z * 0.5, houseA(514), 30, 5.6),
