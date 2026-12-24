@@ -1,0 +1,44 @@
+# FIC-003_v202: RENDER READY (preview, split rendering) — build v202 (v14 + close-up lens fix)
+
+**Use the .blend from the latest commit only.** The first pushed blend (commit a1e820b) had motion-blur smear on the first
+frame of each shot (cut hold one frame early); fixed since build v2. v3-v4 only change film frames 161-517 (range 1,
+rendered here), so ranges 2-4 are identical in v2, v3 and v4.
+
+- Packed file: `FIC-003_v202_60fps.blend` (92.8 MB, factory-startup checked, all assets + VO packed). Built to the client VO
+  (`blender/director/vo/FIC-003_VO.mp3`, 49.55 s; cut-aware retime, `scripts/retime_fic.py` + `scripts/timemap.py`).
+- **Film frame range: 1-3144** (60 fps, 52.4 s). The preview renders every 2nd film frame (odd frames) -> 1572 frames at 30 fps.
+- Script: `./render_range.sh START END` (START odd), run from `blender/FIC-003_v202/`. Output `segments/seg_START_END.mkv`
+  (ffv1 lossless, 30 fps). Blender 5.2.2 at `/opt/blender/blender-5.2.2-linux-x64/blender` (or set `BLENDER=`).
+- **Split into 4 equal ranges (393 preview frames each):**
+
+| Range | START | END | Content |
+|---|---|---|---|
+| 1 (build session renders it) | 1 | 785 | hook, houses, suburb glide (EVA, heaviest) |
+| 2 | 787 | 1571 | mint porch, door, dinner, TV, photos |
+| 3 | 1573 | 2357 | family photo, JUL 15, the rush, window, station dissolve |
+| 4 | 2359 | 3143 | home build-up, porch, door, the mother, pull-out |
+
+- Expected cost (measured here, 4 CPU cores, 2 workers x 2 threads): ~23-28 s per frame per worker on EVA frames, interior
+  ~15-20 s -> about 5-7 preview frames/min per session -> **~60-80 min per range**.
+- Helpers: push only `blender/FIC-003_v202/segments/seg_START_END.mkv` to `claude/fic-003-v201` (not the frame JPEGs).
+- No helper segments had arrived by 00:40 UTC, so this session renders ranges 2-4 itself in sequence after range 1
+  (`/opt/assets/fic003/chain.sh` skips any range whose segment a helper has already pushed).
+- Build v5: the Oldsmobile model's baked black ground plane is hidden (it rendered as a black panel under the car).
+  Affects film frames ~441-815 (re-rendered here); ranges 3-4 render from v5.
+- Build v6: porch camera stays outside as he enters (no push past his backpack), the TV shot is framed from the TV side
+  (he drifted past the lens), denser steam on the pot. Changes film frames ~1041-1300 only.
+- Build v7: the TV shot is a hard cut from his face to the TV (the pan was a 0.4 s blur). Film frames ~1164-1375 only.
+- Build v8: dark mouth interior + softer jaw on fear/disbelief (a grey lump showed in the open mouth). Face shots only.
+- Build v9: the rush camera pulled back (a blurred chair filled the lens) and the window profile centred. Range 3 only.
+- Build v10: helmet orbit ends at his side + earlier cut to a stronger photo push (the orbit swept a backpack corner into the lens; the push held 2.7 s). Range 3 only.
+- Build v11: window frame bars hidden while we look out (a mullion split the frame), wider childhood-home door (hinge gap). Ranges 3 (>=2097) and 4.
+- Build v12: window shot over his shoulder (station fills the frame while it dissolves, then his profile), no glass reflections / outside lights in view. Range 3 (>=2097) + lights in range 4.
+- Build v13 (director rules, Dec 24): all neon outline hulls removed (they existed on HouseA/B, Pot, TV only: film frames 357-520 and 1084-1242). Ranges 3-4 unchanged; range 1 is re-rendered from 333 and range 2 frames 1079-1247 are patched from v13. Credit line moved to the 2 s end card (50.4-52.4 s, with the logo). Mix peak -7.0 dBFS, SFX +2 dB (~6 dB under the VO).
+- Build v14 (scripts/patch_mother_walk.py on the v13 package): the door no longer sweeps through the mother (she waits 1.53 m from the hinge), she walks three real steps and crosses the threshold on "steps outside", the hall-glow card moved behind her, and MAIN's grief insert is tighter (42 mm). Changes film frames 2541-3143 (range 4 re-rendered from 2583).
+
+## v202 (director review, Dec 24)
+MAIN's helmet close-ups read squashed (camera 0.47-0.69 m from his face on a 32-42 mm lens). `scripts/patch_cu_lens.py`
+pulls the camera back along its own line to the head (x2.6 / x2.2 / x2.6) and lengthens the lens by the same factor
+(83-88 mm, 70 mm, 109 mm), keeps focus on the same point of the face, moves the cut-hold sub-frame keys with the shots,
+and hides two props the new camera would look through (Tag1979 in 1521-1581, a clear panel in 2726-2770).
+**Changed film frames: 1521-1665 and 2726-2770 only.** Everything else is identical to v201 build v14.
