@@ -329,6 +329,8 @@ for _f, _k in ((1, 0.0), (316, 0.0), (317, 1.0)):
     _tp.scale = (_k, _k, _k); _tp.keyframe_insert('scale', frame=_f)
 for _fc in iter_fcurves(_tp.animation_data.action):
     for _kp in _fc.keyframe_points: _kp.interpolation = 'CONSTANT'
+for _f, _k in ((640, 1.0), (646, 0.0)):        # the original end-of-S3 shrink
+    _tp.scale = (_k, _k, _k); _tp.keyframe_insert('scale', frame=_f)
 ring_dev('R_BabyS2', HERO, 0.001, '#ffd21f', [(140, 317)], 'BABY', -1, tag_scale=0.7, front=0.95, tag_xy=(-0.26, 0.36))
 ring_dev('R_MotherA', rootA, RM * 1.12, '#22e6ff', [(242, 316)], 'MOTHER', 0, tag_scale=1.6)
 ring_dev('R_GrandA', HG, RG * 1.25 * 1.5, '#ff3fd2', [(497, 646)], 'GRANDBABY', 1, tag_scale=0.19, front=0.55, tag_xy=(0.08, -0.13))
