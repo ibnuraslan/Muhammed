@@ -69,12 +69,12 @@ SEC_IN_LOC = TIP_C + V((0.10, -1.15, 0.10)); SEC_IN_TGT = (EYE_C + TIP_C) / 2 + 
 ck(P_IN + 1, SEC_IN_LOC, SEC_IN_TGT, 40, 8)
 ck(1900, TIP_C + V((0.30, -0.95, 0.18)), (TIP_C + ART_C) / 2, 42, 8)
 ck(2000, TIP_C + V((0.20, -0.62, 0.20)), (TIP_C + ART_C) / 2, 46, 8)
-ck(2062, TIP_C + V((0.45, -0.80, 0.55)), secw(SEC['flap_c']), 40, 8)
+ck(2062, TIP_C + V((-0.12, -0.88, 0.55)), secw(SEC['flap_c']), 40, 8)
 # S10: skull-top 3/4 -> window CU -> (portal out) back in the room, pulling out of the screen
 FC_ = secw(SEC['flap_c'])
-ck(2150, FC_ + V((0.65, -0.70, 0.70)), FC_, 40, 8); ck(2240, FC_ + V((0.55, -0.55, 0.85)), FC_, 42, 8)
-ck(2330, FC_ + V((0.25, -0.40, 0.55)), FC_ + V((0, 0.05, -0.08)), 42, 8); ck(2440, FC_ + V((0.18, -0.55, 0.42)), FC_ + V((0, 0.08, -0.13)), 44, 8)
-SEC_OUT_LOC = FC_ + V((0.30, -0.95, 0.45)); SEC_OUT_TGT = FC_ + V((0, 0.10, -0.16))
+ck(2150, FC_ + V((-0.32, -0.75, 0.65)), FC_, 40, 8); ck(2240, FC_ + V((-0.22, -0.66, 0.75)), FC_, 42, 8)   # behind the face: handle out of frame
+ck(2330, FC_ + V((-0.14, -0.55, 0.55)), FC_ + V((0, 0.05, -0.08)), 42, 8); ck(2440, FC_ + V((-0.10, -0.58, 0.46)), FC_ + V((0, 0.08, -0.12)), 44, 8)
+SEC_OUT_LOC = FC_ + V((-0.10, -0.66, 0.48)); SEC_OUT_TGT = FC_ + V((0, 0.08, -0.13))
 ck(P_OUT - 1, SEC_OUT_LOC, SEC_OUT_TGT, 44, 8)
 ck(P_OUT, FL, FT_, 50, 8)
 ck(2532, FL + (FL - FT_).normalized() * 1.0 + V((-0.25, -0.30, -0.15)), FT_ + V((-0.4, -0.1, -0.35)), 40, 8)

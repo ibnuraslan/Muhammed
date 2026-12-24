@@ -112,3 +112,12 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
   (f1030–1290 checked; an intermediate path went through OLDER → moved clear).
 - Package updated + re-pushed. Range 2 (463/468 frames) finishes now; its f969–1409 re-render from the new package automatically.
   Range 1 starts next from the new package. No helper segments on the branch.
+
+## 03:20 UTC (T+7:15)
+- Watched range-2 frames f1552–1873 (S9 cross-section push, S10 skull window): **S10 failed**: the camera sat in front of the face,
+  so the knife handle filled the lower half and the flap close-up read as overlapping cream shapes → restaged from the patient's right,
+  behind the face and above (skull top, cyan dotted cut line, the flap lifting away, the open window; f1600–1942 checked, the portal
+  back out still matches at f1941/1942).
+- Render state (all here; no helper segments): range 1 (new package) started 03:05; range-2 f969–1409 re-rendering (S7 restage +
+  S9 lamp route); then range-2 f1585–1873 (S10) from the newest package; then ranges 3 and 4. Running two renders at once,
+  ~30 s/frame each. Realistic finish of all frames ≈ 10:00–10:30 UTC; then assembly, a full watch with VO, the 2K, the push.
