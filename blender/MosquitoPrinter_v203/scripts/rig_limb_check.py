@@ -30,6 +30,7 @@ def bvh_of(idx, verts, faces):
     fs = [f for f in faces if all(vreg[i] in idx for i in f)]
     return BVHTree.FromPolygons(vs, fs) if fs else None
 hits = {}; frames = list(range(sc.frame_start, sc.frame_end + 1, STEP))
+if os.environ.get("LC_RANGE"): _a, _b = map(int, os.environ["LC_RANGE"].split("-")); frames = [f for f in frames if _a <= f <= _b]   # v203: re-check only a changed range
 for f in frames:
     sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
     ev = body.evaluated_get(dg); me = ev.to_mesh()
