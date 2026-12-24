@@ -91,3 +91,10 @@
   the climb through the skylight brushed the roof truss and the yellow pulley (≈0.3 s of blur, f511–529) → routed 1 m clear.
   Packed file updated (change confined to f473–553); f371–395 + f473–553 re-render chained after range 1 (≈01:20).
 - Range 1: 233/343 valid. Fix range f697–957 (over the helper segment) chained too. **Still no helper segments (01:05).**
+
+## 01:30 UTC
+- Range 1 (f1–685) rendered and watched end to end (contact pages): hook, pour, pool, wire shot, 1 cm macro, skylight climb, orbit
+  pull-back with the thickening band and the counter → "3 BILLION KM". All read; the two fixed sub-ranges (f371–395, f473–553) and
+  the space-line fix (f697–957) are rendering now (≈02:05). Then range 1 is encoded to `segments/seg_1_685.mkv` and pushed.
+- **No helper segments on the branch at 01:25.** Rendering ranges 687–2742 here alone would take ≈4 h on this 4-core container,
+  so the 03:04 deadline depends on the helpers.
