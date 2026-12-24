@@ -52,3 +52,4 @@ Plan: blender/director/plans/FIC005_MuseumFuture_PLAN.md (audited, pass 2 PASS).
   only, so the helper ranges 2–4 are unaffected).
 - Render: 323/785 range-1 frames, 5.7–9 s/frame.
 - helper R3 done (seg_1571_2353.mkv, 392 frames, Git LFS; eye check: f1775 = wall/door only, no character; f2257 = flat opaque flame cards + blurry grey smudges on wall/window, worth a look)
+helper R4 done
