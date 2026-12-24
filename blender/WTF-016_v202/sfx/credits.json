@@ -1,0 +1,58 @@
+{
+ "cloth": {
+  "id": 493457,
+  "name": "Clothes Rustling Movement 8_2",
+  "author": "Joao_Janz",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Joao_Janz/sounds/493457/",
+  "dur": 0.962104
+ },
+ "whoosh": {
+  "id": 494789,
+  "name": "Jacket/Cloth Rustle 3",
+  "author": "brandondelehoy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/brandondelehoy/sounds/494789/",
+  "dur": 0.928479
+ },
+ "whoosh2": {
+  "id": 614169,
+  "name": "Swishes_9_hill_curve_stronger.wav",
+  "author": "videofueralle",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/videofueralle/sounds/614169/",
+  "dur": 1.2695
+ },
+ "tick": {
+  "id": 878246,
+  "name": "UI Hover Digital Blip",
+  "author": "Qvantor",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Qvantor/sounds/878246/",
+  "dur": 0.277313
+ },
+ "drone": {
+  "id": 854353,
+  "name": "Quadcopter Drone Stalking Hovering 1",
+  "author": "qubodup",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/qubodup/sounds/854353/",
+  "dur": 6.36477
+ },
+ "shutter": {
+  "id": 521854,
+  "name": "Camera Manual Click.wav",
+  "author": "D.jones",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/D.jones/sounds/521854/",
+  "dur": 0.324308
+ },
+ "waves2": {
+  "id": 881589,
+  "name": "sea-waves-design-04",
+  "author": "Patitodilluvio_",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Patitodilluvio_/sounds/881589/",
+  "dur": 13.2749
+ }
+}
