@@ -42,6 +42,6 @@ for k, f in enumerate(range(1336, 1426, 30)): cue(f, 'step%d' % (k % 3 + 1), -15
 cue(1651, 'thud2', -5); cue(1653, 'door_open2', -10)   # the hatch bursts again
 cue(1656, 'step1', -18); cue(1668, 'step3', -18)   # he spins round
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+mix *= 0.5 / pk          # director rule: true peak <= -6 dBFS
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '2', '-i', '-', OUT], input=(mix * 32767).astype(np.int16).tobytes(), check=True)
 print('MIX', OUT, round(N / SR, 2), 's')

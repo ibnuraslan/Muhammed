@@ -68,3 +68,11 @@
   the console shot (f817-885) is floor-heavy; the upstairs room is empty for ~0.7 s (f1775-1795) on the way to the drawing.
 - Deadline: the 4-hour mark was 03:28 UTC; preview and 2K finished at ~03:30.
 - Status: **ON HOLD** (style gate 3/5 must reach 4/5 before any client preview). Nothing was sent to the client. No paid renders.
+
+## 03:40 UTC: director rules (messages received at 02:38 and 02:51; read after the render)
+- Audio peak <= -6 dB: **fixed** (mix normalised to -6.0 dBFS peak; preview + 2K re-muxed, video unchanged). SFX sit 11-19 dB under the VO;
+  the room-tone bed is at -30 dB under the VO.
+- Credit line only on an end card: n/a (all assets CC0, no credit line).
+- Hook: opens on OLDER's 3/4 close-up with a slow push-in, eyes widening (character on screen, camera moving). OK.
+- **Still to fix (needs a full re-render, together with the style pass):** no stray outlines (the film uses 12 plan-called highlight
+  outlines; cut to one or none, set by the plan); aqua no-cloud sky (exteriors use the partly-cloudy Poly Haven sky).
