@@ -335,7 +335,10 @@ def a_chalk(f0, k, frames):
 yk(YA, 420, PS.stand(h(0, 0, 0)), ST(90), V((2.6, 0.4, 0.95)))
 A6 = a_chalk(582, 0, (582, 592, 602, 612, 625))
 yk(YA, 690, PS.squat(h(0, -30, 0), lean=62, spread=28), ST(180), A6)
-yk(YA, 735, PS.squat(h(0, -20, 0), lean=15), ST(180), A6 + V((0.15, 0, 0.1)))
+yk(YA, 735, PS.squat(h(0, -20, 0), lean=15), ST(180), A6 + V((0.32, 0, 0.1)))
+# A rises and steps back behind the low S07 feet camera (x ~2.25), then drops beside line 1 during the whip
+yk(YA, 752, PS.stand(h(0, 10, 0)), ST(180), V((A6.x + 0.6, A6.y, 0.95)))
+yk(YA, 812, PS.stand(h(0, 0, 0)), ST(180), V((A6.x + 0.6, chalk_line_y(1) - 0.44, 0.95)))   # walks behind the camera (off frame)
 A8 = a_chalk(860, 1, (860, 868, 876, 884, 890))
 YA.grounds += [(G_STAND, 441, 950, 0.0)]
 # S10-S11 at the far end: A paints "SMOOTS" (baseline +X, read from the -Y side: x 1.02 -> 1.80 at y = END + 1.2)
