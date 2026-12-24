@@ -26,9 +26,8 @@ SHOTS = [
     # S4a: needle in the hoop (macro) -> pull back to the seated woman
     [(567, LAPV + V((0.06, -0.24, 0.10)), LAPV + V((0.03, -0.01, 0.01)), 60), (600, LAPV + V((0.10, -0.50, 0.20)), LAPV + V((0, 0, 0.08)), 50),
      (650, V((H0.x + 0.45, H0.y - 1.05, 1.02)), V((H0.x + 0.08, H0.y + 0.42, 0.78)), 38), (712, V((H0.x + 0.38, H0.y - 0.98, 1.00)), V((H0.x + 0.06, H0.y + 0.42, 0.78)), 38)],
-    # S4b: low cushion macro, the needle in the foreground; she rolls toward it; push in
-    [(713, CUSH + V((-0.05, -0.95, 0.25)), CUSH + V((-0.18, 0.12, 0.08)), 30), (870, CUSH + V((0.06, -0.36, 0.08)), CUSH + V((0.0, 0.05, 0.03)), 42),
-     (881, CUSH + V((0.05, -0.32, 0.07)), CUSH + V((0.0, 0.04, 0.02)), 42)],
+    # S4b: she lies asleep on the sofa, seen over the coffee table: face + the needle on the seat front in one frame; gentle push
+    [(713, V((H0.x - 0.40, H0.y - 0.95, 1.15)), V((H0.x - 0.36, H0.y + 0.40, 0.52)), 32), (881, V((H0.x - 0.34, H0.y - 0.68, 0.98)), V((H0.x - 0.30, H0.y + 0.38, 0.50)), 34)],
     # S5: the skin section, push + small orbit, pull back at the end
     [(882, SC0 + V((0.12, -0.62, 0.97)), SC0 + V((0.03, 0.0, 0.87)), 50), (1015, SC0 + V((-0.05, -0.62, 1.00)), SC0 + V((0.06, 0.0, 0.88)), 50),
      (1045, SC0 + V((-0.06, -0.72, 1.00)), SC0 + V((0.05, 0.0, 0.88)), 50)],
