@@ -139,3 +139,16 @@ Faults and fixes (build v10, md5 1132d438…):
   Build v21: the cub simply sits beside its mother from the first frame (no rise, no pop-in; it now also shows in the hook, a mother
   and her cub). Overlap check 0; cub/mother not visible in f241–335 in either build (those v12 frames stay valid). f13–191 and
   f395–414 re-rendering from v21 (2 workers; a third process had been OOM-killed, so checks wait for the forest renders).
+
+## 02:05 UTC: preview + 2K assembled, watched, pushed
+- All 1380 preview frames present (hook/B2 f13–191 and f395–414 from v21; every other range from builds identical there).
+- Style check on the honest single-curve preview: FAIL 3/5 (contrast 0.169, brightness 0.276, cool-blue 24 %). The earlier 4/5 had
+  been inflated by the old assembly applying the view curve a second time. Tried folding a grade into the .blend: Blender's view curve
+  acts before the view transform, so a display-space curve cannot be baked in exactly (test frame proved it). Solution: a post grade
+  in the final assembly (the same step that adds VO/SFX/captions): ffmpeg curves 0/0 0.12/0.10 0.45/0.54 0.8/0.89 1/1, the mildest
+  of four tested that passes → style PASS 5/5. Documented in SETTINGS (Post grade row). The .blend is unchanged (v21).
+- Watched the assembled preview start to finish (contact pages of every 2nd frame of the MP4: grade, captions, credit line, end card).
+- Delivered: `RealWinnie_v201_60fps.blend` v21 (94.1 MB, md5 c8d93b29e83ece480c5ba6d9c4de3cbf; open PASS, seat 0, limb 0),
+  `RealWinnie_v201_preview.mp4` (540×960 30 fps, 46.0 s, VO+SFX+captions), `RealWinnie_v201_2K.mp4` (1440×2560, 65 MB).
+- Still running: full-res render check of the v21 package (hook f31 + end f2701), result appended here.
+- Deadline note: finals land ~10 min after the 3-hour target; the extra hook iterations (bear readable, cub not clipping) took it.
