@@ -204,3 +204,7 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
   - The package blend now has this world (93.2 MB).
 - The hospital frames f2153–2411 and the hospital window f1463–1544 looked right on their sheets and are kept.
 - Re-rendering f1700–1967 and all of range 4 (f2413–3215) now, about 535 preview frames. R4 had been stopped before it rendered anything with the cyan light.
+
+## 07:43 UTC
+- f1700–1967 re-rendered with the split sky. All 134 preview frames checked on contact sheets: the backpack is yellow, the sky is aqua, the street and the CROWE 1 car are neutral, and nothing is cut or broken.
+- Range 4 (f2413–3215) is rendering, ETA about 08:30 UTC.
