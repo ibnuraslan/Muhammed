@@ -196,3 +196,11 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
 - R2 (f1463-1544) re-rendered with the aqua sky. All 41 preview frames watched on a contact sheet: clean. The dissolve into the memory shot at f1537-1543 is planned and was already in the earlier render.
 - R3 (f1700-1967, f2153-2411) is rendering now. R4 (f2413-3215) follows. After that: re-encode the segments, re-assemble the preview and 2K, re-run style_check, then watch it.
 - Not READY: the audio mix has not been listened to yet.
+
+## 07:27 UTC: sky fault found in the R3 street frames, fixed, re-rendering
+- Watching every new R3 frame showed a regression. The aqua sky at strength 2.4 lit the whole street with cyan light: the image went flat and teal, and the girl's yellow backpack turned lime green (f1823–1905).
+- Fix: `scripts/sky_split.py`. Camera rays and glossy reflections see the aqua gradient (strength 1.2), so the sky and window reflections stay aqua. Diffuse lighting comes from a neutral daylight colour (strength 2.5), so skin, cars and the backpack keep their real colours.
+  - Tested on six frames (street, crossing, CROWE 1 car, backpack, street run, penthouse) against the earlier render and the cyan version.
+  - The package blend now has this world (93.2 MB).
+- The hospital frames f2153–2411 and the hospital window f1463–1544 looked right on their sheets and are kept.
+- Re-rendering f1700–1967 and all of range 4 (f2413–3215) now, about 535 preview frames. R4 had been stopped before it rendered anything with the cyan light.
