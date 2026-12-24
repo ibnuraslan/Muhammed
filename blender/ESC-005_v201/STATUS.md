@@ -91,3 +91,13 @@
   re-renders those itself.
 - Range 1 (f1–911): 160/456 frames, 10.8–11.7 s/frame → ETA ≈ 01:08 UTC. Watched f1–313 (every frame): clean.
 - No helper segments on the branch yet. If none have landed by ≈ 01:10 this session starts range 2 itself.
+
+## 01:05 UTC
+- Watching range 1 (f1–581 seen) found a real fault: MAIN's arm IK influence ramped linearly across long gaps between
+  gestures, so his arms slowly rose outward toward poses keyed for later beats (seen at f451–461 from the top-down crane;
+  the same ramp ran under f1–620 and f2255–3570). Fixed in acting.py (influence held across gaps, 12-frame ease-in);
+  spot renders at f455, f2601, f3301 show the arms correct. Also raised three camera keys in B04 (counter panel now
+  dominates its frame; MAIN no longer at the bottom edge).
+- **Pack v3 pushed** (sha256 ce85b541…); RENDER_READY.md says every range must come from v3. Range 1 restarted from v3
+  (≈ 82 min → ≈ 02:30 UTC). No helper segments on the branch so far.
+- Honest deadline note: if no helper renders ranges 2–4, one machine needs ≈ 5.5 h more for the full 30 fps preview.
