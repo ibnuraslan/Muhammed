@@ -1,0 +1,80 @@
+# ESC-004_v204: "Fill a Moon pit with every cigarette filter" (sheet title: "Line Up Every Cigarette Made in One Year")
+
+**Status: v204 = v203 + the third director review (FAIL → fixes below). v203 = v202 + the second director review of Dec 24 (FAIL → fixes below). v202 = v201 + the first review. Preview assembled from the v201 renders plus
+v202 patch renders, watched by this session. NOT client-approved. Nothing has been sent to the client.**
+
+## v204 changes (third director review, of the v203 preview)
+1. MAIN large and reacting where he was tiny/absent: the finished ring (B04 end, no aerial), MAIN + Earth closer (B05),
+   straight into the Earth yard on MAIN (no empty descent), B16 opens on MAIN at the next pile.
+2. B06/B07 object shots (mountain, dial, chute) cut to ~1.1–1.3 s each with MAIN cut-ins between.
+3. B08 at the pad: every shot moves (push-ins, an orbit, a dolly) and he points up at the Moon (right arm).
+4. Closer on MAIN: end of the fleet launch, the Moon-mountain start, B11 (now alternating his face and the heap),
+   B13 at the pole, B14 on the wall top, B15 over-the-shoulder shots.
+5. The review's "blank sky at 0:40.75" is MAIN watching the launch in v203 (checked frame by frame); its "1:40–1:41.75
+   empty ground" falls in the approved end card (100.6–102.6 s). No change there.
+
+## v203 changes (second director review, of the v202 preview)
+1. MAIN in the remaining near-empty shots: the 1 km² reveal (over his shoulder), the Earth-in-sky moments (B05 in the pit,
+   B11 on the wall top: long lens, Earth large behind him), the end of the launch (his face following it), the Moon
+   mountain start (over his shoulder on the wall top), B12 into the pit, B13 → B15 transition (hold on him, then cut).
+2. The order is a tablet in MAIN's right hand (IK grip on its edge) with a 1 s close insert of the screen; no full-screen
+   card, no black frame.
+3. One orbit-diagram piece only (~1.5 s, 41–42.5 s). The rest of B08 is MAIN at the launch pad under a Moon in the Earth
+   sky (new `SkyMoon`), reacting (looks up, counts, head shake) while the counters run. The B10 space bit is gone: MAIN
+   watches the fleet lift and the swarm head for the Moon from the fleet field.
+4. B09 ship field: MAIN in the foreground of every shot (hull, rows, launch).
+5. B02/B03 and B15: the camera cuts between his face and over-the-shoulder views (no long back-view stretches).
+6. Camera solver fix: the Euler solution is chosen closest to the previous frame (one frame, f4869, had blended through
+   an equivalent-rotation flip after the VO retime); a spike scan of the packaged camera now finds none.
+7. Automatic framing check (`scripts/framecheck.py`): MAIN's chest projected into the camera every 3rd frame of every
+   re-staged range; 3 single marginal frames remain.
+
+## v202 changes (director review of the v201 preview)
+1. Audio: SFX a further 6 dB down (12 dB under the VO); sample peak -7.5 dBFS so the AAC encode stays <= -6 dBFS. The 4 kHz
+   band flagged in the review is the client VO's own sibilance (same level in the raw VO); the VO is untouched.
+2. MAIN in every flagged near-empty stretch: B02/B03 berm (behind MAIN in the trench; berm + pit walls get a linked fill
+   light), B04 courses/wall (low behind MAIN), B11 Earth refill (MAIN shovels onto the new heap), B14 (MAIN on the east
+   wall top, the Moon mountain behind him), B15 (MAIN at the wall's inner edge, the fill rising below him).
+3. B08 orbit diagram cut into 1.5–2 s pieces with three MAIN reaction inserts at the launch pad (looks up, counts, shakes
+   his head at the years); the counters keep running over the inserts.
+4. No credit strip over the action: a clean 2 s end card (logo + CC-BY line, `ESC-004_v204_endcard.png`,
+   `scripts/endcard.py`) is appended after the last frame in the preview/2K. Use the same PNG as a 2 s end card in the
+   final edit (the .blend render ends on the action at f6037).
+
+
+**Title/script mismatch (brief):** the sheet title says cigarettes made in one year; the script is about a Moon pit and
+every discarded cigarette filter. The film follows the script text. The client should confirm the title.
+
+## Files
+- `ESC-004_v204_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–6037, VO packed). See `SETTINGS.md`.
+- `ESC-004_v204_preview.mp4`: 540×960 30 fps preview with VO, SFX and captions (split render, see below).
+- `ESC-004_v204_2K.mp4`: 1440×2560 upscale of the preview.
+- `ESC-004_v204_VO.mp3` (client VO), `vo.words.json` (transcript), `ESC-004.anchors.json` (script → VO time warp),
+  `TIMING.md` (original script timing), `CREDITS.md`, `STATUS.md` (build log), `RENDER_READY.md`, `render_range.sh`.
+- `scripts/`: everything (v202 adds `endcard.py`) that rebuilds the film: `set.py` → `film.py` → `pipeline/retime_to_vo.py` (anchors) →
+  `package.py`; `render_range.py` (preview ranges), `assemble_all.py` (merge + encode), `captions.py`, `mix_sfx.py`,
+  `solve_dig.py` (shovel-grip reach solve), `extract_rig.py` (MAIN from the C27 package), `anchors.py`, `timing.py`.
+
+## Story (16 beats, director plan `blender/director/plans/ESC004_PLAN.md`)
+MAIN (moustache, mustard tee, bubble helmet on the Moon) digs with six astronauts, the berm keeps slumping, the iron ring
+drops in 10 courses (ruler to 360 m), Earth yard filter mountain + dial (300 trillion / 50,000,000 t), launch, one ship
+looping Earth↔Moon for "almost 7,000 years", 1,000-ship fleet (stencil "1,700 t", logo), the swarm, the Moon mountain
+(day 1→30), Earth already refilling (+375 billion), the pit fills to the 5 FT pole ("FULL"), the pile rises in the ring to
+~300 m, and MAIN bites into Earth's next pile (loops to frame 1). MAIN on screen in 16 of 16 beats (v203; B08 keeps one ~1.5 s diagram piece without him).
+
+## Checks
+| Check | Result |
+|---|---|
+| Watched every rendered preview frame (contact pages, film-frame labelled) incl. the helper's R3 segment | done; faults fixed and re-rendered (STATUS.md) |
+| Cast-rig limb check (arm vs torso/legs/other arm, every 6th frame) | 0, except one wave transition (fixed) |
+| Hand vs shovel | fist centres measured exactly on the shaft axis; probe flags traced to the imported mesh's normals; grips checked in close-ups |
+| Seating / posture rules | no seated or kneeling poses |
+| Logo | DA KRAS FILMS on the yard sign (B05, B16) and the hero cargo ship (B09, ~2 s) |
+
+## Known limits (honest list for the director)
+1. **Preview frame rate:** re-rendered ranges are 30 fps; stretches outside them that are still v201 15 fps renders:
+   27.6–39.3 s, 40.9–42.6 s (part), 75.2–77.3 s, 95–100.6 s. The .blend is complete at 60 fps.
+2. Still without MAIN, by design: one ~1.5 s orbit-diagram piece (41–42.5 s), the B04 ring aerial (~25–26.5 s), the
+   Moon mountain day counter (64–66 s), the B12 rim-level dump wide (75–76 s), ~1 s Earth yard wide (95–96 s).
+3. His reactions are head/face performances (arms at his sides), except the tablet grip in B04.
+4. The six diggers are posed, only seen at distance. Lunar SFX are stylised; every cue has a visible source.
