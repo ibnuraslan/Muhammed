@@ -376,15 +376,10 @@ if MV:
     for f, x in ((704, -40), (845, -5), (870, 3), (900, 14)):
         MV.location = LOC(SO, x, 1.8, 0); MV.keyframe_insert('location', frame=f)   # far lane: the near lane drove through the low camera (f853-865 black)
     set_interp(MV, 'LINEAR')
-# the 'storefront' model has a blank navy sign band (read as an empty wall behind the S7 walk): an ad sign panel over it
-from set_office import plane_uv as _pu, img_mat as _im
-for k_, sn_ in ((0, 'Shop0'), (2, 'Shop2')):
-    so_ = OB.get(sn_)
-    if not so_: continue
-    vl.update(); bb_ = [so_.matrix_world @ V(c_) for c_ in so_.bound_box]
-    lo_ = V(map(min, *bb_)); hi_ = V(map(max, *bb_)); H_ = hi_.z - lo_.z
-    sg_ = _pu(sn_ + '_Sign', (hi_.x - lo_.x) * 0.9, H_ * 0.30, C_ST); sg_.location = V(((lo_.x + hi_.x) / 2, lo_.y - 0.03, lo_.z + H_ * 0.74)); sg_.rotation_euler = (0, 0, 0)
-    sg_.data.materials.append(_im(sn_ + '_Sign_m', U('ad_%02d.png' % (3 + k_)), emit=0.6))
+# the 'storefront' model is a blank navy box from 1.4 m up (read as an empty wall behind the S7 walk): removed, the brick
+# facade behind it shows instead
+for sn_ in ('Shop0', 'Shop2'):
+    if OB.get(sn_): bpy.data.objects.remove(OB[sn_], do_unlink=True)
 # S5 palm shot from inside the arcade (f973-1030): the lens sits 5 cm from the game screen/bezel -> black out-of-focus arc. Hide them.
 for n_ in ('GameScreen', 'GameScreen_frame'):
     o_ = OB.get(n_)
