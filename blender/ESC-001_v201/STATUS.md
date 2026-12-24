@@ -116,3 +116,10 @@
 - Watched the redone frames f1–565: the new push-in hook (MAIN on screen, camera moving from frame 1, red-X insert ~0.5 s), the
   printer from a step back, the move round behind him to the ream, the tower crane, the pallet bay, the jaw drop. No outlines,
   no faults.
+
+## 06:15 UTC
+- Redo pass at 559/1,302 (through f1573) — faster than planned as it reaches already-clean stretches; ETA ≈ 08:15.
+- Watched redone f567–1687: scale + 2,000,000 t, dock with his 3/4 face, logo door pat, whip out to the yard (aqua sky), the
+  100,000-truck grid, button, floor-map reveal, the new front-facing walk, Miami gap, shrug. Fault: the old cloudy sky still showed
+  through the dock door at f1121–1265 (the sky ray-test grid missed the narrow door gap) → a pixel scan of every frame for the old
+  saturated sky found 36 frames, all in the dock; the whole dock stretch (51 more frames) is queued as a third pass after the redo.
