@@ -27,5 +27,9 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
 ## 00:26 UTC (T+1:00)
 - Measured preview speed alone on this 4-core box: ~10 s/frame (OR), ~8.5 s/frame (stage); persistent data and motion blur don't change it.
 - Three helper sessions created for ranges 2–4 ("WTF-006 split render helper: …"), but their start was refused for a session limit (pending).
-  So this session renders everything itself, in the order 1, 4, 3, 2 (`segments/queue.sh` skips any range a helper pushes first).
+  So this session renders everything itself, in the order 1, 4, 3, 2 (`segments/queue.sh`).
   820 frames × ~9.5 s ≈ 2 h 05 → **all segments ≈ 02:35 UTC**, then assemble (VO + SFX + captions), watch every frame, 2K.
+
+## 00:55 UTC
+- Range 1 done at ~7.3 s/frame; watched it (hook + scan, X-ray monitor + ring, OLDER, push into the monitor onto the stage): no faults found.
+- Local speed makes helpers unnecessary (all ranges ≈ 02:10 UTC), so the three pending helper sessions were archived (no duplicate renders).
