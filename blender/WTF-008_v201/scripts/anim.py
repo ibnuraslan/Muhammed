@@ -92,7 +92,7 @@ def supine_legs(f):
 # --- sofa geometry (Set H)
 SEAT_Z = 0.382; SEAT_Y0, SEAT_Y1 = H0.y + 0.22, H0.y + 0.76
 R_SIT = Matrix.Rotation(math.radians(-90), 3, 'Z')            # faces -Y (the sofa front)
-SIT_HIP = V((H0.x + 0.10, H0.y + 0.47, SEAT_Z + 0.085))
+SIT_HIP = V((H0.x + 0.10, H0.y + 0.47, SEAT_Z + 0.125))
 def sit_pose(f, slump=0.0):
     key_pose(WRIG, f, {'LeftUpLeg': (84, 0, 6), 'RightUpLeg': (84, 0, -6), 'LeftLeg': (-84, 0, 0), 'RightLeg': (-84, 0, 0),
                        'LeftFoot': (-4, 0, 0), 'RightFoot': (-4, 0, 0),
@@ -100,7 +100,7 @@ def sit_pose(f, slump=0.0):
 # side-lying on the sofa (S4b): head to -X (armrest pillow), facing the front (-Y), left side up; knees bent
 R_SIDE0 = Matrix(((0, 0, -1), (-1, 0, 0), (0, 1, 0)))         # local X(face)->-Y, local Y(left)->+Z, local Z(head)->-X
 def side_R(roll): return Matrix.Rotation(math.radians(roll), 3, 'X') @ R_SIDE0
-SIDE_HIP = V((H0.x + 0.18, H0.y + 0.46, SEAT_Z + 0.16))
+SIDE_HIP = V((H0.x + 0.06, H0.y + 0.46, SEAT_Z + 0.20))
 
 # timeline: supine on the table (S1-S3 in the gown, awake), home (S4: sitting, then side-lying), table again (S6-S11 draped, asleep)
 sc['gown'] = 1.0; sc.keyframe_insert('["gown"]', frame=1)
@@ -110,7 +110,7 @@ const(sc)
 place(WR, 1, R_SUP, HIPW, HZ_W); place(WR, S['3'][1], R_SUP, HIPW, HZ_W)
 place(WR, S['4a'][0], R_SIT, SIT_HIP, HZ_W); place(WR, S['4a'][1], R_SIT, SIT_HIP, HZ_W)
 place(WR, S['4b'][0], side_R(0), SIDE_HIP, HZ_W); place(WR, 765, side_R(0), SIDE_HIP, HZ_W)
-place(WR, 870, side_R(28), SIDE_HIP + V((0, -0.06, -0.02)), HZ_W); place(WR, S['4b'][1], side_R(28), SIDE_HIP + V((0, -0.06, -0.02)), HZ_W)
+place(WR, 870, side_R(18), SIDE_HIP + V((0, -0.06, 0.045)), HZ_W); place(WR, S['4b'][1], side_R(18), SIDE_HIP + V((0, -0.06, 0.045)), HZ_W)
 place(WR, S['5'][0], R_SUP, HIPW, HZ_W); place(WR, FEND, R_SUP, HIPW, HZ_W)
 const(WR)
 for fc in iter_fcurves(WR.animation_data.action):        # the S4b roll eases (765 -> 870)
@@ -127,7 +127,7 @@ for f in (S['4a'][0], 600, 640, 700, S['4a'][1]):
         grip(WRIG, f, s, 'relaxed')
 # S4b side-lying: knees bent, arms forward, hands on the cushion in front of the chest
 for f in (S['4b'][0], S['4b'][1]):
-    key_pose(WRIG, f, {'LeftUpLeg': (55, 0, 4), 'RightUpLeg': (60, 0, -2), 'LeftLeg': (-75, 0, 0), 'RightLeg': (-80, 0, 0),
+    key_pose(WRIG, f, {'LeftUpLeg': (72, 0, 4), 'RightUpLeg': (76, 0, -2), 'LeftLeg': (-100, 0, 0), 'RightLeg': (-104, 0, 0),
                        'LeftFoot': (-10, 0, 0), 'RightFoot': (-10, 0, 0), 'Spine': (6, 0, 0), 'Spine1': (4, 0, 0), 'Spine2': (0, 0, 0)})
     hand_local(IKW, 'R', f, (0.30, -0.02, 0.36), (0.5, 0.2, 0.3), (0, 0, -1), (0.0, -0.6, 0.5))
     hand_local(IKW, 'L', f, (0.28, 0.12, 0.30), (0.6, -0.1, 0.1), (0, 1, 0), (0.0, 0.6, 0.6))

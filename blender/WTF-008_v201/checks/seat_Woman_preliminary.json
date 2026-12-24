@@ -1,0 +1,69 @@
+{
+ "frames": [
+  713,
+  725,
+  737,
+  749,
+  761,
+  773,
+  785,
+  797,
+  809,
+  821,
+  833,
+  845,
+  857,
+  869,
+  881
+ ],
+ "hits": {
+  "713": {
+   "Woman_Trousers>Sofa_01": 47
+  },
+  "725": {
+   "Woman_Trousers>Sofa_01": 47
+  },
+  "737": {
+   "Woman_Trousers>Sofa_01": 47
+  },
+  "749": {
+   "Woman_Trousers>Sofa_01": 47
+  },
+  "761": {
+   "Woman_Trousers>Sofa_01": 47
+  },
+  "773": {
+   "Woman_Trousers>Sofa_01": 55
+  },
+  "785": {
+   "Woman_Trousers>Sofa_01": 89
+  },
+  "797": {
+   "Woman_Shirt>throw_pillows_01_pillow02": 1,
+   "Woman_Trousers>Sofa_01": 127
+  },
+  "809": {
+   "Woman_Shirt>throw_pillows_01_pillow02": 1,
+   "Woman_Trousers>Sofa_01": 158
+  },
+  "821": {
+   "Woman_Shirt>throw_pillows_01_pillow02": 1,
+   "Woman_Trousers>Sofa_01": 189
+  },
+  "833": {
+   "Woman_Trousers>Sofa_01": 210
+  },
+  "845": {
+   "Woman_Trousers>Sofa_01": 221
+  },
+  "857": {
+   "Woman_Trousers>Sofa_01": 227
+  },
+  "869": {
+   "Woman_Trousers>Sofa_01": 227
+  },
+  "881": {
+   "Woman_Trousers>Sofa_01": 227
+  }
+ }
+}
