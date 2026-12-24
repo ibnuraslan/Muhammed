@@ -73,3 +73,10 @@ The hand target is lifted 0.14 m on f2083–2177 only; **every other frame is id
 v9 = v8 + `scripts/fix_jet.py`: on the globe the orbiting jet token was so large that its wing swept across MAIN and the
 lens (f3159–3165, f3223–3237). Scaled to 0.35 (same orbit, same timing). Frames before f3130 are identical to v8.
 sha256 452563aa… in `pack_full.sha256`. This session re-renders f3131–3647.
+
+## Update 08:55 UTC (pack v10, final candidate)
+v10 = v9 + `scripts/fix_ikkeys.py` (+ `fix_ikkeys_cam.py`): watching the finale found MAIN's left leg stuck straight out
+behind him (f3379–3537): the VO retime had left globe-stage keys on his left-foot IK target after he arrives in the hall.
+An IK-reach scan of every rig and frame found one more case (the green-shirt woman's feet, f2545–2555, tail key inside
+her concourse stand). Stray keys removed (scan re-run on v10). Also a camera truck-left + dolly-back on f3377–3647 so
+MAIN stays in frame while the woman walks through the arch. sha256 a6ab205a… in `pack_full.sha256`.

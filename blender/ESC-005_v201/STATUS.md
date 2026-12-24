@@ -173,3 +173,11 @@
 - Checks on v8: clip_scan: 0 hand-into-other-character and 0 hand-into-clothes hits over the whole film (its "self"
   category flags every frame even at rest, because it is built for MPFB rigs and does not fit these Mixamo meshes; self
   contact is covered by rig_limb_check: 0 hits). body_prop_cross running per area.
+
+## 08:55 UTC
+- Range 4 finished from v9 and was watched; the finale (f3377–3647) had two faults: MAIN's left leg stuck straight out
+  behind him (stray globe keys on his foot IK target, left by the VO retime) and MAIN drifting off the left edge for
+  ≈ 2 s while the woman walks through the arch. An IK-reach scan of every rig/frame found one more stray (the woman's
+  feet, f2545–2555). All fixed in pack v10, verified by test renders (MAIN standing naturally, in frame, closing point).
+- body_prop_cross, checkpoint area f1001–1449 (arch, flaps, x-ray, conveyors, trays): 0 crossings; other areas running.
+- Re-rendering f2545–2555 and f3377–3647 from v10 (≈ 30 min), then assembly, full watch from the MP4, 2K, packaging.
