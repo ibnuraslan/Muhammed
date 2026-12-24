@@ -129,3 +129,11 @@
   tests show the housing reading as a machine with the hall around it). Those 21 frames are re-rendering from v6.
 - Rest of f1211–1523 clean (walk-throughs, generations tower board counting up, MAIN looking up at it).
 - Queue unchanged: range 2 → range 1 → range 3 → range 4 on this machine; no helper segments on the branch.
+
+## 04:15 UTC
+- **Range 2 (f913–1823) finished and watched every frame**: 456 frames, segment `seg_913_1823.mkv` (local, 160+ MB, too
+  big for a plain git file; this session assembles). Includes the v5 arch and v6 x-ray camera fixes (joins clean).
+  Notes: f1549–1625 MAIN stands still ≈ 2.5 s in front of the queue (VO beat, no fault); the generations walk
+  f1647–1823 is clean.
+- Range 1 re-render from v6 started 04:10 (≈ 85 min → ≈ 05:35). Then range 3, range 4 (≈ 85 min each) unless a
+  helper pushes them. Full preview ETA ≈ 08:30 UTC, then assembly + watch + 2K.
