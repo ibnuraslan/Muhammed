@@ -17,3 +17,9 @@ Source version `ESC-002_v201` is untouched. Fixes (scripts in `scripts/`, same b
   0:09.25–10 frames) → it opens at orbit distance, and both Earth dives now stop above the cloud layer; the climb routed further
   from the pulley. Packed file updated; re-render list recomputed (camera diff + sky test): 777 frames, workers restarted 09:46,
   ETA ≈12:40 UTC.
+
+## 11:22 UTC
+- Watched re-rendered pages f925–1937: aqua sky (no clouds) over every stadium shot; the crane/town reveal and the old sky-only frame
+  (~0:22.5) now keep the pitch in frame; lap, "IT FITS!", cutter, sky chain read. Still faulty: the 1 cm tray close-up (~0:29.75) was
+  soft (f/11 at 0.4 m = ±1 cm focus) → re-staged at 0.6 m, 40 mm, f/16: tray + piece sharp (test frames). Packed file updated;
+  f1735–1879 (73 frames, camera diff) queued after the current pass. 1051/1371 frames valid; ETA ≈12:45 UTC.
