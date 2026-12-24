@@ -158,3 +158,10 @@
   read as gripping the rope (f2093–2168) → pack v8 (hand target lifted 0.14 m on f2083–2177), verified by test renders;
   those 48 frames are re-rendering from v8 now.
 - ETA: range 3 ≈ 07:20, range 4 ≈ 08:50, then assembly, full watch, 2K.
+
+## 07:05 UTC
+- **Range 3 (f1825–2735) finished and watched every frame** (456 frames, includes the v8 palm fix; joins clean):
+  generations walk, sign 6 beat, concourse button, 100-gate corridor, fly-out to the road (doorway fix in), the tail
+  with the WAIT board counting to 1.5 years. Segment `seg_1825_2735.mkv` done.
+- 3 of 4 ranges done (1368 / 1824 preview frames). Range 4 (v8) started 07:04 → ≈ 08:35, then assembly, full watch
+  from the final MP4, 2K, packaging. No helper segments arrived.
