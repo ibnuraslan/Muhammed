@@ -163,3 +163,10 @@
   arc), then walks three real steps from 2690, crossing the threshold on "steps outside" (2783-2823) and stopping on her
   old porch mark at 2800 (later framing unchanged). Test frames rendering now; range 4 frames from 2541 to ~2830 will be
   re-rendered from v14.
+
+## 08:56 UTC: build v14 tested, queue restarted
+- Test frames (motion blur) checked: the mother is clear of the door, visible deep in the hall, walks with real strides
+  (2700-2720 stride frames checked close), reaches the porch on "steps outside"; the hall-glow card is behind her; the
+  grief insert is tighter (face fills the frame, no collar hole).
+- Queue (v14): range 4 from 2583 (281 frames, ~1.7 h at the measured ~2.8 frames/min), then range 1 redo 333-785
+  (outlines gone), then the range 2 patch 1079-1247. Rough ETA for all segments: ~13:00 UTC; then assembly and the full watch.
