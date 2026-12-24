@@ -678,8 +678,8 @@ Ll.new(li.outputs['Color'], Pl.inputs['Base Color']); Ll.new(li.outputs['Alpha']
 iw, ih = li.image.size
 LOGO = plane_obj('LogoStencil', 0.82, 0.82 * ih / iw, M_LOGO, C_FX)
 upd()
-_c = LC.matrix_world.translation.copy(); _cam = _c + V((1.5, 3.4, 0.9)); _dir = (_cam - _c); _dir.z = 0; _dir.normalize()
-_half = max(lcd.x, lcd.y) * 0.5 * 0.92
+_c = LC.matrix_world.translation.copy(); _dir = LC.matrix_world.to_3x3() @ V((0, 1, 0)); _dir.z = 0; _dir.normalize()   # flat on the crate's real +Y face (no billboard)
+_half = lcd.y * 0.5
 _zc = _c.z if _c.z > 0.3 else lcd.z * 0.5
 LOGO.location = V((_c.x, _c.y, 0)) + _dir * (_half + 0.004) + V((0, 0, lcd.z * 0.55))
 LOGO.rotation_euler = (r(90), 0, math.atan2(_dir.y, _dir.x) + r(90))
@@ -1222,9 +1222,9 @@ for f in range(850, 895, 11):
 # --- B7 slide past the logo crate (readable), rack to him, crane up the hull
 lcp = OB['LogoCrate'].matrix_world.translation
 # director review: never the crate alone; the logo crate in the foreground, MAIN + Winnie + the boarding soldiers beyond it
-ck(7, 895, lcp + V((1.8, 3.6, 0.95)), lcp + V((-3.2, -0.3, 0.75)), 24, 8)
-ck(7, 940, lcp + V((0.3, 3.3, 1.05)), lcp + V((-4.6, -0.3, 0.85)), 26, 8)
-ck(7, 985, lcp + V((-0.7, 3.2, 1.15)), lcp + V((-5.9, -0.3, 0.95)), 28, 8)
+ck(7, 895, lcp + V((2.4, 2.0, 0.75)), lcp + V((-3.4, -0.5, 0.7)), 24, 8)
+ck(7, 940, lcp + V((2.2, 1.85, 0.8)), lcp + V((-5.0, -0.4, 0.85)), 28, 8)
+ck(7, 985, lcp + V((1.8, 1.6, 0.95)), lcp + V((-7.6, -0.25, 1.15)), 40, 8)
 ck(7, 1000, MF(1000) + V((0.9, 1.0, -0.1)), MF(1000), 40, 4)
 ck(7, 1047, MF(1000) + V((1.5, 2.2, 0.8)), V((GANG.x + 0.1, -8.0, 3.0)), 26, 8)   # tilt to the soldiers on the gangway (no sky-only frame)
 # --- B8 orbit his face to Winnie's face; rise and pull back as he stands
