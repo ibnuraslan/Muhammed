@@ -32,8 +32,9 @@ def _hov(f, back, side, up):
     return d - u * back + s * side + V((0, 0, up))
 ck(2, 680, _hov(680, 3.6, 2.6, 0.5), mid(dpos2(680), CL, 0.55), 25)
 ck(2, 760, _hov(760, 3.4, 1.9, 0.8), mid(dpos2(760), CL, 0.6), 25)
-ck(2, 830, _hov(830, 3.0, 1.3, 1.0), mid(dpos2(830), CL, 0.65), 26)
-ck(2, 887, mouth_cache[887] + V((2.2, 1.5, -0.5)), mid(mouth_cache[887], CL, 0.4), 27)
+ck(2, 830, _hov(830, 3.6, 2.3, 0.9), mid(dpos2(830), CL, 0.6), 26)
+ck(2, 858, _hov(858, 1.2, 3.4, 0.6), mid(dpos2(858), CL, 0.5), 26)   # swing round the side, clear of body and cloud
+ck(2, 887, mouth_cache[887] + V((3.3, 2.0, -0.4)), mid(mouth_cache[887], CL, 0.4), 30)
 ck(2, 940, mouth_cache[940] + V((1.8, 1.6, -0.4)), mouth_cache[940], 28)
 ck(2, 997, mouth_cache[997] + V((1.5, 1.3, -0.2)), mouth_cache[997] + V((0, -0.5, 0.05)), 30)
 # S3 boat: rise from the water, MAIN + the tablet, closer on the tally, fist pump, then tilt down to the water (wipe)
