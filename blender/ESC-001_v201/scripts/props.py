@@ -372,7 +372,7 @@ for nm, lc, rot, s_ in (('WebLamp', (-18.62, 0.67, DT + 0.17), (math.pi / 2, 0, 
                         ('WebPrinter', (PRINTER_P.x + 0.34, PRINTER_P.y + 0.36, 1.12), (math.pi / 2, 0, math.radians(45)), 0.36),
                         ('WebCab', (-16.62, 0.0, ROUTER_Z + 0.16), (math.pi / 2, 0, math.pi / 2), 0.34)):
     w_ = plane(nm, s_, s_, lc, M_WEB, coll_=C_DUST, rot=rot); w_.visible_shadow = False
-for o in C_DUST.objects: show_ranges(o, [(2440, 2700)])
+for o in C_DUST.objects: show_ranges(o, [(FEND + 5, FEND + 6)])     # dust + webs read as see-through overlays near the lens: removed (year counter + clock carry the beat)
 # wall-clock hands over the Poly Haven clock face (spin fast in B15-B16)
 vl.update()
 cpts = [o.matrix_world @ V(c) for o in CLOCK.children_recursive if o.type == 'MESH' for c in o.bound_box]

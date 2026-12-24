@@ -87,3 +87,10 @@
   pushes in to an ECU on his widening eyes by ~0.9 s, then the over-the-shoulder red-X screen is a ~0.5 s insert. The tail pulls
   back to the exact frame-1 framing (loop). Verified (f1, 21, 41, 61, 81, 3374). Pack v16 swapped in before range 4; f1–121 added
   to the redo list (987 frames).
+
+## 03:25 UTC
+- Range 3 done (03:17); range 4 (2533–3374) rendering from pack v16. Watched f2053–2531: side reading + spinning clock,
+  year counter to 60,000 YEARS, stand-up from the rolled-back chair, the back wall opening on the field of readers, the low
+  dolly down the aisle. Fault: the dust/cobweb planes read as see-through overlays near the lens (f2217–2289, f2353–2361) →
+  removed (no see-through layers; the year counter, clock and his exhausted acting carry the beat). Pack v17 for the redo pass
+  (992 frames).
