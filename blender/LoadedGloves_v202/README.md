@@ -1,21 +1,33 @@
-# LoadedGloves_v201: C33 "They Removed The Padding From His Boxing Gloves"
+# LoadedGloves_v202: C33 "They Removed The Padding From His Boxing Gloves" (director-review fixes of v201)
 
 **Status: built; the delivered preview was watched start to finish (every frame) by the build session. NOT client-approved. Director review first.**
-Nothing has been sent to the client.
+Nothing has been sent to the client. v201 is kept untouched (`../LoadedGloves_v201`).
+
+## What changed from v201 (director review: FAIL, 6 points)
+1. MAIN's near-kneel crouch (0:26.5-28, S10-S11) -> he stands at his son's right side, leaning in, left hand resting on the
+   son's shoulder (`film.py`).
+2. MAIN's face at 0:31.5-33.25 -> vision blur removed (in focus); POV now a 60 mm single aimed at his head from beside the son
+   (was 32 mm at 0.2 m: wide-angle distortion); grief/sad/tender face presets softened (`devices.py`, `camera.py`, `chars.py`).
+3. Crowd at 0:10-10.5 / 0:13-14.5 -> per-fan hue shift removed, every fan keeps the real cast colours (`crowd.py`).
+4. Glowing outlines at 0:16-17 / 0:44.5-45.25 -> all compositor outlines removed everywhere, plus the glowing damage/bruise/hole
+   highlight rings (`devices.py`). The BANNED stamp (not flagged) stays.
+5. Credit line -> removed from the picture; a 2 s end card after the film (`endcard.py`, `assemble_v2.sh`; preview/2K = 49.1 s).
+6. Audio peak -5.1 dB -> -6.76 dB (`limit_mix.sh`, alimiter 0.46 + 2 s pad).
+Re-rendered: f1-2114 (crowd/pose changes reach every arena shot) and the outline frames in S12-S13; the rest reused from the
+watched v201 preview.
 
 ## Files
-- `LoadedGloves_v201_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–2825). See `SETTINGS.md`.
-- `LoadedGloves_v201_preview.mp4`: 540×960 30 fps preview with VO, SFX and the fixed-style captions (every 2nd frame rendered).
-- `LoadedGloves_v201_2K.mp4`: 1440×2560 upscale of that preview (77 MB).
-- `LoadedGloves_v201_VO.mp3`: the client's VO. `CREDITS.md`: assets. `STATUS.md`: build log. `checks/`: check outputs.
-- `scripts/`: everything that rebuilds the film: `autorig.py` (supporting cast) → `set.py` → `crowd.py` → `film.py` (+ `chars.py`,
-  `devices.py`, `camera.py`); renderers (`queue_render.py`, `range_render.py`), `captions.py`, `credit_line.py`, `mix_sfx.py`,
-  `assemble_preview.sh`, `package.py`, checks (`rig_limb_check.py`, `glove_check.py`). Plan: `blender/director/plans/LoadedGloves_PLAN.md`.
+- `LoadedGloves_v202_60fps.blend`: packed RenderStreet file (1080x1920, 60 fps, frames 1-2825; md5 e79a67425e8582c508c8ff75734211bf).
+  The end card is not in the .blend (preview/2K only; credit text in `CREDITS.md`).
+- `LoadedGloves_v202_preview.mp4`: 540x960 30 fps, VO + SFX (limited) + captions + 2 s end card. `LoadedGloves_v202_2K.mp4`: 1440x2560 (crf 20).
+- Package vs preview (factory startup, 7 frames): RMSE 1.1-1.8 %; the cutaway glove (S13, ~0:41-45.5) renders smoother
+  leather in the package (resized textures + decimated glove mesh) than the fine dotted weave in the preview (4.5 %): same as v201.
+- `scripts/`: as v201 plus `endcard.py`, `assemble_v2.sh`, `limit_mix.sh`, `seatcheck.py`.
 
 ## Cast (MAIN character rule)
 | Key | Role | Screen time |
 |---|---|---|
-| MAIN | the injured boxer's father: watches at the apron, grows suspicious, points, rushes over, grabs the winner's glove, confronts it at the officials' table, crouches by his son | lead, on screen S03–S07, S09–S11 (~39 %) |
+| MAIN | the injured boxer's father: watches at the apron, grows suspicious, points, rushes over, grabs the winner's glove, confronts it at the officials' table, stands by his son, hand on his shoulder | lead, on screen S03–S07, S09–S11 (~39 %) |
 | YOUNG | the son (red gloves, bruise blooms on his left cheek/eye) | S01–S04, S10–S11 |
 | SECOND | the winner who cheated (maroon hoodie, maroon "loaded" gloves = the hero prop) | S01–S07, S12–S13 |
 | OLDER | SECOND's trainer (cheers in S05, in the cell in S12) | S05, S12 |

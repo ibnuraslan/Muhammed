@@ -26,3 +26,11 @@ the removed outlines (f2266-2352, 2520-2642, 2662-2742); 1201 preview frames, me
 - Caught while watching: the new POV framing put MAIN's face at the left edge (the camera aimed 7 cm in front of his head,
   which falls off a 3/4 face). Re-aimed at the head (60 mm, more frontal, tested stills centred and sharp); f1889-2005 will be
   re-rendered from the fixed film after the main pass. ETA all frames ~07:40 UTC.
+
+## 07:07 UTC: v202 complete, pushed (director review pending)
+- All 1413 preview frames rendered on the fixed film and watched (contact pages, every frame); POV f1889-2005 re-rendered
+  after the re-aim and watched. Assembled preview watched end to end (2 fps sheet + captions + end card). Blank-frame scan 0.
+- Audio peak -6.76 dB (limit -6). Preview 49.1 s (47.1 film + 2 s end card).
+- Package: 91.6 MB, md5 e79a67425e8582c508c8ff75734211bf; factory-startup re-render vs preview RMSE 1.1-1.8 % (cutaway glove 4.5 %,
+  smoother leather in the package, as in v201). 2K 78.6 MB.
+- The director session could not be messaged from here (platform refusal); this log is the report. Nothing sent to the client.
