@@ -118,15 +118,3 @@
 - Not applicable to C29: no character sits in any frame. They stand, kneel, crawl on all fours, lie prone or lean on the railing,
   and the film has no chairs, sofas, stools or benches. One bench prototype was imported but never placed, and the package step
   removes it. No re-render needed. (A direct reply to the director session was refused by the platform, so it is logged here.)
-
-## 23:38 UTC: director's NATURAL POSTURE RULE (CAST_AND_BRIEF.md, commit 2369d772)
-- Every kneel is gone. MAIN's tape slaps (S01/S19), his waiting poses and A's chalk/tape/paint work now use a heels-down squat
-  (`poses.squat`, bending at the hips). MAIN stands for S04. The S08/S09 drop to the floor stays as the routine's
-  lie-down move (all fours → sphinx), which the script asks for.
-- Squat arms go outward past the thighs (abduction grows with the lean). A sits 0.10 m wider of the chalk line, MAIN's arms are
-  narrowed on the f826 drop (his hand clipped A's head), and the "no" palm gesture is moved off his chest.
-- Limb check on film_r33 (step 4 over all changed ranges, step 2 on the fixed spots): **MAIN 0 hits**. YOUNG is within the
-  fallback-rig baseline, except A R_arm>legs 78–84 at f1529–1537 (baseline 74, not visible at preview size). f1451 is a pre-existing
-  one-frame YOUNG self-overlap, also present in the delivered r25. Squats viewed from front, side and 3/4: checks/posture/.
-- Re-rendering the preview for f1–950, 1051–1373, 1500–1720 and 2760–2820 (779 frames, 2 workers, 14.5 s/frame each, so 7.3 s/frame
-  overall). ETA ~01:15 UTC. Then: watch, splice, reassemble the preview and 2K, repackage, run checks, push.

@@ -127,7 +127,7 @@ side = V((-dirx.y, dirx.x, 0))
 shot(2565, 2729, [(2565, LEGTOP + V((6.0, -4.0, -0.5)), LEGTOP, 40, 11), (2600, LEGTOP + dirx * 9 + side * 3 + V((0, 0, 0.3)), LEGTOP, 35, 11),
                   (2617, LEGTOP + dirx * 14 + side * 0.8 + V((0, 0, 0.0)), SPIRE, 30, 16), (2664, LEGTOP + dirx * 60 + side * 20 + V((0, 0, -6)), (LEGTOP + SPIRE) / 2, 26, 16),
                   (2729, LEGTOP + dirx * 80 + side * 30 + V((0, 0, -10)), (LEGTOP + SPIRE) / 2 - V((0, 0, 20)), 24, 16)])
-SL = V((SIDE.x + 0.4, SIDE.y - 0.3, ZB + 0.03))
+SL = V((SIDE.x + 0.6, SIDE.y - 0.3, ZB + 0.03))
 shot(2730, 2820, [(2730, SIDE + V((3.4, -0.75, 0.4)), face(2745), 40, 7.1), (2760, SIDE + V((2.0, -0.2, 0.1)), face(2760), 60, 7.1),
                   (2788, SIDE + V((1.7, -0.1, -0.45)), mixv(SL, face(2790), 0.55), 28, 7.1), (2820, SIDE + V((1.6, 0.0, -0.55)), mixv(SL, face(2815), 0.55), 26, 7.1)])
 SHOTS.sort(key=lambda s_: s_[0])
@@ -155,12 +155,12 @@ for si, (f0, f1, ks) in enumerate(SHOTS):
 prev = None
 for f in range(1, FEND + 1):
     loc, tgt, lens, fs, dist = CAMK[f]
-    q = (tgt - loc).to_track_quat('-Z', 'Y')   # quaternion keys: an Euler key can flip to its twin solution (f377.5 spun the lens)
-    if prev is not None and prev.dot(q) < 0: q.negate()
-    prev = q
-    cam.rotation_mode = 'QUATERNION'; cam.location = loc; cam.rotation_quaternion = q; camd.lens = lens
+    e = (tgt - loc).to_track_quat('-Z', 'Y').to_euler()
+    if prev is not None: e.make_compatible(prev)
+    prev = e
+    cam.location = loc; cam.rotation_euler = e; camd.lens = lens
     camd.dof.aperture_fstop = fs; camd.dof.focus_distance = max(0.2, dist)
-    cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
+    cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_euler', frame=f)
     camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f)
 # constant interpolation on the last frame of every shot (motion blur never straddles a jump), linear elsewhere
 jump_frames = set(s_[1] for s_ in SHOTS)

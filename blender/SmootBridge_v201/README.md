@@ -28,14 +28,8 @@ heels on the line (ring) → lies again, second line → speed-ramped flop cycle
 (ring on his ear) → DA KRAS FILMS paint can, A paints "SMOOTS" → the row of curb numbers lights up back to the start → laugh,
 years 1958 → TODAY while A repaints the 350 mark (MAIN as a cyan ghost) → phone on the railing, unit dropdown → "smoot" →
 a chain of tiny lying Smoots along a map route (≈ 12,400) → he stands as a ruler, steps aside, copies stack: 1 → 260 SMOOTS
-beside the generic Art-Deco tower, + 1 LEG, lime level line toe = spire tip, ≈ 443 m → whip down, jaw drop, he squats and slaps
+beside the generic Art-Deco tower, + 1 LEG, lime level line toe = spire tip, ≈ 443 m → whip down, jaw drop, he kneels and slaps
 the pavement beside a chalk "0" (loops to frame 1).
-
-## Natural posture rule (director, CAST_AND_BRIEF.md 2369d772): applied
-No one kneels to work, wait or talk. MAIN's slaps (S01/S19) and waits, and A's tape, chalk and paint work, are heels-down squats
-bending at the hips; free hands rest on the knee or hang outside the thighs. MAIN stands for the S04 thumb gesture. The only
-knee contact left is MAIN's routine lie-down (stand → hands and knees → prone → push-up → stand). That is how a person gets
-down to lie flat, and the script asks for it ("he lay down"). Squats were checked from front, side and 3/4 (`checks/posture/`).
 
 ## Checks (on the final preview / packed file)
 | Check | Result |

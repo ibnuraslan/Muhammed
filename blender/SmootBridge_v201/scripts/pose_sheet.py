@@ -21,8 +21,6 @@ sc.view_settings.view_transform = 'AgX'
 G_ALL = ('ballR', 'ballL', 'heelR', 'heelL', 'kneeR', 'kneeL', 'palmR', 'palmL', 'elbowR', 'elbowL', 'chest', 'toeR', 'toeL')
 T = {
  'stand': (PS.stand(), PS.ORIENT_STAND(90)),
- 'squat': (PS.squat(), PS.ORIENT_STAND(90)),
- 'squat50': (PS.squat(lean=55), PS.ORIENT_STAND(90)),
  'kneel1': (PS.kneel1(), PS.ORIENT_STAND(90)),
  'allfours': (PS.allfours(), PS.ORIENT_PRONE(90)),
  'sphinx': (PS.sphinx(head=(0, -30, 0)), PS.ORIENT_PRONE(90)),
