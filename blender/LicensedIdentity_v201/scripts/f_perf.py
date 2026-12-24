@@ -237,24 +237,24 @@ PR.set_state(PH_LS, 1, 0); PR.set_state(PH_LS, 572, 1)
 # camera S2
 EL = eyes_of(LEAD); EE = eyes_of(EMP)
 EMS = OFF['emp_screen']
-ck(317, lambda f: OL(0.35, 0.335 + 0.30, DZ + 0.33), lambda f: OL(0.35, 0.335, DZ + 0.33), 45, 8)        # out of EMP's monitor (match of the booth monitor)
-ck(340, lambda f: OL(0.40, 0.335 + 0.62, DZ + 0.40), lambda f: OL(0.35, 0.335, DZ + 0.31), 40, 8)
+ck(317, lambda f: OL(0.35, 0.335 + 0.20, DZ + 0.33), lambda f: OL(0.35, 0.335, DZ + 0.33), 45, 8)        # out of EMP's monitor (match of the booth monitor)
+ck(340, lambda f: OL(0.70, 0.335 + 0.60, DZ + 0.52), lambda f: OL(0.35, 0.335, DZ + 0.31), 40, 8)   # up and out over EMP's shoulder (the straight pull-back went through it)
 ck(345, lambda f: LOC(OO, -0.32, 1.30, 1.62), rel(EL, (0, 0, -0.05)), 50, 2.8)                 # over EMP's soft shoulder onto LEAD
 ck(358, lambda f: LOC(OO, -0.24, 1.26, 1.60), rel(EL, (0, 0, -0.05)), 52, 2.8)
 ck(361, lambda f: LOC(OO, 0.55, -0.35, 1.05), lambda f: (sc.frame_set(f), TAB.matrix_world.translation + V((0, 0.05, 0.01)))[1], 40, 5.6)    # EMP's hand slides the tablet over
 ck(405, lambda f: LOC(OO, 0.35, -0.48, 1.08), lambda f: (sc.frame_set(f), TAB.matrix_world.translation + V((0, 0.02, 0.01)))[1], 40, 5.6)
 ck(406, lambda f: TAB_DESK + V((0.02, -0.27, 0.30)), lambda f: TAB_DESK + V((0, -0.05, 0.0)), 50, 8)   # tablet mock-ups
 ck(470, lambda f: TAB_DESK + V((-0.01, -0.21, 0.24)), lambda f: TAB_DESK + V((0, -0.05, 0.0)), 50, 8)
-ck(471, rel(EL, (0.30, 0.95, -0.10)), rel(EL, (0, 0, -0.02)), 60, 2.8)                            # LEAD's face push-in
-ck(515, rel(EL, (0.12, 0.62, -0.06)), rel(EL, (0, 0, -0.02)), 65, 2.8)
+ck(471, rel(EL, (-0.26, 0.72, -0.06)), rel(EL, (0, 0, -0.02)), 60, 2.8)   # beside EMP's monitor (the old start was inside it: blue blur)                            # LEAD's face push-in
+ck(515, rel(EL, (-0.14, 0.56, -0.05)), rel(EL, (0, 0, -0.02)), 65, 2.8)
 ck(516, lambda f: TAB_DESK + V((-0.25, -0.30, 0.38)), lambda f: TAB_DESK + V((0, -0.02, 0.07)), 35, 8)   # "+$" pops
 ck(560, lambda f: TAB_DESK + V((-0.18, -0.24, 0.30)), lambda f: TAB_DESK + V((0, -0.02, 0.09)), 35, 8)
 ck(561, lambda f: PH_L.location + V((0.10, -0.14, 0.16)), lambda f: PH_L.location, 50, 8)          # pay counter on his phone
 ck(610, lambda f: PH_L.location + V((0.07, -0.10, 0.13)), lambda f: PH_L.location, 50, 8)
 ck(611, lambda f: TAB_DESK + V((0.28, -0.12, 0.30)), lambda f: TAB_DESK + V((0, -0.06, 0.02)), 40, 8)    # fingertip signature
 ck(660, lambda f: TAB_DESK + V((0.22, -0.08, 0.26)), lambda f: TAB_DESK + V((0.01, -0.06, 0.02)), 42, 8)
-ck(661, rel(EL, (0.40, 0.85, 0.05)), rel(EL, (0, 0, -0.03)), 55, 2.8)                              # grin + nod
-ck(688, rel(EL, (0.30, 0.70, 0.04)), rel(EL, (0, 0, -0.03)), 58, 2.8)
+ck(661, rel(EL, (-0.30, 0.80, 0.05)), rel(EL, (0, 0, -0.03)), 55, 2.8)                              # grin + nod
+ck(688, rel(EL, (-0.22, 0.66, 0.04)), rel(EL, (0, 0, -0.03)), 58, 2.8)
 W0 = OFF['WALL'][0][1]
 ck(690, lambda f: LOC(OO, -0.6, 0.9, 1.6), obj_at(W0), 30, 8)                                      # whip onto the AURA wall ad
 ck(703, obj_at(W0, (0, -0.40, 0)), obj_at(W0), 40, 8)
