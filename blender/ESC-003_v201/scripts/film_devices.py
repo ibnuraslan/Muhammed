@@ -344,15 +344,15 @@ for i in range(8):
     ring(f'PoolRing{i}', c_ + V((0, 0, 0.7)), 6.2, LIME, 4850 + i * 5, 4990, 0.06, 8.0)
     POOLS.append(root_)
 # +20,000,000 L counter over the pools, and the honest note
-M_CNT = emat('CountLime', '#C8FF5A', 5.0)
-cnt, cnt_key = gn_text('LitresCounter', ['+', ('num', 'mil', 0), ',000,000 L'], 1.5, M_CNT)
-cnt.location = (14.0, -1.5, 75.0 + 4.2); cnt.rotation_euler = (math.radians(90), 0, math.radians(-90))
+M_CNT = mat_basic('CountInk', '#14263A', 0.5)     # dark ink: reads on the pale sea
+cnt, cnt_key = gn_text('LitresCounter', ['+', ('num', 'mil', 0), ',000,000 L'], 2.6, M_CNT)
+cnt.location = (22.0, 2.0, 75.0 + 6.5); cnt.rotation_euler = (math.radians(80), 0, math.radians(-62))
 for f in range(4690, 4760, 2):
     cnt_key(f, mil=float(max(1, min(20, round((f - 4692) / 60 * 20)))))
 const_interp(cnt); show_ranges(cnt, [(4690, 5000)])
 note = OB.new('NoteMM', bpy.data.curves.new('NoteMM', 'FONT')); C_DEV.objects.link(note)
-note.data.body = 'level +0.3 mm'; note.data.font = logo_font; note.data.size = 0.6; note.data.align_x = 'CENTER'
-note.data.materials.append(emat('NoteW', '#FFFFFF', 3.0)); note.location = (14.0, -1.5, 75.0 + 3.0); note.rotation_euler = (math.radians(90), 0, math.radians(-90))
+note.data.body = 'level +0.3 mm'; note.data.font = logo_font; note.data.size = 1.0; note.data.align_x = 'CENTER'
+note.data.materials.append(mat_basic('NoteInk', '#14263A', 0.5)); note.location = (22.0, 2.0, 75.0 + 4.6); note.rotation_euler = (math.radians(80), 0, math.radians(-62))
 no_shadow(note); show_ranges(note, [(4760, 5000)])
 
 # ================================================================== the boat's logo decal (hull side, faces the camera side +Y)

@@ -39,3 +39,15 @@
 helper R4 done (frames 3637-4843 -> segments/seg_3637_4843.mkv, 604 frames, 540x960, 30 fps, ffv1, ~2.2 s/frame, exit 0). 3 random frames (f3841, f3909, f4603) checked by eye: no black, pink/missing-texture or firefly frames. NOTE: the segment is 240 MB, over GitHub's 100 MB limit (plain push was refused), so it is pushed via Git LFS: .gitattributes now tracks blender/ESC-003_v201/segments/seg_*.mkv. Run `git lfs pull` after fetching.
 - helper R2 done (seg_1213_2423.mkv, 606 frames, LFS; spot-checked f1417/f1891/f2311 clean; rendered from the .blend before the 658d48a repack, which says R2 is unaffected)
 - helper R3 done (seg_2425_3635.mkv, 606 frames, 540x960, 30 fps, ffv1, ~4.5 s/frame at default threads, exit 0, LFS 276 MB). 3 random frames (f2629, f2875, f3391) checked by eye: no black, pink/missing-texture or firefly frames. Rendered from the .blend before the 658d48a repack (its changes are at f150/220 and the manhole at f905; R3 unaffected). NOTE for the watch pass: at f3391 the "75 m DOWN" depth inset is cut off at the right frame edge (scale labels truncated), possibly mid slide-in; check it moving.
+
+## 00:45 UTC Dec 24: split render done, watching + range fixes
+- Split render (director protocol): R1 rendered here; helpers pushed R2 (1213-2423), R3 (2425-3635), R4 (3637-4843) as ffv1 segments (LFS).
+  All 2422 preview frames present (606/606/606/604).
+- Watched every contact page (R1 first-pass, R2-R4 from the segments). Fixed and re-rendered here from the repacked file:
+  - f101-299 rewind: ~1.5 s of near-empty yellow sea -> the camera now frames the ESB facade on the way down.
+  - f501-639 "sewers": the manhole cover sat 3 cm under the asphalt (invisible) -> on top, rim reads.
+  - f1101-1611 S4/S5: a near-static 3 s aerial -> moving push/orbit; MAIN half out of frame at the START button -> full figure + button.
+  - f3771-4215 S12 pools: tiny MAIN, pale pools, invisible litre counter -> higher moving camera over the 2x4 pool grid, dark-ink counter.
+  Splice points checked for continuity (frame-to-frame RMSE has no spikes).
+- Not changed (judged acceptable): brief whip frames (horizon at the roof transfer ~0.4 s, wall face ~0.25 s), the long rise holds
+  (the facades scroll, so the frame is never static).
