@@ -40,9 +40,9 @@ ck(3, 700, E + V((-40, -250, 40)), E, 35, 8)
 ck(3, 797, E + V((55, -248, 30)), E, 35, 8)
 # ---- S4 one giant line, cut (798-1085)
 ck(4, 798, E + V((62, -247, 29)), E + V((4, 0, 0)), 35, 8)
-ck(4, 815, E + V((115, -330, 30)), E + V((60, -70, 0)), 30, 8)     # Earth centre-left, the line runs out to the right across the frame
-ck(4, 870, E + V((180, -300, 24)), E + V((125, -70, 0)), 30, 8)   # v202: a real travel along the line (no static hold)
-ck(4, 940, E + V((250, -270, 16)), E + V((195, -70, 0)), 30, 8)
+ck(4, 815, E + V((330, -100, 25)), E + V((0, -70, 0)), 35, 8)    # v202: dolly toward Earth along the line - Earth large ahead, the line rushing at the lens
+ck(4, 870, E + V((290, -100, 20)), E + V((0, -70, 0)), 35, 8)
+ck(4, 940, E + V((240, -98, 16)), E + V((10, -75, 0)), 35, 8)
 ck(4, 980, E + V((125, -470, 55)), E + V((120, -60, 0)), 30, 8)    # the whole cut line, Earth still in frame left
 ck(4, 1085, E + V((128, -475, 55)), E + V((122, -60, 0)), 30, 8)
 # ---- S5 a piece for everyone (1086-1289): sparks fall; dive into the clouds; the stadium; the spool lands
