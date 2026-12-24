@@ -1,8 +1,8 @@
-# SETTINGS: SmootBridge_v201 (C29 "A College Student Became A Unit Of Measurement")
+# SETTINGS: SmootBridge_v202 (C29 "A College Student Became A Unit Of Measurement")
 
 | Setting | Value |
 |---|---|
-| File | `SmootBridge_v201_60fps.blend` (90 MB, everything packed incl. the VO; no external libraries) |
+| File | `SmootBridge_v202_60fps.blend` (90 MB, everything packed incl. the VO; no external libraries) |
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
 | **Frame range** | **1 – 2820** (47.0 s; VO speech ends at 45.8 s ≈ f2748, the action + logo tail runs to f2820 and loops to f1) |
@@ -12,7 +12,7 @@
 | Motion blur | on, shutter 0.5, position START (camera keys are CONSTANT on the last frame of every set-up: no blur across a jump) |
 | Colour | AgX, look "AgX - Medium High Contrast", exposure −0.6 |
 | Compositor | on: highlight outlines/fills by object index, Fog Glow on emissives, S-curve, saturation 1.0; compositor device CPU |
-| Output | PNG 8-bit RGB → `//render/SmootBridge_v201_####.png` |
+| Output | PNG 8-bit RGB → `//render/SmootBridge_v202_####.png` |
 | Camera | `FilmCam` (one camera, keyed every frame); the HUD counters are children of the camera |
 
 ## Render notes

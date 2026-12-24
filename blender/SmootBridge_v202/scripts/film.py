@@ -414,4 +414,21 @@ for f, s, p in ((1, 'L', 'relaxed'), (1, 'R', 'relaxed'), (30, 'L', 'fist'), (60
     HF.grip(YB.rig, f, s, p)
 vis(YB.meshes, [(1, 121), (317, 437), (559, 686), (1374, 1522)])
 
+# teleports (a character re-placed between set-ups): CONSTANT on the frame before the jump, so START-shutter motion blur never
+# smears the body across the gap (f2255: MAIN railing -> stack base rendered as an empty frame once the whip there became a cut)
+def hold_teleports(rig, thr=0.3):
+    fcs = list(iter_fcurves(rig.animation_data.action))
+    hip = [fc for fc in fcs if fc.data_path.endswith('"].location') and 'Hips' in fc.data_path]
+    jumps = set()
+    for fc in hip:
+        kp = fc.keyframe_points
+        d = [abs(kp[i + 1].co.y - kp[i].co.y) for i in range(len(kp) - 1)]
+        for i in range(1, len(d) - 1):   # an isolated jump (quiet frames on both sides), not a fast move or a hidden glide
+            if d[i] > thr and d[i - 1] < thr / 4 and d[i + 1] < thr / 4: jumps.add(int(round(kp[i].co.x)))
+    for fc in fcs:
+        for k_ in fc.keyframe_points:
+            if int(round(k_.co.x)) in jumps: k_.interpolation = 'CONSTANT'
+    print('TELEPORT_HOLDS', rig.name, sorted(jumps), flush=True)
+for rg_ in (M.rig, YA.rig, YB.rig): hold_teleports(rg_)
+
 exec(open(os.path.join(HERE, 'film_props.py')).read())

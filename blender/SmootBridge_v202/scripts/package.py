@@ -17,7 +17,7 @@ sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounc
 r.use_motion_blur = True; r.motion_blur_shutter = 0.5
 r.use_persistent_data = True; r.use_compositing = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
-r.filepath = '//render/SmootBridge_v201_'
+r.filepath = '//render/SmootBridge_v202_'
 r.use_stamp = False
 # compositor sizes are in pixels: the film was tuned at 1080 wide
 for n in sc.compositing_node_group.nodes:
@@ -67,7 +67,8 @@ for o in bpy.data.objects:
     n0 = n1 = 0
     for fc in iter_fcurves(o.animation_data.action):
         kp = fc.keyframe_points; n0 += len(kp)
-        rm = [i for i, k in enumerate(kp) if int(round(k.co.x)) % 2 == 0 and k.interpolation == 'LINEAR']
+        rm = [i for i, k in enumerate(kp) if int(round(k.co.x)) % 2 == 0 and k.interpolation == 'LINEAR'
+              and not (i > 0 and kp[i - 1].interpolation == 'CONSTANT')]   # keep the key after a teleport hold (else the hold runs one frame into the next set-up)
         for i in reversed(rm): kp.remove(kp[i], fast=True)
         fc.update(); n1 += len(kp)
     print('thinned keys', o.name, n0, '->', n1)

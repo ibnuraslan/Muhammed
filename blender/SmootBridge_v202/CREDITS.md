@@ -1,4 +1,4 @@
-# C29 SmootBridge v201: asset credits
+# C29 SmootBridge v202 (_v2): asset credits
 
 ## CC BY 4.0 (Sketchfab, downloaded via the Objaverse mirror). The credit line is required in the video description.
 | Asset | Author | Source |
