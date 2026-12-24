@@ -1,0 +1,44 @@
+# WTF-010_v202: "A Robot Powered by Living Muscle" (TRUE WTF sheet, Dec 23)
+
+**Status: built and preview WATCHED start to finish (every preview frame, plus 0.2 s caption pages of the final MP4). NOT client-approved: director review first. Nothing has been sent to the client.**
+
+## v202 (director review of v201, Dec 24 21:15): changes
+- f106-151: the tank's glass band no longer smears across MAIN. B2 now looks down into the open tank from above the rim, so there is no
+  glass between the lens and the robot and no torso behind it. Both fin tails read clearly.
+- B10 (f1643-1720): the camera pulls back so MAIN's face is in shot while he presses the logo-box button (the logo still reads).
+- CC-BY end card: not needed. This film uses no CC-BY assets: Poly Haven models and Freesound SFX are all CC0, and the rest is procedural.
+- Only the affected frames were re-rendered (f97-289, f1547-1749); everything else is the watched v201 render. v201 is kept untouched.
+
+## Files
+- `WTF-010_v202_60fps.blend`: packed RenderStreet file (1080x1920, 60 fps, frames 1-2085). See `SETTINGS.md`.
+- `WTF-010_v202_VO.mp3`: the client's VO (identical to `blender/director/vo/WTF-010_VO.mp3`). `TIMING.md`: beat frames.
+- `WTF-010_v202_preview.mp4` (540x960, 30 fps, 34.77 s) / `WTF-010_v202_2K.mp4` (1440x2560 upscale): VO, SFX and the fixed-style captions. Preview render: 3 spp + OIDN, no motion blur (the .blend keeps the final farm settings).
+- `CREDITS.md`: Poly Haven CC0 models and Freesound CC0 SFX. `STATUS.md`: build log. `RENDER_READY.md`: split-render ranges.
+- `scripts/`: `set.py` (lab set + story props) -> `film.py` (+ `base.py`, `char.py`, `camera.py`) rebuild the film in ~5 s from
+  the rig file; `render_range.py` / `../render_range.sh` (preview segments), `captions.py`, `mix_sfx.py`, `assemble.sh`.
+- Plan: `blender/director/plans/WTF-010_PLAN.md` (Visual Storytelling Director, audited).
+
+## Story on screen
+MAIN (lead scientist, blue latex gloves) claps -> the tiny soft robot in the tank starts swimming -> not a motor (a DC motor on the bench) ->
+its two fin tails are driven by the living muscle strip on its back -> two muscle strips grown in a petri dish, joined on a white flexible
+frame, contracting against each other -> a week time-lapse (clock spins, day-pad pages flip), the strips thicken -> hands off (open palms)
+-> tweezers lay the trained strip on a new robot -> palm on the stimulator button, a cyan pulse runs down the cable, the field plates glow,
+the robot turns -> it races past its pale untrained twin -> MAIN nods, hands rising to clap again (loop).
+
+## Checks
+| Check | Result |
+|---|---|
+| Cast-rig limb check (arm vs torso, L vs R arm, hands vs box and desk), every 6th frame | **0 hits** (`checks/rig_limb_check.json`) |
+| style_check.py (15 frames across the film) | **PASS 4/5** (`checks/style_check.txt`) |
+| Packed / factory-startup / camera / range / VO strip | PASS (no unpacked images, no libraries) |
+| Watched | every one of the 1043 preview frames (contact pages during the render), plus 0.2 s pages of the final MP4 with captions (`checks/preview_contact_*.jpg`) |
+| Audio | VO + 48 CC0 SFX cues on visible actions, no constant bed, peak -6.1 dBFS |
+| Hook | f1 opens on MAIN mid-action (hands rising to clap), camera pushing in; bright frame |
+| Credit line | none (every asset is CC0) |
+
+## Render check: PASS
+- Opened with `--factory-startup` from the packed file: no missing files, no libraries, all images and the VO packed, camera `FilmCam`,
+  1080x1920 @ 100%, 60 fps, frames 1-2085, compositor on CPU.
+- 3 test frames at full resolution (f1, f1043, f2085; 16 spp for the check): none black, empty or pink. Mean RGB about (125,153,127),
+  (109,150,142), (109,148,140). Sheet: `checks/render_check_f1_f1043_f2085.jpg`. Measured ~150 s/frame at 16 spp on a 4-core CPU
+  container; the farm settings (64 spp adaptive) will be slower per frame on CPU, so time them on the farm's test frame.
