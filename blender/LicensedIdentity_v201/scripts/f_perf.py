@@ -152,8 +152,8 @@ ck(41, obj_at(CL, (-0.60, 0.26, 0.20)), rel(E_, (0, 0, -0.03)), 75, 4)        # 
 ck(78, obj_at(CL, (-0.58, 0.10, 0.22)), rel(E_, (0, 0, -0.03)), 78, 4)
 ck(81, rel(E_, (0.95, -0.42, -0.28)), rel(E_, (0, 0, -0.08)), 50, 2.8)
 ck(124, rel(E_, (0.92, 0.30, -0.22)), rel(E_, (0, 0, -0.08)), 52, 2.8)
-ck(126, lambda f: LOC(BO, 0.80, -0.78, 0.48), lambda f: LOC(BO, 0.0, -0.02, 0.66), 32, 4)    # fists on the stool edge + knees
-ck(160, lambda f: LOC(BO, 0.82, -0.62, 0.58), lambda f: LOC(BO, 0.0, -0.02, 0.78), 32, 4)
+ck(126, lambda f: LOC(BO, 0.92, -0.88, 0.72), lambda f: LOC(BO, 0.0, -0.02, 0.90), 32, 4)    # fists on the stool edge + knees
+ck(160, lambda f: LOC(BO, 0.95, -0.72, 0.82), lambda f: LOC(BO, 0.0, -0.02, 1.00), 32, 4)
 ck(170, lambda f: LOC(BO, 0.60, -0.45, 0.80), rel(E_, (0, 0, -0.1)), 40, 4)
 ck(171, lambda f: LOC(BO, 0.55, 0.05, 2.45), lambda f: LOC(BO, 0.0, 0.0, 1.0), 22, 6)            # top-down rise, halo of copies
 ck(214, lambda f: LOC(BO, 0.25, 0.10, 3.25), lambda f: LOC(BO, 0.0, 0.0, 1.0), 20, 6)
@@ -161,6 +161,15 @@ ck(216, rel(E_, (0.06, -0.46, 0.01)), rel(E_, (0, 0, -0.01)), 70, 2.8)          
 ck(258, rel(E_, (0.34, -0.30, 0.0)), rel(E_, (0, 0, -0.01)), 70, 2.8)
 MON = OB.get('CartMonitor')
 mon_c = (MON.matrix_world @ V((0, 0, 0.28))) if MON else LOC(BO, -0.6, 2.9, 1.28)
+# the GLB origin is off-centre: aim at the monitor's real (bounding-box) centre, so the push ends ON the screen, not beside the body
+MON_EXT = 0.035
+if MON:
+    vl.update(); _bb = [m_.matrix_world @ V(c_) for m_ in [MON] + list(MON.children_recursive) if m_.type == 'MESH' for c_ in m_.bound_box]
+    if _bb:
+        _lo = V(map(min, *_bb)); _hi = V(map(max, *_bb)); mon_c = (_lo + _hi) / 2 + V((0, 0, 0.04))
+        _dd = LOC(BO, 0.9, 1.0, 1.45) - mon_c; _dd.z = 0; _dd.normalize()
+        MON_EXT = max(_dd.dot(c_ - mon_c) for c_ in _bb) + 0.006
+        print('MONITOR centre', tuple(round(x, 2) for x in mon_c), 'front', round(MON_EXT, 3))
 ck(261, lambda f: LOC(BO, 0.9, 1.0, 1.45), lambda f, m=mon_c: m, 35, 5.6)                        # push toward the monitor
 ck(316, lambda f, m=mon_c: m + (LOC(BO, 0.9, 1.0, 1.45) - m).normalized() * 0.42, lambda f, m=mon_c: m, 40, 8)
 for nm, loc, e, col in (('CartLight', LOC(BO, -0.4, 2.6, 2.4), 140, '#CFE6FF'), ('CartLight2', LOC(BO, 0.6, 3.4, 1.6), 60, '#FFE2C4')):
@@ -169,7 +178,7 @@ for nm, loc, e, col in (('CartLight', LOC(BO, -0.4, 2.6, 2.4), 140, '#CFE6FF'), 
 # screen on the booth cart monitor (same face-mesh image as EMP's monitor: the S1 -> S2 portal match)
 from set_office import plane_uv, img_mat
 _d = (LOC(BO, 0.9, 1.0, 1.45) - mon_c); _d.z = 0; _d.normalize()
-BMS = plane_uv('BoothMonitorScreen', 0.56, 0.32, C_BOOTH); BMS.location = mon_c + _d * 0.035
+BMS = plane_uv('BoothMonitorScreen', 0.56, 0.32, C_BOOTH); BMS.location = mon_c + _d * MON_EXT
 BMS.rotation_euler = (0, 0, math.atan2(_d.y, _d.x) + math.radians(90))
 BMS.data.materials.append(img_mat('BoothMonitorScreen_m', U('emp_monitor.png'), emit=2.4))
 # =====================================================================================================================
