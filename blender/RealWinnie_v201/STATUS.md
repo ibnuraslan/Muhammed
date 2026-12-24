@@ -115,3 +115,10 @@ Faults and fixes (build v10, md5 1132d438…):
 - Checks on the v14 package: open PASS, seat check 0, cast-rig limb check 0 (460 frames). v15 package building.
 - Preview display curve: frames 353–399 were the only ones rendered without the curve; it is now baked in, and the assembly no longer
   applies it a second time (every frame gets it exactly once).
+
+## 00:25 UTC: hook re-staged again (measured, not guessed)
+- Watched the v13/v14 hook render: over the right shoulder the hunter fell out of frame (f15–59) and the mother read as a dark lump
+  on the log; my earlier check had used rest-pose bounds. Now measured on the posed meshes and solved: the camera sits high behind
+  him just right of the head→bear line (lens 40–43), so his cap + shoulder + rifle hold the lower left and the bear is mid-frame
+  (projected x 0.30–0.70, 100 % in frame, f19–61), then lifts out past his right shoulder (≥0.6 m clear) into the move to the log
+  (build v16). f13–240 re-rendering. Everything else unchanged.

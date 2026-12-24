@@ -1156,9 +1156,14 @@ ck(1, 1, f1 + V((0.55, 0.05, 0.02)), f1 + V((0, 0.05, -0.02)), 50, 8)
 ck(1, 8, f1 + V((0.50, 0.04, 0.02)), f1 + V((0, 0.05, -0.02)), 52, 8)
 ck(1, 12, f1 + V((0.55, 0.0, 0.08)), f1 + V((0, 0.08, 0.02)), 50, 8)
 MOTH_C = LOGP + V((1.9, 0.8, 0.35))
-ck(1, 22, f1 + V((0.45, -0.75, 0.12)), MOTH_C, 30, 8)      # over his RIGHT shoulder: head + rifle frame-left, the mother clear
-ck(1, 45, f1 + V((0.55, -1.0, 0.10)), MOTH_C, 32, 8)
-ck(1, 70, H1 + V((1.9, 3.0, 1.1)), MOTH_C, 40, 8)           # passes outside his right arm (>0.8 m), never through him
+# hook (measured on the posed meshes): the lying mother's body centre BC is 9.8 m from his head; the camera sits high behind
+# him, just right of the head->bear line, so his cap + shoulder + rifle frame the lower left and the bear sits mid-frame above it
+BC = LOGP + V((2.08, 0.2, 0.25))
+_u = (BC - f1); _u.z = 0; _u.normalize(); _rt = V((_u.y, -_u.x, 0))
+ck(1, 22, f1 + _rt * 0.15 - _u * 0.90 + V((0, 0, 0.35)), BC, 40, 8)
+ck(1, 45, f1 + _rt * 0.20 - _u * 0.75 + V((0, 0, 0.30)), BC, 43, 8)
+ck(1, 58, f1 + _rt * 0.70 + _u * 0.05 + V((0, 0, 0.45)), BC, 40, 8)      # lifts out past his right shoulder (>0.5 m clear)
+ck(1, 72, H1 + V((1.9, 3.0, 1.1)), MOTH_C, 40, 8)
 ck(1, 94, LOGP + V((1.2, -3.0, 1.0)), MOTH_C, 32, 8)
 # --- B2 orbit round the mother (flank, still) at snow level; the cub pops up behind her
 ck(2, 95, LOGP + V((1.15, -2.9, 1.0)), MOTH_C, 32, 8)
