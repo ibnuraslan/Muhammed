@@ -11,7 +11,7 @@
 | Light paths | max 6, diffuse 3, glossy 3, transmission 6, transparent 12; caustics off |
 | Motion blur | on, shutter 0.3 (camera keyed every frame as quaternions) |
 | Depth of field | off (everything sharp, client rule: no blur) |
-| Colour | AgX, look "Punchy", exposure +0.35 |
+| Colour | AgX, look "Punchy", exposure +0.5, display S-curve (0.25→0.185, 0.75→0.855) for the style gate |
 | Output | PNG 8-bit RGB → `//render/WTF013_####.png` |
 | Camera | `FilmCam` (one camera; hard jumps are 2-frame whips) |
 

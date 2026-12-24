@@ -83,6 +83,9 @@ sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 6
 sc.cycles.transparent_max_bounces = 12; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 r.use_motion_blur = True; r.motion_blur_shutter = 0.3
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.35
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.5
+# style-gate S-curve (display curve, applies to every render of this file)
+vs = sc.view_settings; vs.use_curve_mapping = True; cmap = vs.curve_mapping; cv = cmap.curves[3]
+cv.points.new(0.25, 0.185); cv.points.new(0.75, 0.855); cmap.update()
 r.image_settings.file_format = 'PNG'; sc.render.filepath = '//render/WTF013_####.png'
 print('CAMERA_DONE')
