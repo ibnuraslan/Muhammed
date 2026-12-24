@@ -216,3 +216,5 @@ Faults and fixes (build v10, md5 1132d438…):
   its rig. This also hit the hunter in every earlier package where Mesh_0 was decimated (_v2 and _v3 included): in the client's
   render he would have stood in rest pose. Fixed: rigged meshes are decimated by applying DECIMATE as the first modifier on a real
   user object (groups kept: 23/23). Package v34 93.2 MB. Bedroom end re-aimed on Christopher (build v33).
+- 15:20 UTC v4 pushed: package v34 (93.2 MB, md5 0a2ddf430da2b44cf422d8bcc6b7fbb2): open PASS, seat 0, limb 0, full-res check PASS
+  (f31, f275, f2221, f2281 match the preview). Preview + 2K watched; style PASS 5/5; audio peak −6.5 dB. v3 files replaced.

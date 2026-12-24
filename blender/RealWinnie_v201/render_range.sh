@@ -8,7 +8,7 @@ START=$1; END=$2; T=${3:-$(nproc)}
 D=$(cd "$(dirname "$0")" && pwd)
 BL=${BLENDER:-/opt/blender/blender-5.2.2-linux-x64/blender}
 OUT="$D/segments/frames_${START}_${END}"; mkdir -p "$OUT" "$D/segments"
-NOCURVE=1 "$BL" -b "$D/RealWinnie_v201_60fps_v3.blend" -t "$T" --python "$D/scripts/set_render.py" -- "$OUT" 4 "$START" "$END"
+NOCURVE=1 "$BL" -b "$D/RealWinnie_v201_60fps_v4.blend" -t "$T" --python "$D/scripts/set_render.py" -- "$OUT" 4 "$START" "$END"
 S0=$(( START % 2 == 1 ? START : START + 1 ))
 ffmpeg -v error -y -framerate 30 -pattern_type glob -i "$OUT/f_*.jpg" -c:v ffv1 -level 3 -pix_fmt yuv444p "$D/segments/seg_${START}_${END}.mkv"
 N=$(ls "$OUT"/f_*.jpg | wc -l); E=$(( (END - S0) / 2 + 1 ))
