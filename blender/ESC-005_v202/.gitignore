@@ -1,0 +1,5 @@
+ESC-005_v202_60fps.blend
+segments/frames_*/
+*.blend1
+segments/*.mkv
+*.blend.new
