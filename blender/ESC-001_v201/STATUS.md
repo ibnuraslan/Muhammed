@@ -58,3 +58,10 @@
   lintel filled the lens with the trailer for ~0.6 s, and f1005 rendered black (lens inside geometry on that path) → shot split:
   a whip out of the dock lands on a new shot already above the yard. Verified at low res (f800–1025 clean, 3/4 face at the dock).
   Redo list: f237–605, f791–905, f880–1115.
+
+## 02:15 UTC
+- Range 2 done (seg_845_1687, 01:51); range 3 (1689–2531) rendering. Watched f1207–1787: truck pulls away, B09 ground-level
+  miniature road, the floor-map reveal (heels-down squat by the DC pin, posture rule OK), the trail, the gap at Miami + "almost"
+  pinch, the shrug, the board rack. Faults fixed: the top-down walk showed only the back of his head for ~1.3 s (camera now in
+  front of him, face + trail), and his face sat half off the left edge in the board rack (reframed). Both verified at low res.
+  Redo list: f237–605, f791–905, f880–1115, f1515–1610, f1715–1800.

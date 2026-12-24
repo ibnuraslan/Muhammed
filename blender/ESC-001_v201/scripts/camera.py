@@ -83,15 +83,18 @@ ck(3, 1627, V((DCX - 1.25, DCY - 0.85, 1.05)), FACE_P(1627), 34, 5.6)
 for f in range(1640, 1792, 16):                                               # top-down beside the growing line
     hp = PA(min(S_END, head(f)), 0.0, 0.0)
     mx_ = hp if f < 1672 else (hp + GROOT.location.copy() * 0)
-    if f >= 1680: sc.frame_set(f); vl.update(); hp = GROOT.matrix_world.translation.copy() + V((-0.2, -0.5, 0)); hp.z = 0.0
-    ck(3, f, hp + V((0.15, 1.1, 2.0)), hp + V((0.0, -0.3, 0.0)), 24, 8)
+    if f >= 1672:      # in front of him (he walks -Y), on his east side: face + the truck line on his right + the trail
+        sc.frame_set(f); vl.update(); hp = GROOT.matrix_world.translation.copy() + V((-0.25, 0.0, 0)); hp.z = 0.0
+        ck(3, f, hp + V((0.85, -1.7, 1.85)), hp + V((0.0, 0.1, 0.55)), 24, 8)
+    else:
+        ck(3, f, hp + V((0.15, 1.2, 2.6)), hp + V((0.0, -0.3, 0.0)), 24, 8)
 ck(3, 1800, V((WX1 + 1.0, WY1 + 0.2, 3.4)), (V((WX1, WY1, 0)) + MIA_P) / 2, 24, 8)
 ck(3, 1827, V((WX1 + 0.9, WY1 - 1.4, 2.3)), (V((WX1, WY1, 0.6)) + MIA_P) / 2, 26, 8)
 MB = V((WX1, WY1, 0)); UB = (MB - V((BOARD_P.x, BOARD_P.y, 0))).normalized(); PB = V((-UB.y, UB.x, 0))
 ck(3, 1851, MB + UB * 3.0 + PB * 0.35 + V((0, 0, 1.45)), FACE_P(1851), 32, 5.6)       # push in on the board line, he turns to the lens
 ck(3, 1930, MB + UB * 1.8 + PB * 0.35 + V((0, 0, 1.40)), FACE_P(1930), 40, 5.6)
-ck(3, 1965, MB + UB * 1.7 + PB * 0.30 + V((0, 0, 1.22)), BOARD_P + V((0, 0, -0.6)), 35, 8)   # rack to the TALLY behind him
-ck(3, 2005, MB + UB * 1.5 + PB * 0.30 + V((0, 0, 1.20)), BOARD_P + V((0, 0, -0.6)), 38, 8)
+ck(3, 1965, MB + UB * 1.75 + PB * 0.12 + V((0, 0, 1.20)), BOARD_P + V((0, 0, -0.9)), 32, 8)   # rack to the TALLY behind him
+ck(3, 2005, MB + UB * 1.6 + PB * 0.12 + V((0, 0, 1.18)), BOARD_P + V((0, 0, -0.9)), 34, 8)
 ck(3, 2040, MB + UB * 1.4 + PB * 0.40 + V((0, 0, 1.40)), FACE_P(2029), 44, 5.6)
 # ---------------------------------------------------------------- S4: the lone reader -> stands -> the field -> calendar -> podium
 ck(4, 2041, V((-19.35, 1.10, 1.50)), CHEST(2060) + V((0.0, 0, 0.18)), 28, 5.6)       # front 3/4 (desk-wall gap)
