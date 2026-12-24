@@ -108,3 +108,11 @@ written (brief instruction). The client should confirm the title, or send the in
     wide), now gone. Also fixed: B02 camera passing through the 5 FT sign (f515–519, lens blocker).
 - Package rebuilt and swapped. Re-render queue (this session): R1 frames 199–421 + 495–1510 (≈00:38–01:25), then R3 fix
   range 4101–4530 (spliced into R3), then R2, then R4 (15 fps if after 02:00). Helper R2/R4 still welcome: check segments/.
+
+## 01:25 UTC Dec 24 (T+5:20)
+- Watched R1 to f845: the B02 "GIANT WALL" push looked at the berm's shadowed inner face (~2.5 s of a near-black slab)
+  and B03 looked up at a featureless slab → both now filmed from the sunlit outer side and from above the berm top (pit,
+  diggers and MAIN in frame); berm segments got end caps (a slumped neighbour exposed an open end = black dome).
+  Package rebuilt and swapped (R3 check frame unchanged, RMSE 2.7). R1 re-rendering from f701 (≈02:00 UTC).
+- Queue after R1: R3 fix 4081–4530 (30 fps, ≈02:20), then R2 and R4 at **15 fps** (every 4th frame) to land near the
+  deadline unless a helper pushes them first. The preview will then play R2/R4 at 15 fps (frames repeated) — flagged.
