@@ -66,6 +66,7 @@ W_CHAIR = (20.80, 0.75, 0.14, 180)        # exam armchair, facing the doctor (-X
 M_STOOL = (19.45, 0.75, 0.0, 0)           # exam stool, facing her (+X)
 M_DESK = (18.64, 1.70, 0.0, 90)           # standing at the desk, facing it (+Y): dish and globe in front of him
 W.stance(1, *W_BATH); W.stance(413, *W_CHAIR); W.stance(1672, *W_BATH)
+W.rest('R', 1672); W.rest('L', 1672)
 W.legs(1, 'stand'); W.legs(412, 'stand'); W.legs(413, 'sit_w'); W.legs(1671, 'sit_w'); W.legs(1672, 'stand'); W.legs(FEND, 'stand')
 M.stance(1, *M_STOOL); M.stance(758, *M_DESK); M.stance(1431, *M_STOOL)
 M.legs(1, 'sit_stool'); M.legs(757, 'sit_stool'); M.legs(758, 'stand_w'); M.legs(1430, 'stand_w'); M.legs(1431, 'sit_stool'); M.legs(FEND, 'sit_stool')
@@ -74,8 +75,8 @@ M.legs(1, 'sit_stool'); M.legs(757, 'sit_stool'); M.legs(758, 'stand_w'); M.legs
 W.rest('R', 1); W.rest('L', 1)
 # S1 flinch: shoulders up, head jerks back + tilts, the right eye squeezes; then she leans to the mirror (S2)
 for f, a in ((1, (2, -6, 4, 6)), (20, (0, -10, 8, 9)), (45, (1, -4, 2, 4)), (73, (0, -9, 10, 8)), (95, (2, -3, 4, 3)),
-             (130, (3, 0, -2, 0)), (160, (4, 2, 4, -2)), (196, (8, 4, 2, 0)), (240, (13, 6, 0, -2)), (280, (16, 8, -2, -3)),
-             (335, (17, 9, -3, -2))):
+             (130, (3, -2, -2, 0)), (160, (4, -2, 4, -2)), (196, (6, -3, 2, 0)), (240, (9, -6, 0, -2)), (280, (11, -7, -2, -3)),
+             (335, (12, -7, -3, -2))):
     W.body(f, *a)
 for f, a in ((1766, (6, -2, 2, 2)), (1784, (1, -9, 9, 8)), (1800, (2, -6, 4, 6))):
     W.body(f, *a)
@@ -220,7 +221,7 @@ def tip_at(f):
     if f <= 668: return SLIT_P
     p = min(1.0, (f - 668) / 44.0); p = p * p * (3 - 2 * p)
     q = max(0.0, (f - 712) / 45.0)
-    return SLIT_P + TIPDIR * (WLEN * 1.02 * p + 0.10 * q) + V((0, 0, 0.12 * q * q))
+    return SLIT_P + TIPDIR * (WLEN * 1.02 * p + 0.025 * q) + V((0, 0, 0.03 * q))
 def extract_pts(f):
     p = min(1.0, max(0.0, (f - 668) / 44.0)); p = p * p * (3 - 2 * p); pulled = WLEN * 1.02 * p
     tip = tip_at(f); t = (f - 668) / 60.0; out = []
@@ -230,7 +231,7 @@ def extract_pts(f):
             d = u if f > 712 else u
             side = TIPDIR.cross(V((0, 0, 1))).normalized()
             wig = 0.010 * math.sin(2 * math.pi * (1.4 * u / WLEN - 1.8 * t)) * min(1.0, d / 0.02)
-            sag = V((0, 0, -0.35 * d * d)) if f > 712 else V()
+            sag = V((0, 0, -0.9 * d * d)) if f > 712 else V()
             out.append(tip - TIPDIR * d + side * wig + sag)
         else:
             s = SLIT_S + 0.006 + (u - pulled)
@@ -240,8 +241,6 @@ for f in range(668, 758, 2):
     worm.key_points(WORM, f, extract_pts(f))
 # flashback (S11): the worm under the membrane again, crawling the other way
 kworm(1711, 1765, -0.010, 0.010, speed=-1.0)
-for i, b in enumerate(WORM.data.splines[0].bezier_points):
-    pass
 key_hide_all(WORM, [(336, 412), (500, 757), (1711, 1765)])
 WORM.pass_index = 1
 # the incision: a short pale-pink slit across the membrane ahead of the worm's head (grows 512-540, stays, healed in S10)
@@ -299,22 +298,17 @@ for hpv, sgn in PR:
 # EYE set lights stay; the cutaway window of CantBlink stays closed (WINDOW = 0)
 
 # ====================================================================== EXAM: dish worm (real scale), globe devices
-cu = bpy.data.curves.new('DishWorm', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.00055; cu.bevel_resolution = 3; cu.use_fill_caps = True
-sp = cu.splines.new('BEZIER'); sp.bezier_points.add(worm.NPTS - 1)
-for i, b in enumerate(sp.bezier_points):
-    s = i / (worm.NPTS - 1); b.radius = max(0.25, min(1.0, 4 * s, 4 * (1 - s)) ** 0.6); b.handle_left_type = b.handle_right_type = 'AUTO'
-DW = OB.new('DishWorm', cu); C_NEW.objects.link(DW); cu.materials.append(bpy.data.materials['WormSkin']); DW.pass_index = 1
+DW = OB.new('DishWorm', worm.make_curve('DishWorm', 0.00055)); C_NEW.objects.link(DW); DW.pass_index = 1
 x0 = RUL3.location.x - 0.015
 for f in range(758, 906, 3):
     t = (f - 758) / 60.0
-    for i, b in enumerate(sp.bezier_points):
-        u = i / (worm.NPTS - 1)
-        b.co = V((x0 + 0.030 * u, RUL3.location.y + 0.006 + 0.0022 * math.sin(2 * math.pi * (1.2 * u - 0.9 * t)) * math.sin(math.pi * u), DISH_C.z + 0.0032))
-        b.keyframe_insert('co', frame=f)
+    pts = [V((x0 + 0.030 * (i / (worm.NPTS - 1)), RUL3.location.y + 0.006 + 0.0022 * math.sin(2 * math.pi * (1.2 * (i / (worm.NPTS - 1)) - 0.9 * t)) * math.sin(math.pi * i / (worm.NPTS - 1)), DISH_C.z + 0.0032)) for i in range(worm.NPTS)]
+    worm.key_points(DW, f, pts)
 RULG = RUL3; RULG.data.materials[0].node_tree.nodes['E'].inputs[1].default_value = 0.0
 gl_ = RULG.data.materials[0].node_tree.nodes['E'].inputs[1]
 for f, v in ((1, 0.0), (800, 0.0), (812, 6.0), (905, 6.0)):
     gl_.default_value = v; gl_.keyframe_insert('default_value', frame=f)
+key_hide_all(RULG, [(800, 905)])
 # globe: Nigeria glow (green), the travel arc to the UK with a travelling dot, four year rings
 def gpt(lat, lon, r=GR_ * 1.006):
     return latlon(lat, lon, r)
@@ -352,20 +346,14 @@ for k, f0 in enumerate((1336, 1356, 1376, 1396)):
 
 # ====================================================================== CUT: floating worm, fly, bite, larvae, gliding worm
 def make_worm(name, radius, c):
-    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 4; cu.use_fill_caps = True
-    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(worm.NPTS - 1)
-    for i, b in enumerate(sp.bezier_points):
-        s = i / (worm.NPTS - 1); b.radius = max(0.25, min(1.0, 4 * s, 4 * (1 - s)) ** 0.6); b.handle_left_type = b.handle_right_type = 'AUTO'
-    o = OB.new(name, cu); c.objects.link(o); cu.materials.append(bpy.data.materials['WormSkin']); o.pass_index = 1
+    o = OB.new(name, worm.make_curve(name, radius)); c.objects.link(o); o.pass_index = 1
     return o
 CW = make_worm('CutWorm', 0.022, C_CUT)
 FW = CX + V((0.0, -0.75, 1.05))
 for f in range(906, 1000, 3):
-    t = (f - 906) / 60.0; sp = CW.data.splines[0]
-    for i, b in enumerate(sp.bezier_points):
-        u = i / (worm.NPTS - 1)
-        b.co = FW + V((-0.30 + 0.60 * u, 0.0, 0.05 * math.sin(2 * math.pi * (1.3 * u - 1.0 * t)))) + V((0, 0, 0.02 * math.sin(t * 3)))
-        b.keyframe_insert('co', frame=f)
+    t = (f - 906) / 60.0
+    worm.key_points(CW, f, [FW + V((-0.30 + 0.60 * u, 0.0, 0.05 * math.sin(2 * math.pi * (1.3 * u - 1.0 * t)))) + V((0, 0, 0.02 * math.sin(t * 3)))
+                            for u in [i / (worm.NPTS - 1) for i in range(worm.NPTS)]])
 for f, s in ((1, 1.0), (975, 1.0), (990, 0.001)):
     CW.scale = (s, s, s); CW.keyframe_insert('scale', frame=f)
 key_hide_all(CW, [(906, 990)])
@@ -389,21 +377,17 @@ LARV = []
 for k in range(3):
     lv = make_worm('Larva%d' % k, 0.006, C_CUT); LARV.append(lv)
     for f in range(1060, 1112, 2):
-        t = (f - 1060) / 50.0; sp = lv.data.splines[0]
-        for i, b in enumerate(sp.bezier_points):
-            u = i / (worm.NPTS - 1); dz = -0.02 - 0.20 * min(1, max(0, t - k * 0.12))
-            b.co = V((BITE.x - 0.03 + 0.03 * k + 0.008 * math.sin(6 * u + 8 * t), -0.4535, BITE.z + dz - 0.05 * u))
-            b.keyframe_insert('co', frame=f)
+        t = (f - 1060) / 50.0; dz = -0.02 - 0.20 * min(1, max(0, t - k * 0.12))
+        worm.key_points(lv, f, [V((BITE.x - 0.03 + 0.03 * k + 0.008 * math.sin(6 * u + 8 * t), -0.4535, BITE.z + dz - 0.05 * u))
+                                for u in [i / (worm.NPTS - 1) for i in range(worm.NPTS)]])
     key_hide_all(lv, [(1062 + 6 * k, 1132)])
 # the adult worm glides under the skin through the fat layer (cut face), growing out of the larvae
 GW = make_worm('GlideWorm', 0.016, C_CUT)
 for f in range(1124, 1254, 3):
     t = (f - 1124) / 60.0; x = (f - 1124) / 129.0; x = x * x * (3 - 2 * x); grow = min(1.0, 0.25 + (f - 1124) / 50.0)
-    head = V((BITE.x - 0.05 - 0.75 * x, -0.4545, 0.21)); sp = GW.data.splines[0]
-    for i, b in enumerate(sp.bezier_points):
-        u = i / (worm.NPTS - 1)
-        b.co = head + V((0.42 * grow * u, 0, 0.035 * math.sin(2 * math.pi * (1.2 * u - 1.4 * t)) * grow))
-        b.keyframe_insert('co', frame=f)
+    head = V((BITE.x - 0.05 - 0.75 * x, -0.4545, 0.21))
+    worm.key_points(GW, f, [head + V((0.42 * grow * u, 0, 0.035 * math.sin(2 * math.pi * (1.2 * u - 1.4 * t)) * grow))
+                            for u in [i / (worm.NPTS - 1) for i in range(worm.NPTS)]])
 key_hide_all(GW, [(1124, 1253)])
 SK.pass_index = 4
 

@@ -16,7 +16,7 @@ def _mat_worm():
     if m: return m
     m = bpy.data.materials.new('WormSkin'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
     p = N['Principled BSDF']
-    p.inputs['Base Color'].default_value = (0.93, 0.86, 0.74, 1)
+    p.inputs['Base Color'].default_value = (0.95, 0.80, 0.66, 1)
     p.inputs['Roughness'].default_value = 0.32
     p.inputs['Subsurface Weight'].default_value = 0.35
     p.inputs['Subsurface Radius'].default_value = (0.02, 0.012, 0.008)
@@ -25,7 +25,7 @@ def _mat_worm():
     tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['UV'], sep.inputs[0])
     wv = N.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.inputs['Scale'].default_value = 30
     L.new(tc.outputs['UV'], wv.inputs['Vector'])
-    rmp = N.new('ShaderNodeValToRGB'); rmp.color_ramp.elements[0].color = (0.84, 0.74, 0.62, 1); rmp.color_ramp.elements[1].color = (0.97, 0.92, 0.82, 1)
+    rmp = N.new('ShaderNodeValToRGB'); rmp.color_ramp.elements[0].color = (0.78, 0.58, 0.46, 1); rmp.color_ramp.elements[1].color = (0.98, 0.88, 0.76, 1)
     L.new(wv.outputs['Fac'], rmp.inputs[0]); L.new(rmp.outputs[0], p.inputs['Base Color'])
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.25; L.new(wv.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs[0], p.inputs['Normal'])
     return m
@@ -51,16 +51,20 @@ def sph(theta, phi, r=R_EYE):
     return V((r * math.cos(phi) * math.sin(theta), -r * math.cos(phi) * math.cos(theta), r * math.sin(phi)))
 
 
-def build(root):
-    cu = bpy.data.curves.new('WormCurve', 'CURVE'); cu.dimensions = '3D'; cu.resolution_u = 6
-    cu.bevel_depth = 0.0042; cu.bevel_resolution = 4; cu.use_fill_caps = True
-    sp = cu.splines.new('BEZIER'); sp.bezier_points.add(NPTS - 1)
-    for b in sp.bezier_points: b.handle_left_type = b.handle_right_type = 'AUTO'
-    # taper: thin head and tail
-    for i, b in enumerate(sp.bezier_points):
-        s = i / (NPTS - 1); b.radius = max(0.25, min(1.0, 4 * s, 4 * (1 - s)) ** 0.6)
-    w = bpy.data.objects.new('Worm', cu); root.users_collection[0].objects.link(w); w.parent = root
+def make_curve(name, bevel):
+    """NURBS tube (order 4, endpoint) with a tapered radius: no bezier handles, so keyed points stay smooth."""
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.resolution_u = 8; cu.twist_mode = 'MINIMUM'
+    cu.bevel_depth = bevel; cu.bevel_resolution = 4; cu.use_fill_caps = True
+    sp = cu.splines.new('NURBS'); sp.points.add(NPTS - 1); sp.order_u = 4; sp.use_endpoint_u = True
+    for i, b in enumerate(sp.points):
+        s = i / (NPTS - 1); b.radius = max(0.3, min(1.0, 4 * s, 4 * (1 - s)) ** 0.6); b.co = (s, 0, 0, 1)
     cu.materials.append(_mat_worm())
+    return cu
+
+
+def build(root):
+    cu = make_curve('WormCurve', 0.0052)
+    w = bpy.data.objects.new('Worm', cu); root.users_collection[0].objects.link(w); w.parent = root
     # clear conjunctiva shell over the front of the eyeball (thin, glossy, mostly transparent)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=R_EYE + 0.0055, location=(0, 0, 0))
     c = bpy.context.object; c.name = 'ConjShell'
@@ -89,9 +93,8 @@ def path_pts(t, s0=0.0, amp=0.012, k=3.0, speed=1.6, centre=(0.10, -0.02), headi
 
 def key_points(w, f, pts):
     sp = w.data.splines[0]
-    for b, p in zip(sp.bezier_points, pts):
-        b.co = p; b.keyframe_insert('co', frame=f)
-        b.handle_left_type = b.handle_right_type = 'AUTO'
+    for b, p in zip(sp.points, pts):
+        b.co = (p[0], p[1], p[2], 1.0); b.keyframe_insert('co', frame=f)
 
 
 def key_wriggle(w, f0, f1, step=3, fps=60, **kw):

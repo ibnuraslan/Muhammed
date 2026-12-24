@@ -7,7 +7,7 @@ sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
-r.use_persistent_data = True; r.use_motion_blur = True; r.compositor_device = 'CPU'
+r.use_persistent_data = True; r.use_motion_blur = os.environ.get('MBLUR', '0') == '1'; r.compositor_device = 'CPU'
 for n in sc.compositing_node_group.nodes:
     if n.name.startswith('DIL_'): n.inputs['Size'].default_value = 3
     if n.name.startswith('BLR_'): n.inputs['Size'].default_value = (2, 2)

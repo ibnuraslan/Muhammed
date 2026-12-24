@@ -116,7 +116,7 @@ plane_uv('BA_wall_L', 3.0, 2.7, BX + V((-1.4, -0.6, 1.35)), (math.radians(90), 0
 plane_uv('BA_wall_R', 3.0, 2.7, BX + V((1.4, -0.6, 1.35)), (math.radians(90), 0, math.radians(90)), TILE, C_BATH, 1.0)
 plane_uv('BA_wall_F', 3.0, 2.7, BX + V((0, -2.1, 1.35)), (math.radians(90), 0, 0), TILE, C_BATH, 1.0)
 # frosted window on the right wall (bright, cool)
-WIN = plane_uv('BA_window', 0.9, 0.9, BX + V((1.395, -0.35, 1.75)), (math.radians(90), 0, math.radians(90)), emit_m('BathWindow', '#EAF8FF', 4.0), C_BATH)
+WIN = plane_uv('BA_window', 0.9, 0.9, BX + V((1.395, -0.35, 1.75)), (math.radians(90), 0, math.radians(90)), emit_m('BathWindow', '#EAF8FF', 2.6), C_BATH)
 WINF = box('BA_window_frame', (0.03, 0.98, 0.98), BX + V((1.39, -0.35, 1.75)), flat('WinFrame', '#FFFFFF', 0.4), C_BATH, 0.006)
 WINF.modifiers.new('sol', 'SOLIDIFY')
 bpy.context.view_layer.objects.active = WINF
@@ -151,7 +151,7 @@ for nm, sz, off in (('t', (0.76, 0.035, 0.05), (0, 0, 0.445)), ('b', (0.76, 0.03
     MFRAME.append(box('BA_mirror_frame_' + nm, sz, BX + V((0, WY - 0.018, MZ)) + V(off), FR, C_BATH, 0.004))
 LBAR = box('BA_lightbar', (0.62, 0.06, 0.05), BX + V((0, WY - 0.05, MZ + 0.53)), emit_m('LightBar', '#FFF4E4', 5.0), C_BATH, 0.015)
 # dressing: plant + vase on the vanity top, basket on the floor, a small round rug
-PL = ph_model(AS + 'ph/potted_plant_02', 'BA_plant', C_BATH, BX + V((0.25, WY - 0.13, VAN_TOP)), scale=0.55)
+PL = ph_model(AS + 'ph/potted_plant_02', 'BA_plant', C_BATH, BX + V((1.05, 0.30, 0.0)), scale=1.1)   # floor corner (out of the mirror shot)
 VS = ph_model(AS + 'ph/ceramic_vase_01', 'BA_vase', C_BATH, BX + V((-0.25, WY - 0.12, VAN_TOP)), scale=0.7)
 BK = ph_model(AS + 'ph/wicker_basket_01', 'BA_basket', C_BATH, BX + V((-0.85, 0.25, 0)), scale=1.0)
 TOW = box('BA_towel', (0.05, 0.36, 0.55), BX + V((-1.36, -0.2, 1.05)), flat('Towel', '#FF8A5C', 0.9), C_BATH, 0.02)
@@ -219,7 +219,12 @@ print('FLY dims', tuple(mx - mn), 'scale', s_)
 
 # ============================================================== EXAM additions
 EXD = OB['EX_desk']
-for n in ('EX_tablet', 'EX_tablet_screen', 'EX_tablet_stand', 'EX_tablet_post'):
+for n in ('EX_tablet', 'EX_tablet_screen', 'EX_tablet_stand', 'EX_tablet_post', 'EX_deskmon', 'EX_deskmon_screen', 'EX_deskmon_post', 'EX_deskmon_base'):
+    pass
+for n in ('EX_tablet', 'EX_tablet_screen', 'EX_tablet_stand', 'EX_tablet_post', 'EX_deskmon', 'EX_deskmon_screen', 'EX_deskmon_post', 'EX_deskmon_base', 'EX_notepads'):
+    for o_ in ([OB[n]] + list(OB[n].children_recursive)) if OB.get(n) else []:
+        o_.hide_render = True; o_.hide_viewport = True
+for n in ():
     if OB.get(n): OB[n].hide_render = True; OB[n].hide_viewport = True
 # logo on the wall monitor (the clinic's screen shows its brand mark; dark logo on a white screen, read upright, never in a mirror)
 lm = bpy.data.materials.new('LogoScreen'); lm.use_nodes = True; N = lm.node_tree.nodes; L = lm.node_tree.links
@@ -272,4 +277,13 @@ N['Principled BSDF'].inputs['Roughness'].default_value = 0.3
 RUL = plane_uv('EX_ruler', 0.0430, 0.0043, DISH_C + V((0, -0.012, 0.0026)), (0, 0, 0), rm, C_NEW)
 for lp in RUL.data.uv_layers.active.data: lp.uv = (lp.uv[0] / (0.043), lp.uv[1] / 0.0043)
 RUL3 = plane_uv('EX_ruler_glow', 0.0300, 0.0012, DISH_C + V((-0.0215 + 0.040 * 28 / 1200 + 0.015, -0.0098, 0.0028)), (0, 0, 0), emit_m('RulerGlow', '#B6FF3A', 5.0), C_NEW)
+# exam room front wall (cameras on the desk side now look toward y = -2): same wall material, a framed picture, a plant
+wb = OB['EX_wall_back']; FW_ = wb.copy(); FW_.data = wb.data; FW_.name = 'EX_wall_front'; C_NEW.objects.link(FW_)
+FW_.location = wb.location.copy(); FW_.location.y = -2.0 - (wb.location.y - 3.0)
+FW_.rotation_euler = wb.rotation_euler.copy(); FW_.rotation_euler.z += math.pi
+for src, dx in (('EX_frame1', -2.2), ('EX_frame1', 0.6)):
+    s0 = OB[src]; grp = [s0] + list(s0.children_recursive)
+    cp = s0.copy(); C_NEW.objects.link(cp); cp.location = (s0.location.x + dx, -1.99, s0.location.z); cp.rotation_euler = (s0.rotation_euler.x, s0.rotation_euler.y, s0.rotation_euler.z + math.pi)
+    for ch in s0.children:
+        c2 = ch.copy(); C_NEW.objects.link(c2); c2.parent = cp
 print('SETS_NEW_DONE')

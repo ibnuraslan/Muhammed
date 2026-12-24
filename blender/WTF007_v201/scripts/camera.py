@@ -14,49 +14,50 @@ def hm(f, up=0.06, fwd=0.05): return M.head(f, up, fwd)
 def refl(p):                         # mirror image of a point in the bathroom mirror plane (y = WY - 0.012)
     yy = BX.y + WY - 0.012; return V((p.x, 2 * yy - p.y, p.z))
 
-# ---- S1 (1-196) hook: 3/4 front close-up between her and the mirror, slow push, face mid-flinch
-h1 = hw(1)
-ck(1, 1, hw(1) + V((0.30, 0.34, 0.02)), hw(1), 45); ck(1, 70, hw(70) + V((0.26, 0.30, 0.02)), hw(70), 48)
-ck(1, 130, hw(130) + V((0.22, 0.28, 0.00)), hw(130) + V((0.015, 0, -0.005)), 52); ck(1, 196, hw(196) + V((0.36, 0.14, 0.03)), hw(196), 50)
-# ---- S2 (197-335) arc round her right side to over the right shoulder, onto the reflection; push + zoom into the reflected eye
-ck(2, 197, hw(197) + V((0.36, 0.13, 0.03)), hw(197), 50); ck(2, 228, hw(228) + V((0.46, -0.12, 0.06)), mid(hw(228), refl(hw(228)), 0.5), 40)
-ck(2, 262, hw(262) + V((0.30, -0.34, 0.08)), refl(hw(262)), 38); ck(2, 300, hw(300) + V((0.24, -0.22, 0.07)), refl(hw(300)) + V((0.02, 0, -0.01)), 70)
-ck(2, 335, hw(335) + V((0.21, -0.15, 0.065)), refl(hw(335)) + V((0.03, 0, -0.012)), 120)
+# ---- S1 (1-196) hook: 3/4 front close-up between her and the mirror (head + shoulders, eyes upper third), slow push
+ck(1, 1, hw(1) + V((0.40, 0.46, 0.0)), hw(1) + V((0, 0, -0.06)), 40); ck(1, 70, hw(70) + V((0.36, 0.42, 0.0)), hw(70) + V((0, 0, -0.05)), 42)
+ck(1, 130, hw(130) + V((0.32, 0.38, 0.0)), hw(130) + V((0.01, 0, -0.04)), 45); ck(1, 196, hw(196) + V((0.46, 0.22, 0.02)), hw(196) + V((0, 0, -0.04)), 42)
+# ---- S2 (197-335) arc round her right side (target stays on her) to over the right shoulder, onto the reflection; push + zoom
+ck(2, 197, hw(197) + V((0.46, 0.21, 0.02)), hw(197) + V((0, 0, -0.04)), 42); ck(2, 228, hw(228) + V((0.56, -0.06, 0.05)), hw(228) + V((0, -0.07, -0.03)), 36)
+ck(2, 262, hw(262) + V((0.32, -0.36, 0.08)), refl(hw(262)) + V((0, 0, -0.05)), 36); ck(2, 300, hw(300) + V((0.25, -0.24, 0.07)), refl(hw(300)) + V((0.02, 0, -0.02)), 60)
+ck(2, 335, hw(335) + V((0.22, -0.16, 0.065)), refl(hw(335)) + V((0.03, 0, -0.012)), 110)
 # ---- S3 (336-412) macro: the worm slides under the membrane; drift with it; the lid closes
 ck(3, 336, em(0.16, -1.00, 0.05), em(0.07, 0.0, 0.0), 100); ck(3, 375, em(0.11, -0.86, 0.03), em(0.06, 0.0, -0.005), 100)
 ck(3, 412, em(0.07, -0.80, 0.03), em(0.04, 0.0, 0.0), 100)
-# ---- S4 (413-499) her face as the eye opens, pull back to the exam two-shot: the doctor leaning in, the logo screen behind
-ck(4, 413, hw(413) + V((-0.42, -0.30, 0.02)), hw(413), 60); ck(4, 440, hw(440) + V((-0.55, -0.85, 0.02)), mid(hw(440), hm(440), 0.25), 45)
-ck(4, 499, V((20.12, -1.35, 1.42)), mid(hw(499), hm(499)) + V((0, 0, 0.12)), 38)
+# ---- S4 (413-499) her face as the eye opens, pull back to the diagonal exam two-shot: the doctor leaning in, the logo screen behind
+TS_CAM = V((19.05, -0.85, 1.62)); TS_TGT = V((20.05, 1.60, 1.50))
+ck(4, 413, hw(413) + V((-0.40, -0.32, 0.04)), hw(413) + V((0, 0, 0.02)), 55); ck(4, 445, hw(445) + V((-0.70, -0.85, 0.06)), mid(hw(445), TS_TGT, 0.4), 38)
+ck(4, 499, TS_CAM + V((0.05, -0.12, 0.02)), TS_TGT, 26)
 # ---- S5 (500-757) fast push back into the macro: needle draws the slit, membrane arc, forceps draw the worm out, rise with it
 ck(5, 500, em(0.30, -1.15, 0.02), em(0.08, 0.0, -0.01), 100); ck(5, 520, em(0.20, -0.72, -0.01), em(0.085, 0.0, -0.02), 100)
 ck(5, 560, em(0.17, -0.66, -0.02), em(0.08, 0.0, -0.02), 100); ck(5, 600, em(0.20, -0.64, 0.00), em(0.08, 0.0, -0.02), 100)
 ck(5, 632, em(0.32, -0.58, 0.03), em(0.08, 0.0, -0.015), 100); ck(5, 668, em(0.30, -0.62, 0.02), em(0.085, 0.0, -0.01), 100)
-ck(5, 712, em(0.38, -0.78, 0.06), tip_at(712) + V((-0.02, 0.06, -0.02)), 100); ck(5, 757, em(0.50, -0.95, 0.20), tip_at(757) + V((-0.03, 0.06, -0.06)), 100)
-# ---- S6 (758-905) the worm in the dish on the tick ruler (3 cm glows), the doctor's satisfied nod, push down into the white floor
-ck(6, 758, DISH_C + V((0.13, -0.12, 0.17)), DISH_C + V((0.0, 0.0, 0.003)), 70); ck(6, 820, DISH_C + V((0.02, -0.17, 0.16)), DISH_C + V((0.0, -0.004, 0.003)), 80)
-ck(6, 822, V((19.55, 1.10, 1.48)), hm(822) + V((0, 0, -0.05)), 50); ck(6, 870, V((19.47, 1.18, 1.50)), hm(870) + V((0, 0, -0.05)), 58)
-ck(6, 872, DISH_C + V((0.004, -0.03, 0.17)), DISH_C + V((0, 0, 0.0)), 50); ck(6, 905, DISH_C + V((0.0, -0.002, 0.045)), DISH_C + V((0, 0, 0.0)), 50)
+WMID = lambda f: tip_at(f) - TIPDIR * 0.055 + V((0, 0, -0.02))
+ck(5, 712, WMID(712) + V((0.08, -0.80, 0.06)), WMID(712), 100); ck(5, 757, WMID(757) + V((0.16, -0.92, 0.10)), WMID(757), 100)
+# ---- S6 (758-905) the worm in the dish on the tick ruler (3 cm glows), from the wall side (the doctor beyond); his nod; push down
+ck(6, 758, DISH_C + V((0.06, 0.12, 0.21)), DISH_C + V((0.0, 0.0, 0.003)), 70); ck(6, 820, DISH_C + V((-0.03, 0.13, 0.21)), DISH_C + V((0.0, -0.004, 0.003)), 80)
+ck(6, 822, V((19.10, 2.62, 1.60)), hm(822) + V((0, 0, -0.04)), 48); ck(6, 870, V((19.02, 2.64, 1.62)), hm(870) + V((0, 0, -0.04)), 56)
+ck(6, 872, DISH_C + V((0.004, 0.03, 0.17)), DISH_C + V((0, 0, 0.0)), 50); ck(6, 905, DISH_C + V((0.0, 0.002, 0.045)), DISH_C + V((0, 0, 0.0)), 50)
 # ---- S7 (906-1253) gradient: the parasite floats (outline), boom down to the skin block as the fly arrives, bite, larvae, glide, whip
 ck(7, 906, FW + V((0.05, -0.55, 0.0)), FW, 50); ck(7, 950, FW + V((0.30, -0.80, 0.08)), FW + V((0.05, 0, -0.05)), 45)
-ck(7, 1000, CX + V((0.95, -2.35, 1.30)), CX + V((0.25, -0.25, 0.42)), 40); ck(7, 1040, CX + V((0.60, -1.55, 0.85)), BITE + V((0, 0, 0.05)), 45)
-ck(7, 1080, CX + V((0.42, -1.25, 0.62)), BITE + V((0, -0.05, -0.04)), 55); ck(7, 1120, CX + V((0.20, -1.45, 0.62)), CX + V((0.05, -0.45, 0.25)), 48)
+ck(7, 1000, CX + V((0.95, -2.35, 1.30)), CX + V((0.25, -0.25, 0.42)), 40); ck(7, 1040, CX + V((0.70, -1.75, 0.95)), BITE + V((0, 0, 0.12)), 42)
+ck(7, 1080, CX + V((0.50, -1.55, 0.75)), BITE + V((0, -0.05, 0.02)), 45); ck(7, 1120, CX + V((0.20, -1.45, 0.62)), CX + V((0.05, -0.45, 0.25)), 48)
 ck(7, 1180, CX + V((-0.20, -1.40, 0.55)), CX + V((-0.25, -0.45, 0.22)), 48); ck(7, 1234, CX + V((-0.45, -1.35, 0.55)), CX + V((-0.50, -0.45, 0.22)), 48)
-ck(7, 1253, CX + V((-0.40, -1.35, 0.55)), CX + V((1.8, -0.6, 0.4)), 40)
-# ---- S8 (1254-1430) the globe: his fingertip on Nigeria (glow), arc to the UK, four rings; pull back to his face
-ck(8, 1254, V((17.95, 1.20, 1.20)), mid(TOUCH, hm(1254), 0.35), 42); ck(8, 1290, V((18.12, 1.55, 1.08)), TOUCH + V((0, 0, 0.03)), 70)
-ck(8, 1336, V((18.05, 1.50, 1.22)), GLOBE_C + V((0, 0, 0.05)), 58); ck(8, 1396, V((17.85, 1.20, 1.30)), mid(GLOBE_C, hm(1396), 0.35), 40)
-ck(8, 1430, V((17.85, 1.08, 1.36)), mid(GLOBE_C, hm(1430), 0.45), 38)
-# ---- S9 (1431-1671) exam two-shot (logo screen behind), his open palm toward her, push; reverse over his shoulder onto her
-ck(9, 1431, V((20.12, -1.25, 1.42)), mid(hw(1431), hm(1431)) + V((0, 0, 0.10)), 40); ck(9, 1500, V((20.14, -0.80, 1.40)), mid(hw(1500), hm(1500)) + V((0, 0, 0.06)), 44)
-ck(9, 1544, V((20.30, -0.45, 1.38)), mid(hw(1544), hm(1544), 0.3), 52)
-ck(9, 1546, V((19.05, 0.42, 1.48)), hw(1546), 80); ck(9, 1671, V((19.16, 0.40, 1.47)), hw(1671), 92)
+ck(7, 1253, CX + V((-0.42, -1.35, 0.55)), CX + V((0.25, -0.45, 0.30)), 40)
+# ---- S8 (1254-1430) the globe: his fingertip on Nigeria (glow), arc to the UK, four rings; rise over the desk end to his face
+ck(8, 1254, V((17.80, 1.05, 1.25)), mid(TOUCH, hm(1254), 0.30), 46); ck(8, 1290, V((18.10, 1.52, 1.08)), TOUCH + V((0, 0, 0.03)), 70)
+ck(8, 1336, V((18.02, 1.55, 1.20)), GLOBE_C + V((0, 0, 0.05)), 56); ck(8, 1376, V((17.86, 1.95, 1.30)), GLOBE_C + V((0, 0, 0.08)), 44)
+ck(8, 1430, V((17.92, 2.62, 1.52)), mid(GLOBE_C, hm(1430), 0.60), 34)
+# ---- S9 (1431-1671) diagonal exam two-shot (logo screen behind), his open palm toward her; then over his shoulder onto her
+ck(9, 1431, TS_CAM + V((0.0, -0.18, 0.02)), TS_TGT, 27); ck(9, 1490, TS_CAM + V((0.08, -0.06, 0.02)), TS_TGT + V((0, 0, -0.03)), 28)
+ck(9, 1532, TS_CAM + V((0.16, 0.08, 0.03)), TS_TGT + V((0.05, -0.05, -0.05)), 30)
+ck(9, 1535, V((19.05, 0.42, 1.48)), hw(1535), 80); ck(9, 1671, V((19.16, 0.40, 1.47)), hw(1671), 92)
 # ---- S10 (1672-1710) the clean eye (healed slit), push; the lid closes
 ck(10, 1672, em(-0.05, -1.25, 0.06), em(0.04, 0.0, 0.01), 100); ck(10, 1710, em(0.0, -0.95, 0.03), em(0.04, 0.0, 0.0), 100)
 # ---- S11 (1711-1765) flashback: the worm in the mirror moment again, drifting the other way
 ck(11, 1711, em(0.04, -0.85, 0.03), em(0.06, 0.0, 0.0), 100); ck(11, 1765, em(0.18, -1.02, 0.06), em(0.07, 0.0, 0.0), 100)
 # ---- S12 (1766-1800) back to the frame-1 composition: she flinches (loop)
-ck(12, 1766, hw(1766) + V((0.40, 0.30, 0.04)), hw(1766), 42); ck(12, 1800, hw(1800) + V((0.30, 0.34, 0.02)), hw(1800), 45)
+ck(12, 1766, hw(1766) + V((0.48, 0.34, 0.01)), hw(1766) + V((0, 0, -0.05)), 38); ck(12, 1800, hw(1800) + V((0.40, 0.46, 0.0)), hw(1800) + V((0, 0, -0.06)), 40)
 
 
 def key_camera():
@@ -127,11 +128,7 @@ def comp_dev(name, idx, col, ramp):
     cur = mx.outputs[2]
 for d_ in DEV:
     comp_dev(d_[0], d_[1], d_[2], WORM2 if d_[0] == 'worm' else d_[3])
-gl = N.new('CompositorNodeGlare'); gl.name = 'Glare'; Lk.new(cur, gl.inputs['Image'])
-try:
-    gl.inputs['Type'].default_value = 'Fog Glow'; gl.inputs['Threshold'].default_value = 1.0; gl.inputs['Strength'].default_value = 0.4
-except Exception as e: print('glare', e)
-cur = gl.outputs['Image']
+# (no glare node: Fog Glow cost ~5 s/frame on CPU; emissive devices are bright enough without it)
 cv = N.new('CompositorNodeCurveRGB'); cv.name = 'Grade'; Lk.new(cur, cv.inputs['Image'])
 c_ = cv.mapping.curves[3]; c_.points[0].location = (0.0, 0.0); c_.points[1].location = (1.0, 1.0)
 c_.points.new(0.06, 0.035); c_.points.new(0.25, 0.18); c_.points.new(0.75, 0.82); cv.mapping.update()
@@ -140,6 +137,13 @@ Lk.new(hs.outputs['Image'], out_.inputs[0])
 sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = -1.75
 
+# ---------------- render cost: Burley SSS (random-walk SSS cost ~6 s per macro frame on CPU; the look is near identical)
+for m_ in bpy.data.materials:
+    if m_.node_tree:
+        for n_ in m_.node_tree.nodes:
+            if n_.type == 'BSDF_PRINCIPLED':
+                try: n_.subsurface_method = 'BURLEY'
+                except Exception: pass
 # ---------------- render settings (final) + VO strip
 r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
