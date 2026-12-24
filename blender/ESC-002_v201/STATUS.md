@@ -114,3 +114,10 @@
 4) **Aqua no-cloud sky: NOT met.** The world uses a partly-cloudy sky HDRI (mill skylight, the climb, the stadium); changing it needs a
    full re-render of every sky frame, not possible before 03:04. Flagged for the next pass.
 - Range 2 (f687–1371) rendering here: 299/343. Still no helper segments on the branch.
+
+## 02:58 UTC
+- **Range 2 pushed:** `segments/seg_687_1371.mkv` (343 frames; f697–957 = the re-staged space line). Watched.
+- CLIENT HOOK RULE applied: the opening had MAIN on screen only for ≈0.8 s before a ladle close-up → now a push-in on MAIN at the lever
+  with the pour for the first 2 s, rising to the ladle with MAIN still in frame (checked on test frames). Packed file updated
+  (change confined to f1–131); the opening is re-rendering now (≈03:15) and will replace those frames in seg_1_685.
+- Known limits logged for review: aqua no-cloud sky rule not met (cloudy HDRI); in the "360 m" beat MAIN sits at the left frame edge.
