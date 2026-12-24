@@ -55,3 +55,9 @@
   f723–727 the backpack macro passed 2–4 cm from the parts (blurred gold). Fixed with two framings (f722, f824). A whole-film
   camera ray check (6 directions, 8 cm, every 2nd frame) now reports 0 near hits. Camera keys change only in f549–879
   (ranges 1–2), which are re-rendered after ranges 3–4; ranges 3–4 are unaffected. Re-packed (75.7 MB).
+
+## 02:13 UTC
+- To save time the macro tweak was reverted; only the gap-rise fix stays (camera keys change f759–879 only; re-render queued).
+- Range 2 segment encoded (its f759–879 get replaced by the redo). Range 3 rendering here (~50%, ETA ≈ 02:40), reviewed so far:
+  whip to the crack, roach #2 emerging, climbing the forearm, injector macro all read clean.
+- Range 4 helper started at 02:05 (session limit cleared); the range-3 helper was archived (redundant).
