@@ -123,3 +123,12 @@ written (brief instruction). The client should confirm the title, or send the in
 - Known limits in R1 (honest list): the B02/B03 berm reads as a plain brown soil wall for ~4 s (lit, growing, slumping,
   but low on detail); the "1 km²" wide is ~1 s of slow drift over the marked square; ~0.4 s of near-empty sky at f1297–1309.
 - No helper segments for R2/R4 on the branch yet.
+
+## 02:55 UTC Dec 24 (T+6:50)
+- R1 complete (30 fps), R3 fix 4081–4530 done (30 fps; B11 now clean: no camera in MAIN, no black frames), R2 done at
+  15 fps (02:49), R4 rendering at 15 fps (≈03:20).
+- Director rules (Dec 24) applied: no outlines (none used); CC-BY credit only on the last 2 s; audio SFX 6 dB under VO,
+  master peak −6 dBFS, hum/energy beds removed; Earth sky is a cloudless cyan gradient. Hook rule: the opening is MAIN
+  digging with a push-in to his face (dynamic, character on screen) — met.
+- Watched R2: fixed the dial→pad camera move that cut through the filter mountain and passed the pad edge (f2245–2289);
+  patch re-render follows. Accepted: ~0.6 s of sky as the launched ship exits frame (f2433–2453).

@@ -1195,7 +1195,8 @@ DC = OB['Dial_ROOT'].location + V((0, 0, 20.0)); DN = OB['Dial_ROOT'].matrix_wor
 ck(2600, DC + DN * 60 + V((20, 0, 8)), DC, 24)
 ck(2699, DC + DN * 22 + V((4, 0, 2)), DC, 28)
 # ---- B07 chute into the ship, ship on the pad, MAIN waves, launch, whip up
-ck(2723, PADC + V((24.0, -26.0, 14.0)), (CH0 + CH1) / 2, 24)
+ck(2711, EY + V((-20.0, -70.0, 110.0)), (CH0 + CH1) / 2, 22)        # up and over: never through the mountain flank
+ck(2723, PADC + V((26.0, -30.0, 22.0)), (CH0 + CH1) / 2, 24)
 ck(2770, PADC + V((12.0, -22.0, 6.0)), W(2770, 0, 0, 1.4), 26)
 ck(2830, W(2830, 3.2, -1.4, 1.5), face(2830, 1.5), 28)
 ck(2880, PADC + V((22.0, -30.0, 2.0)), PADC + V((0, 0, 6)), 22)
