@@ -2,6 +2,7 @@
 1) FIXED SKY RULE: every ray that SEES the sky (camera, through glass, reflections: diffuse depth 0) now gets the aqua
    no-cloud gradient (#B8D8E0 glow at the horizon -> #2CD3D9 above); diffuse lighting still comes from the original HDRI,
    so the light on people and sets is unchanged (no teal cast) and no cloud is visible. Globe-stage gradient untouched.
+   The window glass reflects much less (its mirrored ceiling panels read as flat clouds on the plain sky).
 2) NEAR-EMPTY FRAMES at the camera whips (sky, ceiling, blank gradient): the camera holds the nearest good framing on
    each side of the hidden cuts (Copy Transforms to a keyed empty, influence 1 only inside the windows), and the
    board->ceiling whip f1533-1545 becomes a hold on the board and a cut to the hall.
@@ -39,6 +40,10 @@ L.new(lp.outputs['Diffuse Depth'], cmp.inputs[0])                  # 1 for rays 
 sel = N.new('ShaderNodeMix'); sel.name = 'AquaSelect'; sel.data_type = 'RGBA'
 L.new(cmp.outputs[0], sel.inputs['Factor']); L.new(env.outputs['Color'], sel.inputs[6]); L.new(mul.outputs[2], sel.inputs[7])
 sky = N['SkyMix']; L.new(sel.outputs[2], sky.inputs[6])
+# 1b) the glass curtain wall mirrored the ceiling light panels; against the plain aqua sky those white rectangles read as
+# flat clouds -> much weaker reflection (IOR 1.5 -> 1.1, specular level 0.5 -> 0.15), the view through stays clear
+gp = bpy.data.materials['WindowGlass'].node_tree.nodes['Principled BSDF']
+gp.inputs['IOR'].default_value = 1.1; gp.inputs['Specular IOR Level'].default_value = 0.15
 # ---- 2) camera holds
 cam = sc.camera
 hold = bpy.data.objects.new('CamHold', None); sc.collection.objects.link(hold); hold.hide_render = True; hold.hide_viewport = True

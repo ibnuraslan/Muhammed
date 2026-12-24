@@ -3,7 +3,7 @@
 v202 = v201 (pack v11) + `scripts/fix_v12.py` after the director review of v201 (FAIL: clouds; near-empty frames).
 v201 is kept untouched (`blender/ESC-005_v201/`).
 
-## 10:55 UTC
+## 12:40 UTC
 - Sky: every ray that sees the sky (camera, through glass, reflections) now gets the aqua no-cloud gradient
   (#B8D8E0 glow at the horizon → #2CD3D9); diffuse light still comes from the original HDRI, so the light on people and
   sets is unchanged (a first try that lit the scene with the aqua sky gave everything a teal cast; rejected).
@@ -14,3 +14,8 @@ v201 is kept untouched (`blender/ESC-005_v201/`).
   subject; checked by test renders).
 - Re-rendering the changed frames (f1–838, f985–2769, f3373–3647: 1450 preview frames, ≈ 5 h on this CPU); the
   unchanged globe-stage frames (f839–983, f2771–3371, identical pixels) are reused from v201.
+
+## 13:05 UTC
+- First frames of the re-render showed the ceiling light panels mirrored in the glass wall: against the plain aqua sky
+  they read as flat white clouds. Window glass now reflects much less (IOR 1.1, specular 0.15); pack v12 rebuilt
+  (sha256 e3794063…), the 70 frames already rendered discarded, re-render restarted 13:05 (≈ 3.6 h → ≈ 16:45 UTC).
