@@ -31,3 +31,16 @@ Branch `claude/wtf-019-v201`. Nothing has been sent to the client. No paid rende
 - Range 1 (f1-463, 0-7.7 s) watched on contact pages of every frame: hook (jaws on the tail, yank, bubbles), slide along the dead fish,
   wide with the hull shadow, charger in the blue, head-on dolly, orbit start. Clean. Segment pushed. Measured 7.7 s/frame.
 - Ranges 2-4 rendering here (no helper segments on the branch). ETA ~11:50 UTC.
+
+## 11:55 UTC (preview assembled, watched, delivered to the branch; ON HOLD for director/client review)
+- Ranges 2-4 rendered here (no helper segments arrived) and watched on contact pages of every frame as they landed. Range notes:
+  r2 chase over the charger's back with the release ahead, side wide, SLAM (burst + ring), the fragment cloud; r3 juvenile in the cloud
+  (one big chunk briefly near a lens corner ~17.5 s, 0.3 s, accepted), rising with it to the surface, surface break 20.25 s, MAIN reveal
+  with the hull logo, MAIN medium at "scientists believe", over-shoulder at "their young" with the blow; r4 MAIN face at "another
+  possibility", wide with the logo in full (25.4-27.9 s), the breach beside the ship, MAIN laughs at "fun" (28.3 s), moving end card.
+- Assembled `review/WTF-019_v201_preview.mp4` (540x960 30 fps, 30.92 s) watched at 4 fps with captions/credit/audio: captions on the
+  words throughout, credit line ONLY on the 2 s end card, mix peak -6.0 dBFS. Style gate on the final preview: **4/5 PASS**.
+- `WTF-019_v201_2K.mp4` (1440x2560 lanczos upscale of the same frames, 40 MB).
+- Render check PASS (README). Known weak spot, not a fault: the end card (28.9-30.9 s) is a slow moving wide with MAIN small at the right
+  edge and the juvenile's fin not reading; a tighter end framing would need a 2 min re-render of f1735-1855 if the director wants it.
+- Status in `blender/briefs/FINAL_PACKAGES.md`: ON HOLD (watched by this build session only; needs the director's own watch).
