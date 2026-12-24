@@ -11,6 +11,8 @@ EXTRA = {
     'talk_a': {'vis_A': 0.55, 'smile': 0.35, 'brows_up': 0.35}, 'talk_o': {'vis_O': 0.45, 'smile': 0.25, 'brows_up': 0.2},
     'talk_e': {'vis_E': 0.45, 'smile': 0.4, 'brows_up': 0.3}, 'urgent_a': {'vis_A': 0.6, 'brows_up': 0.55, 'eyes_wide': 0.35},
     'urgent_o': {'vis_O': 0.55, 'brows_sad': 0.4, 'eyes_wide': 0.35}, 'listen': {'brows_up': 0.45, 'smile_L': 0.6, 'eyes_wide': 0.2},
+    'o_surp': {'eyes_wide': 0.6, 'brows_up': 0.6, 'vis_A': 0.3}, 'o_startle': {'eyes_wide': 0.6, 'brows_up': 0.55, 'vis_A': 0.4},
+    'o_alarm': {'eyes_wide': 0.6, 'brows_up': 0.55, 'vis_A': 0.55}, 'urgent_e': {'vis_E': 0.5, 'brows_up': 0.5, 'eyes_wide': 0.3},
     'beam_squint': {'brows_down': 0.9, 'brows_sad': 0.3, 'vis_E': 0.4, 'frown': 0.3},
 }
 CH.EXPR.update(EXTRA)
@@ -43,7 +45,7 @@ RAILZ = 0.89
 # ================================================================== OLDER: the neighbour at the side fence (f1-520)
 o = oA
 o.stance(1, -5.78, -2.25, 0.0, 8); o.legs(1, 'stand')
-for f, le, pi, ya, ti in ((1, 6, -8, -6, 0), (14, 8, -10, 8, 3), (30, 10, -10, 22, 2), (58, 14, 0, 30, 0), (90, 12, 2, 38, -2), (124, 10, 4, 30, 0),
+for f, le, pi, ya, ti in ((1, 6, -8, -6, 0), (14, 8, -10, 0, 3), (30, 10, -10, 4, 2), (58, 12, -6, 6, 0), (90, 12, -4, 10, -2), (124, 10, -2, 10, 0),
                           (180, 6, 2, 10, 0), (205, 4, 0, -6, 4), (240, 3, -4, -12, 5), (263, 6, -6, -18, 3), (300, 4, -2, -8, 4), (330, 4, 0, 0, 2), (520, 4, 0, 0, 0)):
     o.body(f, le, pi, ya, ti)
 o.handL('L', 1, (0.44, 0.20, RAILZ - 0.015), (0.85, -0.2, -0.2), (0, 0, -1), 1.0, 'low'); o.grip(1, 'L', 'relaxed')
@@ -54,8 +56,8 @@ PH_EAR = ((0.10, -0.19, 1.46), (0.0, 0.25, 1.0), (-0.15, 1.0, 0.0))
 for f, (lc, lf, lp) in ((1, PH_REST), (196, PH_REST), (212, ((0.32, -0.24, 1.18), (0.3, 0.3, 0.9), (-0.4, 0.9, 0.0))), (226, PH_EAR), (520, PH_EAR)):
     o.handL('R', f, lc, lf, lp, 1.0, 'low')
 o.grip(1, 'R', 'phone')
-o.fb(1, 'peer', 4); o.fb(13, 'squint', 6); o.fb(26, 'surprise_peak', 6); o.fb(58, 'startle', 8); o.fb(96, 'alarm', 6); o.fb(130, 'dread', 8)
-o.fb(185, 'alarm', 6); talk(o, 228, 330, ('urgent_a', 'urgent_o', 'alarm'), 8, 'dread')
+o.fb(1, 'peer', 4); o.fb(13, 'squint', 6); o.fb(26, 'o_surp', 6); o.fb(58, 'o_startle', 8); o.fb(96, 'o_alarm', 6); o.fb(130, 'dread', 8)
+o.fb(185, 'o_alarm', 6); talk(o, 228, 330, ('urgent_a', 'urgent_e', 'o_alarm'), 8, 'dread')
 o.blink(40, 150, 300, 420)
 show_actor(o, [(1, 520)])
 

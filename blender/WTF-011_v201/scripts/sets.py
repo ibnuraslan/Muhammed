@@ -207,7 +207,8 @@ PP = [AS.ph('potted_plant_01', 0.9, 'z'), AS.ph('potted_plant_02', 1.1, 'z')]
 for k, (x, y) in enumerate([(-4.05, -0.45), (2.7, -0.45), (3.4, -0.45), (-6.4, -1.0), (-6.9, 1.4)]):
     place(PP[k % 2], 'YardPot%d' % k, (x, y, 0.3 if k >= 3 else 0.0), k * 47)
 # neighbour's house (left, partial) so the hook frame is dense
-box('NbrHouse', (-10.5, 2.5, 1.9), (6.0, 7.0, 3.8), M['brick'])
+M['siding2'] = pbr('Siding2', T('wooden_planks'), 1.2, tint='#A8EBDD', tint_fac=1.0, coord='Object', bright=2.4)
+box('NbrHouse', (-10.5, 2.5, 1.9), (6.0, 7.0, 3.8), M['siding2'])
 box('NbrRoofBand', (-10.5, 2.5, 3.85), (6.2, 7.2, 0.12), M['white'])
 box('NbrWindow', (-7.49, 0.8, 2.0), (0.04, 1.4, 1.1), M['glass'])
 box('NbrDeck', (-7.0, 0.2, 0.15), (1.8, 3.0, 0.3), M['deck'])

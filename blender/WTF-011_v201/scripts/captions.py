@@ -1,4 +1,4 @@
-"""(FIC-002 v201, from C22/C32) Captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
+"""(WTF-011 v201, from FIC-002/C22/C32) Captions, client's FINAL fixed style (HQ_V2_BRIEF.md "CAPTION STYLE", ref client_notes/caption_reference.png):
 Montserrat ExtraBold, all lowercase as spoken, 2-4 words, ONE line, font px = H*0.034, white fill, 1 px dark stroke,
 soft drop shadow (+1,+3 px, blur 3, black 80%), centred, text top at y = H*0.765. 2K: all values x2.667.
 Each chunk is drawn once as a transparent overlay PNG per size; assemble_preview.sh composites them with ffmpeg.
@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
 words = json.load(open(WJ))
+if words and isinstance(words[0], dict): words = [[w['s'], w['e'], w['w']] for w in words]
 mw = []
 for w in words:                                   # merge transcript splits like "$200" ",000"
     if mw and w[2].startswith(','): mw[-1] = [mw[-1][0], w[1], mw[-1][2] + w[2]]
@@ -16,7 +17,7 @@ words = mw
 def spoken(t):                                    # lowercase, as spoken: drop sentence punctuation, keep $200,000
     return re.sub(r"[.,;:!?]+$", "", t).lower()
 # hand-phrased chunks: 2-4 words, natural spoken groups, one line each
-CHUNKS = """a mysterious restaurant|has no menu|you sit down|and the chef|brings you the meal|you will eat|right before you die|a young man|thinks it's a scam|until the woman|beside him|receives|hospital soup|and begins crying|his own plate arrives|cheap birthday cake|he laughs|he hates cake|for years|nothing happens|then one night|his daughter|surprises him|with a birthday party|she brings out|the exact cake|he remembers|the restaurant|and panics|he refuses|to eat it|everyone laughs|his daughter|looks hurt|so he takes|one tiny bite|nothing happens|relieved|he drives home|at a red light|another car|crashes into him|police later|search|the wreckage|in the passenger seat|is the restaurant|receipt|printed at the bottom|final meal confirmed"""
+CHUNKS = """a neighbor spotted|a man sneaking|underneath|a family's house|and immediately|called the police|when officers|forced open the door|beneath the house|they found a man|standing inside|what looked like|a small apartment|he had multiple|televisions|gaming consoles|a kitchen|and even lights|hanging from the ceiling|all powered|by electricity|the family upstairs|was unknowingly|paying for|he was living|so close to them|that he could hear|their private|conversations|through the floor|and by the time|police discovered him|the parents|and their little daughter|had been living|directly above|this stranger|for nearly|three months"""
 chunks, i = [], 0
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:
     n = len(ph.split()); c = words[i:i + n]; i += n

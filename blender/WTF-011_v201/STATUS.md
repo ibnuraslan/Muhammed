@@ -24,3 +24,10 @@
 - Measured: ~7.5 s/frame at 540x960, 3 spp, 4 threads.
 - **SPLIT RENDERING:** packed .blend (177.9 MB, 2 parts + sha256), `render_range.sh`, `RENDER_READY.md` pushed. This session renders
   range 1 (1-543) now; ranges 2-4 are for helper sessions.
+
+## 00:40 UTC
+- Watching range 1 as it rendered: the hook had OLDER in profile (head yaw too far toward the house, eye hidden by the glasses), dark
+  stubble strands on his jaw from the `vis_O` / `surprised` shape keys, and a dim brick background. Fixed: head yaw 0-12 deg (he still
+  looks at the house), camera 3/4 front, OLDER's expressions use `vis_A` / `vis_E` only, neighbour's house in mint siding.
+  Re-packaged (same frame range and settings, new sha256); range 1 restarted from scratch. Limb checks (every 10th frame, on camera):
+  MAIN 0, OLDER 0, WOMAN 0.

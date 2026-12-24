@@ -11,10 +11,10 @@ def HEAD(a, f, fwd=0.05, up=0.02):
         Mh = bone_w(a.rig, 'Head', f); _hc[k] = Mh.translation.copy()
     return _hc[k] + V((0, 0, 0.08 + up))
 # B1 hook (1-57): CU OLDER peering over the side fence, bright day
-ck(1, (-5.00, -2.66, 1.56), HEAD(oA, 1, 0, -0.06), 46)
-ck(40, (-5.05, -2.56, 1.55), HEAD(oA, 40, 0, -0.06), 50)
+ck(1, HEAD(oA, 1, 0, -0.07) + V((0.80, -0.30, -0.02)), HEAD(oA, 1, 0, -0.07), 50)
+ck(40, HEAD(oA, 40, 0, -0.07) + V((0.72, -0.26, -0.02)), HEAD(oA, 40, 0, -0.07), 52)
 # B2 (58-124): whip along his eyeline to the house, MAIN sneaking to the hatch, pushes it in
-ck(56, (-5.05, -2.55, 1.55), HEAD(oA, 56, 0, -0.06), 50)
+ck(56, HEAD(oA, 56, 0, -0.07) + V((0.70, -0.25, -0.02)), HEAD(oA, 56, 0, -0.07), 52)
 ck(70, (-4.2, -3.2, 1.45), mA.W(70, 0.0, 0.0, 0.95), 28)
 ck(88, (-2.9, -3.3, 1.25), mA.W(88, 0.0, 0.0, 0.9), 28)
 ck(108, (-1.95, -2.35, 1.05), V((-1.15, -0.25, 0.75)), 28)
