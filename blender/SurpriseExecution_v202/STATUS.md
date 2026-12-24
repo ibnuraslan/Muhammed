@@ -140,3 +140,10 @@
   shock face toned (no white eye disc); 4i pulled back to 50 mm; gavel outline device removed (green blob); SFX re-mixed, peak -6.5 dB.
 - Re-rendering ONLY the affected 459 preview frames (camera diff p19→p20 + changed ranges) at **≈9.7 s/frame → ETA ≈ 02:00 UTC**,
   then watch, assemble, checks, package, push as v202.
+
+## 09:20 UTC: container restarted; director "resume: fix order + rules (hook, outlines, end-card credits, -6 dB, no clouds)"
+- The container restart killed the re-render; it restarted from the top of the 459-frame list (≈10–13 s/frame → **ETA ≈ 10:40 UTC**).
+- Rules check: HOOK: frame 1 is the judge's hand mid-swing with the gavel, then a push-in onto the strike (f1–f40) ✔.
+  OUTLINES: none on any character (guard rim removed); thin outlines remain only on named objects (gavel strike, cards, door, stamp) ✔.
+  END-CARD CREDITS: new 2 s end card (logo + CC-BY credit line), the only place the credit appears (`scripts/end_card.py`).
+  −6 dB: mix peak −6.5 dBFS ✔. NO CLOUDS: no sky texture anywhere; the cell window is a flat pale-blue emission ✔.
