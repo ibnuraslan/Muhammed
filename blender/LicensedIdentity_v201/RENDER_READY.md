@@ -19,7 +19,7 @@ cd blender/LicensedIdentity_v201 && ./join_blend.sh && ./render_range.sh START E
   - Cycles CPU, 540x960, 6 spp + OIDN, 4 bounces, motion blur;
   - static per-set visibility;
   - texture limit OFF in the booth, 1024 elsewhere.
-- It splits the range at the set boundaries (one Blender process per set) and skips frames that already exist, so re-running after a crash resumes.
+- It splits the range at the set boundaries and renders 24-frame chunks, one fresh Blender process each (memory creeps up inside a process: office hit the 14 GB limit after ~35 frames). Missing frames are retried automatically (3 passes); re-running resumes.
 - It checks that every odd frame exists before encoding.
 - Env: `BLENDER` (default /opt/blender/blender-5.2.2-linux-x64/blender), `THREADS` (default 4).
 - Segment codec: x264 CRF 10, visually lossless. A lossless FFV1 quarter would be >300 MB, over GitHub's file limit. `SEG_LOSSLESS=1` forces FFV1, but then split the file before pushing.

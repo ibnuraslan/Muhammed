@@ -11,14 +11,24 @@ BL=${BLENDER:-/opt/blender/blender-5.2.2-linux-x64/blender}; T=${THREADS:-4}; BL
 FR=${FRAMES:-$D/segments/frames_${S}_$E}; mkdir -p "$FR" "$D/segments"
 # set ranges (film frames) and texture limits
 SETS="1 316 OFF|317 703 1024|704 1630 1024|1631 1815 1024|1816 1955 1024|1956 2090 1024|2091 2502 1024|2503 6005 1024|6006 6113 OFF"
-IFS='|'; for J in $SETS; do
-  IFS=' ' read a b tl <<< "$J"
-  lo=$(( S > a ? S : a )); hi=$(( E < b ? E : b ))
-  [ $lo -le $hi ] || continue
-  [ $((lo % 2)) -eq 1 ] || lo=$((lo + 1)); [ $lo -le $hi ] || continue
-  echo "== frames $lo-$hi texlim $tl"
-  LI_TEXLIM=$tl LI_MB=1 "$BL" -b "$BLEND" -t $T --python "$D/scripts/render_frames.py" -- "$FR" 6 540 "$lo-$hi" 2>&1 | grep -E "FRAME|RANGE_DONE|STATIC_VIS|Error|Traceback" || true
-done; unset IFS
+# memory creeps up inside one Blender process (office reaches the 14 GB limit after ~35 frames), so every set sub-range is
+# rendered in CHUNK-frame pieces, one fresh process each, and the whole range is retried up to 3 passes for missing frames.
+CH=${CHUNK:-24}
+for pass in 1 2 3; do
+  IFS='|'; for J in $SETS; do
+    IFS=' ' read a b tl <<< "$J"
+    lo=$(( S > a ? S : a )); hi=$(( E < b ? E : b ))
+    [ $lo -le $hi ] || continue
+    [ $((lo % 2)) -eq 1 ] || lo=$((lo + 1)); [ $lo -le $hi ] || continue
+    for ((c=lo; c<=hi; c+=2*CH)); do
+      ce=$(( c + 2*CH - 2 < hi ? c + 2*CH - 2 : hi ))
+      need=0; for ((f=c; f<=ce; f+=2)); do [ -f "$FR/$(printf 'f_%04d.jpg' $f)" ] || { need=1; break; }; done
+      [ $need -eq 1 ] || continue
+      echo "== pass $pass frames $c-$ce texlim $tl"
+      LI_TEXLIM=$tl LI_MB=1 "$BL" -b "$BLEND" -t $T --python "$D/scripts/render_frames.py" -- "$FR" 6 540 "$c-$ce" 2>&1 | grep -E "FRAME|RANGE_DONE|Error|Traceback" || true
+    done
+  done; unset IFS
+done
 # verify every odd frame exists, then encode losslessly in frame order
 miss=0; for ((f=S; f<=E; f+=2)); do [ -f "$FR/$(printf 'f_%04d.jpg' $f)" ] || { echo "MISSING $f"; miss=1; }; done
 [ $miss -eq 0 ] || { echo "re-run: missing frames (existing frames are skipped)"; exit 1; }
