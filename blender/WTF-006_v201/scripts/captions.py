@@ -68,9 +68,6 @@ for W, H in ((540, 960), (1440, 2560)):
     if x1 - x0 > 0.94 * W:
         font = ImageFont.truetype(FP, max(7, int(round(H * 0.0125) * 0.94 * W / (x1 - x0)))); x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
     d.text(((W - (x1 - x0)) / 2 - x0, H * 0.905), CREDIT, font=font, fill=(255, 255, 255, 235), stroke_width=max(1, round(k)), stroke_fill=(20, 20, 20, 220))
-    n = len(caps) + 1; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
-    f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
-    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END_S - 10:.3f},{END_S - 5:.3f})'[v{n}]"
-    open(f, 'w').write(g)
+    im.save(os.path.join(OUT, f'credit_{W}.png'))
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
 print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)

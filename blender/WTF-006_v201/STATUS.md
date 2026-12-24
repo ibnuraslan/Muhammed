@@ -43,3 +43,9 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
     macro is straight overhead (tray, keys, magnets, logo only); his presenting hand removed (no hover over the keys);
   - the green "no incision" ring was parented to the bone before its transform updated (it sat at the world origin) → fixed, it reads.
   Frames 1231–1571 deleted; they re-render after ranges 3 and 2. ETA all frames ≈ 03:20 UTC (about 15–20 min past the 4-hour mark).
+
+## 02:45 UTC: director rules (all films)
+- Outlines: only the plan's named highlights (mass ring on the X-ray, tip/forceps cyan rings, pile ring, ulcer rings, tray row/magnet pings,
+  green belly ring), each only on its word; no rim/outline on people. Sky: the stage cyc is a plain aqua gradient, no clouds.
+- Credit line moved off the film onto a 2 s aqua end card (assemble_segments.sh). Mix peak capped at −6.4 dBFS; SFX sit ≥ 6 dB under the VO.
+- Range 3 watched: clean. Range 2 rendering, then f1231–1571 again.

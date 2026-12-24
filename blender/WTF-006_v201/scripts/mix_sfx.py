@@ -51,7 +51,7 @@ C += [(372, 'servo', -28, 0.0, 1.2), (440, 'servo', -30, 0.0, 1.2), (522, 'clink
 # tray: rows ping visually (no sound); keys settle as OLDER's hand passes over? none: no touch. Magnet ring: none.
 for c in C: cue(*c)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+if pk > 0.48: mix *= 0.48 / pk          # director rule: peak <= -6 dBFS
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
