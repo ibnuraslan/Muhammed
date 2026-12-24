@@ -87,7 +87,7 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - Package = build 8 (the exact source of every re-rendered frame). Known limits are listed in README.md.
 - Not sent to the client.
 
-## 02:55 UTC, Dec 24: NATURAL POSTURE RULE applied
+## 02:50 UTC, Dec 24: NATURAL POSTURE RULE applied
 - The director's rules (brief commit 2369d772) reached this session late. SEATING RULE: this film has no chairs, sofas, stools or
   benches (Leo lies on the stretcher only), so nothing to change. NATURAL POSTURE RULE: Leo used to drop to one knee after the cut,
   and the script doesn't call for kneeling. He now staggers and hunches standing (knees slightly bent, bent at the hips, hands
