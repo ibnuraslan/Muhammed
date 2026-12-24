@@ -37,6 +37,7 @@ and always original. Status of the entries below: **ON HOLD** (client, Dec 16 20
 | HighwayHouse (C32, Batch 3 HQ pilot) | none | – | no DCU characters, on hold (client, Dec 16 2026) | – |
 | LicensedIdentity (fiction, Dec 19 2026) | none | – | DCU on hold; the lead's AI double is the in-story second track | – |
 | LicensedIdentity v2 (client script + VO 101.9 s, Dec 19 2026) | none | – | DCU on hold; the DOUBLE (2nd override of the lead rig, charcoal suit) is in-story only | – |
+| WTF-019 Orcas Smashing a Sunfish (Dec 24 2026) | MAIN (DaKras) | f1227–1736 + tail | On-screen scientist at the research-boat rail; reacts at "Scientists believe", laughs at "for fun" (~20% share) | none |
 
 ## Gag & mystery ledger (open threads to pay off later)
 | Opened in | Thread | Status |
