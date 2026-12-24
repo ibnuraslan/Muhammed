@@ -1,0 +1,1789 @@
+{
+ "step": 6,
+ "hits": {
+  "606": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    449,
+    0.05,
+    true
+   ]
+  },
+  "612": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    448,
+    0.047,
+    true
+   ]
+  },
+  "618": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    448,
+    0.049,
+    true
+   ]
+  },
+  "624": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    454,
+    0.052,
+    true
+   ]
+  },
+  "630": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    459,
+    0.047,
+    true
+   ]
+  },
+  "636": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    469,
+    0.055,
+    true
+   ]
+  },
+  "642": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    467,
+    0.046,
+    true
+   ]
+  },
+  "648": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    475,
+    0.053,
+    true
+   ]
+  },
+  "654": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    482,
+    0.054,
+    true
+   ]
+  },
+  "660": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    489,
+    0.048,
+    true
+   ]
+  },
+  "666": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    493,
+    0.048,
+    true
+   ]
+  },
+  "672": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    489,
+    0.048,
+    true
+   ]
+  },
+  "678": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    493,
+    0.05,
+    true
+   ]
+  },
+  "684": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    496,
+    0.047,
+    true
+   ]
+  },
+  "690": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    489,
+    0.047,
+    false
+   ]
+  },
+  "696": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    492,
+    0.047,
+    false
+   ]
+  },
+  "702": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    490,
+    0.047,
+    false
+   ]
+  },
+  "708": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    495,
+    0.047,
+    false
+   ]
+  },
+  "714": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    486,
+    0.048,
+    false
+   ]
+  },
+  "720": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    475,
+    0.053,
+    false
+   ]
+  },
+  "726": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    493,
+    0.047,
+    false
+   ]
+  },
+  "732": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    481,
+    0.048,
+    false
+   ]
+  },
+  "738": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    469,
+    0.048,
+    false
+   ]
+  },
+  "744": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    472,
+    0.053,
+    false
+   ]
+  },
+  "750": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    473,
+    0.05,
+    true
+   ]
+  },
+  "756": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    470,
+    0.047,
+    false
+   ]
+  },
+  "762": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    473,
+    0.054,
+    false
+   ]
+  },
+  "768": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    456,
+    0.047,
+    false
+   ]
+  },
+  "774": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    448,
+    0.05,
+    false
+   ]
+  },
+  "780": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    447,
+    0.047,
+    false
+   ]
+  },
+  "786": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    452,
+    0.051,
+    false
+   ]
+  },
+  "792": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    450,
+    0.046,
+    false
+   ]
+  },
+  "798": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    443,
+    0.053,
+    false
+   ]
+  },
+  "804": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    444,
+    0.046,
+    false
+   ]
+  },
+  "810": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    443,
+    0.045,
+    false
+   ]
+  },
+  "816": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    447,
+    0.053,
+    false
+   ]
+  },
+  "822": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    454,
+    0.047,
+    false
+   ]
+  },
+  "828": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    446,
+    0.047,
+    false
+   ]
+  },
+  "834": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    441,
+    0.049,
+    false
+   ]
+  },
+  "840": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    460,
+    0.052,
+    false
+   ]
+  },
+  "846": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    455,
+    0.047,
+    false
+   ]
+  },
+  "852": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    468,
+    0.051,
+    false
+   ]
+  },
+  "858": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    470,
+    0.05,
+    false
+   ]
+  },
+  "864": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    474,
+    0.053,
+    false
+   ]
+  },
+  "870": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    479,
+    0.048,
+    false
+   ]
+  },
+  "876": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    486,
+    0.048,
+    false
+   ]
+  },
+  "882": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    false
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    false
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    false
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    false
+   ],
+   "Woman>OR_drape": [
+    489,
+    0.048,
+    false
+   ]
+  },
+  "888": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    490,
+    0.048,
+    true
+   ]
+  },
+  "894": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    486,
+    0.047,
+    true
+   ]
+  },
+  "900": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    493,
+    0.047,
+    true
+   ]
+  },
+  "906": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    497,
+    0.05,
+    true
+   ]
+  },
+  "912": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    490,
+    0.047,
+    true
+   ]
+  },
+  "918": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    491,
+    0.047,
+    true
+   ]
+  },
+  "924": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    492,
+    0.047,
+    true
+   ]
+  },
+  "930": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    496,
+    0.051,
+    true
+   ]
+  },
+  "936": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    492,
+    0.048,
+    true
+   ]
+  },
+  "942": {
+   "Woman>Object_16": [
+    36,
+    0.049,
+    true
+   ],
+   "Woman>Object_5": [
+    172,
+    0.023,
+    true
+   ],
+   "Woman>Object_6": [
+    116,
+    0.064,
+    true
+   ],
+   "Woman>Object_7": [
+    6,
+    0.048,
+    true
+   ],
+   "Woman>OR_drape": [
+    484,
+    0.048,
+    true
+   ]
+  },
+  "2185": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2189": {
+   "Main>EX_tablet_screen": [
+    225,
+    0.099,
+    true
+   ]
+  },
+  "2191": {
+   "Main>EX_tablet_screen": [
+    225,
+    0.099,
+    true
+   ]
+  },
+  "2195": {
+   "Main>EX_tablet_screen": [
+    223,
+    0.099,
+    true
+   ]
+  },
+  "2197": {
+   "Main>EX_tablet_screen": [
+    223,
+    0.099,
+    true
+   ]
+  },
+  "2201": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2203": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2207": {
+   "Main>EX_tablet_screen": [
+    223,
+    0.099,
+    true
+   ]
+  },
+  "2209": {
+   "Main>EX_tablet_screen": [
+    223,
+    0.099,
+    true
+   ]
+  },
+  "2213": {
+   "Main>EX_tablet_screen": [
+    223,
+    0.099,
+    true
+   ]
+  },
+  "2215": {
+   "Main>EX_tablet_screen": [
+    223,
+    0.099,
+    true
+   ]
+  },
+  "2219": {
+   "Main>EX_tablet_screen": [
+    225,
+    0.099,
+    true
+   ]
+  },
+  "2221": {
+   "Main>EX_tablet_screen": [
+    225,
+    0.099,
+    true
+   ]
+  },
+  "2225": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2227": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2231": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2233": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2237": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2239": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2243": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2245": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2249": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2251": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2255": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2257": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    true
+   ]
+  },
+  "2261": {
+   "Main>EX_tablet_screen": [
+    225,
+    0.099,
+    true
+   ]
+  },
+  "2263": {
+   "Main>EX_tablet_screen": [
+    225,
+    0.099,
+    false
+   ]
+  },
+  "2267": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  },
+  "2269": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  },
+  "2273": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  },
+  "2275": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  },
+  "2279": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  },
+  "2281": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  },
+  "2285": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  },
+  "2287": {
+   "Main>EX_tablet_screen": [
+    224,
+    0.099,
+    false
+   ]
+  }
+ }
+}

@@ -94,3 +94,15 @@
 - Re-render of the 760 changed preview frames on film_r10 (= r11 on screen): 616/1145 frames present, measured 26 s/frame per
   2-thread worker, 2 workers -> **ETA ~01:00 UTC**. Then: watch the changed ranges, limb check, re-package, push preview + 2K + .blend.
 - The .blend/preview/2K pushed at 21:30 predate the seat fixes: do not use them.
+
+## 00:12 UTC: delivery (seating-fixed build)
+- All 1145 preview frames rendered on the seating-fixed build (no helpers available; the 760 changed frames were re-rendered
+  here at 26 s/frame per 2-thread worker). Preview assembled with VO + SFX + captions + credit line and **watched**: every
+  re-rendered frame (all exam/OR/bedroom/office shots) on 16 contact pages, plus the opening and the end loop. No faults.
+- Checks on the final build: seat check 0 crossings (≤0.4 cm seat contact, soles ≤0.4 cm above the floor), 7 seated set-ups
+  checked at full res front/3-4/side; limb check 71 flagged frames, none visible as a fault (see README); style_check PASS 5/5;
+  grade p2/p98/SD/colourfulness/S in band, median luma 135.8 above the 90–120 band (eye macros + white rooms).
+- Packaging bug found and fixed (embedded bedroom/OR textures were merged into wrong images in the 21:30 package). The new
+  packed .blend (90.2 MB) matches the preview in every set.
+- Pushed: packed .blend, preview, 2K (1440×2560, 75.5 MB, upscaled from the preview frames), README/SETTINGS/CREDITS, checks.
+- Final-quality s/frame: being measured on the packed file; follow-up commit.

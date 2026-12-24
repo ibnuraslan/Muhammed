@@ -8,12 +8,13 @@ Plan: `blender/director/plans/CantBlink_PLAN.md` (Visual Storytelling Director, 
 ## Files
 | File | What |
 |---|---|
-| `CantBlink_v201_60fps.blend` | Render file, 1080×1920, 60 fps, f1–2290, Cycles, everything packed (85.3 MB). Opens with factory startup and no missing images (checked). |
-| `CantBlink_v201_preview.mp4` | 540×960 30 fps preview (every 2nd frame, 6 spp + OIDN) with VO, 67 SFX cues + beds, captions, credit line. **Watched start to finish.** |
+| `CantBlink_v201_60fps.blend` | Render file, 1080×1920, 60 fps, f1–2290, Cycles, everything packed (90.2 MB, from film_r11). Opens with factory startup; frames rendered from it match the preview in every set (RMSE 0.9–3.0 / 255). |
+| `CantBlink_v201_preview.mp4` | 540×960 30 fps preview (every 2nd frame, 6 spp + OIDN) with VO, 67 SFX cues + beds, captions, credit line. **Watched start to finish**; after the seating fixes every re-rendered frame (760, all exam/OR/bedroom/office shots) was watched again. |
 | `CantBlink_v201_2K.mp4` | 1440×2560 version of that same preview (upscaled from the 540 frames, 75.6 MB). It is not a final-quality render. |
 | `CantBlink_v201_VO.mp3` | Client VO (38.17 s). |
 | `SETTINGS.md`, `CREDITS.md`, `STATUS.md` | Render settings, attributions (4 CC-BY models must be credited), hourly log. |
-| `checks/` | style_check, grade metrics, limb check results (see below). |
+| `checks/` | style_check, grade metrics, limb check and seat check results (see below). |
+| `render_range.sh`, `RENDER_READY.md` | Split-rendering helper (director protocol); not needed for the final render. |
 | `scripts/` | Everything that builds the film from nothing (order below). |
 
 ## Cast and roles
@@ -35,18 +36,21 @@ settings, saves) → `package.py` (pack + size budget). Preview: `queue_render.p
 ## Checks (on the final file / final preview)
 | Check | Result |
 |---|---|
+| SEATING RULE (`scripts/seat_check.py`, `seat_pen.py`, `seat_stills.py`) | Every seated frame (step 6) of both characters against every mesh near the pelvis: 0 body–seat and 0 body–floor crossings. Buttocks/thighs ≤0.4 cm into the seat tops, soles ≤0.4 cm above the floor, backs clear of the backrests. Full-res front, 3/4 and side stills checked for all 7 seated set-ups (exam armchair ×2, exam stool, OR stool, office chair, bedroom chair ×2). `checks/seat_check_final.json`. Only remaining flag: her calves 2.4 cm into the OR table pad, always under the sheet. |
+| NATURAL POSTURE RULE | No kneeling or squatting anywhere: stand, walk, sit on seats, and the patient lying on the OR table (surgery, per the script). |
 | Watch every frame | Full preview watched on 23 contact pages, then every re-rendered range watched again after each fix round (3 rounds; faults and fixes listed in STATUS.md). |
-| `blender/style/style_check.py` | **PASS 5/5** (saturation 0.41, vivid 0.33, contrast 0.217, highlights 0.004, brightness 0.52, teal present 58 %). |
-| NL-K grade (`grade_metrics.py`, VI-128) | p2 11.5 ✓, SD 49.5 ✓, clip 0 % ✓, colourfulness 53.3 ✓, S 0.36 ✓, V 0.57 ✓; **median luma 133.7 is above the 90–120 band** and p98 194.1 is just under 195. The brightness comes from the skin-filled eye macros (150–160) and the white exam room/OR; the corridor sits at 72–89. A single global exposure cut would push the corridor too dark, so I left it and am reporting it. A fix if wanted: key `view_settings.exposure` per set (macro/OR about −0.3, corridor +0.2), then re-render. |
-| Limb check (`scripts/limb_check_cast.py`, both rigs, every 6th frame on the packed file) | 68 flagged frames, all checked on the rendered frames, none visible as a fault: OR drape over her body (by design, she lies under the sheet), WOMAN sleeve-to-torso contact with arms down (4–8 points), MAIN's right hand resting on his trouser leg while he points (f205–211). `checks/limb_check_final.json`. |
-| Packed-file render | f1201 rendered from the packed file at preview settings matches the preview frame (RMSE 4.3/255, noise only). |
+| `blender/style/style_check.py` | **PASS 5/5** (`checks/style_check.txt`). |
+| NL-K grade (`grade_metrics.py`, VI-128) | p2 11.6 ✓, p98 195.8 ✓, SD 49.4 ✓, clip 0 % ✓, colourfulness 52.9 ✓, S 0.34 ✓, V 0.59 (limit 0.58, just over); **median luma 135.8 is above the 90–120 band**. The brightness comes from the skin-filled eye macros (150–160) and the white exam room/OR; the corridor sits at 72–89. A single global exposure cut would push the corridor too dark, so I left it and am reporting it. A fix if wanted: key `view_settings.exposure` per set (macro/OR about −0.3, corridor +0.2), then re-render. |
+| Limb check (`scripts/limb_check_cast.py`, both rigs, every 6th frame, final build) | 71 flagged frames, all checked on the rendered frames, none visible as a fault: OR drape over her body (by design), WOMAN sleeve-to-torso contact with arms down (4–8 points), her resting palm pressing her thigh (5–6 points, hands out of frame in those shots), MAIN's hand resting on his trouser leg while he points (f205–211). `checks/limb_check_final.json`. |
+| Packed-file render | One frame per set (exam, OR, eye, corridor, bedroom) rendered from the packed file matches the preview (RMSE 0.9–3.0 / 255). This check caught a packaging bug in the 21:30 build (embedded bedroom/OR textures merged into wrong images), fixed in `scripts/package.py`. |
 | `clip_scan`, `body_prop_cross`, pipeline `limb_check` | These pipeline scripts are written for MPFB characters and don't run on the Mixamo-boned Tripo rigs (same as C27). `limb_check_cast.py` covers arm–body, arm–other-character and body–prop crossing for both rigs instead. |
 
 ## Final render cost
-TIMING_PLACEHOLDER
+Being measured on the packed file (one 1080×1920 frame, final settings); added to this README and STATUS.md when done.
 
 ## Known limits (honest list)
 - Grade median luma above the VI-128 band (see above).
+- Her calves rest 2.4 cm into the OR table pad, always hidden under the sheet.
 - WOMAN (session rig): fused-mitt fingers, so her hands are kept small/hidden or in simple poses; boxy closed lids; sleeve specks.
 - S14b and S22 are near-static for about 1.3 s each (expressions and small moves only).
 - The 2K MP4 is an upscale of the 540 preview. The real 1440/1080 deliverable comes from rendering the .blend.
