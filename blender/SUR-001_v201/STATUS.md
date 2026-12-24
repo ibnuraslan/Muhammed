@@ -121,3 +121,10 @@ Branch `claude/sur-001-v201`. Nothing has been sent to the client. No paid rende
 - Render state (all here; no helper segments): range 1 (new package) started 03:05; range-2 f969–1409 re-rendering (S7 restage +
   S9 lamp route); then range-2 f1585–1873 (S10) from the newest package; then ranges 3 and 4. Running two renders at once,
   ~30 s/frame each. Realistic finish of all frames ≈ 10:00–10:30 UTC; then assembly, a full watch with VO, the 2K, the push.
+
+## 03:50 UTC (T+7:45)
+- Range 1 (new package): 73/469; range-2 fix f969–1409: 81/221 (two renders sharing the CPU,
+  ~30 s/frame each). No helper segments.
+- Watched new range-1 f1–99 (hook push-in onto his face, yellow rim on the handle, eye-ring pop; SECOND in the background) and new
+  range-2 f969–1127 (S6 wide, the swing to S7 with a one-frame lamp blur, then the 3D composite: MAIN's face in front, the CT reveal on
+  the monitor behind, SECOND at the left): clean.
