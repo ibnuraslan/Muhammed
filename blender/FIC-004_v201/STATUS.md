@@ -109,3 +109,12 @@ _Correction: some earlier STATUS headers carried estimated clock times. They are
   - f1907–1967 (crane over the CROWE 1 hood) was near-black for 0.6 s. The car model carried a 27 m² flat dark ground plate (now deleted), and the crane sat over the black hood (re-aimed: now a bright street-side rise onto the front bumper).
   - The CROWE 1 plate floated in the air ahead of the car: the model's front is +Y, not +X. Both plates now sit on the real front bumper.
 - Range 2: 244/402 frames. Ranges 3 and 4 will be rendered here from this fixed file unless helper segments land first.
+
+## 02:30 UTC
+- Range 2: 367/402. Watched f805–1491. More fixes in the packed blend (re-rendered after range 2):
+  - f1189–1261: the thought panel was cropped at the frame edge and its bedside image was blocked by the armchair. Re-framed, and the panel image re-rendered (backpack, star, bed).
+  - f1463–1544: the hospital opening had a blurry chair-arm blocker. It is now a clean view of him dozing by the window.
+  - f2841–2903 (range 4): Victor's out-of-focus head blocked the display rack. Re-aimed past his side: the display reads TRANSFER #2 · PURCHASED with the father in frame.
+- The render chain then runs the range-2 re-renders (about 142 frames), range 3, then range 4, all from the fixed file.
+  Estimated finish for all frames is about 05:30 UTC, then the assembly with VO, SFX and captions, the final watch and the 2K.
+- No helper segments have arrived.
