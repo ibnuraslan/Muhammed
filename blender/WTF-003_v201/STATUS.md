@@ -76,3 +76,13 @@ for word), copied as `WTF-003_v201_VO.mp3`; words in `timing/WTF-003_VO.words.js
   land on plain walls (≤0.1 s each); MAIN's kitchen face reads stern rather than happy; the ward bed scan is cluttered in the S11 move.
 - Preview samples: range 2 at 3 spp, range 3 at 2 spp, the rest at 1 spp (OIDN), with persistent data.
 - Nothing has been sent to the client. No paid renders.
+
+## 03:23 UTC: director rules (02:38 / 02:51 messages) applied by re-assembly (no re-render)
+- Credit line: removed from mid-film; now only on a **2 s end card** (`scripts/end_card.py`; preview and 2K are 33.0 s = 31.0 s film + card).
+- Audio: peak **−6.6 dBFS** (was −5.5), the constant hum/motor beds removed (possible hiss), mug/clink/tick/roll lowered so every SFX sits
+  well under the VO (mean −27 dB). Captions unchanged. Style gate still PASS 4/5 (`checks/style_check.txt`).
+- Sky: the only sky is the kitchen window: flat aqua emission, no clouds. ✔
+- Outlines: the only outlines are the plan's named highlight on the clamp (yellow on "clamp"/"sitting beside", red on "broken apart"),
+  plus ring pops on the clamp, crack and pain point. No outlines on people.
+- Hook rule: frames 1–120 are a 3D macro of the surgeon's gloved hands pulling the last stitch, camera moving, then up to his face and
+  across to MAIN asleep. No screen or graphic in the opening. The push-in is gentle rather than dramatic: flagged for the director.

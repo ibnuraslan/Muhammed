@@ -44,11 +44,11 @@ C += [(f, 'cloth', -26) for f in (18, 228, 500, 602, 860, 1088, 1418, 1690)] + [
 W = [274, 464, 572, 716, 824, 967, 1146, 1308, 1473, 1662]
 C += [(w - 7, 'whoosh' if i % 2 == 0 else 'whoosh2', -18) for i, w in enumerate(W)]
 C += [(145, 'pop', -22), (284, 'pop', -27), (345, 'pop', -24), (788, 'pop', -24), (897, 'pop', -25), (1200, 'metal', -20, 0.0, 0.9), (1203, 'pop', -23)]
-C += [(681, 'mug', -15), (983, 'click', -21), (984, 'roll', -22, 1.0, 1.8), (1000, 'hum', -27, 0.0, 2.0), (1062, 'hum', -29, 0.5, 1.2)]
-C += [(1318, 'tick', -24, 0.0, 1.4), (1441, 'clink', -15)]
+C += [(681, 'mug', -19), (983, 'click', -23), (984, 'roll', -25, 1.0, 1.8)]          # no constant hum beds (director: no hiss)
+C += [(1318, 'tick', -26, 0.0, 1.4), (1441, 'clink', -19)]
 for c in C: cue(*c)
 pk = np.abs(mix).max()
-if pk > 0.98: mix *= 0.98 / pk
+if pk > 0: mix *= 0.47 / pk                                   # director rule: peak <= -6 dB (here -6.6 dBFS)
 with wave.open(OUT, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
 print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))
