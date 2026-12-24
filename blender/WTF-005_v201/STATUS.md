@@ -26,3 +26,24 @@ Branch `claude/wtf-005-v201`. Nothing has been sent to the client. No paid rende
 - Style gate: raw lab frames fail (too bright/grey), micro frames 4/5. The per-shot grade in `scripts/assemble.sh` passes 4–5/5 on both.
 - Split render: range 1 here (~13 s/frame), range 2 helper (started 00:48, ~17 s/frame), range 3 helper (started 00:51),
   range 4 here after range 1. ETA all segments ≈ 02:15 UTC, then assemble, watch every frame, 2K.
+
+## 02:22 UTC (T+3:00)
+- All four segments in (range 1 + 4 here, ranges 2 + 3 from the helper sessions). Full 540×960 preview assembled (870 frames, 29.0 s)
+  and **watched start to finish** (contact pages of every 2nd preview frame + full-size zooms on the knob hand, the point, the swap, the laugh).
+- Fixes found by watching, re-rendering only the changed ranges (spliced losslessly with `scripts/splice.sh`):
+  - S2 (f85–316): the mother was small and the move nearly static right after the hook → tighter framing, 44° orbit + push,
+    an S2-only BABY tag (S3 frames unchanged).
+  - S8 (f1275–1461): BABY and GRANDBABY tags overlapped and passing babies covered the BABY tag → tags separated, in front.
+- Known, accepted: S5 GRANDBABY tag clipped by the right edge for ~0.3 s (f805–821); the S10 laugh opens the jaw and shows the
+  lower teeth (face shape keys on this rig are mm-scale, so the jaw bone does the laugh) — review this in the preview.
+- MAIN screen share: S1 + S4 + S6 + S10 = 536 / 1740 frames = 31 % (plus the monitor feed of his experiment).
+
+## 03:00 UTC (T+3:35): preview done
+- Final 540×960 30 fps preview with VO, SFX and captions: `WTF-005_v201_preview_540.mp4` (29.0 s, 870 frames); 2K: `WTF-005_v201_preview_2K.mp4`
+  (1440×2560, 58 MB). Segments in `segments/` (S2 and S8 re-renders spliced in; the patches stay local).
+- Style gate on the full preview: **PASS 4/5** (saturation 0.51, vivid 38 %, highlights 1.3 %, brightness 0.54, teal 90 %; contrast 0.144 low).
+- Render package: `WTF-005_v201_60fps.blend` md5 5dd45b3405a6d1797e2e981e5f1f1330 (27.8 MB, f1–1740, 1080×1920 60 fps; factory-startup load OK, everything packed incl. VO).
+- Checks: limb/arm check 0 hits; no seats, no kneeling (MAIN stands the whole film); no side gags; SFX only for visible actions.
+- Watched start to finish (every 2nd preview frame + full-size zooms). Open items for the director's review: S10 laugh (jaw open,
+  lower teeth showing: watch that it reads as laughing, not a grimace); S5 GRANDBABY tag edge-clip for ~0.3 s at f805–821.
+- Nothing sent to the client. No paid renders.

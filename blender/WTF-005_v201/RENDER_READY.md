@@ -3,7 +3,7 @@
 **Build is final and timed to the client VO** (`blender/director/vo/WTF-005_VO.mp3`; transcript `timing/WTF-005_VO.words.json`,
 checked by ear/transcript: it matches the WTF_SCRIPTS.md text word for word, 82 words, 0.00–28.10 s).
 
-- File: `WTF-005_v201_60fps.blend` from commit **21000be or later** (27.8 MB, everything packed incl. the VO; opens with `--factory-startup`, no libraries).
+- File: `WTF-005_v201_60fps.blend` (final md5 5dd45b3405a6d1797e2e981e5f1f1330; ranges rendered from 21000be or later, changed ranges re-rendered from the final package) (27.8 MB, everything packed incl. the VO; opens with `--factory-startup`, no libraries).
 - Total range: **film frames 1–1740 @ 60 fps** (29.0 s). The preview renders every 2nd frame (odd frames) → **870 frames @ 30 fps**, 540×960.
 - Render a range: `./render_range.sh START END` → `segments/seg_START_END.mkv` (ffv1 lossless). Push only the .mkv (frames are git-ignored).
 
