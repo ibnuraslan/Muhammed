@@ -307,3 +307,21 @@ Repo note: GitHub warns that the repo is near its size quota (four packed-blend 
   - laptop slam, and a forehead fold at high head pitch.
 - Range 3: from about f3500 the office scene (guards, several characters) OOM-killed every 24-frame chunk after 8–18 frames. It now runs in 8-frame chunks with no kills, but slower (~25 s/frame including reloads).
 - **ETA: ranges 3–4 ≈ 21:30 UTC**, then the final build 27, the few re-renders, assembly with the director rules (2 s credit end card, audio peak ≤ −6 dB), full watch, 2K, packed blend (~1.5 h).
+
+## 21:12 UTC (T+33:25)
+- Ranges 1 and 2 rendered; range 3 rendered except 4 frames; range 4 half rendered.
+- Fixed by watching:
+  - the POV passport now starts open on the photo page (the opening showed covers with upside-down text);
+  - the signing beat's head pitch is reduced (forehead folded);
+  - the laptop slam is framed on his face and hands;
+  - in the drag, a bent pleading reach replaces the straight outstretched arm.
+  - A swing into a dark area gives 2–3 near-black frames at f4993: all near-black frames are held at assembly.
+- Heavy office frames ran out of memory even in short chunks. Persistent render data is now off for them, which keeps memory flat (~10 GB), with no kills since.
+- Director rules applied:
+  - no outlines;
+  - SFX ~6 dB under the VO;
+  - office room-tone hiss removed;
+  - peak −6.5 dBFS;
+  - credit line only on the last 2 s.
+- **Build 27 = final source** (building now). Everything still missing renders from it: the rest of range 4 and the fixed shots in ranges 2–3. The packed blend will be build 27.
+- ETA: all frames ≈ 02:00 UTC Dec 25, then assembly + full watch + 2K + package (~1.5 h).
