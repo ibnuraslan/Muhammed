@@ -1,5 +1,5 @@
 # WTF-016_v201 render settings (RenderStreet)
-- File: `WTF-016_v201_60fps.blend` (md5 b98bfc50e720566eea4b9518fc9a2088). Scene camera `Cam` (one camera, hard cuts between shots baked as constant keys).
+- File: `WTF-016_v201_60fps.blend` (md5 d4b373ad716fa4d6931fc84b30a0b9f9). Scene camera `Cam` (one camera, hard cuts between shots baked as constant keys).
 - **Frame range 1–2220**, 60 fps, 1080×1920 at 100 %, PNG 8-bit RGB, output `//render/WTF016_`.
 - Cycles CPU/GPU, 96 spp adaptive (threshold 0.03) + OpenImageDenoise, bounces 6 (diffuse 3, glossy 3, transparent 32), caustics off,
   motion blur 0.5 (start).

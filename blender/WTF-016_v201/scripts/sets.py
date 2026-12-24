@@ -138,10 +138,10 @@ def build_room(AS, C, logo_path):
     vs, ms = append_ph(AS, 'ceramic_vase_01', C, 'Vase', (0.18, 2.74, 0.55), scale=0.8); recolor(ms, '#f08a5d', fac=0.6)
     # welcome plaque with the DA KRAS FILMS logo (natural surface, second logo placement), standing on the side table
     pl = box('Plaque', (0.34, 0.025, 0.17), (-0.08, 2.80, 0.55 + 0.085), mat_basic('PlaqueWhite', '#fbfaf5', rough=0.4), C, 0.006)
-    pl.location = (-0.08, 2.80, 0.55 + 0.087); pl.rotation_euler = (math.radians(-8), 0, 0)
+    # (box() already bakes the location into the mesh: the board stays where it was made, no extra offset)
     lg2 = img_mat('LogoPlaque', logo_path, rough=0.6, alpha=True)
     lp2 = plane('Plaque_Logo', (0.30, 0.30 * 0.428), (0, 0, 0), (math.radians(90), 0, 0), lg2, C)
-    lp2.parent = pl; lp2.location = (0, -0.0135, 0)
+    lp2.location = (-0.08, 2.7845, 0.636)
     p1, ms = append_ph(AS, 'potted_plant_01', C, 'Plant1', (2.20, 2.55, 0), scale=1.05); tint_meshes(ms)
     p2, ms = append_ph(AS, 'potted_plant_02', C, 'Plant2', (1.80, -1.05, 0), scale=1.2); tint_meshes(ms)
     p3, ms = append_ph(AS, 'potted_plant_01', C, 'Plant3', (-2.55, 2.55, 0), rot_z=140, scale=0.95); tint_meshes(ms)
