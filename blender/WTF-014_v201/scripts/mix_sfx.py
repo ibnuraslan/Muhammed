@@ -42,8 +42,8 @@ C += [(1125, 'cloth', -27), (1131, 'blip', -24), (1297, 'beep', -24), (1344, 'po
 # B9 MAIN turns, palm press on the console (f1588), screen changes to the DNA
 C += [(1505, 'cloth', -27), (1572, 'cloth', -26), (1588, 'click', -15), (1592, 'blip', -23)]
 # B10 tumour ring ; B11 icon pops, whip to the boy, blanket breathing / head turn
-C += [(1767, 'beep', -21), (1878, 'pop', -21), (1926, 'pop', -21), (1967, 'pop', -21), (2024, 'pop', -20), (2030, 'whoosh2', -21),
-      (2045, 'sheets', -27, 0.0, 1.0), (2082, 'sheets', -28, 0.4, 0.9)]
+C += [(1767, 'beep', -21), (1878, 'pop', -21), (1926, 'pop', -21), (1967, 'pop', -21), (2024, 'pop', -20), (2040, 'whoosh2', -21),
+      (2060, 'sheets', -27, 0.0, 1.0), (2082, 'sheets', -28, 0.4, 0.9)]
 for c in C: cue(*c)
 # no room-tone bed (director rule: no constant hiss)
 pk = np.abs(mix).max()
