@@ -202,14 +202,14 @@ for f in (1, WH['s3'], WH['s10'], WH['s11b'], FEND): stand_legs(SRIG, f)
 # straightens, both open palms up "done" (f216-250), relaxes
 def stitch_anim(f0, done=True):
     ls = LAST_ST.location
-    seq = [(f0, ls + V((0.05, 0.0, 0.05)), 'pinch'), (f0 + 25, ls + V((0.10, 0.02, 0.12)), 'pinch'), (f0 + 50, ls + V((0.13, 0.03, 0.20)), 'pinch'),
-           (f0 + 62, ls + V((0.13, 0.03, 0.20)), 'pinch'), (f0 + 75, ls + V((0.16, 0.06, 0.22)), 'relaxed')]
+    seq = [(f0, ls + V((0.07, 0.0, 0.13)), 'cup'), (f0 + 25, ls + V((0.10, 0.02, 0.17)), 'cup'), (f0 + 50, ls + V((0.13, 0.03, 0.22)), 'cup'),
+           (f0 + 62, ls + V((0.13, 0.03, 0.22)), 'cup'), (f0 + 75, ls + V((0.16, 0.06, 0.24)), 'relaxed')]
     for f, pc, g in seq:
         hand_world(IKS, SR, 'R', f, pc, V((-0.8, 0.2, -0.5)), V((0.0, -0.3, -1.0)), V((SX + 0.2, INC_Y - 0.7, 1.1)))
         grip(SRIG, f, 'R', g)
     # left hand rests on the drape edge beside the field (flat), clear of the patient's body midline
     for f in (f0, f0 + 120):
-        hand_world(IKS, SR, 'L', f, V((0.12, INC_Y + 0.16, PZ + 0.012)), V((-0.9, 0.3, 0)), V((0, 0, -1)), V((SX + 0.2, INC_Y + 0.7, 1.1)))
+        hand_world(IKS, SR, 'L', f, V((0.20, INC_Y + 0.27, PZ + 0.0)), V((-0.9, 0.3, 0)), V((0, 0, -1)), V((SX + 0.2, INC_Y + 0.7, 1.1)))
         grip(SRIG, f, 'L', 'flat')
     for f, p_, y_, t_, ln in ((f0, 30, 0, 0, 24), (f0 + 40, 26, 6, 0, 20), (f0 + 75, 18, 0, 0, 14), (f0 + 120, 22, -6, 0, 18)):
         headk(SRIG, f, p_, y_, t_, ln)
@@ -218,7 +218,7 @@ def stitch_anim(f0, done=True):
         sc.frame_set(f); vl.update()
         tip = SRIG.matrix_world @ SRIG.pose.bones[P + 'RightHandIndex4'].head if (P + 'RightHandIndex4') in SRIG.pose.bones else SRIG.matrix_world @ SRIG.pose.bones[P + 'RightHandIndex3'].tail
         thb = SRIG.matrix_world @ SRIG.pose.bones[P + 'RightHandThumb4'].head if (P + 'RightHandThumb4') in SRIG.pose.bones else tip
-        TH_B.location = (tip + thb) / 2; TH_B.keyframe_insert('location', frame=f)
+        TH_B.location = tip; TH_B.keyframe_insert('location', frame=f)
 stitch_anim(1)
 f2 = 216
 for f, g in ((f2, 'relaxed'), (f2 + 12, 'open'), (f2 + 40, 'open'), (f2 + 54, 'relaxed')):
@@ -226,7 +226,7 @@ for f, g in ((f2, 'relaxed'), (f2 + 12, 'open'), (f2 + 40, 'open'), (f2 + 54, 'r
         if f in (f2 + 12, f2 + 40):
             hand_local(IKS, s, f, (0.30, sg * 0.26, 1.10), (0.6, sg * 0.25, 0.6), (0, sg * -0.2, 1.0) if s == 'L' else (0, 0.2, 1.0), (-0.3, sg * 0.6, 1.0))
         grip(SRIG, f, s, g)
-hand_world(IKS, SR, 'L', f2, V((0.12, INC_Y + 0.16, PZ + 0.012)), V((-0.9, 0.3, 0)), V((0, 0, -1)), V((SX + 0.2, INC_Y + 0.7, 1.1)))
+hand_world(IKS, SR, 'L', f2, V((0.20, INC_Y + 0.27, PZ + 0.0)), V((-0.9, 0.3, 0)), V((0, 0, -1)), V((SX + 0.2, INC_Y + 0.7, 1.1)))
 stand_arms(IKS, f2 + 60)
 headk(SRIG, f2, 18, 0, 0, 12); headk(SRIG, f2 + 14, 4, 10, 0, 0); headk(SRIG, f2 + 40, 6, -8, 0, 0); headk(SRIG, f2 + 60, 8, 0, 0, 0)
 stand_arms(IKS, WH['s3']); headk(SRIG, WH['s3'], 4, 0, 0, 0)

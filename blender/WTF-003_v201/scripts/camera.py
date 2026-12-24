@@ -19,8 +19,8 @@ def face(rig, root, f): return basis(rig, root, f)[0]
 LS = LAST_ST.location.copy()
 # ---------------------------------------------------------------- S1 (1-215) hook: macro on the pinch + taut thread, up to SECOND,
 # along to MAIN's sleeping face, the card pops over his head
-ck(1, LS + V((-0.30, -0.22, 0.20)), LS + V((0.06, 0.01, 0.07)), 40, 9)
-ck(30, LS + V((-0.32, -0.26, 0.24)), LS + V((0.09, 0.02, 0.12)), 38, 9)
+ck(1, LS + V((-0.21, -0.17, 0.07)), LS + V((0.02, 0.0, 0.012)), 45, 11)
+ck(30, LS + V((-0.24, -0.12, 0.08)), LS + V((0.02, 0.01, 0.02)), 44, 11)
 sc.frame_set(60); vl.update(); SF = face(SRIG, SR, 60)
 ck(62, LS + V((-0.38, -0.34, 0.30)), (LS + SF) / 2 + V((0, 0, 0.05)), 32, 8)
 MF = face(MRIG, MR, 110)
@@ -103,13 +103,13 @@ l, t = around(MRIG, MR, 1640, 8, 12, 0.85); ck(1640, l, t, 32, 8)
 l, t = around(MRIG, MR, WH['s11b'] - WL, 14, 14, 0.90); ck(WH['s11b'] - WL, l, t, 32, 8)
 # ---------------------------------------------------------------- 1998 loop (1670-1860): stitch again, the whole clamp in its slot,
 # end on the frame-1 composition
-ck(WH['s11b'] + WL, LS + V((-0.34, -0.26, 0.24)), LS + V((0.07, 0.02, 0.09)), 38, 9)
-ck(1720, LS + V((-0.36, -0.30, 0.26)), LS + V((0.10, 0.02, 0.14)), 36, 9)
+ck(WH['s11b'] + WL, LS + V((-0.22, -0.16, 0.08)), LS + V((0.02, 0.0, 0.015)), 44, 11)
+ck(1720, LS + V((-0.40, -0.34, 0.30)), LS + V((0.10, 0.02, 0.14)), 34, 9)
 ck(1752, TRAY_SLOT + V((0.32, -0.36, 0.36)), TRAY_SLOT, 38, 9)
 ck(1785, TRAY_SLOT + V((0.26, -0.30, 0.30)), TRAY_SLOT, 40, 9)
 MF2 = face(MRIG, MR, 1810)
 ck(1810, MF2 + V((-0.46, -0.12, 0.64)), MF2 + V((0.10, -0.12, -0.08)), 30, 8)
-ck(FEND, LS + V((-0.30, -0.22, 0.20)), LS + V((0.06, 0.01, 0.07)), 40, 9)
+ck(FEND, LS + V((-0.21, -0.17, 0.07)), LS + V((0.02, 0.0, 0.012)), 45, 11)
 
 WHIPS = sorted(WH.values())
 def key_camera():

@@ -397,6 +397,8 @@ SLOT.location = TRAY_SLOT + V((0, 0, -0.0007)); SLOT.rotation_euler = TCL.rotati
 
 # ---- surgical field: a skin window (peach patch) in the drape over the abdomen with the incision + stitches
 DR = OB['BodyDrape']
+for o in [o for o in OB if o.name.startswith('DrapeArch')]:
+    o.hide_render = True; o.hide_viewport = True     # SUR's anaesthesia arch sat over the abdomen field
 vl.update()
 def drape_top(x, y):
     """top surface z of the drape at (x, y) via a downward ray"""
