@@ -118,3 +118,9 @@
   (47.10–49.10 s) — the review's late timestamps run ~5 s early, so it stays as is.
 - Packed blend rebuilt: 94.8 MB (SECOND's face mesh no longer decimated; hair/clothes 0.45).
 - Re-rendering only f159–211, f1003–1045, f1387–1484, f2379–2429, f2717–2820 (~176 preview frames), ETA ≈ 13:30 UTC.
+
+## 2026-12-24 13:45 UTC: v203 delivered to the branch (director review pending; nothing sent to the client)
+- All 176 affected preview frames rendered and watched; the assembled v203 preview watched end to end (every frame).
+- Final: PillSkier_v203_60fps.blend 94.8 MB (factory-startup check PASS; full-res f2761 rescuer face and f1031 enemies clean),
+  preview 540×960 49.1 s, 2K 80 MB. style_check PASS 4/5. End card measured 2.0 s.
+- Director reply via send_message is refused by the platform (untrusted device); this entry is the report.

@@ -1,6 +1,6 @@
 # PillSkier_v203: C30 "He Accidentally Took 30 Meth Pills During A War"
 
-**Status: v202 built; the delivered preview MP4 was watched start to finish by the build session (13 contact pages, every frame).
+**Status: v203 built; the delivered preview MP4 was watched start to finish by the build session (8 contact pages, every frame).
 NOT client-approved: director review first. Nothing has been sent to the client.**
 
 ## v203 = director review of v202 (FAIL, 5 notes); only the affected frames were changed and re-rendered
@@ -13,6 +13,8 @@ note was matched to its content.
 | 3. Tiny translucent cyan ghost in the distance (~0:21–22) | all ghost dissolves removed (SECOND and the two masked squad men): they drop back and leave the shot | f1387–1484 |
 | 4. Rescuer is a faceless dark mannequin (~0:40.25–41.5, real 45.25–47.0) | the rescuer is now the real SECOND cast rig (claude/cast-nl-rigs) in his off-white snow smock with the hood, crouched beside MAIN, face to camera, gripping MAIN's raised hand; the masked clone is gone. In the packed file his face and hair are no longer decimated | f2717–2820 |
 | 5. End card held ~6 s (0:42.75–49.1) | measured in the MP4: the end card is 2.0 s (first frame 47.10 s, file ends 49.10 s); MAIN and the rescuer are on screen until 47.0 s. Unchanged | none |
+
+**v203 checks:** style_check PASS 4/5 (`checks/style_check_v203.txt`); packed blend 94.8 MB, factory-startup check PASS, full-res test frames f2761 (rescuer) and f1031 (enemies) clean (`checks/package_test_frames_f2761_f1031.jpg`); limb/body-prop checks unchanged for MAIN (his animation did not change).
 
 ## v202 = director review fixes on v201 (only the affected frames were changed and re-rendered)
 | Director note | Fix in v202 | Frames re-rendered |
@@ -92,3 +94,6 @@ in f368–567.)
    straps cover the joint), but a v202 would lift the skis by 1.5 cm (all ski shots re-render).
 8. (v202) The blink shape of this rig leaves white crescents at close range. The lying face shot has no blink now; the two front close-ups at 0:04 and 0:12.7 still blink once each (reads as a squint at that size; not flagged in review).
 9. (v202) The five director rules were applied as read (no written definition found); see the table above.
+10. (v203) The enemies are distant dark masked figures without glow (review option 2), not cast rigs.
+11. (v203) The rescuer's crouch is keyed (leg IK) and held; his free left hand reaches open toward MAIN.
+12. A thin dark line on the snow behind the enemy shot (ground seam) exists since v201; not flagged.
