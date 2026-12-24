@@ -125,3 +125,15 @@
   37.07-42.07 s), `LoadedGloves_v201_2K.mp4` (1440x2560, 77 MB), `LoadedGloves_v201_60fps.blend` (91.7 MB packed, factory
   startup OK, frames 1-2825, VO packed); package re-render vs preview RMSE 1.2-3.2 % on 10 frames.
 - Status: ON HOLD until the director reviews. Nothing sent to the client.
+
+## 00:30 UTC: SEATING RULE (director message, commit 23e87173) applied; seated ranges re-rendering
+- Measured every seated set-up against its seat mesh (BVH, 1 cm, then 5 mm depth): the son sank 5.8 cm into the corner stool,
+  SECOND 3.3 cm and the trainer 5.8 cm into the cot mattress/blanket. Fixed: seat lift +6.5 cm on the stool (hands follow),
+  cot rebuilt (top 0.32, blanket folded at the foot end), per-sitter lift/thigh/knee/foot searched by harness, trainer's right
+  thigh +5 deg to clear the mattress front edge.
+- Result on every seated frame (stool f1595-2114, cot f2115-2446): 0 body/seat crossings at 5 mm (stool, canvas, mattress, cot,
+  blanket). Butt gaps 0.2-0.8 cm (on the seat, no hover); feet on the floor (-0.4 to +2.5 cm). Front/side/3-4 stills of the son
+  (f1700, f1980), SECOND and the trainer (f2250) checked by eye: pelvis on the seat, seats face the same way as the sitters.
+- Re-rendering f1595-2446 (426 preview frames) on the fixed film: measured 25 s/frame per worker x 2 = 12.5 s/frame,
+  ETA ~01:50 UTC. Then watch those frames, re-assemble the preview + 2K, repackage, verify, push.
+- The pushed package (972174d) predates this fix; do not release it.

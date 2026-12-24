@@ -65,7 +65,7 @@ at('M', 1595, -1.80, -2.88, CZ, 162)                          # crouched by his 
 at('Y', 1595, -2.62, -2.62, CZ, 45)                           # on the stool, facing the ring centre
 at('M', 2115, *AWAY, 0); at('Y', 2115, *AWAY, 0)
 at('S', 2115, CL.x - 0.35, CL.y + 2.85, 0.0, -90)             # on the cot, facing the bars (-Y)
-at('O', 2115, CL.x + 0.60, CL.y + 2.85, 0.0, -96)            # trainer on the cot end
+at('O', 2115, CL.x + 0.32, CL.y + 2.85, 0.0, -96)            # on the bare mattress (blanket folded at the foot end)            # trainer on the cot end
 for k in CH:
     root = CH[k][0]
     for f, x, y, z, yaw in sorted(PL[k]):
@@ -125,11 +125,16 @@ def stand(k, f, lean=0.0):
     hips(k, f, 0)
 def spine(k, f, fwd=0.0, turn=0.0, tilt=0.0):
     pose(k, f, Spine=(fwd * 0.35, turn * 0.3, tilt * 0.3), Spine1=(fwd * 0.35, turn * 0.35, tilt * 0.35), Spine2=(fwd * 0.3, turn * 0.35, tilt * 0.35))
-def sit(k, f, seat_h, fwd=18.0):
+SIT_LIFT = 0.065
+CELL_LIFT = {'S': 0.03, 'O': 0.068}
+CELL_KNEE = {'S': -78, 'O': -80}
+CELL_THIGH = {'S': 84, 'O': 78}                # searched: 0 seat crossings, feet on the floor
+CELL_FOOT = {'S': 4, 'O': 16}                   # measured: seat on the mattress, 0 crossings, feet on the floor
+def sit(k, f, seat_h, fwd=18.0, lift=None, knee=-88, thigh=84, foot=4, thigh_r=None):
     """seated on a surface seat_h above the root plane: hips joint 0.10 above the seat, thighs forward, shins down"""
     rig = CH[k][1]; hz = rig.data.bones[P + 'Hips'].head_local.z
-    pose(k, f, LeftUpLeg=(84, 0, -4), RightUpLeg=(84, 0, 4), LeftLeg=(-88, 0, 0), RightLeg=(-88, 0, 0), LeftFoot=(4, 0, 0), RightFoot=(4, 0, 0))
-    hips(k, f, seat_h + 0.10 - hz, -0.02)
+    pose(k, f, LeftUpLeg=(thigh, 0, -4), RightUpLeg=(thigh if thigh_r is None else thigh_r, 0, 4), LeftLeg=(knee, 0, 0), RightLeg=(knee, 0, 0), LeftFoot=(foot, 0, 0), RightFoot=(foot, 0, 0))
+    hips(k, f, seat_h + 0.10 + (SIT_LIFT if lift is None else lift) - hz, -0.02)          # SEATING RULE: buttocks/thighs on top of the seat (measured 3-6 cm sink at +0.10)
     spine(k, f, fwd)
 def crouch(k, f):
     rig = CH[k][1]
@@ -376,12 +381,12 @@ for f in (1595, 1700, 1815, 2004, 2114):
 hy = H('Y')
 # hands (gloves on to 2004) resting on the thighs; head down, then lifts toward his father at 1760, bowed again
 for f in (1595, 1700, 1815, 1900, 2004):
-    key_arm('Y', 'L', f, (0.30, 0.13, 0.36), (0.0, 0.6, 0.6)); key_arm('Y', 'R', f, (0.30, -0.13, 0.36), (0.0, -0.6, 0.6))
+    key_arm('Y', 'L', f, (0.30, 0.13, 0.36 + SIT_LIFT), (0.0, 0.6, 0.6)); key_arm('Y', 'R', f, (0.30, -0.13, 0.36 + SIT_LIFT), (0.0, -0.6, 0.6))
 for f, p_, t in ((1595, 22, 4), (1660, 26, -3), (1730, 14, -8), (1780, 8, -12), (1816, -6, -8), (1888, -4, -6), (1950, 14, 4), (2040, 26, 6), (2114, 24, 2)):
     pose('Y', f, Neck=(p_ * 0.5, t * 0.4, 0), Head=(p_ * 0.5, t * 0.6, 0))
 # S11 end: gloves are off (lying beside the stool), bare hands on the knees
 for f in (2005, 2114):
-    key_arm('Y', 'L', f, (0.34, 0.12, 0.38), (0.0, 0.6, 0.6)); key_arm('Y', 'R', f, (0.34, -0.12, 0.38), (0.0, -0.6, 0.6))
+    key_arm('Y', 'L', f, (0.34, 0.12, 0.38 + SIT_LIFT), (0.0, 0.6, 0.6)); key_arm('Y', 'R', f, (0.34, -0.12, 0.38 + SIT_LIFT), (0.0, -0.6, 0.6))
     grip(yrig, f, 'L', 'relaxed'); grip(yrig, f, 'R', 'relaxed')
 for g in GL['Y']:
     key_hide(g, 2005, True)
@@ -556,11 +561,11 @@ for i, (gname, dx) in enumerate((('gloveL', -0.07), ('gloveR', 0.07))):
 # ================================================================== S12-S13: the cell (2115-2446)
 for k, seat in (('S', sc['COT_TOP']), ('O', sc['COT_TOP'])):
     for f in (2115, 2240, 2374, 2446):
-        sit(k, f, seat, fwd=20 if k == 'S' else 14)
+        sit(k, f, seat, fwd=20 if k == 'S' else 14, lift=CELL_LIFT[k], knee=CELL_KNEE[k], thigh=CELL_THIGH[k], foot=CELL_FOOT[k], thigh_r=CELL_THIGH[k] + (5 if k == 'O' else 0))   # O's right thigh clears the mattress front edge
 hs, ho = H('S'), H('O')
 # SECOND: cuffed wrists resting on his thighs, 0.20 m apart (rigid Dutch police cuffs parented to his left wrist)
 for f in (2115, 2240, 2374, 2400, 2446):
-    key_arm('S', 'L', f, (0.42, 0.085, 0.52), (0.1, 0.7, 0.5)); key_arm('S', 'R', f, (0.42, -0.085, 0.52), (0.1, -0.7, 0.5))
+    key_arm('S', 'L', f, (0.42, 0.085, 0.52 + CELL_LIFT['S'] - 0.14), (0.1, 0.7, 0.5)); key_arm('S', 'R', f, (0.42, -0.085, 0.52 + CELL_LIFT['S'] - 0.14), (0.1, -0.7, 0.5))
     grip(srig, f, 'L', 'relaxed'); grip(srig, f, 'R', 'relaxed')
 for g in GL['S']:
     key_hide(g, 2115, True)
@@ -576,7 +581,7 @@ ax_ = (wl - wr_).normalized(); cuffs.rotation_euler = ax_.to_track_quat('X', 'Z'
 show_ranges(cuffs, [(FEND + 5, FEND + 6)])
 # OLDER: hands on his knees, looks at the floor, then at SECOND (2159 rack focus), shakes head slowly
 for f in (2115, 2240, 2374, 2446):
-    key_arm('O', 'L', f, (0.34, 0.15, 0.40), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34, -0.15, 0.40), (0.1, -0.7, 0.5))
+    key_arm('O', 'L', f, (0.34, 0.15, 0.40 + CELL_LIFT['O'] - 0.14), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34, -0.15, 0.40 + CELL_LIFT['O'] - 0.14), (0.1, -0.7, 0.5))
     grip(orig, f, 'L', 'relaxed'); grip(orig, f, 'R', 'relaxed')
 # trainer: head down -> turns to SECOND (his right = negative turn) -> slow head shake -> drops his head; hands rub his knees
 for f, p_, t, tl in ((2115, 20, 0, 0), (2150, 18, -6, 2), (2168, 4, -40, -4), (2190, 2, -46, -6), (2208, 8, -22, 3), (2224, 8, -44, -5),
@@ -585,7 +590,7 @@ for f, p_, t, tl in ((2115, 20, 0, 0), (2150, 18, -6, 2), (2168, 4, -40, -4), (2
 for f, ts in ((2150, 0), (2175, -10), (2230, -14), (2280, -4), (2374, 0)):
     spine('O', f, 14, ts)
 for f, dx in ((2160, 0.0), (2185, 0.06), (2210, 0.0), (2235, 0.06), (2260, 0.0)):
-    key_arm('O', 'L', f, (0.34 + dx, 0.15, 0.40), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34 + dx, -0.15, 0.40), (0.1, -0.7, 0.5))
+    key_arm('O', 'L', f, (0.34 + dx, 0.15, 0.40 + CELL_LIFT['O'] - 0.14), (0.1, 0.7, 0.5)); key_arm('O', 'R', f, (0.34 + dx, -0.15, 0.40 + CELL_LIFT['O'] - 0.14), (0.1, -0.7, 0.5))
 
 # neutral face fill for SECOND's admission close-up (the warm cell lamp + hoodie bounce read orange), 2375-2446 only
 ff = OB.new('AdmitFill', bpy.data.lights.new('AdmitFill', 'AREA')); C_FX.objects.link(ff); ff.data.size = 0.8; ff.data.color = srgb('#EEF4FF')

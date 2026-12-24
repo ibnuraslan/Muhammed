@@ -259,10 +259,11 @@ cot = bake_root(r_, C_CELL, 'Cot')
 if cot.dimensions.x < cot.dimensions.y: cot.rotation_euler = (0, 0, math.radians(90)); bpy.context.view_layer.update()
 cot.location = CL + V((0, 3.0, cot.dimensions.z / 2)); bpy.context.view_layer.update()
 cot.data.materials.clear(); cot.data.materials.append(mat_basic('CotMetal', '#2A3440', 0.35, metal=0.9))
+bpy.context.view_layer.update(); _ct = max((cot.matrix_world @ V(c)).z for c in cot.bound_box); cot.scale.z *= (0.32 - CL.z) / max(0.05, _ct - CL.z); cot.location.z = CL.z + cot.dimensions.z / 2 * 0 + (cot.location.z - CL.z) * (0.32 - CL.z) / max(0.05, _ct - CL.z)
 # mattress + blanket + pillow (beds read as beds)
-COT_TOP = 0.42
+COT_TOP = 0.32                    # bunk height fitted to the sitters' legs (feet on the floor, seat on the mattress)
 mat_m = wbox('Mattress', (1.85, 0.78, 0.14), CL + V((0, 3.0, COT_TOP + 0.07)), pbr('Mattress', f'{PH}/denim_fabric', scale=1.2, tint='#E6E2D6', tint_fac=1.0, coord='Object', bright=1.6), c=C_CELL, bev=0.05)
-wbox('Blanket', (1.15, 0.82, 0.04), CL + V((0.33, 3.0, COT_TOP + 0.16)), pbr('Blanket', f'{PH}/denim_fabric', scale=0.9, tint='#B84B2E', tint_fac=1.0, coord='Object', bright=1.3), c=C_CELL, bev=0.02)
+wbox('Blanket', (0.34, 0.82, 0.09), CL + V((0.78, 3.0, COT_TOP + 0.185)), pbr('Blanket', f'{PH}/denim_fabric', scale=0.9, tint='#B84B2E', tint_fac=1.0, coord='Object', bright=1.3), c=C_CELL, bev=0.02)
 wbox('Pillow', (0.36, 0.6, 0.12), CL + V((-0.7, 3.0, COT_TOP + 0.20)), mat_basic('Pillow', '#F2F0EA', 0.7), c=C_CELL, bev=0.05)
 sc['COT_TOP'] = COT_TOP + 0.14
 # hook on the corridor wall (the maroon gloves hang there in S12/S13)
