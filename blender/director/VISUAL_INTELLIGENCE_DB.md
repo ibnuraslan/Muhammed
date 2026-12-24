@@ -79,3 +79,11 @@ Why: driving every shape key from one `depth` float keeps a slow, uncomfortable 
 - **VI-137** · #density · ≥45% of frames are hand/prop/face inserts; ≥3 depth layers with a soft foreground occluder; ≥25 props in interiors; acting extras in public scenes. · competitor ref
 - **VI-138** · #acting · Caricature peak on the key word (bug-eyes, disgust, tears, jaw drop) at 1.2–1.5× natural shape keys, held 12–22 frames; gesture library = shrug, no-palm, praying hands, peace, thumbs-up, point, hand to mouth, hands on head, present-to-lens. · competitor ref + Batch 02
 - **VI-139** · #negative · REJECTED look (client's low-quality example and our C32): bright milky grade, holds of 6–7 s, near-static camera (flow 0.3), untextured blobs, idle faces, no device on named objects, a static ending. Fail criteria F1–F13. · reference/negative
+
+### VI-WTF14-01 · Camera-arc reveal of a pre-cut object (replaces a hand opening) · tags: reveal, hands, one-camera, medical
+Why it works: "they opened it" reads instantly when the camera arcs over a closed dome and finds the second half already cut face up behind it. The viewer gets the reveal with no grip, no tool and no prop moving by itself (two of our most-rejected faults).
+Use: any "opened/cut/split" beat on an object at rest (a tray, a table). Put the closed half in front and the cut half behind it, and do a high arc at f/9. Source: own plan WTF-014 (Dec 24 2026).
+
+### VI-WTF14-02 · Visible trigger for every screen change · tags: screens, cause-effect, sfx
+Why it works: a monitor graphic that changes on its own feels arbitrary, and its UI sound breaks the visible-source rule. A point, a fingertip tap on a console or a machine finishing its scan gives the change a cause and the SFX a source.
+Use: tie each diagram change to a character action or a machine event on screen. Source: own plan WTF-014 (Dec 24 2026).
