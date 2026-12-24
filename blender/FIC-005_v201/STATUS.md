@@ -72,3 +72,10 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - Re-rendering only the changed frames from the build 6 package: 418 frames (every camera change over 3°, plus S4, the fire and
   the fall ranges), at about 7 s/frame. Range 1: 287/393 here.
 - Then: splice into the segments, assemble with VO, SFX and captions, watch the whole cut again, make the 2K and push.
+
+## 02:10 UTC, Dec 24
+- Range 1 rendered here from the package (`segments/seg_1_785.mkv`) and watched in full: clean.
+- Fix frames: 199/418 (build 6), plus 42 frames for an S4 camera move that passed too close to Leo's head (now a hard cut,
+  build 7, rendering). ETA for all frames ≈ 02:31 UTC. Then the cut is assembled (VO + SFX + captions), watched again in full,
+  and the 2K and preview pushed.
+- Package re-made from build 7 (the exact file behind the preview).
