@@ -1,0 +1,59 @@
+"""SFX for every visible action (LESSONS Dec 16; visible source only), CC0 Freesound clips, mixed under the VO.
+python3 mix_sfx.py SFX_DIR VO.mp3|none OUT.wav [FEND]   (cue frames are film frames at 60 fps; plan timing until the VO lands)"""
+import sys, os, subprocess, numpy as np, wave
+SR = 48000
+SFX, VO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; FEND = int(sys.argv[4]) if len(sys.argv) > 4 else 1980
+ANCH = sys.argv[5] if len(sys.argv) > 5 else None          # retime anchors: cue frames are warped like the keyframes
+import json
+if ANCH:
+    _an = [(o, n if n is not None else 1 + round(t * 60)) for o, n, t in json.load(open(ANCH))['anchors']]
+def warp(x):
+    if not ANCH: return x
+    for (a0, b0), (a1, b1) in zip(_an, _an[1:]):
+        if x <= a1: return b0 + (x - a0) * (b1 - b0) / (a1 - a0)
+    return _an[-1][1] + (x - _an[-1][0])
+def dec(p, start=0.0, dur=None):
+    cmd = ['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + ['-i', p, '-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
+    return np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, np.int16).reshape(-1, 2).astype(np.float64) / 32768
+def norm(x):
+    pk = np.abs(x).max(); return x / pk if pk > 0 else x
+N = int(FEND / 60 * SR) + SR // 2
+mix = np.zeros((N, 2))
+if VO != 'none' and os.path.exists(VO):
+    vo = dec(VO); mix[:min(N, len(vo))] += vo[:N]
+def fade(x, fi=0.004, fo=0.05):
+    n = len(x); a = np.ones(n); i = min(n, int(fi * SR)); o = min(n, int(fo * SR))
+    if i: a[:i] = np.linspace(0, 1, i)
+    if o: a[n - o:] = np.linspace(1, 0, o)
+    return x * a[:, None]
+CLIP = {}
+def clip(name, start=0.0, dur=None):
+    k = (name, start, dur)
+    if k not in CLIP: CLIP[k] = fade(norm(dec(f'{SFX}/{name}.mp3', start, dur)))
+    return CLIP[k]
+def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
+    x = clip(name, start, dur) * 10 ** (db / 20)
+    if pan: x = x * np.array([1 - max(0, pan), 1 + min(0, pan)])
+    i = int((warp(frame) - 1) / 60 * SR); j = min(N, i + len(x))
+    if i < N: mix[i:j] += x[:j - i]
+C = []
+# WTF-020 (VO-timed film frames). Visible sources only: the sea (deck shots), the sponge halves landing, the worms wriggling,
+# camera moves (soft air), tag/counter pops (on-screen graphics), MAIN's clothes, stolons snapping off + bubbles, stolons swimming.
+for a, b in ((1, 200), (971, 1026), (1421, 1525), (1881, 1980)):
+    t = a
+    while t < b:
+        d = min(9.5, (b - t) / 60); C.append((t, 'sea', -31, 0.0, d)); t += int(d * 60)
+C += [(1, 'whoosh', -29), (55, 'squish', -27), (100, 'squish', -21), (106, 'squish', -23), (30, 'cloth', -31)]
+C += [(201, 'whoosh', -28), (212, 'wriggle', -28), (275, 'wriggle', -29)]
+C += [(341, 'whoosh', -29), (468, 'tick', -22), (554, 'whoosh', -29), (610, 'wriggle', -31), (740, 'wriggle', -31)]
+C += [(901, 'whoosh', -29), (971, 'cloth', -29), (1027, 'whoosh', -29), (1100, 'tick', -22)]
+C += [(1191, 'whoosh', -29)] + [(1196 + 11 * i, 'tick', -27) for i in range(9)] + [(1303, 'tick', -19)]
+C += [(1421, 'cloth', -29), (1462, 'cloth', -31), (1526, 'whoosh', -29), (1631, 'tick', -27), (1645, 'tick', -27), (1659, 'tick', -27), (1667, 'tick', -22)]
+C += [(1731, 'squish', -22), (1735, 'bubbles', -27), (1746, 'squish', -23), (1750, 'bubbles', -28), (1761, 'squish', -23), (1765, 'bubbles', -28)]
+C += [(1811, 'swish', -25), (1845, 'swish', -27), (1881, 'whoosh', -29), (1902, 'cloth', -29)]
+for c in C: cue(*c)
+pk = np.abs(mix).max()
+mix *= (10 ** (-6.5 / 20)) / pk     # director rule: peak at most -6 dB
+with wave.open(OUT, 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).round().astype(np.int16).tobytes())
+print('MIX', OUT, len(C), 'cues, peak', round(float(pk), 3))

@@ -1,0 +1,82 @@
+{
+ "squish": {
+  "id": 590032,
+  "name": "SFX_SQUELCH_slayer_impulse_164.wav",
+  "author": "MrFossy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/MrFossy/sounds/590032/",
+  "dur": 0.25
+ },
+ "wriggle": {
+  "id": 433819,
+  "name": "Slime 14.wav",
+  "author": "Archos",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Archos/sounds/433819/",
+  "dur": 0.85
+ },
+ "whoosh": {
+  "id": 485277,
+  "name": "Wooden Stick Swing 1_2",
+  "author": "Joao_Janz",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Joao_Janz/sounds/485277/",
+  "dur": 0.709583
+ },
+ "tick": {
+  "id": 878246,
+  "name": "UI Hover Digital Blip",
+  "author": "Qvantor",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/Qvantor/sounds/878246/",
+  "dur": 0.277313
+ },
+ "bubbles": {
+  "id": 718503,
+  "name": "WATRImpt_Impact12_InMotionAudio_FREESampleSunday",
+  "author": "InMotionAudio",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/InMotionAudio/sounds/718503/",
+  "dur": 0.649969
+ },
+ "swish": {
+  "id": 321489,
+  "name": "Water Swish",
+  "author": "dslrguide",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/dslrguide/sounds/321489/",
+  "dur": 0.875
+ },
+ "sea": {
+  "id": 587069,
+  "name": "Ocean Sound.aiff",
+  "author": "FilippoMoschella",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/FilippoMoschella/sounds/587069/",
+  "dur": 10.0055
+ },
+ "cloth": {
+  "id": 494789,
+  "name": "Jacket/Cloth Rustle 3",
+  "author": "brandondelehoy",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/brandondelehoy/sounds/494789/",
+  "dur": 0.928479
+ },
+ "thunk": {
+  "id": 745291,
+  "name": "Ceramic clack / glass hit",
+  "author": "SamsterBirdies",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/SamsterBirdies/sounds/745291/",
+  "dur": 0.391837
+ },
+ "snap": {
+  "id": 804664,
+  "name": "Opening a magic potion",
+  "author": "randbsoundbites",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://freesound.org/people/randbsoundbites/sounds/804664/",
+  "dur": 0.641565
+ }
+}
