@@ -101,3 +101,11 @@
   the podium flew through reader figures (now routed above their heads); the calendar page flaps were still visible (a stale
   visibility key in props.py overrode the hide: removed); the READ ✓ shot was mostly ceiling (now board + MAIN at the podium).
   Pack v18; redo list 1,145 preview frames incl. f2501–2905.
+
+## 04:25 UTC
+- Range 4 at 393/421. Watched f2917–3291: frozen smile, dock door rising on the paper mountains, hands on head (temples, clean),
+  the avalanche, REPLY untouched, the slump. Faults fixed: the 9,000,000,000,000 TALLY never appeared (it sat above the frame) →
+  camera pulled back and tilted so the board counts up over the doorway with the mountains through it; the move from the REPLY
+  over-shoulder to his face passed through his head → routed in front over the desk; the slump showed only the top of his head
+  → head lifted. Pack v19. Redo list now 1,302 preview frames (the 04:00 note said 1,145; the real count then was 1,179).
+  ETA: redo ≈ 08:10, then join + VO/SFX/captions + full watch + 2K ≈ 09:00 UTC.
