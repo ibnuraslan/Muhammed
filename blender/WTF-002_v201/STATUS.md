@@ -18,9 +18,16 @@
 - Packed `WTF-002_v201_60fps.blend` (76.6 MB) + `render_range.sh` + RENDER_READY.md pushed. Range 1 (f1–647) renders here;
   ranges 2–4 for helper sessions. Then: concatenate, VO + SFX + captions, watch every frame, fix, 2K.
 
-## 00:22 UTC (T+1:05)
+## 00:09 UTC (T+0:52)
 - Limb check (scripts/rig_limb_check.py, every 10th frame): MAIN arms vs torso/legs/each other 0; SECOND 0 (bench, stand, logo board).
   It found MAIN's toes 2+ cm inside the leg slab underside on every frame (69 probes) and 5 forearm vertices in the thin chip
   under his arm (f450–560, f1201). Fixed: leg slab + blocks raised 9 cm (air gap over the feet), chip sunk flush with the floor.
   Re-check every 100th frame: 0 hits. Re-packed; range 1 restarted on the fixed file (the first 50 frames were discarded).
 - Captions (47 chunks, fixed client style) and the SFX mix (41 cues, all on visible actions; 17 CC0 clips) are ready.
+
+## 00:17 UTC
+- Style gate (blender/style/style_check.py) on a 37-frame sheet FAILED (saturation 0.165, contrast 0.142, teal presence 15%).
+  Fixed in the scene: teal-blue concrete tint, warm sandy floor, saturated aqua cyclorama, cyan fill, exposure 0.35 + S-curve,
+  and a CPU compositor grade (saturation 1.10, contrast +10, brightness +2), so preview and final renders match.
+  Re-measured: **PASS 4/5** (saturation 0.364, vivid 0.302, contrast 0.196, teal present 59%; highlights share low).
+- Re-packed (76.6 MB) and pushed; range 1 restarted on this file. Helpers must use this commit or later.

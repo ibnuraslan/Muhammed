@@ -8,7 +8,7 @@ sc = bpy.context.scene; r = sc.render
 r.resolution_x, r.resolution_y, r.resolution_percentage = 540, 960, 100
 sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = False; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 8
-r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = 0.3
+r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = 0.3; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
 T = time.time(); n = 0
 for f in [f for f in range(A, B + 1) if f % 2 == 1]:

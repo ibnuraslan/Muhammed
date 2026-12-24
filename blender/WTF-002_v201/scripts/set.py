@@ -7,16 +7,16 @@ CRACK = V((-0.05, -0.95, 0.0))
 BENCH_Z = 2.0
 
 # ------------------------------------------------------------------ materials
-def concrete(name, tint='#8FD0D6', fac=0.55, folder='concrete_wall_006', scale=1.6, bright=1.55):
+def concrete(name, tint='#3FB4CC', fac=0.85, folder='concrete_wall_006', scale=1.6, bright=1.7):
     m = pbr(name, os.path.join(PH, folder), scale=scale, tint=tint, tint_fac=fac, rough_mul=1.0, bump=0.25, coord='Object', bright=bright)
     m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.6
     return m
 M_CON = concrete('Con_Slab')
-M_CON2 = concrete('Con_Slab2', tint='#9CCFD3', fac=0.45, folder='concrete_debris', scale=1.2)
-M_REBAR_TEX = concrete('Con_Rebar', tint='#94CCD2', fac=0.45, folder='rebar_reinforced_concrete', scale=0.9)
-M_FLOOR = pbr('Floor', os.path.join(PH, 'rubble'), scale=2.2, tint='#C9DCD8', tint_fac=0.35, bump=0.25, coord='UV', bright=1.45)
+M_CON2 = concrete('Con_Slab2', tint='#55BFD0', fac=0.75, folder='concrete_debris', scale=1.2)
+M_REBAR_TEX = concrete('Con_Rebar', tint='#48B6CC', fac=0.8, folder='rebar_reinforced_concrete', scale=0.9)
+M_FLOOR = pbr('Floor', os.path.join(PH, 'rubble'), scale=2.2, tint='#E8C9A6', tint_fac=0.45, bump=0.25, coord='UV', bright=1.35)
 M_STEEL = mat_basic('Rebar', '#8A4E2C', rough=0.45, metal=0.75)
-M_CYC = mat_basic('Cyc', '#A6E3EA', rough=0.8, emit=0.55, emit_col='#B8D8E0')
+M_CYC = mat_basic('Cyc', '#62CFDD', rough=0.8, emit=0.45, emit_col='#7FD6E2')
 M_WHITE = mat_basic('LabWhite', '#F2F6F7', rough=0.35, coat=0.3)
 M_BENCH = mat_basic('BenchTop', '#F4F7F8', rough=0.4, coat=0.2)
 
@@ -188,7 +188,7 @@ for n in list(Nn):
 geo = Nn.new('ShaderNodeNewGeometry'); sep = Nn.new('ShaderNodeSeparateXYZ'); Ll.new(geo.outputs['Position'], sep.inputs[0])
 mr = Nn.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = BENCH_Z + 0.3; mr.inputs['From Max'].default_value = BENCH_Z + 3.2
 Ll.new(sep.outputs['Z'], mr.inputs['Value'])
-cr = Nn.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb('#C4E6EC'), 1); cr.color_ramp.elements[1].color = (*srgb('#2CD3D9'), 1)
+cr = Nn.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*srgb('#8ED8E2'), 1); cr.color_ramp.elements[1].color = (*srgb('#2CD3D9'), 1)
 Ll.new(mr.outputs['Result'], cr.inputs['Fac'])
 em = Nn.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.0; Ll.new(cr.outputs['Color'], em.inputs['Color'])
 Ll.new(em.outputs[0], Nn['Material Output'].inputs[0])
@@ -274,14 +274,18 @@ def light(name, kind, loc, rot, energy, col, size=None, coll_=C_SET):
     o = bpy.data.objects.new(name, l); coll_.objects.link(o); o.location = loc; o.rotation_euler = [math.radians(a) for a in rot]
     return o
 SUN = light('Sun', 'SUN', (-0.77, 0, 3.5), (4, -6, 0), 9.0, '#FFE0B0', size=2.0)              # the shaft through the gap
-light('Fill_Pocket', 'AREA', (0.1, 0.3, 1.30), (180, 0, 0), 260, '#BDEFF5', size=(2.6, 1.8))     # cool sky bounce under the ceiling
+light('Fill_Pocket', 'AREA', (0.1, 0.3, 1.30), (180, 0, 0), 200, '#8FE6F2', size=(2.6, 1.8))     # cool sky bounce under the ceiling
 light('Fill_Low', 'AREA', (0.5, 0.95, 0.35), (100, 0, 180), 70, '#CFF6FA', size=(1.8, 0.4))
 light('Fill_LowS', 'AREA', (-0.2, -0.80, 0.45), (-100, 0, 0), 45, '#D6F7FF', size=(1.8, 0.4))     # lifts the faces/forearm side
 light('Crack_Glow', 'POINT', (-0.05, -1.18, 0.06), (0, 0, 0), 1.6, '#FFD9A0', size=0.02)        # keeps the inside of the crack lit
 light('Rim_Floor', 'AREA', (0.2, -0.85, 0.25), (70, 0, 0), 10, '#FFE6C0', size=(0.8, 0.3))     # warm rim on the roaches' path
 light('Lab_Key', 'AREA', (0.9, -0.9, 4.4), (35, 0, 25), 420, '#FFF4E6', size=(2.0, 2.0), coll_=C_LAB)
 light('Lab_Fill', 'AREA', (-1.2, 0.2, 3.6), (40, -45, 0), 160, '#DDF8FF', size=(2.0, 1.5), coll_=C_LAB)
-vs = sc.view_settings; vs.view_transform = 'AgX'; vs.look = 'AgX - Punchy'; vs.exposure = 0.6
+vs = sc.view_settings; vs.view_transform = 'AgX'; vs.look = 'AgX - Punchy'; vs.exposure = 0.35
+vs.use_curve_mapping = True
+cm = vs.curve_mapping; cv = cm.curves[3]
+cv.points[0].location = (0.0, 0.0); cv.points[1].location = (1.0, 1.0)
+cv.points.new(0.25, 0.20); cv.points.new(0.75, 0.82); cm.update()
 sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.04
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 6
@@ -289,3 +293,11 @@ sc.cycles.transparent_max_bounces = 12; sc.cycles.caustics_reflective = False; s
 sc.render.use_simplify = True; sc.cycles.texture_limit_render = '2048'
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.use_persistent_data = True
+# compositor grade (style gate: saturation x1.2, contrast, slight lift), identical in preview and final renders
+ng_ = bpy.data.node_groups.new('Grade', 'CompositorNodeTree'); sc.compositing_node_group = ng_
+ng_.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+rl_ = ng_.nodes.new('CompositorNodeRLayers'); go_ = ng_.nodes.new('NodeGroupOutput')
+hs_ = ng_.nodes.new('CompositorNodeHueSat'); hs_.name = 'GRADE_SAT'; hs_.inputs['Saturation'].default_value = 1.10
+bc_ = ng_.nodes.new('CompositorNodeBrightContrast'); bc_.name = 'GRADE_BC'; bc_.inputs['Brightness'].default_value = 2.0; bc_.inputs['Contrast'].default_value = 10.0
+ng_.links.new(rl_.outputs['Image'], hs_.inputs['Image']); ng_.links.new(hs_.outputs[0], bc_.inputs['Image']); ng_.links.new(bc_.outputs[0], go_.inputs[0])
+sc.render.use_compositing = True; sc.render.compositor_device = 'CPU'

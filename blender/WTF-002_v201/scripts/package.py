@@ -13,7 +13,7 @@ sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adapti
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transparent_max_bounces = 12
 r.use_motion_blur = True; r.motion_blur_shutter = 0.3
-r.use_persistent_data = True
+r.use_persistent_data = True; r.compositor_device = 'CPU'
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '8'
 r.filepath = '//render/WTF002_'; r.use_stamp = False
 if VO:
