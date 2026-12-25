@@ -1,6 +1,6 @@
 # RENDER_READY: ESC-004_v204 (split preview render, director protocol of Dec 24)
 
-- File: `ESC-004_v204_60fps.blend` (39.0 MB, everything packed incl. the VO; opens with factory startup). Timed to the client VO.
+- File: `ESC-004_v204_60fps.blend` (38.9 MB, everything packed incl. the VO; opens with factory startup). Timed to the client VO.
 - **Total frame range: 1 – 6037** (60 fps). The preview renders every odd frame (30 fps): 3019 frames.
 - Command (run in `blender/ESC-004_v204/`): `./render_range.sh START END` → `segments/seg_START_END.mkv` (lossless FFV1).
   Settings are fixed inside `scripts/render_range.py`: 540×960, 4 spp + OIDN, bounces 3/2/2, transparent 8, no motion blur.
@@ -22,4 +22,4 @@
 179–377, 521–1657, 2359–2452, 2559–4143, 4639–5075, 5279–5700. Base: v201 + v202 segments.
 
 ## v204 patch ranges (30 fps)
-1501–1869, 1899–2309, 2559–3133, 3647–4050, 4143–4509, 4733–4951, 5075–5700, 5701–5873. Base: v201 + v202 + v203 segments.
+1431–1499, 1501–1869, 1899–2309, 2311–2359, 2559–3133, 3647–4050, 4143–4509, 4733–4951, 4953–5073, 5075–5700, 5701–5873. Base: v201 + v202 + v203 segments.
