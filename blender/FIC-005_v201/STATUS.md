@@ -84,7 +84,7 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - All four ranges spliced (range 1 here, R2–R4 helpers, plus 460 re-rendered fix frames from builds 6–7). Assembled with the VO,
   SFX and captions: `FIC-005_v201_preview.mp4` (52.3 s, 23 MB) and `FIC-005_v201_2K.mp4` (1440×2560, 73 MB).
 - Watched the final preview start to finish (every frame, contact pages): no seams, stray frames or flashes. Style gate PASS 5/5.
-- Package = build 11 (the exact source of every re-rendered frame). Known limits are listed in README.md.
+- Package = build 14 (the exact source of every re-rendered frame). Known limits are listed in README.md.
 - Not sent to the client.
 
 ## 02:50 UTC, Dec 24: NATURAL POSTURE RULE applied
@@ -116,3 +116,9 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
   The last ~1.2 s eased to a near-stop, so the ending is now a steady pull-back from the EXHIBIT ACQUIRED case with the curator
   beside it, moving to the last frame. The curator's arm stuck out (hands keyed before his move) and is fixed.
 - Re-rendering f2669–3137 from build 14 (~27 min), then the cut is re-assembled, watched and pushed.
+
+## 03:28 UTC, Dec 25: final (build 14)
+- f2669–3137 re-rendered, spliced, preview + 2K re-encoded, and the whole ending watched frame by frame: the lit e-ink label with the
+  shirt, the label flickering by itself, EXHIBIT ACQUIRED, then a steady pull-back to the last frame. No static or empty frames.
+- All director rules: hook push-in; one highlight only (end label); no credit line needed; audio peak -6 dBFS with SFX under the VO;
+  aqua cloudless sky; no kneeling; info inserts 1 s or less. Style gate PASS. Package = build 14.

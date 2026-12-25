@@ -28,6 +28,6 @@ WOMAN/SECOND/MAIN copies = baked visitors. Logo: DA KRAS FILMS banners in the ha
 - The fire/run section plays about 1.6× faster than built (the VO is fast there; retime ratio 0.59–0.68).
 - The trophy plaque close-up (about f651–779) is a slow push for about 2.1 s.
 - The curator is seen mostly from a high angle (cap brim) during the placement shot.
-- The end label holds dark for about 2 s before EXHIBIT ACQUIRED (it flickers by itself as scripted).
+- The end label is a lit e-ink panel for about 2 s before EXHIBIT ACQUIRED (it flickers by itself as scripted).
 - The .blend is over 95 MB (three HD cast rigs with face keys + 12 visitors), so it is in Git LFS.
 - Full-resolution farm timing was not measured (no 1080×1920 test frame rendered in this session).
