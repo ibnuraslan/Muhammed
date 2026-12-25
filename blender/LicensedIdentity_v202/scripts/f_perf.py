@@ -851,6 +851,7 @@ for (a_, b_), keys_ in FACE_FIX.items():
     LEAD.FACE[:] = [k_ for k_ in LEAD.FACE if not a_ <= k_[0] <= b_]
     LEAD.BL[:] = [k_ for k_ in LEAD.BL if not a_ - 6 <= k_ <= b_ + 6]
     for f_, n_ in keys_: LEAD.fb(f_, n_, 6)
+import importlib, hair_matte; importlib.reload(hair_matte); hair_matte.hair_matte()
 for a in ACT.values(): a.finalize()
 import seatfit
 SEATS = [(LEAD, 100, [OB['Stool']], {1}, True), (EMP, 6060, [OB['Stool']], {5956}, False),
