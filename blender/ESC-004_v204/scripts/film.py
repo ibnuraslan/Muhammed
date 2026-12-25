@@ -1337,9 +1337,9 @@ ck(5333, W(5333, -1.5, -0.9, 1.9), W(5333, 3.1, 1.7, 0.2), 26, jump=True)   # v2
 ck(5430, W(5430, -1.1, -1.1, 1.8), W(5430, 3.1, 1.7, 0.3), 28)
 ck(5431, W(5431, 2.0, -0.8, 1.3), face(5431, 1.5), 28, jump=True)                    # v204b: his face as it hits the mark
 ck(5529, W(5529, 1.5, -0.6, 1.4), face(5529, 1.5), 30)
-ck(5530, W(5530, -2.4, -1.4, 1.6), W(5530, 8.0, 1.6, 0.5), 22, jump=True)          # v202: over MAIN's shoulder across the full pit
-ck(5578, W(5578, -3.6, -1.8, 2.4), W(5578, 12.0, 0.0, 0.3), 22)
-ck(5630, W(5630, -4.6, -2.2, 3.0), W(5630, 14.0, 0.0, 0.3), 22)
+ck(5530, W(5530, -1.5, -1.0, 1.8), W(5530, 8.0, 1.2, 0.3), 24, jump=True)   # v204b: closer over his shoulder across the full pit
+ck(5578, W(5578, -1.8, -1.2, 2.0), W(5578, 12.0, 0.5, 0.3), 24)
+ck(5630, W(5630, -2.2, -1.4, 2.3), W(5630, 14.0, 0.0, 0.3), 24)
 # ---- B14 track toward the east wall and rise over it: the mountain beyond is barely dented
 ck(5640, WT + V((-4.5, -2.5, 1.3)), face(5640, 1.5), 24, jump=True)                  # v202: MAIN on the wall top, the mountain behind him
 ck(5730, WT + V((-3.2, -1.6, 1.6)), WT + V((5.0, 0.0, 0.9)), 22)
