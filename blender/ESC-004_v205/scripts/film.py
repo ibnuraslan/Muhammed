@@ -139,6 +139,17 @@ mxs = Ng.new('ShaderNodeMixShader'); Lg.new(mlw.outputs[0], mxs.inputs[0]); Lg.n
 Lg.new(mxs.outputs[0], Ng['Material Output'].inputs[0])
 try: M_GLASS.surface_render_method = 'BLENDED'
 except Exception: pass
+# v205: hair darker + matte in the red-wall stretch (its sheen read silver there); found by hairfix's map-range defaults
+def _hair_keys():
+    m = bpy.data.materials['Main_Hair']; mr = [n for n in m.node_tree.nodes if n.type == 'MAP_RANGE']
+    rr = [n for n in mr if abs(n.inputs['To Min'].default_value - 0.30) < 1e-4][0]
+    cm = [n for n in mr if abs(n.inputs['To Min'].default_value - 0.72) < 1e-4][0]
+    for f_, vals in ((1, (0.30, 0.62, 0.72, 1.28)), (5330, (0.62, 0.85, 0.42, 0.70)), (5640, (0.30, 0.62, 0.72, 1.28))):
+        for node, i, v in ((rr, 'To Min', vals[0]), (rr, 'To Max', vals[1]), (cm, 'To Min', vals[2]), (cm, 'To Max', vals[3])):
+            node.inputs[i].default_value = v; node.inputs[i].keyframe_insert('default_value', frame=f_)
+    for fc in iter_fcurves(m.node_tree.animation_data.action):
+        for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+_hair_keys()
 # v205: against the red wall (B13-B14, f5330-5639) the fresnel veil washed his hair grey: veil down there only
 for f_, v_, s_ in ((1, 0.55, 0.9), (5330, 0.14, 0.5), (5640, 0.55, 0.9)):
     mlw.inputs[1].default_value = v_; mlw.inputs[1].keyframe_insert('default_value', frame=f_)
@@ -549,25 +560,25 @@ def sdir(az, el):   # stance-local direction (az + = his left, el + = up)
 def arm_pt(f, side, az, el, reach=0.56):
     sg = 1 if side == 'L' else -1
     return W(f, 0.02, sg * 0.19, 1.47) + WD(f, tuple(sdir(az, el))) * reach
-def gesture(side, poses, hand='flat', fade=10):
+def gesture(side, poses, hand='flat', fade=10, pole_l=(-0.30, 0.9, 1.0)):
     sg = 1 if side == 'L' else -1
     f0 = poses[0][0]; f1 = poses[-1][0]
     full = [(f0 - fade, poses[0][1])] + list(poses) + [(f1 + fade, poses[-1][1])]
     for k, (f, loc) in enumerate(full):
         infl = 0.0 if k in (0, len(full) - 1) else 1.0
         loc_w = loc(f) if callable(loc) else loc
-        key_ik(IKT, side, f, loc_w, (0, 0, 0), W(f, -0.30, sg * 0.9, 1.0), infl, 0.0)
+        key_ik(IKT, side, f, loc_w, (0, 0, 0), W(f, pole_l[0], sg * pole_l[1], pole_l[2]), infl, 0.0)
     grip(rig, f0 - fade, side, 'relaxed'); grip(rig, f0, side, hand); grip(rig, f1, side, hand); grip(rig, f1 + fade, side, 'relaxed')
 def shrug(f0, f1):
     for side in ('R', 'L'):
         sg = 1 if side == 'L' else -1
-        gesture(side, [(f0, lambda f, s=sg: W(f, 0.30, s * 0.40, 1.02)), (f0 + 14, lambda f, s=sg: W(f, 0.32, s * 0.44, 1.08)),
-                       (f1, lambda f, s=sg: W(f, 0.30, s * 0.42, 1.04))])
+        gesture(side, [(f0, lambda f, s=sg: W(f, 0.24, s * 0.28, 1.12)), (f0 + 14, lambda f, s=sg: W(f, 0.26, s * 0.32, 1.18)),
+                       (f1, lambda f, s=sg: W(f, 0.25, s * 0.30, 1.15))], pole_l=(-0.20, 0.50, 0.70))
 def spread(f0, f1):   # "whoa": both open hands up and out
     for side in ('R', 'L'):
         sg = 1 if side == 'L' else -1
-        gesture(side, [(f0, lambda f, s=sg: W(f, 0.30, s * 0.42, 1.30)), (f0 + 16, lambda f, s=sg: W(f, 0.28, s * 0.50, 1.40)),
-                       (f1, lambda f, s=sg: W(f, 0.28, s * 0.48, 1.36))])
+        gesture(side, [(f0, lambda f, s=sg: W(f, 0.28, s * 0.32, 1.38)), (f0 + 16, lambda f, s=sg: W(f, 0.30, s * 0.36, 1.45)),
+                       (f1, lambda f, s=sg: W(f, 0.29, s * 0.35, 1.42))], pole_l=(-0.10, 0.60, 0.90))
 def point(side, f0, f1, az, el):
     gesture(side, [(f0, lambda f: arm_pt(f, side, az, el)), (f0 + 10, lambda f: arm_pt(f, side, az, el + 4)),
                    (f1, lambda f: arm_pt(f, side, az, el))], 'point')
