@@ -9,3 +9,8 @@ Director notes (v202) and the fix:
    The parts' rings still land on their words (limbs f887 and hair f939 in macro, nails f973 in the reverse two-shot, spine f1059 in macro).
 - Only camera keys changed (animation, set and graphics are identical to v202). Re-rendered: film frames 723-1134, 1291-1469 and 1685-1879;
   every other preview frame is reused from the v202 render of the identical scene.
+
+## 03:35 UTC: v203 PREVIEW DONE AND WATCHED
+- Re-rendered ranges watched frame by frame (contact pages); the final MP4 watched at 0.2 s (`checks/final_mp4_0.2s_page*.jpg`).
+- `WTF-014_v203_preview.mp4` (540x960, 37.17 s) and `WTF-014_v203_2K.mp4`. style_check PASS 5/5; audio peak -6.1 dB.
+- Status for FINAL_PACKAGES.md: ON HOLD pending the director's review (not edited from this session).
