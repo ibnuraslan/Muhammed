@@ -2,7 +2,7 @@
 
 | Setting | Value |
 |---|---|
-| File | `ESC-005_v201_60fps.blend` (all textures packed, factory-startup clean: see README "Render check") |
+| File | `ESC-005_v203_60fps.blend` (all textures packed, factory-startup clean: see README "Render check") |
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
 | Frame range | **1 – 3647** (60.8 s, retimed to the client VO, see TIMING.md / ESC-005_v201.anchors.json) |
