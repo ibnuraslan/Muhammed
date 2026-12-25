@@ -13,3 +13,10 @@
 - 0:40.25: the arrival lands close on MAIN and the spool (no empty corner from 120 m).
 - Re-render list = per-frame diff of camera + MAIN bones (v202 vs v203); the breathing pass keeps v202's random sequence so
   reused frames match their neighbours.
+
+## 01:50 UTC (Dec 25): v203 package complete, ON HOLD for director re-review
+- Re-render done (709 + 31 preview frames, local CPU). Watched every re-rendered frame + the assembled preview start to finish.
+- In that watch, two unflagged aerials still ran > 2 s without a readable MAIN (0:25.5–0:28.75, 0:31.75–0:34.25): added 0.5 s
+  reaction cuts to MAIN at 0:26.5 (at the wheel, camera on the cart) and 0:33.0 (low, pointing up). Longest gap now ≈ 1.5 s.
+- style_check PASS 5/5; audio peak −6.5 dBFS; packed .blend loads with factory startup, frames 1–2742.
+- Report for the director: README.md (fix table + checks). Nothing sent to the client.

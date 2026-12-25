@@ -1,8 +1,8 @@
-# CREDITS: ESC-002_v201
+# CREDITS: ESC-002_v203
 
 Characters: our own cast only (MAIN, Tripo 01a29ec3, rigged in-house). Everything else is free and commercially usable.
 
-## CC BY 4.0 (credit line required in the video description; shown 5 s from end-10 s to end-5 s in the preview)
+## CC BY 4.0 (credit line required in the video description; also shown on the 2 s credit end card of the preview)
 | Asset | Creator | Licence | Source |
 |---|---|---|---|
 | Golf cart ("area 9 golf cart"; the "AREA 9" texture print was painted out) | maxdragonn | CC BY 4.0 | https://sketchfab.com/3d-models/5fd13a5303af4f3bbbba993dad35f788 |
