@@ -56,3 +56,13 @@ Branch `claude/wtf-005-v201`. Nothing has been sent to the client. No paid rende
 - Checked: no stray outlines (only the plan's MOTHER/BABY/GRANDBABY rings + tags), audio peak −7.7 dBFS, SFX 8–12 dB under the VO,
   no ambience bed (no hiss); no sky in this film.
 - Final package md5 c8993d2dcfdc44933d8f3da1d86bbc49. Previews re-assembled; style gate PASS 4/5. Opening re-watched.
+
+## 02:48 UTC Dec 25: final previews re-assembled per the director's checklist
+- Every rule checked against the preview:
+  - **Hook:** 2 s of MAIN with the camera pushing in.
+  - **Outlines:** none stray; only the plan's rings and tags.
+  - **Credit line:** only on the 2 s end card, which now has a slow 7 % push-in so the ending is not static.
+  - **Audio:** peak −7.7 dBFS measured on the final mp4.
+  - **Sky:** none in this film.
+  - **Empty frames:** none; every frame shows MAIN, the lab or the colonies.
+- `WTF-005_v201_preview_540.mp4` and `WTF-005_v201_preview_2K.mp4` (31.0 s) re-made. Style gate PASS 4/5. The render package is unchanged.
