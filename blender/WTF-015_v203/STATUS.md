@@ -94,3 +94,10 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
   2. Wave removed: her right hand stays resting on her to the end.
   3. End card: it is 2.07 s (logo from 44.47 s to 46.53 s); the push-in under it is now stronger (camera y -2.4 -> -1.25).
 - Re-rendering only affected preview frames: f1195-1313 (car) and f2599-2791 (wave + ending).
+## 03:25 UTC Dec 25: v203 re-render done, preview watched, 2K made
+- `WTF-015_v203_preview.mp4` (540x960, 46.53 s, 16.1 MB) and `WTF-015_v203_2K.mp4` (1440x2560, 49.2 MB); audio peak -7.0 dB.
+- Watched every frame of 19.5-22.5 s (car) and 42.9-46.53 s (end): both of them ride in the cab, her face at the window and
+  MAIN driving behind her, palms and road moving past; no character-less car frame. Recovery: her hands stay resting on her,
+  no raised arm. End card 44.47-46.53 s (2.07 s) with a visible push-in to the end.
+- Known: the faces in the car are small (vertical frame of a wide cab); 'Goodbye' wall text small; green horizon strip.
+- Blend md5 1a29c1a7fa2c377fee1653007f1530aa. ON HOLD pending director re-review. Not sent to the client.
