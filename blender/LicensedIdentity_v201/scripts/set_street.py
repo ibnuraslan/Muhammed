@@ -73,7 +73,7 @@ def build(O, ui):
     blk = mat_basic('ShopFrame', '#141516', rough=0.35, metal=0.5)
     box('ArcadeFrameL', L(8.0, 7.3, 1.7), (0.18, 0.3, 3.4), blk, C, 0.01); box('ArcadeFrameR', L(12.0, 7.3, 1.7), (0.18, 0.3, 3.4), blk, C, 0.01)
     box('ArcadeFrameT', L(10.0, 7.3, 3.3), (4.2, 0.3, 0.4), blk, C, 0.01); box('ArcadeSill', L(10.0, 7.3, 0.35), (4.2, 0.35, 0.5), blk, C, 0.01)
-    ag = box('ArcadeGlass', L(10.0, 7.25, 1.8), (3.8, 0.015, 2.5), glass_mat('ShopGlass', '#E8F2F4', 0.01), C, 0); ag.visible_shadow = False
+    ag = box('ArcadeGlass', L(10.0, 7.25, 1.8), (3.8, 0.015, 2.5), glass_mat('ShopGlass', '#E8F2F4', 0.01), C, 0); ag.visible_shadow = False; ag.visible_camera = False   # seen from inside at a steep angle it mirrored the dark arcade as a black arc
     box('ArcadeInterior', L(10.0, 10.5, 1.7), (4.2, 0.2, 3.4), mat_basic('ArcadeWall', '#1B1030', rough=0.7), C, 0)
     box('ArcadeFloor', L(10.0, 8.9, 0.1), (4.2, 3.2, 0.05), mat_basic('ArcadeCarpet', '#24123A', rough=0.95), C, 0)
     box('ArcadeCeil', L(10.0, 8.9, 3.4), (4.2, 3.2, 0.05), blk, C, 0)

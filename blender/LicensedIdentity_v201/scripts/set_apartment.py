@@ -54,7 +54,7 @@ def build(O, ui):
     ph('modern_ceiling_lamp_01', 0.6, (0, 0.6, ZC - 0.6), 0)
     ph('television_02', 1.1, (2.95, 0.2, 1.15), -90)
     ph('potted_plant_02', 1.0, (-2.3, -1.9, 0), 0, axis='z'); ph('potted_plant_01', 1.2, (2.5, 2.2, 0), 40, axis='z')
-    ph('hanging_picture_frame_01', 0.7, (0.0, 2.58, 1.65), 180, rx=90); ph('fancy_picture_frame_01', 0.5, (-1.3, 2.58, 1.55), 180, rx=90)
+    ph('hanging_picture_frame_01', 0.7, (0.0, 2.58, 1.65), 180, rx=90)   # fancy frame removed: seen edge-on it ran through his head like a rod
     ph('standing_picture_frame_01', 0.2, (-2.8, 1.9, 1.62), 90)
     ph('ceramic_vase_03', 0.3, (-2.8, 1.3, 1.25), 0)
     ph('alarm_clock_01', 0.12, (1.3, 1.5, 0.55), 210)
