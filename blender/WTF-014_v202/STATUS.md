@@ -17,3 +17,9 @@ Director notes (v201 times) and the fix in v202:
 - Watching the new two-shots showed MAIN's legs passing THROUGH the tall teal cabinet (its front was 5 cm inside his standing spot;
   v201 has the same fault, mostly hidden there). The cabinet moved to x 3.13 (doors with it); checked clean at f470, f590, f1641, f1845, f1900.
   All B-set frames (f307-2045) are re-rendered on the repacked file. ETA ~23:45 UTC.
+
+## 00:05 UTC, Dec 25: v202 PREVIEW DONE AND WATCHED
+- All 1115 preview frames rendered here; every frame watched on contact pages, plus the final MP4 at 0.2 s (`checks/final_mp4_0.2s_page*.jpg`).
+- `WTF-014_v202_preview.mp4` (540x960, 37.17 s, VO + 41 SFX cues + captions + end card) and `WTF-014_v202_2K.mp4` (1440x2560).
+- style_check PASS 5/5; audio peak -6.1 dB. Full-screen holds: twins ~0.8-1.0 s, tumour ~1.0 s, skeleton ~0.6 s. Known items in README.md.
+- Status for FINAL_PACKAGES.md: ON HOLD pending the director's review (not edited from this session).
