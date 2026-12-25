@@ -337,3 +337,13 @@ Repo note: GitHub warns that the repo is near its size quota (four packed-blend 
     - He now stands closer, palm on the glass in front of his chest, whole head in frame.
   - Apartment close-up f2349–2393: an edge-on picture frame ran through his head like a rod. Frame removed; re-rendered and checked.
 - Build 28 = final source (running now). Then re-render the arcade f887–1023 from it, re-assemble, re-watch, and run the remaining checks. After that: 2K, package.
+
+## 02:55 UTC Dec 25
+- v201 delivered in-repo: preview MP4 (fixed arcade + apartment) and all segments. 2K built (89 MB, not committed; superseded by v202).
+- The director review (via the orchestrator) FAILED v201 on 4 face/framing faults, all confirmed by eye:
+  - f2209–2241 broken moustache tip;
+  - f3165–3177 crushed brows;
+  - f3773 eyelid crescent;
+  - f3545–3565 empty corner after the guards walk out.
+- limb_check, ported to the Mixamo rigs (scripts/limb_check_mixamo.py), also found the guard's cap cutting into the lead's head at f3907–3931 (G1 placed on his path to the pad).
+- All five are fixed in **blender/LicensedIdentity_v202/** (build 29). Only the affected frames are re-rendered. v202 gets the final preview, 2K and packed blend.
