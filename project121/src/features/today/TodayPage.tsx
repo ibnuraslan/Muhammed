@@ -276,29 +276,32 @@ export function TodayPage() {
 
   return (
     <div className="stack">
-      {/* Date navigation */}
-      <div className="row between">
-        <div className="row">
+      {/* Date header: eyebrow + large title, day arrows on the right */}
+      <div className="row between" style={{ alignItems: 'flex-end' }}>
+        <div className="grow">
+          <span className="eyebrow">
+            {pos.kind === 'day' ? `Day ${pos.day} of ${s.kv.programme.days} · Week ${pos.week}` : pos.kind === 'before' ? `${pos.daysUntil} day${pos.daysUntil === 1 ? '' : 's'} to Day 1` : pos.kind === 'final' ? 'Final review' : 'After the programme'}
+          </span>
+          <h1>{isToday ? 'Today' : formatHuman(date, { year: true })}</h1>
+          <small className="muted">
+            {pos.kind === 'day' ? pos.phase.name : ''}
+            {!isToday && (date < today ? ' · past day' : ' · planned (not yet completed)')}
+          </small>
+        </div>
+        <div className="row" style={{ gap: 6 }}>
           <button type="button" className="icon-btn bordered" aria-label="Previous day" onClick={() => navigate(`/today?date=${addDays(date, -1)}`)}>
             <Icon name="back" />
           </button>
-          <div>
-            <h1 style={{ fontSize: '1.1rem' }}>{isToday ? 'Today' : formatHuman(date, { year: true })}</h1>
-            <small className="muted">
-              {pos.kind === 'day' ? `Day ${pos.day} · Week ${pos.week} · ${pos.phase.name}` : pos.kind === 'before' ? `${pos.daysUntil} day${pos.daysUntil === 1 ? '' : 's'} before Day 1` : pos.kind === 'final' ? 'Final review' : 'After the programme'}
-              {!isToday && (date < today ? ' · past' : ' · planned (not yet completed)')}
-            </small>
-          </div>
           <button type="button" className="icon-btn bordered" aria-label="Next day" onClick={() => navigate(`/today?date=${addDays(date, 1)}`)}>
             <Icon name="next" />
           </button>
         </div>
-        {!isToday && (
-          <a className="btn small" href="#/today">
-            Back to today
-          </a>
-        )}
       </div>
+      {!isToday && (
+        <a className="btn small" href="#/today" style={{ alignSelf: 'flex-start' }}>
+          Back to today
+        </a>
+      )}
 
       {pos.kind === 'before' && isToday && (
         <div className="banner info">

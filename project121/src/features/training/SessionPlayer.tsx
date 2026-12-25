@@ -317,6 +317,9 @@ export default function SessionPlayer() {
     <div className="player">
       <div className="row between">
         <div>
+          <span className="eyebrow">
+            Exercise {session.cursor.exercise + 1} of {session.exercises.length}
+          </span>
           <strong>{session.title}</strong>
           <br />
           <small className="muted">
@@ -440,9 +443,6 @@ export default function SessionPlayer() {
               </div>
             </details>
           )}
-          <button type="button" className="btn primary big" onClick={() => void logEntry(false)}>
-            <Icon name="check" /> Log {session.cursor.side ? `${session.cursor.side} side` : 'set'}
-          </button>
           <div className="row wrap">
             <button type="button" className="btn small" onClick={() => void logEntry(true)}>
               Skip set
@@ -488,15 +488,29 @@ export default function SessionPlayer() {
         </div>
       )}
 
-      <div className="row between">
-        <button type="button" className="btn small" disabled={session.cursor.exercise === 0} onClick={() => void goto(session.cursor.exercise - 1)}>
-          <Icon name="back" size={16} /> Previous
+      <small className="muted" style={{ textAlign: 'center' }}>
+        {nextEx ? `Then: ${exerciseById(nextEx.exerciseId)?.name}` : 'Last exercise'}
+      </small>
+      <div className="action-bar">
+        <button type="button" className="icon-btn" aria-label="Previous exercise" disabled={session.cursor.exercise === 0} onClick={() => void goto(session.cursor.exercise - 1)}>
+          <Icon name="back" />
         </button>
-        <small className="muted grow" style={{ textAlign: 'center' }}>
-          {nextEx ? `Then: ${exerciseById(nextEx.exerciseId)?.name}` : 'Last exercise'}
-        </small>
-        <button type="button" className="btn small" onClick={() => (session.cursor.exercise < session.exercises.length - 1 ? void goto(session.cursor.exercise + 1) : setFinishing(true))}>
-          {session.cursor.exercise < session.exercises.length - 1 ? 'Next' : 'Finish'} <Icon name="next" size={16} />
+        {cur && def ? (
+          <button type="button" className="btn primary" onClick={() => void logEntry(false)}>
+            <Icon name="check" /> Log {session.cursor.side ? `${session.cursor.side} side` : 'set'}
+          </button>
+        ) : (
+          <button type="button" className="btn primary" onClick={() => setFinishing(true)}>
+            Finish
+          </button>
+        )}
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label={session.cursor.exercise < session.exercises.length - 1 ? 'Next exercise' : 'Finish session'}
+          onClick={() => (session.cursor.exercise < session.exercises.length - 1 ? void goto(session.cursor.exercise + 1) : setFinishing(true))}
+        >
+          <Icon name="next" />
         </button>
       </div>
 

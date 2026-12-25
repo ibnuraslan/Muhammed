@@ -19,7 +19,7 @@ async function noHorizontalScroll(page: Page) {
 test('Day 1 Today screen: correct day, actions, no horizontal scroll', async ({ page }) => {
   await setup(page);
   await expect(page.locator('.app-header')).toContainText('Day 1 of 121');
-  await expect(page.getByText('Day 1 · Week 1 · Foundation')).toBeVisible();
+  await expect(page.locator('.eyebrow').first()).toHaveText(/Day 1 of 121 · Week 1/);
   await expect(page.getByText(/Full Body A/).first()).toBeVisible();
   await expect(page.getByText(/^English:/).first()).toBeVisible();
   await expect(page.getByText(/^Arabic:/).first()).toBeVisible();

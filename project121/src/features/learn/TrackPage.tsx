@@ -14,6 +14,7 @@ export default function TrackPage({ track }: { track: string }) {
   const [onlyFav, setOnlyFav] = useState(false);
   const lessons = useMemo(() => (meta ? lessonsByTrack()[meta.id] : []), [meta]);
   const done = completedLessonIds(Object.values(s.col.attempts));
+  const nextId = lessons.find((l) => !done.has(l.id))?.id;
   const search = useMemo(() => {
     if (!q.trim() && !onlyFav) return [];
     const n = q.trim().toLowerCase();
@@ -28,6 +29,7 @@ export default function TrackPage({ track }: { track: string }) {
   return (
     <div className="stack">
       <BackLink href="#/learn" label="Learn" />
+      <span className="eyebrow">{lessons.filter((l) => done.has(l.id)).length} of {lessons.length} complete</span>
       <h1>
         {meta.name}{' '}
         <span lang={meta.lang} dir={meta.dir} className="muted">
@@ -66,10 +68,8 @@ export default function TrackPage({ track }: { track: string }) {
           </h2>
           <div className="card list">
             {lessons.filter((l) => l.week === w).map((l) => (
-              <a key={l.id} className={`list-item ${done.has(l.id) ? 'done' : ''}`} href={`#/learn/lesson/${l.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
-                <span className="badge" style={{ minWidth: 34, justifyContent: 'center' }}>
-                  {l.order}
-                </span>
+              <a key={l.id} className={`list-item ${done.has(l.id) ? 'done' : ''} ${l.id === nextId ? 'current' : ''}`} href={`#/learn/lesson/${l.id}`} style={{ color: 'inherit', textDecoration: 'none' }} aria-current={l.id === nextId ? 'step' : undefined}>
+                <span className={`num-pill ${l.id === nextId ? 'on' : ''}`}>{String(l.order).padStart(2, '0')}</span>
                 <div className="main">
                   <div className="t">{l.title}</div>
                   <div className="s">

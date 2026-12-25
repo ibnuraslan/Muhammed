@@ -32,7 +32,10 @@ export default function LearnPage() {
 
   return (
     <div className="stack">
-      <h1>Learn</h1>
+      <div>
+        <span className="eyebrow">Five tracks · English & Arabic daily</span>
+        <h1>Learn</h1>
+      </div>
       <SectionTitle title="Today" />
       <div className="card stack-sm">
         {todays.length === 0 && <p className="muted">No language work scheduled today. Any lesson below is available anytime.</p>}

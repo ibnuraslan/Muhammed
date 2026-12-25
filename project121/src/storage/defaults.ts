@@ -56,7 +56,7 @@ export function defaultSingletons(): Singletons {
   return {
     settings: {
       appName: 'PROJECT 121',
-      theme: 'system',
+      theme: 'light',
       reducedMotion: 'system',
       showStreaks: false,
       hideAppearance: false,

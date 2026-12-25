@@ -39,13 +39,13 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     const apply = () => {
-      const dark = settings.theme === 'dark' || (settings.theme === 'system' && !matchMedia('(prefers-color-scheme: light)').matches);
+      const dark = settings.theme === 'dark' || (settings.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
       root.dataset.theme = dark ? 'dark' : 'light';
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1118' : '#f3f5f7');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#f5f5f7');
     };
     apply();
     root.dataset.motion = settings.reducedMotion === 'on' ? 'reduce' : '';
-    const mq = matchMedia('(prefers-color-scheme: light)');
+    const mq = matchMedia('(prefers-color-scheme: dark)');
     mq.addEventListener('change', apply);
     document.title = settings.appName || 'PROJECT 121';
     return () => mq.removeEventListener('change', apply);
@@ -64,7 +64,7 @@ export function Layout({ children }: { children: ReactNode }) {
       </a>
       <header className="app-header">
         <div className="title">
-          <strong>{settings.appName || 'PROJECT 121'}</strong>
+          <strong className="wordmark">{settings.appName || 'PROJECT 121'}</strong>
           <span>
             {formatHuman(today)} · {sub}
           </span>
