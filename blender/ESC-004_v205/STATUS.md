@@ -224,3 +224,22 @@ written (brief instruction). The client should confirm the title, or send the in
   38.9 MB. Camera spike scan: none.
 - Director messages from this session are still refused (untrusted device); reported to the user.
 - Known limit (unchanged from v203): the wall-rise wide at 0:22–0:25.7 keeps MAIN small for scale (not in the review list).
+
+## 02:20 UTC Dec 25: fourth director review (of v204) = FAIL; v205 fixes
+- Review: (1) grey/silver hair through the helmet in the red-wall shots (~1:20–1:23); (2) MAIN frozen front-on, arms
+  down in the holds at ~0:16.75–0:19, 0:21–0:25, 0:45–0:50, 1:22–1:27, 1:28–1:31. "Keep the same shots; just animate him."
+- Fixes: see README "v205 changes". Hair: the sheen, not the glass, read grey (diagnostic with the helmet hidden); matte,
+  low-specular hair keyed for script frames 5330–5639 only. Acting: shrugs, points, head shakes, "whoa" spreads and a fist pump.
+
+## 04:55 UTC Dec 25: v205 rendered, watched, assembled (internal; nothing sent to the client)
+- Patch renders (30 fps, local CPU): 997–1153, 1327–1505, 2817–2975, 4729–5467. Base: v201–v204 segments.
+- Test stills first: the first shrugs were near-T-poses (targets too far) and were rebuilt with bent arms. After the range
+  render the FULL fist pump crossed his chest (elbow out sideways); its IK pole was lowered and 4885–4965 re-rendered.
+- Hair stills at 4885/4923: dark brown. Range pages (every 2nd–4th frame) for all four ranges: gestures fade in and out
+  without pops or clipping; the head shake at 1:29 reads frame by frame.
+- **Watched the assembled v205 preview start to finish** (3 fps contact pages 0–102.6 s): seams clean, no stale frames.
+- `ESC-004_v205_preview.mp4`: 540×960 30 fps, 102.6 s, 42.8 MB. `ESC-004_v205_2K.mp4`: 1440×2560, 60.9 MB (≤95 MB).
+  Audio true peak −7.5 dBFS (unchanged mix).
+- Package check (factory startup): frames 1–6037, 60 fps, 1080×1920, Cycles, 0 libraries, 0 unpacked images, VO packed,
+  camera FilmCam, 38.9 MB. Camera spike scan: none.
+- Director messages from this session are still refused (untrusted device); reported to the user.

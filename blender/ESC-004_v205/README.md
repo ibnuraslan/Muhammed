@@ -1,7 +1,19 @@
-# ESC-004_v204: "Fill a Moon pit with every cigarette filter" (sheet title: "Line Up Every Cigarette Made in One Year")
+# ESC-004_v205: "Fill a Moon pit with every cigarette filter" (sheet title: "Line Up Every Cigarette Made in One Year")
 
-**Status: v204 = v203 + the third director review (FAIL → fixes below). v203 = v202 + the second director review of Dec 24 (FAIL → fixes below). v202 = v201 + the first review. Preview assembled from the v201 renders plus
+**Status: v205 = v204 + the fourth director review (FAIL on grey hair + lifeless standing → fixes below). v204 = v203 + the third director review (FAIL → fixes below). v203 = v202 + the second director review of Dec 24 (FAIL → fixes below). v202 = v201 + the first review. Preview assembled from the v201 renders plus
 v202 patch renders, watched by this session. NOT client-approved. Nothing has been sent to the client.**
+
+## v205 changes (fourth director review, of the v204 preview)
+1. Grey hair in the helmet shots against the red wall (B13, ~1:19–1:24): the hair's own specular sheen read silver,
+   not the helmet glass (checked with the helmet hidden). For script frames 5330–5639 only, the hair is matte and low
+   in specular (Specular IOR Level 0.08, roughness 0.75–0.95, darker base) and the visor veil is thinner. Reads dark
+   brown; every other shot keeps the approved hair.
+2. Acting in the standing holds (IK gestures faded in/out over 10 f, same shots and cameras):
+   - 0:16.75–0:19 "loose and dusty, keeps collapsing": shrug, points at the pit floor, "whoa" spread.
+   - 0:21–0:25 wall rising (behind view): points up the wall, head shake, both hands up.
+   - 0:45–0:50 at the pad: shrug at the trip count, "whoa" at the years.
+   - 1:22–1:27: fist pump at FULL (elbow down), points into the pit, points at the mountain, shrug, head shake.
+   - 1:28–1:31: points down at the rising fill, head shake, shrug, "whoa" as it climbs.
 
 ## v204 changes (third director review, of the v203 preview)
 1. MAIN large and reacting where he was tiny/absent: the finished ring (B04 end, no aerial), MAIN + Earth closer (B05),
@@ -40,7 +52,7 @@ v202 patch renders, watched by this session. NOT client-approved. Nothing has be
    wall top, the Moon mountain behind him), B15 (MAIN at the wall's inner edge, the fill rising below him).
 3. B08 orbit diagram cut into 1.5–2 s pieces with three MAIN reaction inserts at the launch pad (looks up, counts, shakes
    his head at the years); the counters keep running over the inserts.
-4. No credit strip over the action: a clean 2 s end card (logo + CC-BY line, `ESC-004_v204_endcard.png`,
+4. No credit strip over the action: a clean 2 s end card (logo + CC-BY line, `ESC-004_v205_endcard.png`,
    `scripts/endcard.py`) is appended after the last frame in the preview/2K. Use the same PNG as a 2 s end card in the
    final edit (the .blend render ends on the action at f6037).
 
@@ -49,10 +61,10 @@ v202 patch renders, watched by this session. NOT client-approved. Nothing has be
 every discarded cigarette filter. The film follows the script text. The client should confirm the title.
 
 ## Files
-- `ESC-004_v204_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–6037, VO packed). See `SETTINGS.md`.
-- `ESC-004_v204_preview.mp4`: 540×960 30 fps preview with VO, SFX and captions (split render, see below).
-- `ESC-004_v204_2K.mp4`: 1440×2560 upscale of the preview.
-- `ESC-004_v204_VO.mp3` (client VO), `vo.words.json` (transcript), `ESC-004.anchors.json` (script → VO time warp),
+- `ESC-004_v205_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–6037, VO packed). See `SETTINGS.md`.
+- `ESC-004_v205_preview.mp4`: 540×960 30 fps preview with VO, SFX and captions (split render, see below).
+- `ESC-004_v205_2K.mp4`: 1440×2560 upscale of the preview.
+- `ESC-004_v205_VO.mp3` (client VO), `vo.words.json` (transcript), `ESC-004.anchors.json` (script → VO time warp),
   `TIMING.md` (original script timing), `CREDITS.md`, `STATUS.md` (build log), `RENDER_READY.md`, `render_range.sh`.
 - `scripts/`: everything (v202 adds `endcard.py`) that rebuilds the film: `set.py` → `film.py` → `pipeline/retime_to_vo.py` (anchors) →
   `package.py`; `render_range.py` (preview ranges), `assemble_all.py` (merge + encode), `captions.py`, `mix_sfx.py`,
