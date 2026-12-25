@@ -1,5 +1,5 @@
 """Preview range renderer (shared lock-file queue, so several workers can split one range).
-blender -b --factory-startup WTF-017_v201_60fps.blend -t N --python range_queue.py -- OUTDIR START END [SPP=6]
+blender -b --factory-startup WTF-017_v204_60fps.blend -t N --python range_queue.py -- OUTDIR START END [SPP=6]
 Renders the ODD film frames START..END (30 fps preview) at 540x960, motion blur, compositor, PNG."""
 import bpy, sys, os, time
 a = sys.argv[sys.argv.index('--') + 1:]; out, A, B = a[0], int(a[1]), int(a[2]); spp = int(a[3]) if len(a) > 3 else 6
