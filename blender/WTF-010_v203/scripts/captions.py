@@ -7,6 +7,7 @@ import json, sys, os, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 WJ, OUT = sys.argv[1], sys.argv[2]
 FP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "Montserrat-ExtraBold.ttf")
+END = 2084 / 60.0   # film end (f2085); the 2 s end card follows
 words = json.load(open(WJ))
 mw = []
 for w in words:                                   # merge transcript splits like "$200" ",000"
@@ -31,7 +32,7 @@ caps = []
 for k, c in enumerate(chunks):
     a = c[0][0]; e = c[-1][1]
     b = chunks[k + 1][0][0] if k + 1 < len(chunks) else e + 0.6
-    b = min(b, e + 0.6)
+    b = min(b, e + 0.6, END - 0.02)
     caps.append([round(a, 3), round(b, 3), " ".join(spoken(w[2]) for w in c)])
 os.makedirs(OUT, exist_ok=True)
 json.dump(caps, open(os.path.join(OUT, "captions.json"), "w"), indent=0)
@@ -51,7 +52,6 @@ def draw(W, H, txt, path):
     im.save(path)
     return x1 - x0 + 2 * sw
 
-END = 2543 / 60.0
 for W, H in ((540, 960), (1440, 2560)):
     d = os.path.join(OUT, str(W)); os.makedirs(d, exist_ok=True)
     for f in os.listdir(d): os.remove(os.path.join(d, f))
