@@ -12,3 +12,11 @@ without MAIN; globe wide held ≈ 2.8 s and ≈ 10 s; near-static finale wide). 
 - MAIN's concourse→tail jump moved to the road cut (f2457) so he is at the tail for S5; face reactions keyed in the
   close-ups; the woman's last stray knee-pole key removed.
 - Test renders of every shot checked. Re-rendering the 454 changed preview frames (≈ 75 min).
+
+## 00:15 UTC Dec 25: v203 delivered to the branch (nothing sent to the client)
+- Extra globe close-ups added (S10 f2791–2858, S11 f2990–3060, S12 f3174–3214): globe wides now ≤ ≈ 0.7 s each.
+- Consistency: evaluated poses, face shapes and camera of v12 vs v13 compared on every preview frame; all 123 frames
+  outside the new shots that differed (face-reaction blending, a v202 hold I had switched off at f829–837, now restored)
+  were re-rendered, so every preview frame matches the delivered file.
+- Final v203 MP4 watched start to finish; style_check PASS 5/5; render check PASS on v13 (297/351/293 s per 1080 × 1920
+  frame on CPU). 2K 89 MB. Audio and the end card unchanged.

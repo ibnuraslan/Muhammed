@@ -1,4 +1,4 @@
-# ESC-005_v202: "Put One Year's Airline Passenger Journeys in One Line"
+# ESC-005_v203: "Put One Year's Airline Passenger Journeys in One Line"
 
 Vertical explainer, 1080 × 1920, 60 fps, Cycles, one continuous camera, timed to the client VO (60.8 s, f1–3647).
 MAIN (mustard DA KRAS FILMS tee) presents and acts in every beat: the hook, the checkpoint hall, the green button,
@@ -10,11 +10,11 @@ Plan: `blender/director/plans/ESC005_OneLine_PLAN.md` (director audit PASS). Sta
 
 | File | What |
 |---|---|
-| `pack/ESC-005_v202_60fps.blend.part_00..02` | the packed render file (v12), split into 90 MB parts for GitHub |
+| `pack/ESC-005_v203_60fps.blend.part_00..02` | the packed render file (v13), split into 90 MB parts for GitHub |
 | `pack_full.sha256` | checksum of the reassembled file |
-| `ESC-005_v202_preview_540.mp4` | watched preview: 540 × 960, 30 fps, VO + SFX + captions, 60.8 s film + 2 s credit end card (39 MB) |
-| `ESC-005_v202_2K.mp4` | 1440 × 2560 version of that preview, ≤ 95 MB (89 MB, two-pass). Upscaled from the 540 × 960 preview render; the true 1080 × 1920 frames come from the farm |
-| `ESC-005_v202_VO.mp3` | client VO (also packed in the .blend as the `VO` sequencer strip) |
+| `ESC-005_v203_preview_540.mp4` | watched preview: 540 × 960, 30 fps, VO + SFX + captions, 60.8 s film + 2 s credit end card (39 MB) |
+| `ESC-005_v203_2K.mp4` | 1440 × 2560 version of that preview, ≤ 95 MB (89 MB, two-pass). Upscaled from the 540 × 960 preview render; the true 1080 × 1920 frames come from the farm |
+| `ESC-005_v203_VO.mp3` | client VO (also packed in the .blend as the `VO` sequencer strip) |
 | `SETTINGS.md` | farm settings, frame range, logo frames |
 | `CREDITS.md` | CC BY model credits (description line), CC0 assets, SFX |
 | `RENDER_READY.md` | split-rendering protocol and the history of pack versions |
@@ -23,29 +23,37 @@ Plan: `blender/director/plans/ESC005_OneLine_PLAN.md` (director audit PASS). Sta
 Reassemble the render file:
 
 ```bash
-cat pack/ESC-005_v202_60fps.blend.part_* > ESC-005_v202_60fps.blend
+cat pack/ESC-005_v203_60fps.blend.part_* > ESC-005_v203_60fps.blend
 sha256sum -c pack_full.sha256
 ```
 
 ## Render
 
-Open `ESC-005_v202_60fps.blend` and render the animation (f1–3647, PNG to `//render/`). Everything is packed;
+Open `ESC-005_v203_60fps.blend` and render the animation (f1–3647, PNG to `//render/`). Everything is packed;
 no add-ons or auto-run scripts are needed. Settings are stored in the file (see `SETTINGS.md`).
 
-### Render check: PASS (v12, sha256 e3794063…, run 17:40 UTC Dec 24)
+### Render check: PASS (v13, sha256 1fcedc0c…, run 00:10 UTC Dec 25)
 
-- Opened with `blender --factory-startup -b ESC-005_v202_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
+- Opened with `blender --factory-startup -b ESC-005_v203_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
+  0 unpacked images, VO strip `VO` present, camera `Camera.001`, 1080 × 1920 @ 100 %, 60 fps, f1–3647,
+  output `//render/ESC005_` PNG, Cycles 64 spp adaptive (0.04) + OIDN.
+- Full-resolution test frames from the packed file: f1, f1824, f3647 (finale push-in on MAIN). None black, empty or
+  pink; all three look as in the watched preview.
+- Measured time per 1080 × 1920 frame on this container's 4-core CPU (no GPU): **297 s, 351 s, 293 s** (≈ 5.3 min).
+
+- Opened with `blender --factory-startup -b ESC-005_v203_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
   0 unpacked images, VO strip `VO` present, camera `Camera.001`, 1080 × 1920 @ 100 %, 60 fps, f1–3647,
   output `//render/ESC005_` PNG, Cycles 64 spp adaptive (0.04) + OIDN.
 - Full-resolution test frames from the packed file, farm settings as stored: f1, f1824, f3647. None black, empty or
   pink; aqua no-cloud sky in the windows; all three look as in the watched preview.
 - Measured time per 1080 × 1920 frame on this container's 4-core CPU (no GPU): **362 s, 365 s, 259 s** (≈ 5.5 min).
 
-## Checks run on the delivered file (v12; limb/prop/IK checks ran on v11, which v12 does not change: v12 only alters the world shader, the window glass and the camera)
+## Checks run on the delivered file (v13: evaluated poses, face shapes and camera compared with v12 on every frame; every frame that differs was re-rendered; limb/prop/IK checks ran on v11, which v12 does not change: v12 only alters the world shader, the window glass and the camera)
 
 - **Watched**: every preview frame of all four ranges as they rendered, then the final MP4 (with captions, VO, SFX)
   start to finish. Faults found while watching were fixed and re-rendered (see "Fixes" below).
-- **Watched again for v202**: every re-rendered frame as it landed, then the final v202 MP4 start to finish.
+- **Watched again for v203**: every re-rendered frame and the final v203 MP4 start to finish. style_check on the v203 preview: PASS 5/5.
+- **Watched for v202**: every re-rendered frame as it landed, then the final v202 MP4 start to finish.
 - **style_check** on the v202 preview: PASS 5/5 (saturation 0.404, vivid 0.342, contrast 0.205, highlights 0.007,
   brightness 0.537, teal/sky in 90 % of frames).
 - **Near-empty frame scan** (edge density, every frame): 0 frames below the threshold (v201 had 6).
@@ -75,6 +83,7 @@ no add-ons or auto-run scripts are needed. Settings are stored in the file (see 
 | v10 | stray IK/root keys left by the VO retime: MAIN's left leg stuck out behind him (f3379–3537), the woman's feet/root (f2545–2555); finale camera keeps MAIN in frame |
 | v11 | MAIN's fingertips sinking into both green button domes (≤ 1.1 cm and ≤ 4.4 cm) |
 | v12 (v202) | director review of v201: aqua no-cloud sky wherever the sky is seen (diffuse light still from the original HDRI, so no teal cast); weaker window-glass reflection (its mirrored ceiling panels read as clouds); camera holds the nearest framing with a subject at the 7 whip transitions that were near-empty (f824–838, f984–998, f1532–1545, f2172–2188, f2450–2456, f2758–2770, f3372–3375) |
+| v13 (v203) | director review of v202: MAIN in front of both boards (f391–435, f1373–1545); MAIN close-ups cut into the empty road (f793–828, f2457–2575 tail with the WAIT board) and into the globe beats (f920–998, f2791–3060, f3101–3214, f3246–3305) so no globe wide lasts more than ≈ 0.7 s; finale f3377–3647 pushes in from the wide onto MAIN; face reactions in the close-ups |
 
 ## Director rules (messages of 02:38 / 02:51 UTC, received after the first push; checked 10:30 UTC)
 
@@ -85,6 +94,7 @@ no add-ons or auto-run scripts are needed. Settings are stored in the file (see 
 | Audio peak ≤ −6 dB, SFX ≈ 6 dB under VO, no constant hiss | FIXED/OK: master peak −6.6 dB (was −5.2); SFX events ≈ 7 dB under the VO; ambience bed −44 dB RMS |
 | Hook: dynamic 3D shot, character on screen, camera moving | OK: opens on a close-up of MAIN with the camera moving (pull-back as he walks), no graphic |
 | Aqua no-cloud sky | MET in v202: #B8D8E0 horizon glow → #2CD3D9, no clouds, in the windows, outdoors and in reflections |
+| MAIN in every beat; globe wides ≤ ~0.7 s; finale with movement (review of v202) | MET in v203: see the v13 row in the fixes table |
 | No near-empty frames (director review) | MET in v202: edge-density scan of every frame found 7 near-empty runs (all whips into hidden cuts); each now holds a framing with a subject |
 
 ## Known limits (honest)

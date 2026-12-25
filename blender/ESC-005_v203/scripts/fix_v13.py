@@ -3,10 +3,11 @@ held 2.8 s and 10 s, near-static finale wide). Shots are added on the CamHold ri
 the window, every frame keyed), so frames outside the windows are unchanged:
   S1 f391-435    over-the-shoulder: MAIN in front of the 5,000,000,000+ board
   S2 f1373-1545  over-the-shoulder: MAIN looking up at the generations board
-  S3 f793-828    MAIN close-up in the hall reacting ("the queue would stretch"), cut from the road
+  S3 f793-823    MAIN close-up (f824-828: road hold, MAIN is already on the globe stage) in the hall reacting ("the queue would stretch"), cut from the road
   S4 f920-998    MAIN close-up on the globe ("million kilometers"), cut from the 1.5 s globe wide
   S5 f2501-2575  MAIN at the tail of the queue ("the person at the very back"), cut from the road
   S6 f2859-2950, S7 f3101-3173, S8 f3246-3305   MAIN close-ups on the globe between <= 1.7 s globe wides
+  S10 f2791-2858, S11 f2990-3060, S12 f3174-3214: more MAIN close-ups so the globe wides are 27/40/30/40/31 frames
   S9 f3377-3647  finale: slow push-in from the wide onto MAIN for his closing point
 Plus: MAIN's concourse->tail jump moved from f2549.5 to f2457 (he is off-screen at the concourse then) so he is at the
 tail for S5; the woman's knee-pole stray tail key (f2544.7) removed; face reactions keyed in the close-ups.
@@ -67,9 +68,14 @@ def cu(f0, f1, ref, d0, d1, up, orbit=0.0, drop=0.12):
 ots(391, 435, TOWER, 2.1, 1.8, 0.35, 0.1, 0.42)                 # S1
 ots(1373, 1545, TOWER, 2.4, 2.0, 0.6, 0.3, 0.42)                 # S2
 cu(793, 828, (741, 751), 1.6, 1.35, 0.05)                        # S3
+R823 = orig(823)                                                 # MAIN is moved to the globe stage at f824:
+for f in range(824, 829): mats[f] = R823                         # f824-828 keep v12's road hold (f823 framing)
 cu(920, 998, (900, 998), 1.8, 1.5, 0.12)                         # S4
 cu(2859, 2950, (2859, 2950), 1.8, 1.5, 0.12, 0)                  # S6
 cu(3101, 3173, (3101, 3173), 1.7, 1.45, 0.12, 35)                # S7
+cu(2791, 2858, (2791, 2858), 2.2, 1.9, 0.15, -40)               # S10 globe wide 2764-2790 then MAIN
+cu(2990, 3060, (2990, 3060), 1.9, 1.6, 0.12, 20)                 # S11 'SEVERAL' wide 2951-2989 then MAIN
+cu(3174, 3214, (3174, 3214), 1.8, 1.55, 0.12, -20)               # S12 jet beat: wide 3215-3245 only
 cu(3246, 3305, (3246, 3305), 1.7, 1.4, 0.10, -30)                # S8
 # S5: MAIN at the tail, the WAIT board behind him
 TB = bpy.data.objects['TailBoard'].matrix_world.translation.copy()
@@ -84,12 +90,13 @@ for f in range(3377, 3648):
     ot = op + od * (h - op).length
     cp = h + hdir(op - h) * 2.0 + Vector((0, 0, 0.1))
     mats[f] = look(op.lerp(cp, t), ot.lerp(h.lerp(A, 0.2), t))
-WINDOWS = [(391, 435), (793, 828), (920, 998), (1373, 1545), (2501, 2575), (2859, 2950), (3101, 3173), (3246, 3305), (3377, 3647)]
+WINDOWS = [(391, 435), (793, 828), (920, 998), (1373, 1545), (2501, 2575), (2791, 2858), (2859, 2950), (2990, 3060), (3101, 3214), (3246, 3305), (3377, 3647)]
 for f, M in sorted(mats.items()):
     hold.matrix_world = M; hold.keyframe_insert('location', frame=f); hold.keyframe_insert('rotation_euler', frame=f)
 for a, b in WINDOWS:
     con.influence = 1.0; con.keyframe_insert('influence', frame=a)
     if b < sc.frame_end: con.influence = 0.0; con.keyframe_insert('influence', frame=b + 1)
+con.influence = 1.0; con.keyframe_insert('influence', frame=829)   # keep v12's hold f829-838 (S3 ends at f828)
 for c in fcs(hold) + [c for c in fcs(cam) if 'HoldShot' in c.data_path]:
     for k in c.keyframe_points: k.interpolation = 'CONSTANT'
     c.update()
@@ -98,7 +105,7 @@ B = bpy.data.objects['Main_Body']; KB = B.data.shape_keys.key_blocks
 EX = {'wow': {'surprised': 0.9, 'eyes_wide': 0.6, 'brows_up': 0.5, 'vis_O': 0.3},
       'amazed': {'eyes_wide': 0.7, 'brows_up': 0.6, 'smile': 0.3},
       'grin': {'happy': 0.8, 'smile': 0.4, 'brows_up': 0.3}}
-REACT = [(797, 826, 'wow'), (924, 996, 'amazed'), (2505, 2573, 'wow'), (2863, 2948, 'amazed'), (3105, 3171, 'wow'), (3250, 3303, 'grin')]
+REACT = [(797, 826, 'wow'), (924, 996, 'amazed'), (2505, 2573, 'wow'), (2863, 2948, 'amazed'), (3105, 3171, 'wow'), (3250, 3303, 'grin'), (2795, 2856, 'amazed'), (2994, 3058, 'grin'), (3178, 3212, 'amazed')]
 skf = {c.data_path: c for c in fcs(B.data.shape_keys, False)} if B.data.shape_keys.animation_data else {}
 for a, b, e in REACT:
     for name, v in EX[e].items():
