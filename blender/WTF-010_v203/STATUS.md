@@ -11,3 +11,4 @@
 3. The robot was a speck at 28.25-30 s. Fix: a close top view that follows the robot.
 4. End card: 2 s card with the logo and credits (all CC0; no CC-BY assets exist in this film).
 - Re-render of 597 preview frames started 02:53 (3 workers x 2 threads).
+- 03:55: eye coat 1.0 -> 0.15 and iris x0.75 (at medium distance the coat reflected the aqua walls over the iris). Face frames re-queued; 481 frames left.

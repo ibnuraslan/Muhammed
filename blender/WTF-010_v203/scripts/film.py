@@ -21,6 +21,9 @@ while len(_cr.elements) > 1: _cr.elements.remove(_cr.elements[-1])
 _cr.elements[0].position = 0.0; _cr.elements[0].color = (*_EYE[0][1], 1.0)
 for _p, _c in _EYE[1:]:
     _e = _cr.elements.new(_p); _e.color = (*_c, 1.0)
+for _e in _cr.elements:
+    if 0.25 < _e.position < 0.73: _e.color = (_e.color[0] * 0.75, _e.color[1] * 0.75, _e.color[2] * 0.75, 1.0)
+bpy.data.materials['Main_Eye'].node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 0.15   # less wall reflection over the iris
 P = 'mixamorig:'
 def ob(n): return OB[n]
 LIME = '#B6FF3B'

@@ -4,7 +4,7 @@
 
 ## v203 (director review of v202, Dec 25 02:46): changes
 - Eyes: MAIN's iris and pupil now read at medium distance. The procedural eye ramp has a larger iris (to 72% of the radius instead of 58%),
-  a warmer mid-brown iris and a softer sclera. Every frame that shows his head was re-rendered.
+  a warmer mid-brown iris, a softer sclera, and a clear coat lowered from 1.0 to 0.15, so the bright walls no longer wash the iris out. Every frame that shows his head was re-rendered.
 - Torso-only framings removed:
   - The B7 push-in to the dish (~19.3 s) is now a steep top-down with the bench behind.
   - The tweezer beat (22.8-25 s) is now a side macro from the left: tank and box behind, hand out of frame, only the tweezer tips enter.
