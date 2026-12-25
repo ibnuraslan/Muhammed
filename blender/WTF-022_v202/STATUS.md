@@ -13,3 +13,15 @@ Source: WTF-022_v201 (kept untouched). Director review of v201 (Dec 24, ~21:15 U
 - Only the affected preview frames: every odd frame where MAIN is in frame (frustum test on the body + hair, 568 frames) plus
   the re-planned S4 range: f1–45, f237–593, f1091–1475, f1521–1823, f1991–2100 (~600 preview frames), 2 workers x 2 threads,
   from the packed v202 file. All other frames are reused from v201 (identical scene, MAIN off screen, same camera).
+
+## Second hair pass (23:20 UTC – 01:35 UTC Dec 25)
+- Full-size check of the first re-render showed the hair still mid-grey in close-up. Cause: Principled sheen 0.35 (white
+  sheen under the bright aqua light). Sheen set to 0, specular 0.25 (build.py + packed blend). Test still f1781: dark, matches
+  moustache and brows. First-pass frames kept locally in frames_v202_sheen/ (gitignored); all 602 MAIN frames re-rendered.
+
+## Final checks (01:35 UTC Dec 25)
+- Preview + 2K assembled (final_preview.sh): 1050 frames, 35.000 s each; audio peak -6.0 dB, mean -26.3 dB.
+- Assembled preview watched start to finish (5 fps timestamped pages): hair dark in every MAIN shot, S4 holds MAIN + counter,
+  S10 eye-level profile, captions in sync, ending still moving.
+- style_check PASS 5/5 (checks/style_check.txt).
+- Status: ON HOLD pending director re-review. Nothing sent to the client.

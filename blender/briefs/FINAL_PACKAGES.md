@@ -167,4 +167,4 @@ Batch 3 status: 14/33 READY. Batch 3 RESUMED by client; 540x960 30fps finals ren
 ## Content sheet Dec 23: TRUE WTF set 2
 | # | Film | Package | Range | Status |
 |---|---|---|---|---|
-| WTF-022 | The Ball Spinning 138 Million Times a Minute | claude/wtf-022-v201: blender/WTF-022_v201/WTF-022_v201_60fps.blend (+ preview.mp4, 2K.mp4) | 1–2100 | **ON HOLD**: build session watched every preview frame; awaiting director review |
+| WTF-022 | The Ball Spinning 138 Million Times a Minute | claude/wtf-022-v201: blender/WTF-022_v202/WTF-022_v202_60fps.blend (+ preview.mp4, 2K.mp4); v201 superseded | 1–2100 | **ON HOLD**: v202 fixes the director notes on v201 (empty porthole, grey hair, over-head microscope shot); build session watched the assembled preview; awaiting director re-review |
