@@ -585,7 +585,8 @@ def point(side, f0, f1, az, el):
                    (f1, lambda f: arm_pt(f, side, az, el))], 'point')
 def pump(f0, f1):     # right fist pump: up by the shoulder, a short double pull
     gesture('R', [(f0, lambda f: W(f, 0.22, -0.26, 1.42)), (f0 + 10, lambda f: W(f, 0.20, -0.26, 1.22)),
-                  (f0 + 20, lambda f: W(f, 0.22, -0.26, 1.40)), (f1, lambda f: W(f, 0.20, -0.26, 1.24))], 'fist')
+                  (f0 + 20, lambda f: W(f, 0.22, -0.26, 1.40)), (f1, lambda f: W(f, 0.20, -0.26, 1.24))], 'fist',
+            pole_l=(-0.10, 0.40, 0.55))   # elbow down by his side (the default pole swung it across the chest)
 def shake(f0, n=3, amp=14, pitch=0, step=12, base=0):
     for k in range(n): body(f0 + k * step, 0, pitch, base + (amp if k % 2 == 0 else -amp), (4 if k % 2 else -4))
     body(f0 + n * step, 0, pitch, base)
