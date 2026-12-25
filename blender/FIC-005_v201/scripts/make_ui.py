@@ -22,7 +22,7 @@ label('lab_phone.png', [('MOBILE PHONE', 92, None), ('YEAR 2041', 140, (200, 30,
 label('lab_news.png', [('NEWSPAPER', 92, None), ('YEAR 2037', 140, (200, 30, 40))])
 label('lab_trophy.png', [('CHAMPIONSHIP TROPHY', 84, None), ('YEAR 2034', 140, (200, 30, 40))])
 label('lab_lock.png', [('DO NOT OPEN', 150, (255, 255, 255)), ('UNTIL THURSDAY', 118, (255, 214, 60))], bg=(178, 20, 28), size=(1400, 700))
-label('lab_blank.png', [('', 10, None)], bg=(18, 20, 24), size=(1400, 700))
+label('lab_blank.png', [('- - - - - -', 120, (70, 120, 110)), ('', 10, None)], bg=(34, 44, 46), size=(1400, 700), accent=(60, 90, 86))
 label('lab_acq.png', [('EXHIBIT', 160, (120, 255, 170)), ('ACQUIRED', 160, (120, 255, 170))], bg=(10, 16, 14), size=(1400, 700))
 label('lab_reserved.png', [('', 10, None)], bg=(12, 14, 18), size=(1400, 700))
 # day screens (wall info screen): TUESDAY / WEDNESDAY / THURSDAY

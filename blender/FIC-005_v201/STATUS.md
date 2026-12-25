@@ -109,3 +109,10 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - Info inserts kept to 1 s or less: the "DO NOT OPEN UNTIL THURSDAY" label now cuts to Leo's reading face after about 0.85 s; the
   TUESDAY screen is about 0.5 s.
 - Re-rendered f1–95 and f1115–1167, spliced, re-encoded, those ranges watched frame by frame. Style gate PASS. Package = build 11.
+
+## 03:02 UTC, Dec 25
+- Director check (no empty frames, no static ending, end-card credits): this film has no credit line (CC0 assets only, so no end card
+  is needed). The blank e-ink label read as an almost empty frame for ~2 s, so it is now a lit e-ink panel framed with the shirt.
+  The last ~1.2 s eased to a near-stop, so the ending is now a steady pull-back from the EXHIBIT ACQUIRED case with the curator
+  beside it, moving to the last frame. The curator's arm stuck out (hands keyed before his move) and is fixed.
+- Re-rendering f2669–3137 from build 14 (~27 min), then the cut is re-assembled, watched and pushed.
