@@ -10,6 +10,9 @@ v202 patch renders, watched by this session. NOT client-approved. Nothing has be
 3. B08 at the pad: every shot moves (push-ins, an orbit, a dolly) and he points up at the Moon (right arm).
 4. Closer on MAIN: end of the fleet launch, the Moon-mountain start, B11 (now alternating his face and the heap),
    B13 at the pole, B14 on the wall top, B15 over-the-shoulder shots.
+   After the first full watch of v204, three more were tightened: B13 at the pole (over his shoulder down at the 5 FT
+   mark, then a push on his face as it fills), the following pit wide (close over his shoulder, MAIN centred), and the
+   B16 opening (medium on MAIN at the next pile, drifting).
 5. The review's "blank sky at 0:40.75" is MAIN watching the launch in v203 (checked frame by frame); its "1:40–1:41.75
    empty ground" falls in the approved end card (100.6–102.6 s). No change there.
 

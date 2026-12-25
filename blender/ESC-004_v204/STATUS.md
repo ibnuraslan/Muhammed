@@ -208,3 +208,19 @@ written (brief instruction). The client should confirm the title, or send the in
 ## 15:45 UTC Dec 24: third director review (of v203) = FAIL; v204 fixes
 - See README "v204 changes". Framing check over the re-staged ranges: only the intended object shots (dial, chute) and
   1–2 edge frames fail. Re-rendering 8 ranges at 30 fps (~1,570 frames).
+
+## 01:30 UTC Dec 25: v204 rendered, watched, assembled (internal; nothing sent to the client)
+- Patch renders (30 fps, local CPU): 1431–1499, 1501–1869, 1899–2309, 2311–2359, 2559–3133, 3647–4050, 4143–4509,
+  4733–4951, 4953–5073, 5075–5700, 5701–5873.
+- First full watch of the v204 assembly found three shots still weak (MAIN small): B13 at the pole (1:19–1:22), the pit
+  wide after it (1:22.7–1:24.3) and the B16 opening (1:35–1:37). All three re-staged and re-rendered. The first try at the
+  pit wide put MAIN off the left edge; the framing check caught it and it was re-aimed (check now 0 failures).
+  One stale preview frame (5075, old pit wide) was re-rendered so the cut into "300 trillion left" is clean.
+- **Watched the assembled v204 preview start to finish** (3 fps contact pages 0–102.6 s), then 1:14–1:28 at 6 fps and
+  the 1:24 cut frame by frame. Every point of the third review is addressed; object shots without MAIN are ≤1.5 s.
+- `ESC-004_v204_preview.mp4`: 540×960 30 fps, 102.6 s, 42.7 MB. `ESC-004_v204_2K.mp4`: 1440×2560, 60.7 MB.
+  Audio true peak −7.5 dBFS (unchanged mix).
+- Package check (factory startup): frames 1–6037, 60 fps, 1080×1920, Cycles, 0 libraries, 0 unpacked images, VO packed,
+  38.9 MB. Camera spike scan: none.
+- Director messages from this session are still refused (untrusted device); reported to the user.
+- Known limit (unchanged from v203): the wall-rise wide at 0:22–0:25.7 keeps MAIN small for scale (not in the review list).
