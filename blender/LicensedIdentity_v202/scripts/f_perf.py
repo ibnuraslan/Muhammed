@@ -515,8 +515,8 @@ ck(2112, rel(EA, (0.10, -0.62, -0.10)), rel(EA, (0, 0, -0.02)), 55, 2.8)
 ck(2154, rel(EA, (0.05, -0.50, -0.08)), rel(EA, (0, 0, -0.02)), 60, 2.8)
 ck(2155, rel(EA, (0.22, 0.20, 0.06)), lambda f: LAPC + V((0, 0.06, 0.03)), 45, 8)  # over his shoulder: finger frozen over the pad (the low spot was inside his knees)
 ck(2200, rel(EA, (0.18, 0.18, 0.05)), lambda f: LAPC + V((0, 0.06, 0.03)), 48, 8)
-ck(2201, rel(EA, (-0.18, -0.58, -0.06)), rel(EA, (0, 0, -0.02)), 62, 2.8)
-ck(2245, rel(EA, (-0.08, -0.48, -0.05)), rel(EA, (0, 0, -0.02)), 65, 2.8)
+ck(2201, rel(EA, (-0.08, -0.52, -0.20)), rel(EA, (0, 0, -0.06)), 55, 2.8)   # v202: eye level (from above, the moustache tip's paint seam read as a broken yellow chunk)
+ck(2245, rel(EA, (-0.05, -0.47, -0.18)), rel(EA, (0, 0, -0.06)), 58, 2.8)
 ck(2246, lambda f: LSC(f) + LSN(f) * 0.20, LSC, 42, 8)   # in front of his hand (behind it the fingers filled the top of frame)                                          # bulletin
 ck(2295, lambda f: LSC(f) + LSN(f) * 0.18, LSC, 45, 8)
 ck(2296, lambda f: LSC(f) + LSN(f) * 0.15 + V((0.06, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 55, 8)
@@ -851,7 +851,6 @@ for (a_, b_), keys_ in FACE_FIX.items():
     LEAD.FACE[:] = [k_ for k_ in LEAD.FACE if not a_ <= k_[0] <= b_]
     LEAD.BL[:] = [k_ for k_ in LEAD.BL if not a_ - 6 <= k_ <= b_ + 6]
     for f_, n_ in keys_: LEAD.fb(f_, n_, 6)
-import importlib, hair_matte; importlib.reload(hair_matte); hair_matte.hair_matte()
 for a in ACT.values(): a.finalize()
 import seatfit
 SEATS = [(LEAD, 100, [OB['Stool']], {1}, True), (EMP, 6060, [OB['Stool']], {5956}, False),
