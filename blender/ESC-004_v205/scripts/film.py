@@ -144,8 +144,9 @@ def _hair_keys():
     m = bpy.data.materials['Main_Hair']; mr = [n for n in m.node_tree.nodes if n.type == 'MAP_RANGE']
     rr = [n for n in mr if abs(n.inputs['To Min'].default_value - 0.30) < 1e-4][0]
     cm = [n for n in mr if abs(n.inputs['To Min'].default_value - 0.72) < 1e-4][0]
-    for f_, vals in ((1, (0.30, 0.62, 0.72, 1.28)), (5330, (0.62, 0.85, 0.42, 0.70)), (5640, (0.30, 0.62, 0.72, 1.28))):
-        for node, i, v in ((rr, 'To Min', vals[0]), (rr, 'To Max', vals[1]), (cm, 'To Min', vals[2]), (cm, 'To Max', vals[3])):
+    Pb = m.node_tree.nodes['Principled BSDF']; sp0 = Pb.inputs['Specular IOR Level'].default_value
+    for f_, vals in ((1, (0.30, 0.62, 0.72, 1.28, sp0)), (5330, (0.75, 0.95, 0.42, 0.70, 0.08)), (5640, (0.30, 0.62, 0.72, 1.28, sp0))):
+        for node, i, v in ((rr, 'To Min', vals[0]), (rr, 'To Max', vals[1]), (cm, 'To Min', vals[2]), (cm, 'To Max', vals[3]), (Pb, 'Specular IOR Level', vals[4])):
             node.inputs[i].default_value = v; node.inputs[i].keyframe_insert('default_value', frame=f_)
     for fc in iter_fcurves(m.node_tree.animation_data.action):
         for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
