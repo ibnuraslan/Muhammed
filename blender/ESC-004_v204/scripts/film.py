@@ -1333,10 +1333,10 @@ ck(5299, WR + V((2.4, -1.3, 1.0)), WR + V((1.0, 0, 0.8)), 28)
 ck(5300, WR + V((-3.0, -2.5, 3.0)), WR + V((4.0, 0.0, 0.8)), 22, jump=True)          # v203: MAIN stays in frame
 ck(5326, WR + V((-3.5, -3.0, 3.4)), WR + V((5.0, 0.0, 0.6)), 22)
 # ---- B13 low at the pole: the fill rises to the 5 FT mark, MAIN looks down, push out over the flat filter plain
-ck(5333, POLE_P + V((1.9, 2.8, 0.8)), (POLE_P + SR) / 2 + V((0, 0, 0.7)), 24, jump=True)   # v204: closer: MAIN + pole
-ck(5420, POLE_P + V((1.6, 2.4, 0.7)), (POLE_P + SR) / 2 + V((0, 0, 0.7)), 26)
-ck(5480, POLE_P + V((1.4, 2.6, 0.9)), face(5480, 1.5), 28)
-ck(5529, POLE_P + V((1.2, 2.3, 0.85)), face(5529, 1.5), 30)
+ck(5333, W(5333, -1.5, -0.9, 1.9), W(5333, 3.1, 1.7, 0.2), 26, jump=True)   # v204b: over his shoulder down at the pole: fill nearing 5 FT
+ck(5430, W(5430, -1.1, -1.1, 1.8), W(5430, 3.1, 1.7, 0.3), 28)
+ck(5431, W(5431, 2.0, -0.8, 1.3), face(5431, 1.5), 28, jump=True)                    # v204b: his face as it hits the mark
+ck(5529, W(5529, 1.5, -0.6, 1.4), face(5529, 1.5), 30)
 ck(5530, W(5530, -2.4, -1.4, 1.6), W(5530, 8.0, 1.6, 0.5), 22, jump=True)          # v202: over MAIN's shoulder across the full pit
 ck(5578, W(5578, -3.6, -1.8, 2.4), W(5578, 12.0, 0.0, 0.3), 22)
 ck(5630, W(5630, -4.6, -2.2, 3.0), W(5630, 14.0, 0.0, 0.3), 22)
@@ -1355,9 +1355,8 @@ ck(6250, WT2 + V((-2.2, -1.0, 1.0)), face(6250, 1.5), 28)
 ck(6251, WT2 + V((2.6, -1.0, 2.8)), WT2 + V((-7.0, 0.3, -2.6)), 22, jump=True)
 ck(6448, WT2 + V((3.4, -1.4, 3.4)), WT2 + V((-8.0, 0.4, -3.2)), 22)
 # ---- B16 Earth: descend to the yard (new heap growing), track to MAIN, low push into the bite (frame-1 composition), logo sign
-ck(J_TO_EARTH4, W(J_TO_EARTH4, 3.6, -1.6, 1.6), face(J_TO_EARTH4, 1.3), 24, jump=True)   # v204: straight to MAIN at the next pile
-ck(6540, W(6540, 3.8, -1.6, 1.6), face(6540, 1.3), 24)
-ck(6620, W(6620, 4.0, -1.6, 1.6), face(6620, 1.3), 24)
+ck(J_TO_EARTH4, W(J_TO_EARTH4, 2.3, -1.2, 1.5), face(J_TO_EARTH4, 1.3), 26, jump=True)   # v204b: straight to MAIN at the next pile, medium
+ck(6580, W(6580, 2.0, -1.6, 1.4), face(6580, 1.3), 26)
 ck(6700, W(6700, 1.4, -0.9, 0.7), W(6700, 0.3, 0.2, 1.0), 24)
 ck(6780, W(6780, 1.15, -0.62, 0.42), W(6780, 0.45, 0.1, 0.9), 22)
 ck(FEND, W(FEND, 1.0, -0.5, 0.36), W(FEND, 0.45, 0.15, 0.95), 22)
