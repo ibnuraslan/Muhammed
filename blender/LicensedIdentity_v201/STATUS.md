@@ -347,3 +347,8 @@ Repo note: GitHub warns that the repo is near its size quota (four packed-blend 
   - f3545–3565 empty corner after the guards walk out.
 - limb_check, ported to the Mixamo rigs (scripts/limb_check_mixamo.py), also found the guard's cap cutting into the lead's head at f3907–3931 (G1 placed on his path to the pad).
 - All five are fixed in **blender/LicensedIdentity_v202/** (build 29). Only the affected frames are re-rendered. v202 gets the final preview, 2K and packed blend.
+
+## 05:55 UTC Dec 25: v202 complete
+- v202 (build 30) has the four director fixes plus the guard/head fix. Preview, 2K and packed blend are in `blender/LicensedIdentity_v202/`.
+- Measured at final settings: booth 4:38/frame, street 10:37/frame.
+- An office frame at full spec ran out of memory in this 15 GB container. It renders in 10:26 with only its set loaded. The farm needs 32 GB+ nodes; see v202/SETTINGS.md.

@@ -1,3 +1,6 @@
+> **SUPERSEDED: render `blender/LicensedIdentity_v202/` instead** (build 30, director fixes).
+> The build-17b parts below predate many v201 fixes. Do not render them.
+
 # LicensedIdentity v201: RENDER READY (split rendering, Dec 24)
 
 Preview build: **build 17b** (all fixes; replaces builds 15, 16q, 17; 03:05 UTC), packed with every asset.
