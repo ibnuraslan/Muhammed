@@ -154,6 +154,50 @@ def key_camera():
                 k.interpolation = 'CONSTANT' if int(round(k.co.x)) in cuts else 'LINEAR'
     return cuts
 CUTS = key_camera()
+# v203: two 0.5 s reaction cuts back to MAIN inside the long aerials (director: MAIN at least every 2 s). Only the camera keys
+# inside each window are overwritten; held edges (CONSTANT) so motion blur never mixes the aerial and the close shot. Window
+# edges are chosen so that after retime_to_vo the jumps land at a film-frame fraction >= 0.5 (shutter 0.5, START): no
+# rendered frame's shutter straddles a jump.
+def head_w(f):
+    sc.frame_set(f); vl.update(); return RIGO.matrix_world @ RIGO.pose.bones['mixamorig:Head'].head
+def react_cut(a, b, pose):
+    for f in range(a, b + 1):
+        loc, tgt, lens, fs = pose(f, (f - a) / max(1, b - a))
+        cam.location = loc; cam.rotation_quaternion = (tgt - loc).to_track_quat('-Z', 'Y'); camd.lens = lens
+        camd.dof.focus_distance = (tgt - loc).length; camd.dof.aperture_fstop = fs
+        cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
+        camd.keyframe_insert('lens', frame=f); camd.dof.keyframe_insert('focus_distance', frame=f); camd.dof.keyframe_insert('aperture_fstop', frame=f)
+    CUTS.update((a - 1, b))
+    for idb in (cam, camd):
+        for fc in iter_fcurves(idb.animation_data.action):
+            for k in fc.keyframe_points:
+                fi = int(round(k.co.x))
+                if fi in (a - 1, b): k.interpolation = 'CONSTANT'
+                elif a <= fi < b: k.interpolation = 'LINEAR'
+    qf = [fc for fc in iter_fcurves(cam.animation_data.action) if fc.data_path == 'rotation_quaternion']
+    def q_at(f): return Quaternion([qf[i].evaluate(f) for i in range(4)])
+    p = q_at(a - 1)
+    for f in range(a, b + 2):
+        q = q_at(f)
+        if q.dot(p) < 0:
+            for i in range(4):
+                for k in qf[i].keyframe_points:
+                    if int(round(k.co.x)) == f: k.co.y = -k.co.y
+            q = -q
+        p = q
+# cut 1 (film 26.5-27.0 s): riding on the cart's nose, head-and-shoulders on MAIN during the fast lap (MAIN sharp, stands streak)
+CART_OB = OB['Cart']
+def cart_m(f):
+    sc.frame_set(f); vl.update(); return CART_OB.matrix_world.copy()
+HL1 = cart_m(1874).inverted() @ head_w(1874)
+def pose1(f, u):
+    Cm = cart_m(f); return Cm @ V((-1.75 + 0.15 * u, HL1.y - 0.30, HL1.z + 0.04)), Cm @ (HL1 + V((0, 0, -0.04))), 65, 5.6
+react_cut(1874, 1915, pose1)
+# cut 2 (film 33.0-33.5 s): low on his right-front as he points up at the chain (the cart stands in front of him)
+H2 = head_w(2345)
+def pose2(f, u):
+    return H2 + V((1.15 - 0.08 * u, -1.35 + 0.12 * u, -0.62)), H2 + V((0, 0, 0.16)), 24, 5.6
+react_cut(2345, 2376, pose2)
 # ================================================================== v203: MAIN floats in the left foreground in both space sequences
 # (camera-locked: the root, the hand targets and the focus are keyed every frame from the keyed camera; director: a character
 # on screen at least every 2 s). Camera space: -Z forward, +Y up.
