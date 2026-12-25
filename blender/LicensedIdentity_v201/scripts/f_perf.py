@@ -293,9 +293,9 @@ LEAD.body(830, -4, -36, 16, 0); LEAD.body(852, -3, -32, 20, 2); LEAD.body(872, -
 fseq(LEAD, 704, 885, 'happy', 18); LEAD.fb(776, 'surprise_peak', 5); LEAD.fb(796, 'jawdrop', 6); LEAD.fb(812, 'eyeswide', 6); LEAD.fb(834, 'happy_peak', 6); LEAD.fb(856, 'laugh', 6)
 LEAD.blink(744, 818)
 # S4 arcade: he stands at the window facing it (+Y), palm on the glass f985
-LEAD.stance(886, SO.x + 10.25, SO.y + 6.62, 0.12, 90); LEAD.legs(886, 'stand'); arms_down(LEAD, 886); arms_down(LEAD, 975)
+LEAD.stance(886, SO.x + 10.25, SO.y + 6.80, 0.12, 90); LEAD.legs(886, 'stand'); arms_down(LEAD, 886); arms_down(LEAD, 975)
 for f in (985, 1024):
-    LEAD.hand('L', f, LOC(SO, 10.05, 7.205, 1.42), V((0.1, 0, 1)), V((0, 1, 0)), 1.0, 'out'); LEAD.grip(f, 'L', 'flat')
+    LEAD.hand('L', f, LOC(SO, 10.12, 7.19, 1.36), V((0.1, 0, 1)), V((0, 1, 0)), 1.0, 'low'); LEAD.grip(f, 'L', 'flat')   # palm on the glass in front of his chest, elbow bent (the side reach read as a flung arm)
 LEAD.body(886, 6, 2, -4, 0); LEAD.body(930, 8, 4, 6, 2); LEAD.body(968, 8, 0, -6, -2); LEAD.body(1000, 10, 2, 4, 0)
 fseq(LEAD, 886, 1024, 'happy', 17); LEAD.fb(968, 'tempted', 5); LEAD.fb(990, 'grin', 6); LEAD.blink(940)
 # S5 cafe: LEAD seated (faces +Y), FRIEND (SupA) seated across (faces -Y); friend's phone toward LEAD / the lens
@@ -940,8 +940,8 @@ ck(886, lambda f: LOC(SO, 9.55, 6.85, 1.62), lambda f: LOC(SO, 10.0, 8.1, 1.62),
 ck(930, lambda f: LOC(SO, 9.65, 6.95, 1.64), lambda f: LOC(SO, 10.0, 8.1, 1.62), 44, 5.6)
 ck(931, lambda f: LOC(SO, 10.12, 7.6, 1.60), rel(eyes_of(LEAD), (0, 0, -0.02)), 50, 2.8)
 ck(975, lambda f: LOC(SO, 10.05, 7.5, 1.62), rel(eyes_of(LEAD), (0, 0, -0.02)), 55, 2.8)
-ck(976, lambda f: LOC(SO, 10.35, 8.05, 1.50), lambda f: LOC(SO, 10.05, 7.2, 1.42), 40, 4)
-ck(1024, lambda f: LOC(SO, 10.75, 8.0, 1.52), lambda f: LOC(SO, 10.1, 7.2, 1.45), 38, 4)
+ck(976, lambda f: LOC(SO, 10.35, 8.05, 1.50), lambda f: LOC(SO, 10.16, 7.0, 1.56), 30, 4)   # whole head in frame (it was cut at the left edge)
+ck(1024, lambda f: LOC(SO, 10.75, 8.0, 1.52), lambda f: LOC(SO, 10.16, 7.0, 1.56), 30, 4)
 ck(1025, lambda f: LEAD.W(f, 0.42, 0.06, 1.02), lambda f, g=obj_at(PH_F): g(f) + V((0, 0, 0.07)), 32, 2.8)   # friend holds his phone to the lens, whole head in frame (the tighter crop cut his face at the eyes)
 ck(1070, lambda f: LEAD.W(f, 0.50, 0.03, 1.02), lambda f, g=obj_at(PH_F): g(f) + V((0, 0, 0.07)), 32, 2.8)
 ck(1071, obj_at(PH_F, (0.0, 0.0, 0.24)), obj_at(PH_F), 45, 8)                                    # phone macro, assistant head

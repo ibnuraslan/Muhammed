@@ -325,3 +325,15 @@ Repo note: GitHub warns that the repo is near its size quota (four packed-blend 
   - credit line only on the last 2 s.
 - **Build 27 = final source** (building now). Everything still missing renders from it: the rest of range 4 and the fixed shots in ranges 2–3. The packed blend will be build 27.
 - ETA: all frames ≈ 02:00 UTC Dec 25, then assembly + full watch + 2K + package (~1.5 h).
+
+## 01:50 UTC Dec 25 (T+38)
+- **All 3057 preview frames rendered.**
+- First full preview assembled: 101.9 s, mix3, audio peak −6.6 dB, credit only on the last 2 s.
+- I watched it whole at 6 fps on contact pages. Two near-black swing frames (f4993/4995) are held on the previous frame.
+- style_check: PASS, 5/6 metrics. The teal-sky share is low because the film is mostly indoors.
+- Faults found in the full watch, being fixed:
+  - Arcade shot f977–1023: the window glass, seen from inside, mirrored the black back of the game screen as a big black arc. Glass is now invisible to the camera.
+    - The re-frame showed his head cut at the edge and a side-reaching arm.
+    - He now stands closer, palm on the glass in front of his chest, whole head in frame.
+  - Apartment close-up f2349–2393: an edge-on picture frame ran through his head like a rod. Frame removed; re-rendered and checked.
+- Build 28 = final source (running now). Then re-render the arcade f887–1023 from it, re-assemble, re-watch, and run the remaining checks. After that: 2K, package.
