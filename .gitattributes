@@ -3,3 +3,4 @@ blender/ESC-004_v201/segments/*.mkv filter=lfs diff=lfs merge=lfs -text
 blender/ESC-004_v202/segments/*.mkv filter=lfs diff=lfs merge=lfs -text
 blender/ESC-004_v203/segments/*.mkv filter=lfs diff=lfs merge=lfs -text
 blender/ESC-004_v204/segments/*.mkv filter=lfs diff=lfs merge=lfs -text
+blender/ESC-004_v205/segments/*.mkv filter=lfs diff=lfs merge=lfs -text
