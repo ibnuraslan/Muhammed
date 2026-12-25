@@ -250,7 +250,7 @@ for o in DROP:
 rub = box('PastRubble', -1.25, -0.45, -2.05, -1.70, 0.0, 0.42, M_STONE_SOOT, C_PAST, 0.03)
 rub.rotation_euler.z = math.radians(8); show_ranges(rub, [(F_PAST0, 1600)])
 # v203: the jar interior reads in the close section shots (no near-black cavity), ramped in/out inside the re-rendered window
-for f, e in ((1690, JARIN.data.energy), (1712, 110.0), (1878, 110.0), (1898, JARIN.data.energy)):
+for f, e in ((1690, JARIN.data.energy), (1712, 110.0), (2098, 110.0), (2106, JARIN.data.energy)):     # v204: lit through the whole section push
     JARIN.data.energy = e; JARIN.data.keyframe_insert('energy', frame=f)
 JARIN.data.energy = 9.0
 print('STORY_DONE')
