@@ -20,7 +20,7 @@ r.use_simplify = True; r.simplify_subdivision_render = 2; r.simplify_child_parti
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'
 r.filepath = '//render/LicensedIdentity_####.png'
 if not sc.sequence_editor: sc.sequence_editor_create()
-vo_path = os.path.join(HERE, '..', 'LicensedIdentity_v201_VO.mp3')
+vo_path = os.path.join(HERE, '..', 'LicensedIdentity_v202_VO.mp3')
 if os.path.exists(vo_path):
     try: sc.sequence_editor.strips.new_sound('VO', vo_path, 1, 1)
     except Exception: sc.sequence_editor.sequences.new_sound('VO', vo_path, 1, 1)

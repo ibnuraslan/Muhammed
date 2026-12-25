@@ -5,7 +5,7 @@ USED = ['nikon', 'ringlight', 'softbox', 'camrig', 'flightcase', 'bench_desk', '
         'pothos', 'plant7', 'facade_brno', 'facade_berlin', 'facade_scan', 'storefront', 'storefront_haight', 'billboard', 'volvo', 'oldsmobile',
         'vaz', 'cctv', 'atm', 'arcade']
 C = json.load(open(sfm))
-L = ['# CREDITS: LicensedIdentity_v201', '', '## Character',
+L = ['# CREDITS: LicensedIdentity_v202', '', '## Character',
      '- Main character ("the Grafter"): Tripo model 01a29ec3 (studio\'s own Tripo account), rigged for C27 FortyFruitTree_v201 (Mixamo skeleton, 22 face keys); hair/skin shading from C32 HighwayHouse_v201; suit/hoodie wardrobe and support-cast looks in-house (`scripts/wardrobe.py`, `scripts/cast.py`).', '',
      '## Sketchfab models (via the Objaverse mirror), CC BY 4.0 unless noted: credit in the video description + the 5 s on-screen line', '']
 authors = []

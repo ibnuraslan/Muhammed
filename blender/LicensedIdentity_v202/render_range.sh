@@ -6,7 +6,7 @@
 # Env: BLENDER (default /opt/blender/blender-5.2.2-linux-x64/blender), THREADS (default 4), BLEND (default the packed film).
 set -e
 S=$1; E=$2; D=$(cd "$(dirname "$0")" && pwd)
-BL=${BLENDER:-/opt/blender/blender-5.2.2-linux-x64/blender}; T=${THREADS:-4}; BLEND=${BLEND:-$D/LicensedIdentity_v201.blend}
+BL=${BLENDER:-/opt/blender/blender-5.2.2-linux-x64/blender}; T=${THREADS:-4}; BLEND=${BLEND:-$D/LicensedIdentity_v202.blend}
 [ $((S % 2)) -eq 1 ] || S=$((S + 1))
 FR=${FRAMES:-$D/segments/frames_${S}_$E}; mkdir -p "$FR" "$D/segments"
 # set ranges (film frames) and texture limits
