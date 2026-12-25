@@ -1,0 +1,190 @@
+{
+ "step": 6,
+ "frames_checked": 300,
+ "hits": {
+  "103": {
+   "Woman.R_arm>torso": 4
+  },
+  "109": {
+   "Woman.R_arm>torso": 4
+  },
+  "115": {
+   "Woman.R_arm>torso": 4
+  },
+  "121": {
+   "Woman.R_arm>torso": 4
+  },
+  "127": {
+   "Woman.R_arm>torso": 4
+  },
+  "133": {
+   "Woman.R_arm>torso": 5
+  },
+  "139": {
+   "Woman.R_arm>torso": 5
+  },
+  "145": {
+   "Woman.R_arm>torso": 5
+  },
+  "151": {
+   "Woman.R_arm>torso": 5
+  },
+  "157": {
+   "Woman.R_arm>torso": 4
+  },
+  "169": {
+   "Woman.R_arm>torso": 4
+  },
+  "175": {
+   "Woman.R_arm>torso": 5
+  },
+  "181": {
+   "Woman.R_arm>torso": 5
+  },
+  "187": {
+   "Woman.R_arm>torso": 6
+  },
+  "199": {
+   "Woman.R_arm>torso": 7
+  },
+  "217": {
+   "Woman.R_arm>torso": 4
+  },
+  "223": {
+   "Woman.R_arm>torso": 5
+  },
+  "229": {
+   "Woman.R_arm>torso": 7
+  },
+  "235": {
+   "Woman.R_arm>torso": 7
+  },
+  "457": {
+   "Woman.R_arm>legs": 8
+  },
+  "463": {
+   "Woman.R_arm>legs": 8
+  },
+  "469": {
+   "Main.L_arm>legs": 191,
+   "Main.R_arm>legs": 452
+  },
+  "475": {
+   "Main.L_arm>legs": 191,
+   "Main.R_arm>legs": 451
+  },
+  "481": {
+   "Main.L_arm>legs": 193,
+   "Main.R_arm>legs": 453,
+   "Woman.R_arm>legs": 8
+  },
+  "487": {
+   "Main.L_arm>legs": 197,
+   "Main.R_arm>legs": 459
+  },
+  "493": {
+   "Main.L_arm>legs": 199,
+   "Main.R_arm>legs": 461
+  },
+  "499": {
+   "Main.L_arm>legs": 200,
+   "Main.R_arm>legs": 464
+  },
+  "1411": {
+   "Woman.R_arm>legs": 8
+  },
+  "1417": {
+   "Woman.R_arm>legs": 8
+  },
+  "1447": {
+   "Woman.R_arm>legs": 8
+  },
+  "1453": {
+   "Woman.R_arm>legs": 8
+  },
+  "1471": {
+   "Woman.R_arm>legs": 8
+  },
+  "1489": {
+   "Woman.R_arm>legs": 9
+  },
+  "1501": {
+   "Woman.R_arm>legs": 10
+  },
+  "1513": {
+   "Woman.R_arm>legs": 9
+  },
+  "1519": {
+   "Woman.R_arm>legs": 9
+  },
+  "1525": {
+   "Woman.R_arm>legs": 9
+  },
+  "1531": {
+   "Woman.R_arm>legs": 9
+  },
+  "1537": {
+   "Woman.R_arm>legs": 9
+  },
+  "1669": {
+   "Woman.R_arm>legs": 8
+  },
+  "1777": {
+   "Woman.R_arm>torso": 4
+  }
+ },
+ "ranges": [
+  [
+   103,
+   157
+  ],
+  [
+   169,
+   187
+  ],
+  [
+   199,
+   199
+  ],
+  [
+   217,
+   235
+  ],
+  [
+   457,
+   499
+  ],
+  [
+   1411,
+   1417
+  ],
+  [
+   1447,
+   1453
+  ],
+  [
+   1471,
+   1471
+  ],
+  [
+   1489,
+   1489
+  ],
+  [
+   1501,
+   1501
+  ],
+  [
+   1513,
+   1537
+  ],
+  [
+   1669,
+   1669
+  ],
+  [
+   1777,
+   1777
+  ]
+ ]
+}
