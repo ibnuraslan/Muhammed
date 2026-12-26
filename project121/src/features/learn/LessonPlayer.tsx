@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { lessonById } from '../../app/content';
+import { lessonById, lessonsByTrack } from '../../app/content';
 import { useToday } from '../../app/hooks';
 import { logActivity } from '../../app/actions';
 import { navigate } from '../../app/router';
@@ -320,6 +320,10 @@ export default function LessonPlayer({ id }: { id: string }) {
     );
   }
   const meta = trackMeta(lesson.track);
+  const trackLessons = lessonsByTrack()[lesson.track];
+  const idx = trackLessons.findIndex((l) => l.id === lesson.id);
+  const prevLesson = idx > 0 ? trackLessons[idx - 1] : undefined;
+  const nextLessonItem = idx >= 0 && idx < trackLessons.length - 1 ? trackLessons[idx + 1] : undefined;
   const attempts = Object.values(s.col.attempts).filter((a) => a.lessonId === lesson.id && a.completedAt);
   const bookmarked = s.kv.settings.bookmarkedLessons.includes(lesson.id);
   const scored = Object.values(results).filter((r) => r !== null);
@@ -347,11 +351,13 @@ export default function LessonPlayer({ id }: { id: string }) {
     <div className="stack">
       <BackLink href={`#/learn/track/${lesson.track}`} label={meta.name} />
       <div>
-        <small className="muted">
-          {meta.name} · Lesson {lesson.order} · Week {lesson.week} · {lesson.minutes} min · {lesson.level}
-        </small>
+        <span className="eyebrow">
+          {meta.name} · Lesson {lesson.order} of {trackLessons.length}
+        </span>
         <h1>{lesson.title}</h1>
-        <p className="muted">{lesson.topic}</p>
+        <p className="muted">
+          {lesson.topic} · Week {lesson.week} · {lesson.minutes} min · {lesson.level}
+        </p>
       </div>
       <div className="row wrap">
         {attempts.length > 0 && <span className="badge accent">Completed {attempts.length}×</span>}
@@ -525,9 +531,29 @@ export default function LessonPlayer({ id }: { id: string }) {
       <Field label="Notes">
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} />
       </Field>
-      <button type="button" className="btn primary big" onClick={() => void complete()}>
-        <Icon name="check" /> Complete lesson
-      </button>
+      <div className="action-bar">
+        {prevLesson ? (
+          <a className="icon-btn" href={`#/learn/lesson/${prevLesson.id}`} aria-label={`Previous lesson: ${prevLesson.title}`}>
+            <Icon name="back" />
+          </a>
+        ) : (
+          <span className="icon-btn" aria-hidden style={{ opacity: 0.35 }}>
+            <Icon name="back" />
+          </span>
+        )}
+        <button type="button" className="btn primary" onClick={() => void complete()}>
+          <Icon name="check" /> Complete lesson
+        </button>
+        {nextLessonItem ? (
+          <a className="icon-btn" href={`#/learn/lesson/${nextLessonItem.id}`} aria-label={`Next lesson: ${nextLessonItem.title}`}>
+            <Icon name="next" />
+          </a>
+        ) : (
+          <span className="icon-btn" aria-hidden style={{ opacity: 0.35 }}>
+            <Icon name="next" />
+          </span>
+        )}
+      </div>
       <small className="faint">
         {lesson.source} · {lesson.license} · revision {lesson.revision}
       </small>
