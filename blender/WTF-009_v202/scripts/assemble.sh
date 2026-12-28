@@ -7,7 +7,7 @@ set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 SEG=$1; OUT=$2; W=${3:-540}; CAP=$HERE/timing/captions; AUD=$HERE/timing/mix.wav
 LAB="between(t,0,2.61)+between(t,5.60,8.21)+between(t,11.66,12.94)+between(t,14.44,16.96)+between(t,25.16,34)"   # lab/clinic shots; the rest is the artery
-G=${GRADE:-"eq=gamma=0.78:contrast=1.22:saturation=1.75:enable='$LAB',eq=contrast=1.18:saturation=1.12:enable='not($LAB)'"}   # style_check PASS 4/5 on the proxy
+G=${GRADE:-"eq=contrast=1.12:saturation=1.45:enable='$LAB',eq=contrast=1.18:saturation=1.12:enable='not($LAB)'"}   # v202 (lab exposure -0.45): style_check PASS 4/5, whites not blown
 L=$(mktemp); for f in $(ls $SEG/seg_*.mkv | sort -t_ -k2 -n); do echo "file '$(readlink -f $f)'" >> $L; done
 INP=""; for p in $(ls $CAP/$W/c_*.png | sort); do INP="$INP -i $p"; done
 NC=$(ls $CAP/$W/c_*.png | wc -l)
