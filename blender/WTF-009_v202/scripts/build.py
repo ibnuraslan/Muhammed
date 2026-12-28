@@ -574,9 +574,9 @@ ck('M1', 337, (1.12, -0.66, 1.50), tuple(eyes_at(337) + V((0, 0, -0.05))), 50); 
 # P1 / P2 clinic cutaways: OLDER clutching his chest (face + hand), slow push / arc
 def opt(f):
     sc.frame_set(f); bpy.context.view_layer.update()
-    h = ORIG.matrix_world @ ORIG.pose.bones['mixamorig:Head'].head; c = chest_point(); return (h + c) / 2
-ck('P1', 387, CO + V((CCX - 1.05, 0.05, 1.52)), opt(387) + V((0, 0, -0.02)), 42); ck('P1', 493, CO + V((CCX - 0.90, 0.40, 1.42)), opt(493), 48)
-ck('P2', 701, CO + V((CCX + 0.52, 0.05, 1.55)), opt(701), 45); ck('P2', 776, CO + V((CCX + 0.48, 0.30, 1.50)), opt(776), 50)
+    h = ORIG.matrix_world @ ORIG.pose.bones['mixamorig:Head'].head; c = chest_point(); return (h + c) / 2 + V((0, 0.02, 0))
+ck('P1', 387, CO + V((CCX - 0.95, 0.42, 1.78)), opt(387), 46); ck('P1', 493, CO + V((CCX - 0.82, 0.72, 1.70)), opt(493), 50)
+ck('P2', 701, CO + V((CCX - 0.80, -0.02, 1.82)), opt(701), 46); ck('P2', 776, CO + V((CCX - 0.72, 0.12, 1.76)), opt(776), 50)
 # S5 clinic: MAIN at the console behind the patient; the ring slides up the couch and spins; push to the ring at the chest
 ck(5, 867, CO + V((1.58, -1.30, 2.08)), CO + V((CMX + 0.62, -0.10, 1.08)), 28)
 ck(5, 940, CO + V((1.60, -0.95, 2.00)), CO + V((CMX + 0.75, 0.05, 1.02)), 28)

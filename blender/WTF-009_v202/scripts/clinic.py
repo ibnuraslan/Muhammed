@@ -94,8 +94,8 @@ def o_clutch(f, slide=0.0):
     """right hand flat on the chest (left of centre), fingers toward his left shoulder"""
     mperf.PALM.clear(); mperf.PALM.update(OLDER_PALM)
     c = chest_point(); sz = CHEST_Z
-    tgt = V((c.x + 0.04, c.y - 0.02 + slide, sz + 0.035))
-    M = mperf.hand_rot('R', V((0.75, 0.55, 0.0)), V((0, 0, -1)))
+    tgt = V((c.x - 0.15, c.y - 0.08 + slide, CHEST_ZR + 0.03))      # wrist on his right chest (camera side): fingers over the sternum
+    M = mperf.hand_rot('R', V((1.0, 0.15, -0.25)), V((0.1, 0, -1)))   # fingers across the chest, not toward the throat
     key_ik_m(TO, 'R', f, tgt, M, oshoulder('R') + V((-0.35, -0.05, 0.15)))
     mperf.PALM.clear(); mperf.PALM.update(MAIN_PALM)
 def o_release(f):
@@ -105,6 +105,9 @@ o_release(1)
 bpy.context.scene.frame_set(380); _c = chest_point(); _dg = bpy.context.evaluated_depsgraph_get()
 _hit, _loc, *_r = bpy.context.scene.ray_cast(_dg, V((_c.x + 0.05, _c.y, _c.z + 0.4)), V((0, 0, -1)))
 CHEST_Z = _loc.z if _hit else _c.z + 0.12
+_hit2, _loc2, *_r2 = bpy.context.scene.ray_cast(_dg, V((_c.x - 0.12, _c.y - 0.08, _c.z + 0.4)), V((0, 0, -1)))
+CHEST_ZR = _loc2.z if _hit2 else CHEST_Z - 0.03
+print('CHESTR', CHEST_ZR, _r2[2].name if _hit2 else None)
 print('CHEST', _c, CHEST_Z, _r[2].name if _hit else None)
 for f in (387, 430, 470, 776):
     bpy.context.scene.frame_set(f); o_clutch(f, 0.012 * math.sin(f / 9.0))
