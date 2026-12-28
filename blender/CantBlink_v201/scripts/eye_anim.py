@@ -247,7 +247,7 @@ rl_ = N.new('CompositorNodeRLayers'); out_ = N.new('NodeGroupOutput')
 cur = rl_.outputs['Image']
 DEV = []
 def dev(name, idx, col, ramp): DEV.append((name, idx, col, ramp))
-def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
+def on(f, hold=36, peak=1.0, r=18): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
 dev('coil', 1, LIME, on(686, 40))
 dev('plaster', 2, LIME, on(888, 30))
 # audit (Dec 28): neon outlines on the subject while the VO names it, replacing every circle
@@ -256,9 +256,10 @@ for _n in ('Woman_Eye_L', 'Woman_Eye_R'):
 for _n in ('EyeLidUpper',):
     if OB.get(_n): OB[_n].pass_index = 5
 if OB.get('LaptopScreen'): OB['LaptopScreen'].pass_index = 4
-def pulses(*spans, r=6):
+def pulses(*spans, r=18):   # 0.3 s fade in/out (client rule)
     k = [(1, 0.0)]
-    for a, b in spans: k += [(a, 0.0), (a + r, 1.0), (b - r, 0.9), (b, 0.0)]
+    for a, b in spans:
+        rr = min(r, (b - a) // 3); k += [(a, 0.0), (a + rr, 1.0), (b - rr, 0.9), (b, 0.0)]
     return k
 dev('eyes', 3, PINK, pulses((84, 132), (1446, 1476), (1514, 1549), (1704, 1760)))
 dev('lid', 5, PINK, pulses((342, 375)))

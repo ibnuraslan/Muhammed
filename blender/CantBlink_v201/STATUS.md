@@ -146,3 +146,8 @@
 - Her ending expression is a clean half-smile (the old smile keys twisted the mouth); hook lids held wide open to the cut.
 - Audio check (MASTER_CHECKLIST): peak −6.9 dB, 4 kHz high-pass mean −41.9 dB: pass.
 - Re-render of all changed ranges (700 preview frames) started 19:28 on 2 workers, ~26 s/frame each → ETA ~21:55 UTC.
+- 19:45 UTC: two more client rules (MASTER_CHECKLIST, Dec 28) folded in before rendering:
+  - Highlights: outline glow fades in/out over 0.3 s (all devices, coil and plaster included).
+  - Story order: MAIN (the doctor) is off screen until the VO says "so doctors created" (7.1 s). S03 is now her face
+    from three angles (no doctor, no flat monitor diagram); the 6.3–7.1 s beat is her reaction; MAIN enters at 7.1 s.
+  - Re-render restarted at 19:44: 729 preview frames → ETA ~22:30 UTC.

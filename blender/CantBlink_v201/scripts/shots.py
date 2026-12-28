@@ -44,7 +44,7 @@ for _n, _s in (('EX_stool', 0.621), ('OR_stool', 0.955), ('EX_patient_chair', 0.
     if OB.get(_n): OB[_n].scale = (_s, _s, _s)
 # the armchair seat is deeper than her thighs: chair moved back (+X, she faces -X) so her knees clear the front edge
 if OB.get('EX_patient_chair'): OB['EX_patient_chair'].location.x += 0.10
-M.stance(1, *M_MON); M.stance(339, *M_DESK); M.stance(606, *M_OR); M.stance(948, *M_STOOL); M.stance(2099, *M_OFFICE)
+M.stance(1, 14.6, 1.6, 0, 90); M.stance(339, *M_DESK);   # story order (client): MAIN is off screen until the VO says 'so doctors' (~7.1 s) M.stance(606, *M_OR); M.stance(948, *M_STOOL); M.stance(2099, *M_OFFICE)
 M.legs(1, 'stand'); M.legs(338, 'stand'); M.legs(339, 'stand_w'); M.legs(605, 'stand_w'); M.legs(606, 'sit'); M.legs(947, 'sit')
 M.legs(948, 'sit_stool'); M.legs(2098, 'sit_stool'); M.legs(2099, 'sit'); M.legs(FEND, 'sit')
 
