@@ -12,6 +12,7 @@ sc = bpy.context.scene; vl = bpy.context.view_layer
 C_CH = coll('CHAR')
 root, rig, body = CH.append_grafter(RIG, C_CH)
 hairfix.apply(); wardrobe.add_restpos(bpy.data.objects['Main_Body']); wardrobe.add_restpos(bpy.data.objects['Main_Shirt']); wardrobe.lead()
+import apt_look; apt_look.darken_hair(0.2); bpy.context.scene.view_settings.exposure -= 0.5   # v203: near-black hair, not a pale face
 sc.render.engine = 'CYCLES'; sc.cycles.samples = 48; sc.cycles.use_denoising = True
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.film_transparent = True

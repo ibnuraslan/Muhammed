@@ -32,6 +32,44 @@ for i, fr in enumerate(FR):
         fr = fr + [(nxt, fr[0][1], fr[0][2], fr[0][3], fr[0][4])]
     ALL.append(sample(fr))
 print('SAMPLED')
+# v203 director audit: every face close-up becomes a medium close-up at 50-65 mm (head to mid-chest, ~0.85 m of frame
+# height; sensor 36 mm on the 1920 px side -> d = 0.425 * lens / 18). No eye-only or wide-lens face shots. The camera is
+# pulled back along its own line of sight; a wall or prop behind it shortens the pull and the lens follows (min 40 mm).
+MCU_LOG = []
+def _faces(f):
+    out = []
+    for a_ in ACT.values():
+        try: e_ = EYES(a_, f)
+        except Exception: continue
+        if e_.z > -5: out.append((a_.key if hasattr(a_, 'key') else '', e_))
+    return out
+def _clear(o_, d_, dist_):
+    dg_ = bpy.context.evaluated_depsgraph_get(); p_ = o_.copy(); left = dist_
+    while left > 0:
+        hit, loc_, _, _, ob_, _ = sc.ray_cast(dg_, p_, d_, distance=left)
+        if not hit: return dist_
+        if ob_ and (ob_.name.startswith(('Main_', 'Dbl_', 'G1_', 'G2_', 'Sup', 'X_')) or ob_.parent and ob_.parent.type == 'ARMATURE'):
+            step_ = (loc_ - p_).length + 0.01; p_ = p_ + d_ * step_; left -= step_; continue
+        return max(0.0, (loc_ - o_).length - 0.12)
+    return dist_
+for i_, smp in enumerate(ALL):
+    new = []
+    for (f, loc, tgt, lens, fs) in smp:
+        fc = [e for _, e in _faces(f) if (e - tgt).length < 0.30]
+        d0 = (loc - tgt).length
+        if fc and d0 > 1e-4:
+            eye = min(fc, key=lambda e: (e - tgt).length)
+            L = min(65.0, max(50.0, lens)); need = 0.425 * L / 18.0
+            hgt = 2 * d0 * 18.0 / lens                     # frame height at the face
+            if hgt < 0.82 or (lens < 45 and d0 < 1.0):
+                tg = V((eye.x, eye.y, eye.z - 0.12)); dv = (loc - tg); dv.z = max(min(dv.z, 0.35 * dv.length), -0.25 * dv.length)
+                dv = dv.normalized(); free = _clear(tg, dv, need)
+                if free < need: L = max(40.0, min(65.0, 18.0 * free / 0.425)); need = min(need, max(free, 0.6))
+                MCU_LOG.append((f, round(d0, 2), round(lens), round(need, 2), round(L)))
+                loc, tgt, lens = tg + dv * need, tg, L
+        new.append((f, loc, tgt, lens, fs))
+    ALL[i_] = new
+print('MCU_RULE', len(MCU_LOG), MCU_LOG[:12])
 # key: per framing PCHIP over samples, handheld drift, whip swing at the joins
 rng = random.Random(77)
 prev_e = None; JOINS = []

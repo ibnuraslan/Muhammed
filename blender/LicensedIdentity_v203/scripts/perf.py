@@ -39,8 +39,19 @@ for _k, _d in _EX.items():
     if 'eyes_wide' in _d: _d['eyes_wide'] = min(_d['eyes_wide'], 0.65)
     if 'surprised' in _d: _d['surprised'] = min(_d['surprised'], 1.0)
     if 'brows_up' in _d and ('eyes_wide' in _d or 'surprised' in _d): _d['brows_up'] = min(_d['brows_up'], 0.6)
+    # v203 director audit (huge brows / broken moustaches): no shape key past these on any face
+    CAP = {'brows_up': 0.55, 'brows_sad': 0.6, 'brows_angry': 0.5, 'brows_down': 0.5, 'frown': 0.5, 'sad': 0.7, 'angry': 0.8,
+           'regret': 0.8, 'stubborn': 0.8, 'surprised': 0.8, 'smile': 0.9, 'vis_A': 0.6, 'vis_O': 0.5, 'vis_E': 0.4}
+    for k_, v_ in CAP.items():
+        if k_ in _d: _d[k_] = min(_d[k_], v_)
     _EX[_k] = _d
 CH.EXPR.update(_EX)
+for _k in list(CH.EXPR):      # the base character expressions too
+    _d = dict(CH.EXPR[_k])
+    for k_, v_ in {'brows_up': 0.55, 'brows_sad': 0.6, 'brows_angry': 0.5, 'brows_down': 0.5, 'frown': 0.5, 'sad': 0.7, 'angry': 0.8,
+                   'regret': 0.8, 'stubborn': 0.8, 'surprised': 0.8, 'smile': 0.9}.items():
+        if k_ in _d: _d[k_] = min(_d[k_], v_)
+    CH.EXPR[_k] = _d
 
 class Actor:
     def __init__(self, name, root, rig, body, ikt, fend):

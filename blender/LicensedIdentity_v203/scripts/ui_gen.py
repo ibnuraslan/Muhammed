@@ -206,7 +206,7 @@ atlas('atlas_tablet.png', ['tablet_mockups.png', 'tablet_contract.png'] + [f'tab
 atlas('atlas_laptop.png', ['laptop_search.png', 'laptop_results_ads.png', 'laptop_results_cctv.png', 'laptop_bulletin.png'], (1440, 900))
 atlas('atlas_pad.png', ['pad_idle.png', 'pad_invalid.png', 'pad_ok.png'], (360, 600))
 im = Image.open(os.path.join(OUT, 'emp_monitor.png')).convert('RGB'); d = ImageDraw.Draw(im)
-rr(d, [300, 250, 980, 470], 30, fill=(18, 60, 40), outline=(56, 239, 125), width=8); text(d, (640, 330), 'THEO MARLOW', 70, (255, 255, 255), 'mm'); text(d, (640, 410), 'VERIFIED  ·  MATCH 100%', 40, (56, 239, 125), 'mm')
+d.rectangle([0, 600, 1280, 720], fill=(14, 52, 34)); text(d, (40, 660), 'THEO MARLOW', 54, (255, 255, 255), 'lm'); text(d, (1240, 660), 'VERIFIED  ·  MATCH 100%', 38, (56, 239, 125), 'rm')   # v203: a status bar in the UI, not a floating pill
 im.save(os.path.join(OUT, 'emp_name.png'))
 atlas('atlas_emp.png', ['emp_monitor.png', 'emp_name.png'], (1280, 720))
 atlas('atlas_licence.png', ['licence.png', 'licence_nomatch.png'], (856, 540))

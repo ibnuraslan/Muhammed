@@ -8,11 +8,16 @@ def pop(o, f_in, dur=7, f_out=None, s1=1.0, over=1.18):
     if f_out:
         o.scale = (s1, s1, s1); o.keyframe_insert('scale', frame=f_out - 6); o.scale = (0.001,) * 3; o.keyframe_insert('scale', frame=f_out)
         key_hide(o, f_out + 1, True)
-def ring(name, loc, normal, radius, col, f_in, f_out, minor=0.004, strength=10.0, parent=None):
-    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = minor; cu.bevel_resolution = 3
-    sp = cu.splines.new('POLY'); sp.points.add(63); sp.use_cyclic_u = True
-    for i in range(64):
-        a = 2 * math.pi * i / 64; sp.points[i].co = (radius * math.cos(a), radius * math.sin(a), 0, 1)
+def ring(name, loc, normal, radius, col, f_in, f_out, minor=0.004, strength=10.0, parent=None, aspect=1.0):
+    # v203 director audit: no circles. A thin neon OUTLINE that frames the named subject (rounded rectangle, half-width
+    # = radius, half-height = radius * aspect), only while the VO names it.
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = minor * 0.6; cu.bevel_resolution = 3
+    hx, hy = radius, radius * aspect; rc = min(hx, hy) * 0.22; pts = []
+    for cx, cy, a0 in ((hx - rc, hy - rc, 0), (-hx + rc, hy - rc, 90), (-hx + rc, -hy + rc, 180), (hx - rc, -hy + rc, 270)):
+        for k in range(9):
+            a = math.radians(a0 + 90 * k / 8); pts.append((cx + rc * math.cos(a), cy + rc * math.sin(a)))
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1); sp.use_cyclic_u = True
+    for i, (x, y) in enumerate(pts): sp.points[i].co = (x, y, 0, 1)
     o = OB.new(name, cu); C_DEV.objects.link(o); cu.materials.append(emit_mat(name + '_M', col, strength))
     if parent: o.parent = parent; o.location = loc; o.rotation_euler = (0, 0, 0)
     else: o.location = loc; o.rotation_euler = V(normal).to_track_quat('Z', 'Y').to_euler()
@@ -22,20 +27,20 @@ def ring(name, loc, normal, radius, col, f_in, f_out, minor=0.004, strength=10.0
 def at(o, f, d=(0, 0, 0)): sc.frame_set(f); return o.matrix_world @ V(d)
 def nrm(o, f): sc.frame_set(f); return (o.matrix_world.to_3x3() @ V((0, 0, 1))).normalized()
 # --- rings on named objects (child of the moving prop where it moves)
-ring('RingAI', V((0.0, 0.03, 0.006)), None, 0.05, CYAN, 427, 465, parent=TAB)
+ring('RingAI', V((0.0, 0.03, 0.006)), None, 0.05, CYAN, 427, 465, parent=TAB, aspect=0.6)
 ring('RingAssistant', V((0.0, 0.02, 0.006)), None, 0.028, PINK, 1091, 1140, 0.0025, parent=PH_F)
 _tf = EYES(LEAD, 1598); sc.frame_set(1598); _cd = (CAM.matrix_world.translation - _tf).normalized()
-ring('RingThief', _tf + _cd * 0.18 + V((0, 0, -0.02)), _cd, 0.16, RED, 1596, 1630, 0.004)
-ring('RingThumb', PADP + V((0, 0.01, 0)), V((0, 1, 0)), 0.07, CYAN, 3951, 3995, 0.003)
+pass   # v203: ring on a person removed (no outline possible on a body without a stray rim glow): 'RingThief'
+ring('RingThumb', PADP + V((0, 0.01, 0)), V((0, 1, 0)), 0.09, CYAN, 3951, 3995, 0.003, aspect=1.45)
 ring('RingApp', V((0.0, -0.03, 0.006)), None, 0.014, LIME, 4232, 4268, 0.0018, parent=PH_L)
-ring('RingPhoto', V((-0.05, 0.0, 0.004)), None, 0.03, RED, 4599, 4630, 0.002, parent=PASS)
-ring('RingPadGreen', PADP + V((0, 0.012, 0)), V((0, 1, 0)), 0.07, GREEN, 5004, 5045, 0.003)
-ring('RingSignature', V((0.0, -0.065, 0.006)), None, 0.045, CYAN, 2851, 2895, 0.0025, parent=TAB)
-ring('RingContract2', V((0.0, -0.0, 0.006)), None, 0.10, LIME, 5857, 5900, 0.003, parent=TAB)
-ring('RingRally', LOC(RO, 1.1, 2.9, 1.75), V((0, 1, 0)), 0.20, RED, 2065, 2090, 0.006)
+ring('RingPhoto', V((-0.05, 0.0, 0.004)), None, 0.03, RED, 4599, 4630, 0.002, parent=PASS, aspect=1.25)
+ring('RingPadGreen', PADP + V((0, 0.012, 0)), V((0, 1, 0)), 0.09, GREEN, 5004, 5045, 0.003, aspect=1.45)
+ring('RingSignature', V((0.0, -0.065, 0.006)), None, 0.045, CYAN, 2851, 2895, 0.0025, parent=TAB, aspect=0.45)
+ring('RingContract2', V((0.0, -0.0, 0.006)), None, 0.10, LIME, 5857, 5900, 0.003, parent=TAB, aspect=1.3)
+pass   # v203: ring on a person removed (no outline possible on a body without a stray rim glow): 'RingRally'
 # laptop-screen rings (thumbnail / bulletin photo): on the screen plane
-ring('RingThumbnail', V((-0.045, 0.02, 0.002)), None, 0.025, RED, 1790, 1815, 0.0018, parent=LAPS)
-ring('RingBulletin', V((-0.08, -0.01, 0.002)), None, 0.035, RED, 2377, 2410, 0.002, parent=LAPS)
+ring('RingThumbnail', V((-0.045, 0.02, 0.002)), None, 0.025, RED, 1790, 1815, 0.0018, parent=LAPS, aspect=0.75)
+ring('RingBulletin', V((-0.08, -0.01, 0.002)), None, 0.035, RED, 2377, 2410, 0.002, parent=LAPS, aspect=0.75)
 # --- verdict / UI panels (emissive RGBA planes in 3D), letters >= 60 px at 1080
 def panel(name, img, w, h, loc_fn, f_in, f_out, emit=5.0, face_fn=None):
     p = plane_uv(name, w, h, C_DEV); m = img_mat(name + '_m', U(img), emit=emit); Nn = m.node_tree.nodes
@@ -53,23 +58,43 @@ def toward_cam(pos_fn):
         sc.frame_set(f); c = CAM.matrix_world.translation; p = pos_fn(f); d = (c - p); d.z = 0; d.normalize()
         return Euler((0, 0, math.atan2(d.y, d.x) + math.radians(90)))
     return r
+# v203 director audit: no HUD pills in mid-air. The verdict shows on a PHYSICAL wall screen (bezel + display) mounted on
+# the wall behind the character: a ray from the camera through a point beside the head finds that wall at build time.
+def _wall_hit(c_, d_, start):
+    dg_ = bpy.context.evaluated_depsgraph_get(); p_ = c_ + d_ * start
+    for _ in range(12):
+        hit, loc_, n_, _, ob_, _ = sc.ray_cast(dg_, p_, d_, distance=30.0)
+        if not hit: return None
+        if ob_.name.startswith(('Main_', 'Dbl_', 'G1_', 'G2_', 'Sup', 'X_', 'Panel', 'Ring', 'Waveform')) or (ob_.parent and ob_.parent.type == 'ARMATURE') or ob_.name in ('FilmCam',):
+            p_ = loc_ + d_ * 0.02; continue
+        return loc_, n_.normalized(), ob_.name
+    return None
+def wall_screen(name, img, f_in, f_out, anchor_fn, w=0.56, h=0.168):
+    fm = (f_in + f_out) // 2; sc.frame_set(fm); c_ = CAM.matrix_world.translation.copy(); a_ = anchor_fn(fm)
+    d_ = (a_ - c_).normalized(); r_ = _wall_hit(c_, d_, (a_ - c_).length + 0.35)
+    if r_ is None: print('WALL_SCREEN none', name); return None
+    loc_, n_, hit_ = r_
+    if abs(n_.z) > 0.5: print('WALL_SCREEN not a wall', name, hit_); return None
+    rot_ = (-n_).to_track_quat('Y', 'Z').to_euler()
+    bz = bpy.data.objects.new(name + 'Bezel', bpy.data.meshes.new(name + 'Bezel')); C_DEV.objects.link(bz)
+    import bmesh as _bm; bm_ = _bm.new(); _bm.ops.create_cube(bm_, size=1.0); bm_.to_mesh(bz.data); bm_.free()
+    bz.scale = (w + 0.05, 0.03, h + 0.05); bz.location = loc_ + n_ * 0.016; bz.rotation_euler = rot_
+    bz.data.materials.append(mat_basic(name + 'Bezel_m', '#0E0F12', rough=0.35, metal=0.4))
+    sp = plane_uv(name, w, h, C_DEV); sp.location = loc_ + n_ * 0.032; sp.rotation_euler = rot_
+    m_ = img_mat(name + '_m', U(img), emit=3.0); sp.data.materials.append(m_); sp.visible_shadow = False
+    key_hide(sp, 1, True); key_hide(sp, f_in, False); key_hide(sp, f_out + 1, True)
+    print('WALL_SCREEN', name, hit_, tuple(round(x, 2) for x in loc_)); return sp
 NRpos = lambda f: EYES(LEAD, f) + V((0, 0, 0.36))
-panel('PanelNotRecognized', 'panel_notrecognized.png', 0.62, 0.186, NRpos, 3800, 3905, face_fn=toward_cam(NRpos))
+wall_screen('ScreenNotRecognized', 'panel_notrecognized.png', 3800, 3905, lambda f: EYES(LEAD, f) + V((0, 0, 0.32)))
 VPpos = lambda f: EYES(DBL, f) + V((0, 0, 0.36))
-panel('PanelVerified', 'panel_verified.png', 0.62, 0.186, VPpos, 5262, 5340, face_fn=toward_cam(VPpos))
+wall_screen('ScreenVerified', 'panel_verified.png', 5262, 5340, lambda f: EYES(DBL, f) + V((0, 0, 0.32)))
 MPpos = lambda f: EYES(DBL, 1915) + V((0, 0, 0.22))
 panel('PanelMatch', 'panel_match.png', 0.36, 0.094, MPpos, 1912, 1955, face_fn=toward_cam(MPpos))
 LSv = lambda d: (lambda f, d=V(d): (sc.frame_set(f), LAPS.matrix_world @ d)[1])
 LSr = lambda f: (sc.frame_set(f), LAPS.matrix_world.to_euler())[1]
 panel('PanelViral', 'panel_viral.png', 0.16, 0.038, LSv((0.0, 0.06, 0.006)), 2105, 2154, 3.5, face_fn=LSr)
 panel('PanelWanted', 'panel_wanted.png', 0.14, 0.042, LSv((0.05, 0.05, 0.006)), 2454, 2483, 3.5, face_fn=LSr)
-# waveform (same voice) floating up from the DOUBLE's mouth, f4955-4995
-WF = plane_uv('Waveform', 0.12, 0.12, C_DEV); mw_ = img_mat('Waveform_m', U('icon_voice.png'), emit=6.0); Nw_ = mw_.node_tree.nodes
-mw_.node_tree.links.new(Nw_['IMG'].outputs['Alpha'], Nw_['Principled BSDF'].inputs['Alpha']); WF.data.materials.append(mw_); WF.visible_shadow = False
-for f in range(4955, 4996, 4):
-    WF.location = EYES(DBL, f) + DBL.WD(f, (0.14, 0, -0.10 + (f - 4955) * 0.004)); WF.rotation_euler = toward_cam(lambda ff: EYES(DBL, ff))(f)
-    WF.keyframe_insert('location', frame=f); WF.keyframe_insert('rotation_euler', frame=f)
-pop(WF, 4955, 7, f_out=4995)
+# v203: the floating waveform (with its circle) is removed; the DOUBLE's close-up carries 'same voice'
 # cyan scan grid sweeping down the face (S14 f3707-3759 on LEAD, S18 f5177-5217 on the DOUBLE)
 def grid_sweep(name, act, f0, f1, col=CYAN):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.0012
@@ -208,3 +233,5 @@ try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 sc.view_settings.exposure = -0.2
 print('DEV_DONE')
+# v203: MAIN's hair near-black everywhere, apartment exposure down (after the base exposure above)
+import importlib, apt_look; importlib.reload(apt_look); apt_look.apt_look()
