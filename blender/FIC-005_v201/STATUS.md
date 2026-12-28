@@ -128,7 +128,7 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
   The film ends on the final action shot (the EXHIBIT ACQUIRED case, camera pulling back, curator stepping in).
 - Credit line added: one line, 0.008×H, white at 55% opacity, soft shadow, ~60 px (at 1920) above the bottom, over the last 2 s
   only ("Assets: Poly Haven (CC0) · Sound: Freesound (CC0)"; no CC-BY assets in this film).
-- MAIN's hair read dark brown and slightly clay-like in lit close-ups → darkened and desaturated (, near-black
+- MAIN's hair read dark brown and slightly clay-like in lit close-ups → darkened and desaturated (`scripts/darkhair.py`, near-black
   in tests). Sky colours set to the checklist values (#2CD3D9 edges, #B8D8E0 glow). Audio check: 4 kHz high-pass mean -42.4 dB (pass).
 - Re-rendering every frame where Leo's head is on screen (798) plus the sky corner frames: 812 frames, ~7 s/frame, ETA ~1.6 h.
   The new preview + 2K + package go up in one push to spare the repo quota (GitHub warned it is near the limit).
