@@ -27,3 +27,6 @@ Re-render: 874 preview frames (every shot with a change or with MAIN's hair in i
 
 ## 21:20 UTC (hourly)
 - 969/1413 preview frames valid (~4 frames/min now). Watched f343-606, f1889-1957, f2053-2173: clean. ETA ~23:30 UTC.
+
+## 21:50 UTC (hourly)
+- 1126/1413 preview frames valid (~5 frames/min). Watched f343-960, f1889-1957, f2053-2420: clean. ETA ~23:30 UTC.
