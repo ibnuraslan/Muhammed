@@ -30,3 +30,9 @@ Re-render: 874 preview frames (every shot with a change or with MAIN's hair in i
 
 ## 21:50 UTC (hourly)
 - 1126/1413 preview frames valid (~5 frames/min). Watched f343-960, f1889-1957, f2053-2420: clean. ETA ~23:30 UTC.
+
+## 22:40 UTC (hourly)
+- 1309/1413 preview frames valid. Caught while watching: in the new "it felt wrong" close-up (f1101-1145) something in the ring
+  wiped across his face; reframed from his left, outside the ropes, aimed at his head (checked on stills); those 23 frames
+  re-render after the main pass. Watched f1146-1340 (glove squeeze, 1 s ghost insert, his reaction) and f2447-2566: clean.
+  ETA ~00:15 UTC.

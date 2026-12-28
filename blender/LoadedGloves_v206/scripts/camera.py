@@ -63,8 +63,10 @@ ck(6, 948, GCv + V((1.20, -1.00, -0.02)), GCv + V((0, -0.02, 0.20)), 32, 8)     
 ck(6, 1056, GCv + V((1.02, -0.86, -0.02)), GCv + V((0, -0.02, 0.18)), 35, 8)
 ck(7, 1057, GCv + V((0.44, -0.36, -0.07)), GCv + V((0, -0.05, -0.06)), 48, 9)
 ck(7, 1099, GCv + V((0.40, -0.33, -0.07)), GCv + V((0, -0.05, -0.06)), 50, 9)
-ck(7, 1101, FR('M', 1101, 1.00, -0.30, -0.06), FACE('M', 1101) + V((0, 0, -0.05)), 55, 2.8)   # v206: 55-58 mm
-ck(7, 1145, FR('M', 1145, 0.90, -0.24, -0.05), FACE('M', 1145) + V((0, 0, -0.05)), 58, 2.8)
+ck(7, 1101, FR('M', 1101, 0.42, 1.00, 0.02), head_w('M', 1101, fwd=0.0, up=0.05), 55, 2.8)   # v206: 55-58 mm from his left (his raised arm is on the right), outside the ropes
+ck(7, 1122, FR('M', 1122, 0.42, 0.94, 0.02), head_w('M', 1122, fwd=0.0, up=0.05), 56, 2.8)
+ck(7, 1136, FR('M', 1136, 0.42, 0.91, 0.02), head_w('M', 1136, fwd=0.0, up=0.05), 57, 2.8)
+ck(7, 1145, FR('M', 1145, 0.42, 0.88, 0.02), head_w('M', 1145, fwd=0.0, up=0.05), 58, 2.8)
 # ---- S08: the nowhere stage, slow orbit of the glove on its turntable (ghost of a normal glove inflates round it)
 Cg = V((NW.x, NW.y, TZ + 0.15))
 # v206 (director): MAIN at the table squeezing the glove, a 1 s insert of the thin-vs-normal ghost, back to his face
