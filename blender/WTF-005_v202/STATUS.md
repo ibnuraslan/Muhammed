@@ -16,3 +16,22 @@ Branch `claude/wtf-005-v201` (folder v202; v201 is kept as delivered). Nothing s
 - Monitor feed stills re-rendered without tags (nested, crowding, all-three-glowing on "grandmother").
 - SFX: tag ticks removed; knob clicks and cut whooshes added for the new beats (39 cues, peak −7.6 dBFS).
 - Full preview render split: range 1 here, range 2 helper (started), ranges 3–4 helpers (start refused by a session limit, retrying).
+
+## 21:50 UTC Dec 28: v202 preview done and watched
+- Full preview rendered with the split protocol: ranges 1 and 4 here, ranges 2 and 3 by one helper (its other two starts were refused by a session limit).
+- `WTF-005_v202_preview_540.mp4` (29.0 s, 870 frames, VO + SFX + captions) and `WTF-005_v202_preview_2K.mp4` (1440×2560, CRF 24, 28 MB:
+  GitHub warned that the repo is near its size quota). Segments stay local except the helper's.
+- Watched the full preview at 4 fps against MASTER_CHECKLIST:
+  - **Hook:** 2 s of MAIN with a push-in.
+  - **No screen holds** of more than 1 s (the monitor is in the room).
+  - **MAIN:** in 6 beats, hair near-black, faces readable, no static holds (S4 now: focus, then a surprised look-up).
+  - **No tags or rings:** only the generation glows on their words.
+  - **Micro-only stretches:** none over 2 s except where the colony is the moving story beat (S5, burst/release).
+  - **Ending:** on MAIN, from the microscope to the monitor, camera moving.
+  - **Credits:** no logo, no end card; the small one-line credit over the last 2 s.
+- Checks:
+  - Style gate **PASS 5/5**.
+  - Audio peak −7.6 dBFS, 4 kHz highpass mean −42.0 dB.
+  - Limb check (every 6th frame): **0 hits**.
+  - Package md5 b946e31c95c34968abc78fdb2f399059 (28.4 MB).
+- Open for review: the S10 laugh opens the jaw (lower teeth show briefly, f1570–1630).
