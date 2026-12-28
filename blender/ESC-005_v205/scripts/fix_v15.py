@@ -95,16 +95,16 @@ def facing(f):                                # MAIN's own facing (head bone loc
     sc.frame_set(f); pb = R.pose.bones['mixamorig:Head']
     return hdir((R.matrix_world.to_3x3() @ pb.matrix.to_3x3()).col[2] * float(os.environ.get('FACE_SIGN', '1')))
 dirA = facing(refA); dirB = dirA
-CU = [(741, 791, dirA, -10), (920, 998, dirA, 25), (2791, 2858, dirB, -35), (2859, 2950, dirB, 5), (2990, 3060, dirB, 30),
+CU = [(741, 791, dirA, -10), (920, 998, dirA, 25), (2791, 2858, dirB, 50), (2859, 2950, dirB, 5), (2990, 3060, dirB, 30),
       (3146, 3214, dirB, -20), (3271, 3305, dirB, 15)]
 for s, e, d, orb in CU:
     for f in range(s, e + 1):
         t = (f - s) / max(1, e - s); h = head(f); dr = rot(d, orb + 8 * t)
         mats[f] = look(h + dr * (2.9 - 0.35 * ease(t)) + Vector((0, 0, 0.05)), h - Vector((0, 0, 0.18)))
     head_moves(s, e, yaw=9 if orb >= 0 else -9)
-# S13: front-on beat -> slow arc + push
+# S13: front-on beat -> slow arc + push and back (eases out to the original camera at f1646)
 for f in range(1546, 1646):
-    t = ease((f - 1546) / 99); O = orig(f); h = head(f); op = O.translation
+    t = math.sin(math.pi * (f - 1546) / 100); O = orig(f); h = head(f); op = O.translation   # 0 -> 1 -> 0: no snap at either end
     fwd = -O.col[2].xyz.normalized(); tgt = op + fwd * (h - op).length
     off = rot(op - h, 24 * t); off = Vector((off.x, off.y, (op - h).z)) * (1 - 0.18 * t)
     mats[f] = look(h + off, h + rot(tgt - h, 24 * t))
@@ -129,6 +129,12 @@ lc = [c for c in fcs(cam.data) if c.data_path == 'lens']
 if not lc:
     cam.data.keyframe_insert('lens', frame=1); lc = [c for c in fcs(cam.data) if c.data_path == 'lens']
 for s, e, _, _ in CU: hold_curve(lc[0], s, e, 55.0)
+# finale push-in on the lens too (the film's lens there is 22-28 mm, which kept MAIN small): 30 -> 50 mm
+c = lc[0]
+for i in sorted([i for i, k in enumerate(c.keyframe_points) if 3377 <= k.co.x <= 3647], reverse=True): c.keyframe_points.remove(c.keyframe_points[i], fast=True)
+for f, v in ((3377, 30.0), (3560, 50.0), (3647, 50.0)):
+    k = c.keyframe_points.insert(f, v, options={'FAST'}); k.interpolation = 'BEZIER'
+c.update()
 print('V15 shots', len(mats))
 # soft key light that rides with the camera, on only in the terminal close-ups (faces were dull against the windows)
 kl = bpy.data.lights.new('CUKey', 'AREA'); kl.shape = 'DISK'; kl.size = 1.2; kl.energy = 0.0; kl.color = (1.0, 0.95, 0.88)

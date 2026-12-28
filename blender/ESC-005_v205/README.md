@@ -1,4 +1,4 @@
-# ESC-005_v204 (render file identical to v203, pack v13): "Put One Year's Airline Passenger Journeys in One Line"
+# ESC-005_v205 (pack v15): "Put One Year's Airline Passenger Journeys in One Line"
 
 Vertical explainer, 1080 × 1920, 60 fps, Cycles, one continuous camera, timed to the client VO (60.8 s, f1–3647).
 MAIN (mustard DA KRAS FILMS tee) presents and acts in every beat: the hook, the checkpoint hall, the green button,
@@ -10,11 +10,11 @@ Plan: `blender/director/plans/ESC005_OneLine_PLAN.md` (director audit PASS). Sta
 
 | File | What |
 |---|---|
-| `pack/ESC-005_v204_60fps.blend.part_00..02` | the packed render file (v13), split into 90 MB parts for GitHub |
+| `pack/ESC-005_v205_60fps.blend.part_00..02` | the packed render file (v15), split into 90 MB parts for GitHub |
 | `pack_full.sha256` | checksum of the reassembled file |
-| `ESC-005_v204_preview_540.mp4` | watched preview: 540 × 960, 30 fps, VO + SFX + captions, 60.8 s, no end card; CC-BY credit as one small line over the last 2 s of the final shot (39 MB) |
-| `ESC-005_v204_2K.mp4` | 1440 × 2560 version of that preview, ≤ 95 MB (89 MB, two-pass). Upscaled from the 540 × 960 preview render; the true 1080 × 1920 frames come from the farm |
-| `ESC-005_v204_VO.mp3` | client VO (also packed in the .blend as the `VO` sequencer strip) |
+| `ESC-005_v205_preview_540.mp4` | watched preview: 540 × 960, 30 fps, VO + SFX + captions, 60.8 s, no end card; CC-BY credit as one small line over the last 2 s of the final shot (39 MB) |
+| `ESC-005_v205_2K.mp4` | 1440 × 2560 version of that preview, ≤ 95 MB (89 MB, two-pass). Upscaled from the 540 × 960 preview render; the true 1080 × 1920 frames come from the farm |
+| `ESC-005_v205_VO.mp3` | client VO (also packed in the .blend as the `VO` sequencer strip) |
 | `SETTINGS.md` | farm settings, frame range, logo frames |
 | `CREDITS.md` | CC BY model credits (description line), CC0 assets, SFX |
 | `RENDER_READY.md` | split-rendering protocol and the history of pack versions |
@@ -23,18 +23,18 @@ Plan: `blender/director/plans/ESC005_OneLine_PLAN.md` (director audit PASS). Sta
 Reassemble the render file:
 
 ```bash
-cat pack/ESC-005_v204_60fps.blend.part_* > ESC-005_v204_60fps.blend
+cat pack/ESC-005_v205_60fps.blend.part_* > ESC-005_v205_60fps.blend
 sha256sum -c pack_full.sha256
 ```
 
 ## Render
 
-Open `ESC-005_v204_60fps.blend` and render the animation (f1–3647, PNG to `//render/`). Everything is packed;
+Open `ESC-005_v205_60fps.blend` and render the animation (f1–3647, PNG to `//render/`). Everything is packed;
 no add-ons or auto-run scripts are needed. Settings are stored in the file (see `SETTINGS.md`).
 
 ### Render check: PASS (v13, sha256 1fcedc0c…, run 00:10 UTC Dec 25)
 
-- Opened with `blender --factory-startup -b ESC-005_v204_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
+- Opened with `blender --factory-startup -b ESC-005_v205_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
   0 unpacked images, VO strip `VO` present, camera `Camera.001`, 1080 × 1920 @ 100 %, 60 fps, f1–3647,
   output `//render/ESC005_` PNG, Cycles 64 spp adaptive (0.04) + OIDN.
 - Full-resolution test frames from the packed file: f1, f1824, f3647 (finale push-in on MAIN). None black, empty or
@@ -77,6 +77,7 @@ no add-ons or auto-run scripts are needed. Settings are stored in the file (see 
 | v11 | MAIN's fingertips sinking into both green button domes (≤ 1.1 cm and ≤ 4.4 cm) |
 | v12 (v202) | director review of v201: aqua no-cloud sky wherever the sky is seen (diffuse light still from the original HDRI, so no teal cast); weaker window-glass reflection (its mirrored ceiling panels read as clouds); camera holds the nearest framing with a subject at the 7 whip transitions that were near-empty (f824–838, f984–998, f1532–1545, f2172–2188, f2450–2456, f2758–2770, f3372–3375) |
 | v13 (v203) | director review of v202: MAIN in front of both boards (f391–435, f1373–1545); MAIN close-ups cut into the empty road (f793–828, f2457–2575 tail with the WAIT board) and into the globe beats (f920–998, f2791–3060, f3101–3214, f3246–3305) so no globe wide lasts more than ≈ 0.7 s; finale f3377–3647 pushes in from the wide onto MAIN; face reactions in the close-ups |
+| v15 (v205) | director full audit Dec 28: plain yellow tee; no in-scene logo; no giant MAIN on the Earth (globe shots have no person, MAIN reacts in the terminal, 55 mm close-ups); generations shown in 3D in the queue by stands 1–6 (pregnant WOMAN, kids_nl CHILD models) with own-outline neon glow while the VO names each; flat km counter removed; camera arcs on the front-on beat and pushes in (camera + 30→50 mm lens) on the finale; story order (counter states, stands, signs, tokens, badges on their VO words); duplicate walkers' broken skin/hair materials fixed |
 
 ## Director rules (messages of 02:38 / 02:51 UTC, received after the first push; checked 10:30 UTC)
 
