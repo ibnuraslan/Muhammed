@@ -948,15 +948,15 @@ s.hand('L', 3205, RCP + V((0.035, 0.0, 0.035)), V((-0.7, 0.0, -0.7)), V((0, 0, -
 s.hand('L', 3222, RCP + V((0.14, 0.0, 0.26)), V((-0.4, 0.0, 0.2)), V((0, 0, -1)), 1.0, 'low')
 s.hand('L', 3235, RCP + V((0.24, 0.0, 0.34)), V((0.0, 0.0, 1.0)), V((1, 0, 0)), 1.0, 'low')
 for f, dz in ((3236, 0.0), (3330, 0.012), (3420, 0.02), (3510, 0.026)):   # reading: receipt held up at chest, torch on it
-    s.handL('L', f, (0.30, 0.10, 1.22 + dz), (0.15, -0.15, 1.0), (-1, 0.05, 0.1), 1.0, 'low'); s.grip(f, 'L', 'pinch')
+    s.handL('L', f, (0.32, 0.06, 1.34 + dz), (0.15, -0.15, 1.0), (-1, 0.0, 0.15), 1.0, 'low'); s.grip(f, 'L', 'pinch')   # in front of his eyes (his POV shot)
     s.handL('R', f, (0.22, -0.20, 1.08 + dz), (0.45, 0.55, 0.45), (0, 0, -1), 1.0, 'low'); s.grip(f, 'R', 'fist')
 # the receipt rides in his left hand from the pickup: lying flat (relative pose at 3205) -> held up facing him (by 3240)
 if not STAGE_ONLY:
     Mh0 = bone_w(sA.rig, 'LeftHand', 3205); rel_flat = Mh0.inverted() @ RC2.matrix_world
     Mh1 = bone_w(sA.rig, 'LeftHand', 3300)
-    pos = Mh1.translation + V((0, 0, 0.085)) + V((0.012, 0, 0))
+    pos = Mh1.translation + V((0.012, -0.085, 0.05))      # held by its corner: the text and footer stay clear of his fingers
     R_ = Matrix(((0, 0, -1), (-1, 0, 0), (0, 1, 0))).to_4x4()              # cols: X->-Y, Y->+Z, Z->-X  (rows written below)
-    R_ = Matrix(((0.0, 0.6, -0.8, 0.0), (-1.0, 0.0, 0.0, 0.0), (0.0, 0.8, 0.6, 0.0), (0.0, 0.0, 0.0, 1.0)))   # face tilted back toward him
+    R_ = Matrix(((0.0, 0.26, -0.966, 0.0), (-1.0, 0.0, 0.0, 0.0), (0.0, 0.966, 0.26, 0.0), (0.0, 0.0, 0.0, 1.0)))   # facing him, tilted back 15 deg
     rel_read = Mh1.inverted() @ (Matrix.Translation(pos) @ R_)
     lf, rf, sf = rel_flat.decompose(); lr, rr, sr = rel_read.decompose()
     for f in range(3205, 3511):

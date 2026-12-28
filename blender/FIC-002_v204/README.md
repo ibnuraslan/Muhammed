@@ -17,7 +17,7 @@ last 2 s) and 2K `FIC-002_v204_2K.mp4`. Not sent to the client.
 | 6a | cake top-down ~2.5 s | ~0.5 s top-down, then a cut to MAIN's reaction (into the laugh) |
 | 6b | receipt held ~5 s | the receipt alone ~2 s (torch beam finds it on the seat), then the officer's GLOVED hand picks it up |
 | 7 | a fist pushes into the cake | he pinches the fork at the handle, presses the tines into the cake's edge, cuts a small piece and lifts it (camera across the table) |
-| 8 | end card / blurred credits | no card of any kind: the film ends on the officer reading the receipt (over his shoulder on "final meal confirmed", then pushing in on his face); ONE small CC-BY line over the last 2 s |
+| 8 | end card / blurred credits | no card of any kind: the film ends on the officer reading the receipt (his POV on the receipt in his gloved hand for "printed at the bottom, final meal confirmed", then pushing in on his face); ONE small CC-BY line over the last 2 s |
 | 9 | audio | peak −6.0 dB; SFX re-cued to the new timing |
 | Dec 28 | highlights | the subject's own silhouette edge glows (no rings), only while the VO names it (word start → word end from the VO transcript), 0.3 s fades; the un-named fork highlight was removed |
 | Dec 28 | story order | nobody before the VO introduces them: the soup woman from "until the woman", the chef from "and the chef" (the camera holds on MAIN through "you sit down"), the daughter from "his daughter" (beat anchor moved), the red car from "another car" |

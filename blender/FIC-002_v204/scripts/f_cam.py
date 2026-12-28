@@ -143,13 +143,14 @@ ck(18, 3032, (CX + 4.7, -8.0, 1.62), HEAD(sA, 3032) + V((-0.25, 0.3, -0.25)), 32
 ck(19, 3036, (RCP.x - 0.05, RCP.y - 0.30, RCP.z + 0.55), RCP, 28, 7)
 ck(19, 3130, (RCP.x + 0.01, RCP.y - 0.16, RCP.z + 0.40), RCP + V((0, 0.02, 0)), 30, 9)
 ck(19, 3195, (RCP.x + 0.02, RCP.y - 0.17, RCP.z + 0.41), RCP + V((0.02, 0.02, 0)), 30, 9)
-ck(19, 3232, (RCP.x + 0.06, RCP.y - 0.22, RCP.z + 0.50), RCP + V((0.12, 0.0, 0.16)), 28, 8)
+ck(19, 3233, (RCP.x + 0.02, RCP.y - 0.18, RCP.z + 0.42), RCP + V((0.02, 0.02, 0)), 30, 9)    # holds: the hand lifts the receipt out of frame
 # ---- B20 (3236-3510): over his shoulder, the receipt in his gloved hand ("printed at the bottom, final meal confirmed");
 #      then in front of him, pushing in on his face as he reads (end on the character, camera moving)
 def RECV(f): sc.frame_set(f); vl.update(); return RC2.matrix_world.translation.copy()
-ck(20, 3237, (CX + 3.03, -9.37, 1.60), RECV(3237), 52, 4)
-ck(20, 3330, (CX + 3.06, -9.38, 1.58), RECV(3330) + V((0, 0, -0.02)), 56, 4)
-ck(20, 3390, (CX + 3.08, -9.39, 1.57), RECV(3390) + V((0, 0, -0.03)), 58, 4)
+# his POV: the camera just in front of his eyes, the receipt in his gloved hand ("printed at the bottom, final meal confirmed")
+ck(20, 3237, HEAD(sA, 3237, 0.16, -0.02), RECV(3237), 30, 8)
+ck(20, 3330, HEAD(sA, 3330, 0.19, -0.03), RECV(3330) + V((0, 0, -0.01)), 32, 8)
+ck(20, 3390, HEAD(sA, 3390, 0.21, -0.03), RECV(3390) + V((0, 0, -0.02)), 34, 8)
 ck(20, 3394, (CX + 4.40, -9.86, 1.38), HEAD(sA, 3394) + V((0, 0, -0.16)), 40, 4)
 ck(20, 3510, (CX + 3.98, -9.78, 1.56), HEAD(sA, 3510) + V((0, 0, -0.03)), 55, 4)
 
