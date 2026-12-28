@@ -1,0 +1,47 @@
+# MASTER CHECKLIST — every film, every push (Dec 28 2026)
+
+Every build session MUST check its own preview against this list at 4 fps BEFORE pushing.
+These are the faults that failed review across the 45-film batch. A film that fails any line is not done.
+
+## Opening (hook)
+- First 2 s: a MOVING 3D shot with a character on screen (push-in on the dramatic moment).
+- Never open on a flat screen, chart, diagram, isolated body part or static object.
+
+## Screens and graphics
+- No full-screen info graphic / monitor / diagram held longer than 1 s.
+- Show info on a monitor IN the 3D room, camera moving, character reacting.
+- No repeated graphics (same diagram shown again and again).
+
+## Characters
+- MAIN appears in a real role in every film. Cast matches the VO pronouns.
+- No flat, silhouette, ghost/translucent, doll-like or faceless people. No mannequins.
+  Use the real rigs (MAIN, YOUNG, OLDER, WOMAN, SECOND, kids_nl CHILD_TEE / CHILD_OVERALLS).
+- MAIN's hair must read DARK (near-black). Check every MAIN shot — grey/silver/clay hair = fail.
+- No distorted faces: no extreme wide-lens close-ups, no squashed faces through glass,
+  no crushed brows, broken mouths/moustaches, blank white eyes. Use 50–65 mm for close-ups.
+- No mangled or disembodied hands/arms. Hands attach to a visible body.
+- No head cropped off, no torso-only shots of MAIN.
+- Nobody sits through chairs/beds, no limbs through blankets or rails. No unnatural kneeling.
+- No frozen characters: someone on screen must act (gesture, react, move) — no 4 s+ still holds.
+
+## Framing
+- No near-empty frames (bare wall, floor, sky, road, empty room). Single 1–2 frame whips are OK.
+- No long stretches (> 2 s) without a character unless the object itself is the story beat and moving.
+- Subject must be a readable size — no tiny specks in wide empty shots.
+- No static ending: end on a character, camera moving.
+
+## Look
+- Sky: aqua #2CD3D9 edges, #B8D8E0 glow, NO clouds — including reflections in water and windows.
+- NO stray glowing / coloured outlines or rim glows on people or objects.
+  Only a single deliberate highlight ring when the plan calls for it.
+
+## Credits
+- CC-BY credit line ONLY on a 2 s end card (or over the last 2 s of the final shot). Never mid-film.
+- Every film must have it.
+
+## Audio
+- Peak ≤ -6 dB. SFX about 6 dB under the VO. No constant hiss, no looping SFX bed.
+- Check: 4 kHz highpass mean below about -40 dB across the film.
+
+## Delivery
+- Push preview (540x960) + 2K + packed .blend. Watch the full preview yourself first.
