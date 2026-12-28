@@ -1,0 +1,182 @@
+{
+ "manhattan": {
+  "uid": "372bc495b3a941308f4a3198bc45e17b",
+  "title": "New York City. Manhattan",
+  "author": "truekit",
+  "author_profile": "https://sketchfab.com/truekit",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/372bc495b3a941308f4a3198bc45e17b",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "esb": {
+  "uid": "2174e71baa1d43e896461ed149dad54a",
+  "title": "Empire State Building",
+  "author": "NanoRay",
+  "author_profile": "https://sketchfab.com/NanoRay",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/2174e71baa1d43e896461ed149dad54a",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "esb_lo": {
+  "uid": "b337e8d579994cb9a3acba85faa13cf7",
+  "title": "Empire-state-building-",
+  "author": "silviaas",
+  "author_profile": "https://sketchfab.com/silviaas",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/b337e8d579994cb9a3acba85faa13cf7",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "nyb_brick": {
+  "uid": "0ff23934346343838d56f76637a76cc7",
+  "title": "New York building",
+  "author": "Harry van Alst",
+  "author_profile": "https://sketchfab.com/HarryvanAlst",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/0ff23934346343838d56f76637a76cc7",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "nyb_hirise": {
+  "uid": "14e3d5743f7546d5bb7f3befc72c9057",
+  "title": "New York styled hi rise apartment building",
+  "author": "aitortilla01",
+  "author_profile": "https://sketchfab.com/aitortilla01",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/14e3d5743f7546d5bb7f3befc72c9057",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "nyb_annex": {
+  "uid": "73c77981dbe94dea95d9ba8de42b900e",
+  "title": "New York Annex Building",
+  "author": "novusod",
+  "author_profile": "https://sketchfab.com/novusod",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/73c77981dbe94dea95d9ba8de42b900e",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "nyb_whitehall": {
+  "uid": "d0db0e12b3484594a1c9eb35186b7c0f",
+  "title": "Whitehall Building",
+  "author": "novusod",
+  "author_profile": "https://sketchfab.com/novusod",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/d0db0e12b3484594a1c9eb35186b7c0f",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "nyb_set": {
+  "uid": "98faceefdc154d60a2b8617ca5e182e7",
+  "title": "New York Buildings",
+  "author": "99.Miles",
+  "author_profile": "https://sketchfab.com/99.Miles",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/98faceefdc154d60a2b8617ca5e182e7",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "taxi": {
+  "uid": "4f4c77ca12c343298e4fe42882dfc94c",
+  "title": "Low Poly Taxi Cab Checker Marathon",
+  "author": "Funky",
+  "author_profile": "https://sketchfab.com/vojka93",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/4f4c77ca12c343298e4fe42882dfc94c",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "bus": {
+  "uid": "14fe03d792914d51b6c6250b393c44fd",
+  "title": "Generic Town Bus",
+  "author": "own.guest",
+  "author_profile": "https://sketchfab.com/own.guest",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "bus_lo": {
+  "uid": "dd99ebfc07e54d4fa674fd07b4bbef92",
+  "title": "City Bus",
+  "author": "PolyLabs",
+  "author_profile": "https://sketchfab.com/polylabs1",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/dd99ebfc07e54d4fa674fd07b4bbef92",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "tlight": {
+  "uid": "7b86bedf64c04e15a0e01a84d29ea93d",
+  "title": "Traffic Light",
+  "author": "Nashki",
+  "author_profile": "https://sketchfab.com/Shanika.Perez",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/7b86bedf64c04e15a0e01a84d29ea93d",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "tlight2": {
+  "uid": "ab3efdd259a54d4aba5f878eacbe3f20",
+  "title": "Traffic Lights [Street Assets Vol. 02]",
+  "author": "Alt",
+  "author_profile": "https://sketchfab.com/whisper.alt",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/ab3efdd259a54d4aba5f878eacbe3f20",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "hydrant": {
+  "uid": "1d74e6c3d0a1417fa0b45ee8baf032ae",
+  "title": "Fire hydrant",
+  "author": "Spellkaze",
+  "author_profile": "https://sketchfab.com/Spellkaze",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/1d74e6c3d0a1417fa0b45ee8baf032ae",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "manhole": {
+  "uid": "c35106a9f8ef4c31a79665e0cb04bd72",
+  "title": "Manhole Cover",
+  "author": "Albn",
+  "author_profile": "https://sketchfab.com/luvarv",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/c35106a9f8ef4c31a79665e0cb04bd72",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "phone": {
+  "uid": "03c75adf5d9a426a9435d20cc76090be",
+  "title": "Smartphone",
+  "author": "Rafael Benites de Souza",
+  "author_profile": "https://sketchfab.com/rafaelbell",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/03c75adf5d9a426a9435d20cc76090be",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "barrier": {
+  "uid": "937e9d9d659543bf813a4002bbb14963",
+  "title": "Concrete Barrier HQ",
+  "author": "Sabri Aye\u015f",
+  "author_profile": "https://sketchfab.com/sabriayes",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/937e9d9d659543bf813a4002bbb14963",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "crane": {
+  "uid": "49851dc7a51b43bda6aea06856c26a85",
+  "title": "Tower Crane",
+  "author": "Chamod1999",
+  "author_profile": "https://sketchfab.com/Chamodp",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/49851dc7a51b43bda6aea06856c26a85",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "zodiac": {
+  "uid": "a10b7997f1514bd7829ece74f68c681c",
+  "title": "Zodiac boat",
+  "author": "RedC130",
+  "author_profile": "https://sketchfab.com/RedC130",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/a10b7997f1514bd7829ece74f68c681c",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ },
+ "car": {
+  "uid": "73fbe29056df4935bb9a4fc2982cb835",
+  "title": "Car Low Poly Style",
+  "author": "luahart",
+  "author_profile": "https://sketchfab.com/luahart",
+  "license": "CC Attribution",
+  "source": "https://sketchfab.com/3d-models/73fbe29056df4935bb9a4fc2982cb835",
+  "via": "Objaverse (allenai/objaverse on Hugging Face)"
+ }
+}
