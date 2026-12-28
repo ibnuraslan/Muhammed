@@ -17,7 +17,7 @@ rnd = random.Random(808)
 # shots (plan Phase D, real VO)
 S = {'1a': (1, 150), '1b': (151, 254), '2': (255, 400), '3': (401, 566), '4a': (567, 712), '4b': (713, 881), '5': (882, 1045),
      '6a': (1046, 1180), '6b': (1181, 1264), '6c': (1265, 1332), '7a': (1333, 1499), '7b': (1500, 1640), '8': (1641, 1883),
-     '9': (1884, 2047), '10a': (2048, 2140), '10b': (2141, 2200), '11': (2201, FEND)}
+     '9': (1884, 2047), '10a': (2048, 2170), '10b': (2171, 2200), '11': (2201, FEND)}
 C_CH = bpy.data.collections['CHAR']; C_PR = bpy.data.collections['PROPS']; C_N = bpy.data.collections['NEEDLE']
 
 def keyhide(o, ranges):
@@ -339,17 +339,24 @@ gk(1884, 1.55, 18); gk(1925, EYE0.z + 0.035, 18); gk(1935, EYE0.z + 0.035, 2); g
 gk(2040, EYE0.z + 0.655, 2)
 keyhide(GS, [(S['9'][0], S['9'][1])])
 # fat glow on "fatty" (f1757), lime colon rim on "colon" (f1831), green sweep on the intestines (S10a)
-def glow(mname, hexc, keys):
-    m = bpy.data.materials[mname]; Pn = m.node_tree.nodes['Principled BSDF']
-    Pn.inputs['Emission Color'].default_value = (*srgb(hexc), 1)
+def glow(mname, hexc, keys, edge=(0.35, 0.8)):
+    """client rule Dec 28: no rings; the subject's OWN OUTLINE glows neon (rim/edge glow from the facing angle) while its surface
+    keeps its colours, only while the VO names it, fading in/out over ~0.3 s (18 frames)."""
+    m = bpy.data.materials[mname]; N = m.node_tree.nodes; L = m.node_tree.links; Pn = N['Principled BSDF']
+    lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+    mr = N.new('ShaderNodeMapRange'); L.new(lw.outputs['Facing'], mr.inputs['Value'])
+    mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = edge
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (0, 0, 0, 1); mx.inputs[7].default_value = (*srgb(hexc), 1)
+    L.new(mr.outputs['Result'], mx.inputs['Factor']); L.new(mx.outputs[2], Pn.inputs['Emission Color'])
+    Pn.inputs['Emission Strength'].default_value = 0.0; Pn.inputs['Emission Strength'].keyframe_insert('default_value', frame=1)
     for f, v in keys: Pn.inputs['Emission Strength'].default_value = v; Pn.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
-glow('Sec_Fat', '#FFC21A', [(1745, 0.0), (1757, 0.8), (1800, 0.8), (1815, 0.0)])
-glow('Sec_Colon', '#7FE33A', [(1820, 0.0), (1831, 0.5), (1875, 0.5), (1884, 0.0), (2060, 0.0), (2075, 0.45), (2135, 0.45)])
-glow('Sec_Intest', '#7FE33A', [(2080, 0.0), (2095, 0.45), (2135, 0.45)])
-# neon on the needles at the key words
-glow(NR.data.materials[0].name, '#FFE24A',   # the needles' own steel (the SUR set also has a 'Steel' on its rails)
-     [(1, 0.0), (575, 0.0), (585, 1.5), (610, 0.0), (842, 0.0), (850, 1.5), (870, 0.0), (900, 0.0), (912, 1.2), (961, 1.2), (975, 0.0),
-                          (1620, 0.0), (1630, 1.5), (1680, 1.5), (1700, 0.0), (1914, 0.0), (1922, 1.2), (1960, 0.0), (2232, 0.0), (2240, 1.4), (2270, 0.4)])
+def win(f0, f1, v): return [(f0 - 18, 0.0), (f0, v), (f1, v), (f1 + 18, 0.0)]
+# VO-named only: "fatty tissue" 29.26-29.56 s, "colon" 30.50 s, "puncture in her intestines" 35.24-36.5 s (S10a runs to f2170)
+# (fat: its outline at the cut plane is too thin to glow visibly; no highlight rather than a ring)
+glow('Sec_Colon', '#7FE33A', win(1831, 1856, 3.0) + win(2148, 2170, 3.0))
+glow('Sec_Intest', '#7FE33A', win(2148, 2170, 3.0))
+# the needle: "pushing it ... through her skin" (14.68-15.96 s), "located it" (27.12 s), "removed the needle" (31.48-32.18 s)
+glow(NR.data.materials[0].name, '#FFE24A', win(900, 958, 7.0) + win(1628, 1660, 7.0) + win(1902, 1940, 7.0), edge=(0.1, 0.6))
 
 # ================================================================== gantry: S2 rolls over her abdomen; S7 rolls in for the X-rays
 G = OB['Gantry']; G0 = G.location.copy()

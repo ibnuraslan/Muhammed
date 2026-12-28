@@ -48,8 +48,10 @@ def body_panel(w, h, needle, rot=0.0, squeeze=1.0, found=False, glow=True):
             rgb = ImageChops.add(rgb, g.filter(ImageFilter.GaussianBlur(w * 0.02)))
         dd = ImageDraw.Draw(rgb); dd.line((p0, p1), fill=(255, 255, 250), width=max(3, int(w * 0.008)))
         e = (p0[0] - math.sin(a) * 2, p0[1] - math.cos(a) * 2); dd.ellipse((e[0] - 4, e[1] - 4, e[0] + 4, e[1] + 4), outline=(255, 255, 250), width=2)
-        if found:
-            r = h * 0.075; dd.ellipse((nx * w - r, ny * h - r, nx * w + r, ny * h + r), outline=YEL, width=max(4, int(w * 0.012)))
+        if found:   # client rule Dec 28: no rings; the needle's own outline glows neon yellow
+            g2 = Image.new('RGB', (w, h), 0); ImageDraw.Draw(g2).line((p0, p1), fill=YEL, width=int(w * 0.022))
+            rgb = ImageChops.add(rgb, g2.filter(ImageFilter.GaussianBlur(w * 0.006))); dd = ImageDraw.Draw(rgb)
+            dd.line((p0, p1), fill=(255, 255, 250), width=max(3, int(w * 0.008)))
     return rgb, (p0, p1) if needle else None
 
 def frame(title, sub=None, accent=CYAN):
@@ -93,10 +95,7 @@ def xr(angle, found=False):
     sq = math.cos(math.radians(angle)) * 0.55 + 0.45
     nd = (0.5 + (NEED2[0] - 0.5) * sq, NEED2[1], NEED2[2] * sq + (1 - sq) * 70)
     p, _ = body_panel(820, 1300, nd, squeeze=sq, found=found, glow=found); im.paste(p, (40, 170))
-    # gantry angle dial
-    cx, cy, r = W - 130, 1530 - 40, 60
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(200, 220, 240), width=5)
-    a = math.radians(angle - 90); d.line((cx, cy, cx + math.cos(a) * r, cy + math.sin(a) * r), fill=YEL, width=7)
+    # (angle dial removed: client rule Dec 28, no circles; the angle reads in the header)
     d.text((60, 1490), 'FOUND: FAT LAYER BESIDE COLON' if found else 'SEARCHING...', font=font(FB, 40), fill=YEL if found else (200, 220, 240), anchor='lm')
     return im
 
