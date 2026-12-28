@@ -36,3 +36,9 @@ Re-render: 874 preview frames (every shot with a change or with MAIN's hair in i
   wiped across his face; reframed from his left, outside the ropes, aimed at his head (checked on stills); those 23 frames
   re-render after the main pass. Watched f1146-1340 (glove squeeze, 1 s ghost insert, his reaction) and f2447-2566: clean.
   ETA ~00:15 UTC.
+
+## 23:26 UTC: v206 complete, pushed (director review pending)
+- All 1413 preview frames rendered on the final film and watched; 4 fps checklist pass on the assembled preview: clean.
+  Blank-frame scan 0. Audio peak -6.76 dB, 4 kHz highpass mean -45.3 dB. No end card; small credit line over the last 2 s.
+- Package 94.1 MB, md5 3b512cf1c6680e0c2939ce1cb0faa18e; factory-startup re-render vs preview RMSE 1.2-3.8 %. 2K 85.5 MB.
+- The director session could not be messaged from here (platform refusal); this log is the report. Nothing sent to the client.

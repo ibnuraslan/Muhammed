@@ -1,8 +1,29 @@
-# LoadedGloves_v205: C33 "They Removed The Padding From His Boxing Gloves" (client credit rule, Dec 28)
+# LoadedGloves_v206: C33 "They Removed The Padding From His Boxing Gloves" (director full audit + client rules Dec 28)
 
-**Status: built; the delivered preview was watched start to finish (4 fps pass + every re-rendered frame). NOT client-approved. Director review first.**
-Nothing has been sent to the client. v201-v204 are kept untouched.
+**Status: built; every re-rendered frame watched + the full preview at 4 fps (MASTER_CHECKLIST). NOT client-approved. Director review first.**
+Nothing has been sent to the client. v201-v205 are kept untouched.
 
+## What changed (director full audit, 10 points; client rules: no rings, story order, no end card)
+1. MAIN's close-ups are medium close-ups at 50-65 mm (were 30-46 mm at 0.3-0.5 m).
+2. No ropes across MAIN's face: the apron shots are from his side, outside or alongside the ropes.
+3. "The glove was far thinner": MAIN at the officials' table squeezing the glove, a 1 s thin-vs-normal ghost insert, his reaction.
+4. "Small holes": a 0.45 s macro, then MAIN's face reacting.
+5. No BANNED ring: the hooked gloves' own outline glows neon while the VO names them (0.3 s fades).
+6. Cross-section stretch: beats of 2 s or less, intercut with the trainer clasping his hands and dropping his head.
+7. The trainer in the cell acts: hands clasp between his knees, head drops.
+8. Ending: father and son in the corner, camera pushing in, the son lifts his head; no end card; one small CC-BY line
+   (0.0078 x H, white 55 %, soft shadow, 60 px at 1920) over the last 2 s.
+9. MAIN's hair: dark matte material in every shot.
+10. Audio remixed (no glove-flight whoosh, squeeze/cut cues): peak -6.76 dB, 4 kHz highpass mean -45.3 dB.
+Story order: each character's head projected into the camera on every 6th frame; nobody is shown before the VO names them.
+
+## Files
+- `LoadedGloves_v206_60fps.blend` (1080x1920, 60 fps, frames 1-2825; 94.1 MB; md5 3b512cf1c6680e0c2939ce1cb0faa18e).
+- `LoadedGloves_v206_preview.mp4` (540x960 30 fps, 47.1 s), `LoadedGloves_v206_2K.mp4` (1440x2560, 85.5 MB).
+- Package vs preview (factory startup, 6 frames): RMSE 1.2-3.8 % (the 3.8 % frame differs only by preview motion blur).
+- `checks/v206_4fps_p1.jpg`, `checks/v206_4fps_p2.jpg`: the 4 fps checklist pass.
+
+## Earlier changes (v204, kept)
 ## What changed from v204 (client rule Dec 28 + MASTER_CHECKLIST.md)
 - The 2 s end card is gone: the film ends on its final shot (47.1 s). No logo card, white box or title anywhere.
 - The CC-BY credit is ONE small line over the last 2 s (45.1-47.1 s): Carlito Bold (`blender/assets/fonts`, OFL), 0.0078 x H
