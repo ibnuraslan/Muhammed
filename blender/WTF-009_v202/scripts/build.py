@@ -583,9 +583,9 @@ def opt(f):
 ck('P1', 387, CO + V((CCX - 0.95, 0.42, 1.78)), opt(387), 46); ck('P1', 493, CO + V((CCX - 0.82, 0.72, 1.70)), opt(493), 50)
 ck('P2', 701, CO + V((CCX - 0.80, -0.02, 1.82)), opt(701), 46); ck('P2', 776, CO + V((CCX - 0.72, 0.12, 1.76)), opt(776), 50)
 # S5 clinic: MAIN at the console behind the patient; the ring slides up the couch and spins; push to the ring at the chest
-ck(5, 867, CO + V((1.58, -1.30, 2.08)), CO + V((CMX + 0.62, -0.10, 1.08)), 28)
-ck(5, 940, CO + V((1.60, -0.95, 2.00)), CO + V((CMX + 0.75, 0.05, 1.02)), 28)
-ck(5, 1018, CO + V((1.58, -0.48, 1.98)), CO + V((CMX + 0.78, 0.18, 1.06)), 28)
+ck(5, 867, CO + V((1.95, -0.95, 2.25)), CO + V((CMX + 0.62, -0.05, 1.05)), 22)
+ck(5, 940, CO + V((1.95, -0.55, 2.22)), CO + V((CMX + 0.66, 0.10, 1.03)), 22)
+ck(5, 1018, CO + V((1.92, -0.10, 2.15)), CO + V((CMX + 0.72, 0.32, 1.05)), 23)
 # S6 artery: low on the wall beside the robots -> macro on one flipping robot -> rise to the swirl -> push to the clot face
 ck(6, 1019, a + V((35.5, 0.0, -0.6)), a + V((42.0, 0.0, -3.2)), 24)
 ck(6, 1080, a + V((37.0, 0.8, -0.8)), a + V((43.0, 0.0, -3.4)), 24)
