@@ -517,14 +517,20 @@ ck(2155, rel(EA, (0.22, 0.20, 0.06)), lambda f: LAPC + V((0, 0.06, 0.03)), 45, 8
 ck(2200, rel(EA, (0.18, 0.18, 0.05)), lambda f: LAPC + V((0, 0.06, 0.03)), 48, 8)
 ck(2201, rel(EA, (-0.08, -0.52, -0.20)), rel(EA, (0, 0, -0.06)), 55, 2.8)   # v202: eye level (from above, the moustache tip's paint seam read as a broken yellow chunk)
 ck(2245, rel(EA, (-0.05, -0.47, -0.18)), rel(EA, (0, 0, -0.06)), 58, 2.8)
-ck(2246, lambda f: LSC(f) + LSN(f) * 0.20, LSC, 42, 8)   # in front of his hand (behind it the fingers filled the top of frame)                                          # bulletin
-ck(2295, lambda f: LSC(f) + LSN(f) * 0.18, LSC, 45, 8)
-ck(2296, lambda f: LSC(f) + LSN(f) * 0.15 + V((0.06, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 55, 8)
-ck(2345, lambda f: LSC(f) + LSN(f) * 0.11 + V((0.07, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 58, 8)
+# v203 director audit: the bulletin was full-screen ~2.5 s. Now <= 1 s inserts that keep the laptop bezel in frame,
+# intercut with MAIN's reaction.
+ck(2246, lambda f: LSC(f) + LSN(f) * 0.34, LSC, 42, 8)                                              # bulletin insert 1
+ck(2290, lambda f: LSC(f) + LSN(f) * 0.30, LSC, 45, 8)
+ck(2291, rel(EA, (0.25, -0.50, -0.10)), rel(EA, (0, 0, -0.06)), 55, 2.8)                            # his reaction
+ck(2320, rel(EA, (0.20, -0.48, -0.10)), rel(EA, (0, 0, -0.06)), 58, 2.8)
+ck(2321, lambda f: LSC(f) + LSN(f) * 0.26 + V((0.06, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 52, 8)   # his photo on it
+ck(2345, lambda f: LSC(f) + LSN(f) * 0.22 + V((0.07, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 55, 8)
 ck(2346, rel(EA, (0.40, -0.45, -0.08)), rel(EA, (0, 0, -0.05)), 50, 2.8)                      # arc to his face, hand over mouth
 ck(2395, rel(EA, (-0.10, -0.62, -0.06)), rel(EA, (0, 0, -0.05)), 55, 2.8)
-ck(2396, lambda f: LSC(f) + LSN(f) * 0.20, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # tape + WANTED
-ck(2465, lambda f: LSC(f) + LSN(f) * 0.16, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 48, 8)
+ck(2396, lambda f: LSC(f) + LSN(f) * 0.34, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # WANTED insert
+ck(2430, lambda f: LSC(f) + LSN(f) * 0.30, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 48, 8)
+ck(2431, rel(EA, (-0.20, -0.52, -0.12)), rel(EA, (0, 0, -0.06)), 55, 2.8)                           # his reaction
+ck(2465, rel(EA, (-0.15, -0.48, -0.12)), rel(EA, (0, 0, -0.06)), 58, 2.8)
 ck(2466, rel(EA, (0.30, -0.40, -0.02)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # eyes wide -> slam (lid wipes the lens)
 ck(2476, rel(EA, (0.28, -0.38, -0.02)), rel(EA, (0, 0, -0.02)), 62, 2.8)
 ck(2478, lambda f: LAPC + V((0.55, 0.20, 0.30)), lambda f: LAPC + V((0, 0.0, 0.14)), 35, 5.6)
@@ -1001,13 +1007,17 @@ ck(2796, TD((0.02, -0.26, 0.30)), TD((0, -0.01, 0)), 50, 8)
 ck(2840, TD((0.01, -0.21, 0.25)), TD((0, -0.01, 0)), 52, 8)
 ck(2841, rel(eyes_of(LEAD), (0.28, 0.62, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.03)), 55, 2.8)
 ck(2890, rel(eyes_of(LEAD), (0.18, 0.55, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 58, 2.8)
-ck(2891, TD((0.0, -0.18, 0.36)), TD((0, 0.0, 0)), 40, 8)
-ck(2960, TD((0.0, -0.13, 0.30)), TD((0, 0.01, 0)), 42, 8)
-ck(2961, TD((0.18, -0.26, 0.26)), TD((-0.03, 0.04, 0)), 45, 16)
-ck(3030, TD((0.15, -0.22, 0.24)), TD((-0.03, 0.04, 0)), 48, 16)
-ck(3031, TD((-0.12, -0.34, 0.20)), TD((-0.02, 0.01, 0)), 45, 16)
-ck(3080, TD((-0.09, -0.30, 0.19)), TD((-0.02, 0.01, 0)), 48, 16)
-ck(3081, TD((0.06, -0.18, 0.20)), TD((-0.02, -0.02, 0)), 50, 16)
+# v203 director audit: ~6 s of tablet-only shots -> 1-1.25 s inserts that hold the ticks (3014 face, 3060 voice,
+# 3112 fingerprints, 3202 name), intercut with MAIN's face.
+ck(2891, TD((0.0, -0.18, 0.36)), TD((0, 0.0, 0)), 40, 8)                                            # contract opens (2940)
+ck(2950, TD((0.0, -0.15, 0.32)), TD((0, 0.01, 0)), 42, 8)
+ck(2951, rel(eyes_of(LEAD), (0.25, 0.60, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.03)), 55, 2.8)       # his face
+ck(2995, rel(eyes_of(LEAD), (0.20, 0.55, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 58, 2.8)
+ck(2996, TD((0.18, -0.26, 0.26)), TD((-0.03, 0.04, 0)), 45, 16)                                     # face + voice ticks
+ck(3070, TD((0.13, -0.22, 0.23)), TD((-0.03, 0.03, 0)), 48, 16)
+ck(3071, rel(eyes_of(LEAD), (-0.25, 0.58, -0.06)), rel(eyes_of(LEAD), (0, 0, -0.03)), 55, 2.8)      # his face
+ck(3100, rel(eyes_of(LEAD), (-0.20, 0.54, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 58, 2.8)
+ck(3101, TD((0.06, -0.18, 0.20)), TD((-0.02, -0.02, 0)), 50, 16)                                    # fingerprints tick
 ck(3150, TD((0.05, -0.15, 0.18)), TD((-0.02, -0.02, 0)), 52, 16)
 ck(3151, rel(eyes_of(LEAD), (-0.30, 0.55, -0.08)), rel(eyes_of(LEAD), (0, 0, -0.03)), 60, 2.8)
 ck(3180, rel(eyes_of(LEAD), (-0.22, 0.48, -0.07)), rel(eyes_of(LEAD), (0, 0, -0.03)), 62, 2.8)
@@ -1102,8 +1112,8 @@ ck(5290, lambda f: LEAD.W(f, -0.40, -0.18, 1.70), rel(eyes_of(DBL), (0, 0, 0.18)
 ck(5291, FRONT(LEAD, (0.55, 0.12, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.04)), 50, 2.8)
 ck(5340, FRONT(LEAD, (0.48, 0.10, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.04)), 52, 2.8)
 # ---- S19
-ck(5341, lambda f: LEAD.W(f, -0.35, 0.85, 1.45), lambda f: LEAD.W(f, -0.08, 0.20, 1.32), 40, 4)
-ck(5385, lambda f: LEAD.W(f, -0.30, 0.80, 1.45), lambda f: LEAD.W(f, -0.08, 0.20, 1.32), 40, 4)
+ck(5341, lambda f: LEAD.W(f, -0.45, 1.75, 1.55), lambda f: LEAD.W(f, -0.20, 0.10, 1.25), 30, 4)   # v203: wide enough for the guards' bodies (only an arm showed)
+ck(5385, lambda f: LEAD.W(f, -0.40, 1.62, 1.55), lambda f: LEAD.W(f, -0.20, 0.10, 1.25), 30, 4)
 ck(5386, lambda f: OL(1.2, -2.05, 0.55), lambda f: LEAD.W(f, 0, 0, 1.3), 26, 4)
 ck(5430, lambda f: OL(1.1, -2.00, 0.60), lambda f: LEAD.W(f, 0, 0, 1.3), 28, 4)
 ck(5431, lambda f: LEAD.W(f, 1.05, -0.12, 1.45), hand_of(LEAD, 'R'), 30, 4)

@@ -79,7 +79,7 @@ for i, smp in enumerate(ALL):
     if len(xs) < 2: xs = [xs[0], xs[0] + 1]; smp = [smp[0], smp[0]]
     cl = [pchip(xs, [s[1][j] for s in smp]) for j in range(3)]; ct = [pchip(xs, [s[2][j] for s in smp]) for j in range(3)]
     cL = pchip(xs, [s[3] for s in smp]); cF = pchip(xs, [s[4] for s in smp])
-    swing_out = rng.choice((-1, 1)) * math.radians(24); swing_in = -swing_out
+    swing_out = rng.choice((-1, 1)) * math.radians(12)   # v203: half the whip (24 deg landed on bare walls); swing_in = -swing_out
     PORTAL = any(abs(f1 - p) <= 4 for p in (316, 703, 1630, 1815, 1955, 2090, 2502, 5955, 6005))
     PORTAL_IN = any(abs(f0 - 1 - p) <= 4 for p in (316, 703, 1630, 1815, 1955, 2090, 2502, 5955, 6005))
     for f in range(f0, f1 + 1):
