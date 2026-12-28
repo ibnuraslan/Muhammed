@@ -1,0 +1,34 @@
+{
+ "step": 6,
+ "frames_checked": 389,
+ "hits": {
+  "2281": {
+   "body>RingFlying": 667
+  },
+  "2305": {
+   "body>RingHeld2": 4487
+  },
+  "2311": {
+   "body>RingHeld2": 4499
+  },
+  "2317": {
+   "body>RingHeld2": 4501
+  },
+  "2323": {
+   "body>RingHeld2": 4502
+  },
+  "2329": {
+   "body>RingHeld2": 4502
+  }
+ },
+ "ranges": [
+  [
+   2281,
+   2281
+  ],
+  [
+   2305,
+   2329
+  ]
+ ]
+}
