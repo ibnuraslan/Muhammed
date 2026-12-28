@@ -278,3 +278,8 @@ Director's times were read off the v203 preview (they run 1–3 s early); mapped
 11. Audio unchanged: true peak −7.0 dBFS.
 - Probes (360 px, motion blur) checked for every point. Full re-render started 19:18 UTC (ETA ~05:00 UTC Dec 29).
 - v205 re-render was stopped (superseded); v205 package stays as built.
+- 20:30 UTC, watching the first rendered range (1–785): the hair still read silver-grey from above (white sheen 0.35 +
+  specular 0.55 on the darkened strands), and the 671–710 over-shoulder showed only the helmet rim and backpack.
+  Fixed in the same package (scripts/patch_hair_v206b.py, scripts/patch_insertC_v206b.py): hair sheen 0.04, specular
+  0.30, multiply (0.11, 0.095, 0.085) — dark brown, strands visible; 671–710 re-framed: MAIN in profile in the lower left,
+  the floating house above him, 24 mm. Old frames discarded; full re-render restarted 20:35 UTC (ETA ~06:30 UTC Dec 29).
