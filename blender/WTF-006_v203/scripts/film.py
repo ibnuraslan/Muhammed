@@ -47,6 +47,7 @@ _hs = _N.new('ShaderNodeHueSaturation'); _hs.inputs['Value'].default_value = 0.3
 _L.new(_src, _hs.inputs['Color']); _L.new(_hs.outputs['Color'], _P.inputs['Base Color'])
 _P.inputs['Specular IOR Level'].default_value = 0.10; _P.inputs['Sheen Weight'].default_value = 0.05; _P.inputs['Sheen Tint'].default_value = (0.05, 0.04, 0.03, 1)
 for o in (OB['O_Mask'], OB['S_Mask']): o.hide_render = True; o.hide_viewport = True
+for _n in [o.name for o in OB if o.name.startswith('Logo_')]: OB.remove(OB[_n])   # director audit: no logos on props
 # rest heights (root at identity)
 for r_ in (MR, OR_, SR): r_.matrix_world = Matrix.Identity(4)
 vl.update()
@@ -118,7 +119,7 @@ def key_swell(f, v):
 
 # ================================================================== X-ray monitor images (stylised: teal field, white bones, glaring keys)
 os.makedirs(TX, exist_ok=True)
-if not os.path.exists(os.path.join(TX, 'xray_ring.png')): os.system(f'python3 {HERE}/xray.py {TX}')
+if not os.path.exists(os.path.join(TX, 'xray_glow.png')): os.system(f'python3 {HERE}/xray.py {TX}')
 def img(n): return bpy.data.images.load(os.path.join(TX, n), check_existing=True)
 def screen_switch(screen_obj, keys):
     m = screen_obj.data.materials[0]; N = m.node_tree.nodes; L = m.node_tree.links; E = N['E']; MP = N['MAP']
@@ -147,9 +148,21 @@ for nm in ('portal_in', 'portal_out'):
     if nm in bpy.data.images: bpy.data.images.remove(bpy.data.images[nm])
     im_ = bpy.data.images.new(nm, 64, 64, float_buffer=True); im_.generated_color = (0.3, 0.6, 0.8, 1)
 BOOM_S = OB['BoomMon_Screen']; VIT_S = OB['VitalsMon_Screen']
-screen_switch(BOOM_S, [(1, 'xray_empty.png'), (150, 'xray_keys.png'), (296, 'xray_ring.png'),
+screen_switch(BOOM_S, [(1, 'xray_empty.png'), (150, 'xray_keys.png'), (296, 'xray_glow.png'),
                        (336, '@portal_in'), (P_OUT + 1, '@portal_out'), (1290, 'xray_empty.png')])
 screen_switch(VIT_S, [(1, 'scope_view.png')])
+# the X-ray outline glow fades in/out over ~0.3 s (linear), not a hard switch
+_sel = BOOM_S.data.materials[0].node_tree.nodes['SEL_xray_glow.png'].inputs['Factor']
+_fc = [fc for fc in iter_fcurves(BOOM_S.data.materials[0].node_tree.animation_data.action) if 'SEL_xray_glow.png' in fc.data_path][0]
+for _k in _fc.keyframe_points:
+    if int(round(_k.co.x)) == 296: _k.interpolation = 'LINEAR'
+_selk = BOOM_S.data.materials[0].node_tree.nodes['SEL_xray_keys.png'].inputs['Factor']
+_selk.default_value = 1.0; _selk.keyframe_insert('default_value', frame=296)     # keys stay under the glow fade
+_sel.default_value = 0.0; _sel.keyframe_insert('default_value', frame=296)
+_sel.default_value = 1.0; _sel.keyframe_insert('default_value', frame=314)
+_sel.default_value = 1.0; _sel.keyframe_insert('default_value', frame=335)
+for _k in _fc.keyframe_points:
+    _k.interpolation = 'LINEAR' if int(round(_k.co.x)) in (296,) else 'CONSTANT'
 
 exec(open(os.path.join(HERE, 'stage.py')).read())
 exec(open(os.path.join(HERE, 'perf.py')).read())

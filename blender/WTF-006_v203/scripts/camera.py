@@ -34,10 +34,11 @@ ck(1, (0.98, -0.52, 1.90), (0.0, 0.45, 1.14), 26)          # hook: dynamic push-
 ck(60, (0.74, -0.18, 1.70), (0.0, 0.48, 1.15), 29)
 ck(110, (0.58, -0.12, 1.56), (0.0, 0.62, 1.14), 32)
 ck(150, (0.52, -0.02, 1.62), (0.02, 0.74, 1.15), 32)         # his face: eyes wide on "discovered"
-ck(205, (0.30, 0.30, 1.76), (0.55, 1.28, 1.58), 30)         # OLDER reacts (monitor at the frame edge)
-ck(255, (0.22, 0.24, 1.78), (0.72, 1.08, 1.64), 28)
+ck(196, (0.20, -0.32, 1.66), (0.86, 0.92, 1.66), 25)         # "a large mass": the X-ray ON THE MONITOR in the room, OLDER beside it
+ck(240, (0.26, 0.10, 1.74), (0.62, 1.18, 1.62), 28)          # then OLDER reacts (monitor still at the frame edge)
+ck(275, (0.22, 0.24, 1.78), (0.74, 1.04, 1.66), 28)
 PL_, PT_ = screen_fill(BOOM_S, 30)
-ck(292, PL_ + (PL_ - PT_).normalized() * 0.42 + V((0, -0.06, 0)), PT_, 30)   # <= 1.3 s insert into the X-ray
+ck(314, PL_ + (PL_ - PT_).normalized() * 0.55 + V((0, -0.06, 0)), PT_, 30)   # the screen fills the frame only in the last ~0.8 s
 ck(P_IN, PL_, PT_, 30)
 # ---------------------------------------------------------------- stage (portal in at 367)
 MOUTH = OES[0]; NECKW = V((OES[3].x, PL_Y, OES[3].z))

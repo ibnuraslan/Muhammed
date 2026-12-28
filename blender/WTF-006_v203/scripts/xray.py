@@ -37,7 +37,11 @@ def make_xray():
         return k
     b = base(); b.save(os.path.join(TX, 'xray_empty.png'))
     k = keys_layer(True); im = Image.composite(Image.new('RGB', (W, H), (255, 255, 255)), b, k); im.save(os.path.join(TX, 'xray_keys.png'))
-    d = ImageDraw.Draw(im); d.ellipse((205, 345, 455, 595), outline=(255, 226, 58), width=10); im.save(os.path.join(TX, 'xray_ring.png'))
+    # client rule Dec 28: no circle -> the mass's own outline glows yellow (edge of the dilated key mask)
+    from PIL import ImageChops
+    km = keys_layer(False); dil = km.filter(ImageFilter.MaxFilter(13)); edge = ImageChops.subtract(dil, km.filter(ImageFilter.MaxFilter(3)))
+    glow = edge.filter(ImageFilter.GaussianBlur(4)).point(lambda v: min(255, v * 2))
+    im2 = Image.composite(Image.new('RGB', (W, H), (255, 226, 58)), im, glow); im2.save(os.path.join(TX, 'xray_glow.png'))
     # endoscope view: pink lining + keys (for the tower monitor)
     e = Image.new('RGB', (W, H), (196, 74, 86)); de = ImageDraw.Draw(e)
     for i in range(14): de.arc((-200 + i * 20, 80 + i * 30, 740 - i * 20, 1200 - i * 30), 200, 340, fill=(226, 120, 128), width=10)

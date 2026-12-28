@@ -73,16 +73,20 @@ for f in (1217, 1440): belly_hand(f, 'R', -1, flat=True); side_arm(f, 'L', 1)
 for k_, f in enumerate(range(1452, 1546, 12)): belly_hand(f, 'R', -1, flat=True, lift=(0.03 if k_ % 2 else 0.0), dz=0.01 * (k_ % 3))
 side_arm(1217, 'L', 1); side_arm(FEND, 'L', 1); grip(MRIG, 1217, 'L', 'relaxed'); grip(MRIG, FEND, 'L', 'relaxed')
 belly_hand(1552, 'R', -1, flat=True)
-for k_, f in enumerate(range(1566, FEND + 1, 18)): belly_hand(f, 'R', -1, flat=True, dz=0.02 * math.sin(k_ * 1.3), dy=0.015 * math.cos(k_ * 1.3))
+belly_hand(1566, 'R', -1, flat=True, lift=0.05, dz=0.03)          # director audit: he lifts his hand ...
+belly_hand(1580, 'R', -1, flat=True, lift=0.0, dz=0.0)            # ... lays it on his (flat) stomach
+for k_, f in enumerate(range(1596, FEND + 1, 15)): belly_hand(f, 'R', -1, flat=True, dz=0.015 * math.sin(k_ * 1.4), dy=0.012 * math.cos(k_ * 1.4))
+for f, ln, p_ in ((1548, 0, 6), (1572, -5, 2), (1596, 7, 10), (1622, 2, 8), (FEND, 1, 7)):   # breath in, long exhale, settle
+    headk(MRIG, f, p_, -6, 0, ln)
 for f in (1217, 1552, FEND): grip(MRIG, f, 'R', 'flat')
 # head: S1 lifts to look down at his belly + winces, follows the gantry; S2 turns to the monitor (his left = +X)
 for f, p_, y_, t_ in [(1, 22, -6, 0), (40, 26, 4, 0), (72, 30, -2, 0), (100, 18, -12, 0), (140, 12, -20, 0), (190, 10, -34, 0),
                       (250, 12, -38, 2), (300, 10, -34, 0), (366, 12, -30, 0),
-                      (1217, 6, -10, 0), (1300, 8, 18, 0), (1380, 10, 24, 0), (1450, 22, 2, 0), (1520, 18, -4, 0), (1580, 6, -8, 0), (FEND, 6, -6, 0)]:
+                      (1217, 6, -10, 0), (1300, 8, 18, 0), (1380, 10, 24, 0), (1450, 22, 2, 0), (1520, 18, -4, 0)]:
     headk(MRIG, f, p_, y_, t_)
 fb_M = [(1, 'wince', 3), (30, 'worried', 6), (72, 'wince', 5), (110, 'worried', 6), (151, 'eyeswide', 5), (200, 'worried', 6),
         (236, 'disbelief', 5), (300, 'worried', 6), (1217, 'calm', 6), (1300, 'surprise', 6), (1330, 'eyeswide', 5), (1380, 'disbelief', 6),
-        (1425, 'surprise', 5), (1450, 'relief', 8), (1500, 'smile', 6), (1530, 'grin', 8), (1572, 'relief', 8), (1604, 'smile', 8), (FEND - 8, 'grin', 6)]
+        (1425, 'surprise', 5), (1450, 'relief', 8), (1500, 'smile', 6), (1530, 'grin', 8), (1560, 'relief', 6), (1584, 'talk_O', 6), (1604, 'relief', 8), (1616, 'smile', 8), (FEND - 8, 'grin', 6)]
 face_beats(MBODY, fb_M, FEND)
 blinks(MBODY, [55, 180, 290, 1240, 1350, 1470, 1596, 1626])
 # ---- the gantry glides from the head end over his abdomen (f1-110), sits there through S2, parked back at the head end at the end

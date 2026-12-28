@@ -12,3 +12,18 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
   - Audio: peak −6.4 dBFS; 4 kHz high-pass mean −42.8 dB (< −40). Sky: aqua gradient, no clouds. No logo card / title anywhere.
 - Only frames showing MAIN's hair (measured per frame by projection) + the two monitor portal stills re-render: f1–185, f335–481,
   f1111–1290, f1449–1640 (353 preview frames); the rest reuses v202 frames.
+
+## Dec 28 (later): director full audit of the v202 preview — all 8 points in this version
+1. X-ray circle → the mass's own outline glows yellow (`xray_glow.png`, edge of the key mass), fading in over 0.3 s (f296–314).
+2. Ring round the key pile → each pile key's own silhouette glows (inverted-hull rim, Layer-Weight facing band; keys keep their colours),
+   fading in/out over 0.3 s (f572–632). Same for the scope tip, the forceps jaws, the ulcers (red), the tray rows and the magnets.
+   **No rings or circles anywhere.** The ulcers now form on "started damaging" (scale up f650–680): nothing before the VO names it.
+3. Logos removed from all props (the towel decal and the scanner-foot decal).
+4. Green ring on the belly removed; the ending shows the clean, intact belly with his relieved face.
+5. End card deleted; the film ends on MAIN (camera pushing in at 55 mm); the one-line credit (0.008×H, white 55 %) over its last 2 s.
+6. "a large mass" (f183): the camera now frames the X-ray ON THE MONITOR in the room with OLDER beside it (f196), then OLDER reacts (f240).
+7. Ending: MAIN lifts his hand and lays it on his stomach (f1566–1580), breathes in and lets out a long exhale (chest/head, "O" mouth, f1572–1600),
+   relieved smile.
+8. The monitor fills the frame only in the last ~0.8 s before the portal (from ~f318).
+Plus the checklist fixes above (near-black hair, 55 mm close-up). Re-rendering: every room frame (f1–366, f1217–1640), the stage head
+frames (f367–491, f1099–1215) and the stage highlight windows; ~630 preview frames, ≈ 95 min.

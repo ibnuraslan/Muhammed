@@ -26,6 +26,42 @@ def ring(name, R, r, hexc, f0, f1, loc=None, normal=None, parent=None, sx=1.0, s
     if loc is not None: o.location = loc
     if normal is not None: o.rotation_euler = V(normal).to_track_quat('Z', 'Y').to_euler()
     pop(o, f0, f1); return o
+def outline_mat(name, hexc, strength=9.0):
+    """inverted-hull rim: the displaced shell's back faces emit, its front faces are transparent -> a neon edge on the silhouette"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    for n in list(N):
+        if n.type == 'BSDF_PRINCIPLED': N.remove(n)
+    e = N.new('ShaderNodeEmission'); e.inputs['Color'].default_value = (*srgb(hexc), 1); e.inputs['Strength'].default_value = strength
+    tr = N.new('ShaderNodeBsdfTransparent'); amt = N.new('ShaderNodeValue'); amt.name = 'AMT'; amt.outputs[0].default_value = 0.0
+    lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+    mr = N.new('ShaderNodeMapRange'); L.new(lw.outputs['Facing'], mr.inputs['Value']); mr.inputs['From Min'].default_value = 0.62
+    mr.inputs['From Max'].default_value = 0.92            # only the grazing (silhouette) band of the shell glows
+    mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'
+    L.new(mr.outputs['Result'], mu.inputs[0]); L.new(amt.outputs[0], mu.inputs[1])
+    mx = N.new('ShaderNodeMixShader'); L.new(mu.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], N['Material Output'].inputs[0]); return m
+def outline(objs, name, hexc, f0, f1, thick=0.0012, fade=18):
+    """client rule Dec 28: the subject's OWN outline glows (keeps its colours), only while the VO names it, ~0.3 s fades"""
+    m = outline_mat(name + 'Mat', hexc)
+    key_amt(m, [(1, 0.0), (f0, 0.0), (f0 + fade, 1.0), (f1 - fade, 1.0), (f1, 0.0)])
+    hs = []
+    for i, src in enumerate(objs):
+        o = OB.new(f'{name}{i:02d}', src.data); C_DEV.objects.link(o)
+        o.parent = src.parent; o.parent_type = src.parent_type
+        if src.parent_type == 'BONE': o.parent_bone = src.parent_bone
+        o.matrix_parent_inverse = src.matrix_parent_inverse.copy(); o.matrix_basis = src.matrix_basis.copy()
+        if src.animation_data and src.animation_data.action:
+            o.animation_data_create(); o.animation_data.action = src.animation_data.action
+        for md in src.modifiers:
+            if md.type == 'BEVEL':
+                b = o.modifiers.new(md.name, 'BEVEL'); b.width = md.width; b.segments = md.segments
+        dp = o.modifiers.new('Hull', 'DISPLACE'); dp.direction = 'NORMAL'; dp.mid_level = 0.0; dp.strength = thick
+        if not o.material_slots:
+            o.data.materials.append(m)
+        for sl in o.material_slots: sl.link = 'OBJECT'; sl.material = m
+        o.visible_shadow = False
+        hide_ranges(o, [(f0 - 1, f1 + 1)]); hs.append(o)
+    return hs
 YEL = '#FFE23A'; RED = '#FF2B3B'; CYAN = '#3FE6FF'; GREEN = '#4CFF7A'
 
 # ---------------------------------------------------------------- tray: 3 rows of 10 keys + 2 magnets + logo (on the Mayo towel)
@@ -50,18 +86,22 @@ def decal(name, loc, rot, w, parent=None, coll_=C_DEV):
     o.data.materials.append(m); link_to(o, coll_)
     if parent: o.parent = parent
     o.location = loc; o.rotation_euler = rot; return o
-decal('Logo_Towel', (-1.035, -0.646, tz + 0.0008), (0, 0, 0), 0.125, None, C_PR)
-# row pings on "30 metal keys", magnet rings on "two magnets"
+# director audit Dec 28: no logos on props (towel decal removed; the gantry decal is deleted in film.py)
+# highlights (client rule Dec 28: no rings; the subject's own outline glows while the VO names it)
 for r_, f0 in enumerate((1312, 1330, 1348)):
-    ring(f'Dev_Row{r_}', 0.5, 0.0016, YEL, f0, 1398, loc=V((-0.949, -0.455 - r_ * 0.062, tz + 0.006)), sx=0.375, sy=0.062)
-for i, m_ in enumerate(TRAY_MAGS):
-    ring(f'Dev_Mag{i}', 0.024, 0.0018, YEL, 1398 + i * 8, 1446, loc=m_.location + V((0, 0, 0.006)))
+    outline(TRAY_KEYS[r_ * 10:(r_ + 1) * 10], f'Dev_RowGlow{r_}', YEL, f0, 1398, thick=0.006)
+outline(TRAY_MAGS, 'Dev_MagGlow', YEL, 1398, 1446, thick=0.005)
 # ---------------------------------------------------------------- stage rings
-ring('Dev_TipRing', 0.016, 0.0012, CYAN, 400, 446, loc=V((0, 0, -0.004)), parent=TIP)
-ring('Dev_PileRing', 0.072, 0.003, YEL, 570, 632, loc=PC + V((0, -0.012, 0.0)), normal=(0, -1, 0))
-for i, u in enumerate(ULC):
-    ring(f'Dev_UlcRing{i}', 0.016, 0.0013, RED, 668 + i * 8, 756, loc=u.location + V((0, -0.004, 0)), normal=(0, -1, 0))
-ring('Dev_JawRing', 0.014, 0.0011, CYAN, 945, 992, loc=V((0, 0, 0.012)), parent=TIP)
+outline([TIP], 'Dev_TipGlow', CYAN, 400, 446, thick=0.0010)
+outline(PILE, 'Dev_PileGlow', YEL, 572, 632, thick=0.0010)
+outline(ULC, 'Dev_UlcGlow', RED, 668, 756, thick=0.0008)
+outline([j for (jp, j, sgn) in JAW], 'Dev_JawGlow', CYAN, 945, 992, thick=0.0006)
+# story order: the ulcers form as the VO says "started damaging" (scale up f650-680), not before
+for u in ULC:
+    s0 = u.scale.copy()
+    for f, k in ((1, 0.0), (650, 0.0), (680, 1.0)):
+        u.scale = (s0.x * max(k, 0.001), s0.y * max(k, 0.001), s0.z * max(k, 0.001)); u.keyframe_insert('scale', frame=f)
+    u.scale = s0
 # dashed incision line across the stage belly (appears dash by dash on "cutting him open", then breaks away)
 bvb = BVHTree.FromObject(STG['Main_Shirt'], bpy.context.evaluated_depsgraph_get())
 dash_m = glow_mat('Dev_DashMat', RED, 7.0); key_amt(dash_m, [(1, 0.0), (820, 0.0), (826, 1.0), (872, 1.0), (892, 0.0)])
@@ -76,11 +116,5 @@ for i in range(8):
     for f, s_ in ((f0, 0.01), (f0 + 4, 1.0), (872 + i * 2, 1.0), (886 + i * 2, 0.01)):
         d_.scale = (s_, s_, s_); d_.keyframe_insert('scale', frame=f)
     hide_ranges(d_, [(f0, 890 + i * 2)]); DASH.append(d_)
-# green ring round the flat belly on "single incision" (Spine bone, MAIN's front)
-sc.frame_set(1520); vl.update()
-spM = MRIG.matrix_world @ MRIG.pose.bones[P + 'Spine'].matrix
-fr_w = MR.matrix_world.to_3x3() @ V((1, 0, 0))
-GR = ring('Dev_BellyRing', 0.13, 0.0035, GREEN, 1500, 1570, loc=spM.translation + fr_w.normalized() * 0.15, normal=fr_w)
-vl.update()   # MAIN is still during S8 (no bone parent: it read the transform before the update)
 for l_ in [o for o in OB if o.type == 'LIGHT']:
     if not l_.name.startswith('ST_Scope'): l_.visible_camera = False
