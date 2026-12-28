@@ -151,3 +151,12 @@
   - Story order: MAIN (the doctor) is off screen until the VO says "so doctors created" (7.1 s). S03 is now her face
     from three angles (no doctor, no flat monitor diagram); the 6.3–7.1 s beat is her reaction; MAIN enters at 7.1 s.
   - Re-render restarted at 19:44: 729 preview frames → ETA ~22:30 UTC.
+
+## 22:30 UTC: v3 review caught a fault, fixing before push
+- Watched the assembled v3 (contact pages at 10 fps, whole film). Fault: the OR scene (10.1–15.8 s) and some exam shots showed an
+  empty tiled wall. Cause: in `shots.py` the story-order comment swallowed MAIN's OR / stool / office stances, so MAIN stayed at
+  the exam desk from f339 on. Fixed (one line), rebuilt (film_r17 → kids → film_r18), checked MAIN at the OR stool, test frames OK
+  (OR wide, dish pinch, coil carry, exam). Packaged pkg_r18.blend (98.4 MB).
+- Re-rendering the 302 affected preview frames (606–947, 1136–1165, 1213–1340, 1446–1549) on 2 workers, ~30 s/frame each,
+  ETA ≈ 23:45 UTC. Everything else on v3 checked fine (hook, outlines, kids, bedroom, office, moving smile ending + credit line).
+  v3 is NOT pushed until the re-rendered frames are watched.
