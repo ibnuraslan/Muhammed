@@ -65,7 +65,7 @@ def _wall_hit(c_, d_, start):
     for _ in range(12):
         hit, loc_, n_, _, ob_, _ = sc.ray_cast(dg_, p_, d_, distance=30.0)
         if not hit: return None
-        if ob_.name.startswith(('Main_', 'Dbl_', 'G1_', 'G2_', 'Sup', 'X_', 'Panel', 'Ring', 'Waveform')) or (ob_.parent and ob_.parent.type == 'ARMATURE') or ob_.name in ('FilmCam',):
+        if ob_.hide_render or ob_.name.startswith(('Main_', 'Dbl_', 'G1_', 'G2_', 'Sup', 'X_', 'Extra_', 'Panel', 'Ring', 'Waveform')) or (ob_.parent and ob_.parent.type == 'ARMATURE') or ob_.name in ('FilmCam',):
             p_ = loc_ + d_ * 0.02; continue
         return loc_, n_.normalized(), ob_.name
     return None
@@ -85,9 +85,9 @@ def wall_screen(name, img, f_in, f_out, anchor_fn, w=0.56, h=0.168):
     key_hide(sp, 1, True); key_hide(sp, f_in, False); key_hide(sp, f_out + 1, True)
     print('WALL_SCREEN', name, hit_, tuple(round(x, 2) for x in loc_)); return sp
 NRpos = lambda f: EYES(LEAD, f) + V((0, 0, 0.36))
-wall_screen('ScreenNotRecognized', 'panel_notrecognized.png', 3800, 3905, lambda f: EYES(LEAD, f) + V((0, 0, 0.32)))
+pass   # v203: placed by mcu_pass.py after the final camera: ScreenNotRecognized'
 VPpos = lambda f: EYES(DBL, f) + V((0, 0, 0.36))
-wall_screen('ScreenVerified', 'panel_verified.png', 5262, 5340, lambda f: EYES(DBL, f) + V((0, 0, 0.32)))
+pass   # v203: placed by mcu_pass.py after the final camera: ScreenVerified'
 MPpos = lambda f: EYES(DBL, 1915) + V((0, 0, 0.22))
 panel('PanelMatch', 'panel_match.png', 0.36, 0.094, MPpos, 1912, 1955, face_fn=toward_cam(MPpos))
 LSv = lambda d: (lambda f, d=V(d): (sc.frame_set(f), LAPS.matrix_world @ d)[1])

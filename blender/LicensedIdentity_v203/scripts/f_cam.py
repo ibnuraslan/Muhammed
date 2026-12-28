@@ -35,7 +35,7 @@ print('SAMPLED')
 # v203 director audit: every face close-up becomes a medium close-up at 50-65 mm (head to mid-chest, ~0.85 m of frame
 # height; sensor 36 mm on the 1920 px side -> d = 0.425 * lens / 18). No eye-only or wide-lens face shots. The camera is
 # pulled back along its own line of sight; a wall or prop behind it shortens the pull and the lens follows (min 40 mm).
-MCU_LOG = []
+MCU_LOG = []; CLEAR_HITS = []
 def _faces(f):
     out = []
     for a_ in ACT.values():
@@ -48,11 +48,11 @@ def _clear(o_, d_, dist_):
     while left > 0:
         hit, loc_, _, _, ob_, _ = sc.ray_cast(dg_, p_, d_, distance=left)
         if not hit: return dist_
-        if ob_ and (ob_.name.startswith(('Main_', 'Dbl_', 'G1_', 'G2_', 'Sup', 'X_')) or ob_.parent and ob_.parent.type == 'ARMATURE'):
+        if ob_ and (ob_.hide_render or ob_.name.startswith(('Main_', 'Dbl_', 'G1_', 'G2_', 'Sup', 'X_', 'Extra_')) or ob_.parent and ob_.parent.type == 'ARMATURE'):   # hidden templates (Extra_*) sit at the origin
             step_ = (loc_ - p_).length + 0.01; p_ = p_ + d_ * step_; left -= step_; continue
-        return max(0.0, (loc_ - o_).length - 0.12)
+        CLEAR_HITS.append(ob_.name); return max(0.0, (loc_ - o_).length - 0.12)
     return dist_
-for i_, smp in enumerate(ALL):
+for i_, smp in (enumerate(ALL) if os.environ.get('LI_MCU_INCAM') else []):   # v203: the MCU rule runs as a post-pass (mcu_pass.py) on the built film
     new = []
     for (f, loc, tgt, lens, fs) in smp:
         fc = [e for _, e in _faces(f) if (e - tgt).length < 0.30]
@@ -65,11 +65,12 @@ for i_, smp in enumerate(ALL):
                 tg = V((eye.x, eye.y, eye.z - 0.12)); dv = (loc - tg); dv.z = max(min(dv.z, 0.35 * dv.length), -0.25 * dv.length)
                 dv = dv.normalized(); free = _clear(tg, dv, need)
                 if free < need: L = max(40.0, min(65.0, 18.0 * free / 0.425)); need = min(need, max(free, 0.6))
-                MCU_LOG.append((f, round(d0, 2), round(lens), round(need, 2), round(L)))
+                MCU_LOG.append((f, round(d0, 2), round(lens), round(need, 2), round(L), round(free, 2), tuple(round(x, 2) for x in dv)))
                 loc, tgt, lens = tg + dv * need, tg, L
         new.append((f, loc, tgt, lens, fs))
     ALL[i_] = new
-print('MCU_RULE', len(MCU_LOG), MCU_LOG[:12])
+import collections as _co
+print('MCU_RULE', len(MCU_LOG), MCU_LOG[:12]); print('MCU_CLEAR_HITS', _co.Counter(CLEAR_HITS).most_common(15))
 # key: per framing PCHIP over samples, handheld drift, whip swing at the joins
 rng = random.Random(77)
 prev_e = None; JOINS = []
@@ -79,7 +80,7 @@ for i, smp in enumerate(ALL):
     if len(xs) < 2: xs = [xs[0], xs[0] + 1]; smp = [smp[0], smp[0]]
     cl = [pchip(xs, [s[1][j] for s in smp]) for j in range(3)]; ct = [pchip(xs, [s[2][j] for s in smp]) for j in range(3)]
     cL = pchip(xs, [s[3] for s in smp]); cF = pchip(xs, [s[4] for s in smp])
-    swing_out = rng.choice((-1, 1)) * math.radians(12)   # v203: half the whip (24 deg landed on bare walls); swing_in = -swing_out
+    swing_out = rng.choice((-1, 1)) * math.radians(12); swing_in = -swing_out   # v203: half the whip (24 deg landed on bare walls)
     PORTAL = any(abs(f1 - p) <= 4 for p in (316, 703, 1630, 1815, 1955, 2090, 2502, 5955, 6005))
     PORTAL_IN = any(abs(f0 - 1 - p) <= 4 for p in (316, 703, 1630, 1815, 1955, 2090, 2502, 5955, 6005))
     for f in range(f0, f1 + 1):

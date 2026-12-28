@@ -519,16 +519,16 @@ ck(2201, rel(EA, (-0.08, -0.52, -0.20)), rel(EA, (0, 0, -0.06)), 55, 2.8)   # v2
 ck(2245, rel(EA, (-0.05, -0.47, -0.18)), rel(EA, (0, 0, -0.06)), 58, 2.8)
 # v203 director audit: the bulletin was full-screen ~2.5 s. Now <= 1 s inserts that keep the laptop bezel in frame,
 # intercut with MAIN's reaction.
-ck(2246, lambda f: LSC(f) + LSN(f) * 0.34, LSC, 42, 8)                                              # bulletin insert 1
-ck(2290, lambda f: LSC(f) + LSN(f) * 0.30, LSC, 45, 8)
+ck(2246, rel(EA, (0.18, 0.16, 0.10)), LSC, 45, 8)                                                   # bulletin insert 1: over his shoulder, the laptop in his hands
+ck(2290, rel(EA, (0.16, 0.14, 0.09)), LSC, 48, 8)
 ck(2291, rel(EA, (0.25, -0.50, -0.10)), rel(EA, (0, 0, -0.06)), 55, 2.8)                            # his reaction
 ck(2320, rel(EA, (0.20, -0.48, -0.10)), rel(EA, (0, 0, -0.06)), 58, 2.8)
 ck(2321, lambda f: LSC(f) + LSN(f) * 0.26 + V((0.06, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 52, 8)   # his photo on it
 ck(2345, lambda f: LSC(f) + LSN(f) * 0.22 + V((0.07, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 55, 8)
 ck(2346, rel(EA, (0.40, -0.45, -0.08)), rel(EA, (0, 0, -0.05)), 50, 2.8)                      # arc to his face, hand over mouth
 ck(2395, rel(EA, (-0.10, -0.62, -0.06)), rel(EA, (0, 0, -0.05)), 55, 2.8)
-ck(2396, lambda f: LSC(f) + LSN(f) * 0.34, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # WANTED insert
-ck(2430, lambda f: LSC(f) + LSN(f) * 0.30, lambda f: LSC(f) + V((-0.02, 0, -0.01)), 48, 8)
+ck(2396, rel(EA, (0.18, 0.16, 0.10)), lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # WANTED insert, over his shoulder
+ck(2430, rel(EA, (0.16, 0.14, 0.09)), lambda f: LSC(f) + V((-0.02, 0, -0.01)), 48, 8)
 ck(2431, rel(EA, (-0.20, -0.52, -0.12)), rel(EA, (0, 0, -0.06)), 55, 2.8)                           # his reaction
 ck(2465, rel(EA, (-0.15, -0.48, -0.12)), rel(EA, (0, 0, -0.06)), 58, 2.8)
 ck(2466, rel(EA, (0.30, -0.40, -0.02)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # eyes wide -> slam (lid wipes the lens)
@@ -1144,7 +1144,7 @@ ck(5986, TD((0.0, -0.06, 0.08)), TD((0, 0.05, 0)), 55, 8)
 ck(6005, TD((0.0, -0.02, 0.03)), TD((0, 0.07, 0)), 55, 8)
 # ending (v203, client rule Dec 28: no logo/end card): stay inside the ring on the stranger as the flashes fire and the
 # scan builds his new face; a slow push in to the end of the film (credit line over the last 2 s of this shot).
-ck(6006, lambda f: LOC(BO, 0.95, -0.60, 1.40), lambda f: LOC(BO, -0.10, 0.0, 1.10), 32, 4)
-ck(6060, lambda f: LOC(BO, 0.78, -0.46, 1.38), lambda f: LOC(BO, -0.10, 0.0, 1.14), 36, 4)
-ck(6113, lambda f: LOC(BO, 0.58, -0.32, 1.36), lambda f: LOC(BO, -0.10, 0.0, 1.20), 42, 4)
+ck(6006, lambda f: LOC(BO, 1.15, -0.80, 1.40), rel(eyes_of(EMP), (0, 0, -0.15)), 32, 4)   # whole head always in frame (it cut at the neck)
+ck(6060, lambda f: LOC(BO, 0.98, -0.66, 1.36), rel(eyes_of(EMP), (0, 0, -0.15)), 38, 4)
+ck(6113, lambda f: LOC(BO, 0.82, -0.55, 1.32), rel(eyes_of(EMP), (0, 0, -0.15)), 45, 4)
 print('CAMQ', len(CAMQ))
