@@ -38,6 +38,13 @@ These are the faults that failed review across the 45-film batch. A film that fa
 ## Credits
 - CC-BY credit line ONLY on a 2 s end card (or over the last 2 s of the final shot). Never mid-film.
 - Every film must have it.
+- SIZE (client, Dec 28): ONE small line, fontsize ≈ 0.008×H (≈15 px at 1080×1920), white @ 55% opacity,
+  soft shadow, ~60 px above the bottom edge. Never two lines, never caption-sized.
+
+## Physical logic (client, Dec 28)
+- Things must make physical sense: water flows where it is meant to go (no blocked pipe ends),
+  water level is the same for every object in a shot, cars drive forward with a visible driver,
+  nothing half-sunk or floating without reason.
 
 ## Audio
 - Peak ≤ -6 dB. SFX about 6 dB under the VO. No constant hiss, no looping SFX bed.
