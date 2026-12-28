@@ -28,8 +28,8 @@ def setf(f): sc.frame_set(int(f)); vl.update()
 B = {1: (1, 94), 2: (95, 240), 3: (241, 525), 4: (526, 641), 5: (642, 743), 6: (744, 894), 7: (895, 1047), 8: (1048, 1149),
      9: (1150, 1242), 10: (1243, 1482), 11: (1483, 1845), 12: (1846, 2157), 13: (2158, 2391), 14: (2392, FEND)}
 SH = {1: (1, 94), 2: (95, 240), 3: (241, 414), 31: (415, 525), 4: (526, 641), 5: (642, 743), 6: (744, 894), 7: (895, 1047),
-      8: (1048, 1149), 9: (1150, 1242), 10: (1243, 1482), 11: (1483, 1845), 12: (1846, 2157), 13: (2158, 2391), 14: (2392, 2499), 141: (2500, 2649), 142: (2650, FEND)}
-SET_KEYS = [(1, 1), (415, 2), (744, 3), (895, 4), (1150, 5), (1846, 6), (2158, 7), (2500, 6), (2650, 7)]   # director review: end on Christopher hugging his bear, then the end card
+      8: (1048, 1149), 9: (1150, 1242), 10: (1243, 1482), 11: (1483, 1845), 12: (1846, 2157), 13: (2158, 2391), 14: (2392, 2499), 141: (2500, FEND)}   # client rule Dec 28: NO end card; the film ends on the final action shot
+SET_KEYS = [(1, 1), (415, 2), (744, 3), (895, 4), (1150, 5), (1846, 6), (2158, 7), (2500, 6)]   # ends on Christopher hugging his bear (no end card, client rule Dec 28)
 for f, s in SET_KEYS:
     sc['setid'] = s; sc.keyframe_insert('["setid"]', frame=f)
 for fc in iter_fcurves(sc.animation_data.action):
@@ -676,7 +676,7 @@ Nl = M_LOGO.node_tree.nodes; Ll = M_LOGO.node_tree.links; Pl = Nl['Principled BS
 li = Nl.new('ShaderNodeTexImage'); li.image = bpy.data.images.load('/home/user/Muhammed/blender/assets/brand/DaKrasFilms_logo_white.png'); li.extension = 'CLIP'
 Ll.new(li.outputs['Color'], Pl.inputs['Base Color']); Ll.new(li.outputs['Alpha'], Pl.inputs['Alpha']); Pl.inputs['Roughness'].default_value = 0.6
 iw, ih = li.image.size
-LOGO = plane_obj('LogoStencil', 0.82, 0.82 * ih / iw, M_LOGO, C_FX)
+LOGO = plane_obj('LogoStencil', 0.82, 0.82 * ih / iw, M_LOGO, C_FX); LOGO.hide_render = True   # client rule Dec 28: no 'DA KRAS FILMS' title, ever (plain crate)
 upd()
 _c = LC.matrix_world.translation.copy(); _dir = LC.matrix_world.to_3x3() @ V((0, 1, 0)); _dir.z = 0; _dir.normalize()   # flat on the crate's real +Y face (no billboard)
 _half = lcd.y * 0.5
@@ -824,8 +824,8 @@ KIDB.location = (x6 + 1.0, 0.35, 0.0); KIDB.rotation_euler = (0, 0, r(KID_RZ_BED
 KHUG = OP(upperarmL=KH_UA[0], upperarmR=KH_UA[1], forearmL=KH_FA[0], forearmR=KH_FA[1], spine=(4, 0, 0), head=(6, 0, 0))
 KHUG2 = dict(KHUG); KHUG2['head'] = (2, 0, 12); KHUG2['spine1'] = (0, 0, 4)
 KLEAN = dict(KHUG); KLEAN['head'] = (-8, 0, 0); KLEAN['spine'] = (-3, 0, 0)
-for f, pz in ((1846, KHUG), (1897, KLEAN), (1960, KHUG2), (2010, KHUG), (2080, KHUG2), (2157, KHUG), (2500, KHUG), (2575, KHUG2), (2649, KHUG)): opose(KIDB, f, pz)
-show_tree(KIDB_OBJS, [(1846, 2157), (2500, 2649)])
+for f, pz in ((1846, KHUG), (1897, KLEAN), (1960, KHUG2), (2010, KHUG), (2080, KHUG2), (2157, KHUG), (2500, KHUG), (2560, KHUG2), (2620, KLEAN), (2680, KHUG2), (2730, KHUG), (FEND, KHUG2)): opose(KIDB, f, pz)   # he keeps moving (no 4 s still hold)
+show_tree(KIDB_OBJS, [(1846, 2157), (2500, FEND)])
 TEDDY = OB['teddy'] if 'teddy' in OB else None
 TED = OB['Teddy_bears'] if 'Teddy_bears' in OB else None
 TEDSRC = OB.get('teddy')
@@ -845,7 +845,7 @@ _tg = _ch + _fw * 0.12 + V((0, 0, -0.03))
 for _ in range(2):
     _c = sum((TB6.matrix_world @ V(b_) for b_ in TB6.bound_box), V()) / 8
     TB6.matrix_world.translation += (_tg - _c); upd()
-show_ranges(TB6, [(1846, 2157), (2500, 2649)])
+show_ranges(TB6, [(1846, 2157), (2500, FEND)])
 # paper tag on a ribbon: "Edward" struck through, "Winnie" written on (stroke reveal by a moving mask)
 FONT_H = os.path.join(AS, 'Caveat.ttf')
 def ink_text(name, body, size, loc, rot, parent=None, reveal=None, col='#14234A'):
@@ -869,7 +869,7 @@ TAG6.parent = TB6; TAG6.location = (0.0, -0.12 / TS, 0.05 / TS); TAG6.rotation_e
 T_ED = ink_text('TagEdward', 'Edward', 0.02, (0, 0.006, 0.0005), (0, 0, 0), TAG6, col='#3A3A44')
 T_STRIKE = ink_text('TagStrike', '~~~~~~~~', 0.02, (0, 0.006, 0.001), (0, 0, 0), TAG6, reveal=[(1, 0), (2000, 0), (2012, 1.05)], col='#14234A')
 T_WIN = ink_text('TagWinnie', 'Winnie', 0.022, (0, -0.012, 0.001), (0, 0, 0), TAG6, reveal=[(1, 0), (2008, 0), (2030, 1.05)], col='#14234A')
-for o in (TAG6, T_ED, T_STRIKE, T_WIN): show_ranges(o, [(1846, 2157), (2500, 2649)])
+for o in (TAG6, T_ED, T_STRIKE, T_WIN): show_ranges(o, [(1846, 2157), (2500, FEND)])
 # crayon drawing of the black bear on the wall: our own image (made from the v101 ink sketch, tinted crayon)
 DRAW = OB['BearDrawing']
 M_DRAW = bpy.data.materials.new('Drawing'); M_DRAW.use_nodes = True
@@ -966,7 +966,7 @@ Lst.new(lis.outputs['Color'], Pst.inputs['Base Color']); Lst.new(lis.outputs['Al
 STAMP = plane_obj('LogoStamp', 0.06, 0.06 * ih / iw, M_STAMP, C_FX); STAMP.location = PAGE_C + V((0.11, 0.175, 0.0015)); STAMP.rotation_euler = (0, 0, r(-4))
 for f, s_ in ((1, 0.01), (2639, 0.01), (2646, 1.2), (2652, 1.0)):
     STAMP.scale = (s_, s_, 1); STAMP.keyframe_insert('scale', frame=f)
-show_ranges(STAMP, [(2639, FEND)])
+show_ranges(STAMP, [(FEND + 5, FEND + 6)])   # client rule Dec 28: no logo, ever
 # ghost silhouette of the soldier (cyan, translucent) rising from the page on "real zoo animal" (f2412-2550)
 M_GHOST = bpy.data.materials.new('Ghost'); M_GHOST.use_nodes = True
 Ng = M_GHOST.node_tree.nodes; Lg = M_GHOST.node_tree.links
@@ -1335,8 +1335,8 @@ ck(14, 2499, PCN + V((-0.42, 0.08, 0.36)), PCN + V((0, 0, 0.04)), 38, 8)
 ck(141, 2500, KB + V((0.25, -1.65, 1.15)), KHD(2500) + V((0, 0, -0.12)), 34, 4, KHD(2500))   # ending: Christopher hugging his bear, push in to his face
 ck(141, 2575, KB + V((0.2, -1.35, 1.1)), KHD(2575) + V((0, 0, -0.08)), 38, 3.2, KHD(2575))
 ck(141, 2649, KB + V((0.15, -1.08, 1.05)), KHD(2649) + V((0, 0, -0.05)), 44, 2.8, KHD(2649))
-ck(142, 2650, WN + V((0.03, -0.2, 0.42)), WN, 42, 8)
-ck(142, FEND, WN + V((0.027, -0.18, 0.378)), WN + V((0.005, 0, 0)), 43, 8)   # gentle push only: 'Winnie' + the stamp stay whole in frame
+ck(141, 2710, KB + V((0.05, -0.92, 1.02)), KHD(2710) + V((0, 0, -0.04)), 48, 2.8, KHD(2710))   # the push continues to the last frame
+ck(141, FEND, KB + V((-0.05, -0.85, 1.0)), KHD(FEND) + V((0, 0, -0.03)), 50, 2.8, KHD(FEND))
 
 def key_camera():
     prev = None; cuts = set()
