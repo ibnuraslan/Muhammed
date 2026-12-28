@@ -12,7 +12,8 @@ dec() { # seg start first last
   ffmpeg -v error -i $1 -start_number 0 $X/i_%04d.png
   for p in $X/i_*.png; do i=$(basename $p .png); i=$((10#${i#i_})); f=$(($2 + 2 * i)); [ $f -ge $3 ] && [ $f -le $4 ] && ffmpeg -v error -y -i $p -q:v 2 $F/f_$(printf %04d $f).jpg; done
   rm -f $X/i_*.png; }
-dec $HERE/../WTF-009_v201/segments/seg_505_1007.mkv 505 495 699
+dec $HERE/../WTF-009_v201/segments/seg_1_503.mkv 1 495 503
+dec $HERE/../WTF-009_v201/segments/seg_505_1007.mkv 505 505 699
 dec $HERE/../WTF-009_v201/segments/seg_505_1007.mkv 505 777 865
 dec $HERE/../WTF-009_v201/segments/seg_1009_1511.mkv 1009 1019 1509
 rm -rf $X

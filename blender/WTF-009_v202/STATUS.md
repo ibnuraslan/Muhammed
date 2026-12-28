@@ -25,3 +25,16 @@ Render: package md5 2fd3f508…; only the changed ranges are re-rendered; A2/A3/
 This container renders ~2× slower than on Dec 24 (v201 itself now 33 s/frame at 540×960), so: one helper (337–493 + 701–776) running,
 two helpers refused by the session limit (messages stored), the build session renders 1–336, 867–1018, 1511–2014 in a chain
 (skipping any range a helper pushes first). ETA ≈ 00:30 UTC Dec 29.
+
+## 22:55 UTC Dec 28: preview + 2K done
+- All 1007 preview frames assembled (new v202 renders from the helpers and this session; A2/A3/S6 reused from v201, identical).
+  Fixes found by watching the renders and re-rendered: OLDER's hand on his throat (now on the chest, P1/P2 reframed on his right side),
+  6× sign labelling the wrong tube (tube roles swapped: robot tube at the back, 6× right above it; 1× above the medicine-only tube),
+  S5 framing (MAIN at the edge, ring past the lens → higher, wider camera), S7 opening torso-only for 0.4 s (camera keeps his head).
+- **Watched start to finish at 4 fps** on the final preview (and every frame of each range as it came in) against MASTER_CHECKLIST.
+- Checks: limb check MAIN 0 / OLDER 0; style gate PASS 4/5 (contrast 0.167 the only low metric); audio peak −6.4 dBFS, 4 kHz highpass
+  mean −42.5 dB; no logos, no rings/circles, no end card; one small CC-BY line over the last 2 s; ending on MAIN with the camera moving;
+  story order matches the VO (patient appears on "blood clot", ring on "magnets", 6× on "six", 1× on "medication alone").
+- Known, for review: the 6× is half-covered by MAIN's pointing hand for ~0.3 s (~f1871); the six robots overlap at the needle tip for
+  ~0.4 s (small, unchanged from v201); OLDER's shirt hem shows a jagged edge at the bottom of P2.
+- Package md5 088da521…; render check: factory-startup load OK, everything packed.
