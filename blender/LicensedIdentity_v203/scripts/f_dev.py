@@ -22,7 +22,11 @@ def ring(name, loc, normal, radius, col, f_in, f_out, minor=0.004, strength=10.0
     if parent: o.parent = parent; o.location = loc; o.rotation_euler = (0, 0, 0)
     else: o.location = loc; o.rotation_euler = V(normal).to_track_quat('Z', 'Y').to_euler()
     o.visible_shadow = False
-    pop(o, f_in, 7, f_out=f_out, over=1.2)
+    # client rule Dec 28: the outline fades in and out over ~0.3 s (18 frames), no pop/scale, only while the VO names it
+    E = cu.materials[0].node_tree.nodes['E'].inputs['Strength']; fd = 18
+    for f_, v_ in ((f_in - 1, 0.0), (f_in + fd, strength), (max(f_in + fd, f_out - fd), strength), (f_out, 0.0)):
+        E.default_value = v_; E.keyframe_insert('default_value', frame=f_)
+    key_hide(o, 1, True); key_hide(o, f_in - 1, False); key_hide(o, f_out + 1, True)
     return o
 def at(o, f, d=(0, 0, 0)): sc.frame_set(f); return o.matrix_world @ V(d)
 def nrm(o, f): sc.frame_set(f); return (o.matrix_world.to_3x3() @ V((0, 0, 1))).normalized()
