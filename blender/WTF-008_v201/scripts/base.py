@@ -287,6 +287,7 @@ def tube(name, pts, r, m, coll_=CC, res=20):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 6; cu.resolution_u = res
     sp = cu.splines.new('BEZIER'); sp.bezier_points.add(len(pts) - 1)
     for b, p in zip(sp.bezier_points, pts): b.co = p; b.handle_left_type = b.handle_right_type = 'AUTO'
+    cu.use_fill_caps = True
     o = OB.new(name, cu); coll_.objects.link(o); cu.materials.append(m); return o
 COLON_Z = 0.66
 colon = tube('Colon', [SC0 + AB + V((x, 0.0, COLON_Z + 0.01 * math.sin(x * 9))) for x in (-0.32, -0.15, 0.0, 0.15, 0.32)], 0.075, M_COL)
@@ -328,18 +329,18 @@ OB['Cyc'].location = SC0 + V((0.6, 0.4, 0))
 
 # ================================================================== Set L: the scope's view (S6/S10 monitor image is rendered from it)
 L0 = V((0, 60, 0)); sc['L0'] = L0; CL = coll('SET_L')
-M_WALL = mat('Lap_Wall', '#E58F8A', 0.25, sss=0.3, coat=0.6); noise_bump(M_WALL, 18, 0.4, '#C96B6B', 0.3)
+M_WALL = mat('Lap_Wall', '#A2454F', 0.35, sss=0.1, coat=0.8); noise_bump(M_WALL, 18, 0.3)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.6, segments=48, ring_count=24, location=L0); dome = bpy.context.active_object; dome.name = 'Lap_Dome'
 dome.data.materials.append(M_WALL); link(dome, CL); smooth(dome)
 for f_ in dome.data.polygons: f_.flip() if False else None
 rr = random.Random(11)
-M_LOOP = mat('Lap_Loop', '#F3A49B', 0.22, sss=0.3, coat=0.8); noise_bump(M_LOOP, 30, 0.2)
-M_FATL = mat('Lap_Fat', '#FFD660', 0.3, sss=0.2, coat=0.5); noise_bump(M_FATL, 25, 0.5)
+M_LOOP = mat('Lap_Loop', '#EE8C94', 0.18, sss=0.15, coat=0.9); noise_bump(M_LOOP, 30, 0.15)
+M_FATL = mat('Lap_Fat', '#F2C25A', 0.25, sss=0.1, coat=0.8); noise_bump(M_FATL, 25, 0.4)
 for k in range(9):
     a = k * 0.7; pts = [L0 + V((math.cos(a + j * 0.9) * 0.3, 0.15 + 0.1 * math.sin(j + k), -0.25 + 0.06 * k + 0.05 * math.sin(a + j))) for j in range(5)]
-    tube(f'Lap_Loop{k}', pts, 0.05 + 0.01 * (k % 3), M_LOOP if k % 4 else M_FATL, CL)
-pl = bpy.data.lights.new('Lap_Light', 'SPOT'); pl.energy = 6; pl.spot_size = math.radians(70); pl.color = (1, 0.97, 0.92)
-plo = OB.new('Lap_Light', pl); CL.objects.link(plo); plo.location = L0 + V((0, -0.35, 0.05)); plo.rotation_euler = (math.radians(90), 0, 0)
+    tube(f'Lap_Loop{k}', pts, 0.05 + 0.01 * (k % 3), M_FATL if k == 4 else M_LOOP, CL)
+pl = bpy.data.lights.new('Lap_Light', 'SPOT'); pl.energy = 5; pl.spot_size = math.radians(90); pl.shadow_soft_size = 0.03; pl.color = (1, 0.97, 0.92)
+plo = OB.new('Lap_Light', pl); CL.objects.link(plo); plo.location = L0 + V((0.03, -0.36, 0.06)); plo.rotation_euler = (math.radians(86), 0, 0)
 
 # ================================================================== tray + ruler (S11) on the Mayo tray
 tt = sc['TRAY_TOP']; MY = V(sc['MAYO'])

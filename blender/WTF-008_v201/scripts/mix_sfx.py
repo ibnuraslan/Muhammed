@@ -39,7 +39,7 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
 C = []
 # WTF-008 cues (film frames @60 fps, built to the client VO, no retime). Visible source only (client rule).
 C += [(f, 'beep', -32) for f in list(range(1060, 1180, 50)) + list(range(1340, 1499, 50))]      # vitals monitor in frame (OR shots)
-C += [(91, 'pop', -24), (401, 'pop', -24), (439, 'pop', -23), (1181, 'pop', -25), (1503, 'pop', -23), (1540, 'pop', -23),
+C += [(91, 'pop', -24), (401, 'pop', -24), (439, 'pop', -23), (1125, 'pop', -25), (1503, 'pop', -23), (1540, 'pop', -23),
       (1625, 'pop', -21)]                                                    # on-screen graphics appearing
 C += [(14, 'cloth', -26), (600, 'cloth', -28), (648, 'cloth2', -28), (680, 'cloth', -30), (770, 'cloth2', -26), (830, 'cloth', -28),
       (1276, 'cloth', -27), (2160, 'cloth2', -28)]                                               # body moves (lean, nods, roll, head shake)
@@ -47,7 +47,8 @@ C += [(694, 'click', -34)]                                                      
 C += [(265, 'roll', -24, 1.0, 1.9), (268, 'hum', -29, 0.0, 1.9), (1400, 'roll', -24, 1.0, 1.5), (1402, 'hum', -29, 0.0, 1.6)]   # gantry rolls
 C += [(1055, 'click', -24), (1075, 'metal', -32, 0.0, 0.8)]                                     # trocar / scope slides in
 C += [(900, 'metal', -30, 0.0, 1.0), (1930, 'click', -22), (1965, 'metal', -26, 0.0, 0.9), (2005, 'metal', -29, 0.2, 0.7)]   # needle / grasper
-C += [(1641, 'whoosh2', -24), (882, 'whoosh2', -25), (2201, 'whoosh', -26)]                    # camera push-ins on a cut
+C += [(1641, 'whoosh2', -24), (882, 'whoosh2', -25)]
+C += [(1566, 'cloth', -27), (2186, 'cloth2', -30)]                                              # v7: pointing arm, she stirs awake                    # camera push-ins on a cut
 for c in C: cue(*c)
 pk = np.abs(mix).max()
 if pk > 0.98: mix *= 0.98 / pk

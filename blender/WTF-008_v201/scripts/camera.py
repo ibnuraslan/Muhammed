@@ -25,40 +25,48 @@ SHOTS = [
     [(255, V((-2.75, -2.05, 2.45)), V((0.0, 0.50, 1.00)), 34), (400, V((-2.55, -1.65, 2.30)), V((0.0, 0.45, 1.00)), 34)],
     # v3 S3a f401-460: day 1 / day 2 on the boom monitor over MAIN's shoulder, camera moving (arrow on "moved" f439)
     [(401, V((-1.08, -0.74, 1.58)), BC + V((0, 0, -0.16)), 48), (460, V((-0.98, -0.44, 1.58)), BC + V((0, 0, -0.13)), 56)],
-    # v3 S3b f461-566: MAIN's reaction MCU (glance to the patient, squint back), push in
-    [(461, V((0.28, 0.67, 1.64)), MH(-0.72, 0.55), 50), (566, V((0.02, 0.63, 1.63)), MH(-0.72, 0.55), 50)],
+    # v7 S3b f461-566: low 3/4 from his left-front; he leans toward the monitor (audit #1: varied reaction angles)
+    [(461, V((-0.02, 1.32, 1.48)), MH(-0.72, 0.55) + V((0.06, 0, -0.06)), 42), (566, V((-0.12, 1.20, 1.50)), MH(-0.72, 0.55) + V((0.06, 0, -0.05)), 46)],
     # S4a: needle in the hoop (macro) -> pull back to the seated woman
     [(567, LAPV + V((0.06, -0.24, 0.10)), LAPV + V((0.03, -0.01, 0.01)), 60), (600, LAPV + V((0.10, -0.50, 0.20)), LAPV + V((0, 0, 0.08)), 50),
      (650, V((H0.x + 0.45, H0.y - 1.05, 1.02)), V((H0.x + 0.08, H0.y + 0.42, 0.78)), 38), (712, V((H0.x + 0.38, H0.y - 0.98, 1.00)), V((H0.x + 0.06, H0.y + 0.42, 0.78)), 38)],
-    # S4b: she lies asleep on the sofa, seen over the coffee table: face + the needle on the seat front in one frame; gentle push
-    [(713, V((H0.x - 0.40, H0.y - 0.95, 1.15)), V((H0.x - 0.36, H0.y + 0.40, 0.52)), 32), (881, V((H0.x - 0.34, H0.y - 0.68, 0.98)), V((H0.x - 0.30, H0.y + 0.38, 0.50)), 34)],
+    # v7 S4b: over the coffee table: she lies on her back asleep, ROLLS onto the hoop + needle (f770-835), winces (f848); push to her face
+    [(713, V((H0.x - 0.40, H0.y - 0.95, 1.15)), V((H0.x - 0.36, H0.y + 0.40, 0.52)), 32), (820, V((H0.x - 0.36, H0.y - 0.80, 1.05)), V((H0.x - 0.30, H0.y + 0.38, 0.50)), 34),
+     (881, V((H0.x - 0.42, H0.y - 0.55, 0.86)), V((H0.x - 0.45, H0.y + 0.42, 0.56)), 40)],
     # S5: the skin section, push + small orbit, pull back at the end
     [(882, SC0 + V((0.12, -0.62, 0.97)), SC0 + V((0.03, 0.0, 0.87)), 50), (1015, SC0 + V((-0.05, -0.62, 1.00)), SC0 + V((0.06, 0.0, 0.88)), 50),
      (1045, SC0 + V((-0.06, -0.72, 1.00)), SC0 + V((0.05, 0.0, 0.88)), 50)],
-    # S6a: MAIN at the scope, from his instrument side (front-right)
-    [(1046, V((0.50, -0.95, 1.58)), V((-0.42, -0.06, 1.33)), 35), (1180, V((0.40, -0.85, 1.62)), V((-0.45, -0.04, 1.36)), 35)],
-    # S6b: monitor, the scope view sweeps; 8° arc
-    [(1181, mon(1.25, 0.10, 0.0), BC, 44), (1240, mon(1.12, -0.06, 0.0), BC, 44)],   # v4: trimmed to 1 s
-    # S6c: MAIN (masked) frowns, head shake
-    [(1241, V((0.12, 0.49, 1.64)), MH(-0.66, 0.02), 50), (1332, V((0.02, 0.44, 1.63)), MH(-0.66, 0.02), 50)],
+    # v7 S6a f1046-1110: the scope slides into the port on her draped abdomen, MAIN behind it (audit #3)
+    [(1046, V((0.48, -0.42, 1.30)), V((-0.32, -0.06, 1.30)), 33), (1110, V((0.40, -0.34, 1.32)), V((-0.33, -0.05, 1.32)), 36)],
+    # v7 S6m f1111-1180: the room monitor lights up with the scope view (f1125), MAIN in the left foreground
+    [(1111, V((-1.10, -0.78, 1.58)), BC + V((0, 0, -0.18)), 40), (1180, V((-1.00, -0.60, 1.58)), BC + V((0, 0, -0.15)), 46)],
+    # v7 S6b f1181-1240: the scope view sweeps, closer, still in the room ("couldn't find the needle")
+    [(1181, V((-0.98, -0.62, 1.60)), BC + V((0, 0, -0.10)), 50), (1240, V((-0.90, -0.50, 1.60)), BC + V((0, 0, -0.08)), 56)],
+    # v7 S6c f1241-1332: low angle, MAIN frowns and shakes his head
+    [(1241, V((0.12, 0.70, 1.36)), MH(-0.66, 0.02) + V((0, 0, -0.02)), 55), (1332, V((0.02, 0.62, 1.38)), MH(-0.66, 0.02), 55)],
     # S7a: the only wide, high 3/4 from the foot-right; drift down
     [(1333, V((1.85, -2.45, 2.35)), V((0.0, 0.25, 0.95)), 26), (1499, V((1.65, -2.20, 2.05)), V((0.0, 0.35, 0.98)), 26)],
     # S7b: monitor, X-rays at 3 angles, push
     [(1500, V((-1.10, -0.78, 1.58)), BC + V((0, 0, -0.16)), 46), (1560, V((-1.00, -0.62, 1.58)), BC + V((0, 0, -0.14)), 52)],   # v4: X-rays on the monitor in the room (1 s)
-    [(1561, V((0.28, 0.67, 1.64)), MH(-0.72, 0.55), 50), (1600, V((0.12, 0.64, 1.64)), MH(-0.72, 0.55), 50)],   # v4: MAIN reacts (90° view)
+    [(1561, V((0.05, 1.28, 1.60)), V((-0.52, 0.48, 1.50)), 32), (1600, V((0.0, 1.20, 1.60)), V((-0.50, 0.48, 1.50)), 34)],   # v7: MAIN points at the X-ray (profile)
     [(1601, V((-1.02, -0.70, 1.58)), BC + V((0, 0, -0.15)), 50), (1640, V((-0.92, -0.56, 1.58)), BC + V((0, 0, -0.12)), 58)],   # v4: FOUND, in the room
-    # S8: the abdomen section; push toward the needle, then down to the colon
-    [(1641, ABW + V((0.06, -1.05, 0.86)), ABW + V((0.0, 0.0, 0.80)), 40), (1757, ABW + V((-0.02, -0.62, 0.92)), ABW + V((-0.04, 0.0, 0.86)), 40),
-     (1831, ABW + V((0.04, -0.58, 0.78)), ABW + V((0.0, 0.0, 0.74)), 40), (1883, ABW + V((0.06, -0.62, 0.80)), ABW + V((0.0, 0.0, 0.76)), 40)],
-    # S9: macro on the port: the jaws grip the needle and draw it up out of the 5 mm opening
-    [(1884, ABW + V((0.06, -0.55, 1.10)), ABW + V((-0.07, 0.0, 1.00)), 45), (1935, ABW + V((0.02, -0.42, 1.00)), ABW + V((-0.07, 0.0, 0.95)), 45),
-     (2047, ABW + V((0.05, -0.55, 1.42)), ABW + V((-0.07, 0.0, 1.40)), 45)],
+    # v7 S8a f1641-1700: the abdomen section, the needle buried in the fat
+    [(1641, ABW + V((0.06, -1.05, 0.86)), ABW + V((0.0, 0.0, 0.80)), 40), (1700, ABW + V((0.02, -0.80, 0.90)), ABW + V((-0.03, 0.0, 0.84)), 40)],
+    # v7 S8m f1701-1750: cutaway, high angle: MAIN leans to the screen, wide-eyed (audit #4: a character every <=2 s)
+    [(1701, V((0.10, 0.08, 1.60)), MH(-0.72, 0.55) + V((0.06, 0, -0.05)), 46), (1750, V((0.0, 0.16, 1.61)), MH(-0.72, 0.55) + V((0.06, 0, -0.05)), 50)],
+    # v7 S8b f1751-1870: back in the section: "fatty tissue", then the colon (rim glow on "colon")
+    [(1751, ABW + V((-0.02, -0.66, 0.92)), ABW + V((-0.04, 0.0, 0.86)), 40), (1831, ABW + V((0.04, -0.58, 0.78)), ABW + V((0.0, 0.0, 0.74)), 40),
+     (1870, ABW + V((0.06, -0.60, 0.80)), ABW + V((0.0, 0.0, 0.76)), 40)],
+    # v7 S9m1 f1871-1915: MAIN at her draped abdomen with the instrument ("They removed")
+    [(1871, V((0.35, -0.65, 1.45)), V((-0.40, -0.05, 1.38)), 36), (1915, V((0.30, -0.58, 1.46)), V((-0.40, -0.04, 1.39)), 38)],
+    # v7 S9 f1916-2010: macro: the jaws grip the needle and draw it up the 5 mm port; the tissue stays in frame (audit #4b)
+    [(1916, ABW + V((0.04, -0.50, 1.06)), ABW + V((-0.07, 0.0, 1.02)), 45), (2010, ABW + V((0.06, -0.56, 1.12)), ABW + V((-0.07, 0.0, 1.06)), 45)],
+    # v7 S9m2 f2011-2047: MAIN draws the instrument up, relieved
+    [(2011, V((0.52, -0.12, 1.50)), V((-0.45, 0.0, 1.42)), 38), (2047, V((0.48, -0.05, 1.52)), V((-0.45, 0.0, 1.44)), 40)],
     # S10a: glide along the intact colon and loops (lime rim)
     [(2048, ABW + V((-0.22, -0.55, 0.66)), ABW + V((-0.10, 0.0, 0.62)), 40), (2170, ABW + V((0.26, -0.50, 0.62)), ABW + V((0.18, 0.0, 0.60)), 40)],   # v6: runs to the word 'intestines'
-    # S10b: MAIN, mask off, relieved smile + nod
-    [(2171, V((0.24, 0.66, 1.64)), MH(-0.72, 0.55), 50), (2200, V((0.06, 0.62, 1.63)), MH(-0.72, 0.55), 50)],
-    # S11: the needle on the tray beside the ruler (0-4 cm), MAIN beyond; 12° arc + push
-    [(2201, NT + V((0.11, -0.12, 0.13)), NT + V((0.012, 0.02, 0.0)), 70), (FEND, NT + V((-0.05, -0.11, 0.095)), NT + V((0.012, 0.02, 0.0)), 80)],   # v4: ~35° orbit + push
+    # v7 ENDING f2171-2300: she wakes with a relieved smile, MAIN beside her leaning in, camera orbit (audit #6; credit over the last 2 s)
+    [(2171, V((0.62, 0.30, 1.46)), V((-0.32, 0.78, 1.33)), 30), (FEND, V((0.58, 0.80, 1.46)), V((-0.28, 0.82, 1.30)), 32)],
 ]
 for shot in SHOTS:
     for f, loc, t, lens in shot:

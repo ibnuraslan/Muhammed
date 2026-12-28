@@ -38,4 +38,4 @@
 [v36][37:v]overlay=0:0:enable='between(t,34.120,34.599)'[v37];
 [v37][38:v]overlay=0:0:enable='between(t,34.600,35.739)'[v38];
 [v38][39:v]overlay=0:0:enable='between(t,35.740,37.159)'[v39];
-[v39][40:v]overlay=0:0:enable='between(t,36.667,38.330)'[v40]
+[v39][40:v]overlay=0:0:enable='between(t,36.330,38.330)'[v40]

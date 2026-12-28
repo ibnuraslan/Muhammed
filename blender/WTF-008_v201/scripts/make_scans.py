@@ -62,32 +62,19 @@ def frame(title, sub=None, accent=CYAN):
     return im, d
 
 NEED1 = (0.43, 0.42, 28); NEED2 = (0.47, 0.60, 34)     # day 1 (higher), day 2 (moved further down)
+# client rule Dec 28: no HUD label pills / text labels / rings on screens. The change is shown ONLY by the needle's own outline
+# glowing neon (found=True draws the yellow edge glow). The screen keeps a plain header line (monitor UI).
 
 def scan_d1(ruler=False):
-    im, d = frame('ABDOMEN  CT', 'DAY 1')
-    p, ends = body_panel(820, 1380, NEED1); im.paste(p, (40, 170))
-    if ruler:
-        (x0, y0), (x1, y1) = ends; x0 += 40; x1 += 40; y0 += 170; y1 += 170
-        ox = 70; d.line((x0 + ox, y0, x1 + ox, y1), fill=YEL, width=8)
-        for (x, y) in ((x0, y0), (x1, y1)): d.line((x + ox - 22, y, x + ox + 22, y), fill=YEL, width=8)
-        d.rounded_rectangle(((x0 + x1) / 2 + ox + 30, (y0 + y1) / 2 - 42, (x0 + x1) / 2 + ox + 250, (y0 + y1) / 2 + 42), radius=18, fill=YEL)
-        d.text(((x0 + x1) / 2 + ox + 140, (y0 + y1) / 2), '4 cm', font=font(FB, 60), fill=(20, 20, 20), anchor='mm')
+    im, d = frame('ABDOMEN CT', None)
+    p, ends = body_panel(820, 1380, NEED1, found=ruler); im.paste(p, (40, 170))
     return im
 
 def compare(arrow=1.0):
-    im, d = frame('ABDOMEN  CT', 'DAY 1 / DAY 2', RED)
-    for i, (nd, lab) in enumerate(((NEED1, 'DAY 1'), (NEED2, 'DAY 2'))):
-        p, ends = body_panel(420, 1100, nd, squeeze=1.0); x = 20 + i * 440; im.paste(p, (x, 230))
-        d.rounded_rectangle((x + 110, 150, x + 310, 214), radius=14, fill=(255, 255, 255) if i == 0 else RED)
-        d.text((x + 210, 182), lab, font=font(FB, 42), fill=(20, 20, 20) if i == 0 else (255, 255, 255), anchor='mm')
-        if i == 0: y1 = 230 + nd[1] * 1100
-    # dotted guide from day 1 height across, then the red arrow down to day 2
-    yA = 230 + NEED1[1] * 1100; yB = 230 + NEED2[1] * 1100; xB = 460 + NEED2[0] * 420
-    for xx in range(int(20 + NEED1[0] * 420 + 30), int(xB), 26): d.line((xx, yA, xx + 12, yA), fill=YEL, width=5)
-    if arrow > 0:
-        ya = yA + (yB - yA - 40) * arrow; xa = xB + 70
-        d.line((xa, yA, xa, ya), fill=RED, width=14); d.polygon(((xa - 30, ya), (xa + 30, ya), (xa, ya + 46)), fill=RED)
-    d.text((W / 2, 1420), 'NEEDLE MOVED LOWER', font=font(FB, 56), fill=RED, anchor='mm')
+    im, d = frame('ABDOMEN CT', None, RED)
+    for i, nd in enumerate((NEED1, NEED2)):
+        p, ends = body_panel(420, 1100, nd, squeeze=1.0, found=(i == 1 and arrow > 0), glow=(i == 1 or arrow == 0))
+        x = 20 + i * 440; im.paste(p, (x, 230))
     return im
 
 def xr(angle, found=False):
@@ -95,8 +82,6 @@ def xr(angle, found=False):
     sq = math.cos(math.radians(angle)) * 0.55 + 0.45
     nd = (0.5 + (NEED2[0] - 0.5) * sq, NEED2[1], NEED2[2] * sq + (1 - sq) * 70)
     p, _ = body_panel(820, 1300, nd, squeeze=sq, found=found, glow=found); im.paste(p, (40, 170))
-    # (angle dial removed: client rule Dec 28, no circles; the angle reads in the header)
-    d.text((60, 1490), 'FOUND: FAT LAYER BESIDE COLON' if found else 'SEARCHING...', font=font(FB, 40), fill=YEL if found else (200, 220, 240), anchor='lm')
     return im
 
 scan_d1().save(f'{OUT}/scan_d1.png'); scan_d1(True).save(f'{OUT}/scan_d1_ruler.png')

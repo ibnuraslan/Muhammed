@@ -76,7 +76,7 @@ for W, H in ((540, 960), (1440, 2560)):
     ImageDraw.Draw(im).text((x, y), CREDIT, font=font, fill=(255, 255, 255, 140))   # 55 % opacity
     n = len(caps) + 1; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
     f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
-    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{(2201 - 1) / 60:.3f},{END_S:.3f})'[v{n}]"
+    g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{END_S - 2:.3f},{END_S:.3f})'[v{n}]"
     open(f, 'w').write(g)
 for a, b, t in caps: print(f"{a:6.2f}-{b:6.2f} {len(t.split())}w  {t}")
 print("CAPTIONS", len(caps), "words min/max", min(len(t.split()) for *_, t in caps), max(len(t.split()) for *_, t in caps), "widest px@540", wmax)
