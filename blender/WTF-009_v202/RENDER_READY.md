@@ -21,3 +21,7 @@ overrides those frames from jpg_337_493.tar in scripts/collect.sh; jpg_701_776.t
 solid "6×" sign (on a post right above it) reads against the clear background; "1×" stands above the front (medicine-only) tube.
 S7 f1511–2014 must be re-rendered from this package (split: 1511–1761, 1763–2014). jpg_1703_2014.tar (old S7) was removed.
 P1/P2 (387–493, 701–776) and 251–336 rendered from e427c506… are identical in this package.
+
+**Package update (md5 d07b7380fd33c8a1a2c6685f59fd1092):** S5 reframed (higher, wider camera from the far side: MAIN, console, patient and the ring closing
+around his chest all in frame). Only f867–1018 change: jpg_867_1018.tar must be re-rendered from this package. S7 renders from
+1a133d99… and P1/P2 / 251–336 renders from e427c506… are identical in this package.
