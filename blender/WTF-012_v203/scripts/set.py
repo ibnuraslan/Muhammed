@@ -256,11 +256,11 @@ def text3d(name, body, size, loc, rot=(math.radians(90), 0, 0), extrude=0.012, m
 # 1) the 200,000 count as 3D numbers mounted on the back wall above MAIN (no flat HUD)
 num_face = mat_basic('NumFace', '#ffffff', 0.3, emit=1.2, emit_col='#ffffff')
 num_side = mat_basic('NumSide', '#1aa6b8', 0.35)
-WALLX = float(os.environ.get('WALLX', '-0.55')); WALLZ = float(os.environ.get('WALLZ', '1.98'))
+WALLX = float(os.environ.get('WALLX', '-0.80')); WALLZ = float(os.environ.get('WALLZ', '2.06'))
 for nm, body in (('Num50k', '50,000'), ('Num120k', '120,000'), ('Num200k', '200,000')):
-    t = text3d(nm, body, 0.13, (WALLX, 0.90, WALLZ), mat=num_face, mat_side=num_side)
+    t = text3d(nm, body, 0.105, (WALLX, 0.90, WALLZ), mat=num_face, mat_side=num_side)
     t.data.extrude = 0.025
-sub = text3d('NumSub', 'LIVING HUMAN BRAIN CELLS', 0.045, (WALLX, 0.90, WALLZ - 0.105), mat=num_face, mat_side=num_side)
+sub = text3d('NumSub', 'LIVING HUMAN BRAIN CELLS', 0.036, (WALLX, 0.90, WALLZ - 0.085), mat=num_face, mat_side=num_side)
 # 2) eye / ear / hand anatomy models on display stands beside the chip, each crossed out by a red 3D X on its word
 stand_m = bpy.data.materials['StandBlack']
 x_m = emit_mat('CrossRed', '#ff2a3c', 6.0)

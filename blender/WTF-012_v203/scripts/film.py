@@ -25,7 +25,8 @@ try:
     hm = bpy.data.materials['Main_Hair']; Nh = hm.node_tree.nodes; Lh = hm.node_tree.links; Ph = Nh['Principled BSDF']
     src = Ph.inputs['Base Color'].links[0].from_socket
     dk = Nh.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs['Factor'].default_value = 1.0
-    Lh.new(src, dk.inputs[6]); dk.inputs[7].default_value = (0.30, 0.28, 0.27, 1); Lh.new(dk.outputs[2], Ph.inputs['Base Color'])   # v203: hair reads near-black
+    Lh.new(src, dk.inputs[6]); dk.inputs[7].default_value = (0.16, 0.15, 0.15, 1); Lh.new(dk.outputs[2], Ph.inputs['Base Color'])   # v203: hair reads near-black
+    Ph.inputs['Sheen Weight'].default_value = 0.0; Ph.inputs['Specular IOR Level'].default_value = 0.28   # no silver sheen
     print('HAIR darkened')
 except Exception as e:
     print('HAIRFIX skipped', e)
@@ -262,7 +263,7 @@ BS = bpy.data.objects['BrainStand'].location + Vector((0, 0, 0.10))
 # (time, cam location, aim point, lens, fstop)
 K = [
  (0.00, HEAD + V((0.45, -1.42, -0.12)), HEAD + V((0.06, 0, -0.04)), 55, 8),     # hook (client rule): push-in on MAIN's reaction, 55 mm; 3D 200,000 on the wall above
- (1.60, HEAD + V((0.26, -1.00, -0.10)), HEAD + V((-0.02, 0, 0.14)), 55, 8),
+ (1.60, HEAD + V((0.30, -1.08, -0.06)), HEAD + V((0.02, 0, 0.10)), 52, 8),
  (2.15, V((0.10, -1.05, 1.52)), CHIP + V((0.0, 0.0, 0.06)), 45, 11),          # swing right, clear of MAIN, then descend
  (2.62, CHIP + V((-0.10, -0.32, 0.30)), CHIP + V((0, 0, 0.0)), 50, 11),        # living human brain cells on a chip
  (4.30, CHIP + V((0.02, -0.18, 0.17)), CHIP + V((0, 0.0, 0.0)), 50, 11),
@@ -319,6 +320,11 @@ for f in range(1, FEND + 1, 2):
 for idb in (cam, aim, cam.data):
     set_interp(idb, 'LINEAR')
 
+# v203 speed: decorative emitters are not sampled as lights (only ceiling panels + windows light the room)
+for m in bpy.data.materials:
+    if m.name.startswith(('CeilPanel', 'WindowLight')): continue
+    try: m.cycles.emission_sampling = 'NONE'
+    except Exception as e: pass
 # ---------------- VO in the sequencer (packed with the file), markers on the beats
 sc.sequence_editor_create()
 VO = os.environ.get('VO')

@@ -12,8 +12,11 @@ Branch `claude/wtf-012-v201` (v201 and v202 kept untouched). Nothing has been se
 | 6. CEO holds the same wave ~4 s | No wave. The CEO **holds up his DONOR 001 tube** (in his fist, Child Of the hand) on "CEO", then **offers it forward** (handing it over) while he laughs and nods; camera pushes in. Film ends on this action shot |
 | 7. Chip close-up 2.75 s without a character (10.75-13.5) | Chip now 11.15-12.75 (1.6 s, electrode groups light in turn), then straight to MAIN + culture monitor at 13.5 |
 | Client: no logo/end card, ever | None (the film ends on the CEO action shot) |
-| Checklist: MAIN hair near-black | Hair albedo darkened (x0.3) |
+| Checklist: MAIN hair near-black | Hair albedo x0.16, silver sheen off, specular 0.28: reads near-black (checked at 540) |
 | Checklist: close-ups 50-65 mm | Hook + MAIN reaction at 55 mm |
 | Checklist audio | Peak -7.0 dB; 4 kHz high-pass mean **-44.3 dB** (< -40) |
 - Checks on the packed v203 file: cast limb check **MAIN 0 / OLDER 0**; camera-to-body proximity scan: the only flags are shots that look away from the near body (chip/tube macros), confirmed in renders.
 - Packed `WTF-012_v203_60fps.blend` 60.1 MB, f1-2197 @60 fps. Full preview render started 22:09 UTC (~2 h, all frames re-render: hair change).
+- 22:40 UTC: first render pass stopped after 129 frames (hair still read grey from the sheen; the 3D count sat off the frame edge).
+  Fixed (hair as above; 3D numbers at x -0.80, z 2.06, 0.105 m digits, visible beside MAIN's head through the push-in), decorative
+  emitters no longer sampled as lights. Re-packed; full render restarted 22:40 UTC (~9-11 s/frame, ETA ~01:30 UTC).
