@@ -598,7 +598,7 @@ ck(6, 1460, a + V((50.5, -0.4, 1.9)), a + V((59.8, 0.0, -0.6)), 26)
 ck(6, 1510, a + V((50.0, 0.3, 2.0)), a + V((59.8, 0.0, -0.4)), 26)
 # S7 lab: close on the clots -> pull back to MAIN -> punch-in on 6x -> pan to the slow tube -> slow orbit to MAIN's face (moving end)
 CA = CLOT['A'].location; CBp = CLOT['B'].location
-ck(7, 1511, (1.04, DY - 0.32, 1.20), tuple(CA + V((0, 0, 0.0))), 30)
+ck(7, 1511, (1.26, DY - 0.50, 1.46), (0.60, DY + 0.02, 1.20), 30)   # MAIN's head in frame from the first frame
 ck(7, 1600, (1.42, DY - 0.72, 1.44), (0.58, DY + 0.0, 1.20), 26)
 ck(7, 1700, (1.30, DY - 0.40, 1.34), (0.66, DY + 0.02, 1.16), 28)
 ck(7, 1745, (1.34, DY - 0.44, 1.44), (0.60, DY + 0.04, 1.25), 26)

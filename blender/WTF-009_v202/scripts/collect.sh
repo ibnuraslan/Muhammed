@@ -4,7 +4,9 @@
 # from the v201 lossless segments (v202 renders those frames identically; checked).
 set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; O=$(readlink -f $1); F=$O/frames; rm -rf $F; mkdir -p $F
-for t in $HERE/segments/jpg_*.tar; do tar -xf $t -C $F; done
+# extraction order matters: later tars override earlier ones (patch tars listed last)
+ORDER="jpg_1_157 jpg_158_249 jpg_251_336 jpg_337_493 jpg_387_493 jpg_701_776 jpg_867_1018 jpg_1511_1761 jpg_1511_1699 jpg_1763_2014"
+for n in $ORDER; do t=$HERE/segments/$n.tar; if [ -f $t ]; then tar -xf $t -C $F; else echo "NO $n"; fi; done
 X=$(mktemp -d)
 dec() { # seg start first last
   ffmpeg -v error -i $1 -start_number 0 $X/i_%04d.png
