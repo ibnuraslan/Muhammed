@@ -763,7 +763,7 @@ KID0 = OB['Kid']
 KID_RZ_RIDE = 90; KID_RZ_BED = 45   # bedroom: three-quarter toward his drawing and the camera
 KS_TH = ((15, 0, -81), (15, 0, 81)); KS_SH = ((-15, 0, 20), (-15, 0, -20));   # astride, thighs resting on the fur (max 5 mm into the fur shell, measured)
 KS_UA = ((40, 0, -10), (40, 0, 10)); KS_FA = ((30, 0, 0), (30, 0, 0))   # astride
-KH_UA = ((25, 0, -15), (25, 0, 15)); KH_FA = ((55, 0, -80), (55, 0, 80))   # both forearms wrapped round the teddy at his chest (client v4 review, stills)
+KH_UA = ((15, 0, -22), (15, 0, 22)); KH_FA = ((40, 0, -92), (40, 0, 92)); KH_HA = ((-45, 0, -15), (-45, 0, 15))   # v5: arms wrap the teddy, one hand under its belly, one at its side (tested in the shot cameras)   # both forearms wrapped round the teddy at his chest (client v4 review, stills)
 KT_LOC = (0.0, -0.13, 0.66); KT_ROT = (0, 0, 90)
 for o in tree(KID0): o.animation_data_clear()
 def baim(ctrl, arm, f, dirs):
@@ -832,7 +832,7 @@ _md = KIDBB.data; KIDBB.data = KIDRB.data; bpy.data.meshes.remove(_md)          
 for _o in tree(KID0): bpy.data.objects.remove(_o)                                    # the retired doll child leaves the file
 BEDD = sc['BED']
 KIDB.location = (x6 + 1.0, 0.35, 0.0); KIDB.rotation_euler = (0, 0, r(KID_RZ_BED))
-KHUG = OP(upperarmL=KH_UA[0], upperarmR=KH_UA[1], forearmL=KH_FA[0], forearmR=KH_FA[1], spine=(4, 0, 0), head=(6, 0, 0))
+KHUG = OP(upperarmL=KH_UA[0], upperarmR=KH_UA[1], forearmL=KH_FA[0], forearmR=KH_FA[1], handL=KH_HA[0], handR=KH_HA[1], spine=(4, 0, 0), head=(6, 0, 0))
 KHUG2 = dict(KHUG); KHUG2['head'] = (2, 0, 12); KHUG2['spine1'] = (0, 0, 4)
 KLEAN = dict(KHUG); KLEAN['head'] = (-8, 0, 0); KLEAN['spine'] = (-3, 0, 0)
 KSQZ = dict(KHUG); KSQZ['spine'] = (12, 0, 0); KSQZ['spine1'] = (6, 0, 0); KSQZ['head'] = (20, 0, 10)      # squeezes the teddy, cheek on its head
@@ -855,7 +855,7 @@ TB6.parent = KIDB; TB6.matrix_parent_inverse = Matrix.Identity(4)
 TB6.rotation_mode = 'XYZ'; TB6.rotation_euler = (0, 0, r(-90)); TB6.scale = (TS * 0.60,) * 3   # faces out, clutched at his chest, whole
 setf(1960); upd()
 _ch = KIDB.matrix_world @ KIDB.pose.bones['chest'].head; _fw = KIDB.matrix_world.to_3x3() @ V((0, -1, 0)); _fw.z = 0; _fw.normalize()
-_tg = _ch + _fw * 0.09 + V((0, 0, 0.03))
+_tg = _ch + _fw * 0.11 + V((0, 0, -0.03))   # v5: lower, into his arms
 for _ in range(2):
     _c = sum((TB6.matrix_world @ V(b_) for b_ in TB6.bound_box), V()) / 8
     TB6.matrix_world.translation += (_tg - _c); upd()
@@ -1093,6 +1093,7 @@ def readout(name, body, size, loc, f_in, f_out):
     o = OB.new(name, cu); C_DEV.objects.link(o); cu.materials.append(emit_mat(name + '_M', CREAM, 5.0)); o.location = V(loc)
     o.visible_shadow = False; pop(o, f_in, 8, f_out=f_out, over=1.25); return o
 RD20 = readout('Readout20', '$20', 0.09, NOTE_P + V((0, 0, 0.16)), 577, 612)
+RD20.rotation_euler = (math.radians(90), 0, math.atan2(0.42, 1.08)); RD20.location = NOTE_P + V((0, 0.02, 0.17))   # upright, facing the B4 camera (flat it read as junk on the floor)
 # D7 dotted cyan route arc from the bow over the sea on "overseas" (f967-1000)
 M_DOT = emit_mat('RouteDot', CYAN, 8.0)
 ship = OB['Troopship']; sw = ship.matrix_world
