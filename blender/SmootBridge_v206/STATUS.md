@@ -183,4 +183,6 @@
   (checks/v6/credit_2K_crop.png).
 - Judgement: the 3D lime leg bracket / level line (0:42.75–44.75) and the cyan curb dimension line (0:21–23) are kept (3D, in the
   world; seen by the director in v203 and not flagged).
-- IN PROGRESS: package-vs-preview RMSE and a full-res test frame (f2101) are rendering.
+- Package checks: frames re-rendered from the packed file vs the preview, RMSE 0.85 % (f2101) and 0.84 % (f2751); full-res
+  1080×1920 test frame f2101 (journey shot) clean, 485 s (checks/v6). Audio PASS (peak −6.9 dB). DONE; NOT client-approved.
+- Report to the director: send_message is refused from this session (elevated_session_untrusted_device); this file is the report.
