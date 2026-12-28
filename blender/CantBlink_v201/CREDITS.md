@@ -58,5 +58,5 @@
 
 ## In-house
 - Cast: MAIN and WOMAN (studio Tripo models; WOMAN rigged in this session, `scripts/rig_woman/`).
-- Eye-region macro, sling, cutaway, UI screens, silhouette kids, logo sticker: built in-house (`scripts/`).
+- Eye-region macro, sling, cutaway, UI screens: built in-house (`scripts/`).
 - VO: client. Captions: Montserrat ExtraBold (OFL).
