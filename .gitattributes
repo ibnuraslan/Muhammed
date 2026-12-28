@@ -3,3 +3,4 @@ blender/WTF-002_v201/segments/seg_*.mkv filter=lfs diff=lfs merge=lfs -text
 blender/WTF-002_v202/segments/seg_*.mkv filter=lfs diff=lfs merge=lfs -text
 blender/WTF-002_v203/segments/seg_*.mkv filter=lfs diff=lfs merge=lfs -text
 blender/WTF-002_v204/segments/seg_*.mkv filter=lfs diff=lfs merge=lfs -text
+blender/WTF-002_v205/segments/seg_*.mkv filter=lfs diff=lfs merge=lfs -text
