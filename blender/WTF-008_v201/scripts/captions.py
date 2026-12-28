@@ -63,13 +63,17 @@ for W, H in ((540, 960), (1440, 2560)):
 # CC-BY credit line: small, centred under the captions, on the end card only = the final tray/ruler shot, f2201-2300 (director review v2, Dec 24; replaces the end-10..end-5 window)
 END_S = float(os.environ.get('FILM_END_S', '38.33'))
 CREDIT = os.environ.get('CREDIT_LINE', '3D models CC BY 4.0 (Sketchfab): Somar52, foxart3d')
+# client rule Dec 28 (MASTER_CHECKLIST "Credits"): ONE small line, font ≈ 0.008×H, white @ 55 % opacity, soft shadow,
+# ~60 px above the bottom edge at 1080×1920 (scaled), over the final action shot only. No logo / end card / box / title.
 for W, H in ((540, 960), (1440, 2560)):
-    k = H / 960.0; font = ImageFont.truetype(FP, max(8, round(H * 0.0125)))
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
-    if x1 - x0 > 0.94 * W:
-        font = ImageFont.truetype(FP, max(7, int(round(H * 0.0125) * 0.94 * W / (x1 - x0)))); x0, y0, x1, y1 = d.textbbox((0, 0), CREDIT, font=font)
-    d.text(((W - (x1 - x0)) / 2 - x0, H * 0.905), CREDIT, font=font, fill=(255, 255, 255, 235), stroke_width=max(1, round(k)), stroke_fill=(20, 20, 20, 220))
+    k = H / 1920.0; font = ImageFont.truetype(FP, max(7, round(H * 0.008)))
+    d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+    x0, y0, x1, y1 = d0.textbbox((0, 0), CREDIT, font=font)
+    x = (W - (x1 - x0)) / 2 - x0; y = H - round(60 * k) - (y1 - y0) - y0
+    sh = Image.new("L", (W, H), 0); ImageDraw.Draw(sh).text((x + max(1, round(2 * k)), y + max(1, round(2 * k))), CREDIT, font=font, fill=255)
+    sh = sh.filter(ImageFilter.GaussianBlur(max(1.0, 2.5 * k))).point(lambda v: int(v * 0.45))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); im.putalpha(sh)
+    ImageDraw.Draw(im).text((x, y), CREDIT, font=font, fill=(255, 255, 255, 140))   # 55 % opacity
     n = len(caps) + 1; im.save(os.path.join(OUT, str(W), f"c_{n:02d}.png"))
     f = os.path.join(OUT, f"filter_{W}.txt"); g = open(f).read()
     g += f";\n[v{n - 1}][{n}:v]overlay=0:0:enable='between(t,{(2201 - 1) / 60:.3f},{END_S:.3f})'[v{n}]"

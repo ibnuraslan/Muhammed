@@ -74,3 +74,11 @@ Branch `claude/wtf-008-v201`. Nothing sent to the client. No paid renders.
   it now keys the needles' own material (`Steel.001`), so the needles glow on the key words (S4a, S5, S8, S9, S11).
 - SFX: the 90° X-ray pop (f1568) removed (its monitor is no longer on screen then). Audio peak −7.6 dB.
 - Every re-rendered frame watched. `WTF-008_v201_preview_v4.mp4` (17.0 MB) + `WTF-008_v201_2K_v4.mp4` (49.3 MB). Package updated.
+
+## Dec 28: client credit rule → v5 (re-composite only, no re-render)
+- No logo card / end card / white box / title in this film (there never was one); it ends on the needle + ruler action shot (f2201–2300).
+- CC-BY credit restyled per MASTER_CHECKLIST "Credits": one line, font 0.008×H, white @ 55 % opacity, soft shadow, ~60 px (at 1920)
+  above the bottom edge, over the final action shot only (1.67 s, the whole final shot; it is shorter than 2 s).
+- Audio checks (MASTER_CHECKLIST): peak −7.6 dB (≤ −6), 4 kHz high-pass mean −42.8 dB (< −40). Physical logic: nothing floats or
+  half-sinks; the needle rests on the cushion/tray, the drape lies on her, the gantry runs on its rails.
+- `WTF-008_v201_preview_v5.mp4` (17.0 MB) + `WTF-008_v201_2K_v5.mp4` (49.3 MB). The .blend is unchanged (the credit is a post overlay).
