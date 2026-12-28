@@ -160,3 +160,10 @@
 - Re-rendering the 302 affected preview frames (606–947, 1136–1165, 1213–1340, 1446–1549) on 2 workers, ~30 s/frame each,
   ETA ≈ 23:45 UTC. Everything else on v3 checked fine (hook, outlines, kids, bedroom, office, moving smile ending + credit line).
   v3 is NOT pushed until the re-rendered frames are watched.
+
+## 23:40 UTC: v3 DONE and pushed
+- 302 frames re-rendered from film_r18 (MAIN back in the OR/exam), every one watched; final MP4 re-checked at 10 fps.
+- `CantBlink_v201_preview_v3.mp4` (540×960, 38.17 s, 13.1 MB), `CantBlink_v201_2K_v3.mp4` (1440×2560, 71.5 MB),
+  `CantBlink_v201_60fps.blend` = pkg_r18 (98.4 MB, packed). v2 MP4s removed from the tree.
+- Checks: style_check PASS 5/5; audio peak −6.9 dB, 4 kHz HP mean −42.0 dB; packed file vs preview RMSE 1.11 / 1.14 / 2.03.
+- Not sent to the client. Director review needed.
