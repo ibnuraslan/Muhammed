@@ -232,6 +232,13 @@ C2K = [(1, CP[0].x - 0.13, CO.y + 0.05, z0, 270, 0), (1770, CP[0].x - 0.13, CO.y
        (2000, PAD.x, PAD.y + 0.12, PAD.z, 0, 0), (FEND, PAD.x, PAD.y + 0.12, PAD.z, 0, 0)]
 roach_path(ROACHES['C2']['root'], ROACHES['C2']['strip'], C2K)
 fire(PK['C2'], 2010, 2040)
+# ---- (v205) rescuer fill: soft warm light rising out of the gap onto SECOND's face (no silhouette), camera-invisible, from f2236
+RF = light('Rescuer_Fill', 'AREA', (-0.80, 0.30, 1.62), (180, 0, 0), 0.0, '#FFE8CC', size=(0.6, 0.4))
+RF.visible_camera = False
+for f, e in ((1, 0.0), (2235, 0.0), (2236, 60.0), (FEND, 60.0)):
+    RF.data.energy = e; RF.data.keyframe_insert('energy', frame=f)
+for fc in iter_fcurves(RF.data.animation_data.action):
+    for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 # ---- (v205) the lab is a separate place: everything of Set 2 moves +LOFF in x under LAB_ROOT (animation stays relative)
 LOFF = 30.0
 LAB_ROOT = bpy.data.objects.new('LAB_ROOT', None); C_LAB.objects.link(LAB_ROOT); LAB_ROOT.location = (LOFF, 0, 0)

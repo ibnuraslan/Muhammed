@@ -1,8 +1,8 @@
-# SETTINGS: WTF-002_v204 "Scientists Turned Cockroaches Into Paramedics"
+# SETTINGS: WTF-002_v205 "Scientists Turned Cockroaches Into Paramedics"
 
 | Setting | Value |
 |---|---|
-| File | `WTF-002_v204_60fps.blend` (76.6 MB, everything packed incl. the client VO; opens with `--factory-startup`) |
+| File | `WTF-002_v205_60fps.blend` (76.6 MB, everything packed incl. the client VO; opens with `--factory-startup`) |
 | Resolution | 1080 × 1920, 100 % |
 | Frame rate | 60 fps |
 | **Frame range** | **1 – 2590** (43.17 s; the client VO is 43.0 s, the last word ends at 42.68 s ≈ f2562; the last frame repeats frame 1's composition for the loop) |
@@ -23,6 +23,5 @@ The VO strip is in the sequencer for sync. The finished mix (VO + CC0 SFX cues o
 Preview (540×960, 6 spp + OIDN, motion blur 0.3): 16–22 s per frame per 2-thread worker on the 4-core cloud CPU (≈ 10 s/frame with 2 workers).
 Final settings were not rendered here (no paid render). Expect a few CPU-minutes per 1080×1920 frame; a GPU node is 10–30× faster.
 
-## Logo (DA KRAS FILMS)
-On the dark logo board in front of the controller stand at the lab bench: readable ≈ f940–1109 (15.7–18.5 s), full and sharp
-at f1000–1090; also in frame during the lab wides (f880–940, f1790–1830).
+## Logo
+None (client rule, Dec 28 2026: no logo card, end card or in-scene DA KRAS FILMS sign). The CC-BY credit is one small line over the last 2 s.

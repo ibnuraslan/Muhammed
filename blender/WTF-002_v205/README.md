@@ -8,12 +8,13 @@ Plan: `blender/director/plans/WTF-002_PLAN.md` (audited). Build: `scripts/film.p
 - MAIN (our main man) is "you": trapped on his back in a collapsed-building pocket, shins under a slab, a daylight gap overhead.
   He pushes the slab (hook, frame 1 bright), turns to the crack, watches the roaches come, relaxes after the drug.
 - Roach #1 (camera + electronics + needle backpack) crawls out of a tiny crack; macros on its camera, board, LED and needle.
-- The camera rises through the daylight gap into the aqua lab: an electrode roach on a specimen stand, SECOND (operator) steering
-  with the controller (DA KRAS FILMS logo board, screen with the rubble feed).
+- The camera pushes into roach #1's camera lens and comes out of the operator's monitor in a separate aqua lab (live feed of MAIN):
+  an electrode roach on a specimen stand, SECOND steering with the controller.
 - Back down: roach #1 finds his hand (LED blink); roach #2 (vial + spring injector) climbs his forearm, cocks and fires; glow,
   vial level drops, he relaxes.
 - Lab test course: four checkpoints light in turn; close-range gel-pad shot; the screen reads 95%.
-- Down again: a rescuer's arm reaches into the gap from above and can't reach him; roach #2 on his forearm; last frame ≈ frame 1.
+- Through the monitor back to the rubble: above the collapsed roof, down the gap to MAIN; a rescuer on the roof can't reach him;
+  slow push-in on roach #2 on his forearm as he smiles (one small CC-BY line over the last 2 s).
 
 ## Checks (on the packed file)
 - Limb check (scripts/rig_limb_check.py): MAIN arms vs torso/legs/each other 0, MAIN vs leg slab/blocks/chest slab/arm chip 0
