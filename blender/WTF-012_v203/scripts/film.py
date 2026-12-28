@@ -216,6 +216,16 @@ for nm, a, b in nums:
     key_scale(o, 1, 0.001); key_scale(o, F(a) - 1, 0.001); key_scale(o, F(a) + 6, 1.15); key_scale(o, F(a) + 12, 1.0)
     if b < 36: key_scale(o, F(b) - 1, 1.0); key_scale(o, F(b), 0.001)
 sub = bpy.data.objects['NumSub']; key_scale(sub, 1, 0.001); key_scale(sub, F(1.68) - 1, 0.001); key_scale(sub, F(1.68) + 10, 1.0)
+# eye / ear / hand models (and their stands) grow up out of the bench as the camera arrives (23.30-23.62): never shown before the VO
+for nm in ('ModelEye', 'ModelEar', 'ModelHand'):
+    for on in (nm, nm + 'Stand'):
+        o = bpy.data.objects[on]; s0 = tuple(o.scale)
+        o.scale = tuple(v * 0.001 for v in s0); o.keyframe_insert('scale', frame=1); o.keyframe_insert('scale', frame=F(23.30))
+        o.scale = tuple(v * 1.08 for v in s0); o.keyframe_insert('scale', frame=F(23.52))
+        o.scale = s0; o.keyframe_insert('scale', frame=F(23.62))
+        key_hide(o, 1, True); key_hide(o, F(23.28), False)
+        for ch in o.children_recursive:
+            key_hide(ch, 1, True); key_hide(ch, F(23.28), False)
 # eye / ear / hand crossed on their words
 for nm, t in (('ModelEyeX', 23.72), ('ModelEarX', 24.30), ('ModelHandX', 24.88)):
     o = bpy.data.objects[nm]; key_scale(o, 1, 0.001); key_scale(o, F(t) - 1, 0.001); key_scale(o, F(t) + 6, 1.15); key_scale(o, F(t) + 10, 1.0)

@@ -20,3 +20,6 @@ Branch `claude/wtf-012-v201` (v201 and v202 kept untouched). Nothing has been se
 - 22:40 UTC: first render pass stopped after 129 frames (hair still read grey from the sheen; the 3D count sat off the frame edge).
   Fixed (hair as above; 3D numbers at x -0.80, z 2.06, 0.105 m digits, visible beside MAIN's head through the push-in), decorative
   emitters no longer sampled as lights. Re-packed; full render restarted 22:40 UTC (~9-11 s/frame, ETA ~01:30 UTC).
+- 23:15 UTC: story-order fix: the eye/ear/hand models were visible on the bench from 5.1 s (a big eyeball passed the lens at ~5.6 s),
+  before the VO names them. They now grow up out of the bench at 23.30-23.62 s as the camera arrives (hidden before). Re-packed;
+  frames from f301 re-render (f1-299 kept).
