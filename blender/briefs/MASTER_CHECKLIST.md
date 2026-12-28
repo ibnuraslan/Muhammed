@@ -36,7 +36,8 @@ These are the faults that failed review across the 45-film batch. A film that fa
   Only a single deliberate highlight ring when the plan calls for it.
 
 ## Credits
-- CC-BY credit line ONLY on a 2 s end card (or over the last 2 s of the final shot). Never mid-film.
+- NO LOGO CARD, NO END CARD, NO WHITE BOX, NO 'DA KRAS FILMS' TITLE — EVER (client, Dec 28).
+- CC-BY credit = the small line below, laid over the LAST 2 s of the final action shot. Never mid-film.
 - Every film must have it.
 - SIZE (client, Dec 28): ONE small line, fontsize ≈ 0.008×H (≈15 px at 1080×1920), white @ 55% opacity,
   soft shadow, ~60 px above the bottom edge. Never two lines, never caption-sized.
