@@ -12,6 +12,7 @@ C_FX = coll('FX'); C_PROP = coll('PROPS')
 C_CH = coll('CHAR')
 GROOT, RIGO, BODY = CH.append_grafter(os.path.join(RIGDIR, 'Main_rig.blend'), C_CH)
 MAIN = bpy.data.collections['Grafter']
+import darkhair; darkhair.apply()
 
 def append_rig(fn, cname):
     with bpy.data.libraries.load(os.path.join(RIGDIR, fn), link=False) as (s, d):
@@ -144,8 +145,8 @@ L.new(t.outputs[0], N['Background'].inputs[0]); N['Background'].inputs[1].defaul
 # director rule: the sky the camera sees is a clean aqua gradient, no clouds (the HDRI still lights the scene)
 lp_ = N.new('ShaderNodeLightPath'); gz = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], gz.inputs[0])
 rp = N.new('ShaderNodeValToRGB'); L.new(gz.outputs['Z'], rp.inputs['Fac'])
-rp.color_ramp.elements[0].position = 0.5; rp.color_ramp.elements[0].color = (*srgb('#E8F7FF'), 1)
-rp.color_ramp.elements[1].position = 0.8; rp.color_ramp.elements[1].color = (*srgb('#4FC3F7'), 1)
+rp.color_ramp.elements[0].position = 0.5; rp.color_ramp.elements[0].color = (*srgb('#B8D8E0'), 1)   # glow (MASTER CHECKLIST)
+rp.color_ramp.elements[1].position = 0.8; rp.color_ramp.elements[1].color = (*srgb('#2CD3D9'), 1)   # aqua edges
 bg2 = N.new('ShaderNodeBackground'); L.new(rp.outputs['Color'], bg2.inputs['Color']); bg2.inputs['Strength'].default_value = 1.0
 msk = N.new('ShaderNodeMixShader'); L.new(lp_.outputs['Is Camera Ray'], msk.inputs[0]); L.new(N['Background'].outputs[0], msk.inputs[1]); L.new(bg2.outputs[0], msk.inputs[2])
 L.new(msk.outputs[0], N['World Output'].inputs['Surface'])
