@@ -40,7 +40,7 @@ for f, a in ((1462, -10), (1556, 10)):
 # S10 lab: MAIN laughs + the monitor flips to GRANDMA; arc, then push to the monitor in the last second
 ck(10, 1557, (1.56, -0.74, 1.68), (0.44, 0.33, 1.44), 21); ck(10, 1590, (1.48, -0.74, 1.66), (0.42, 0.30, 1.45), 21)
 ck(10, 1640, (1.10, -0.66, 1.60), (0.32, 0.18, 1.50), 28); ck(10, 1685, (1.04, -0.72, 1.58), (0.32, 0.18, 1.50), 28)
-ck(10, FEND, (1.02, -0.24, 1.45), tuple(SCR_C), 30)
+ck(10, FEND, (0.96, -0.80, 1.56), (0.31, 0.18, 1.50), 32)   # checklist: end on MAIN, camera moving
 
 def key_camera():
     CAM.rotation_mode = 'XYZ'; cd = CAM.data; cd.sensor_fit = 'AUTO'; cd.sensor_width = 36; cd.clip_start = 0.03; cd.clip_end = 200

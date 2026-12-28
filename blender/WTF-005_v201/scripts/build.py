@@ -40,7 +40,7 @@ def area(name, energy, size, loc, tgt, col='#ffffff', C=C_LAB):
 area('L_Key', 300, 1.6, (1.4, -1.3, 2.6), (0.4, 0, 1.2), '#fff1dc')
 area('L_Fill', 110, 2.0, (-1.0, 1.4, 2.3), (0.4, 0, 1.2), '#dff4ff')
 area('L_Rim', 260, 1.0, (-1.2, -1.0, 2.2), (0.3, 0, 1.4), '#9fefff')
-area('L_Mon', 30, 0.5, tuple(mon.matrix_world @ V((-0.25, 0, 0.4))), (0.2, 0.0, 1.35), '#8fffb0')
+area('L_Mon', 12, 0.5, tuple(mon.matrix_world @ V((-0.25, 0, 0.4))), (0.2, 0.0, 1.35), '#8fffb0')
 
 # ================= MAIN
 MR, MRIG, MBODY, MC = append_char(RIGB, 'Main', C_CH, 'MAIN_ROOT')
@@ -50,8 +50,8 @@ if hm:   # hair read grey under bright lights: darken the base colour, drop the 
     lk = [l for l in L if l.to_node == P and l.to_socket.name == 'Base Color']
     if lk:
         src = lk[0].from_socket; mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
-        L.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*srgb('#4a3a2c'), 1); L.new(mx.outputs[2], P.inputs['Base Color'])
-    P.inputs['Sheen Weight'].default_value = 0.08
+        L.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*srgb('#1e1813'), 1); L.new(mx.outputs[2], P.inputs['Base Color'])
+    P.inputs['Sheen Weight'].default_value = 0.0; P.inputs['Specular IOR Level'].default_value = 0.35   # checklist: MAIN's hair must read near-black
 mperf.palm_info(MRIG)
 T = add_ik(MRIG, C_CH, 'M')
 Y, Z, X = (0, 1, 0), (0, 0, 1), (1, 0, 0)
