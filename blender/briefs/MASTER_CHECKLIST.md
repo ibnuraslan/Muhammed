@@ -33,7 +33,13 @@ These are the faults that failed review across the 45-film batch. A film that fa
 ## Look
 - Sky: aqua #2CD3D9 edges, #B8D8E0 glow, NO clouds — including reflections in water and windows.
 - NO stray glowing / coloured outlines or rim glows on people or objects.
-  Only a single deliberate highlight ring when the plan calls for it.
+  Stray = any outline that isn't the highlight below.
+- HIGHLIGHT STYLE (client, Dec 28): NO circles / rings around things. To highlight a subject, its OWN
+  OUTLINE glows neon (rim / edge glow on the silhouette) while it keeps its original colours. Only while
+  the VO names it, fade in/out ~0.3 s.
+
+## Story order (client, Dec 28)
+- Every shot matches what the VO is saying at that moment. Never show a character or event before the VO introduces it.
 
 ## Credits
 - NO LOGO CARD, NO END CARD, NO WHITE BOX, NO 'DA KRAS FILMS' TITLE — EVER (client, Dec 28).
