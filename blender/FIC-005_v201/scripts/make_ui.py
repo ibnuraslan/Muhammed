@@ -76,11 +76,11 @@ im = Image.new('RGB', (600, 900), (255, 255, 255)); d = ImageDraw.Draw(im)
 d.rectangle([0, 0, 600, 220], fill=(0, 140, 180)); ctext(d, 600, 70, 'STAFF', fnt(110), (255, 255, 255))
 d.ellipse([170, 280, 430, 540], fill=(201, 150, 30)); ctext(d, 600, 600, 'LEO', fnt(170), (30, 30, 34))
 im.save(os.path.join(OUT, 'badge.png'))
-# banner with the logo (white logo on deep red)
-lg = Image.open(os.path.join(BRAND, 'DaKrasFilms_logo_white.png')).convert('RGBA')
+# museum banner (client Dec 28: no studio logo or title anywhere): a fictional museum name
 im = Image.new('RGBA', (1000, 3000), (150, 16, 30, 255)); d = ImageDraw.Draw(im)
 d.rectangle([40, 40, 960, 2960], outline=(230, 180, 70, 255), width=14)
-lg2 = lg.resize((840, int(840 * lg.size[1] / lg.size[0]))); im.alpha_composite(lg2, (80, 1200))
+for k, w_ in enumerate(('MUSEUM', 'OF', 'TOMORROW')):
+    f_ = fnt(150 if w_ != 'OF' else 110); tw_ = d.textlength(w_, font=f_); d.text(((1000 - tw_) / 2, 1080 + k * 230), w_, font=f_, fill=(250, 236, 200, 255))
 im.convert('RGB').save(os.path.join(OUT, 'banner_logo.png'))
 # future posters for the walls (no text)
 for k, (c1, c2) in enumerate([((20, 40, 110), (255, 120, 60)), ((60, 10, 80), (0, 220, 230)), ((10, 70, 60), (250, 220, 80))]):

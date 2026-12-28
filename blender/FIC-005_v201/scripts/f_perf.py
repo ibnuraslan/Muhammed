@@ -37,22 +37,29 @@ def wave_run(act, f0, f1):
         act.grip(f, 'R', 'relaxed'); act.grip(f, 'L', 'relaxed')
 L_ = LEAD
 # ================= LEAD (Leo, the employee)
+# STORY ORDER (client, Dec 28): Leo first appears on 'One employee notices'. The opening and 'Nobody knows' are a visitor (WOMAN).
+L_.stance(1, *FAR, 0, 0); L_.legs(1, 'stand'); idle(L_, 1)
+WM = ACT['wom']
 # S1-S2: at the phone vitrine (-7, 0), facing +X, awe at the glass
-L_.stance(1, -7.80, 0.04, 0, 0); L_.legs(1, 'stand')
-idle(L_, 1); L_.body(1, lean=14, pitch=8, yaw=0)
-L_.fb(1, 'jawdrop', 2); L_.fb(40, 'awe', 10); L_.fb(110, 'awe_smile', 12); L_.fb(200, 'happy_peak', 12); L_.fb(330, 'aha', 10); L_.fb(420, 'awe_smile', 10)
-L_.body(60, lean=10, pitch=4, yaw=8); L_.body(130, lean=4, pitch=-6, yaw=-20); L_.body(200, lean=2, pitch=-10, yaw=25, tilt=4); L_.body(300, lean=8, pitch=6, yaw=0)
-L_.body(420, lean=12, pitch=8, yaw=-6); L_.blink(52, 150, 240, 345, 410, 520)
-# S2/S3: Leo parked out of the exhibit inserts
-L_.stance(445, *FAR, 0, 0)
+WM.stance(1, -7.80, 0.04, 0, 0); WM.legs(1, 'stand')
+idle(WM, 1); WM.body(1, lean=14, pitch=8, yaw=0)
+WM.fb(1, 'jawdrop', 2); WM.fb(40, 'awe', 10); WM.fb(110, 'awe_smile', 12); WM.fb(200, 'happy_peak', 12); WM.fb(330, 'aha', 10); WM.fb(420, 'awe_smile', 10)
+WM.body(60, lean=10, pitch=4, yaw=8); WM.body(130, lean=4, pitch=-6, yaw=-20); WM.body(200, lean=2, pitch=-10, yaw=25, tilt=4); WM.body(300, lean=8, pitch=6, yaw=0)
+WM.body(420, lean=12, pitch=8, yaw=-6); WM.blink(52, 150, 240, 345, 410, 520)
+# S2/S3: the same visitor tours the exhibits (reaction intercuts every <= 2 s): newspaper case, then the trophy case
+WM.stance(441, -3.0, 2.42, 0, 90); WM.legs(441, 'stand'); idle(WM, 441); WM.body(441, lean=18, pitch=14); WM.body(560, lean=22, pitch=16, yaw=-6)
+WM.fb(441, 'confused', 6); WM.fb(470, 'eyeswide', 6); WM.fb(592, 'horror', 6); WM.body(588, lean=4, pitch=-6, yaw=20); WM.blink(500, 610)
+WM.stance(634, -2.45, -2.45, 0, -110); WM.legs(634, 'stand'); idle(WM, 634); WM.body(634, lean=10, pitch=8); WM.body(721, lean=4, pitch=0, yaw=10)
+WM.fb(634, 'awe', 8); WM.fb(721, 'jawdrop', 5); WM.fb(760, 'confused', 8); WM.blink(700, 800)
 # S4 (858-1037): beside the crate, shrug on "Nobody knows"
-L_.stance(858, 5.10, -1.25, 0, 235); L_.legs(858, 'stand'); idle(L_, 858); L_.body(858, lean=2, yaw=10)
+WM.stance(858, 5.10, -1.25, 0, 235); WM.legs(858, 'stand'); idle(WM, 858); WM.body(858, lean=2, yaw=10)
 for side, sg in (('R', -1), ('L', 1)):
-    L_.handL(side, 876, (0.28, sg * 0.32, 1.02), (0.5, sg * 0.5, 0.15), (0, 0, 1), pk='low'); L_.grip(876, side, 'flat')
-    L_.handL(side, 925, (0.28, sg * 0.32, 1.02), (0.5, sg * 0.5, 0.15), (0, 0, 1), pk='low')
-idle(L_, 945)
-L_.body(876, lean=-2, pitch=-4, tilt=8, yaw=12); L_.body(925, lean=0, pitch=0, tilt=-4, yaw=30); L_.body(960, lean=2, pitch=2, yaw=-25); L_.body(1010, lean=2, pitch=0, yaw=-35)
-L_.fb(858, 'neutral', 6); L_.fb(872, 'confused', 6); L_.fb(930, 'nervous2', 8); L_.fb(985, 'confused', 8); L_.blink(900, 990)
+    WM.handL(side, 876, (0.28, sg * 0.32, 1.02), (0.5, sg * 0.5, 0.15), (0, 0, 1), pk='low'); WM.grip(876, side, 'flat')
+    WM.handL(side, 925, (0.28, sg * 0.32, 1.02), (0.5, sg * 0.5, 0.15), (0, 0, 1), pk='low')
+idle(WM, 945)
+WM.body(876, lean=-2, pitch=-4, tilt=8, yaw=12); WM.body(925, lean=0, pitch=0, tilt=-4, yaw=30); WM.body(960, lean=2, pitch=2, yaw=-25); WM.body(1010, lean=2, pitch=0, yaw=-35)
+WM.fb(858, 'neutral', 6); WM.fb(872, 'confused', 6); WM.fb(930, 'nervous2', 8); WM.fb(985, 'confused', 8); WM.blink(900, 990)
+WM.stance(1038, *FAR, 0, 0)
 # S5 (1038-1396): walks, double take, reads the locked case, day screen
 walkto(L_, 1038, 1104, (6.05, 2.35), (7.85, 3.05), 22)
 idle(L_, 1038); L_.body(1040, lean=3, yaw=0); L_.body(1100, lean=2, yaw=8); L_.body(1108, lean=0, yaw=-55, pitch=-3); L_.body(1116, lean=0, yaw=-60)
@@ -149,9 +156,6 @@ for side, sg in (('R', -1), ('L', 1)):
     L_.rest(side, 2993)
 # ================= CURATOR (OLDER)
 CUR.stance(1, *FAR, 0, 0)
-CUR.stance(858, 9.85, 3.55, 0, -125); CUR.legs(858, 'stand'); idle(CUR, 858)
-CUR.body(858, lean=2, yaw=0); CUR.body(940, lean=2, yaw=-8, pitch=4); CUR.fb(858, 'calm', 8); CUR.fb(930, 'cold_smile', 10); CUR.blink(900, 1000)
-CUR.stance(1038, *FAR, 0, 0)
 # S14: carries the display board (palms up) to the empty case (10.4, 4.7), slides it in, closes the door
 walkto(CUR, 3116, 3196, (9.55, 2.55), (10.40, 3.72), 55, sps=1.5)
 CUR.stance(3197, 10.40, 3.72, 0, 90)
@@ -165,18 +169,19 @@ for side, sg in (('R', -1), ('L', 1)):
 idle(CUR, 3306, 'sides')
 CUR.handL('R', 3312, (0.42, -0.30, 1.20), (1, 0.2, 0), (0, 1, 0), pk='out'); CUR.grip(3312, 'R', 'point')
 CUR.handL('R', 3334, (0.55, -0.05, 1.22), (1, 0.4, 0), (-0.3, 1, 0), pk='out')
-CUR.stance(3350, 9.75, 3.35, 0, 55)
+CUR.stance(3350, 9.75, 3.35, 0, 20)
 idle(CUR, 3350)
 CUR.body(3116, lean=4, pitch=10); CUR.body(3206, lean=8, pitch=14); CUR.body(3262, lean=22, pitch=18); CUR.body(3300, lean=6, pitch=6)
 CUR.body(3360, lean=2, pitch=0, yaw=10); CUR.body(3470, lean=2, pitch=2, yaw=30)
-CUR.fb(3116, 'calm', 8); CUR.fb(3250, 'cold_smile', 10); CUR.fb(3460, 'knowing', 12); CUR.blink(3150, 3240, 3330, 3420, 3520)
+CUR.fb(3116, 'calm', 8); CUR.fb(3250, 'cold_smile', 10); CUR.fb(3500, 'knowing', 14); CUR.fb(3540, 'cold_smile', 14); CUR.blink(3150, 3240, 3330, 3420, 3520)
 # ================= PARAMEDICS
 MED.stance(1, *FAR, 0, 0)
 MED.stance(2993, 7.92, 1.24, 0, 90); MED.legs(2993, 'stand'); idle(MED, 2993); MED.body(2993, lean=18, pitch=20)
 MED.handL('R', 3010, (0.28, -0.02, 1.10), (0.6, 0.3, -0.6), (0, 0, -1), pk='out'); MED.grip(3010, 'R', 'pinch')
 MED.handL('R', 3030, (0.28, -0.02, 1.10), (0.6, 0.3, -0.6), (0, 0, -1), pk='out')
-MED.handL('R', 3062, (0.30, -0.18, 1.30), (0.6, 0.2, 0.3), (0, 0.4, -1), pk='out')
-MED.handL('R', 3110, (0.30, -0.20, 1.32), (0.6, 0.2, 0.3), (0, 0.4, -1), pk='out')
+MED.handL('R', 3045, (0.18, -0.12, 1.30), (0.6, 0.2, 0.3), (0, 0.4, -1), pk='out')
+MED.handL('R', 3070, (0.10, -0.32, 1.40), (0.5, -0.2, 0.4), (0, 0.6, -1), pk='out')
+MED.handL('R', 3110, (0.10, -0.34, 1.42), (0.5, -0.2, 0.4), (0, 0.6, -1), pk='out')
 MED.handL('L', 3010, (0.34, 0.16, 1.02), (0.7, -0.2, -0.6), (0, 0, -1), pk='low'); MED.grip(3010, 'L', 'flat')
 MED.body(3030, lean=12, pitch=16); MED.body(3062, lean=4, pitch=6, yaw=12); MED.fb(2993, 'focus', 8); MED.fb(3062, 'calm', 8); MED.blink(3040, 3100)
 MED.stance(3116, 7.20, 0.95, 0, 70); idle(MED, 3116); MED.body(3116, lean=10, pitch=14)
@@ -267,7 +272,7 @@ for fc in iter_fcurves(hinge.animation_data.action):
     for k in fc.keyframe_points:
         if int(k.co.x) in (2992, 2993): k.interpolation = 'CONSTANT'
 # ---- the locked case: frosted front pane shatters at 1460 (elbow), label glows word by word 1206-1316
-SH1 = PR.shatter(H['lock_v']['panes']['front'], 1460, (0, 1.0, 0.2), C_FX, FEND, n=(5, 5), floor_z=0.972, seed=3, spread=0.5)
+SH1 = PR.shatter(H['lock_v']['panes']['front'], 1460, (0, 1.3, 0.5), C_FX, FEND, n=(8, 8), floor_z=0.972, seed=3, spread=0.7)
 for o in H['padlock']: PR.vis(o, [(1, 1459)], FEND)
 lm = SM.M['lab_lock'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 for f, v in ((1, 1.2), (1206, 1.2), (1214, 4.0), (1240, 2.4), (1262, 4.5), (1290, 2.8), (1300, 5.0), (1330, 2.5)): lm.default_value = v; lm.keyframe_insert('default_value', frame=f)
@@ -282,6 +287,13 @@ for nm, rng in (('day_tuesday', (1, 2005)), ('day_wednesday', (2006, 2020)), ('d
 dsb = SM.M['day_tuesday'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 for f, v in ((1, 2.5), (1341, 2.5), (1346, 0.4), (1352, 4.0), (1358, 0.4), (1364, 4.0), (1372, 2.5)): dsb.default_value = v; dsb.keyframe_insert('default_value', frame=f)
 # phone screen wakes on "2041" (f332-360), holo ring spins
+pt = H['phone'].material_slots[0].material; Nn = pt.node_tree.nodes; Ll = pt.node_tree.links; Pp = Nn['Principled BSDF']
+lw = Nn.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.6
+rim = Nn.new('ShaderNodeMath'); rim.operation = 'POWER'; rim.inputs[1].default_value = 3.0; Ll.new(lw.outputs['Facing'], rim.inputs[0])
+cm = Nn.new('ShaderNodeMix'); cm.data_type = 'RGBA'; cm.inputs[6].default_value = (0, 0, 0, 1); cm.inputs[7].default_value = (*srgb('#3FE6FF'), 1)
+Ll.new(rim.outputs[0], cm.inputs['Factor']); Ll.new(cm.outputs[2], Pp.inputs['Emission Color'])
+es = Pp.inputs['Emission Strength']
+for f_, v_ in ((1, 0.0), (330, 0.0), (348, 22.0), (403, 22.0), (421, 0.0)): es.default_value = v_; es.keyframe_insert('default_value', frame=f_)
 pm = SM.M['phone_screen'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 for f, v in ((1, 0.6), (330, 0.6), (346, 6.0), (360, 3.0)): pm.default_value = v; pm.keyframe_insert('default_value', frame=f)
 ho = H['holo']; ho.rotation_euler = (math.radians(90), 0, math.radians(90))
@@ -299,7 +311,9 @@ for o in [H['trophy']] + [x for x in OB if x.name.startswith('TrophyHandle')]:
 DEV = []
 def dev(name, c, w, h, rot, f0, f1, col='#3FE0FF'):
     o = PR.outline(name, c, w, h, C_FX, rot=rot, col=col); PR.pop(o, f0, f1, FEND); DEV.append(o); return o
-dev('HL_Label', H['empty_v']['label'].location + V((0, -0.006, 0)), 0.38, 0.21, (90, 0, 0), 3452, FEND, col='#6CFFB0')
+PR.vis(H['holo'], [], FEND)
+am_ = SM.M['lab_acq'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+for f_, v_ in ((1, 0.6), (3451, 0.6), (3469, 6.0), (3540, 3.0)): am_.default_value = v_; am_.keyframe_insert('default_value', frame=f_)
 # end label: blank flickers by itself, then EXHIBIT ACQUIRED
 lb = H['empty_v']['label']; lacq = lb.copy(); lacq.data = lb.data.copy(); lacq.data.materials.clear(); lacq.data.materials.append(SM.M['lab_acq'])
 H['C'].objects.link(lacq); lacq.location = lb.location + V((0, -0.0015, 0)); PR.vis(lacq, [(3451, FEND)], FEND)

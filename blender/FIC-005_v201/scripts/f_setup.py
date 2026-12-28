@@ -45,7 +45,7 @@ for o in SUPMP.values():
                 nm = 'Sup_' + s.material.name.split('_', 1)[-1]
                 s.material = bpy.data.materials.get(nm) or s.material.copy(); s.material.name = nm
 SUPM = cast.support_materials('Sup_')
-cast.LOOKS.update({'medic': dict(shirt='#1E6B4A', pants='#1C2430', hairval=0.35, hairhue=0.5, shaven=1.0, skin='#D9B39A'),
+cast.LOOKS.update({'medic': dict(shirt='#1C2C4C', pants='#1C2430', hairval=0.35, hairhue=0.5, shaven=1.0, skin='#D9B39A'),
                    'vis1': dict(shirt='#2F5DA8', pants='#2B2F38', hairval=2.4, hairhue=0.55, shaven=1.0, skin='#FFE3D2'),
                    'vis2': dict(shirt='#C2452D', pants='#3B4A62', hairval=0.3, hairhue=0.5, shaven=1.0, skin='#B98B70')})
 def make_support(name, look):
@@ -98,12 +98,12 @@ def bake_extra(root, rig, meshes, name, x, y, yaw, kind='sides', head=0.0, lean=
     return ob
 EXTRAS = []
 VSPEC = [  # (src, x, y, yaw, kind, head, look)
-    ('woman', -8.5, 1.7, -50, 'front', 10, None), ('second', -5.3, -2.0, 140, 'sides', -10, None),
-    ('sup', -5.6, 1.8, -130, 'sides', 0, 'vis1'), ('woman', -3.05, 2.05, 90, 'front', 0, None),
+    ('second', -8.6, 1.8, -50, 'front', 10, None), ('second', -5.3, -2.0, 140, 'sides', -10, None),
+    ('sup', -5.6, 1.8, -130, 'sides', 0, 'vis1'), ('sup', -3.05, 2.05, 90, 'front', 0, 'vis2'),
     ('second', -2.2, -2.2, -100, 'sides', 15, None), ('sup', -4.0, -2.4, -80, 'sides', -5, 'vis2'),
-    ('woman', 0.6, 2.9, 90, 'sides', -10, None), ('sup', 1.4, -2.9, -110, 'front', 10, 'vis1'),
+    ('second', 0.6, 2.9, 90, 'sides', -10, None), ('sup', 1.4, -2.9, -110, 'front', 10, 'vis1'),
     ('second', 4.2, 2.8, 80, 'front', 0, None), ('sup', -9.8, 2.9, 95, 'sides', 5, 'vis2'),
-    ('woman', -10.0, -2.8, -85, 'front', 0, None), ('sup', 3.3, -2.9, -60, 'sides', 0, 'vis1')]
+    ('sup', -10.0, -2.8, -85, 'front', 0, 'vis1'), ('sup', 3.3, -2.9, -60, 'sides', 0, 'vis1')]
 SRCS = {'woman': (WROOT, WRIG, [o for o in C_WOM.objects if o.type == 'MESH']),
         'second': (SROOT, SRIG, [o for o in C_SEC.objects if o.type == 'MESH']),
         'sup': (SUPSRC.parent if SUPSRC.parent else None, SUPSRC, [o for o in SUPMP.values() if o.type == 'MESH'])}
@@ -121,10 +121,18 @@ for s in OB['Second_Shirt'].material_slots:
     s.material = s.material.copy()
     N_ = s.material.node_tree.nodes; L_ = s.material.node_tree.links; P_ = N_['Principled BSDF']
     src_ = P_.inputs['Base Color'].links[0].from_socket
-    hs_ = N_.new('ShaderNodeHueSaturation'); hs_.inputs['Hue'].default_value = 0.88; hs_.inputs['Saturation'].default_value = 0.9; hs_.inputs['Value'].default_value = 1.1
-    L_.new(src_, hs_.inputs['Color']); L_.new(hs_.outputs['Color'], P_.inputs['Base Color'])
-WROOT.location = (0, -300, 0)            # WOMAN source rig parked far away (only used for baked visitors)
-for o in C_WOM.objects: o.hide_render = True; o.hide_viewport = True
+    bw_ = N_.new('ShaderNodeRGBToBW'); L_.new(src_, bw_.inputs[0])
+    mr_ = N_.new('ShaderNodeMapRange'); L_.new(bw_.outputs[0], mr_.inputs['Value']); mr_.inputs['From Max'].default_value = 0.45; mr_.inputs['To Min'].default_value = 0.55; mr_.inputs['To Max'].default_value = 1.15
+    nv_ = N_.new('ShaderNodeMix'); nv_.data_type = 'RGBA'; nv_.blend_type = 'MULTIPLY'; nv_.inputs['Factor'].default_value = 1.0
+    nv_.inputs[6].default_value = (*srgb('#1C2C4C'), 1); L_.new(mr_.outputs['Result'], nv_.inputs[7])
+    tc_ = N_.new('ShaderNodeTexCoord'); sz_ = N_.new('ShaderNodeSeparateXYZ'); L_.new(tc_.outputs['Object'], sz_.inputs[0])
+    b1 = N_.new('ShaderNodeMath'); b1.operation = 'COMPARE'; b1.inputs[1].default_value = 1.30; b1.inputs[2].default_value = 0.025; L_.new(sz_.outputs['Z'], b1.inputs[0])
+    b2 = N_.new('ShaderNodeMath'); b2.operation = 'COMPARE'; b2.inputs[1].default_value = 1.12; b2.inputs[2].default_value = 0.02; L_.new(sz_.outputs['Z'], b2.inputs[0])
+    bb = N_.new('ShaderNodeMath'); bb.operation = 'MAXIMUM'; L_.new(b1.outputs[0], bb.inputs[0]); L_.new(b2.outputs[0], bb.inputs[1])
+    st_ = N_.new('ShaderNodeMix'); st_.data_type = 'RGBA'; L_.new(bb.outputs[0], st_.inputs['Factor']); L_.new(nv_.outputs[2], st_.inputs[6]); st_.inputs[7].default_value = (*srgb('#D8DDE2'), 1)
+    L_.new(st_.outputs[2], P_.inputs['Base Color'])
+    rgh = N_.new('ShaderNodeMix'); rgh.data_type = 'FLOAT'; L_.new(bb.outputs[0], rgh.inputs['Factor']); rgh.inputs[2].default_value = 0.8; rgh.inputs[3].default_value = 0.25
+WOM = mk_actor('wom', WROOT, WRIG, WBODY)   # the opening / 'Nobody knows' visitor (story order: Leo only from 'One employee')
 # ---- props
 P = {}
 P['tee_ex'] = PR.folded_tee('TeeExhibit', os.path.join(UI, 'tee_fold.png'), C_PROP)       # the exhibit (burned)

@@ -132,3 +132,19 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
   in tests). Sky colours set to the checklist values (#2CD3D9 edges, #B8D8E0 glow). Audio check: 4 kHz high-pass mean -42.4 dB (pass).
 - Re-rendering every frame where Leo's head is on screen (798) plus the sky corner frames: 812 frames, ~7 s/frame, ETA ~1.6 h.
   The new preview + 2K + package go up in one push to spare the repo quota (GitHub warned it is near the limit).
+
+## 19:55 UTC, Dec 28: director full audit + Dec 28 client rules (build 25, rendering)
+1. Rings: the phone hologram rings and the end-label frame are removed. The phone's own silhouette glows neon (rim emission) only on
+   "a phone from 2041", with 0.3 s fades; the EXHIBIT ACQUIRED panel brightens itself as the VO names it.
+2. Logo/title: the banners now read "MUSEUM OF TOMORROW" (fictional). No studio logo or title anywhere, no end card.
+3. Object-only stretch: a visitor (WOMAN rig) tours the exhibits, with reaction cuts at most 2 s apart (phone → her face; newspaper
+   case in the room with her reading → close insert → her face; trophy → her face → plaque). Each insert is 1–2 s.
+4. Label insert kept at about 0.85 s and widened so Leo stands in shot.
+5. "blood-covered shirt": cut to Leo's horrified face in the middle of the insert.
+6. The smash: a closer angle on the impact, 128 frosted shards falling into the case.
+7. Paramedic in a navy uniform with reflective chest/arm bands, clearly pulling the shirt off and away from Leo.
+8. Ending: on the curator's face (knowing smile), camera pushing in. One small credit line over the last 2 s (assembly).
+9. MAIN's hair is near-black (darkhair). 10. Audio peak -6.1 dBFS.
+- STORY ORDER: Leo first appears on "One employee notices" (the visitor carries the opening and "Nobody knows"); the curator first
+  appears when the VO names him. Sky: checklist aqua.
+- Rendering 1207 changed frames (~3 h); 192 dark-hair frames from the earlier pass reused.
