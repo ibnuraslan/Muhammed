@@ -90,7 +90,7 @@ white = mat_basic('DevWhite', '#f4f7f8', rough=0.35, coat=0.4)
 teal = mat_basic('DevTeal', '#14a8b8', rough=0.3, coat=0.5)
 clotm = mat_basic('LabClot', '#8e0a1e', rough=0.45, coat=0.3)
 TZ = top + 0.075; TL = 0.44
-TA = V((0.80, DY, TZ)); TB = V((0.66, DY, TZ))
+TA = V((0.66, DY, TZ)); TB = V((0.80, DY, TZ))     # v202: robot tube A at the back (its 6x sign reads against the clear background)
 for nm, c in (('TubeA', TA), ('TubeB', TB)):
     cyl(nm, 0.022, TL, c, (math.pi / 2, 0, 0), glass, 48)
     cyl(nm + '_Plasma', 0.0185, TL - 0.01, c, (math.pi / 2, 0, 0), plasma, 32)
@@ -126,8 +126,13 @@ def tag_text(name, txt, loc, col, size):
     cu.bevel_depth = size * 0.015; cu.bevel_resolution = 2
     o = bpy.data.objects.new(name, cu); C_DEV.objects.link(o); o.location = loc; o.rotation_euler = (math.pi / 2, 0, math.radians(90 - 28))
     o.data.materials.append(mat_basic(name + 'M', col, rough=0.25, coat=0.8)); return o
-T6 = tag_text('Tag_6x', '6\u00d7', V((0.645, DY + 0.28, top + 0.012)), '#7ed321', 0.085)
-T1 = tag_text('Tag_1x', '1\u00d7', V((0.70, DY - 0.28, top + 0.012)), '#f2f4f5', 0.065)
+T6 = tag_text('Tag_6x', '6\u00d7', V((TA.x, DY + 0.06, top + 0.115)), '#7ed321', 0.085)   # on a thin post right above the robot tube's (dissolved) clot
+T1 = tag_text('Tag_1x', '1\u00d7', V((TB.x, DY - 0.10, top + 0.115)), '#f2f4f5', 0.065)   # above the slow (medicine-only) tube
+for tg in (T6, T1):      # sign holder post, parented so it pops in with its sign
+    bpy.context.view_layer.update(); L = tg.location
+    px = L.x + (0.030 if tg is T6 else 0.036)        # beside its tube (between the tubes for 6x, camera side for 1x)
+    po = cyl(tg.name + '_Post', 0.004, 0.118, V((px, L.y, top + 0.059)), mat=white, verts=12)
+    po.parent = tg; po.matrix_parent_inverse = tg.matrix_world.inverted()
 def pop(o, f, s1=1.0):
     for ff, s in ((f - 1, 0.0), (f, 0.0), (f + 8, 1.12 * s1), (f + 14, 0.97 * s1), (f + 20, s1)):
         o.scale = (s, s, s); o.keyframe_insert('scale', frame=ff)

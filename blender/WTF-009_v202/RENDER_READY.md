@@ -16,3 +16,8 @@
 choking); it now rests on his upper chest on the camera side, and the P1/P2 cameras were reframed (his right side, face + hand). Only
 f387–493 and f701–776 change; every other range from md5 2fd3f508… stays valid. The build session re-renders P1/P2 (jpg_387_493.tar
 overrides those frames from jpg_337_493.tar in scripts/collect.sh; jpg_701_776.tar is replaced).
+
+**Package update 21:30 UTC Dec 28 (md5 1a133d99fbc6f2493f88a8118e4d95d6):** S7 fix: the robot tube (spinner, dissolving clot) is now the BACK tube so its
+solid "6×" sign (on a post right above it) reads against the clear background; "1×" stands above the front (medicine-only) tube.
+S7 f1511–2014 must be re-rendered from this package (split: 1511–1761, 1763–2014). jpg_1703_2014.tar (old S7) was removed.
+P1/P2 (387–493, 701–776) and 251–336 rendered from e427c506… are identical in this package.
