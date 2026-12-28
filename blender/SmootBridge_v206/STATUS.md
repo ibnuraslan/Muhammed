@@ -178,4 +178,9 @@
 - Film rebuilt (~55 s); 1,014 preview frames re-rendered (every frame where the tower, a can, removed text or a changed shot is
   in view), 67 reused from the v5 workers (identical there), the rest from v3.
 - Package 90.8 MB, factory-startup clean; the camera only jumps at shot cuts.
-- IN PROGRESS: preview frames rendering (~2 h); preview, 2K and the watch checks are not in this folder yet.
+- Preview (26.0 MB) and 2K (79.7 MB) assembled from the spliced 1,410 frames (v3 base + 67 v5 + 1,014 v6) with the final mix.
+  Watched the whole preview at 4 fps (checks/v6/watch_4fps_page1-5.jpg): every audit item confirmed; credit legible at 2K
+  (checks/v6/credit_2K_crop.png).
+- Judgement: the 3D lime leg bracket / level line (0:42.75–44.75) and the cyan curb dimension line (0:21–23) are kept (3D, in the
+  world; seen by the director in v203 and not flagged).
+- IN PROGRESS: package-vs-preview RMSE and a full-res test frame (f2101) are rendering.
