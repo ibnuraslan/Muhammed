@@ -1,0 +1,309 @@
+00:00.660  blend            | Read blend: "/home/user/Muhammed/blender/WTF007_v201/WTF007_v201_60fps.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+LC 1 ['Woman'] {}
+LC 7 ['Woman'] {}
+LC 13 ['Woman'] {}
+LC 19 ['Woman'] {}
+LC 25 ['Woman'] {}
+LC 31 ['Woman'] {}
+LC 37 ['Woman'] {}
+LC 43 ['Woman'] {}
+LC 49 ['Woman'] {}
+LC 55 ['Woman'] {}
+LC 61 ['Woman'] {}
+LC 67 ['Woman'] {}
+LC 73 ['Woman'] {}
+LC 79 ['Woman'] {}
+LC 85 ['Woman'] {}
+LC 91 ['Woman'] {}
+LC 97 ['Woman'] {}
+LC 103 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 109 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 115 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 121 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 127 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 133 ['Woman'] {'Woman.R_arm>torso': 5}
+LC 139 ['Woman'] {'Woman.R_arm>torso': 5}
+LC 145 ['Woman'] {'Woman.R_arm>torso': 5}
+LC 151 ['Woman'] {'Woman.R_arm>torso': 5}
+LC 157 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 163 ['Woman'] {}
+LC 169 ['Woman'] {}
+LC 175 ['Woman'] {}
+LC 181 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 187 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 193 ['Woman'] {}
+LC 199 ['Woman'] {'Woman.R_arm>torso': 7}
+LC 205 ['Woman'] {'Woman.R_arm>torso': 5}
+LC 211 ['Woman'] {}
+LC 217 ['Woman'] {'Woman.R_arm>torso': 11}
+LC 223 ['Woman'] {'Woman.L_arm>torso': 41, 'Woman.R_arm>torso': 5}
+LC 229 ['Woman'] {'Woman.L_arm>torso': 47, 'Woman.R_arm>torso': 4}
+LC 235 ['Woman'] {'Woman.L_arm>torso': 39, 'Woman.R_arm>torso': 5}
+LC 241 [] {}
+LC 247 [] {}
+LC 253 [] {}
+LC 259 [] {}
+LC 265 [] {}
+LC 271 [] {}
+LC 277 [] {}
+LC 283 [] {}
+LC 289 [] {}
+LC 295 [] {}
+LC 301 [] {}
+LC 307 [] {}
+LC 313 [] {}
+LC 319 [] {}
+LC 325 [] {}
+LC 331 [] {}
+LC 337 [] {}
+LC 343 [] {}
+LC 349 [] {}
+LC 355 [] {}
+LC 361 [] {}
+LC 367 [] {}
+LC 373 [] {}
+LC 379 [] {}
+LC 385 [] {}
+LC 391 [] {}
+LC 397 [] {}
+LC 403 [] {}
+LC 409 [] {}
+LC 415 ['Woman'] {}
+LC 421 ['Woman'] {}
+LC 427 ['Woman'] {}
+LC 433 ['Woman'] {}
+LC 439 ['Woman'] {}
+LC 445 ['Woman'] {}
+LC 451 ['Woman'] {}
+LC 457 ['Main'] {}
+LC 463 ['Main'] {}
+LC 469 ['Main'] {}
+LC 475 ['Main'] {}
+LC 481 ['Main'] {}
+LC 487 ['Main'] {}
+LC 493 ['Main', 'Woman'] {}
+LC 499 ['Main', 'Woman'] {}
+LC 505 [] {}
+LC 511 [] {}
+LC 517 [] {}
+LC 523 [] {}
+LC 529 [] {}
+LC 535 [] {}
+LC 541 [] {}
+LC 547 [] {}
+LC 553 [] {}
+LC 559 [] {}
+LC 565 [] {}
+LC 571 [] {}
+LC 577 [] {}
+LC 583 [] {}
+LC 589 [] {}
+LC 595 [] {}
+LC 601 [] {}
+LC 607 [] {}
+LC 613 [] {}
+LC 619 [] {}
+LC 625 [] {}
+LC 631 [] {}
+LC 637 [] {}
+LC 643 [] {}
+LC 649 [] {}
+LC 655 [] {}
+LC 661 [] {}
+LC 667 [] {}
+LC 673 [] {}
+LC 679 [] {}
+LC 685 [] {}
+LC 691 [] {}
+LC 697 [] {}
+LC 703 [] {}
+LC 709 [] {}
+LC 715 [] {}
+LC 721 [] {}
+LC 727 [] {}
+LC 733 [] {}
+LC 739 [] {}
+LC 745 [] {}
+LC 751 [] {}
+LC 757 [] {}
+LC 763 ['Main'] {}
+LC 769 ['Main'] {}
+LC 775 ['Main'] {}
+LC 781 ['Main'] {}
+LC 787 ['Main'] {}
+LC 793 ['Main'] {}
+LC 799 ['Main'] {}
+LC 805 ['Main'] {}
+LC 811 ['Main'] {}
+LC 817 ['Main'] {}
+LC 823 ['Main'] {}
+LC 829 ['Main'] {}
+LC 835 ['Main'] {}
+LC 841 ['Main'] {}
+LC 847 ['Main'] {}
+LC 853 ['Main'] {}
+LC 859 ['Main'] {}
+LC 865 ['Main'] {}
+LC 871 ['Main'] {}
+LC 877 [] {}
+LC 883 [] {}
+LC 889 [] {}
+LC 895 [] {}
+LC 901 [] {}
+LC 907 [] {}
+LC 913 [] {}
+LC 919 [] {}
+LC 925 [] {}
+LC 931 [] {}
+LC 937 [] {}
+LC 943 [] {}
+LC 949 [] {}
+LC 955 [] {}
+LC 961 [] {}
+LC 967 [] {}
+LC 973 [] {}
+LC 979 [] {}
+LC 985 [] {}
+LC 991 [] {}
+LC 997 [] {}
+LC 1003 [] {}
+LC 1009 [] {}
+LC 1015 [] {}
+LC 1021 [] {}
+LC 1027 [] {}
+LC 1033 [] {}
+LC 1039 [] {}
+LC 1045 [] {}
+LC 1051 [] {}
+LC 1057 [] {}
+LC 1063 [] {}
+LC 1069 [] {}
+LC 1075 [] {}
+LC 1081 [] {}
+LC 1087 [] {}
+LC 1093 [] {}
+LC 1099 [] {}
+LC 1105 [] {}
+LC 1111 [] {}
+LC 1117 [] {}
+LC 1123 [] {}
+LC 1129 [] {}
+LC 1135 [] {}
+LC 1141 [] {}
+LC 1147 [] {}
+LC 1153 [] {}
+LC 1159 [] {}
+LC 1165 [] {}
+LC 1171 [] {}
+LC 1177 [] {}
+LC 1183 [] {}
+LC 1189 [] {}
+LC 1195 [] {}
+LC 1201 [] {}
+LC 1207 [] {}
+LC 1213 [] {}
+LC 1219 [] {}
+LC 1225 [] {}
+LC 1231 [] {}
+LC 1237 [] {}
+LC 1243 [] {}
+LC 1249 [] {}
+LC 1255 ['Main'] {}
+LC 1261 ['Main'] {}
+LC 1267 ['Main'] {}
+LC 1273 ['Main'] {}
+LC 1279 ['Main'] {}
+LC 1285 ['Main'] {}
+LC 1291 ['Main'] {}
+LC 1297 ['Main'] {}
+LC 1303 ['Main'] {}
+LC 1309 ['Main'] {}
+LC 1315 ['Main'] {}
+LC 1321 [] {}
+LC 1327 [] {}
+LC 1333 [] {}
+LC 1339 [] {}
+LC 1345 [] {}
+LC 1351 [] {}
+LC 1357 [] {}
+LC 1363 [] {}
+LC 1369 [] {}
+LC 1375 [] {}
+LC 1381 [] {}
+LC 1387 [] {}
+LC 1393 ['Main', 'Woman'] {'Woman.R_arm>legs': 8}
+LC 1399 ['Main', 'Woman'] {'Woman.R_arm>legs': 8}
+LC 1405 ['Main', 'Woman'] {}
+LC 1411 ['Main', 'Woman'] {}
+LC 1417 ['Main', 'Woman'] {}
+LC 1423 ['Main', 'Woman'] {}
+LC 1429 ['Main', 'Woman'] {}
+LC 1435 ['Main'] {}
+LC 1441 ['Main'] {}
+LC 1447 ['Main'] {}
+LC 1453 ['Main'] {}
+LC 1459 ['Main', 'Woman'] {}
+LC 1465 ['Main', 'Woman'] {}
+LC 1471 ['Main', 'Woman'] {'Woman.R_arm>legs': 8}
+LC 1477 ['Main', 'Woman'] {}
+LC 1483 ['Main', 'Woman'] {}
+LC 1489 ['Main'] {}
+LC 1495 ['Main'] {}
+LC 1501 ['Main'] {}
+LC 1507 ['Main'] {}
+LC 1513 ['Main'] {}
+LC 1519 ['Main'] {}
+LC 1525 ['Main'] {}
+LC 1531 ['Main'] {}
+LC 1537 ['Woman'] {'Woman.R_arm>legs': 9}
+LC 1543 ['Woman'] {}
+LC 1549 ['Woman'] {}
+LC 1555 ['Woman'] {}
+LC 1561 ['Woman'] {}
+LC 1567 ['Woman'] {}
+LC 1573 ['Woman'] {}
+LC 1579 ['Woman'] {}
+LC 1585 ['Woman'] {}
+LC 1591 ['Woman'] {}
+LC 1597 ['Woman'] {}
+LC 1603 ['Woman'] {}
+LC 1609 ['Woman'] {}
+LC 1615 ['Woman'] {}
+LC 1621 ['Woman'] {}
+LC 1627 ['Woman'] {}
+LC 1633 ['Woman'] {}
+LC 1639 ['Woman'] {}
+LC 1645 ['Woman'] {}
+LC 1651 ['Woman'] {}
+LC 1657 ['Woman'] {}
+LC 1663 ['Woman'] {'Woman.R_arm>legs': 8}
+LC 1669 ['Woman'] {}
+LC 1675 [] {}
+LC 1681 [] {}
+LC 1687 [] {}
+LC 1693 [] {}
+LC 1699 [] {}
+LC 1705 [] {}
+LC 1711 [] {}
+LC 1717 [] {}
+LC 1723 [] {}
+LC 1729 [] {}
+LC 1735 [] {}
+LC 1741 [] {}
+LC 1747 [] {}
+LC 1753 [] {}
+LC 1759 [] {}
+LC 1765 [] {}
+LC 1771 ['Woman'] {}
+LC 1777 ['Woman'] {'Woman.R_arm>torso': 4}
+LC 1783 ['Woman'] {}
+LC 1789 ['Woman'] {}
+LC 1795 ['Woman'] {}
+LIMB_DONE 24 frames with hits; ranges [[103, 157], [181, 187], [199, 205], [217, 235], [1393, 1399], [1471, 1471], [1537, 1537], [1663, 1663], [1777, 1777]]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:34:58)
+
+Blender quit
