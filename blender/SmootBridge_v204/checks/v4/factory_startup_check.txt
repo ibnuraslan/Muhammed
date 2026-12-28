@@ -1,0 +1,1 @@
+factory-startup check (v204): res 1080 1920 100 fps 60 range 1 2820 cam FilmCam out //render/SmootBridge_v204_ PNG libs 0 unpacked_imgs [] fonts_unpacked [] packed VO sound; PASS
