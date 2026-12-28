@@ -19,3 +19,8 @@ Built from v204/v205 (both untouched). Fixes:
 Story order checked by projecting each character's head into the camera (within 14 m) on every 6th frame: nobody appears
 before the VO introduces them (the trainer only from the cell shot, 35.3 s).
 Re-render: 874 preview frames (every shot with a change or with MAIN's hair in it); ETA ~22:40 UTC.
+
+## 20:29 UTC (hourly)
+- 772/1413 preview frames valid. The son's strand hair now renders only in his shots (keyed visibility; it was being rebuilt in
+  every frame). Measured ~32 s/frame per worker on MAIN shots, ~43 s with the son's hair; ~3.3 frames/min overall. ETA ~01:30 UTC.
+- Watched so far (f343-459, f1889-1957): apron shots clear of the ropes, 50-65 mm, MAIN's hair dark. Clean.

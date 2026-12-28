@@ -695,4 +695,9 @@ for fc_ in mh.node_tree.animation_data.action.fcurves if hasattr(mh.node_tree.an
 # v203 (director: the son's curly hair read as clay/brain-like blobs): real strand hair over a melted hair mesh
 exec(open(os.path.join(HERE, 'strandhair.py')).read())
 YOUNG_SCALP = strand_hair(ybody, yrig, 'Young')
+# render cost: the strands (GN, ~1.2 M verts rebuilt each frame) render only where the son is on screen
+for f_, h_ in ((1, False), (347, True), (599, False), (721, True), (1589, False), (2115, True), (2699, False)):
+    YOUNG_SCALP.hide_render = h_; YOUNG_SCALP.keyframe_insert('hide_render', frame=f_)
+for fc_ in iter_fcurves(YOUNG_SCALP.animation_data.action):
+    for k_ in fc_.keyframe_points: k_.interpolation = 'CONSTANT'
 exec(open(os.path.join(HERE, 'devices.py')).read())
