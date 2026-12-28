@@ -29,7 +29,7 @@
   - The B10-to-tank move (~28.5 s) is now a hard reframe at f1707/1708 instead of a sweep past his torso.
 - The robot fills the frame at 28.3-30 s: the camera follows it in a close top view (f1708-1795). A reframe at f1796 avoids the empty tank
   at the race start.
-- (v203 only) a 2 s end card; removed in v204 by client rule. Every asset is CC0 (Poly Haven, Freesound), so the card credits them as CC0;
+- (v203 only) a 2 s end card; removed in v204 by client rule (no end card, no logo card, ever). Every asset is CC0 (Poly Haven, Freesound), so the card credits them as CC0;
   there are no CC-BY assets. The card is also delivered as `WTF-010_v204_endcard_1080x1920.png` for the client's edit (it is not part of the
   .blend render range).
 - Re-rendered: 597 preview frames (all face frames plus f1061-1269 and f1336-1849); the rest is the watched v202 render.
@@ -44,7 +44,7 @@
 ## Files
 - `WTF-010_v204_60fps.blend`: packed RenderStreet file (1080x1920, 60 fps, frames 1-2085). See `SETTINGS.md`.
 - `WTF-010_v204_VO.mp3`: the client's VO (identical to `blender/director/vo/WTF-010_VO.mp3`). `TIMING.md`: beat frames.
-- `WTF-010_v204_preview.mp4` (540x960, 30 fps, 34.77 s film + 2 s end card) / `WTF-010_v204_2K.mp4` (1440x2560 upscale): VO, SFX and the fixed-style captions. Preview render: 3 spp + OIDN, no motion blur (the .blend keeps the final farm settings).
+- `WTF-010_v204_preview.mp4` (540x960, 30 fps, 34.77 s, no end card) / `WTF-010_v204_2K.mp4` (1440x2560 upscale): VO, SFX and the fixed-style captions. Preview render: 3 spp + OIDN, no motion blur (the .blend keeps the final farm settings).
 - `CREDITS.md`: Poly Haven CC0 models and Freesound CC0 SFX. `STATUS.md`: build log. `RENDER_READY.md`: split-render ranges.
 - `scripts/`: `set.py` (lab set + story props) -> `film.py` (+ `base.py`, `char.py`, `camera.py`) rebuild the film in ~5 s from
   the rig file; `render_range.py` / `../render_range.sh` (preview segments), `captions.py`, `mix_sfx.py`, `assemble.sh`.
