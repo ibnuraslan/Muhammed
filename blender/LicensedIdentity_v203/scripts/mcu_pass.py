@@ -82,25 +82,41 @@ for (f0, f1) in bounds:
     log.append((f0, f1, round(lensF), round(needF, 2), round(minfree, 2), ang))
 print('MCU_PASS', len(log), log)
 # ---- physical verdict screens: on the wall behind the character, beside the head, at eye level, in the final framing
-def wall_screen(name, img, f_in, f_out, rig, side=0.42, w=0.56, h=0.168):
+def wall_screen(name, img, f_in, f_out, rig, side=0.17, w=0.8, h=0.24, up=0.14, lead=25):
     for nn in (name, name + 'Bezel'):
         if bpy.data.objects.get(nn): bpy.data.objects.remove(bpy.data.objects[nn], do_unlink=True)
-    fm = (f_in + f_out) // 2; sc.frame_set(fm)
+    fm = f_in + lead; sc.frame_set(fm)   # the framing at the start of the beat (when the VO says it)
     eye = rig.matrix_world @ rig.pose.bones[P_ + 'Head'].matrix @ EYE_REL; c = cam.matrix_world.translation.copy()
     fwd = eye - c; fwd.z = 0; fwd.normalize(); right = fwd.cross(V((0, 0, 1))).normalized()
     best = None
-    for sgn in (1, -1, 0):
-        a = eye + right * side * sgn + V((0, 0, 0.18)); d = a - c; d.z = 0; d.normalize()
-        dg = bpy.context.evaluated_depsgraph_get(); p = V((a.x, a.y, a.z)) + d * 0.3
-        for _ in range(12):
-            hit, loc, n, _, ob, _ = sc.ray_cast(dg, p, d, distance=12.0)
-            if not hit: break
-            if ob.hide_render or ob.name.startswith(SKIP) or (ob.parent and ob.parent.type == 'ARMATURE'): p = loc + d * 0.02; continue
-            if abs(n.z) < 0.3 and (loc - a).length < 6.0: best = (loc, n.normalized(), ob.name)
-            break
+    def fits(loc, n, wall, ww, hh):
+        R_ = (-n).to_track_quat('Y', 'Z').to_matrix(); ax, az = R_.col[0], R_.col[2]
+        dg = bpy.context.evaluated_depsgraph_get()
+        for sx in (-0.5, 0.5):
+            for sz in (-0.5, 0.5):
+                q = loc + ax * ww * sx + az * hh * sz + n * 0.08
+                hit, l2, n2, _, ob2, _ = sc.ray_cast(dg, q, -n, distance=0.2)
+                if not hit or ob2.name != wall or (l2 - q).length > 0.11: return False   # off the wall, or something in front
+        return True
+    for shrink in (1.0, 0.6, 0.4):
+      if best: break
+      for side_ in (side, side * 1.6, side * 2.4):
+        for sgn in (1, -1):
+            a = eye + right * side_ * sgn + V((0, 0, up)); d = a - c; d.z = 0; d.normalize()
+            dg = bpy.context.evaluated_depsgraph_get(); p = V((a.x, a.y, a.z)) + d * 0.3
+            for _ in range(12):
+                hit, loc, n, _, ob, _ = sc.ray_cast(dg, p, d, distance=12.0)
+                if not hit: break
+                if ob.hide_render or not ob.visible_camera or ob.name.startswith(SKIP) or (ob.parent and ob.parent.type == 'ARMATURE'): p = loc + d * 0.02; continue
+                if abs(n.z) < 0.3 and (loc - a).length < 6.0:
+                    k_ = max(1.0, min(3.0, (loc - c).length / 2.5))
+                    if fits(loc, n.normalized(), ob.name, w * k_ * shrink, h * k_ * shrink): best = (loc, n.normalized(), ob.name, shrink)
+                break
+            if best: break
         if best: break
     if not best: print('WALL_SCREEN none', name); return
-    loc, n, hitn = best; rot = (-n).to_track_quat('Y', 'Z').to_euler()
+    loc, n, hitn, shrink = best; rot = (-n).to_track_quat('Y', 'Z').to_euler()
+    k = max(1.0, min(3.0, (loc - c).length / 2.5)) * shrink; w *= k; h *= k   # readable at the wall's distance (a big wall display)
     C = bpy.data.collections.get('DEV') or sc.collection
     bz = bpy.data.objects.new(name + 'Bezel', bpy.data.meshes.new(name + 'Bezel')); C.objects.link(bz)
     import bmesh; bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bm.to_mesh(bz.data); bm.free()
@@ -116,7 +132,9 @@ def wall_screen(name, img, f_in, f_out, rig, side=0.42, w=0.56, h=0.168):
     sp.data.materials.append(m)
     for f_, hd in ((1, True), (f_in, False), (f_out + 1, True)):
         sp.hide_render = hd; sp.keyframe_insert('hide_render', frame=f_); sp.hide_viewport = hd; sp.keyframe_insert('hide_viewport', frame=f_)
-    print('WALL_SCREEN', name, hitn, tuple(round(x, 2) for x in loc))
-wall_screen('ScreenNotRecognized', 'panel_notrecognized.png', 3800, 3905, bpy.data.objects['Main_Rig'])
-wall_screen('ScreenVerified', 'panel_verified.png', 5262, 5340, bpy.data.objects['Dbl_Rig'])
+    for f_ in range(f_in, f_out + 1):          # readable: stop down while the verdict shows
+        cd.dof.aperture_fstop = 8.0; cd.dof.keyframe_insert('aperture_fstop', frame=f_)
+    print('WALL_SCREEN', name, hitn, tuple(round(x, 2) for x in loc), 'scale', round(k, 2))
+# wall_screen('ScreenNotRecognized', 'panel_notrecognized.png', 3800, 3905, bpy.data.objects['Main_Rig'])   # v203: replaced by the door scanner screen (f_perf DoorScreen)
+# wall_screen('ScreenVerified', 'panel_verified.png', 5262, 5340, bpy.data.objects['Dbl_Rig'])   # v203: replaced by the door scanner screen (f_perf DoorScreen)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)

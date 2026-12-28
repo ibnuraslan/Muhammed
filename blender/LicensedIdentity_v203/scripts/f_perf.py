@@ -941,6 +941,14 @@ EMS2 = PR.screen_multi('EmpMonitorAtlas', 0.54, 0.31, 0.0, [U('emp_monitor.png')
 EMS2.location = OL(0.35, 0.335, DZ + 0.33); EMS2.rotation_euler = (math.radians(90), 0, math.radians(180))
 PR.set_state(EMS2, 1, 0); PR.set_state(EMS2, 5094, 1)
 EMS = EMS2
+# v203 director audit: the verdicts show on a PHYSICAL scanner screen beside the elevator door, above the thumb pad
+DOORS = PR.screen_multi('DoorScreen', 0.24, 0.072, 0.0, [U('door_idle.png'), U('door_notrecognized.png'), U('door_verified.png')], C_PROP, 2.6)
+DOORS.location = OL(PADX, Y0o + 0.045, 1.60); DOORS.rotation_euler = (math.radians(90), 0, math.radians(180))
+_db = OB.new('DoorScreenBezel', bpy.data.meshes.new('DoorScreenBezel')); C_PROP.objects.link(_db)
+import bmesh as _bm; _b = _bm.new(); _bm.ops.create_cube(_b, size=1.0); _b.to_mesh(_db.data); _b.free()
+_db.scale = (0.27, 0.03, 0.10); _db.location = OL(PADX, Y0o + 0.028, 1.60); _db.data.materials.append(mat_basic('DoorBezelM', '#0E0F12', rough=0.35, metal=0.4))
+PR.set_state(DOORS, 1, 0); PR.set_state(DOORS, 3800, 1); PR.set_state(DOORS, 3906, 0); PR.set_state(DOORS, 5262, 2); PR.set_state(DOORS, 5341, 0)
+DOORP = OL(PADX, Y0o + 0.045, 1.60)
 # =====================================================================================================================
 # camera framings S3–S7, S11–S21 (S1, S2, S8–S10 above)
 # =====================================================================================================================
@@ -1049,7 +1057,9 @@ ck(3706, obj_at(SCAN, (0.0, 0.12, -0.28)), rel(eyes_of(LEAD), (0, 0, 0)), 35, 4)
 ck(3750, obj_at(SCAN, (0.0, 0.12, -0.24)), rel(eyes_of(LEAD), (0, 0, 0)), 38, 4)
 ck(3751, rel(eyes_of(LEAD), (-0.22, 0.07, 0.0)), rel(eyes_of(LEAD), (0, 0.03, 0)), 85, 4)
 ck(3795, rel(eyes_of(LEAD), (-0.19, 0.05, 0.0)), rel(eyes_of(LEAD), (0, 0.03, 0)), 85, 4)
-ck(3796, rel(eyes_of(LEAD), (-1.20, 0.35, 0.02)), rel(eyes_of(LEAD), (0, 0, 0.22)), 35, 4)
+ck(3796, lambda f: DOORP + V((0.10, 0.62, -0.12)), lambda f: DOORP + V((0, 0, -0.10)), 40, 8)   # v203: IDENTITY NOT RECOGNIZED on the door scanner (physical screen, pad below)
+ck(3830, lambda f: DOORP + V((0.08, 0.55, -0.11)), lambda f: DOORP + V((0, 0, -0.10)), 42, 8)
+ck(3831, rel(eyes_of(LEAD), (-1.05, 0.31, 0.02)), rel(eyes_of(LEAD), (0, 0, 0.20)), 36, 4)
 ck(3850, rel(eyes_of(LEAD), (-0.95, 0.28, 0.02)), rel(eyes_of(LEAD), (0, 0, 0.20)), 38, 4)
 ck(3851, rel(eyes_of(LEAD), (-0.62, -0.35, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.03)), 50, 2.8)
 ck(3905, rel(eyes_of(LEAD), (-0.52, -0.28, -0.04)), rel(eyes_of(LEAD), (0, 0, -0.03)), 52, 2.8)
@@ -1108,7 +1118,9 @@ ck(5170, lambda f: GD1.W(f, 0.50, -0.70, 1.12), hand_of(GD1, 'R', (0, 0, 0.08)),
 ck(5171, obj_at(SCAN, (0.0, 0.12, -0.28)), rel(eyes_of(DBL), (0, 0, 0)), 35, 4)
 ck(5215, obj_at(SCAN, (0.0, 0.12, -0.24)), rel(eyes_of(DBL), (0, 0, 0)), 38, 4)
 ck(5216, lambda f: LEAD.W(f, -0.50, -0.22, 1.70), rel(eyes_of(DBL), (0, 0, 0.20)), 40, 2.8)
-ck(5290, lambda f: LEAD.W(f, -0.40, -0.18, 1.70), rel(eyes_of(DBL), (0, 0, 0.18)), 45, 2.8)
+ck(5261, lambda f: LEAD.W(f, -0.42, -0.19, 1.70), rel(eyes_of(DBL), (0, 0, 0.18)), 44, 2.8)
+ck(5262, lambda f: DOORP + V((-0.10, 0.62, -0.12)), lambda f: DOORP + V((0, 0, -0.10)), 40, 8)   # v203: IDENTITY VERIFIED on the door scanner
+ck(5290, lambda f: DOORP + V((-0.08, 0.55, -0.11)), lambda f: DOORP + V((0, 0, -0.10)), 42, 8)
 ck(5291, FRONT(LEAD, (0.55, 0.12, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.04)), 50, 2.8)
 ck(5340, FRONT(LEAD, (0.48, 0.10, -0.05)), rel(eyes_of(LEAD), (0, 0, -0.04)), 52, 2.8)
 # ---- S19

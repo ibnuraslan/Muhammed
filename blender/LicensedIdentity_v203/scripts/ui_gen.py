@@ -168,6 +168,11 @@ def panel(name, lines, col, w=1400, h=420):
     for k, t_ in enumerate(lines): text(d, (w // 2, h // 2 + (k - (len(lines) - 1) / 2) * 140), t_, 120, (255, 255, 255, 255), 'mm')
     im.save(os.path.join(OUT, name))
 panel('panel_notrecognized.png', ['IDENTITY', 'NOT RECOGNIZED'], RED); panel('panel_verified.png', ['IDENTITY', 'VERIFIED'], GREEN)
+# v203: the door scanner screen (opaque, dark) in its three states: idle, NOT RECOGNIZED, VERIFIED
+for nm_, ln_, col_ in (('door_idle.png', ['ECHOSELF', 'SECURE ACCESS'], BLUE), ('door_notrecognized.png', ['IDENTITY', 'NOT RECOGNIZED'], RED), ('door_verified.png', ['IDENTITY', 'VERIFIED'], GREEN)):
+    im_ = Image.new('RGB', (1400, 420), (8, 12, 16)); d_ = ImageDraw.Draw(im_); rr(d_, [20, 20, 1380, 400], 30, fill=tuple(int(c * 0.22) for c in col_), outline=col_, width=10)
+    for k_, t_ in enumerate(ln_): text(d_, (700, 210 + (k_ - 0.5) * 140), t_, 120, (255, 255, 255), 'mm')
+    im_.save(os.path.join(OUT, nm_))
 panel('panel_match.png', ['MATCH 99.2%'], RED, 1000, 260); panel('panel_viral.png', ['VIRAL  ·  4.2M'], RED, 1100, 260)
 panel('panel_wanted.png', ['WANTED'], RED, 1000, 300)
 im = Image.new('RGBA', (512, 256), (0, 0, 0, 0)); d = ImageDraw.Draw(im); rr(d, [6, 6, 506, 250], 60, fill=(150, 255, 60, 230)); text(d, (256, 128), '+$', 150, (10, 40, 10, 255), 'mm'); im.save(os.path.join(OUT, 'plus_dollar.png'))
