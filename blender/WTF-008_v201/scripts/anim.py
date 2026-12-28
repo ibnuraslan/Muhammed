@@ -350,8 +350,10 @@ def nab(f, eye, axis):
     NAB.keyframe_insert('location', frame=f); NAB.keyframe_insert('rotation_quaternion', frame=f)
 EYE0 = V((PORT_X, SC0.y, 0.975)); AX0 = V((-0.85, 0, 0.52))     # eye end under the port, tip toward the colon (down-right)
 nab(1641, EYE0, AX0); nab(1935, EYE0, AX0)
-nab(1965, EYE0 + V((0, 0, 0.05)), V((-0.3, 0, 0.95))); nab(1990, EYE0 + V((0, 0, 0.17)), V((0.0, 0, 1)))
-nab(2040, EYE0 + V((0, 0, 0.62)), V((0.0, 0, 1)))
+# v8: while it is drawn up the needle sits 1.2 cm in front of the cut face, so the wavy fat surface never slices it into pieces
+FWD = V((0, -0.012, 0))
+nab(1965, EYE0 + FWD + V((0, 0, 0.05)), V((-0.3, 0, 0.95))); nab(1990, EYE0 + FWD + V((0, 0, 0.17)), V((0.0, 0, 1)))
+nab(2040, EYE0 + FWD + V((0, 0, 0.62)), V((0.0, 0, 1)))
 keyhide(NAB, [(S['8'][0], S['9'][1])])
 def gk(f, z, jaw):
     GS.location = (PORT_X, SC0.y, z); GS.keyframe_insert('location', frame=f)

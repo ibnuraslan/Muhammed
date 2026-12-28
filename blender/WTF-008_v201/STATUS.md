@@ -82,3 +82,27 @@ Branch `claude/wtf-008-v201`. Nothing sent to the client. No paid renders.
 - Audio checks (MASTER_CHECKLIST): peak −7.6 dB (≤ −6), 4 kHz high-pass mean −42.8 dB (< −40). Physical logic: nothing floats or
   half-sinks; the needle rests on the cushion/tray, the drape lies on her, the gantry runs on its rails.
 - `WTF-008_v201_preview_v5.mp4` (17.0 MB) + `WTF-008_v201_2K_v5.mp4` (49.3 MB). The .blend is unchanged (the credit is a post overlay).
+
+## Dec 28: Dec 28 client rules (highlights, story order) + director full audit → v7 (re-rendered only the affected frames)
+- Highlights: no circles/rings/dials/arrows/HUD labels anywhere; the monitor images carry only a small header ("ABDOMEN CT",
+  "X-RAY" + angle). Movement on the day-1/day-2 compare is shown by the day-2 needle lighting up, not by text.
+  The subject's own outline glows (rim, its own colours kept) only while the VO names it, ~0.3 s fades: needle (S5, S8 "located it",
+  S9 "removed the needle"), colon ("beside her colon"), colon + intestines ("in her intestines"). The fat highlight was dropped.
+- Story order: every shot follows the VO; nothing appears before the VO introduces it.
+- Audit 1 (repeated static MAIN close-up): six different MAIN beats now, each a new angle and action: head snap (0–1.5 s),
+  low 3/4 lean + frown (7.7–9.4 s), low profile frown (20.7–22.2 s), pointing at the X-ray (26.0–26.7 s), side close-up (28.4–29.2 s),
+  holding the scope / tool (31.2–31.9 s, 33.5–34.1 s), relief at her side (ending).
+- Audit 2: on "rolled onto the needle" she rolls from her back onto her side over the hoop (13.0–14.0 s), then winces.
+- Audit 3: the scope goes down through the trocar into the draped abdomen in MAIN's hands, then the room monitor shows the view.
+- Audit 4: cross-section stretches cut back to the character every ≤2 s; the removal keeps the fat/skin in frame the whole time.
+- Audit 5: the scope view on the monitor is rebuilt (`scripts/lap_v8.py`): smooth glossy bowel loops across the whole view (no cut
+  tube ends), the yellow fat pad and a grasper probing: it reads as "camera inside, searching, no needle".
+- Audit 6: the film ends on the character: MAIN at her bedside, she wakes, relief/smile, camera moving; the CC-BY line over the last 2 s.
+- Audit 7: "NEEDLE MOVED LOWER"-type labels removed (highlight only).
+- Found while watching v7 and fixed: the needle broke into pieces while it was drawn up (the wavy fat face sliced it): it now sits
+  1.2 cm in front of the cut face from f1940 on.
+- Every re-rendered frame watched (contact pages), then the assembled film at 4 fps start to finish. Style gate PASS 5/5
+  (contrast 0.206). Audio peak −7.6 dB, 4 kHz high-pass mean −42.8 dB.
+- `WTF-008_v201_preview_v7.mp4` (19.0 MB) + `WTF-008_v201_2K_v7.mp4` (54.8 MB). Package `WTF-008_v201_60fps.blend` 91.7 MB.
+- Known residuals: her hair rests into the sofa cushion/pillow while lying (≤2–3 cm cloth contact with the cushion, no visible
+  pass-through in the renders); the 1 s supine hold before the roll.

@@ -336,6 +336,7 @@ for f_ in dome.data.polygons: f_.flip() if False else None
 rr = random.Random(11)
 M_LOOP = mat('Lap_Loop', '#EE8C94', 0.18, sss=0.15, coat=0.9); noise_bump(M_LOOP, 30, 0.15)
 M_FATL = mat('Lap_Fat', '#F2C25A', 0.25, sss=0.1, coat=0.8); noise_bump(M_FATL, 25, 0.4)
+# v8: the Set L loops/fat/grasper are rebuilt by scripts/lap_v8.py (smooth loops crossing the view, no cut ends, a probing grasper)
 for k in range(9):
     a = k * 0.7; pts = [L0 + V((math.cos(a + j * 0.9) * 0.3, 0.15 + 0.1 * math.sin(j + k), -0.25 + 0.06 * k + 0.05 * math.sin(a + j))) for j in range(5)]
     tube(f'Lap_Loop{k}', pts, 0.05 + 0.01 * (k % 3), M_FATL if k == 4 else M_LOOP, CL)
