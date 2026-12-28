@@ -1,14 +1,8 @@
 # ESC-001_v205: director full audit (Dec 28) + story order; from v204, which stays untouched
 
 ## 18:50 UTC Dec 28
-Fixes (scripts in this folder; full re-render because the hair and logo changes touch almost every frame):
-1. In-scene logos removed: plain ream wrappers, plain kraft desk box, the trailer door keeps only "MAX 20 t".
-2. DC beat: MAIN stands and bends at the waist (no deep squat), points at the DC pin on "Washington D.C.".
-3. Floor map: the East-Coast map was covered by its own border box (1 mm too thick) → now visible with I-95, the truck line and
-   the DC / Miami pins.
-4. Walk start: he points at the line ("it could stretch") before walking south along it.
-5. Reader field: the dolly now pushes in to one reader's face.
-6. Ending: stronger slow push-in to the last frame while he shakes his head at the endless inbox; one small credit line, no end card.
-7. Hair near-black in every shot (darker warm albedo, low sheen/specular).
-Also: story order — the truck is no longer visible through the dock door before the VO says "truck".
-Render started 18:49 (4 ranges back to back, ≈ 12 s/frame overall) → ETA ≈ 00:40 UTC Dec 29, then watch, assemble, push.
+All 7 audit fixes + story order applied in the scripts (see README); packed; full re-render started 18:49.
+
+## 21:50 UTC Dec 28: done (NOT sent to the client)
+- Render 18:49–21:39 (1,687 preview frames, 4 ranges). Watched every frame as it landed, then the assembled preview at 4 fps.
+- Preview + 2K assembled (1,687 frames each). Audio peak −6.0 dB, 4 kHz HP mean −41.6 dB, style PASS, limb check intended contacts only.
