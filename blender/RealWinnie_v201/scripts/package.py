@@ -162,14 +162,18 @@ for im in list(bpy.data.images):
     if im.source != 'FILE' or im.users == 0 or im.packed_file is not None and False: continue
     name = os.path.basename(im.filepath) or im.name
     low = name.lower()
-    key = (low.replace('.001', ''), tuple(im.size))
+    # dedup ONLY identical content (packed bytes hash / same absolute file). The old name key merged glTF 'Image_0', 'Image_0.001', ...
+    # (different models, same generic name) and their temp files overwrote each other: props wore other props' textures (render check Dec 28)
+    import hashlib
+    key = ('pk', hashlib.md5(im.packed_file.data).hexdigest()) if im.packed_file else ('fp', bpy.path.abspath(im.filepath), tuple(im.size))
     if key in seen: im.user_remap(seen[key]); continue
     seen[key] = im
+    uid = f'{len(seen):04d}_' + ''.join(ch if ch.isalnum() else '_' for ch in os.path.splitext(name)[0])[:40]
     w, h = im.size
     if w == 0: continue
     if low.endswith('.hdr'):
         if w > 512: im.scale(512, 256)
-        p = os.path.join(TMP, os.path.splitext(name)[0] + '_768.hdr'); im.file_format = 'HDR'; im.save(filepath=p)
+        p = os.path.join(TMP, uid + '_768.hdr'); im.file_format = 'HDR'; im.save(filepath=p)
         new = bpy.data.images.load(p); new.colorspace_settings.name = im.colorspace_settings.name; im.user_remap(new); continue
     char = any(k in low for k in ('main_', 'tex_', 'texture_', 'body', 'basecolor', 'normal')) and w >= 4096
     hero = char or (any(k in low for k in ('logo', 'sketch', 'snow_02', 'wood_floor_deck', 'old_wooden_floor', 'painted_plaster', 'wood_table')) and 'nor' not in low and 'rough' not in low)
@@ -178,9 +182,9 @@ for im in list(bpy.data.images):
     if w > lim: im.scale(lim, int(h * lim / w))
     cs = im.colorspace_settings.name
     if alpha:
-        p = os.path.join(TMP, os.path.splitext(name)[0] + '.png'); im.file_format = 'PNG'; im.save(filepath=p)
+        p = os.path.join(TMP, uid + '.png'); im.file_format = 'PNG'; im.save(filepath=p)
     else:
-        p = os.path.join(TMP, os.path.splitext(name)[0] + '.jpg'); im.file_format = 'JPEG'; im.save(filepath=p, quality=88)
+        p = os.path.join(TMP, uid + '.jpg'); im.file_format = 'JPEG'; im.save(filepath=p, quality=88)
     new = bpy.data.images.load(p); new.colorspace_settings.name = cs
     if not alpha: new.alpha_mode = 'NONE'
     im.user_remap(new); new.name = (im.name + '_p')[:60]
