@@ -27,3 +27,11 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
 8. The monitor fills the frame only in the last ~0.8 s before the portal (from ~f318).
 Plus the checklist fixes above (near-black hair, 55 mm close-up). Re-rendering: every room frame (f1–366, f1217–1640), the stage head
 frames (f367–491, f1099–1215) and the stage highlight windows; ~630 preview frames, ≈ 95 min.
+
+## 22:12 UTC: v203 done
+- All ~630 changed preview frames rendered; assembled: `review/WTF-006_v203_preview_540.mp4` (27.33 s, no end card, credit line over
+  25.33–27.33 s) and `review/WTF-006_v203_2K_1440.mp4` (40.5 MB). **Watched the full preview at 4 fps against MASTER_CHECKLIST:**
+  moving hook with MAIN; X-ray on the in-room monitor on "a large mass", OLDER reacts after; monitor fills the frame < 1 s; no rings/circles
+  (own-outline glows only); no logos on props, no end card, no title; MAIN's hair near-black; ending = MAIN lays his hand on his stomach,
+  exhales and smiles as the camera pushes in (55 mm); small one-line credit over the last 2 s only.
+- Audio: peak −6.4 dBFS, 4 kHz high-pass mean −42.8 dB. Style gate PASS 4/5. Packed `WTF-006_v203_60fps.blend` 91.9 MB (factory-startup).
