@@ -143,3 +143,7 @@
 - Applied the client's Dec 28 HIGHLIGHT STYLE (own-outline edge glow only while the VO names the subject; no rings) and STORY ORDER rules
   (enemy cut on "enemy soldiers", plane hidden until "finally a plane", walk from "and carried him"). Re-render restarted from the final build
   (~964 preview frames, ETA ≈ 23:50 UTC). Packed blend 93.5 MB (check PASS).
+
+## 2026-12-28 21:35 UTC
+- v205 re-render: worker A done (2139-2820, 1907-2067, 869-903). Worker B on 1741-1811 then camp/opening ranges; worker C added for 641-723, 525-569, 81-159. ~800/982 frames done, ETA ~22:15 UTC.
+- Next: merge with unchanged v204 frames, assemble preview + 2K, watch every frame, checks, push.
