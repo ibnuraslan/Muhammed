@@ -38,7 +38,7 @@ v201–v204 are kept untouched.
 | SFX peak ≤ −6 dB | mix normalised: **peak −6.5 dBFS** (measured on the preview MP4) | — |
 | HOOK rule | frame 1 = the judge's hand mid-swing with the gavel, push-in onto the strike | — |
 | OUTLINES | no outline on any character; thin outlines only on named objects (gavel strike, cards, door, stamp) | — |
-| END-CARD CREDITS | new no end card (v5)| +60 card frames |
+| END-CARD CREDITS (v2; replaced in v5) | v2 added a 2 s logo end card; the client rejected it, so v5 removed it and the credit is one small line over the last 2 s | — |
 | NO CLOUDS | no sky texture anywhere (the cell window is a flat pale-blue emission) | — |
 | Found on our own watch | cropped "THU" header; brow lump at 51.7 s (softer face); white tooth block in both corridor look-backs at 49.25 s and 52.7–53.0 s (the teeth are separate meshes that ignore the lip keys: hidden in those two close-ups) | 2943–3013, 3081–3211 |
 ## Files
