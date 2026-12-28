@@ -315,3 +315,20 @@ Fixes, in `scripts/fix_v202.py` + `review/cam_patch13.json`, applied to the v201
   - No shot runs ahead of the VO.
 - **Known, not changed:** the extraction headset above SECOND's head is a hoop-shaped device (a prop, not a highlight). The car's driver isn't visible behind the tinted glass.
 - Re-rendering all changed frames now (about 430 preview frames), then the full 4 fps watch, assembly and push.
+
+## v205 render + watch (Dec 28 2026, 20:30 UTC)
+- All changed ranges re-rendered (Cycles CPU, local). Preview 540×960 30 fps = 1608 frames (checked), 2K 1440×2560.
+- **Full watch done:** all 1608 preview frames on 27 contact pages (`checks/full_watch/`), plus the changed ranges
+  at film resolution (`checks/changed/`).
+- style_check: PASS 5/5 (sat 0.458, teal frames 81%). Audio peak −6.2 dB, 4 kHz highpass mean −42.4 dB (pass).
+- Audit items checked in the watch:
+  1. Logo: none in the scene or at the end; no end card.
+  2. Rings: plain brushed-metal pad, no rings/circles; MAIN gets the red outline glow at the end.
+  3. Close-ups at "then he recognizes / one memory" and "the wealthy man who paid for" are now constant 65 mm MCUs (no distortion).
+  4. Near-empty frames: 0:01.75 is now the LETHE screen, 0:12–0:13 is the seated subject in the chair, 0:39.5 is a MAIN close-up.
+  5. CLIENT 0415 shows on a monitor with MAIN reading from behind, ~0.9 s.
+  6. The car visibly drives up to the girl from the far end of the street, headlights growing; cut on the white flash at impact, no gore.
+  7. Ending: the camera keeps pushing in on MAIN from wide to a medium close-up (24→65 mm). The credit is ONE small line, last 2 s (`checks/credit_line_last_frame.png`).
+  8. Audio peak −6.2 dB. (The target was ≤ −6 dB. −6.2 is 0.2 dB under that limit.)
+- Known/not changed: the ending finishes on head-and-chest, not a tight face close-up; the dream-void shots tint MAIN's shirt green (scene light, as in v204); the sky gradient is still the earlier spec.
+- **Not marked READY:** a person still has to listen to the audio mix. FINAL_PACKAGES.md not edited.
