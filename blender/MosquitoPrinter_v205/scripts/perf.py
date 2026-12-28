@@ -13,11 +13,17 @@ def WD(f, d): return yawM(stance_at(f)[3]) @ V(d)
 
 MIC_Y = FRONT - 0.15
 stance(1, -0.85, -0.35, -90)          # 1b: forearm, facing the camera side (-Y)
-stance(150, -1.62, MIC_Y, 90)          # S3 at the microscope
+stance(120, -1.62, MIC_Y, 90)          # S3 at the microscope (v205: from 120)
 stance(700, -1.15, -0.02, -90)         # 5c: back to the bench, facing the room
 stance(1100, 1.32, FRONT - 0.30, 180)  # 8b right of the micro-printer, facing -X: printer front-right of him
 stance(1600, -0.95, FRONT - 0.20, 90)  # 11b at the monitor
 stance(1990, 1.32, FRONT - 0.30, 180)  # 13 same mark: leans toward the nozzle, then turns to camera
+# v205 reaction beats (director audit: max 2 s without a character): MAIN at the monitor (MF beats) / at the scope while she reacts
+for f0, f1 in ((445, 496), (946, 995), (1341, 1380), (1541, 1590)): stance(f0, -0.95, FRONT - 0.20, 90)
+for f0 in (497, 591): stance(f0, -1.62, MIC_Y, 90)
+stance(996, -1.15, -0.02, -90)
+for f0 in (1441, 1811, 1991): stance(f0, -1.62, MIC_Y, 90)
+stance(1476, -0.95, FRONT - 0.20, 90); stance(1871, -0.95, FRONT - 0.20, 90); stance(2041, 1.32, FRONT - 0.30, 180)
 for (f, x, y, z, yaw) in sorted(STANCES):
     GROOT.location = (x, y, z); GROOT.rotation_euler = (0, 0, math.radians(yaw))
     GROOT.keyframe_insert('location', frame=f); GROOT.keyframe_insert('rotation_euler', frame=f)
@@ -196,4 +202,24 @@ for o in MQ_ARM.children: show_ranges(o, [(1, 70)])
 # is closed there, so the teeth, tongue and dark mouth bag are hidden for that shot only (every other shot unchanged)
 for _n in ('Main_TeethUpper', 'Main_TeethLower', 'Main_Tongue', 'Main_MouthBag'):
     show_ranges(bpy.data.objects[_n], [(1, 290), (300, 2075), (2100, 2600)])    # also f291-299: the 3b close-up opens on a profile that shows them
+# ---- v205 reaction beats: body, hands on the bench, face
+def mon_beat(f0, f1, faces):
+    m = (f0 + f1) // 2
+    body(f0, 12, 10, 2, 0); body(m, 15, 12, -2, 4); body(f1, 13, 8, 2, 0)
+    for side, ly in (('R', -0.20), ('L', 0.20)):
+        for f in (f0, f1): hand(side, f, W(f, 0.38, ly, TOP + 0.012), WD(f, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
+        grip(RIGO, f0, side, 'flat')
+    for f, nm in faces: fb(f, nm, 6)
+def mic_hold(f0, f1):
+    body(f0, 8, 4, 0, 0); body(f1, 8, 6, 2, 0)
+    for side, ly in (('R', -0.20), ('L', 0.20)):
+        for f in (f0, f1): hand(side, f, W(f, 0.33, ly, TOP + 0.012), WD(f, (1, 0, -0.05)), V((0, 0, -1)), 1.0, 'low')
+        grip(RIGO, f0, side, 'flat')
+    fb(f0, 'focus', 4)
+mon_beat(445, 496, ((445, 'curious'), (462, 'wonder_c'), (484, 'idea')))
+mon_beat(946, 995, ((946, 'concentrate'), (968, 'curious'), (986, 'halfsmile')))
+mon_beat(1341, 1380, ((1341, 'curious'), (1356, 'wonder_c')))
+mon_beat(1541, 1590, ((1541, 'idea'), (1560, 'grin'), (1580, 'proud')))
+for f0, f1 in ((591, 650), (1441, 1475), (1811, 1870), (1991, 2040)): mic_hold(f0, f1)
+rest('R', 1000); rest('L', 1000); rest('R', 2045); rest('L', 2045)
 print('PERF_DONE', len(BPOSE), len(FACE))

@@ -40,22 +40,19 @@ def label(name, text, loc, size, col, f_in, f_out, cam_obj_name='FilmCam'):
     pop(t, f_in, 7, f_out=f_out, over=1.15); key_hide(pill, max(1, f_in - 1), True); key_hide(pill, f_in, False); key_hide(pill, f_out + 1, True)
     return t
 LABELS = []
+# v205 (client rule Dec 28 + director audit): no DA KRAS FILMS logo on the printer base
+_lp = OB['MP_LogoPlate']; _lp.animation_data_clear(); _lp.hide_render = True; _lp.hide_viewport = True
 SC = ST['CY']
-# D8 cyan ring round the lumen (S4a "hollow" 374): the section's top face is at local z 0 -> world SECT location
-SECTO = OB['TubeSection']
-ring('RingLumen', SECTO.location + V((0, 0, 0.0015)), V((0, 0, 1)), 0.0075, CYAN, 368, 392, 0.0007, 14)
-# D8 lime ring on the monitor's tube image (S3 "useful" 248)
-scr = OB['MonitorScreen']
-ring('RingMonitor', scr.location + V((0, -0.004, 0.0)), V((0, -1, 0)), 0.075, LIME, 236, 247, 0.004, 10)
-# D8 ring round the sand grain (S10 "grain" 1494)
-ring('RingGrain', OB['SandGrain'].location + V((0, 0, -0.028)), V((0, 0, 1)), 0.075, '#E8FFFF', 1490, 1518, 0.0022, 10)
+# v205 (client rule Dec 28): NO rings or circles. The three former ring highlights (lumen 'hollow' 373, monitor tube image
+# 'useful' 247, sand grain 'grain' 1493) are now neon glows on the subject's OWN outline (compositor devices below), timed to the word.
+OB['TubeSection'].pass_index = 12; OB['MonitorScreen'].pass_index = 13
 # D6 labels (S4c "thin" 528; S11c "normal" 1748)
 TIPW_ = SC + V((0.20 - 0.36, 0.0, 0.004))
-LABELS.append(label('LblHair', 'human hair', TIPW_ + V((0.012, 0.034, 0.024)), 0.0034, WHITE, 522, 584))
-LABELS.append(label('LblTube', 'mosquito tube', TIPW_ + V((0.016, -0.004, 0.011)), 0.0034, '#C8FF6A', 528, 584))
+# v205: floating label removed (director audit) # LABELS.append(label('LblHair', 'human hair', TIPW_ + V((0.012, 0.034, 0.024)), 0.0034, WHITE, 522, 584))
+# v205: floating label removed (director audit) # LABELS.append(label('LblTube', 'mosquito tube', TIPW_ + V((0.016, -0.004, 0.011)), 0.0034, '#C8FF6A', 528, 584))
 LX_, LY_ = OB['Lattice'].location.x, OB['Lattice'].location.y
-LABELS.append(label('LblNormal', 'normal nozzle', V((LX_ + 0.05, LY_ + 0.24, SC.z + 0.20)), 0.016, '#E8E8E8', 1745, 1800))
-LABELS.append(label('LblMosq', 'mosquito tube', V((LX_ + 0.055, LY_ - 0.06, SC.z + 0.055)), 0.009, '#C8FF6A', 1752, 1800))
+# v205: floating label removed (director audit) # LABELS.append(label('LblNormal', 'normal nozzle', V((LX_ + 0.05, LY_ + 0.24, SC.z + 0.20)), 0.016, '#E8E8E8', 1745, 1800))
+# v205: floating label removed (director audit) # LABELS.append(label('LblMosq', 'mosquito tube', V((LX_ + 0.055, LY_ - 0.06, SC.z + 0.055)), 0.009, '#C8FF6A', 1752, 1800))
 # D7 cyan dashes racing down the bore (S4b "straight" 437)
 SB = ST['BORE']; M_DASHC = emit_mat('BoreDash', CYAN, 12)
 for k in range(26):
@@ -71,16 +68,18 @@ rl_ = N.new('CompositorNodeRLayers'); out_ = N.new('NodeGroupOutput')
 cur = rl_.outputs['Image']
 DEV = []
 def dev(name, idx, col, kind, ramp): DEV.append((name, idx, col, kind, ramp))
-def on(f, hold=12, peak=1.0, r=6): return [(1, 0.0), (f - r, 0.0), (f, peak), (f + hold, peak * 0.9), (f + hold + 8, 0.0)]
+def on(f, hold=12, peak=1.0, r=18): return [(1, 0.0), (f - r, 0.0), (f, peak), (f + hold, peak * 0.9), (f + hold + r, 0.0)]    # v205: 0.3 s fade in/out (client rule)
 dev('spec_prob', 9, CYAN, 'outline', on(78, 16))
-dev('spec_prob_lift', 9, CYAN, 'outline', on(126, 22, 0.9))
+dev('monitor_tube', 13, LIME, 'outline', on(247, 10))      # v205: was RingMonitor
+dev('lumen', 12, CYAN, 'outline', on(373, 18))             # v205: was RingLumen
+dev('grain', 5, '#E8FFFF', 'outline', on(1493, 22))        # v205: was RingGrain
 dev('tube_red', 1, RED, 'outline', on(699, 14))
 dev('coat_lime', 7, LIME, 'outline', on(902, 20))
 dev('needle', 2, CYAN, 'outline', on(1024, 16))
 dev('printhead', 8, CYAN, 'outline', on(1114, 14))
 # (S9b tube rim dropped: on the transparent cut walls both outline and fill shimmered; the ink front carries the beat)
 dev('line', 4, LIME, 'outline', on(1422, 16))
-dev('lattice_fill', 3, LIME, 'fill', on(1634, 18, 0.55))
+dev('lattice_rim', 3, LIME, 'outline', on(1639, 18))    # v205: outline, not a colour fill (keeps its colours)
 dev('leaf_prob', 10, CYAN, 'outline', on(1934, 18))
 dev('nozzle_tube', 1, CYAN, 'outline', on(2062, 12))
 dev('nozzle_luer', 2, CYAN, 'outline', on(2062, 12))

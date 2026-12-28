@@ -61,7 +61,7 @@ if WRIG_BLEND and os.path.exists(WRIG_BLEND):
     wfb(761, 'curious', 4); wfb(790, 'sad', 8); wfb(805, 'ouch', 8)
     wstance(823, *PARK)
     # 8b (1136-1230): left of the printer, looks at it, nods (1172), smile-lean toward MAIN (1200)
-    wstance(1136, 0.42, 0.00, -15)
+    wstance(1111, 0.42, 0.00, -15)    # v205: from 1111 (S8b starts earlier)
     wbody(1136, 3, 8, 30, 0); wbody(1150, 4, 10, 34, 0); wbody(1172, 4, 18, 30, 0); wbody(1180, 4, 6, 30, 0); wbody(1200, 6, 2, -6, 4); wbody(1230, 5, 4, -4, 3)
     wdown(1136); wdown(1230)
     wfb(1136, 'curious', 4); wfb(1150, 'wonder', 6); wfb(1172, 'grin', 6); wfb(1200, 'proud', 8)
@@ -83,6 +83,17 @@ if WRIG_BLEND and os.path.exists(WRIG_BLEND):
     wpresent(2142); wpresent(2170); wpresent(2190); wpresent(2220)
     grip(WRIG, 2140, 'R', 'flat')
     wfb(2100, 'grin', 4); wfb(2141, 'grin_peak', 6); wfb(2165, 'proud', 8)
+    # v205 reaction beats (director audit): at her monitor mark, watching the tube on the screen, reacting to the VO
+    WY = float(os.environ.get('WBEAT_YAW', '-30'))
+    def w_beat(f0, f1, faces):
+        wstance(f0, -0.72, 0.13, 116); m = (f0 + f1) // 2
+        wbody(f0, 4, -2, WY, 2); wbody(m, 6, -4, WY + 4, 0); wbody(f1, 5, -2, WY - 2, 0); wdown(f0); wdown(f1)
+        for f, nm in faces: wfb(f, nm, 6)
+    w_beat(591, 650, ((591, 'curious'), (612, 'sad'), (640, 'ouch')))
+    w_beat(1441, 1475, ((1441, 'curious'), (1455, 'wonder')))
+    w_beat(1811, 1870, ((1811, 'grin'), (1835, 'proud')))
+    w_beat(1991, 2040, ((1991, 'curious'), (2010, 'wonder'), (2032, 'grin')))
+    for f in (651, 1476, 1871, 2041): wstance(f, *PARK)
     # key root (constant), body, face, blinks, idle noise
     for (f, x, y, yaw) in sorted(WST):
         WROOT.location = (x, y, 0); WROOT.rotation_euler = (0, 0, math.radians(yaw))
