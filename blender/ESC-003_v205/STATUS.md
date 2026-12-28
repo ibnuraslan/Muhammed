@@ -63,3 +63,28 @@ Every item from the v203 review is fixed. I watched every frame of each re-rende
 SFX moved with the new camera. Audio peak -6.2 dB, preview 82.7 s, style_check 5/5. Hook, sky, end card on MAIN: unchanged.
 Files: ESC-003_v204_60fps.blend (packed, 62.0 MB, frames 1-4843, VO at f19), ESC-003_v204_preview.mp4, ESC-003_v204_2K.mp4 (1440x2560, 90.6 MB, decodes clean), VO, LUT.
 Nothing was sent to the client. No paid renders.
+
+## Dec 28: v205 REWORK DONE (report to the director)
+The client's rejection list and the director's full audit are all fixed, checked against blender/briefs/MASTER_CHECKLIST.md (Dec 28).
+I watched the full preview at ~4 fps (every 8th frame of the final MP4) plus every frame of each re-rendered stretch.
+Client list:
+1. Real Empire State top: the sea ends at the 86th-floor setbacks. The stepped limestone crown with art-deco piers, the fluted tower, the drum,
+   the dome and the spire rise above. MAIN ends ON its tier-2 terrace (75.4-80.7 s), the camera pushing in to him. The flat deck plate is deleted.
+2. CREDITS box removed. One small CC-BY line (0.008 x H, white 55%, soft shadow, 60 px above the bottom) over the last 2 s only.
+3. Olympic pools: no pool grid in the city. The camera flies out over the wall to a row of 8 real Olympic pools across the East River,
+   which fill with yellow (67.2-70.0 s), then cuts back to the boat.
+4. Diving in 3D: he puts the mask on in the boat (hands to his face), the tank and fins go on, he jumps, swims head-first down to his window,
+   grabs the phone, swims up and surfaces holding it (54.4-62.9 s). The '75 m DOWN' phone panel is gone.
+5. All label pills removed. Numbers are 3D objects in the world: 20 cm, 1.5 m, 6 m, 75 m, 1 m/s, the 25/50/75 m depth markers, 2:30,
+   +20,000,000 L, 8 OLYMPIC POOLS, YEAR 1->5.
+6. Street view = MAIN's thought: bubbles rise from his head to a cloud showing his street-level window with the phone (51.9-54.5 s).
+7. Checklist: neon outline highlights only while the VO names the subject (no rings at all), shots follow the VO, physical logic
+   (rows 2 m apart so no stream hits anyone; pools on plinths; the boat is plain grey).
+Director audit: 1 hook = a moving push over a huge crowd seen from behind (0-1.75 s); 2 crowds at 0:01.75-0:04.75 and 1:03-1:06
+(wall top, streams into the sea); 3 no DA KRAS FILMS billboard or boat print; 4 he bends at the waist at the drain; 5 at 0:13-0:18 he points
+(tunnel, outlet, everywhere) with an orbiting camera; 6 wall aerial ~1.5 s, then MAIN on the walkway; 7 at 46-51 s he looks over the side
+at the rising level; 8 hair near-black; 9 ends on MAIN on the real crown, camera moving.
+Checks: preview 80.7 s, audio peak -6.2 dB, 4 kHz HP mean -42.2 dB, style_check 5/5. Packed .blend 83.1 MB, frames 1-4843, VO strip at f19. 2K 1440x2560, 88.0 MB, decodes clean.
+Known limits: the crowds are the 8 studio cast models instanced (no arm pose; the stream is a thin arc in front, read best at 2K);
+underwater shots are deliberately dim yellow-brown (75 m of liquid).
+Nothing was sent to the client. No paid renders.

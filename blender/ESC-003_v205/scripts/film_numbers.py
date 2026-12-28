@@ -51,14 +51,14 @@ def tm(f):
     secs = int(round(150 * smooth((f - 4296) / 110.0))); return {'mm': secs // 60, 'ss': secs % 60}
 counter(s, k, 4284, 4498, tm); pop_sign(s, 4288, 4499); SIGNS.append(s)
 # "+20,000,000 L": a big sign standing in the air over the sea in front of the wall crowd
-s, k = sign3d('NumLitres', ['+', ('num', 'mil', 0, 1), ',000,000 L'], 5.0); face_cam(s, 4610, WC_IN + WC_INW * 42.0 + WC_T * 30.0 + V((0, 0, 10.0)))
-counter(s, k, 4560, 4840, lambda f: {'mil': max(1, min(20, round(20 * smooth((f - 4600) / 200.0))))}); pop_sign(s, 4565, 4842); SIGNS.append(s)
+s, k = sign3d('NumLitres', ['+', ('num', 'mil', 0, 1), ',000,000 L'], 5.0); face_cam(s, 4650, WC_IN + WC_INW * 40.0 + WC_T * 22.0 + V((0, 0, 9.0)))
+counter(s, k, 4560, 4840, lambda f: {'mil': max(1, min(20, round(20 * smooth((f - 4590) / 170.0))))}); pop_sign(s, 4565, 4842); SIGNS.append(s)
 s, _ = sign3d('NumPools', ['8 OLYMPIC POOLS'], 6.0); face_cam(s, 4930, in_front(4930, 75.0, 0.0, up=11.0)); pop_sign(s, 4890, 5009); SIGNS.append(s)
 # "five years": YEAR 1 -> 5 riding beside the boat as the level climbs the ESB
 s, k = sign3d('NumYear', ['YEAR ', ('num', 'y', 0, 1)], 0.9)
-counter(s, k, 5012, 5470, lambda f: {'y': max(1, min(5, 1 + int(4 * (level(f) - 75.0) / (SEA_DECK - 75.0) + 0.0001)))}, step=4)
+counter(s, k, 5012, 5470, lambda f: {'y': max(1, min(5, 1 + int(4.0 * min(1.0, (f - 5018) / 380.0) + 0.0001)))}, step=4)
 for f in range(5012, 5476, 4):
-    face_cam(s, f, in_front(f, 7.5, 1.8, up=1.6)); s.keyframe_insert('location', frame=f); s.keyframe_insert('rotation_euler', frame=f)
+    face_cam(s, f, in_front(f, 8.0, 0.9, up=1.7)); s.keyframe_insert('location', frame=f); s.keyframe_insert('rotation_euler', frame=f)
 pop_sign(s, 5014, 5474); SIGNS.append(s)
 # hard cuts: hold the camera on the pre-cut key (the retime must never interpolate an in-between frame)
 CUTS = (4499, 5009)

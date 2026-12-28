@@ -11,7 +11,7 @@ bpy.ops.wm.open_mainfile(filepath=a[0])
 src = [o for o in bpy.data.collections['CROWD_LIB'].objects if o.type == 'MESH' and o.parent is None]
 M_ST = bpy.data.materials.new('PeeStream'); M_ST.use_nodes = True
 p = M_ST.node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value = (0.95, 0.62, 0.06, 1); p.inputs['Roughness'].default_value = 0.15
-p.inputs['Emission Color'].default_value = (1.0, 0.72, 0.12, 1); p.inputs['Emission Strength'].default_value = 0.8
+p.inputs['Emission Color'].default_value = (1.0, 0.72, 0.12, 1); p.inputs['Emission Strength'].default_value = 2.6
 rnd = random.Random(3)
 cols = {k: bpy.data.collections.new(k) for k in ('CROWD_S', 'CROWD_W', 'CROWD_N')}
 def stream_mesh(x0, zs, pts, bev=0.012):

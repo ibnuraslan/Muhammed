@@ -11,8 +11,8 @@ mb = V((0.45, -5.65, 1.45))       # his face in boat/lev space while tied at the
 CK = [
     # S0/S1 hook on the deck, pull back past the parapet, rewind dive down the ESB's south side into 34th St
     # v205 HOOK (client reference): a low push over the backs of the crowd on the west shore, streams arcing into Manhattan
-    (1, V((-1712.0, 30.0, 6.0)), V((-1652.0, 33.0, 0.0)), 24, 'abs'),
-    (55, V((-1694.0, 31.0, 7.0)), V((-1630.0, 35.0, 0.0)), 24, 'abs'),
+    (1, V((-1708.5, 30.0, 4.0)), V((-1670.0, 32.0, 0.0)), 24, 'abs'),
+    (55, V((-1695.0, 31.0, 4.8)), V((-1652.0, 34.0, 0.0)), 24, 'abs'),
     (109, V((-1662.0, 28.0, 30.0)), V((-1450.0, 40.0, 0.0)), 22, 'abs'),
     # "urinating into Manhattan every single day": rise to the whole shoreline lined with people, then swoop over the city into 34th St
     (170, V((-1650.0, -90.0, 260.0)), V((-1250.0, 160.0, 0.0)), 24, 'abs'),
@@ -99,9 +99,10 @@ CK = [
     # v205 S12 CUT to the wall: everyone on Earth along the top of the wall, streams falling into the sea; the +20,000,000 L sign
     (4500, WC_IN - WC_INW * 8.6 + V((0, 0, 3.3)), WC_IN + WC_INW * 80.0 + V((0, 0, -48.0)), 24, 'abs'),
     (4610, WC_IN - WC_INW * 8.0 + WC_T * 18.0 + V((0, 0, 3.6)), WC_IN + WC_INW * 80.0 + WC_T * 30.0 + V((0, 0, -44.0)), 24, 'abs'),
-    (4700, WC_IN - WC_INW * 26.0 + WC_T * 40.0 + V((0, 0, 30.0)), WC_IN + WC_INW * 260.0 + WC_T * 120.0 + V((0, 0, -120.0)), 24, 'abs'),
-    (4800, WC_IN - WC_INW * 520.0 - WC_T * 420.0 + V((0, 0, 1000.0)), V((E.x - 300.0, E.y + 1500.0, 0.0)), 24, 'abs'),
+    (4700, WC_IN - WC_INW * 9.0 + WC_T * 30.0 + V((0, 0, 4.4)), WC_IN + WC_INW * 80.0 + WC_T * 26.0 + V((0, 0, -30.0)), 24, 'abs'),
+    (4768, WC_IN - WC_INW * 14.0 + WC_T * 36.0 + V((0, 0, 9.0)), WC_IN + WC_INW * 110.0 + WC_T * 30.0 + V((0, 0, -40.0)), 24, 'abs'),
     # "enough to fill around eight Olympic swimming pools": out over the wall to the pools across the East River, in low as they fill
+    (4806, WC_IN - WC_INW * 70.0 + WC_T * 30.0 + V((0, 0, 160.0)), V((2720.0, E.y - 60.0, 0.0)), 24, 'abs'),      # up and over the wall, the pools ahead
     (4851, V((2420.0, E.y - 430.0, 330.0)), V((2720.0, E.y + 10.0, 0.0)), 24, 'abs'),
     (4900, V((2640.0, E.y - 190.0, 36.0)), V((2722.0, E.y - 30.0, 0.0)), 26, 'abs'),
     (4960, V((2686.0, E.y - 100.0, 12.0)), V((2721.0, E.y - 48.0, 2.0)), 26, 'abs'),
@@ -119,8 +120,8 @@ CK = [
     (5610, V((DECK_X - 60.0, DECK_Y - 30.0, DECK + 8.0)), V((CROWN.x, CROWN.y, DECK + 25.0)), 24, 'abs'),
     # S15 "you could stand on its roof and still be surrounded by urine": push in to MAIN, the fluted tower and the spire behind him
     (5700, V((DECK_X - 24.0, DECK_Y - 12.0, DECK + 3.0)), V((CROWN.x - 6.0, CROWN.y, DECK + 14.0)), 24, 'abs'),
-    (5800, V((DECK_X - 9.0, DECK_Y - 5.0, DECK + 1.4)), V((DECK_X + 2.0, DECK_Y, DECK + 5.5)), 24, 'abs'),
-    (FEND, V((DECK_X - 5.2, DECK_Y - 3.2, DECK + 1.1)), V((DECK_X + 0.8, DECK_Y + 0.2, DECK + 3.2)), 26, 'abs'),
+    (5800, V((DECK_X - 7.0, DECK_Y - 4.0, DECK + 1.4)), V((DECK_X + 1.5, DECK_Y, DECK + 4.4)), 24, 'abs'),
+    (FEND, V((DECK_X - 3.7, DECK_Y - 2.3, DECK + 1.25)), V((DECK_X + 0.5, DECK_Y + 0.1, DECK + 2.55)), 28, 'abs'),
 ]
 # v205: the dive camera follows his computed head path (keys every 24 frames), a little behind and above, looking along his line
 def head_at(f):

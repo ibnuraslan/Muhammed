@@ -45,14 +45,14 @@ x_ = SH_X0
 while x_ <= SH_X1:
     y_ = SH_Y0 + rngc.uniform(0, 0.8)
     while y_ <= SH_Y1:
-        pts.append(V((x_ + rngc.uniform(-0.25, 0.25), y_ + rngc.uniform(-0.18, 0.18), 0.0))); rots.append(rngc.uniform(-0.22, 0.22))
+        pts.append(V((x_ + rngc.uniform(-0.25, 0.25), y_ + rngc.uniform(-0.18, 0.18), 0.0))); rots.append(rngc.uniform(-0.45, 0.45))
         y_ += 0.82
     x_ += 2.0
 CROWD_SHORE = crowd_object('CrowdShore', pts, rots, CR['CROWD_S'], rngc)
 show_ranges(CROWD_SHORE, [(1, 340)])
 # the liquid they make: a thin glossy yellow film on the strip, running inland to the first block
 M_FILM = bpy.data.materials.new('PeeFilm'); M_FILM.use_nodes = True
-pf = M_FILM.node_tree.nodes['Principled BSDF']; pf.inputs['Base Color'].default_value = (*srgb('#E8B53A'), 1); pf.inputs['Roughness'].default_value = 0.08
+pf = M_FILM.node_tree.nodes['Principled BSDF']; pf.inputs['Base Color'].default_value = (*srgb('#8E6624'), 1); pf.inputs['Roughness'].default_value = 0.06
 pf.inputs['Alpha'].default_value = 0.75
 film_ = OB.new('PeeFilmShore', bpy.data.meshes.new('PeeFilmShore')); C_DEV.objects.link(film_)
 bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5); bmesh.ops.scale(bm, vec=(SH_X1 - SH_X0 + 22, SH_Y1 - SH_Y0 + 10, 1), verts=bm.verts)
@@ -71,7 +71,7 @@ for i in range(nW):
     while s_ < Ls:
         p_ = a_ + t_ * s_
         if not (abs(p_.y - WT.y) < 33 and p_.x > E.x):                                # keep the hero walkway (parapets) clear
-            ptsF.append(p_ - inward * 0.55 + V((0, 0, 0.0))); rotsF.append(yaw + rngc.uniform(-0.12, 0.12))
+            ptsF.append(p_ - inward * 0.55 + V((0, 0, 0.0))); rotsF.append(yaw + rngc.uniform(-0.35, 0.35))
             for r_ in (2.4, 4.6):
                 ptsB.append(p_ - inward * r_ + t_ * rngc.uniform(-0.3, 0.3)); rotsB.append(yaw + rngc.uniform(-0.3, 0.3))
         s_ += 0.72
