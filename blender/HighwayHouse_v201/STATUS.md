@@ -129,3 +129,13 @@
   build: 0 visible crossings on plinth, chair, table, box and frame, and car leg crossings all hidden by the bodywork.
   They are held back so the scripts match the shipped file. Ready to apply on request (needs re-render of f1485–2543).
 - Dec 24: the client chose the audio fix only. The _audiofix files are the delivery; the seating patch stays pending.
+
+## Dec 28 — credit rule (client, no re-render)
+- C32 never had a logo, end card or title card. The only change is the CC-BY credit: it was two caption-sized lines from
+  end−10 s to end−5 s; it is now ONE small line (≈0.008×H, Inter SemiBold so the full credit fits at 85 % width, white @ 55 %,
+  soft shadow, 60 px from the bottom at 1920 scale) over the last 2 s of the final driving shot (S14, f2423–2543).
+- Re-composited from the original preview frames with the audiofix mix: `*_nocard.mp4` (preview 19.6 MB, 2K 83.7 MB).
+  Checked: frames outside the two credit windows are pixel-identical to the audiofix files. The caption overlays are byte-identical.
+- Physical-logic note (checklist, Dec 28): the hero car drives forward with him visibly at the wheel. The background traffic
+  cars have no drivers behind their glass; fixing that needs a re-render, which was not done.
+- Nothing was sent to the client.

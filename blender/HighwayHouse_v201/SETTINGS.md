@@ -24,7 +24,7 @@
 ## Audio and captions (not inside the render)
 - Sequencer: channel 1 = the VO (unchanged), channel 2 = `SFX_audiofix` (packed FLAC SFX stem, already at its final level).
   VO + SFX = the delivered audio. The mix (VO + 52 CC0 SFX cues on visible actions + a traffic bed under the traffic shots;
-  audiofix Dec 24: whoosh swishes removed, all SFX −6 dB) is built by `scripts/mix_sfx.py SFX VO OUT.wav STEM.wav audiofix`; captions (client's fixed style) and the 5 s CC-BY credit line by
+  audiofix Dec 24: whoosh swishes removed, all SFX −6 dB) is built by `scripts/mix_sfx.py SFX VO OUT.wav STEM.wav audiofix`; captions (client's fixed style) and the CC-BY credit (Dec 28 rule: one small line, last 2 s only, no logo or end card) by
   `scripts/captions.py`; composited by `scripts/assemble_preview.sh`. For the final: render the PNG frames, then run
   `assemble_preview.sh` at 1440 or 1080 width with the same captions and mix.
 

@@ -8,7 +8,11 @@ NOT client-approved — director review first. Nothing has been sent to the clie
 - `HighwayHouse_v201_preview.mp4`: 540×960 30 fps preview (every 2nd film frame) with the client VO, 99 CC0 SFX cues,
   the fixed-style captions and the 5 s CC-BY credit line (end−10 s to end−5 s).
 - `HighwayHouse_v201_2K.mp4`: 1440×2560 upscale of that preview (84 MB).
-- **`HighwayHouse_v201_preview_audiofix.mp4` / `HighwayHouse_v201_2K_audiofix.mp4` (current, Dec 24):** the same video
+- **`HighwayHouse_v201_preview_nocard.mp4` / `HighwayHouse_v201_2K_nocard.mp4` (CURRENT, Dec 28):** the audiofix cut with
+  the client's Dec 28 credit rule applied. There is no logo, end card or title; the film ends on the final driving shot. The CC-BY
+  credit is ONE small line (Inter SemiBold, ≈0.008×H, white @ 55 %, soft shadow, 60 px above the bottom at 1920 scale)
+  over the last 2 s only (40.38 s → end). Every frame outside the old and new credit windows is identical to the audiofix files.
+- `HighwayHouse_v201_preview_audiofix.mp4` / `HighwayHouse_v201_2K_audiofix.mp4` (Dec 24, superseded): the same video
   streams (copied bit-for-bit, not re-encoded) with the client's audio fix: the repeated "Glitch Whoosh" swish (47 cues,
   heard as a scissors-like loop from start to end) is removed and every remaining SFX is 6 dB lower (SFX bus peak
   −8.6 → −14.6 dBFS). The VO is unchanged. The .blend now carries the matching SFX stem (packed, channel 2) under the VO strip.
