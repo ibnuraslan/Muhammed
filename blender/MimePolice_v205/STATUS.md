@@ -211,3 +211,4 @@
 
 # v205
 - 18:59 UTC Dec 28 — director full audit (12 points) + client rules (no rings, VO-timed outline highlights, story order, physical logic, no logo). All applied (README), stills checked per changed shot. Package md5 9d021d9e2e981e06ad8b073ec9d3acba (187.8 MB, EX1 kept as the sedan driver). FULL final 540 re-render running (2 workers, measured 23–26 s/frame each) → ETA ≈ 23:30 UTC.
+- 19:54 UTC — final 540: 268/1350 (4.6 frames/min, 2 workers ≈ 26 s/frame each); ETA ≈ 23:50 UTC.
