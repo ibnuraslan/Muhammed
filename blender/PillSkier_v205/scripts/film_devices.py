@@ -48,9 +48,13 @@ TL = bpy.data.materials.new('TabletLime'); TL.use_nodes = True
 Nt = TL.node_tree.nodes; Lt = TL.node_tree.links; Pt_ = Nt['Principled BSDF']
 Pt_.inputs['Base Color'].default_value = (*srgb('#F2F0EA'), 1); Pt_.inputs['Roughness'].default_value = 0.7
 at_ = Nt.new('ShaderNodeAttribute'); at_.attribute_type = 'OBJECT'; at_.attribute_name = 'lime'
-emt = Nt.new('ShaderNodeEmission'); emt.inputs['Color'].default_value = (*srgb(LIME), 1); emt.inputs['Strength'].default_value = 3.0
-mxt = Nt.new('ShaderNodeMixShader'); Lt.new(at_.outputs['Fac'], mxt.inputs['Fac']); Lt.new(Pt_.outputs[0], mxt.inputs[1]); Lt.new(emt.outputs[0], mxt.inputs[2])
-Lt.new(mxt.outputs[0], Nt['Material Output'].inputs['Surface'])
+# v205 client highlight rule: each tablet keeps its white colour; only its OWN outline glows lime while lit (edge glow, no fill)
+lwt = Nt.new('ShaderNodeLayerWeight'); lwt.inputs['Blend'].default_value = 0.5
+mrt = Nt.new('ShaderNodeMapRange'); mrt.inputs['From Min'].default_value = 0.55; mrt.inputs['From Max'].default_value = 0.85
+Lt.new(lwt.outputs['Facing'], mrt.inputs['Value'])
+mlt = Nt.new('ShaderNodeMath'); mlt.operation = 'MULTIPLY'; Lt.new(mrt.outputs[0], mlt.inputs[0]); Lt.new(at_.outputs['Fac'], mlt.inputs[1])
+mst = Nt.new('ShaderNodeMath'); mst.operation = 'MULTIPLY'; Lt.new(mlt.outputs[0], mst.inputs[0]); mst.inputs[1].default_value = 8.0
+Pt_.inputs['Emission Color'].default_value = (*srgb(LIME), 1); Lt.new(mst.outputs[0], Pt_.inputs['Emission Strength'])
 for k, t_ in enumerate(PT):
     t_.material_slots[0].link = 'OBJECT'; t_.material_slots[0].material = TL
     t_['lime'] = 0.0; t_.keyframe_insert('["lime"]', frame=642 + 2 * k - 1); t_.keyframe_insert('["lime"]', frame=722)

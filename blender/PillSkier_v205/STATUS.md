@@ -147,3 +147,13 @@
 ## 2026-12-28 21:35 UTC
 - v205 re-render: worker A done (2139-2820, 1907-2067, 869-903). Worker B on 1741-1811 then camp/opening ranges; worker C added for 641-723, 525-569, 81-159. ~800/982 frames done, ETA ~22:15 UTC.
 - Next: merge with unchanged v204 frames, assemble preview + 2K, watch every frame, checks, push.
+
+## 2026-12-28 22:40 UTC
+- v205 render complete (982 re-rendered preview frames + unchanged v204 frames). Preview assembled and watched in full
+  (29 contact pages, all 1415 frames with captions and the credit line).
+- Watch found one rule break: on "but around 30 pills" the tablets turned fully lime (fill, colours changed). Fixed to the client's
+  highlight style (tablet stays white, its own outline glows lime): film_devices.py TabletLime, rebuilt, f641–723 re-rendered,
+  segment re-watched in the final preview.
+- Checked the copper object in the final shot: SkiC_front (blast debris, snapped ski) — intended.
+- Final checks: style_check PASS 4/5; audio peak −6.0 dBFS, 4 kHz HP −41.3 dB; package 93.5 MB, factory-startup PASS, full-res
+  test frames f689/f2765 clean. Preview, 2K (79.8 MB) and packed blend pushed.
