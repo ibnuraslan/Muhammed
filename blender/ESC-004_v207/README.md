@@ -1,14 +1,32 @@
-# ESC-004_v206: "Fill a Moon pit with every cigarette filter" (sheet title: "Line Up Every Cigarette Made in One Year")
+# ESC-004_v207: "Fill a Moon pit with every cigarette filter" (sheet title: "Line Up Every Cigarette Made in One Year")
 
-**Status: v206 = v205 with the ending re-composited for the client rule of Dec 28 (no end card; one small credit line over the final shot). v205 = v204 + the fourth director review (FAIL on grey hair + lifeless standing → fixes below). v204 = v203 + the third director review (FAIL → fixes below). v203 = v202 + the second director review of Dec 24 (FAIL → fixes below). v202 = v201 + the first review. Preview assembled from the v201 renders plus
+**Status: v207 = v206 + the director full audit and the Dec 28 client rules (story order, highlights, no titles/logos), fully re-rendered. v206 = v205 with the ending re-composited for the client rule of Dec 28 (no end card; one small credit line over the final shot). v205 = v204 + the fourth director review (FAIL on grey hair + lifeless standing → fixes below). v204 = v203 + the third director review (FAIL → fixes below). v203 = v202 + the second director review of Dec 24 (FAIL → fixes below). v202 = v201 + the first review. Preview assembled from the v201 renders plus
 v202 patch renders, watched by this session. NOT client-approved. Nothing has been sent to the client.**
+
+## v207 changes (director full audit + client rules, Dec 28)
+1. Story order: nothing appears before the VO says it. "Take seven people to the Moon": MAIN stands and looks round
+   (Earth, the crew), open hand towards them, camera pushing in. "Give each of them a shovel": the seven shovels pop in.
+   "Mark out an area": he holds his shovel planted and points at the boundary. "Now start digging": the dig starts.
+2. No flat titles: every camera-locked label and counter is gone (the VO carries them). Numbers in the scene: the
+   5 FT pole on the pit wall, the height ticks on the iron wall, and the yard board beside the pile (now a counter:
+   "N TRILLION", later "+N BILLION").
+3. No logos: the DA KRAS FILMS board logo and the ship logos are removed (the board is the counter). No end card
+   (v206): one small CC-BY line over the last 2 s of the final shot.
+4. On the Moon: black sky with stars and Earth; the wall top he stands on is lunar regolith (crater scan), not a flat
+   grey slab; MAIN wears a white spacesuit (suit shell on his own rig, grey gloves and boots, chest pack, backpack,
+   bubble helmet, face visible). Tee and chinos on Earth.
+5. Reframed: the slump (over his shoulder, MAIN large), the wall rising (wide cut to ~1.4 s, then close on MAIN and his
+   face), the pad beats under the Moon (more camera travel, finger count, look back with a shrug), the wall top
+   "300 trillion left" (closer, two beats), 1:31 (push-in, points down at the fill, head shake).
+6. Highlights: the film has no ring/circle highlights (the round shapes are his helmet bubble and collar).
+7. SFX: shovel cues start at "now start digging"; a pop when the shovels appear; ticks only for the board counter.
 
 ## v206 changes (client rule, Dec 28: no logo card, no end card, ever)
 1. The 2 s DA KRAS FILMS end card is gone. The film ends on the final action shot (MAIN shovelling at the next pile,
    camera moving) at 100.62 s; the audio fades out over the last 0.6 s.
 2. The CC-BY credit is ONE small line over the last 2 s of that shot only (98.62–100.62 s): Inter SemiBold at
    0.008×H (15 px at 1080×1920), white at 55% opacity, soft shadow, bottom ~60 px above the frame edge
-   (`scripts/credit.py`, overlay `ESC-004_v206_credit_1080.png`). CC0 assets are not listed (no attribution required).
+   (`scripts/credit.py`, overlay `ESC-004_v207_credit_1080.png`). CC0 assets are not listed (no attribution required).
 3. No new 3D render: the picture is the v205 assembly (v201–v205 segments); only the composite changed. The packed
    .blend is the v205 scene, repackaged under the v206 name.
 4. Not changed: the in-world DA KRAS FILMS yard sign and ship livery (set dressing from the plan, not a title card).
@@ -69,10 +87,10 @@ v202 patch renders, watched by this session. NOT client-approved. Nothing has be
 every discarded cigarette filter. The film follows the script text. The client should confirm the title.
 
 ## Files
-- `ESC-004_v206_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–6037, VO packed). See `SETTINGS.md`.
-- `ESC-004_v206_preview.mp4`: 540×960 30 fps preview with VO, SFX and captions (split render, see below).
-- `ESC-004_v206_2K.mp4`: 1440×2560 upscale of the preview.
-- `ESC-004_v206_VO.mp3` (client VO), `vo.words.json` (transcript), `ESC-004.anchors.json` (script → VO time warp),
+- `ESC-004_v207_60fps.blend`: packed RenderStreet file (1080×1920, 60 fps, frames 1–6037, VO packed). See `SETTINGS.md`.
+- `ESC-004_v207_preview.mp4`: 540×960 30 fps preview with VO, SFX and captions (split render, see below).
+- `ESC-004_v207_2K.mp4`: 1440×2560 upscale of the preview.
+- `ESC-004_v207_VO.mp3` (client VO), `vo.words.json` (transcript), `ESC-004.anchors.json` (script → VO time warp),
   `TIMING.md` (original script timing), `CREDITS.md`, `STATUS.md` (build log), `RENDER_READY.md`, `render_range.sh`.
 - `scripts/`: everything (v206: `credit.py` replaces `endcard.py`) that rebuilds the film: `set.py` → `film.py` → `pipeline/retime_to_vo.py` (anchors) →
   `package.py`; `render_range.py` (preview ranges), `assemble_all.py` (merge + encode), `captions.py`, `mix_sfx.py`,
