@@ -1,5 +1,7 @@
 # exec'd from eye_anim.py: the one camera. Per-shot key lists (frame, location, target, lens, f-stop), PCHIP inside a shot;
 # keys <= 4 frames apart mark a hard reframe (held, never travels through geometry, motion blur never mixes set-ups).
+if OB.get('LogoSticker'):
+    OB['LogoSticker'].animation_data_clear(); OB['LogoSticker'].hide_render = True; OB['LogoSticker'].hide_viewport = True   # client: no logo props
 camd = bpy.data.cameras.new('FilmCam'); cam = OB.new('FilmCam', camd); sc.collection.objects.link(cam); sc.camera = cam
 camd.sensor_fit = 'AUTO'; camd.sensor_width = 36; camd.clip_start = 0.02; camd.clip_end = 300
 camd.dof.use_dof = True
@@ -28,7 +30,8 @@ ck(1, 70, hook(70, 0.64, 0.05), hw(70, 0.07), 60, 2.8)
 ck(2, 71, hook(71, 0.636, 0.048), hw(71, 0.07), 60, 2.8); ck(2, 100, hook(100, 0.54, 0.0), hw(100, 0.075), 74, 3.2)
 ck(2, 132, hook(132, 0.48, -0.03), hw(132, 0.075), 88, 3.5)
 
-ck(3, 133, (20.1, 1.98, 1.70), (20.1, 2.915, 1.70), 50, 5.6); ck(3, 150, (20.15, 1.55, 1.68), (20.1, 2.9, 1.68), 45, 5.6)
+# S03 opens over her shoulder onto MAIN beside the wall monitor (no full-screen diagram)
+ck(3, 133, (21.70, 0.40, 1.52), (20.10, 2.85, 1.68), 38, 4); ck(3, 160, (21.66, 0.41, 1.50), (19.95, 2.40, 1.58), 34, 4)
 ck(3, 190, (21.62, 0.42, 1.46), (19.75, 1.85, 1.42), 30, 4); ck(3, 222, (21.55, 0.36, 1.48), (19.6, 1.9, 1.45), 34, 4)
 ck(3, 250, (19.95, -0.35, 1.58), hm(250), 48, 2.8); ck(3, 280, (19.85, -0.05, 1.60), hm(280), 55, 2.8)
 # ---- S04 whip to her face (85 mm), chin up, brows up
@@ -36,9 +39,9 @@ ck(4, 281, (19.85, -0.05, 1.60), hm(281) + V((0.3, -0.3, 0)), 55, 2.8)
 ck(4, 289, (19.80, 0.45, 1.28), hw(289), 85, 2.8); ck(4, 338, (19.92, 0.52, 1.25), hw(338), 85, 2.8)
 # ---- S05a eye macro: quick tilt down onto the failing blink, micro push
 ck(5, 339, em(0.00, -1.66, 0.19), em(0.0, 0.0, 0.22), 100, 9); ck(5, 346, em(0.00, -1.66, 0.09), em(0.0, 0.0, 0.10), 100, 9)
-ck(5, 400, em(0.04, -1.46, 0.09), em(0.0, 0.0, 0.10), 100, 9)
+ck(5, 375, em(0.03, -1.52, 0.09), em(0.0, 0.0, 0.10), 100, 9)
 # ---- S05b MAIN close-up at the desk: concern -> resolve
-ck(55, 401, (19.30, 2.40, 1.62), hm(401), 85, 2.8); ck(55, 424, (19.24, 2.30, 1.62), hm(424), 85, 2.8)
+ck(55, 376, (19.31, 2.41, 1.62), hm(376), 85, 2.8); ck(55, 401, (19.30, 2.40, 1.62), hm(401), 85, 2.8); ck(55, 424, (19.24, 2.30, 1.62), hm(424), 85, 2.8)
 # ---- S06 arc round his right/back to an over-the-shoulder on the tablet (left index swipes the glass)
 ck(6, 425, (19.24, 2.30, 1.62), hm(425), 70, 2.8); ck(6, 437, (19.20, 2.24, 1.62), hm(437), 76, 2.8)
 ck(6, 440, (18.22, 1.16, 1.86), TAB_C + V((0, 0, 0.06)), 40, 5.6); ck(6, 504, (18.27, 1.30, 1.74), TAB_C + V((0, 0, 0.02)), 50, 5.6)
@@ -54,11 +57,14 @@ ck(8, 630, (40.55, -1.05, 1.48), hm(630), 40, 2.8); ck(8, 684, (40.05, -0.80, 1.
 # ---- S09 rack focus: MAIN's face -> the sling coil in the steel dish; then rise toward her eye
 DISH = OB['OR_dish'].matrix_world.translation
 ck(9, 685, (39.35, 2.35, 1.28), hm(685), 85, 2.8); ck(9, 700, (39.32, 2.32, 1.25), hm(700), 85, 2.8)
-ck(9, 716, (39.30, 2.28, 1.20), DISH + V((0, 0, 0.01)), 85, 5.6); ck(9, 735, (39.22, 2.18, 1.16), DISH + V((0, 0, 0.01)), 90, 5.6)
-ck(9, 755, (39.10, 1.75, 1.80), hw(755, 0.07, 0.0), 50, 5.6)
+# S09 reframed (audit): MAIN's arm lifts the sling from the dish beside him and carries it to her brow
+ck(9, 716, (38.98, 2.05, 1.36), mid(DISH, hm(716), 0.45), 42, 4); ck(9, 735, (38.96, 1.98, 1.34), mid(DISH + V((0, 0, 0.12)), hm(735), 0.5), 45, 4)
+ck(9, 755, (38.95, 1.70, 1.38), mid(V((38.58, 0.86, 1.0)), hm(755), 0.5), 48, 4)
 # ---- S10 eye macro: track along the growing sling, tilt up to the brow muscle
-ck(10, 756, em(0.07, -1.31, 0.14), em(0.0, 0.0, 0.19), 100, 10); ck(10, 800, em(0.02, -1.23, 0.19), em(0.0, 0.0, 0.23), 100, 10)
-ck(10, 845, em(-0.05, -1.22, 0.24), em(0.0, 0.0, 0.27), 100, 10); ck(10, 886, em(0.03, -1.48, 0.28), em(0.0, 0.0, 0.30), 100, 10)
+# S10 macro in two <=1 s beats around a cut to MAIN working (audit)
+ck(10, 756, em(0.07, -1.31, 0.14), em(0.0, 0.0, 0.19), 100, 10); ck(10, 815, em(0.02, -1.23, 0.20), em(0.0, 0.0, 0.235), 100, 10)
+ck(10, 816, (38.42, -0.42, 1.30), hm(816), 55, 2.8); ck(10, 845, (38.38, -0.36, 1.30), hm(845), 58, 2.8)
+ck(10, 846, em(-0.05, -1.22, 0.24), em(0.0, 0.0, 0.27), 100, 10); ck(10, 886, em(0.03, -1.48, 0.28), em(0.0, 0.0, 0.30), 100, 10)
 # ---- S11 OR medium: plaster on her brow, MAIN sits back + nods
 ck(11, 887, (39.55, -0.75, 1.35), mid(hw(887), hm(887), 0.35), 45, 4); ck(11, 947, (39.45, -0.95, 1.42), mid(hw(947), hm(947), 0.4), 42, 4)
 # ---- S12 follow-up two-shot arc: MAIN demonstrates, she copies, push into her brow
@@ -66,17 +72,18 @@ ck(12, 948, (18.95, 1.18, 1.46), hw(948), 45, 2.8); ck(12, 981, (19.00, 1.20, 1.
 ck(12, 984, (21.38, 0.38, 1.40), hm(984), 50, 2.8); ck(12, 1015, (21.30, 0.42, 1.38), hm(1015), 58, 2.8); ck(12, 1030, (21.29, 0.42, 1.38), hm(1030), 60, 2.8); ck(12, 1045, (20.18, 0.10, 1.30), hw(1045), 60, 2.8)
 ck(12, 1079, (20.16, 0.36, 1.27), hw(1079, 0.11), 85, 2.8)
 # ---- S13 eye macro: push up the sling as the brow lifts the lid
-ck(13, 1080, em(0.00, -1.48, 0.12), em(0.0, 0.0, 0.15), 100, 10); ck(13, 1140, em(0.03, -1.45, 0.25), em(0.0, 0.0, 0.26), 100, 10)
-ck(13, 1212, em(-0.05, -1.58, 0.22), em(0.0, 0.0, 0.23), 100, 10)
+# S13 macro in two beats around her face (audit)
+ck(13, 1080, em(0.00, -1.48, 0.12), em(0.0, 0.0, 0.15), 100, 10); ck(13, 1135, em(0.03, -1.45, 0.24), em(0.0, 0.0, 0.25), 100, 10)
+ck(13, 1136, (19.98, 0.36, 1.31), hw(1136), 58, 2.8); ck(13, 1165, (20.02, 0.38, 1.30), hw(1165), 62, 2.8)
+ck(13, 1166, em(0.03, -1.45, 0.25), em(0.0, 0.0, 0.26), 100, 10); ck(13, 1212, em(-0.05, -1.58, 0.22), em(0.0, 0.0, 0.23), 100, 10)
 # ---- S14 reverse arc on the macro, then CUT to her face relaxing, MAIN leaning in
-ck(14, 1213, em(-0.05, -1.58, 0.22), em(0.0, 0.0, 0.23), 100, 10); ck(14, 1255, em(0.24, -1.45, 0.15), em(0.0, 0.0, 0.17), 100, 10)
+ck(14, 1213, (21.32, 0.41, 1.39), hm(1213), 55, 2.8); ck(14, 1255, (21.29, 0.43, 1.38), hm(1255), 60, 2.8)   # MAIN reacts (audit)
 ck(14, 1256, (20.30, -0.40, 1.32), hw(1256), 50, 2.8); ck(14, 1300, (20.28, -0.12, 1.28), hw(1300), 60, 2.8)
 # ---- S15 macro: the lid closes; CUT to the exam two-shot, she opens her eyes and smiles
-ck(15, 1301, em(0.00, -1.61, 0.09), em(0.0, 0.0, 0.10), 100, 9); ck(15, 1340, em(0.02, -1.41, 0.09), em(0.0, 0.0, 0.10), 100, 9)
+ck(15, 1301, (20.00, 0.31, 1.31), hw(1301), 60, 2.8); ck(15, 1340, (19.99, 0.29, 1.31), hw(1340), 58, 2.8)   # her real lid closes (audit)
 ck(15, 1341, (19.98, 0.28, 1.31), hw(1341), 55, 2.8); ck(15, 1396, (20.10, 0.38, 1.28), hw(1396), 70, 2.8)
 # ---- S16 over MAIN's right shoulder onto her; macro insert at "blink" (1446-1476)
 ck(16, 1397, (19.05, 0.42, 1.48), hw(1397), 85, 2.8); ck(16, 1445, (19.10, 0.40, 1.47), hw(1445), 90, 2.8)
-ck(16, 1446, em(0.00, -1.61, 0.12), em(0.0, 0.0, 0.14), 100, 10); ck(16, 1476, em(0.02, -1.46, 0.13), em(0.0, 0.0, 0.15), 100, 10)
 ck(16, 1477, (19.12, 0.40, 1.47), hw(1477), 90, 2.8); ck(16, 1494, (19.15, 0.40, 1.46), hw(1494), 92, 2.8)
 # ---- S17 her face (85) -> pull back to the two-shot, MAIN's thumbs-up, whip out
 ck(17, 1495, (19.95, 0.52, 1.26), hw(1495), 85, 2.8); ck(17, 1530, (19.98, 0.40, 1.28), hw(1530), 75, 2.8)
@@ -103,10 +110,14 @@ ck(21, 2051, (82.12, -0.38, 1.19), hw(2051), 65, 2.8); ck(21, 2098, (82.10, -0.3
 ck(22, 2099, (18.90, 2.30, 1.40), hm(2099), 40, 2.8); ck(22, 2140, (18.85, 2.18, 1.38), hm(2140), 48, 2.8)
 ck(22, 2152, (18.98, 2.10, 1.40), mid(hm(2152), HEART_BTN), 30, 4); ck(22, 2183, (19.02, 2.04, 1.42), HEART_BTN + V((0.3, -0.25, 0.15)), 28, 4)
 # ---- S23 bedroom: the heart lands on her screen, hearts + comments stream up around her
-ck(23, 2184, (82.17, -0.42, 1.22), (81.35, -0.35, 1.22), 36, 4); ck(23, 2237, (82.19, -0.52, 1.24), (81.35, -0.35, 1.36), 28, 4)
-# ---- S24 push into her smiling face, CUT to the eye macro (f1 framing): the lid lifts fully open (loop)
-ck(24, 2238, (82.02, -0.40, 1.21), hw(2238), 50, 2.8); ck(24, 2262, (81.84, -0.37, 1.19), hw(2262), 80, 2.8)
-ck(24, 2263, em(0.19, -1.95, 0.12), em(0.0, 0.0, 0.12), 100, 9); ck(24, 2290, em(0.10, -1.79, 0.13), em(0.0, 0.0, 0.14), 100, 9)
+# S23+S24 are ONE continuous final shot (client, Dec 28: the credit sits over the last 2 s of the final shot): from the hearts
+# framing over the laptop the camera keeps pushing into her face to the last frame
+ck(23, 2184, (82.17, -0.42, 1.22), (81.35, -0.35, 1.22), 36, 4); ck(23, 2212, (82.11, -0.41, 1.23), mid((81.35, -0.35, 1.28), hw(2212), 0.5), 42, 3.2)
+ck(23, 2237, (82.035, -0.40, 1.24), hw(2237), 49, 2.8)
+# ---- S24 (2238-2290) the ending: a slow arcing push on her smiling face, camera moving to the last frame
+# (client, Dec 28: end on the final action shot, no eye macro, no ring, no end card; close-ups at 50-65 mm)
+ck(24, 2238, (82.02, -0.40, 1.24), hw(2238), 50, 2.8); ck(24, 2262, (81.88, -0.36, 1.25), hw(2262), 56, 2.8)
+ck(24, 2290, (81.80, -0.28, 1.27), hw(2290), 62, 2.8)
 
 def key_camera():
     prev = None; cuts = set()

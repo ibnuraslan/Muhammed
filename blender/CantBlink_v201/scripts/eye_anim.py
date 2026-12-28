@@ -63,8 +63,9 @@ def ring_keys(name, keys):
     for f, v in keys:
         mv(name + '_m', 'RING').default_value = v; mv(name + '_m', 'RING').keyframe_insert('default_value', frame=f)
         s = 0.80 + 0.20 * min(v, 1.0); o.scale = (s, s, s); o.keyframe_insert('scale', frame=f)
-ring_keys('RingLid', [(1, 0.0), (18, 0.0), (23, 1.3), (27, 1.0), (50, 1.0), (58, 0.0), (2265, 0.0), (2270, 1.3), (2290, 1.0)])
-ring_keys('RingAlarm', [(1, 0.0), (339, 0.0), (344, 1.3), (348, 1.0), (380, 1.0), (390, 0.0)])
+# audit: no circles; the macro lid gets a pink neon outline instead (compositor device 'lid')
+ring_keys('RingLid', [(1, 0.0)])
+ring_keys('RingAlarm', [(1, 0.0)])
 ring_keys('RingBrow', [(1, 0.0)])
 
 # ------------------------------------------------------------------ OR props: pillow, drape, plaster
@@ -132,6 +133,11 @@ if W:
     PLASTER.matrix_world = Mp @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Rotation(math.radians(-90), 4, 'X')
     child_of(PLASTER, W.rig, cast.P + 'Head', 900)
     show_ranges(PLASTER, [(887, 947)]); PLASTER.pass_index = 2
+# S09 (audit): MAIN's left hand picks the coil up at 724 (pinch) and carries it toward her brow; placed -> gone after the cut
+_cc = child_of(OB['SlingCoil'], M.rig, cast.P + 'LeftHand', 724)
+for _f, _v in ((1, 0.0), (723, 0.0), (724, 1.0)):
+    _cc.influence = _v; _cc.keyframe_insert('influence', frame=_f)
+for _f, _h in ((1, False), (756, True)): key_hide(OB['SlingCoil'], _f, _h)
 
 # ------------------------------------------------------------------ S03 ring on the on-screen lid
 def ring(name, loc, normal, radius, hexc, f_in, f_out, minor=0.004, strength=8.0, parent=None):
@@ -145,7 +151,7 @@ def ring(name, loc, normal, radius, hexc, f_in, f_out, minor=0.004, strength=8.0
     pop(o, f_in, 7, f_out=f_out, over=1.2)
     return o
 LIME, PINK, CYAN = '#B6FF3A', '#FF5FB0', '#38E8F0'
-ring('MonLidRing', V((20.1, 2.905, 1.70)), V((0, -1, 0)), 0.15, LIME, 222, 266, 0.006)
+# (MonLidRing removed: audit, no circles)
 # S17 / S18 rings on her real face (in front of the face, never touching it)
 if W:
     def face_ring(name, f_in, f_out, up, fwd, radius, hexc, across_off=0.0, glow=9.0):
@@ -161,10 +167,7 @@ if W:
         o = ring(name, em_ + across * across_off + upv * (up - 0.075) + fwv * (fwd - 0.09), fwv, radius, hexc, f_in, f_out, 0.0022, glow)
         child_of(o, W.rig, cast.P + 'Head', f_in + 4)
         return o
-    face_ring('EyeRingS01', 84, 145, 0.075, 0.12, 0.024, PINK, across_off=0.032, glow=4.0)  # shrinks after the cut, off screen   # HOOK: the eyes that never blink
-    face_ring('EyeRingS17', 1514, 1531, 0.075, 0.15, 0.04, LIME)
-    face_ring('BrowRingS17', 1532, 1549, 0.115, 0.15, 0.04, LIME)
-    face_ring('EyesRingS18', 1704, 1760, 0.075, 0.16, 0.06, PINK)
+    pass  # audit: face rings replaced by a neon outline on her eyes (compositor device 'eyes')
 
 # ------------------------------------------------------------------ corridor: silhouette kids + whisper bubbles (S19)
 KIDS = []
@@ -233,7 +236,8 @@ sp = cu.splines.new('POLY'); sp.points.add(47); sp.use_cyclic_u = True
 for i in range(48):
     a = 2 * math.pi * i / 48; sp.points[i].co = (-0.0025, -0.061 + 0.024 * math.cos(a), 0.039 + 0.010 * math.sin(a), 1)
 SHARE = OB.new('ShareRing', cu); C_DEV.objects.link(SHARE); SHARE.parent = LHINGE; cu.materials.append(emit_mat('ShareRing_M', LIME, 9.0))
-show_ranges(SHARE, [(2011, 2061)])
+show_ranges(SHARE, [])  # audit: no ring; the laptop screen gets a lime neon outline instead
+SHARE.hide_render = True
 
 # ------------------------------------------------------------------ compositor: outlines by object index, glare, grade (NL-K)
 ng = bpy.data.node_groups.new('Comp', 'CompositorNodeTree'); sc.compositing_node_group = ng
@@ -246,6 +250,19 @@ def dev(name, idx, col, ramp): DEV.append((name, idx, col, ramp))
 def on(f, hold=36, peak=1.0, r=8): return [(1, 0.0), (f, 0.0), (f + r, peak), (f + r + hold, peak * 0.85), (f + 2 * r + hold, 0.0)]
 dev('coil', 1, LIME, on(686, 40))
 dev('plaster', 2, LIME, on(888, 30))
+# audit (Dec 28): neon outlines on the subject while the VO names it, replacing every circle
+for _n in ('Woman_Eye_L', 'Woman_Eye_R'):
+    if OB.get(_n): OB[_n].pass_index = 3
+for _n in ('EyeLidUpper',):
+    if OB.get(_n): OB[_n].pass_index = 5
+if OB.get('LaptopScreen'): OB['LaptopScreen'].pass_index = 4
+def pulses(*spans, r=6):
+    k = [(1, 0.0)]
+    for a, b in spans: k += [(a, 0.0), (a + r, 1.0), (b - r, 0.9), (b, 0.0)]
+    return k
+dev('eyes', 3, PINK, pulses((84, 132), (1446, 1476), (1514, 1549), (1704, 1760)))
+dev('lid', 5, PINK, pulses((342, 375)))
+dev('screen', 4, LIME, pulses((2011, 2050)))
 def comp_dev(name, idx, col, ramp):
     global cur
     idm = N.new('CompositorNodeIDMask'); idm.name = 'IDM_' + name

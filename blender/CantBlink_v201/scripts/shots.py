@@ -1,6 +1,6 @@
 # exec'd from film.py: the performance, shot by shot (director plan blender/director/plans/CantBlink_PLAN.md, VO-timed f1-2290).
 # MAIN = the surgeon (on screen in all three acts), WOMAN = the patient. The eye macro carries all lid/brow acting.
-SH = {1: (1, 70), 2: (71, 132), 3: (133, 280), 4: (281, 338), 5: (339, 400), 55: (401, 424), 6: (425, 504), 7: (505, 629),
+SH = {1: (1, 70), 2: (71, 132), 3: (133, 280), 4: (281, 338), 5: (339, 375), 55: (376, 424), 6: (425, 504), 7: (505, 629),
       8: (630, 684), 9: (685, 755), 10: (756, 886), 11: (887, 947), 12: (948, 1079), 13: (1080, 1212), 14: (1213, 1300),
       15: (1301, 1396), 16: (1397, 1494), 17: (1495, 1630), 18: (1631, 1774), 19: (1775, 1932), 20: (1933, 2010),
       21: (2011, 2098), 22: (2099, 2183), 23: (2184, 2237), 24: (2238, FEND)}
@@ -93,11 +93,36 @@ for f, e, r in ((520, 'concentrate', 8), (555, 'determined', 6), (575, 'resolve'
     M.fb(f, e, r)
 # ---- S08-S11 (606-947) OR: seated at the head end, leaning in; hands below the table edge (out of frame)
 for f in (606, 640, 700, 760, 820, 886):
-    seat_hands(M, f, fwd=0.24, out=0.17, z=0.60)   # hands on his own thighs, well clear of her head
+    seat_hands(M, f, side=('R' if 700 < f < 800 else 'both'), fwd=0.24, out=0.17, z=0.60)   # hands on his own thighs, well clear of her head
 M.body(606, 14, 22, 0); M.body(625, 15, 24, 4, 1, 3); M.body(640, 15, 26, -3, -1, -3); M.body(652, 15, 25, 3, 1, 3); M.body(665, 14, 22, -24, 0)
 M.body(676, 15, 26, -2, 0, -2); M.body(690, 14, 18, -30, 2); M.body(712, 14, 20, -34, 2); M.body(735, 15, 24, -6, 0)
 M.body(887, 13, 20, 0); M.body(900, 6, 6, 4, 2); M.body(915, 4, 2, 6, 0); M.body(924, 5, 10, 6, 0); M.body(934, 4, 0, 8, -2); M.body(947, 4, 2, 6, 0)
 seat_hands(M, 905, fwd=0.30, out=0.14, z=0.60); seat_hands(M, 947, fwd=0.30, out=0.14, z=0.60)
+# S09 (700-755): the tool cart stands at his left; his left hand lifts the sling coil from the dish and carries it to her brow
+# the cart (long axis along Y) moves with everything on its top so it clears MAIN, his stool and the table; the dish slides to
+# the cart's near corner (on the cart top, off the tray) within reach of his left hand
+bpy.context.view_layer.update()
+_dc = V((-0.30, -0.01, 0.0)); _top = []
+for _o in OB:
+    if _o.parent is None and _o.name not in ('OR_toolcart', 'OR_dish', 'SlingCoil'):
+        _p = _o.matrix_world.translation
+        if 38.30 <= _p.x <= 39.20 and 0.95 <= _p.y <= 2.15 and 0.85 <= _p.z <= 1.00: _top.append(_o)
+for _o in [OB['OR_toolcart']] + _top: _o.location += _dc
+OB['OR_dish'].location = V((38.27, 1.08, OB['OR_dish'].location.z - 0.018))
+print('CART_TOP_MOVED', [o.name for o in _top])
+bpy.context.view_layer.update()
+_coil = OB['SlingCoil']; _mw = _coil.matrix_world.copy(); _coil.parent = None; _coil.matrix_world = _mw
+DISH_N = OB['OR_dish'].matrix_world.translation.copy()
+_fd = V((0.25, 0.35, -1.0)).normalized(); _pd = V((0.15, 0.1, -1.0))
+M.hand('L', 712, DISH_N + V((0, 0, 0.12)), _fd, _pd, 1.0, 'low'); M.grip(708, 'L', 'pinch')
+M.hand('L', 722, DISH_N + V((0, 0, 0.052)), _fd, _pd, 1.0, 'low')  # curled pinch closes on the coil (fingers clear of the dish)
+M.hand('L', 726, DISH_N + V((0, 0, 0.065)), _fd, _pd, 1.0, 'low')
+M.hand('L', 733, DISH_N + V((0, 0, 0.17)), _fd, _pd, 1.0, 'low')   # straight up out of the dish first
+M.hand('L', 742, V((38.50, 1.00, 1.04)), V((0.6, -0.3, -0.7)), V((0.2, 0, -1)), 1.0, 'low')
+M.hand('L', 755, V((38.58, 0.86, 1.02)), V((0.6, -0.4, -0.7)), V((0.2, 0, -1)), 1.0, 'low')
+seat_hands(M, 800, side='L', fwd=0.24, out=0.17, z=0.60)
+M.body(712, 18, 26, -34, 2, 0, 8); M.body(726, 18, 28, -30, 2, 0, 8); M.body(742, 16, 24, -12, 0, 0, 4)
+M.fb(706, 'concentrate', 6); M.fb(726, 'focus', 6); M.fb(816, 'concentrate', 6); M.fb(832, 'focus', 6)
 for f, e, r in ((606, 'focus', 6), (624, 'concentrate', 8), (640, 'squint', 6), (652, 'focus', 6), (665, 'knowing', 6), (676, 'focus', 6),
                 (690, 'concentrate', 8), (712, 'halfsmile', 8), (735, 'focus', 6), (887, 'focus', 6), (900, 'exhale', 8), (914, 'relief', 8),
                 (926, 'nod_ok', 6), (938, 'proud', 8)):
@@ -155,7 +180,7 @@ if W:
     W.EXTRA['walk_starts'] = [1631, 1880]
     W.walk_cycle(1631, 1705, 1.9); W.legs(1706, 'stand'); W.legs(1879, 'stand'); W.walk_cycle(1880, 1932, 1.6)
     # ptosis look: heavy lids before surgery (left heavier), lighter after; blinks complete from that baseline
-    W.lid_hold = {1: (0.0, 0.0), 133: (0.30, 0.16), 606: (1.0, 1.0), 948: (0.16, 0.10), 1341: (0.04, 0.02), 1631: (0.18, 0.06), 1933: (0.06, 0.03)}
+    W.lid_hold = {1: (0.0, 0.0), 132: (0.0, 0.0), 133: (0.30, 0.16), 606: (1.0, 1.0), 948: (0.16, 0.10), 1341: (0.04, 0.02), 1631: (0.18, 0.06), 1933: (0.06, 0.03)}
     # S03/S04 exam (1-338): seated, listens; S04 chin up + brows up to see (the real ptosis sign)
     seat_hands(W, 1, fwd=0.24, z=0.555); seat_hands(W, 338, fwd=0.24, z=0.555)  # palms resting on her thighs
     W.body(1, 4, 2, 0); W.body(140, 4, -2, -20, 0); W.body(200, 4, -10, -30, 2); W.body(240, 4, 0, 14, 0); W.body(270, 4, -4, 8, -2)
@@ -199,10 +224,10 @@ if W:
     W.hand_local('L', 2066, (0.30, 0.16, 0.86 - BED_LIFT), (1, 0, -0.35), (0, 0, -1), 1.0, 'seat', W_TYPE_ROT)
     seat_hands(W, 2110, fwd=0.26, out=0.12, z=0.58); seat_hands(W, FEND, fwd=0.26, out=0.12, z=0.58)  # lap, clear of the desk underside
     for f, e, r in ((1933, 'calm', 6), (1960, 'type_focus', 8), (1990, 'hopeful', 6), (2011, 'type_focus', 6), (2035, 'concentrate', 6), (2058, 'hopeful', 6),
-                    (2075, 'shy', 8), (2100, 'calm', 6), (2184, 'surprise', 6), (2196, 'halfsmile', 6), (2210, 'smile_w', 6), (2226, 'smile_w2', 8),
-                    (2244, 'smile_w', 6), (2258, 'smile_w2', 6)):
+                    (2075, 'shy', 8), (2100, 'calm', 6), (2184, 'surprise', 6), (2196, 'halfsmile', 6), (2210, 'halfsmile', 6), (2226, 'halfsmile', 8),
+                    (2236, 'halfsmile', 4), (2244, 'halfsmile', 8), (2270, 'halfsmile', 8)):
         W.fb(f, e, r)
-    W.BLINKS = [180, 262, 330, 1000, 1110, 1180, 1270, 1352, 1410, 1480, 1530, 1600, 1650, 1720, 1790, 1845, 1910, 1960, 2030, 2090, 2150, 2214, 2250]
+    W.BLINKS = [(1312, 's'), (1452, 's'), 180, 262, 330, 1000, 1110, 1180, 1270, 1352, 1410, 1480, 1530, 1600, 1650, 1720, 1790, 1845, 1910, 1960, 2030, 2090, 2150, 2214, 2250]
 
 M.finish(FEND, 3)
 if W: W.finish(FEND, 5)

@@ -232,9 +232,9 @@ def bubble_mesh(name, w, h, img, c):
 WHISPER_M = img_emit('Whisper_M', TEX + 'whisper.png', 1.3, alpha=True)
 
 # render only the set that is on screen (smaller BVH per frame)
-SET_RANGES = {'EYE': [(339, 400), (756, 886), (1080, 1255), (1301, 1340), (1446, 1476), (2263, FEND)],
-              'EXAM': [(1, 338), (401, 605), (948, 1079), (1256, 1300), (1341, 1445), (1477, 1630), (2099, 2183)],
-              'OR': [(606, 947)], 'CORR': [(1631, 1932)], 'BED': [(1933, 2098), (2184, 2262)]}
+SET_RANGES = {'EYE': [(339, 375), (756, 886), (1080, 1135), (1166, 1212)],
+              'EXAM': [(1, 338), (376, 605), (948, 1079), (1136, 1165), (1213, 1630), (2099, 2183)],
+              'OR': [(606, 947)], 'CORR': [(1631, 1932)], 'BED': [(1933, 2098), (2184, FEND)]}
 def apply_set_ranges():
     for cn, rr in SET_RANGES.items():
         names = [o.name for o in bpy.data.collections[cn].all_objects if o is not None]

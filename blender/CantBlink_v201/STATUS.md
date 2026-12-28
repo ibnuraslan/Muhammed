@@ -131,3 +131,18 @@
 - Re-rendered only f1–132 (66 preview frames) and watched. Untouched frames match the previous build (RMSE 0.1–1.9).
   Packed .blend re-made (98.4 MB, film_r14); a hook frame from it matches the preview (RMSE 2.1). style_check PASS 5/5.
 - Pushed as `CantBlink_v201_preview_v2.mp4` and `CantBlink_v201_2K_v2.mp4` (40.17 s, with the end card).
+
+## Dec 28, 19:30 UTC: v3 in progress (client ending notes + director full audit + MASTER_CHECKLIST)
+- Ending: no logo/end card (end_card.py deleted). S23+S24 are one continuous final shot: the camera pushes from the hearts
+  framing over the laptop into her smiling face to the last frame (50→62 mm), no eye macro, no ring. Credit = one small line
+  (0.008×H, white 55 %, soft shadow, ~60 px from the bottom) over the last ~1.8 s of that shot only.
+- Circles → neon outlines on the subject: her eyes (pink: hook, "a way to blink", S17, S18), the macro eyelid (pink, S05),
+  the laptop screen at "shared" (lime). MonLidRing, face rings, ShareRing, RingLid/RingAlarm removed.
+- Diagrams ≤1 s beats: S03 opens over her shoulder onto MAIN by the monitor; S05 macro 0.6 s then MAIN; S10 macro split
+  around a cut to MAIN in the OR; S13 split around her face; S14 = MAIN reacting; S15 and the S16 insert = her real lids closing.
+- Laptop DA KRAS FILMS sticker removed.
+- S09 dish shot reframed: the tool cart (with everything on it) moved beside MAIN, his left hand pinches the sling coil out
+  of the dish and carries it toward her brow (coil attached to the hand; crossing check: 0 body–cart hits).
+- Her ending expression is a clean half-smile (the old smile keys twisted the mouth); hook lids held wide open to the cut.
+- Audio check (MASTER_CHECKLIST): peak −6.9 dB, 4 kHz high-pass mean −41.9 dB: pass.
+- Re-render of all changed ranges (700 preview frames) started 19:28 on 2 workers, ~26 s/frame each → ETA ~21:55 UTC.
