@@ -124,3 +124,6 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
 - 12 audio unchanged (peak -7.0 dB); MAIN's hair darkened to near-black.
 - Car door logo (DA KRAS FILMS) removed too (no logo anywhere).
 - Package: 94.6 MB compressed .blend (factory startup OK, all packed).
+## 23:40 UTC Dec 28: story-order rule (client, Dec 28) applied before the render: `scripts/patch7_v204_order.py` + `patch7b`
+- OLDER first seen on "visited a psychiatrist" (7.52 s; 6.30-7.50 is her worried face), MAIN off the balcony until the suitcases
+  (16.20 s; 11.70-16.20 stays on her and the two voices), the doctor appears on "doctors" (30.84 s). Render restarted.
