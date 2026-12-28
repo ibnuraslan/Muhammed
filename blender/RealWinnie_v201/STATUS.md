@@ -234,3 +234,17 @@ Faults and fixes (build v10, md5 1132d438…):
 - Hook: the shot is seen: muzzle flash + light at the barrel tip (f9–11), smoke, recoil; the push-in on his face opens out to
   face + barrel + flash at f9.
 - Audio: 4 kHz high-pass mean −42.1 dB, peak −6.5 dB.
+
+## Dec 28: v5 delivered (film build v40, package v41)
+- Watched every re-rendered frame of build v38. Faults found and fixed: (1) the "$20" readout lay flat and read as white junk on the
+  platform floor (f577–599) → upright, facing the camera; (2) the teddy "hug" was not a hug (teddy stuck on his chest like a badge,
+  hands cupped in front) → arm/hand poses tested in the shot cameras (`checks/hug_variants_v5.jpg`), w5 chosen: both arms round
+  the teddy, one hand under its belly, one at its side; teddy lowered into his arms. Re-rendered f575–599, f1846–2157, f2500–2760 from v40.
+- Watched the assembled preview start to finish (4 fps sampled pages + muzzle-flash frames from the MP4). Style PASS 5/5.
+  Audio peak −6.5 dB, 4 kHz high-pass mean −42.2 dB.
+- **Packaging fault found by the package render check** (station f579 rendered grey/blue patches, crate grey metal): package.py
+  merged the glTF textures `Image_0`, `Image_0.001`, … as duplicates and wrote them to the same temp files, so props wore other props'
+  textures. This affected every earlier package (_v2–_v4). Fixed (dedup by content, unique temp names); package v41 renders match
+  the preview at f101, 579, 1001, 1301, 1461, 1641, 2221, 2751.
+- pkg v41: 92.0 MB, md5 e42a80ff223fdd7170431bc2d6d3b2cd; open check PASS, seat check {} (39 frames), limb check 0 hits, skin
+  weights kept (Mesh_0 23 groups). Delivered `RealWinnie_v201_60fps_v5.blend`, `_preview_v5.mp4`, `_2K_v5.mp4`; v4 files removed.
