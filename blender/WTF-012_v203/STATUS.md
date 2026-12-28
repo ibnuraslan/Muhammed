@@ -1,0 +1,19 @@
+# WTF-012_v203: build status log
+Branch `claude/wtf-012-v201` (v201 and v202 kept untouched). Nothing has been sent to the client. No paid renders.
+
+## 22:10 UTC Dec 28: director full audit of v202 + client rules (Dec 28) + MASTER_CHECKLIST -> v203
+| Audit / rule | v203 change |
+|---|---|
+| 1. Flat HUD counter pill (1.25-2.75 s) | Removed. The count is now **3D numbers on the lab wall** behind MAIN (50,000 -> 120,000 -> 200,000 pop, "LIVING HUMAN BRAIN CELLS" under it), seen in the hook push-in |
+| 2. Flat HUD eye/ear/hand icons (23-25.25 s) | Removed. **3D eye, ear and hand anatomy models** on display stands beside the chip; a red 3D X pops on each on its word (23.72 / 24.30 / 24.88) |
+| 3. Game monitor fills the frame 3.75 s and 2.5 s | Every monitor close-up is now a **<=1 s zoom insert** (6.35-7.15, 8.70-9.50, 16.65-17.45, 18.30-19.05) from a moving room two-shot where MAIN reacts; MAIN 55 mm reaction at 9.8-10.4 |
+| 4. MAIN frozen at 26-29 s | 26.1-27.6: the dish beside the brain model, the brain's **own outline glows red** (rim glow in its own materials, client highlight style) + red 3D X on "never"; 28.1-29.6: MAIN shakes his head with an open-palm "never" sweep |
+| 5. Translucent blue credit band | Removed. **One small line**: 0.008xH, white 55 %, soft shadow, ~60 px from the bottom, over the last 2 s of the final action shot (34.6-36.6) |
+| 6. CEO holds the same wave ~4 s | No wave. The CEO **holds up his DONOR 001 tube** (in his fist, Child Of the hand) on "CEO", then **offers it forward** (handing it over) while he laughs and nods; camera pushes in. Film ends on this action shot |
+| 7. Chip close-up 2.75 s without a character (10.75-13.5) | Chip now 11.15-12.75 (1.6 s, electrode groups light in turn), then straight to MAIN + culture monitor at 13.5 |
+| Client: no logo/end card, ever | None (the film ends on the CEO action shot) |
+| Checklist: MAIN hair near-black | Hair albedo darkened (x0.3) |
+| Checklist: close-ups 50-65 mm | Hook + MAIN reaction at 55 mm |
+| Checklist audio | Peak -7.0 dB; 4 kHz high-pass mean **-44.3 dB** (< -40) |
+- Checks on the packed v203 file: cast limb check **MAIN 0 / OLDER 0**; camera-to-body proximity scan: the only flags are shots that look away from the near body (chip/tube macros), confirmed in renders.
+- Packed `WTF-012_v203_60fps.blend` 60.1 MB, f1-2197 @60 fps. Full preview render started 22:09 UTC (~2 h, all frames re-render: hair change).
