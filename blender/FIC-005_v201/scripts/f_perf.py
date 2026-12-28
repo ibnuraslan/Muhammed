@@ -48,7 +48,7 @@ WM.body(60, lean=10, pitch=4, yaw=8); WM.body(130, lean=4, pitch=-6, yaw=-20); W
 WM.body(420, lean=12, pitch=8, yaw=-6); WM.blink(52, 150, 240, 345, 410, 520)
 # S2/S3: the same visitor tours the exhibits (reaction intercuts every <= 2 s): newspaper case, then the trophy case
 WM.stance(441, -3.0, 2.42, 0, 90); WM.legs(441, 'stand'); idle(WM, 441); WM.body(441, lean=18, pitch=14); WM.body(560, lean=22, pitch=16, yaw=-6)
-WM.fb(441, 'confused', 6); WM.fb(470, 'eyeswide', 6); WM.fb(592, 'horror', 6); WM.body(588, lean=4, pitch=-6, yaw=20); WM.blink(500, 610)
+WM.fb(441, 'confused', 6); WM.fb(470, 'eyeswide', 6); WM.fb(592, 'horror', 6); WM.body(588, lean=4, pitch=-4, yaw=-30); WM.blink(500, 610)
 WM.stance(634, -2.45, -2.45, 0, -110); WM.legs(634, 'stand'); idle(WM, 634); WM.body(634, lean=10, pitch=8); WM.body(721, lean=4, pitch=0, yaw=10)
 WM.fb(634, 'awe', 8); WM.fb(721, 'jawdrop', 5); WM.fb(760, 'confused', 8); WM.blink(700, 800)
 # S4 (858-1037): beside the crate, shrug on "Nobody knows"
