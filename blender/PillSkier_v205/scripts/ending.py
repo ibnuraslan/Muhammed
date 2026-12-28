@@ -1,7 +1,7 @@
 # exec'd by film.py after film_world.py (shared namespace). v205 director audit + client rule (Dec 28):
 # the film ends on MAIN being helped/carried to the plane: SECOND (the rescuer) takes his weight, MAIN's left arm over his shoulders,
-# SECOND's right arm round MAIN's back, MAIN limping on his injured right leg; both walk toward the parked plane (final shot f2679-FEND).
-F_END0 = 2679
+# SECOND's right arm round MAIN's back, MAIN limping on his injured right leg; both walk toward the parked plane (final shot f2718-FEND).
+F_END0 = 2718                                         # v205 story order: the walk starts on "and carried him"
 WALK_DIR = Vector((0.0, -1.0, 0.0))                   # toward the parked plane at (-1.1, -415.1)
 M0 = LY + Vector((-0.55, -0.75, -LY.z))               # couple midpoint on the snow at the cut (beside where he lay)
 SPEED = 0.42 / 60.0                                   # m per frame (slow, supported limp)
@@ -11,12 +11,12 @@ LEFT_OF_MAIN = Vector((1.0, 0.0, 0.0))                # facing -Y, his left is +
 def mid(f):
     return M0 + WALK_DIR * SPEED * max(0, f - F_END0)
 
-# ---- plane: parked from the cut (it lands during the ellipsis); the sky shot before the cut is unchanged
+# ---- plane: parked from the cut at f2718 (it touches down during the ellipsis); its approach before the cut is unchanged
 pfc = list(iter_fcurves(proot.animation_data.action))
-v2678 = {(fc.data_path, fc.array_index): fc.evaluate(2678) for fc in pfc}
+v2678 = {(fc.data_path, fc.array_index): fc.evaluate(2717) for fc in pfc}
 for fc in pfc:
-    for kp in [k for k in fc.keyframe_points if k.co.x > 2678][::-1]: fc.keyframe_points.remove(kp)
-    kp = fc.keyframe_points.insert(2678, v2678[(fc.data_path, fc.array_index)]); kp.interpolation = 'CONSTANT'
+    for kp in [k for k in fc.keyframe_points if k.co.x > 2717][::-1]: fc.keyframe_points.remove(kp)
+    kp = fc.keyframe_points.insert(2717, v2678[(fc.data_path, fc.array_index)]); kp.interpolation = 'CONSTANT'
 proot.location = (-1.1, -415.1, 0.55); proot.rotation_euler = (0, 0, math.radians(162))
 for f in (F_END0, FEND):
     proot.keyframe_insert('location', frame=f); proot.keyframe_insert('rotation_euler', frame=f)

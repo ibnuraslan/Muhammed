@@ -59,7 +59,7 @@ def draw(W, H, txt, path):
 CREDIT = 'CC BY 4.0: "Piper PA-18" by helijah, "Landmine" by AdamKozakGrafika, "Old Soviet Backpack" by TwilightFox'
 FILM_T = 2820 / 60.0
 END_PAD = 0.15                                                # hold of the last frame so the last VO word is not cut
-CRED_A = round(FILM_T + END_PAD - 2.0, 3)          # v205: the last 2 s of the final shot (f2679-2820)
+CRED_A = round(2718 / 60.0 + 0.02, 3)               # v205: over the whole final shot (f2718-2820, 1.7 s; story order puts the cut at "and carried him")
 def draw_credit(W, H, path):
     k = H / 1920.0; font = ImageFont.truetype(FP, max(7, round(H * 0.008)))
     tmp = ImageDraw.Draw(Image.new("L", (1, 1))); x0, y0, x1, y1 = tmp.textbbox((0, 0), CREDIT, font=font)

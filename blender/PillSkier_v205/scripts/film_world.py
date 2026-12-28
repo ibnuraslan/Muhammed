@@ -112,7 +112,7 @@ for fc in iter_fcurves(r2.animation_data.action):
     for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 _dp(S2, 1040, 1500, 42, 1054)
 grip(S2['rig'], 1040, 'L', 'pole'); grip(S2['rig'], 1040, 'R', 'pole')
-face_beats(S2['body'], [(1040, 'determined', 8), (1110, 'clench', 8), (1180, 'determined', 8), (1260, 'exhausted', 10), (1360, 'tired', 10), (1395, 'exhausted', 8), (2678, 'neutral', 2)], FEND)   # neutral as the rescuer (the packed file keeps no face keys for him)
+face_beats(S2['body'], [(1040, 'determined', 8), (1110, 'clench', 8), (1180, 'determined', 8), (1260, 'exhausted', 10), (1360, 'tired', 10), (1395, 'exhausted', 8), (2717, 'neutral', 2)], FEND)   # neutral as the rescuer (the packed file keeps no face keys for him)
 blinks(S2['body'], [1080, 1190, 1310, 1420])
 S2_objs = [S2['root']] + list(S2['root'].children_recursive)
 # v203 director review: no ghosts. SECOND drops back and leaves the shot; he returns at f2718 as the rescuer (real cast rig, face visible)
@@ -120,7 +120,7 @@ S2_GEAR = [o for o in S2_objs if o.name.startswith(('SecSki_', 'SecPole_'))]
 for o in S2_objs:
     if o.type in ('MESH', 'EMPTY', 'ARMATURE'):
         key_hide(o, 1, True); key_hide(o, 1043, False); key_hide(o, 1490, True)
-        if o not in S2_GEAR: key_hide(o, 2679, False)       # v205: back as the rescuer in the final shot
+        if o not in S2_GEAR: key_hide(o, 2718, False)       # v205: back as the rescuer in the final shot
 for k, (off, dist, yy, fg) in enumerate(SQ_DEF):
     Mq = clone_skier('Squad%d' % k, off)
     override(Mq, SQ_MAT)
@@ -140,7 +140,7 @@ import older as _older
 ENEMY = []
 rifle_src = [o for o in bpy.data.objects if o.name.startswith('bolt_action_rifle_7_62') and o.type == 'MESH']
 FLASH = emit_mat('MuzzleFlash', '#FFD27A', 40.0)
-EN_POS = [(-20.0, 1.4, -4, (995, 1025)), (-22.6, -0.6, 6, (1010, 1031))]
+EN_POS = [(-20.0, 1.4, -4, (1008, 1025)), (-22.6, -0.6, 6, (1016, 1034))]
 for k, E in enumerate(_older.build_older(AS + '/../older/Older_rig.blend', C_CL, len(EN_POS))):
     dx, yy, yaw, fr = EN_POS[k]
     E['root'].location = (rxB(1015) + dx, yy, 0); E['root'].rotation_euler = (0, 0, math.radians(yaw))
@@ -187,7 +187,7 @@ for k, (f, y) in enumerate(((286, 0.133), (300, -0.133), (314, 0.133), (328, -0.
 for s_ in ('L', 'R'):
     ik_, cr_ = S2['T'][s_][2], S2['T'][s_][3]
     cr_.influence = 1.0; cr_.keyframe_insert('influence', frame=1500)
-    cr_.influence = 0.0; cr_.keyframe_insert('influence', frame=2678)
+    cr_.influence = 0.0; cr_.keyframe_insert('influence', frame=2717)
 # ======================= MINE + BLAST =======================
 mroot, mobjs = import_glb(AS + '/../sf/models/mine.glb', C_PR, 'Mine')
 mroot.scale = (0.6, 0.6, 0.6); mroot.location = MINE + Vector((0, 0, -0.05))
@@ -253,7 +253,7 @@ PATH = [(2600, Vector((-70, -320, 55)), 200, 25), (2650, Vector((-25, -372, 42))
         (2750, Vector((2.0, -416.0, 0.55)), 165, 0), (2772, Vector((-0.8, -415.2, 0.55)), 162, 0), (FEND, Vector((-1.1, -415.1, 0.55)), 162, 0)]
 for f, p, yaw, bank in PATH:
     proot.location = p; proot.rotation_euler = (math.radians(bank), 0, math.radians(yaw)); proot.keyframe_insert('location', frame=f); proot.keyframe_insert('rotation_euler', frame=f)
-key_vis([proot], 1, True); key_vis([proot], 2598, False)
+key_vis([proot], 1, True); key_vis([proot], 2620, False)      # v205 story order: no plane before "finally a plane"
 prop_o = [o for o in pobjs if o.type == 'MESH' and any(t in o.name.lower() for t in ('prop', 'helice', 'blade'))]
 print('PLANE parts', [o.name for o in pobjs if o.type == 'MESH'])
 # (v205: the plane lands during the ellipsis before the final shot: no touchdown spray)

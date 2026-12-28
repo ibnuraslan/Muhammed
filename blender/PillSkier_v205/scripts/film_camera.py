@@ -60,9 +60,9 @@ KT(866, 908, lambda f: eyeR(f, Vector((0.42 - 0.27 * min(1, (f - 866) / 30), -0.
 # ---------------- B: forest run (root-relative)
 K(909, RB(909, 1.7, -1.5, 0.85), RB(909, 0.2, 0, 0.85), 28, 4, cut=True)
 K(950, RB(950, 1.3, -1.9, 0.80), RB(950, 0.2, 0, 0.90), 28, 4)
-K(986, RB(986, 1.4, -2.4, 1.1), RB(986, 0.2, 0, 1.0), 28, 4)
+K(1003, RB(1003, 1.45, -2.6, 1.15), RB(1003, 0.2, 0, 1.0), 28, 4)      # v205 story order: enemies only from "enemy soldiers" (f1004)
 E0c = Vector((rxB(1015) - 20.0, 1.4, 0.0))      # v205: the OLDER riflemen framed medium (real faces), slow push-in
-K(987, E0c + Vector((3.9, -1.0, 1.60)), E0c + Vector((-1.0, -0.9, 1.30)), 32, 4, cut=True)
+K(1004, E0c + Vector((3.85, -1.0, 1.60)), E0c + Vector((-1.0, -0.9, 1.30)), 32, 4, cut=True)
 K(1042, E0c + Vector((3.4, -0.9, 1.58)), E0c + Vector((-1.0, -0.9, 1.32)), 33, 4)
 K(1043, RB(1043, 4.0, -1.8, 1.8), RB(1043, -4.0, 0, 1.0), 28, 4, cut=True)
 K(1114, RB(1114, 5.5, -2.6, 3.6), RB(1114, -5.0, 0, 0.8), 26, 4)
@@ -104,9 +104,10 @@ K(2517, face(2520, Vector((0.45, -0.75, 0.55))), face(2520), 40, 4, cut=True)
 K(2570, face(2570, Vector((1.1, -1.0, 1.0))), face(2570, Vector((0.3, 0, -0.05))), 37, 4)
 K(2622, face(2610, Vector((1.0, -1.7, 1.5))), face(2610, Vector((0.6, 0, -0.1))), 35, 4)
 KT(2623, 2650, lambda f: face(f, Vector((0.32, -0.42, 0.38))), lambda f: face(f), 45, 4.5, 6)
-KT(2651, 2678, lambda f: face(2651, Vector((0.10, -0.22, 0.32))), lambda f: plane_at(min(f + 3, 2678)), 75, 4, 6)
-# v205 final shot (f2679-FEND): MAIN helped to the plane by SECOND, medium 3/4 rear tracking shot, plane ahead of them in frame
-KT(2679, FEND, lambda f: mid(f) + Vector((-1.30, 2.15, 1.55)) + WALK_DIR * 0.0012 * (f - 2679),
+KT(2651, 2678, lambda f: face(2651, Vector((0.10, -0.22, 0.32))), lambda f: plane_at(min(f + 3, 2717)), 75, 4, 6)
+KT(2679, 2717, lambda f: face(f, Vector((0.55, -1.05, 0.30))), lambda f: plane_at(min(f + 2, 2717)), 30, 4, 6)   # "spotted him": the plane comes in to land
+# v205 final shot (f2718-FEND, from "and carried him"): MAIN helped to the plane by SECOND, medium 3/4 rear tracking shot, plane ahead of them in frame
+KT(2718, FEND, lambda f: mid(f) + Vector((-1.30, 2.15, 1.55)) + WALK_DIR * 0.0012 * (f - 2718),
    lambda f: mid(f) + Vector((0.95, -2.00, 1.02)), 28, 4.5, 6)
 
 # ---------------- build

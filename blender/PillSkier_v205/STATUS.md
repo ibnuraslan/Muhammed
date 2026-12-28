@@ -138,3 +138,8 @@
   clones removed (SECOND closer), closer framings, lying acting, final walk-to-the-plane shot with the credit line.
 - Packed blend 93.5 MB (factory-startup check PASS; no logo objects/images). Rendering ~944 affected preview frames (2 workers, ~24 s/frame
   each) → ETA ≈ 22:45 UTC. Then watch every frame, checks, preview + 2K, push.
+
+## 2026-12-28 20:30 UTC
+- Applied the client's Dec 28 HIGHLIGHT STYLE (own-outline edge glow only while the VO names the subject; no rings) and STORY ORDER rules
+  (enemy cut on "enemy soldiers", plane hidden until "finally a plane", walk from "and carried him"). Re-render restarted from the final build
+  (~964 preview frames, ETA ≈ 23:50 UTC). Packed blend 93.5 MB (check PASS).

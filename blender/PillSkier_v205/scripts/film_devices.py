@@ -146,7 +146,37 @@ def plane_rim(mat, hexc, f_in=2651, f_out=2717, ramp=12, strength=9.0):
     dp = 'nodes["RimAmt"].outputs[0].default_value'
     for f_, v_ in ((f_in, 0.0), (f_in + ramp, strength), (f_out - ramp, strength), (f_out, 0.0)):
         amt.outputs[0].default_value = v_; mat.node_tree.keyframe_insert(dp, frame=f_)
-# v204 checklist: no rim glows on objects -> plane_rim no longer applied
+# v205 client rule (Dec 28) HIGHLIGHT STYLE: no rings; the subject's OWN outline glows neon (edge glow on its silhouette, original
+# colours kept) only while the VO names it, fading in/out over ~0.3 s (18 frames)
+def rim_glow(mats, hexc, f_on, f_off, ramp=18, strength=7.0, name='HL', fmin=0.55, fmax=0.82):
+    done = 0
+    for mat in mats:
+        if not mat or not mat.use_nodes or mat.get('rim_' + name): continue
+        N_ = mat.node_tree.nodes; L_ = mat.node_tree.links
+        P_ = next((n for n in N_ if n.type == 'BSDF_PRINCIPLED'), None)
+        if P_ is None or P_.inputs['Emission Strength'].links: continue
+        lw = N_.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.35
+        mr_ = N_.new('ShaderNodeMapRange'); mr_.inputs['From Min'].default_value = fmin; mr_.inputs['From Max'].default_value = fmax
+        L_.new(lw.outputs['Facing'], mr_.inputs['Value'])
+        amt = N_.new('ShaderNodeValue'); amt.name = 'Rim_' + name; amt.outputs[0].default_value = 0.0
+        mul = N_.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L_.new(mr_.outputs['Result'], mul.inputs[0]); L_.new(amt.outputs[0], mul.inputs[1])
+        L_.new(mul.outputs[0], P_.inputs['Emission Strength']); P_.inputs['Emission Color'].default_value = (*srgb(hexc), 1)
+        dp = 'nodes["Rim_%s"].outputs[0].default_value' % name
+        for f_, v_ in ((1, 0.0), (f_on, 0.0), (f_on + ramp, strength), (f_off - ramp, strength), (f_off, 0.0)):
+            amt.outputs[0].default_value = v_; mat.node_tree.keyframe_insert(dp, frame=f_)
+        mat['rim_' + name] = 1; done += 1
+    return done
+def mats_of(objs):
+    out = []
+    for o in objs:
+        if o.type == 'MESH':
+            for sl in o.material_slots:
+                if sl.material and sl.material not in out and 'Eye' not in sl.material.name: out.append(sl.material)
+    return out
+_main_objs = [o for o in root.children_recursive if o.type == 'MESH' and not o.name.endswith('_OL') and o.visible_get() is not None]
+print('HL main', rim_glow(mats_of(_main_objs), LIME, 1707, 1806, strength=6.0, name='Iso', fmin=0.62, fmax=0.86))          # "completely isolated" f1707-1806
+print('HL mine', rim_glow(mats_of([o for o in mobjs if o.type == 'MESH']), RED, 2175, 2209, ramp=12, strength=14.0, name='Mine', fmin=0.74, fmax=0.94))   # "on a land mine"
+print('HL plane', rim_glow([bpy.data.materials['PlanePaint']], LIME, 2651, 2679, ramp=12, strength=9.0, name='Plane'))  # "finally a plane"
 
 # ======================= SKY: day -> dusk -> moonlit night -> dawn -> day (b23-b24) =======================
 W = sc.world.node_tree; WN = W.nodes

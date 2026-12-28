@@ -291,7 +291,7 @@ def _lerp_hd(f):
             t = (f - a[0]) / (b[0] - a[0]); t = t * t * (3 - 2 * t)
             return [a[i] + (b[i] - a[i]) * t for i in (1, 2, 3)]
     return list(_HD[-1][1:])
-for f in range(2262, 2678, 9):
+for f in range(2262, 2717, 9):
     ln, hp, hy = _lerp_hd(f)
     ln += 2.2 * math.sin(2 * math.pi * (f - 2262) / 54.0)          # ~1.1 breaths per second, laboured
     for wf, wl, wh in _WINCE:
@@ -327,7 +327,7 @@ FB = [
     (2185, 'curious', 6), (2200, 'stare', 4), (2209, 'pain_peak', 4), (2230, 'pain_peak', 6), (2252, 'pain', 8), (2275, 'pain_peak', 8),
     (2296, 'pain_peak', 4), (2310, 'pain', 8), (2327, 'stare', 8), (2350, 'fight_sleep', 8), (2372, 'stare', 8), (2391, 'pain_peak', 4), (2405, 'pain', 8), (2418, 'fight_sleep', 8),
     (2440, 'weary', 8), (2462, 'weary_fight', 6), (2484, 'weary', 6), (2500, 'weary_fight', 8), (2522, 'listen', 8), (2550, 'stare', 8),
-    (2575, 'listen', 8), (2600, 'stare', 8), (2630, 'hope', 8), (2660, 'listen', 6), (2684, 'pain', 6), (2712, 'determined', 8), (2742, 'pain', 6), (2766, 'relief', 10), (2796, 'smile_tired', 10)]   # v205: limping to the plane
+    (2575, 'listen', 8), (2600, 'stare', 8), (2630, 'hope', 8), (2660, 'listen', 6), (2685, 'hope', 8), (2705, 'relief', 8), (2722, 'pain', 6), (2748, 'determined', 8), (2772, 'relief', 10), (2800, 'smile_tired', 10)]   # v205: limping to the plane
 face_beats(body, FB, FEND)
 # blinks: none between 2327 and 2516 except the slow fought blink at 2462 (he can't sleep)
 BL = [70, 140, (236, 'slow'), 360, 520, 650, 760, 860, 1000, 1130, 1260, 1380, 1530, 1660, 1790, 1920, 2050, 2170, 2580, 2700, 2790]

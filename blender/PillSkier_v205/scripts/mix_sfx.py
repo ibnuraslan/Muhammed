@@ -39,7 +39,7 @@ C += [(779, 'cloth', -21), (797, 'gulp', -13), (850, 'breath', -26, 1.0, 1.2), (
 C += [(f - 3, 'whoosh', -21, 0.1, 0.6) for f in CUTS if f not in (2157,)]
 # forest: pole plants every stroke, enemy rifle flashes + snow puffs, ghosts dissolving, dashes, counter, rings
 C += [(f, 'stamp', -27, 0.0, 0.35) for f in range(909, 1811, 40)] + [(f, 'stamp', -27, 0.0, 0.35) for f in range(1812, 2150, 44)]
-C += [(f, 'shot', -21, 0.0, 0.7) for f in (995, 1003, 1010, 1025, 1030)] + [(f, 'thud_snow', -25, 0.0, 0.6) for f in (1000, 1015, 1028)]
+C += [(f, 'shot', -21, 0.0, 0.7) for f in (1008, 1016, 1025, 1034)] + [(f, 'thud_snow', -25, 0.0, 0.6) for f in (1000, 1015, 1028)]
 C += [(f, 'shimmer', -22, 0.3, 1.6) for f in (1401, 1430, 1460)]
 C += [(1502 + 9 * k, 'pop', -31) for k in range(9)]
 C += [(1602 + 6 * k, 'tick', -32, 0.0, 0.15) for k in range(15)] + [(1908 + 6 * k, 'tick', -32, 0.0, 0.15) for k in range(13)] + [(1986, 'pop', -18)]
