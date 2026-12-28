@@ -11,6 +11,11 @@ These are the faults that failed review across the 45-film batch. A film that fa
 - No full-screen info graphic / monitor / diagram held longer than 1 s.
 - Show info on a monitor IN the 3D room, camera moving, character reacting.
 - No repeated graphics (same diagram shown again and again).
+- NO flat HUD label pills / counters / panels floating on screen (e.g. 'YEAR 1 · 75 m', '75 m DOWN' phone panels).
+  Numbers are 3D objects in the world (like the competitor's 3D '420 MILLION GALLONS' sign). (client, Dec 28)
+- Show actions physically in 3D, not as a diagram (e.g. a diver puts on gear and jumps in).
+- Imagined / remembered things appear as the character's THOUGHT (transition from their face), not a floating panel.
+- Real landmarks must look like the real thing (e.g. Empire State crown + spire, not a flat block).
 
 ## Characters
 - MAIN appears in a real role in every film. Cast matches the VO pronouns.
