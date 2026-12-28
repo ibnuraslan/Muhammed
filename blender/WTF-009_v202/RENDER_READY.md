@@ -25,3 +25,7 @@ P1/P2 (387–493, 701–776) and 251–336 rendered from e427c506… are identic
 **Package update (md5 d07b7380fd33c8a1a2c6685f59fd1092):** S5 reframed (higher, wider camera from the far side: MAIN, console, patient and the ring closing
 around his chest all in frame). Only f867–1018 change: jpg_867_1018.tar must be re-rendered from this package. S7 renders from
 1a133d99… and P1/P2 / 251–336 renders from e427c506… are identical in this package.
+
+**Package update (md5 088da52118d99f4d0cb0571e2564a742):** S7 opening camera keeps MAIN's head in frame (the old close-up on the
+tubes showed his torso only for ~0.4 s). Changes f1511–1699 only (re-render as jpg_1511_1699.tar; it overrides those frames of
+jpg_1511_1761.tar in collect.sh). Everything else is identical to d07b7380….
