@@ -37,16 +37,19 @@ def cue(frame, name, db, start=0.0, dur=None, pan=0.0):
     i = int((warp(frame) - 1) / 60 * SR); j = min(N, i + len(x))
     if i < N: mix[i:j] += x[:j - i]
 C = []
-# WTF-009 (VO-timed film frames). Visible sources only: the microscope knob, MAIN's clothes/laugh, the flow streaming past the lens,
-# the needle + robot release, the gap dots, the dial + spinning coil, the field rings, the robot flips, medicine reaching/dissolving
-# the clot, the 6x / 1x tags.
+# WTF-009 v202 (VO-timed film frames). Visible sources only: microscope knob, clothes, the flow streaming past the lens, the needle +
+# robot release, the patient's clothes as he clutches his chest, the gap dots, the dial, the ring magnet's motor/coil, the robot flips,
+# medicine reaching/dissolving the clot, the spinning bar magnet, the 6x / 1x signs, MAIN's laugh.
 C += [(1, 'cloth', -27), (8, 'knob', -22), (30, 'knob', -23), (40, 'cloth', -27), (140, 'knob', -23)]
-C += [(158, 'flow', -19), (205, 'flow', -23), (236, 'needle', -26), (246, 'puff', -20), (252, 'puff', -22), (258, 'puff', -22)]
-C += [(300, 'flow', -21), (395, 'flow', -19), (440, 'flow', -21), (500, 'fizz', -30, 0.0, 1.5)] + [(640 + 8 * k, 'tick', -25) for k in range(5)]
-C += [(868, 'cloth', -26), (890, 'dial', -19), (902, 'dial', -21), (906, 'hum', -23), (912, 'tick', -21), (966, 'hum', -23)]
-C += [(1019, 'hum', -27), (1079, 'hum', -27), (1139, 'hum', -27), (1199, 'hum', -27), (1259, 'hum', -27), (1319, 'hum', -27), (1379, 'hum', -27), (1439, 'hum', -27)]
-C += [(f, 'tick', -24) for f in (1166, 1193, 1220, 1247, 1274)] + [(1298, 'flow', -20), (1330, 'flow', -23), (1400, 'fizz', -25, 0.0, 2.5), (1460, 'squish', -23)]
-C += [(1511, 'hum', -29), (1560, 'cloth', -27), (1681, 'fizz', -22, 0.0, 2.0), (1737, 'ding', -16), (1760, 'laugh_m', -24), (1846, 'tick', -18), (1880, 'cloth', -27), (1930, 'hum', -29)]
+C += [(158, 'flow', -21), (160, 'needle', -27), (168, 'puff', -21), (246, 'puff', -21), (252, 'puff', -23), (258, 'puff', -23), (300, 'flow', -22)]
+C += [(340, 'cloth', -25), (392, 'cloth', -24), (452, 'cloth', -27)]
+C += [(494, 'flow', -21), (500, 'fizz', -31, 0.0, 1.5)] + [(640 + 8 * k, 'tick', -25) for k in range(5)]
+C += [(705, 'cloth', -25), (777, 'flow', -24)]
+C += [(868, 'cloth', -26), (882, 'hum', -27), (890, 'dial', -19), (902, 'dial', -21), (912, 'tick', -21), (942, 'hum', -24), (1000, 'hum', -24)]
+C += [(1019, 'hum', -28), (1079, 'hum', -28), (1139, 'hum', -28), (1199, 'hum', -28), (1259, 'hum', -28), (1319, 'hum', -28), (1379, 'hum', -28), (1439, 'hum', -28)]
+C += [(f, 'tick', -24) for f in (1166, 1193, 1220, 1247, 1274)] + [(1298, 'flow', -20), (1330, 'flow', -23), (1400, 'fizz', -26, 0.0, 2.5), (1460, 'squish', -24)]
+C += [(1511, 'hum', -30), (1560, 'cloth', -27), (1681, 'fizz', -23, 0.0, 2.0), (1737, 'ding', -19), (1750, 'cloth', -27), (1760, 'laugh_m', -24),
+      (1846, 'tick', -20), (1880, 'cloth', -27), (1905, 'cloth', -28), (1930, 'hum', -31)]
 for c in C: cue(*c)
 pk = np.abs(mix).max()
 if pk > 0.48: mix *= 0.48 / pk          # director rule: peak <= -6 dBFS

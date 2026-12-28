@@ -1,0 +1,20 @@
+#!/bin/bash
+# collect.sh OUT_DIR -> OUT_DIR/seg_1_2014.mkv: all 1007 preview frames (odd film frames 1..2013) in order.
+# New v202 renders come from segments/jpg_*.tar; the unchanged artery shots (A2 f495-699, A3 f777-865, S6 f1019-1509) are taken
+# from the v201 lossless segments (v202 renders those frames identically; checked).
+set -e
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; O=$(readlink -f $1); F=$O/frames; rm -rf $F; mkdir -p $F
+for t in $HERE/segments/jpg_*.tar; do tar -xf $t -C $F; done
+X=$(mktemp -d)
+dec() { # seg start first last
+  ffmpeg -v error -i $1 -start_number 0 $X/i_%04d.png
+  for p in $X/i_*.png; do i=$(basename $p .png); i=$((10#${i#i_})); f=$(($2 + 2 * i)); [ $f -ge $3 ] && [ $f -le $4 ] && ffmpeg -v error -y -i $p -q:v 2 $F/f_$(printf %04d $f).jpg; done
+  rm -f $X/i_*.png; }
+dec $HERE/../WTF-009_v201/segments/seg_505_1007.mkv 505 495 699
+dec $HERE/../WTF-009_v201/segments/seg_505_1007.mkv 505 777 865
+dec $HERE/../WTF-009_v201/segments/seg_1009_1511.mkv 1009 1019 1509
+rm -rf $X
+N=$(ls $F/f_*.jpg | wc -l); echo "frames: $N (expect 1007)"
+for f in $(seq 1 2 2013); do [ -f $F/f_$(printf %04d $f).jpg ] || echo "MISSING $f"; done | head
+ffmpeg -v error -y -framerate 30 -pattern_type glob -i "$F/f_*.jpg" -c:v ffv1 -level 3 -pix_fmt yuv420p $O/seg_1_2014.mkv
+echo "COLLECTED $O/seg_1_2014.mkv"
