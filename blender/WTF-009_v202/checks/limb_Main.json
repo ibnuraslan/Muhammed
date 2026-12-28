@@ -1,0 +1,126 @@
+{
+ "step": 4,
+ "frames_checked": 504,
+ "hits": {
+  "869": {
+   "body>Console_Ped": 68
+  },
+  "873": {
+   "body>Console_Ped": 68
+  },
+  "877": {
+   "body>Console_Ped": 70
+  },
+  "881": {
+   "body>Console_Ped": 71
+  },
+  "885": {
+   "body>Console_Ped": 70
+  },
+  "889": {
+   "body>Console_Ped": 70
+  },
+  "893": {
+   "body>Console_Ped": 76
+  },
+  "897": {
+   "body>Console_Ped": 88
+  },
+  "901": {
+   "body>Console_Ped": 120
+  },
+  "905": {
+   "body>Console_Ped": 144
+  },
+  "909": {
+   "body>Console_Ped": 157
+  },
+  "913": {
+   "body>Console_Ped": 163
+  },
+  "917": {
+   "body>Console_Ped": 159
+  },
+  "921": {
+   "body>Console_Ped": 162
+  },
+  "925": {
+   "body>Console_Ped": 161
+  },
+  "929": {
+   "body>Console_Ped": 164
+  },
+  "933": {
+   "body>Console_Ped": 167
+  },
+  "937": {
+   "body>Console_Ped": 165
+  },
+  "941": {
+   "body>Console_Ped": 167
+  },
+  "945": {
+   "body>Console_Ped": 169
+  },
+  "949": {
+   "body>Console_Ped": 168
+  },
+  "953": {
+   "body>Console_Ped": 168
+  },
+  "957": {
+   "body>Console_Ped": 170
+  },
+  "961": {
+   "body>Console_Ped": 173
+  },
+  "965": {
+   "body>Console_Ped": 175
+  },
+  "969": {
+   "body>Console_Ped": 181
+  },
+  "973": {
+   "body>Console_Ped": 182
+  },
+  "977": {
+   "body>Console_Ped": 183
+  },
+  "981": {
+   "body>Console_Ped": 187
+  },
+  "985": {
+   "body>Console_Ped": 193
+  },
+  "989": {
+   "body>Console_Ped": 200
+  },
+  "993": {
+   "body>Console_Ped": 208
+  },
+  "997": {
+   "body>Console_Ped": 210
+  },
+  "1001": {
+   "body>Console_Ped": 204
+  },
+  "1005": {
+   "body>Console_Ped": 205
+  },
+  "1009": {
+   "body>Console_Ped": 210
+  },
+  "1013": {
+   "body>Console_Ped": 213
+  },
+  "1017": {
+   "body>Console_Ped": 222
+  }
+ },
+ "ranges": [
+  [
+   869,
+   1017
+  ]
+ ]
+}

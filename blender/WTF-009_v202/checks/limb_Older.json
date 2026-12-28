@@ -1,0 +1,121 @@
+{
+ "step": 3,
+ "frames_checked": 672,
+ "hits": {
+  "400": {
+   "body>Couch_Pillow": 4
+  },
+  "403": {
+   "body>Couch_Pillow": 49
+  },
+  "406": {
+   "body>Couch_Pillow": 58
+  },
+  "409": {
+   "body>Couch_Pillow": 21
+  },
+  "427": {
+   "body>Couch_Pillow": 24
+  },
+  "430": {
+   "body>Couch_Pillow": 26
+  },
+  "433": {
+   "body>Couch_Pillow": 14
+  },
+  "454": {
+   "body>Couch_Pillow": 5
+  },
+  "457": {
+   "body>Couch_Pillow": 4
+  },
+  "484": {
+   "body>Couch_Pillow": 4
+  },
+  "487": {
+   "body>Couch_Pillow": 13
+  },
+  "490": {
+   "body>Couch_Pillow": 16
+  },
+  "493": {
+   "body>Couch_Pillow": 16
+  },
+  "703": {
+   "body>Couch_Pillow": 20
+  },
+  "706": {
+   "body>Couch_Pillow": 65
+  },
+  "709": {
+   "body>Couch_Pillow": 58
+  },
+  "712": {
+   "body>Couch_Pillow": 10
+  },
+  "715": {
+   "R_arm>torso": 6
+  },
+  "718": {
+   "R_arm>torso": 16
+  },
+  "721": {
+   "R_arm>torso": 22
+  },
+  "724": {
+   "R_arm>torso": 7
+  },
+  "727": {
+   "R_arm>torso": 21,
+   "body>Couch_Pillow": 9
+  },
+  "730": {
+   "body>Couch_Pillow": 37
+  },
+  "733": {
+   "R_arm>torso": 15,
+   "body>Couch_Pillow": 30
+  },
+  "736": {
+   "body>Couch_Pillow": 5
+  },
+  "739": {
+   "R_arm>torso": 21
+  },
+  "742": {
+   "R_arm>torso": 16
+  },
+  "754": {
+   "body>Couch_Pillow": 13
+  },
+  "757": {
+   "body>Couch_Pillow": 11
+  }
+ },
+ "ranges": [
+  [
+   400,
+   409
+  ],
+  [
+   427,
+   433
+  ],
+  [
+   454,
+   457
+  ],
+  [
+   484,
+   493
+  ],
+  [
+   703,
+   742
+  ],
+  [
+   754,
+   757
+  ]
+ ]
+}
