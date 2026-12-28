@@ -11,3 +11,8 @@
 | 2 | 337–493, then 701–776 | 117 | M1 MAIN at the microscope, P1 + P2 patient clutching his chest | helper |
 | 3 | 867–1018, then 1511–1701 | 172 | S5 clinic ring magnet, S7 first half | helper |
 | 4 | 1703–2014 | 156 | S7 second half (pointing, ending) | helper |
+
+**Package update 21:05 UTC Dec 28 (md5 e427c506fb2c1c00f0c5e9febc388c57):** P1/P2 fix only. OLDER's hand landed on his throat (reads as
+choking); it now rests on his upper chest on the camera side, and the P1/P2 cameras were reframed (his right side, face + hand). Only
+f387–493 and f701–776 change; every other range from md5 2fd3f508… stays valid. The build session re-renders P1/P2 (jpg_387_493.tar
+overrides those frames from jpg_337_493.tar in scripts/collect.sh; jpg_701_776.tar is replaced).
