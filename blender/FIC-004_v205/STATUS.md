@@ -294,3 +294,24 @@ Fixes, in `scripts/fix_v202.py` + `review/cam_patch13.json`, applied to the v201
   - Physical logic: the car is implied by its headlights on the crossing (no driverless car shown); nothing floats or sinks.
   - Audio: peak −6.2 dB; 4 kHz high-pass mean −42.4 dB (< −40).
   - **Open:** the sky gradient is #86DDE6→#36C2D4 (cloudless aqua), not exactly the new #2CD3D9/#B8D8E0 spec. Matching it would mean re-rendering every exterior and window shot; not done in this ending-only pass.
+
+## 19:08 UTC: client highlight + story-order rules and the director's full audit of v204, all folded into v205
+- **No rings/circles (client rule):**
+  - The platform's glowing floor ring is deleted; the pad is now plain brushed metal and never glows.
+  - The red aura cylinder, the lime plate boxes and the lime star outlines (the VO never names the star) are removed.
+  - The only highlight is MAIN's own silhouette: a red neon rim glow (Layer Weight facing → emission, added on top of his materials so his colours stay; hair excluded so it reads dark) while the VO says "the father / is the recipient again" (f3037–3162), fading in and out over 18 frames (0.3 s).
+- **Audit item 3, distorted close-ups:** 65 mm medium close-ups at "then he recognizes one memory" (f1659–1703) and "the wealthy man who paid for" (f2015–2095), with the surprised/brows/eyes shape keys softened.
+- **Audit item 4, near-empty or blurred frames:**
+  - "a procedure" (f113–171): over MAIN's shoulder onto the ad screen.
+  - The gold chair base (f721–763): now SECOND seated in his extraction chair.
+  - The two remaining light pulses (f1540, f2152) are removed.
+  - Penthouse "but when he arrives" (f2685–2745): MAIN's head and shoulders large over his shoulder.
+- **Audit item 5:** the CLIENT 0415 card is seen over MAIN's shoulder as he reads it in the dream space (f2099–2151, 0.87 s); it no longer fills the frame.
+- **Audit item 6:** the CROWE 1 car drives in along the lane toward the girl, headlights on. The low camera looks down the lane past her, so both are in frame, and it cuts on the impact flash to the plate. No impact is shown.
+- **Audit item 7:** the ending pushes from Victor's shoulder in to a 65 mm medium close-up of MAIN's face (24→65 mm) as he glows. The credit is one small line.
+- **Story order:**
+  - The girl appears only from "a little girl" and the car only from "being hit by a car".
+  - SECOND appears first as one of the clients on "murderers, cheaters, corrupt executives" and then as the man behind the transfer.
+  - No shot runs ahead of the VO.
+- **Known, not changed:** the extraction headset above SECOND's head is a hoop-shaped device (a prop, not a highlight). The car's driver isn't visible behind the tinted glass.
+- Re-rendering all changed frames now (about 430 preview frames), then the full 4 fps watch, assembly and push.
