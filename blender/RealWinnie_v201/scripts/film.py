@@ -356,7 +356,7 @@ KNEELH = OP(spine=(10, 0, 0), spine1=(18, 0, 0), chest=(10, 0, 0), neck=(2, 0, 0
 KNEELC = dict(KNEELH)
 SQZ = 0.0
 HIPZ = HUNT.data.bones['hips'].head_local.z
-opose(HUNT, 1, RIFLE_UP, root=(H1, 180)); opose(HUNT, 8, RIFLE_UP); opose(HUNT, 11, RIFLE_KICK); opose(HUNT, 22, RIFLE_UP)
+opose(HUNT, 1, RIFLE_UP, root=(H1, 180)); opose(HUNT, 8, RIFLE_UP); opose(HUNT, 10, RIFLE_KICK); opose(HUNT, 14, RIFLE_KICK); opose(HUNT, 22, RIFLE_UP)   # recoil right after the flash (f8)
 opose(HUNT, 34, RIFLE_LOW); opose(HUNT, 60, RIFLE_LOW); opose(HUNT, 110, RIFLE_LOW); opose(HUNT, 240, RIFLE_LOW)
 # B3a: kneeling in front of the log, facing the camera side (rz 0 = faces -Y... rig faces -Y; 180 = faces +Y)
 HK = V((x1 + 0.7, 7.3, 0.0))
@@ -608,6 +608,7 @@ for i, (lx, ly) in enumerate(((-2.2, -0.5), (-2.2, 0.5), (-3.6, -0.5), (-3.6, 0.
 
 # ================================================================== B7–B8  S4 dock: overseas; Winnie can't go
 GANG = V(sc['GANG']); BOLL = V(sc['BOLLARD'])
+for _n in ('DockLamp0', 'DockLamp1', 'DockLamp2'): OB[_n].hide_render = True   # director audit: their globes read as floating dots by MAIN's head
 stance(895, GANG.x + 1.6, -3.2, 0.0, -90)
 stance(1048, BOLL.x + 0.05, BOLL.y + 0.92, 0.0, -90)
 stance(1100, BOLL.x + 0.05, BOLL.y + 0.92, 0.0, -90)
@@ -760,8 +761,9 @@ show_tree([WINZ] + WINZ_M, [(1150, 1482)]); show_tree([WINR] + WINR_M, [(1483, 1
 # the boy (free CC-BY child asset, rebuilt FK chain from v101) seated on her back, back three-quarter only
 KID0 = OB['Kid']
 KID_RZ_RIDE = 90; KID_RZ_BED = 45   # bedroom: three-quarter toward his drawing and the camera
-KS_TH = ((35, 0, -55), (35, 0, 55)); KS_SH = ((-50, 0, 10), (-50, 0, -10)); KS_UA = ((40, 0, -10), (40, 0, 10)); KS_FA = ((30, 0, 0), (30, 0, 0))   # astride
-KH_UA = ((20, 0, -25), (20, 0, 25)); KH_FA = ((55, 0, -45), (55, 0, 45))   # hugging the teddy (tested on stills)
+KS_TH = ((15, 0, -81), (15, 0, 81)); KS_SH = ((-15, 0, 20), (-15, 0, -20));   # astride, thighs resting on the fur (max 5 mm into the fur shell, measured)
+KS_UA = ((40, 0, -10), (40, 0, 10)); KS_FA = ((30, 0, 0), (30, 0, 0))   # astride
+KH_UA = ((25, 0, -15), (25, 0, 15)); KH_FA = ((55, 0, -80), (55, 0, 80))   # both forearms wrapped round the teddy at his chest (client v4 review, stills)
 KT_LOC = (0.0, -0.13, 0.66); KT_ROT = (0, 0, 90)
 for o in tree(KID0): o.animation_data_clear()
 def baim(ctrl, arm, f, dirs):
@@ -803,7 +805,7 @@ topz = hp.z if hit else back.z + 0.1
 print('BEAR_BACK', back, hit, topz, ho.name if ho else None)
 _hd = (WINR_ARM.matrix_world @ WINR_ARM.pose.bones['RigHead_021'].head) - back; _hd.z = 0
 KTH = math.atan2(_hd.x, -_hd.y)          # the rig faces -Y at rz 0; face where the bear's head points
-KIDR.matrix_world = Matrix.Translation((back.x, back.y, topz + 0.03 - KHIPZ)) @ Matrix.Rotation(KTH, 4, 'Z'); upd()
+KIDR.matrix_world = Matrix.Translation((back.x, back.y, topz + 0.10 - KHIPZ)) @ Matrix.Rotation(KTH, 4, 'Z'); upd()
 _mw = KIDR.matrix_world.copy(); KIDR.parent = WINR; KIDR.matrix_parent_inverse = WINR.matrix_world.inverted(); KIDR.matrix_basis = _mw
 base = KIDR.location.copy()
 for f in range(1483, 1846, 12):
@@ -812,7 +814,16 @@ for f in range(1483, 1846, 12):
 KSIT = OP(thighL=KS_TH[0], thighR=KS_TH[1], shinL=KS_SH[0], shinR=KS_SH[1], spine=(6, 0, 0), spine1=(4, 0, 0), head=(-6, 0, 0),
           upperarmL=KS_UA[0], upperarmR=KS_UA[1], forearmL=KS_FA[0], forearmR=KS_FA[1])
 KSIT2 = dict(KSIT); KSIT2['spine'] = (14, 0, 0); KSIT2['head'] = (-14, 8, 0)
-for f, pz in ((1483, KSIT), (1640, KSIT), (1700, KSIT2), (1780, KSIT), (1845, KSIT)): opose(KIDR, f, pz)
+KPATU = dict(KSIT); KPATU['upperarmR'] = (55, 0, 30); KPATU['forearmR'] = (40, 0, 0)          # hand up
+KPATD = dict(KSIT); KPATD['upperarmR'] = (18, 0, 22); KPATD['forearmR'] = (25, 0, 0); KPATD['head'] = (10, 0, 0)   # pats her fur
+KLAUGH = dict(KSIT); KLAUGH['spine'] = (-6, 0, 0); KLAUGH['head'] = (-20, 0, 6); KLAUGH['upperarmL'] = (55, 0, -25)
+for f, pz in ((1483, KSIT), (1530, KSIT), (1545, KPATU), (1556, KPATD), (1567, KPATU), (1578, KPATD), (1589, KPATU), (1600, KPATD), (1615, KSIT),
+              (1635, KLAUGH), (1665, KLAUGH), (1690, KSIT), (1700, KSIT2), (1725, KPATU), (1737, KPATD), (1750, KSIT), (1780, KLAUGH), (1810, KSIT), (1845, KSIT)): opose(KIDR, f, pz)   # he pats Winnie and laughs
+_kl = bpy.data.lights.new('KidKey', 'AREA'); _kl.size = 0.6; _kl.energy = 22; _kl.color = srgb('#FFE8D0')
+KKEY = OB.new('KidKey', _kl); C_CH.objects.link(KKEY); setf(1483); upd()
+_hh = KIDR.matrix_world @ KIDR.pose.bones['head'].head; _kf = KIDR.matrix_world.to_3x3() @ V((0, -1, 0)); _kf.z = 0; _kf.normalize()
+KKEY.location = _hh + _kf * 0.9 + V((0, 0, 0.35)); KKEY.rotation_euler = (_hh - KKEY.location).to_track_quat('-Z', 'Y').to_euler(); upd()
+child_of(KKEY, KIDR, 'hips', 1483); show_ranges(KKEY, [(1483, 1845)])                   # his face lit (it was backlit)
 show_tree([KIDR, KIDRB], [(1483, 1845)])
 
 # ================================================================== B12  S6 bedroom: the plain teddy renamed
@@ -824,7 +835,10 @@ KIDB.location = (x6 + 1.0, 0.35, 0.0); KIDB.rotation_euler = (0, 0, r(KID_RZ_BED
 KHUG = OP(upperarmL=KH_UA[0], upperarmR=KH_UA[1], forearmL=KH_FA[0], forearmR=KH_FA[1], spine=(4, 0, 0), head=(6, 0, 0))
 KHUG2 = dict(KHUG); KHUG2['head'] = (2, 0, 12); KHUG2['spine1'] = (0, 0, 4)
 KLEAN = dict(KHUG); KLEAN['head'] = (-8, 0, 0); KLEAN['spine'] = (-3, 0, 0)
-for f, pz in ((1846, KHUG), (1897, KLEAN), (1960, KHUG2), (2010, KHUG), (2080, KHUG2), (2157, KHUG), (2500, KHUG), (2560, KHUG2), (2620, KLEAN), (2680, KHUG2), (2730, KHUG), (FEND, KHUG2)): opose(KIDB, f, pz)   # he keeps moving (no 4 s still hold)
+KSQZ = dict(KHUG); KSQZ['spine'] = (12, 0, 0); KSQZ['spine1'] = (6, 0, 0); KSQZ['head'] = (20, 0, 10)      # squeezes the teddy, cheek on its head
+KUP = dict(KHUG); KUP['spine'] = (-3, 0, 0); KUP['head'] = (-14, 0, -4)                                         # looks up, happy
+for f, pz in ((1846, KHUG), (1897, KLEAN), (1960, KHUG2), (2010, KHUG), (2060, KSQZ), (2100, KSQZ), (2135, KUP), (2157, KUP),
+              (2500, KHUG), (2535, KSQZ), (2585, KSQZ), (2625, KUP), (2690, KUP), (2730, KHUG2), (FEND, KUP)): opose(KIDB, f, pz)   # he acts: hug squeeze, looks up (no still hold)
 show_tree(KIDB_OBJS, [(1846, 2157), (2500, FEND)])
 TEDDY = OB['teddy'] if 'teddy' in OB else None
 TED = OB['Teddy_bears'] if 'Teddy_bears' in OB else None
@@ -838,13 +852,14 @@ for i, sl in enumerate(TB6.material_slots):
 d = TB.dimensions; TS = 0.36 / max(d)
 TB6.scale = (TS, TS, TS)
 TB6.parent = KIDB; TB6.matrix_parent_inverse = Matrix.Identity(4)
-TB6.rotation_mode = 'XYZ'; TB6.rotation_euler = (0, 0, r(-90)); TB6.scale = (TS * 0.30 / 0.36,) * 3   # faces out, held at his chest
+TB6.rotation_mode = 'XYZ'; TB6.rotation_euler = (0, 0, r(-90)); TB6.scale = (TS * 0.60,) * 3   # faces out, clutched at his chest, whole
 setf(1960); upd()
 _ch = KIDB.matrix_world @ KIDB.pose.bones['chest'].head; _fw = KIDB.matrix_world.to_3x3() @ V((0, -1, 0)); _fw.z = 0; _fw.normalize()
-_tg = _ch + _fw * 0.12 + V((0, 0, -0.03))
+_tg = _ch + _fw * 0.09 + V((0, 0, 0.03))
 for _ in range(2):
     _c = sum((TB6.matrix_world @ V(b_) for b_ in TB6.bound_box), V()) / 8
     TB6.matrix_world.translation += (_tg - _c); upd()
+_tw = TB6.matrix_world.copy(); TB6.parent_type = 'BONE'; TB6.parent_bone = 'chest'; upd(); TB6.matrix_world = _tw; upd()   # moves with his chest (hug squeeze)
 show_ranges(TB6, [(1846, 2157), (2500, FEND)])
 # paper tag on a ribbon: "Edward" struck through, "Winnie" written on (stroke reveal by a moving mask)
 FONT_H = os.path.join(AS, 'Caveat.ttf')
@@ -1046,7 +1061,7 @@ CH.face_beats(BODY, FACE, FEND)
 CH.blinks(BODY, [430, 470, 520, 560, 635, 715, 760, 850, 930, 985, 1040, 1100, 1160, 1212, 1270, 1330, 1440, 1470])
 # MAIN only on screen f415-1482 (plus his copies)
 MAIN_VIS = [RIGO] + [o for o in OB if o.parent == RIGO and o.type == 'MESH' and o.name != 'Main_Footwear']
-for o in MAIN_VIS: show_ranges(o, [(415, 1482)])
+for o in MAIN_VIS: show_ranges(o, [(598, 1482)])   # client change: the soldier appears only when the VO introduces him
 show_tree([HUNT, HUNTB], [(1, 641)])
 
 # ================================================================== devices (rings, readout, route arc) + compositor outlines + grade
@@ -1069,8 +1084,8 @@ def ring(name, radius, col, f_in, f_out, minor=0.004, strength=10.0, parent=None
     return o
 RINGS = []
 # D8 lime ring round the cub's head on "cub" (f191), round the boy on "Christopher" (f1776)
-RINGS.append((ring('RingCub', 0.16, LIME, 191, 236, 0.005), lambda f: bone_w(CUBF_ARM, 'RigHead_021', f)))
-RINGS.append((ring('RingBoy', 0.42, LIME, 1776, 1812, 0.008), lambda f: HB(KIDR, 'chest', f)))
+RINGS.append((ring('RingCub', 0.16, LIME, 191, 236, 0.005), lambda f: bone_w(CUBF_ARM, 'RigHead_021', f))); RINGS[-1][0].animation_data_clear(); RINGS[-1][0].hide_render = True   # no rings (client)
+RINGS.append((ring('RingBoy', 0.42, LIME, 1776, 1812, 0.008), lambda f: HB(KIDR, 'chest', f))); RINGS[-1][0].animation_data_clear(); RINGS[-1][0].hide_render = True
 # D6 floating "$20" readout over the note on "sold" (f577-610)
 def readout(name, body, size, loc, f_in, f_out):
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = body; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = 0.004
@@ -1136,7 +1151,8 @@ def comp_dev(name, idx, col, ramp):
     mx = Nc.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'ADD'; mx.clamp_factor = False
     Lk.new(mul2.outputs[0], mx.inputs['Factor']); Lk.new(cur, mx.inputs[6]); mx.inputs[7].default_value = (*srgb(col), 1)
     cur = mx.outputs[2]
-DEV = []   # director rule (Dec 24): no coloured/glowing outlines on people or objects; only the two D8 rings remain
+KIDRB.pass_index = 9
+DEV = [('cub', 2, LIME, on(180, 38, 1.0, 18)), ('boy', 9, LIME, on(1765, 36, 1.0, 18))]   # client change: the highlight is the subject's own neon outline during its line (0.3 s fades); no rings
 for d_ in DEV: comp_dev(*d_)
 # steam wipes at the two set changes (forest -> platform, dock -> zoo): a soft white-out in the compositor
 wv_ = Nc.new('ShaderNodeValue'); wv_.name = 'SteamWipe'
@@ -1188,9 +1204,35 @@ def OF(f): return HB(HUNT, 'head', f, (0, 0, 0.06))                    # hunter 
 def BH(arm, f, up=0.0): return HB(arm, 'RigHead_021', f, (0, 0, up))   # bear head
 # --- B1 hook: ECU of the hunter's face on the rifle stock, recoil, tilt up with the birds, whip down the barrel line
 f1 = OF(1)
-ck(1, 1, f1 + V((0.55, 0.05, 0.02)), f1 + V((0, 0.05, -0.02)), 50, 8)
-ck(1, 8, f1 + V((0.50, 0.04, 0.02)), f1 + V((0, 0.05, -0.02)), 52, 8)
-ck(1, 12, f1 + V((0.55, 0.0, 0.08)), f1 + V((0, 0.08, 0.02)), 50, 8)
+# director audit: the shot is SEEN: muzzle flash, light, smoke at the barrel tip (f8), recoil (f11); the camera holds face + barrel
+setf(8); _rm = RIFLE.matrix_world; _lb = [V(c_) for c_ in RIFLE.bound_box]
+_x = sum(c_.x for c_ in _lb) / 8; _y0 = min(c_.y for c_ in _lb); _y1 = max(c_.y for c_ in _lb); _z0 = min(c_.z for c_ in _lb); _z1 = max(c_.z for c_ in _lb)
+_ends = [_rm @ V((_x, y_, _z1 - 0.12 * (_z1 - _z0))) for y_ in (_y0, _y1)]   # the barrel runs along the top of the rifle
+MUZ = max(_ends, key=lambda p_: (p_ - f1).length); _bd = (MUZ - min(_ends, key=lambda p_: (p_ - f1).length)).normalized()
+_fl = bpy.data.meshes.new('Flash'); _bm = bmesh.new(); bmesh.ops.create_uvsphere(_bm, u_segments=12, v_segments=8, radius=0.035); _bm.to_mesh(_fl); _bm.free()
+_fl.materials.append(emit_mat('FlashM', '#FFC870', 60.0)); FLASH = OB.new('MuzzleFlash', _fl); C_FX.objects.link(FLASH); FLASH.location = MUZ + _bd * 0.05; FLASH.visible_shadow = False
+for f_, s_ in ((1, 0.0), (8, 0.0), (9, 1.4), (10, 1.0), (11, 0.4), (12, 0.0)):
+    FLASH.scale = (s_, s_, s_ * 2.6); FLASH.keyframe_insert('scale', frame=f_)
+FLASH.rotation_euler = _bd.to_track_quat('Z', 'Y').to_euler()
+_fll = bpy.data.lights.new('FlashLight', 'POINT'); _fll.color = srgb('#FFC870'); _fll.shadow_soft_size = 0.05
+FLL = OB.new('FlashLight', _fll); C_FX.objects.link(FLL); FLL.location = MUZ + _bd * 0.1
+for f_, e_ in ((1, 0.0), (8, 0.0), (9, 900.0), (10, 500.0), (11, 120.0), (12, 0.0)):
+    _fll.energy = e_; _fll.keyframe_insert('energy', frame=f_)
+M_SMOKE = bpy.data.materials.new('Smoke'); M_SMOKE.use_nodes = True; _ps = M_SMOKE.node_tree.nodes['Principled BSDF']
+_ps.inputs['Base Color'].default_value = (0.8, 0.8, 0.82, 1); _ps.inputs['Alpha'].default_value = 0.45; _ps.inputs['Roughness'].default_value = 1.0
+for i_ in range(5):
+    _sm = bpy.data.meshes.new('Smoke'); _bm = bmesh.new(); bmesh.ops.create_icosphere(_bm, subdivisions=2, radius=0.09); _bm.to_mesh(_sm); _bm.free(); _sm.materials.append(M_SMOKE)
+    so = OB.new(f'Smoke{i_}', _sm); C_FX.objects.link(so); so.visible_shadow = False
+    for f_, t_ in ((9, 0.0), (40, 1.0)):
+        so.location = MUZ + _bd * (0.08 + 0.12 * i_ * t_ + 0.05 * t_) + V((0.02 * i_ * t_, 0, 0.06 * t_ * (1 + i_ * 0.3)))
+        s2 = (0.2 + 2.2 * t_) * (1 - 0.1 * i_); so.scale = (s2, s2, s2); so.keyframe_insert('location', frame=f_); so.keyframe_insert('scale', frame=f_)
+    show_ranges(so, [(9, 40)])
+_mid = (f1 + MUZ) / 2; _sd = _bd.cross(V((0, 0, 1))).normalized()
+if _sd.dot(V((1, 0, 0))) < 0: _sd = -_sd
+ck(1, 1, f1 + V((0.55, 0.05, 0.02)), f1 + V((0, 0.05, -0.02)), 50, 8)           # push-in on his face at the stock
+ck(1, 5, f1 + V((0.50, 0.04, 0.02)), f1 + V((0, 0.05, -0.02)), 52, 8)
+ck(1, 9, _mid + _sd * 1.6 + V((0, 0, 0.25)), _mid + V((0, 0, 0.02)), 34, 8)        # quick pull-out: face, barrel, the flash and smoke
+ck(1, 13, _mid + _sd * 1.5 + V((0, 0, 0.28)), _mid + V((0, 0, 0.04)), 34, 8)
 MOTH_C = LOGP + V((1.9, 0.8, 0.35)) + DM
 # hook (measured on the posed meshes): the lying mother's body centre BC is 9.8 m from his head; the camera sits high behind
 # him, just right of the head->bear line, so his cap + shoulder + rifle frame the lower left and the bear sits mid-frame above it
@@ -1220,21 +1262,16 @@ ck(3, 400, HK + V((0.2, -3.2, 1.5)), V((x1 - 22, 55, 12)), 28, 8)
 ck(3, 414, HK + V((0.2, -3.0, 1.6)), V((x1 - 22, 55, 16)), 30, 8)
 # --- B3b platform: behind his right ear, past his profile; rack to the cub peeking from the coat (MAIN-local framings)
 def WL(f, fwd, left, up): return W(f, fwd, left, up)
-ck(31, 415, W(430, -0.45, -0.38, 1.66), W(430, 2.4, 0.8, 1.35), 35, 4)
-ck(31, 445, W(445, -0.30, -0.55, 1.64), MF(445), 40, 4)
+# client change (scene order): the hunter and the cub until the VO says "to a soldier"; MAIN is off screen until f598
 ch_ = HB(CUBP_ARM, 'RigHead_021', 485)
-# director review _v2: the pans between his face and the cub were slow enough to show empty ground / the railing -> quick whips
-ck(31, 452, W(452, -0.22, -0.6, 1.64), MF(452), 41, 4)
-ck(31, 458, W(458, 0.15, -0.72, 1.63), ch_, 45, 5.6)
-ck(31, 478, W(478, 0.35, -0.75, 1.62), ch_, 45, 5.6)
-ck(31, 486, W(486, 0.42, -0.74, 1.62), ch_, 45, 5.6)
-ck(31, 492, W(492, 0.62, -0.6, 1.62), MF(492), 42, 4)
-ck(31, 500, W(500, 0.75, -0.55, 1.62), MF(500), 42, 4)
-ck(31, 525, W(525, 0.85, -0.45, 1.60), MF(525), 45, 4)
-# --- B4 down to the note on the crate, the flat hand; tilt up the sleeve to his grin on "soldier"
-ck(4, 526, CRATE_C + V((0.5, -1.3, 1.3)), NOTE_P + V((0, 0, 0.05)), 30, 8)
-ck(4, 545, NOTE_P + V((0.05, -1.35, 0.75)), NOTE_P + V((0.0, 0.05, 0.12)), 32, 8)
-ck(4, 590, NOTE_P + V((0.15, -1.25, 0.7)), NOTE_P + V((0.02, 0.05, 0.14)), 34, 8)
+ck(31, 415, H2 + V((0.9, -2.4, 1.5)), (OF(430) + ch_) / 2, 32, 5.6)
+ck(31, 445, H2 + V((0.75, -1.85, 1.35)), (OF(445) + ch_) / 2, 36, 5.6)
+ck(31, 478, ch_ + V((0.2, -1.0, 0.25)), ch_, 45, 5.6)
+ck(31, 525, ch_ + V((0.3, -0.95, 0.3)), ch_, 46, 5.6)
+ck(4, 526, OF(526) + V((0.8, -0.5, -0.05)), OF(526), 52, 4)
+ck(4, 548, OF(548) + V((0.75, -0.6, -0.05)), OF(548), 52, 4)
+ck(4, 562, NOTE_P + V((0.35, -1.1, 0.65)), NOTE_P + V((-0.15, 0.05, 0.15)), 34, 8)
+ck(4, 590, NOTE_P + V((0.5, -1.05, 0.6)), NOTE_P + V((0.0, 0.05, 0.15)), 34, 8)
 ck(4, 600, W(600, 0.9, -0.5, 1.25), W(600, 0.0, -0.2, 1.2), 38, 5.6)
 ck(4, 615, W(615, 0.8, -0.35, 1.62), MF(615), 45, 4)
 ck(4, 641, W(641, 0.75, -0.30, 1.62), MF(641), 48, 4)
@@ -1287,19 +1324,10 @@ ck(10, 1425, mid10 + V((-1.5, -1.3, 0.05)), MF(1425), 36, 5.6)
 ck(10, 1482, V((GX + 0.3, -4.8, 2.1)), V((GX, 0.0, 1.1)), 26, 8)
 # --- B11 inside the enclosure, from behind the boy (his back only): aim at the boy, focus on Winnie's head (the boy soft)
 def KIDP(f): return HB(KIDR, 'head', f, (0, 0, -0.05))
-for f, o_ in ((1483, (-2.4, 0.9, 1.5)), (1540, (-2.1, 0.5, 1.45)), (1590, (-1.9, -0.3, 1.4))):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V(o_), KIDP(f), 35, 2.2, BH(WINR_ARM, f))
-for f in range(1600, 1667, 16):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((-2.0, 0.35, 1.4)), KIDP(f), 34, 2.2, BH(WINR_ARM, f))
-for f, a_ in ((1690, 165), (1730, 185)):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); ck(11, f, p_ + V((1.9 * math.cos(r(a_)), 1.9 * math.sin(r(a_)), 1.45)), KIDP(f), 36, 2.2, BH(WINR_ARM, f))
-# director review _v2: show Christopher's face: orbit to his front three-quarter for "named Christopher" (focus on his face)
 _FA = math.degrees(math.atan2(_hd.y, _hd.x))
-_d = ((_FA + 80) - 185 + 180) % 360 - 180          # go round the short way, along the circle (never through him)
-for f, t_ in ((1742, 0.25), (1750, 0.5), (1759, 0.75)):
-    setf(f); p_ = WINR.matrix_world.translation.copy(); a_ = 185 + _d * t_
-    ck(11, f, p_ + V((2.1 * math.cos(r(a_)), 2.1 * math.sin(r(a_)), 1.45)), KIDP(f), 37, 3.0, KIDP(f))
-print('RIDE_ARC', _FA, _d)
+for f, da, rad, lens in ((1483, 75, 2.5, 30), (1540, 62, 2.3, 32), (1600, 48, 2.1, 35), (1660, 36, 2.0, 38), (1720, 52, 2.1, 36)):   # orbit + push on his face
+    setf(f); p_ = WINR.matrix_world.translation.copy()
+    ck(11, f, p_ + V((rad * math.cos(r(_FA + da)), rad * math.sin(r(_FA + da)), 1.38)), KIDP(f), lens, 4.0, KIDP(f))
 for f, da, lens in ((1768, 80, 38), (1795, 42, 42), (1820, 34, 46), (1845, 30, 48)):
     setf(f); p_ = WINR.matrix_world.translation.copy()
     ck(11, f, p_ + V((2.1 * math.cos(r(_FA + da)), 2.1 * math.sin(r(_FA + da)), 1.4)), KIDP(f), lens, 4.0, KIDP(f))

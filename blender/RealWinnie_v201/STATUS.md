@@ -218,3 +218,19 @@ Faults and fixes (build v10, md5 1132d438…):
   user object (groups kept: 23/23). Package v34 93.2 MB. Bedroom end re-aimed on Christopher (build v33).
 - 15:20 UTC v4 pushed: package v34 (93.2 MB, md5 0a2ddf430da2b44cf422d8bcc6b7fbb2): open PASS, seat 0, limb 0, full-res check PASS
   (f31, f275, f2221, f2281 match the preview). Preview + 2K watched; style PASS 5/5; audio peak −6.5 dB. v3 files replaced.
+
+## Dec 28: client rule (no logo/end card) + client changes + director full audit → build v38 (v5)
+- No end card / logo anywhere: the end card is gone (the film ends on Christopher hugging his teddy, camera pushing in), the dock
+  crate stencil and the page stamp are removed. Credit: ONE line, 0.008×H, white 55 %, soft shadow, ~60 px (at 1920) from the
+  bottom, last 2 s only.
+- Highlights: no rings; the cub and the boy get a neon outline on their own silhouette during their line (0.3 s fades).
+- Scene order: MAIN is hidden until f598; f415–590 show the hunter and the cub (two-shot, the cub, his face, the crate and the note);
+  the camera reaches the soldier on "to a soldier".
+- Ride: boy seated higher, thighs resting on the fur (deepest point 5 mm into the fur shell, measured over the walk), face lit by a
+  key light that rides with him, orbit + push on his face, he pats Winnie and laughs.
+- Teddy: smaller (whole), clutched to his chest with his arm wrapped round it, fixed to his chest bone; he squeezes it (cheek on
+  its head) and looks up, in the bedroom and in the final shot.
+- Dock: the lamp posts behind MAIN (two white globes read as floating dots) are removed.
+- Hook: the shot is seen: muzzle flash + light at the barrel tip (f9–11), smoke, recoil; the push-in on his face opens out to
+  face + barrel + flash at f9.
+- Audio: 4 kHz high-pass mean −42.1 dB, peak −6.5 dB.
