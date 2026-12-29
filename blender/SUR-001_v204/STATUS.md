@@ -260,6 +260,7 @@ Built on the v203 file with four scripts, in order:
 2. `patch_audit_v204.py`: hair, knife roll, mouths, ward acting, plain gown.
 3. `patch_audit_v204_b.py`: cross-section on the OR monitor, and the ending.
 4. `patch_audit_v204_c.py`: OLDER stops looking at the monitor before he reaches for the knife.
+5. `patch_audit_v204_d.py` (faults found in the full-preview watch): the OTS shot started inside the anaesthesia pole (black + blurred pillar for 0.5 s at 26 s), so the camera move now starts clear of it. The drape popped on at f1939 and is now on from the cut into the OR (f1351). MAIN's right elbow poked through the drape (orange dot in every OR wide), so the drape is inflated 12 mm.
 
 Audit items:
 1. **Hair:** MAIN's hair is near-black (base colour value 0.18, sat 0.8; sheen 0.35 → 0.03).
@@ -285,3 +286,4 @@ Also:
 
 ### 20:18 UTC
 - v204 preview render at film frame 805/3745 (about 10 s per frame). f1–439 watched: doctors hidden before 'Doctors', knife and eye-pad outlines are thin neon rims, hair dark.
+- f441–2725 watched. Three faults found and fixed (patch D); the affected shots (f1351–2561 OR wides and OTS) were re-rendered from the patched file. MAIN's mouth moves at 4.6–10 s; the knife is sideways in the macro (f2246–2392).

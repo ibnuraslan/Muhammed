@@ -26,7 +26,7 @@ See STATUS.md "v204" for the item list. In short:
 - Plain gown.
 - Ending: MAIN moving his arms and legs to the last frame, camera moving, one small credit line over the last 2 s. No end card.
 - Story order: the doctors appear when the VO first says "Doctors" (15.1 s).
-- Scripts: `patch_highlights_v204.py`, `patch_audit_v204.py`, `patch_audit_v204_b.py`, `patch_audit_v204_c.py` (applied in that order to the v203 file).
+- Scripts: `patch_highlights_v204.py`, `patch_audit_v204.py`, `patch_audit_v204_b.py`, `patch_audit_v204_c.py`, `patch_audit_v204_d.py` (applied in that order to the v203 file).
 
 ## History (superseded where v204 says otherwise)
 
