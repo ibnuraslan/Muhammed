@@ -43,6 +43,7 @@ ck(13.0, (0.64, -0.92, 1.34), TWO(13.0, 0.45), 29, 8)
 # 8 (13.3-16.5 "... hold a small object against gravity"): the bead in its node, gravity vs push arrows, his reaction
 ck(13.9, (0.82, -0.36, 1.50), B(13.9) + V((0, 0, -0.12)), 40, 11)
 ck(15.0, (0.80, -0.38, 1.48), B(15.0) + V((0, 0, -0.11)), 42, 11)
+ck(15.8, (0.80, -0.46, 1.44), mix(B(15.8), HEAD(15.8), 0.55), 34, 9)
 ck(16.6, (0.78, -0.42, 1.52), HEAD(16.6) + V((0, 0, -0.04)), 50, 5.6)
 # 9 (16.5-19.6 "By controlling these sound waves, they could move objects up"): side two-shot while he types; tilt to the bead rising
 ck(17.4, (0.42, -0.98, 1.36), V((0.42, 0.10, 1.24)), 28, 8)
