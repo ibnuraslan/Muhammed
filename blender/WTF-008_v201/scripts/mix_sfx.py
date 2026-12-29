@@ -41,7 +41,7 @@ C = []
 C += [(f, 'beep', -32) for f in list(range(1060, 1180, 50)) + list(range(1340, 1499, 50))]      # vitals monitor in frame (OR shots)
 C += [(91, 'pop', -24), (401, 'pop', -24), (439, 'pop', -23), (1125, 'pop', -25), (1503, 'pop', -23), (1540, 'pop', -23),
       (1625, 'pop', -21)]                                                    # on-screen graphics appearing
-C += [(14, 'cloth', -26), (600, 'cloth', -28), (648, 'cloth2', -28), (680, 'cloth', -30), (770, 'cloth2', -26), (830, 'cloth', -28),
+C += [(14, 'cloth', -26), (600, 'cloth', -28), (648, 'cloth2', -28), (680, 'cloth', -30), (770, 'cloth2', -26), (830, 'cloth', -28), (846, 'pop', -24),
       (1276, 'cloth', -27), (2160, 'cloth2', -28)]                                               # body moves (lean, nods, roll, head shake)
 C += [(694, 'click', -34)]                                                                       # needle lands on the cushion
 C += [(265, 'roll', -24, 1.0, 1.9), (268, 'hum', -29, 0.0, 1.9), (1400, 'roll', -24, 1.0, 1.5), (1402, 'hum', -29, 0.0, 1.6)]   # gantry rolls

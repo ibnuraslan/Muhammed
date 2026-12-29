@@ -106,3 +106,14 @@ Branch `claude/wtf-008-v201`. Nothing sent to the client. No paid renders.
 - `WTF-008_v201_preview_v7.mp4` (19.0 MB) + `WTF-008_v201_2K_v7.mp4` (54.8 MB). Package `WTF-008_v201_60fps.blend` 91.7 MB.
 - Known residuals: her hair rests into the sofa cushion/pillow while lying (≤2–3 cm cloth contact with the cushion, no visible
   pass-through in the renders); the 1 s supine hold before the roll.
+
+## Dec 29: director final review of v7 (FAIL: "rolled onto the needle" did not read) → v8 (re-rendered f677–881 only)
+- 11.9–14.7 s rebuilt (`scripts/patch_v8.py`, applied to the packed package; S4b in anim.py/camera.py is superseded by it):
+  - f713–745: macro of the embroidery hoop lying on the seat cushion, the needle stuck upright in its fabric, her sleeping body behind.
+  - f746–838: low medium shot: she lies on her back with the hoop + needle on the cushion in front of her belly, then rolls from her back
+    onto her side, onto it (her end pose moved 4 cm forward so her belly lands right on the hoop).
+  - f839–881: close-up: the jab: her eyes snap open (f849), pained brows/frown; small "pop" SFX at f846. Eyes closed again at the cut.
+  - The needle now stays in the hoop in S4a (it used to drop onto the cushion at f680–694), so both shots match. It is drawn 1.2 mm thick
+    in S4b (was hair-thin at preview scale).
+- Every re-rendered frame watched, then the assembled film at 4 fps. Style gate PASS 5/5; audio peak −7.6 dB, 4 kHz HP mean −42.8 dB.
+- `WTF-008_v201_preview_v8.mp4` (19.0 MB) + `WTF-008_v201_2K_v8.mp4` (54.9 MB). Package 91.7 MB.
