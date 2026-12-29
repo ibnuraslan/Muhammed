@@ -1,6 +1,6 @@
 # PillSkier_v206: C30 "He Accidentally Took 30 Meth Pills During A War"
 
-**Status: v205 built; the delivered preview MP4 was watched start to finish by the build session (29 contact pages, every one of the 1415 preview frames, captions and credit line included).
+**Status: v206 built; the delivered preview MP4 was watched start to finish by the build session (29 contact pages, every one of the 1415 preview frames, captions and credit line included).
 NOT client-approved: director review first. Nothing has been sent to the client.**
 
 ## v206 = director final review of v205 (FAIL, 3 notes); only the affected frames re-rendered
@@ -108,11 +108,12 @@ Everything else is frame-identical to v201 (plus the 34 plane-rim frames). Scrip
 | Package | factory-startup open, all images packed, no libraries, VO strip in the sequencer; 3 full-res test frames: see "Render check" below |
 
 ## Render check (packed file)
-PASS (v205 final package). `blender --factory-startup -b PillSkier_v206_60fps.blend`: frames 1–2820, 60 fps, 1080×1920 at 100 %,
+PASS (v206 package, 93.6 MB). `blender --factory-startup -b PillSkier_v206_60fps.blend`: frames 1–2820, 60 fps, 1080×1920 at 100 %,
 camera FilmCam, Cycles, output `//render/PillSkier_`, 0 unpacked images, 0 libraries, VO strip in the sequencer. Full-res test frames
-689 (lit tablets, outline glow) and 2765 (final walk to the parked plane), 24 spp, content as in the preview
-(`checks/package_test_frames_f0689_f2765.jpg`). v205 preview: style_check PASS 4/5 (`checks/style_check_v205.txt`); audio peak
-−6.0 dBFS, −23.3 LUFS, 4 kHz highpass mean −41.3 dB (`checks/audio_v205.txt`); limb check 0 hits (`checks/limb_check_v205.json`).
+899 (face MCU) and 2667 (MAIN + treeline under the olive plane), 24 spp (`checks/package_test_frames_f0899_f2667.jpg`).
+v206 preview: watched at 4 fps start to finish against MASTER_CHECKLIST plus every frame of the re-rendered ranges; style_check
+PASS 4/5 (`checks/style_check_v206.txt`); audio peak −6.0 dBFS, −23.3 LUFS, 4 kHz highpass mean −41.3 dB (`checks/audio_v206.txt`).
+MAIN's arm positions in the final walk verified identical to v205 after the new lying arm keys.
 
 ## Known limits (honest list for the director)
 1. (v205) The masked MAIN-rig clones are gone: the enemies are two OLDER cast rigs, the squad is SECOND alone. SECOND (squad mate, then rescuer) is the other real cast member. SECOND plays both the squad mate (seen mostly from behind at 5 m) and the rescuer; his face keys are stripped in the packed file (neutral face).

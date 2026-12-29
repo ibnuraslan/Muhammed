@@ -163,3 +163,8 @@
   breathing, moving hand-to-face close-up (f2257–2650). Note 3 plane → olive textured livery from the model's own map, low tracking
   cameras with MAIN + treeline in frame (f2620–2820). Test frames checked; MAIN's arms in the ending verified unchanged.
 - Re-render running (f867–907, f2257–2819, ~303 preview frames), ETA ~11:25 UTC.
+
+## 2026-12-29 11:05 UTC — v206 complete
+- Render done; preview + 2K (80.6 MB) assembled; packed blend 93.6 MB (factory-startup PASS, test frames f899/f2667 clean).
+- Watched at 4 fps against MASTER_CHECKLIST start to finish + every frame of f867–907 and f2257–2819. style_check PASS 4/5;
+  audio peak −6.0 dBFS, 4 kHz HP −41.3 dB. Pushed. Nothing sent to the client.
