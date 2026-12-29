@@ -1,0 +1,119 @@
+{
+ "step": 6,
+ "frames_checked": 300,
+ "hits": {
+  "103": {
+   "Woman.R_arm>torso": 4
+  },
+  "109": {
+   "Woman.R_arm>torso": 4
+  },
+  "115": {
+   "Woman.R_arm>torso": 4
+  },
+  "121": {
+   "Woman.R_arm>torso": 4
+  },
+  "127": {
+   "Woman.R_arm>torso": 4
+  },
+  "133": {
+   "Woman.R_arm>torso": 5
+  },
+  "139": {
+   "Woman.R_arm>torso": 5
+  },
+  "145": {
+   "Woman.R_arm>torso": 5
+  },
+  "151": {
+   "Woman.R_arm>torso": 5
+  },
+  "157": {
+   "Woman.R_arm>torso": 4
+  },
+  "181": {
+   "Woman.R_arm>torso": 4
+  },
+  "187": {
+   "Woman.R_arm>torso": 4
+  },
+  "199": {
+   "Woman.R_arm>torso": 7
+  },
+  "205": {
+   "Woman.R_arm>torso": 5
+  },
+  "217": {
+   "Woman.R_arm>torso": 11
+  },
+  "223": {
+   "Woman.L_arm>torso": 41,
+   "Woman.R_arm>torso": 5
+  },
+  "229": {
+   "Woman.L_arm>torso": 47,
+   "Woman.R_arm>torso": 4
+  },
+  "235": {
+   "Woman.L_arm>torso": 39,
+   "Woman.R_arm>torso": 5
+  },
+  "1393": {
+   "Woman.R_arm>legs": 8
+  },
+  "1399": {
+   "Woman.R_arm>legs": 8
+  },
+  "1471": {
+   "Woman.R_arm>legs": 8
+  },
+  "1537": {
+   "Woman.R_arm>legs": 9
+  },
+  "1663": {
+   "Woman.R_arm>legs": 8
+  },
+  "1777": {
+   "Woman.R_arm>torso": 4
+  }
+ },
+ "ranges": [
+  [
+   103,
+   157
+  ],
+  [
+   181,
+   187
+  ],
+  [
+   199,
+   205
+  ],
+  [
+   217,
+   235
+  ],
+  [
+   1393,
+   1399
+  ],
+  [
+   1471,
+   1471
+  ],
+  [
+   1537,
+   1537
+  ],
+  [
+   1663,
+   1663
+  ],
+  [
+   1777,
+   1777
+  ]
+ ]
+}
