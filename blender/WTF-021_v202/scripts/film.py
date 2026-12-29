@@ -168,9 +168,9 @@ for o, ws in HL:
         for t_, v in ((a_ - 0.3, 0.0), (a_, 1.0), (b_, 1.0), (b_ + 0.3, 0.0)):
             o.color = (1, 1, 1, v); o.keyframe_insert('color', frame=T(t_))
     set_interp(o, 'LINEAR')
-# ruler parts hidden 13.45-15.6 s (off screen at both switch points; it would cross the lens in the +Y macro)
+# ruler parts hidden 7.85-9.65 s and 13.45-15.6 s (off screen at both switch points; it would cross the lens in the +Y macro)
 for o in [OB[n] for n in ('Ruler_Base', 'Ruler_Body', 'Ruler_Face', 'Cursor_Clip', 'Cursor_Ptr')]:
-    show_ranges(o, [(1, T(13.45) - 1), (T(15.6), FEND)])
+    show_ranges(o, [(1, T(7.85) - 1), (T(9.65), T(13.45) - 1), (T(15.6), FEND)])
 # ================================================================== MAIN: stance, body FK, IK hands, face
 RX, RY, RYAW = 0.03, 0.31, -14.0
 ROOT.location = (RX, RY, 0); ROOT.rotation_euler = (0, 0, math.radians(RYAW))

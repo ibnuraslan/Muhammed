@@ -1,4 +1,4 @@
-# CREDITS: WTF-021_v201 "Levitating Objects With Sound"
+# CREDITS: WTF-021_v202 "Levitating Objects With Sound"
 
 ## Character
 - MAIN ("the Grafter"): studio cast rig (Tripo 01a29ec3, rigged in-house; C27 FortyFruitTree_v201 / C32 HighwayHouse_v201 hair+skin fix).
@@ -35,5 +35,4 @@ acoustic foam panels, the beam devices (rings, node discs, pulses, arrows).
 | carriage stop | 584215 | Ambiabstract | opening click clunk wav |
 | cloth (×2) | 19291 | martian | foley cloth rustle.wav |
 
-No CC-BY assets are used, so no attribution is legally required; the end card carries a short CC0 credit line anyway.
-Logo: DA KRAS FILMS (blender/assets/brand). Font: Montserrat ExtraBold (OFL).
+No CC-BY assets are used, so no attribution is legally required; one small CC0 credit line runs over the last 2 s of the final shot anyway (no end card).

@@ -20,3 +20,15 @@
   Also: face close-ups at 50 mm; right palm on the bench 25–30 s; audio 4 kHz high-pass mean −43.2 dB, peak −7.0 dB.
 - Split render: this session (1–518) + 3 helper sessions (519–1036, 1037–1554, 1555–2070; near-lossless H.264 segments for
   the repo quota). One own-range fault (2.3–3.4 s bead over his typing hand) re-framed before the range was finished.
+
+## 11:00–13:10 UTC — review of every range, targeted fixes (each re-rendered only over its changed span; spans checked bone-for-bone and camera-for-camera against the previous build)
+1. 2.3–3.4 s: the bead sat over his typing hand → camera low behind the array, bead in clear air.
+2. 5.4–7.0 s: palms on either side read as holding the bead → both open palms on his side, 13 cm away.
+3. 7.4–12 s: his right palm on the bench put his forearm behind the bead → right arm relaxed.
+4. 8.1–8.7 s and 13.8–15.6 s: headless torso in the background → cameras from his left; the ruler hidden 13.45–15.6 s
+   (off screen at both switch points) so it never crosses the lens.
+5. 10.8–12.2 s: rail bar filling the frame, forehead cut → re-framed with his face.
+6. 15.4–16.6 s: torso-only pass on the way to his face → intermediate key keeps his head in frame.
+7. 27.6–34.5 s: forehead cut, bead hidden behind the laptop → front-right three-quarter (bead + MAIN), push-in ending.
+- Draft cut (all segments): mean luma 105.6, p2 18 (real blacks), clip 0 %, colourfulness 67.6; audio peak −7.0 dB,
+  4 kHz high-pass mean −43.2 dB.
