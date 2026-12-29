@@ -123,11 +123,11 @@ arm(MT, MR, 'R', F(22.2), (0.22, -0.30, 1.30), (-0.2, -0.7, 0.9), infl=1.0); gri
 arm(MT, MR, 'R', F(22.75), (0.24, -0.27, 1.12), (-0.2, -0.7, 0.9), infl=1.0)
 arm(MT, MR, 'R', F(23.1), (0.22, -0.29, 1.22), (-0.2, -0.7, 0.9), infl=1.0)
 arm(MT, MR, 'R', F(23.9), (0.20, -0.30, 1.00), (-0.2, -0.7, 0.9), infl=0.0); grip(MRIG, F(23.9), 'R', 'relaxed')
-M3N = hand_rot(FW * 0.6 + (MR.matrix_world.to_3x3() @ Vector((0, -1, 0))) * 0.4, Vector((0, 0, -1)), 'R')   # palm down
-arm(MT, MR, 'R', F(27.95), (0.20, -0.30, 1.00), (-0.2, -0.7, 0.9), infl=0.0, M3=M3N); grip(MRIG, F(27.95), 'R', 'relaxed')
-arm(MT, MR, 'R', F(28.35), (0.32, -0.18, 1.12), (-0.2, -0.7, 0.9), infl=1.0, M3=M3N); grip(MRIG, F(28.3), 'R', 'flat')
-arm(MT, MR, 'R', F(28.95), (0.26, -0.42, 1.10), (-0.2, -0.7, 0.9), infl=1.0, M3=M3N)
-arm(MT, MR, 'R', F(29.6), (0.20, -0.30, 1.00), (-0.2, -0.7, 0.9), infl=0.0, M3=M3N); grip(MRIG, F(29.6), 'R', 'relaxed')
+M3N = hand_rot(FW * 0.6 + (MR.matrix_world.to_3x3() @ Vector((0, 1, 0))) * 0.4, Vector((0, 0, -1)), 'L')   # palm down, LEFT hand (sweeps toward the frame centre)
+arm(MT, MR, 'L', F(27.95), (0.20, 0.30, 1.00), (-0.2, 0.7, 0.9), infl=0.0, M3=M3N); grip(MRIG, F(27.95), 'L', 'relaxed')
+arm(MT, MR, 'L', F(28.35), (0.30, 0.14, 1.30), (-0.2, 0.7, 0.9), infl=1.0, M3=M3N); grip(MRIG, F(28.3), 'L', 'flat')
+arm(MT, MR, 'L', F(28.95), (0.24, 0.50, 1.26), (-0.2, 0.7, 0.9), infl=1.0, M3=M3N)   # chest-high 'never' sweep
+arm(MT, MR, 'L', F(29.6), (0.20, 0.30, 1.00), (-0.2, 0.7, 0.9), infl=0.0, M3=M3N); grip(MRIG, F(29.6), 'L', 'relaxed')
 for sd in 'LR':
     tgt, po, ik, cr = MT[sd]
     ik.influence = 0.0; ik.keyframe_insert('influence', frame=FEND)
