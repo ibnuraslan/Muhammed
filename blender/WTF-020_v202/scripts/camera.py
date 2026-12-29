@@ -62,8 +62,9 @@ ck(12, FEND, (TFX + 1.18, -0.52, 1.47), (TFX - 0.06, 0.03, 1.33), 40)
 SIDES = {'R1': -1, 'R2': 1, 'R3': -1, 'R4': 1, 'R5': -1, 'R6': 1, 'R9': -1}
 for k, (a_, b_) in INS.items():
     sd_ = SIDES[k]
-    ck(k, a_, lambda a_=a_, sd_=sd_: face(a_ + 4) + V((1.05, 0.34 * sd_, -0.20)), lambda a_=a_: face(a_ + 4).lerp(LENS, 0.30), 55)
-    ck(k, b_, lambda b_=b_, sd_=sd_: face(b_ - 4) + V((0.92, 0.26 * sd_, -0.17)), lambda b_=b_: face(b_ - 4).lerp(LENS, 0.30), 57)
+    FR = 0.18 if k == 'R1' else 0.30; DZ = -0.24 if k == 'R1' else -0.20; BX = 1.0 if k == 'R1' else 0.92
+    ck(k, a_, lambda a_=a_, sd_=sd_, DZ=DZ: face(a_ + 4) + V((1.12 if DZ < -0.22 else 1.05, 0.34 * sd_, DZ)), lambda a_=a_, FR=FR: face(a_ + 4).lerp(LENS, FR), 55)
+    ck(k, b_, lambda b_=b_, sd_=sd_, DZ=DZ, BX=BX: face(b_ - 4) + V((BX, 0.26 * sd_, DZ + 0.03)), lambda b_=b_, FR=FR: face(b_ - 4).lerp(LENS, FR), 57)
 
 def key_camera():
     CAM.rotation_mode = 'XYZ'; cd = CAM.data; cd.sensor_fit = 'AUTO'; cd.sensor_width = 36; cd.clip_start = 0.02; cd.clip_end = 2000
