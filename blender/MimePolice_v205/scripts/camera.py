@@ -56,6 +56,7 @@ YH = lambda f: HP(YOUNG, f)
 ck(3, 247, TXW(247, (0.95, 1.55, 1.35)), YH(247), 50, 2.8)
 ck(3, 297, TXW(297, (0.85, 1.45, 1.33)), YH(297), 54, 2.8)
 # v205 STORY ORDER: "avoid punishment" stays on the cop and the taxi pulling away (no mime before the VO names mimes)
+ck(3, 305, (-3.3, 1.95, 1.65), (-6.0, -0.6, 1.25), 32, 5.6)   # quick pan onto the cop, then hold
 ck(3, 373, (-3.2, 1.9, 1.65), (-6.0, -0.6, 1.25), 32, 5.6)
 # ---------------- S4 OTS behind MAIN at the second bribe; crane over the roofs to the red pins; mayor; pad; disgust
 SEC4 = HP(SECOND, 400, up=-0.35)
