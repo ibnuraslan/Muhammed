@@ -10,3 +10,6 @@
 3. 1-2 s: neutral face fill on SECOND's fight close-up (66-117), same as the cell close-up; the orange bounce is gone.
 Checked on stills, then re-rendering only f61-121, f2267-2374, f2447-2825 (275 preview frames), ETA ~11:50 UTC.
 Audio remixed with the new cut cues: peak -6.74 dB.
+
+## 10:58 UTC (hourly)
+- 1269/1413 preview frames valid (~3.4 frames/min). ETA ~12:00 UTC.
