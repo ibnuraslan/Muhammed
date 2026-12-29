@@ -14,3 +14,14 @@
 | 9 | Audio | Peak −6.5 dBFS; looping beds removed |
 
 Build 32 is running, then test frames, then the full re-render (~3057 preview frames, roughly 20 h CPU).
+
+## Dec 29 00:40 UTC: build 37 final source, full re-render started
+- Build pipeline (v203): `film.py` → `mcu_pass.py` → `slim.py`.
+  - The medium close-up rule and the verdict screens run as a post-pass on the built film.
+  - Inside film.py, hidden template meshes at the origin broke the wall check.
+- 37 face framings re-shot as medium close-ups, 50–65 mm, 1.18–1.53 m. Where a wall blocked the pull-back, the camera swings ±30–90° around the face.
+- IDENTITY NOT RECOGNIZED / VERIFIED: a physical door scanner screen above the thumb pad, in front of the wall slats. A short insert on it lands on each VO line. Floating wall/HUD attempts were dropped.
+- Outlines fade in and out over 0.3 s (client highlight rule).
+- Ending: the stranger's whole head stays in frame while the camera pushes in.
+- Two edit bugs where a trailing comment swallowed code are fixed. One had dropped a guard's pose keys at f3906 since v202.
+- Full render: 3057 preview frames, roughly 20 h CPU. Then: watch every frame at 4 fps against MASTER_CHECKLIST, scan for near-empty frames, mix, preview, 2K, package.
