@@ -326,6 +326,7 @@ K = [
  (29.65, V((0.95, -0.95, 1.35)), TUBES, 40, 11),                               # aim on the tube rack early
  (30.10, TUBES + V((-0.10, -0.40, 0.10)), TUBES, 45, 11),                      # grown from blood: DONOR 001
  (31.20, V((1.12, -0.60, 1.25)), TUBES + V((0.06, 0, 0)), 38, 11),            # ease back from the rack
+ (31.45, V((1.10, -1.55, 1.48)), OHEAD + V((-0.10, 0, -0.10)), 32, 8),          # back off before turning to the CEO (no body across the lens)
  (31.75, OHEAD + V((0.02, -1.30, -0.10)), OHEAD + V((-0.22, 0, -0.14)), 38, 8),   # the company's own CEO (enters frame right-to-left swing)
  (33.80, OHEAD + V((-0.06, -1.05, -0.06)), OHEAD + V((-0.20, 0, -0.08)), 42, 8),   # he raises the tube, studies it, nods + winks
  (34.60, V((-0.12, -2.20, 1.52)), V((-0.18, -0.50, 1.32)), 30, 8),               # pull back: MAIN + CEO two-shot
