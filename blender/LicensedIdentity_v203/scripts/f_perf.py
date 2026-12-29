@@ -261,7 +261,7 @@ ck(661, rel(EL, (-0.30, 0.80, 0.05)), rel(EL, (0, 0, -0.03)), 55, 2.8)          
 ck(688, rel(EL, (-0.22, 0.66, 0.04)), rel(EL, (0, 0, -0.03)), 58, 2.8)
 W0 = OFF['WALL'][0][1]
 ck(690, lambda f: LOC(OO, -0.6, 0.9, 1.6), obj_at(W0), 30, 8)                                      # whip onto the AURA wall ad
-ck(703, obj_at(W0, (0, -0.40, 0)), obj_at(W0), 40, 8)
+ck(703, obj_at(W0, (0, -0.95, 0)), obj_at(W0), 40, 8)   # v203: the whole ad, not a blank orange patch
 # =====================================================================================================================
 # S3 · f704–885 · BILLBOARD (street)   S4 · 886–1024 ARCADE   S5 · 1025–1250 CAFE   S6 · 1251–1390 MONEY   S7 · 1391–1630 THIEF
 # =====================================================================================================================
@@ -953,7 +953,7 @@ DOORP = OL(PADX, Y0o + 0.135, 1.62)
 # camera framings S3–S7, S11–S21 (S1, S2, S8–S10 above)
 # =====================================================================================================================
 BB = ST['billboard']; BBW = lambda d: (lambda f, d=V(d): BB.matrix_world @ V((d.x, d.z, -d.y)) if False else BB.matrix_world.translation + V(d))
-ck(704, BBW((2.3, -1.6, 0.6)), BBW((2.3, 0, 0.6)), 50, 8)
+ck(704, BBW((2.3, -3.4, 0.6)), BBW((2.3, 0, 0.6)), 40, 8)   # v203: the whole billboard (an ECU of the painted face read as a distorted face)
 ck(745, BBW((1.0, -11.0, -5.0)), BBW((0.5, 0, -2.0)), 28, 8)
 ck(746, lambda f: LOC(SO, 2.2, 3.3, 1.5), lambda f: LEAD.W(f, 0, 0, 1.25), 30, 4)
 ck(772, lambda f: LOC(SO, 2.0, 3.2, 0.95), lambda f: LEAD.W(f, 0, 0, 1.35), 30, 4)
