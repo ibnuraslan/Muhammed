@@ -21,7 +21,7 @@ she visited|a psychiatrist|who prescribed|medication|and the voice|disappeared|b
 inside her head|telling her|to return to england|immediately|they gave her|an address|and when her husband|drove her there|they discovered|
 it was the brain|scanning department|of a hospital|the voices told her|she had|a brain tumor|and despite showing|no obvious|physical symptoms|
 when doctors|scanned her brain|they actually|found one|after surgeons|removed the tumor|she regained|consciousness|and reportedly|
-heard the voices|one final time|#we are pleased to|#have helped you|she never|heard them again"""
+heard the voices|one final time|we are pleased to|have helped you|she never|heard them again"""
 chunks, i = [], 0
 HIDE = set()
 for ph in [x.strip() for x in CHUNKS.replace("\n", "").split("|") if x.strip()]:

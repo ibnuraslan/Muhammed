@@ -140,3 +140,18 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
 - Audio peak -7.0 dB (limit -6). `WTF-015_v204_2K.mp4` 1440x2560, CRF 22, 47.9 MB, 46.53 s.
 - Packed blend 94.6 MB, md5 859404a3b6aff776263e6aa4943cd0a4. Not done: full-res test render, body_prop_cross run.
 - Known minor: the address text and car faces read small at 540; the quote text is cream on a light wall.
+
+## 11:05 UTC Dec 29: v205 = director final review of v204 (FAIL, 5 points), fixed; full preview watched; 2K made
+- `scripts/patch11_v205.py` + `patch11b_v205.py` on the v204 packed blend (affected frames only re-rendered, 346 frames):
+  1. Flat on-screen quote text removed (Quote0/1/2 hidden, incl. the tiny text at 43.0); the line now has normal captions
+     (`captions.py`: the quote chunks are no longer hidden); ear glow carries the voices.
+  2. Thought-bubble brain removed (HoloBrain/HoloTumor hidden); worried face + hand at her temple + ear glow.
+  3. Hospital exterior rebuilt (the Sketchfab grey box hidden): 3-storey block + tower, window rows with frames, floor bands,
+     side windows, recessed glass entrance under a canopy on columns, HOSPITAL lettering, red crosses, hedges, steps;
+     23.15-24.30 low crane rising and pushing toward the entrance behind the couple.
+  4. MAIN's 'found one' cutaway: surprise face, turns 30 deg toward the scan/doctor, leans back, camera pushes in.
+  5. Ending 43.0-46.53: one continuous push-in from above her far side onto her smiling (relief) face, MAIN holding her hand in frame.
+- Watched the assembled 540 preview start to finish (6 fps contact sheets + the quote span at full size). Audio peak -7.0 dB.
+- `WTF-015_v205_preview.mp4` 540x960; `WTF-015_v205_2K.mp4` 1440x2560 CRF 22, 49.1 MB, 46.53 s.
+- Packed blend 94.7 MB, md5 28cb3a1df901d61039c021514f403e42. Not done: full-res test render, body_prop_cross run.
+- Known minor: MAIN's eye looks mostly white for a few frames as he looks hard to the side (33.6-34.0).

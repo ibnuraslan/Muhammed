@@ -46,6 +46,8 @@
 [v44][45:v]overlay=0:0:enable='between(t,36.800,37.699)'[v45];
 [v45][46:v]overlay=0:0:enable='between(t,37.700,38.479)'[v46];
 [v46][47:v]overlay=0:0:enable='between(t,38.480,40.259)'[v47];
-[v47][48:v]overlay=0:0:enable='between(t,43.140,43.519)'[v48];
-[v48][49:v]overlay=0:0:enable='between(t,43.520,44.799)'[v49];
-[v49][50:v]overlay=0:0:enable='gte(t,44.533)'[v50]
+[v47][48:v]overlay=0:0:enable='between(t,40.380,41.059)'[v48];
+[v48][49:v]overlay=0:0:enable='between(t,41.060,42.239)'[v49];
+[v49][50:v]overlay=0:0:enable='between(t,43.140,43.519)'[v50];
+[v50][51:v]overlay=0:0:enable='between(t,43.520,44.799)'[v51];
+[v51][52:v]overlay=0:0:enable='gte(t,44.533)'[v52]
