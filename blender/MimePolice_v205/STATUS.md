@@ -217,3 +217,4 @@
 - 22:40 UTC — final 540: 936/1350; ETA ≈ 23:55 UTC.
 - 23:35 UTC — final 540: 1203/1350; ETA ≈ 00:15 UTC.
 - 00:23 UTC Dec 29 — full render done (1350/1350), watched at 4 fps against the checklist: two own fixes (hold on the cop at 0:05 'avoid punishment'; floating -50% readout dropped, the bar outline stays). Package md5 f14774cf345176cc997fbd2784b464d4; f297–373 and f2591–2651 re-rendering.
+- 00:32 UTC — **v205 DELIVERED**: package (3 parts + sha256, verified), final 540 video (45.0 s, peak -6.5 dBFS) and 2K (83.2 MB); FINAL_PACKAGES -> v205.

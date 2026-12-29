@@ -45,8 +45,7 @@ hand crops at full resolution, and a frame-by-frame watch of the assembled previ
 - The red glow outline on the foreground taxi ("drivers themselves", f2258–2296) is removed; only f2257–2297 re-rendered, everything else identical to v202.
 
 ## v204 change (client rule Dec 28: no logo/end card)
-- **Post-production only, the render file is unchanged:** use `../MimePolice_v203/MimePolice_v203_60fps.blend.part_*`
-  (md5 ae6a57dd93616b90fa915824dea995d7). Not duplicated here (164 MB) because v204 changes nothing in the render.
+- (v204 was post-only; v205 has its own render file, below.)
 - The 2 s end card is gone: the film ends on the final action shot (MAIN's bow), 45.0 s.
 - CC-BY credit = ONE line over the last 2 s of the bow (43.0–45.0 s): Montserrat, white 55 %, soft shadow, ~60 px (at
   1920) from the bottom. Font ≈0.008×H rule: 17 px on the 2K; on the 540 it is 6 px, the largest that keeps the long
@@ -68,3 +67,10 @@ hand crops at full resolution, and a frame-by-frame watch of the assembled previ
 - PHYSICAL LOGIC: the car that brakes for the jaywalker is a blue sedan with a visible seated driver (EX1, the same
   seat set-up as the taxi driver: body_prop_cross 0 at f1560/1580/1600). The beetle's cabin was too small for any adult.
 - Ending as v204: no end card, one small CC-BY line over the last 2 s of the bow (the camera pushes in on MAIN).
+
+## v205 files
+- `MimePolice_v205_60fps.blend.part_aa/ab/ac` (+ `.sha256`): the packed render file, 187.8 MB, md5 f14774cf345176cc997fbd2784b464d4.
+  Rejoin: `cat MimePolice_v205_60fps.blend.part_* > MimePolice_v205_60fps.blend`.
+- `MimePolice_v205_final_540x960_30fps.mp4`: the final video (12 spp from the packed file, 45.0 s, peak -6.5 dBFS),
+  watched at 4 fps against MASTER_CHECKLIST plus every frame of the re-rendered ranges.
+- `MimePolice_v205_2K_1440x2560.mp4`: 2K cut (83.2 MB).
