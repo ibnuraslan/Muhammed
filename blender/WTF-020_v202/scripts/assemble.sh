@@ -5,7 +5,7 @@
 set -e
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 SEG=$1; OUT=$2; W=${3:-540}; CAP=$HERE/timing/captions; AUD=$HERE/timing/mix.wav
-DECK="between(t,0,3.34)+between(t,16.16,17.10)+between(t,23.66,25.42)+between(t,31.32,33.1)"
+DECK="between(t,0.000,3.333)+between(t,4.983,5.833)+between(t,6.567,7.333)+between(t,9.067,9.750)+between(t,10.650,11.500)+between(t,13.317,14.167)+between(t,16.000,17.100)+between(t,18.650,19.333)+between(t,20.833,21.667)+between(t,22.667,25.417)+between(t,26.483,27.083)+between(t,30.833,33.017)"
 G=${GRADE:-"eq=gamma=1.4:contrast=1.2:saturation=1.9:enable='$DECK',eq=gamma=1.1:contrast=1.45:saturation=2.6:enable='not($DECK)'"}
 L=$(mktemp); for f in $(ls $SEG/seg_*.mkv | sort -t_ -k2 -n); do echo "file '$(readlink -f $f)'" >> $L; done
 INP=""; for p in $(ls $CAP/$W/c_*.png | sort); do INP="$INP -i $p"; done

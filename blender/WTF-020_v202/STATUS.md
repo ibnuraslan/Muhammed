@@ -19,3 +19,14 @@ Branch `claude/wtf-020-v201` (v202 folder next to v201; v201 untouched). Nothing
    soft shadow, ~60 px above the bottom) over the last 2 s only.
 - Audio: peak −6.5 dBFS; 4 kHz highpass mean −43.5 dB; SFX only for visible sources (sea per deck shot, never looped).
 - Motion proxy (every 6th frame) watched before the full render.
+
+## 14:45 UTC Dec 29: preview + 2K done, watched
+- Rendered all 4 ranges here (four helper starts were refused by a session limit, archived). Every rendered preview frame watched per range.
+- Fixes found by watching, re-rendered and spliced losslessly: R1 (f301-349) the head touched the top edge -> reframed;
+  S9 (f1361-1525) the magnifier arm/lens crossed in front of MAIN's chest for 2.7 s -> reframed from his other side.
+- Assembled preview (33.0 s, no end card) watched again at every 3rd frame with captions + the credit line at full size.
+- Checks: limb/prop 0 hits (incl. magnifier); style gate PASS 4/5 (contrast low); audio peak -6.4 dBFS, 4 kHz HP mean -43.5 dB;
+  deck sky (34,213,219), macro backdrop (0,207,220); credit = one small line, last 2 s only; no rings, no HUD pills, no logo.
+- Known and accepted: the S8 wide counter numbers are small (1 s; the S14 close-up carries the "500+"); the near stolon in S11 is large
+  and soft as it passes the lens; the jar cap edges the bottom of frame in S1 around f101-117.
+- Files: WTF-020_v202_preview.mp4 (540x960), WTF-020_v202_2K.mp4 (1440x2560), WTF-020_v202_60fps.blend (f1-1980, packed).

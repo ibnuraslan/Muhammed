@@ -1,5 +1,5 @@
-# WTF-020_v201 render settings (RenderStreet)
-- File: `WTF-020_v201_60fps.blend` (packed, factory-startup safe). Scene camera `Cam` (one camera object; hard cuts are keyed CONSTANT).
+# WTF-020_v202 render settings (RenderStreet)
+- File: `WTF-020_v202_60fps.blend` (packed, factory-startup safe). Scene camera `Cam` (one camera object; hard cuts are keyed CONSTANT).
 - **Frame range 1–1980** at 60 fps (33.0 s). Resolution 1080×1920, 100 %.
 - Cycles CPU/GPU, 96 spp adaptive (threshold 0.03) + OpenImageDenoise, bounces 6 (diffuse 3, glossy 3, transparent 32), caustics off.
 - Motion blur 0.5 (start). Colour: AgX, look "AgX - Punchy". Output PNG 8-bit RGB to `//render/WTF020_`.
