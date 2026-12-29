@@ -523,8 +523,8 @@ ck(2246, rel(EA, (0.18, 0.16, 0.10)), LSC, 45, 8)                               
 ck(2290, rel(EA, (0.16, 0.14, 0.09)), LSC, 48, 8)
 ck(2291, rel(EA, (0.25, -0.50, -0.10)), rel(EA, (0, 0, -0.06)), 55, 2.8)                            # his reaction
 ck(2320, rel(EA, (0.20, -0.48, -0.10)), rel(EA, (0, 0, -0.06)), 58, 2.8)
-ck(2321, lambda f: LSC(f) + LSN(f) * 0.26 + V((0.06, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 52, 8)   # his photo on it
-ck(2345, lambda f: LSC(f) + LSN(f) * 0.22 + V((0.07, 0, 0.01)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 55, 8)
+ck(2321, rel(EA, (0.14, 0.12, 0.08)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 52, 8)   # his photo on it, over his shoulder (0.26 m off the screen put the lens inside his head)
+ck(2345, rel(EA, (0.12, 0.10, 0.07)), lambda f: LSC(f) + V((0.075, 0, 0.01)), 55, 8)
 ck(2346, rel(EA, (0.40, -0.45, -0.08)), rel(EA, (0, 0, -0.05)), 50, 2.8)                      # arc to his face, hand over mouth
 ck(2395, rel(EA, (-0.10, -0.62, -0.06)), rel(EA, (0, 0, -0.05)), 55, 2.8)
 ck(2396, rel(EA, (0.18, 0.16, 0.10)), lambda f: LSC(f) + V((-0.02, 0, -0.01)), 45, 8)   # WANTED insert, over his shoulder
@@ -533,10 +533,9 @@ ck(2431, rel(EA, (-0.20, -0.52, -0.12)), rel(EA, (0, 0, -0.06)), 55, 2.8)       
 ck(2465, rel(EA, (-0.15, -0.48, -0.12)), rel(EA, (0, 0, -0.06)), 58, 2.8)
 ck(2466, rel(EA, (0.30, -0.40, -0.02)), rel(EA, (0, 0, -0.02)), 60, 2.8)                       # eyes wide -> slam (lid wipes the lens)
 ck(2476, rel(EA, (0.28, -0.38, -0.02)), rel(EA, (0, 0, -0.02)), 62, 2.8)
-ck(2478, lambda f: LAPC + V((0.55, 0.20, 0.30)), lambda f: LAPC + V((0, 0.0, 0.14)), 35, 5.6)
-ck(2484, lambda f: LAPC + V((0.50, 0.18, 0.28)), lambda f: LAPC + V((0, 0.0, 0.12)), 35, 5.6)
-ck(2486, lambda f: LAPC + V((0.12, -0.55, 0.42)), lambda f: LAPC + V((0, 0.30, 0.40)), 30, 5.6)   # from the screen side, framing his face and hands over the closing lid
-ck(2502, lambda f: LAPC + V((0.08, -0.48, 0.38)), lambda f: LAPC + V((0, 0.28, 0.36)), 32, 5.6)
+ck(2485, rel(EA, (0.27, -0.37, -0.02)), rel(EA, (0, 0, -0.02)), 62, 2.8)   # v203: the 7-frame knee insert removed (it read as an empty frame)
+ck(2486, lambda f: LAPC + V((0.12, -0.55, 0.58)), lambda f: LAPC + V((0, 0.30, 0.62)), 30, 5.6)   # from the screen side, framing his face and hands over the closing lid
+ck(2502, lambda f: LAPC + V((0.08, -0.48, 0.54)), lambda f: LAPC + V((0, 0.28, 0.58)), 32, 5.6)   # v203: his head in frame (it cut at the neck)
 # =====================================================================================================================
 # S11–S20 · OFFICE in real time (LEAD, EMP, guards, DOUBLE)
 # =====================================================================================================================
@@ -553,7 +552,7 @@ emp_rest(2503); emp_rest(2740)
 head_drift(EMP, 2503, 3529, (0, 6, 0, 0), (2, 4, 2), 26, 41, lean=6); fseq(EMP, 2503, 3529, 'calm', 24)
 # S11: shoves the door (f2516), strides to the desk, palms slap the desk f2637
 LEAD.stance(2503, OO.x - 7.35, OO.y - 0.1, 0.0, 0); LEAD.legs(2503, 'stand')
-arms_down(LEAD, 2503); arms_down(LEAD, 2540)   # he walks in through the open door (the held door-push read as an arm flung sideways)
+arms_down(LEAD, 2503); arms_down(LEAD, 2540); arms_down(LEAD, 2545)   # he walks in through the open door (the held door-push read as an arm flung sideways)
 LEAD.stance(2546, OO.x - 3.6, OO.y - 0.35, 0.0, -5)
 LEAD.walk(2546, 2628, (OO.x - 3.6, OO.y - 0.35), (OO.x - 0.05, OO.y - 0.80)); LEAD.walk_cycle(2546, 2628, 'stride', 2.3)
 arms_swing(LEAD, 2546, 2628, 2.3, 0.2)
