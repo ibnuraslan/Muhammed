@@ -127,3 +127,16 @@ Branch `claude/wtf-015-v201`. Nothing has been sent to the client. No paid rende
 ## 23:40 UTC Dec 28: story-order rule (client, Dec 28) applied before the render: `scripts/patch7_v204_order.py` + `patch7b`
 - OLDER first seen on "visited a psychiatrist" (7.52 s; 6.30-7.50 is her worried face), MAIN off the balcony until the suitcases
   (16.20 s; 11.70-16.20 stays on her and the two voices), the doctor appears on "doctors" (30.84 s). Render restarted.
+
+## 03:15 UTC Dec 29: full v204 preview rendered and watched start to finish; 2K made
+- Watched the whole render as contact sheets, then fixed what the watch found (packed blend patched, affected frames only re-rendered, 631 frames):
+  1. Voice glow washed out her face and body (3.3-5 s, 14.8-16.6 s, 25.4-27 s): outline glow 2.2 -> 1.2 and tighter to the silhouette,
+     ear pulses softer, second voice's ear glow neon violet instead of cream (cream read as a blob). `patch8_v204_watchfix.py`, `patch10_v204_rim.py`
+  2. Balcony 11.7-13.6 s was a standing hold: she now strolls toward camera along the railing and stops on her mark. `patch8`
+  3. Ending 45.9-46.5 s: camera slid MAIN's face out of frame; now a gentle push-in on the couple. `patch9_v204_endcam.py`
+- Assembled `WTF-015_v204_preview.mp4` (540x960) and watched it in full at 6 fps contact sheets with captions, credit and audio:
+  story order matches the VO (OLDER on "psychiatrist", MAIN from the suitcases, doctor on "doctors"); no rings/orbs/pins/brain plinth;
+  no logo/end card; credit is one small faint line in the last 2 s only; MAIN's hair dark throughout.
+- Audio peak -7.0 dB (limit -6). `WTF-015_v204_2K.mp4` 1440x2560, CRF 22, 47.9 MB, 46.53 s.
+- Packed blend 94.6 MB, md5 859404a3b6aff776263e6aa4943cd0a4. Not done: full-res test render, body_prop_cross run.
+- Known minor: the address text and car faces read small at 540; the quote text is cream on a light wall.
