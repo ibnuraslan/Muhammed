@@ -1,0 +1,18 @@
+{
+ "anchors_note": "built to the client VO from the start (no retime)",
+ "vo": "blender/director/vo/WTF-012_VO.mp3 @63c011ce",
+ "beats_s": {
+  "S1 hook": 0.0,
+  "S2 chip": 2.62,
+  "S3 ribbon->game": 5.4,
+  "S4 enemy": 8.28,
+  "S5 signals": 11.2,
+  "S6 response": 14.3,
+  "S7 turn/move/shoot": 16.7,
+  "S8 hands-off": 20.0,
+  "S9 cells": 23.8,
+  "S10 brain": 26.4,
+  "S11 donor blood": 30.1,
+  "S12 CEO": 32.2
+ }
+}
