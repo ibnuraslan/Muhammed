@@ -287,3 +287,4 @@ Also:
 ### 20:18 UTC
 - v204 preview render at film frame 805/3745 (about 10 s per frame). f1–439 watched: doctors hidden before 'Doctors', knife and eye-pad outlines are thin neon rims, hair dark.
 - f441–2725 watched. Three faults found and fixed (patch D); the affected shots (f1351–2561 OR wides and OTS) were re-rendered from the patched file. MAIN's mouth moves at 4.6–10 s; the knife is sideways in the macro (f2246–2392).
+- **v204 READY for director review (Dec 29).** Full preview rendered and watched start to finish (contact pages of every 2nd frame, then the assembled MP4 at 4 fps with captions, grade and credit). Preview 62.43 s, audio peak −6.5 dB, style_check PASS 5/5, 2K 88.7 MB. Full-res test frames 1531/1631/3700 clean. Files: `preview/SUR-001_v204_preview_540.mp4`, `preview/SUR-001_v204_2K.mp4`.

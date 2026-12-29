@@ -82,15 +82,21 @@ Full resolution, final settings (96 spp adaptive 0.03, OIDN, motion blur), from 
 
 v202 file, the new shots: 1591 (MAIN close-up) 472 s, clean; 1801 (surgeon + monitor) 461 s, clean.
 
+v204 file, final settings but 32 spp (outline/grade check): 1531 (artery insert, outline on) 80 s, 1631 (OTS onto the OR monitor) 133 s, 3700 (ending wide, arms and legs moving) 141 s. All clean: the outline is a thin neon rim at 1080, the grade is applied.
+
 On a GPU farm, expect a few seconds to about a minute per frame.
 
 ## Rebuild (in order)
 `set.py` → `film.py` → `section.py` → `perf.py` → `devices.py` → `camera.py` → `portal.py` (stills at 1411/1941) →
 `blender/pipeline/retime_to_vo.py` with `timing/SUR-001.anchors.json` → `post_retime.py` → `package.py` →
-`patch_camera_ward_swing.py` (lifts the S16→S17 swing over OLDER) → `grade.py -- 1.25 6 OUT.blend 1.07`.
+`patch_camera_ward_swing.py` (lifts the S16→S17 swing over OLDER) → `grade.py -- 1.25 6 OUT.blend 1.07` →
+(v202) `patch_cutaways_v202.py` → (v204) `patch_highlights_v204.py` → `patch_audit_v204.py 1` → `patch_audit_v204_b.py` → `patch_audit_v204_c.py` → `patch_audit_v204_d.py`.
 Audio: `mix_sfx.py` (Freesound CC0, peak −6.5 dBFS). Captions: `captions.py`. Credit: `make_credit.py CAPS`. Assembly: `scripts/assemble_segments.sh SEG CAPS MIX OUT W` (segments from `render_preview.sh`, not in git).
 
 ## Known, accepted
+- The one-line CC-BY credit (spec: 0.008×H, white 55 %, soft shadow) is faint over the pale ward floor in the last 2 s; it is exactly the client spec.
+- In the ending MAIN keeps his legs raised above the mattress while he moves them (the original feet close-up animation, extended).
+- In the OR wides where OLDER holds the knife (34–38 s, 40–45 s) the knife stands about 20° off vertical in his hand; only the flagged overhead and macro shots were rolled.
 - The scanned bed's foot end looks slightly faceted in close ward shots (decimated scan).
 - When the bone flap lifts (f1749–1761) a thin dark slit shows: the unlit skull cavity seen through the cut.
 - The parasagittal section faces render in Cycles' default grey: the empty material slot 1 on `Sec_Skull` and `Sec_Flap` was left as it is, because the preview and portal stills were rendered with it.
