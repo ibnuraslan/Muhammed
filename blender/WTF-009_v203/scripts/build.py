@@ -19,7 +19,7 @@ sc = bpy.context.scene
 
 # ---------------- shots (film frames, VO word onsets)
 SH = {1: (1, 157), 'A1': (158, 336), 'M1': (337, 386), 'P1': (387, 493), 'A2': (494, 700), 'P2': (701, 776), 'A3': (777, 866),
-      5: (867, 1018), 6: (1019, 1199), 'CA': (1200, 1290), '6b': (1291, 1400), 'CB': (1401, 1460), '6c': (1461, 1510), 7: (1511, FEND)}
+      5: (867, 1080), 6: (1081, 1199), 'CA': (1200, 1290), '6b': (1291, 1400), 'CB': (1401, 1460), '6c': (1461, 1510), 7: (1511, FEND)}
 KS = {'A1': 2, 'A2': 2, 'A3': 2, '6b': 6, '6c': 6}   # artery cut-ins share one continuous camera path per stretch
 ART_SHOTS = ('A1', 'A2', 'A3', 6, '6b', '6c')
 LAB_SHOTS = (1, 5, 7)
@@ -180,7 +180,7 @@ def root_at(f, y):
     MR.location = (ROOTX, y, 0); MR.keyframe_insert('location', frame=f)
 def root_c(f):
     MR.location = (CMX, CO.y, 0); MR.keyframe_insert('location', frame=f)
-root_at(1, 0.0); root_at(866, 0.0); root_c(867); root_c(1018); root_at(1019, DY)
+root_at(1, 0.0); root_at(866, 0.0); root_c(867); root_c(1018); root_c(1080); root_at(1081, DY)
 root_c(1200); root_c(1290); root_at(1291, DY); root_c(1401); root_c(1460); root_at(1461, DY)
 for fc in iter_fcurves(MR.animation_data.action):
     for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
@@ -200,7 +200,7 @@ body(74, lean_var()); body(98, lean_var(back=6, look_left=-12, brow_head=5)); bo
 body(337, lean_var(back=13, look_left=-28, brow_head=10)); body(355, lean_var(back=16, look_left=-34, brow_head=12)); body(386, lean_var(back=12, look_left=-22, brow_head=9))
 # S5 clinic (f867-1018): at the console, right hand on the dial, left arm relaxed; looks from the dial to the ring and the patient
 S5 = (0.05, 0, 0)
-body(867, BENDW(8, -10, 4), S5); body(900, BENDW(10, -6, 6), S5); body(935, BENDW(10, 12, 4), S5); body(975, BENDW(9, 18, 2), S5); body(1018, BENDW(9, 14, 2), S5)
+body(867, BENDW(8, -10, 4), S5); body(900, BENDW(10, -6, 6), S5); body(935, BENDW(10, 12, 4), S5); body(975, BENDW(9, 18, 2), S5); body(1018, BENDW(9, 14, 2), S5); body(1050, BENDW(8, 4, -2), S5); body(1080, BENDW(9, 10, 2), S5)   # v203: 'doctors could make' on MAIN
 # v203 cutaways in the clinic: CA (f1200-1290) watches the ring spin around the patient; CB (f1401-1460) close-up, relieved nod
 body(1200, BENDW(9, 16, 2), S5); body(1245, BENDW(8, 20, 0), S5); body(1290, BENDW(9, 14, 2), S5)
 body(1401, BENDW(7, 6, -2), S5); body(1425, BENDW(6, 2, 4), S5); body(1445, BENDW(6, 0, -3), S5); body(1460, BENDW(6, 2, 2), S5)
@@ -236,10 +236,10 @@ def on_dial(f, turn=0.0, dpos=None):
     key_ik_m(T, 'R', f, (dpos or DIAL) + V((-0.016, 0.0, 0.05)), M, shoulder('R') + V((-0.3, -0.4, -0.35)))
 def release(s, f):
     tgt, po, ik, cr = T[s]; ik.influence = 0; ik.keyframe_insert('influence', frame=f); cr.influence = 0; cr.keyframe_insert('influence', frame=f)
-for f, t in ((867, 0), (890, 0), (912, 22), (1018, 22)):
+for f, t in ((867, 0), (890, 0), (912, 22), (1018, 22), (1080, 22)):
     bpy.context.scene.frame_set(f); on_dial(f, t, DIALc)
 grip(MRIG, 867, 'R', 'pinch')
-release('L', 867); release('L', 1018); grip(MRIG, 867, 'L', 'relaxed')
+release('L', 867); release('L', 1018); release('L', 1080); grip(MRIG, 867, 'L', 'relaxed')
 for f in (1200, 1290, 1401, 1460):
     bpy.context.scene.frame_set(f); on_dial(f, 22, DIALc)
 for f in (1200, 1290, 1401, 1460): release('L', f)
@@ -270,7 +270,7 @@ for f, up in ((1912, True), (1922, False), (1932, True), (1942, False), (1952, T
 grip(MRIG, 1511, 'R', 'flat'); grip(MRIG, 1511, 'L', 'flat'); grip(MRIG, 1735, 'R', 'flat'); grip(MRIG, 1746, 'R', 'point')
 grip(MRIG, 1885, 'R', 'point'); grip(MRIG, 1900, 'R', 'relaxed'); grip(MRIG, 1910, 'R', 'fist')
 set_interp(MRIG, 'BEZIER')
-CUTS = (157, 386, 866, 1018, 1290, 1460)
+CUTS = (157, 386, 866, 1080, 1290, 1460)
 for s in 'LR':
     for o in T[s][:2]: set_interp(o, 'BEZIER')
 # cuts: hold the IK targets constant across the shot changes (no smear)
@@ -286,7 +286,7 @@ for fc in iter_fcurves(MRIG.animation_data.action):
 # face: expressions every ~0.3 s in the lab shots, blinks, jaw
 FB = [(1, 'eyeswide', 2), (18, 'delight', 6), (42, 'grin', 6), (64, 'focus', 6), (88, 'squint', 6), (110, 'eyeswide', 6), (130, 'surprise', 6), (148, 'delight', 6),
       (337, 'worried', 4), (352, 'eyeswide', 5), (370, 'worried', 6),
-      (868, 'focus', 6), (888, 'press', 6), (905, 'eyeswide', 6), (925, 'surprise', 6), (950, 'delight', 6), (980, 'grin', 8), (1005, 'eyeswide', 6),
+      (1022, 'eyeswide', 6), (1050, 'delight', 6), (868, 'focus', 6), (888, 'press', 6), (905, 'eyeswide', 6), (925, 'surprise', 6), (950, 'delight', 6), (980, 'grin', 8), (1005, 'eyeswide', 6),
       (1512, 'focus', 6), (1545, 'squint', 8), (1590, 'think', 8), (1640, 'focus', 6), (1680, 'eyeswide', 6), (1712, 'surprise', 6), (1737, 'disbelief', 5),
       (1756, 'laugh', 6), (1785, 'grin', 6), (1812, 'laugh', 6), (1840, 'think', 6), (1872, 'halfsmile', 8), (1905, 'grin', 6), (1916, 'laugh', 6), (1936, 'grin', 6), (1956, 'laugh', 6), (1980, 'proud', 8), (2000, 'grin', 8),
       (1202, 'focus', 6), (1230, 'eyeswide', 6), (1262, 'delight', 6), (1402, 'delight', 5), (1425, 'grin', 6), (1448, 'proud', 6)]
@@ -602,6 +602,7 @@ ck('P2', 701, CO + V((CCX - 0.80, -0.02, 1.82)), opt(701), 46); ck('P2', 776, CO
 ck(5, 867, CO + V((1.95, -0.95, 2.25)), CO + V((CMX + 0.62, -0.05, 1.05)), 22)
 ck(5, 940, CO + V((1.95, -0.55, 2.22)), CO + V((CMX + 0.66, 0.10, 1.03)), 22)
 ck(5, 1018, CO + V((1.92, -0.10, 2.15)), CO + V((CMX + 0.72, 0.32, 1.05)), 23)
+ck(5, 1080, CO + V((1.88, 0.12, 2.08)), CO + V((CMX + 0.55, 0.12, 1.15)), 24)   # v203: on to MAIN at the console ('doctors could make')
 # v203 cutaways: CA (f1200-1290) the ring's coil spins around the patient's chest, MAIN at the console behind; CB (f1401-1460) MAIN close-up
 ck('CA', 1200, CO + V((1.86, 0.25, 2.12)), CO + V((CMX + 0.70, 0.22, 1.06)), 24); ck('CA', 1290, CO + V((1.84, 0.45, 2.06)), CO + V((CMX + 0.74, 0.28, 1.04)), 25)
 ck('CB', 1401, CO + V((CMX + 0.95, -0.35, 1.52)), tuple(V(eyes_at(1430)) + V((0, 0, -0.10))), 40); ck('CB', 1460, CO + V((CMX + 0.88, -0.20, 1.50)), tuple(V(eyes_at(1445)) + V((0, 0, -0.10))), 44)
