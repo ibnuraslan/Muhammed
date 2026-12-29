@@ -1,0 +1,13 @@
+# WTF-006_v204: director final review of v203 (v201–v203 kept untouched)
+Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid renders.
+
+## Dec 29: fixes
+1. Rings: the scanner's glowing light-blue light rings (Gantry_LightRing/2) are removed: no rings or circles anywhere in the film.
+2. Blank eye on the cross-section close-up: the eye material's iris is procedural in the eye's own texture space; the stage copy baked the
+   transform (iris lost) → the stage eyes keep their own transform and material, glancing ~38° toward the camera so iris + pupil read.
+3. The two long stomach-only stretches are broken by 1 s cutaways to OLDER watching the endoscope view on the monitor
+   (f602–656 and f944–998); OLDER now stays at the monitor through the procedure (he moves to the tray off camera at f1217).
+4. The red dashed "incision" marks on the belly (f820–895) are removed.
+Everything from v203 stays (no logos, no end card, one small credit line over the last 2 s, near-black hair, own-outline glows).
+Re-render: only the affected preview frames (482): f1–261 and f1229–1327/f1441–1499 (scanner rings in view), f335–491 and f1099–1215
+(stage head/eye + portal stills), f599–691 and f939–1019 (cutaways), f819–895 (dashes).
