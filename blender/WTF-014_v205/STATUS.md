@@ -9,3 +9,8 @@
 | 4 | Ring borders around the monitor icons | Icons redrawn without circles; they glow along their own edge on their word |
 | 5 | Static ending | The boy's eyes open (EyesClosed -> open f2058-2076), he turns his head to MAIN and smiles (Smile f2084-2104); MAIN leans in and rests his right hand on the boy's shoulder (f2098 on, a small pat at f2122-2134); camera pushing in to the last frame |
 - Re-rendered: film frames 1-451, 745-1289, 1403-1599, 1647-1781, 1871-2169 (camera, boy, parts and icons); all other frames reused from v204 (same scene there).
+
+## 11:25 UTC, Dec 29: v205 PREVIEW DONE AND WATCHED
+- Re-rendered ranges watched on contact pages; the final MP4 watched at 4 fps (`checks/final_mp4_4fps_page*.jpg`).
+- style_check PASS 5/5; peak -6.0 dB; 4 kHz highpass mean -42.2 dB. Known items in README.md.
+- Status for FINAL_PACKAGES.md: ON HOLD pending the director's review (not edited from this session).
