@@ -91,6 +91,6 @@ r.use_motion_blur = True; r.motion_blur_shutter = 0.3
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'; sc.view_settings.exposure = 0.5
 # style-gate S-curve (display curve, applies to every render of this file)
 vs = sc.view_settings; vs.use_curve_mapping = True; cmap = vs.curve_mapping; cv = cmap.curves[3]
-cv.points.new(0.25, 0.165); cv.points.new(0.75, 0.875); cmap.update()
+cv.points.new(0.25, 0.10); cv.points.new(0.75, 0.95); cmap.update()
 r.image_settings.file_format = 'PNG'; sc.render.filepath = '//render/WTF013_####.png'
 print('CAMERA_DONE')
