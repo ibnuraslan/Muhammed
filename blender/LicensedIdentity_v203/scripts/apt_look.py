@@ -2,7 +2,7 @@
 Hair albedo x0.5 everywhere (near-black, MASTER_CHECKLIST), x0.2 in the apartment, where exposure also drops 0.8 stop."""
 import bpy
 APT_RANGES = ((1631, 1815), (2091, 2502))
-def apt_look(exposure=-0.8, hair_mul=0.2, hair_base=0.5):
+def apt_look(exposure=-0.8, hair_mul=0.06, hair_base=0.5, spec_apt=0.15):
     sc = bpy.context.scene; vs = sc.view_settings
     base = vs.exposure
     m = bpy.data.materials.get('Main_Hair'); mul = None
@@ -15,7 +15,11 @@ def apt_look(exposure=-0.8, hair_mul=0.2, hair_base=0.5):
             if inp.is_linked: nt.links.new(inp.links[0].from_socket, mul.inputs['A'])
             else: mul.inputs['A'].default_value = inp.default_value
             nt.links.new(mul.outputs['Result'], inp)
+    spec = None
+    if m and m.use_nodes:
+        _bs = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]; spec = _bs.inputs.get('Specular IOR Level'); spec_base = spec.default_value if spec else 0.5
     def key(f, on):
+        if spec is not None: spec.default_value = spec_apt if on else spec_base; spec.keyframe_insert('default_value', frame=f)   # the warm lamps' sheen carried the brown
         vs.exposure = base + (exposure if on else 0.0); vs.keyframe_insert('exposure', frame=f)
         if mul:
             v = hair_mul if on else hair_base; mul.inputs['B'].default_value = (v, v, v, 1.0); mul.inputs['B'].keyframe_insert('default_value', frame=f)
