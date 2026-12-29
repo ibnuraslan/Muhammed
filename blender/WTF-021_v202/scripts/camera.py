@@ -30,7 +30,7 @@ ck(6.2, (0.62, -0.66, 1.30), mix(B(6.2), HEAD(6.2), 0.30), 32, 9)
 ck(6.9, (0.66, -0.70, 1.34), mix(B(6.9), HEAD(6.9), 0.35), 31, 9)
 # 5 (7.25-9.5 "They did this by combining sound waves"): his face at 50 mm, then crane to the array as the waves rise
 ck(7.6, (0.78, -0.40, 1.52), HEAD(7.6) + V((0, 0, -0.04)), 50, 5.6)
-ck(8.5, (0.98, -0.34, 1.50), ARRC + V((-0.02, 0.0, 0.12)), 32, 9)
+ck(8.5, (0.80, 0.30, 1.42), ARRC + V((0.0, 0.0, 0.10)), 30, 10)
 ck(9.2, (0.82, -0.40, 1.30), ARRC + V((0, 0, 0.04)), 32, 11)
 # 6 (9.5-11.9 "hundreds of tiny ultrasonic speakers"): steep macro glide over the cans (f/16), then the whole array (outline)
 ck(9.8, (AX + 0.13, AY - 0.16, GRID_Z + 0.24), ARRC + V((0.0, 0.0, 0.0)), 30, 16)
@@ -41,8 +41,10 @@ ck(11.5, (0.86, -0.72, 1.24), mix(ARRC + V((0, 0, 0.15)), HEAD(11.5), 0.42), 28,
 ck(12.2, (0.66, -0.98, 1.34), TWO(12.2, 0.42), 28, 8)
 ck(13.0, (0.64, -0.92, 1.34), TWO(13.0, 0.45), 29, 8)
 # 8 (13.3-16.5 "... hold a small object against gravity"): the bead in its node, gravity vs push arrows, his reaction
-ck(13.9, (0.82, -0.36, 1.50), B(13.9) + V((0, 0, -0.12)), 40, 11)
-ck(15.0, (0.80, -0.38, 1.48), B(15.0) + V((0, 0, -0.11)), 42, 11)
+ck(13.9, (0.78, 0.28, 1.36), B(13.9) + V((0, 0, -0.08)), 40, 11)
+ck(15.0, (0.80, 0.26, 1.38), B(15.0) + V((0, 0, -0.07)), 42, 11)
+ck(15.22, (1.04, 0.24, 1.44), B(15.22) + V((0, 0, -0.04)), 36, 10)
+ck(15.5, (1.08, -0.10, 1.52), mix(B(15.5), HEAD(15.5), 0.55), 30, 9)
 ck(15.8, (0.80, -0.46, 1.44), mix(B(15.8), HEAD(15.8), 0.55), 34, 9)
 ck(16.6, (0.78, -0.42, 1.52), HEAD(16.6) + V((0, 0, -0.04)), 50, 5.6)
 # 9 (16.5-19.6 "By controlling these sound waves, they could move objects up"): side two-shot while he types; tilt to the bead rising
