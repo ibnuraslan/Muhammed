@@ -47,9 +47,8 @@ for k in range(8):
 grip(T(5.3), 'L', 'flat'); grip(T(5.3), 'R', 'flat'); grip(T(7.0), 'L', 'flat'); grip(T(7.0), 'R', 'flat')
 # 7.4-11.9 leaning over the bench on both palms, watching the array
 bench_L(T(7.45)); bench_L(T(12.0))
-for t in (7.5, 9.0, 11.5): bench_R(T(t))
-grip(T(7.3), 'R', 'flat'); grip(T(11.6), 'R', 'flat'); grip(T(12.4), 'R', 'relaxed')
-fade_out('R', T(11.7), T(12.3))
+# right arm relaxed at his side 7.4-12 s (a palm on the bench put his forearm behind the bead in the side views)
+fade_out('R', T(7.05), T(7.5)); grip(T(7.5), 'R', 'relaxed')
 for t in (13.0, 16.0): bench_L(T(t))
 # 16.8-19.5 typing again (camera behind the lid: the logo shot)
 hand('L', T(16.55), KB_L + V((0, 0, 0.03)), V((1, -0.05, -0.28)), V((0, 0, -1)), 1.0)
