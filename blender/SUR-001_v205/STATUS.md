@@ -294,3 +294,5 @@ Also:
 2. 22.5–25 s and 29.5–31.25 s: OLDER leans in, hovers his hand over the knife, points at the monitor.
 3. 37.75–39.75 s macro: 60 mm at 0.5 m instead of 120 mm at 0.55 m.
 - Only the changed frames were re-rendered (337 preview frames: 329–549, 1351–1505, 1766–1879, 1939–1968, 2243–2393); the rest are the watched v204 frames.
+- Limb check on v205 (step 6, Older with drape): Main 0 hits, Older 0 hits (625 frames each).
+- **v205 READY for director review (Dec 29).** Re-rendered spans checked on contact pages; the assembled preview watched start to finish at 4 fps with captions, grade and credit. Preview 62.43 s, audio peak −6.5 dB (4 kHz high-pass mean −42.8 dB), style_check PASS 5/5, 2K 86.9 MB. Files: `preview/SUR-001_v205_preview_540.mp4`, `preview/SUR-001_v205_2K.mp4`.

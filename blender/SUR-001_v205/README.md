@@ -4,9 +4,9 @@
 
 | File | What it is |
 |---|---|
-| `SUR-001_v205_60fps.blend` | Packed farm file for Blender 5.2.2: 94.7 MB, 0 libraries, all images and the VO packed. Render **frames 1–3745** from `FilmCam`. |
+| `SUR-001_v205_60fps.blend` | Packed farm file for Blender 5.2.2: 94.0 MB, 0 libraries, all images and the VO packed. Render **frames 1–3745** from `FilmCam`. |
 | `preview/SUR-001_v205_preview_540.mp4` | The watched preview: 540×960 at 30 fps (every 2nd film frame), Cycles 6 spp + OIDN, with the VO + SFX mix, the client's caption style, and the one-line CC-BY credit over the last 2 s. No end card. Post grade emulated (see below). |
-| `preview/SUR-001_v205_2K.mp4` | The same cut at 1440×2560 (lanczos upscale of the 540 render), 87 MB. |
+| `preview/SUR-001_v205_2K.mp4` | The same cut at 1440×2560 (lanczos upscale of the 540 render), 86.9 MB. |
 | `SETTINGS.md` | Render settings, read back from the .blend. |
 | `CREDITS.md` | Asset sources and licences. |
 | `credit_overlay_1080x1920.png` | The CC-BY credit line as a transparent full-frame overlay. Lay it over the **last 2 s (film frames 3626–3745)** of the farm render. |
