@@ -32,7 +32,12 @@ sha256sum -c pack_full.sha256
 Open `ESC-005_v205_60fps.blend` and render the animation (f1–3647, PNG to `//render/`). Everything is packed;
 no add-ons or auto-run scripts are needed. Settings are stored in the file (see `SETTINGS.md`).
 
-### Render check: PASS (v13, sha256 1fcedc0c…, run 00:10 UTC Dec 25)
+### Render check: PASS (v15, sha256 in pack_full.sha256, run 00:10 UTC Dec 29)
+
+- Opened with `blender --factory-startup -b ESC-005_v205_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
+  0 unpacked images, VO strip `VO`, camera `Camera.001`, 1080 × 1920 @ 100 %, 60 fps, f1–3647, PNG to `//render/`.
+- Full-resolution test frames f1, f1824, f3647: plain tee, none black/empty/pink, as in the watched preview.
+- Measured time per 1080 × 1920 frame on this container's 4-core CPU: **248 s, 279 s, 254 s**.
 
 - Opened with `blender --factory-startup -b ESC-005_v205_60fps.blend` (Blender 5.2.2): no errors, 0 libraries,
   0 unpacked images, VO strip `VO` present, camera `Camera.001`, 1080 × 1920 @ 100 %, 60 fps, f1–3647,
