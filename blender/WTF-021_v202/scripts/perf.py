@@ -40,8 +40,10 @@ def bench_R(f, infl=1.0):
 GAP = 0.15
 for k in range(8):
     t = 5.4 + k * 0.23; bp_ = ball_pos(T(t))
-    hand('L', T(t), bp_ + V((-0.01, GAP, 0.0)), V((0.35, 0.0, 1.0)), V((0, -1, 0)), 1.0, 'low')
-    hand('R', T(t), bp_ + V((-0.01, -GAP, 0.0)), V((0.35, 0.0, 1.0)), V((0, 1, 0)), 1.0, 'low')
+    # both open palms on HIS side of the bead (between him and it), 13 cm away, facing it: from the side cameras the
+    # hands and the bead are clearly apart (palms either side of it lined up with the lens and read as holding it)
+    hand('L', T(t), bp_ + V((-0.13, 0.055, 0.015)), V((0.2, 0.0, 1.0)), V((1, -0.25, 0)), 1.0, 'low')
+    hand('R', T(t), bp_ + V((-0.13, -0.055, -0.01)), V((0.2, 0.0, 1.0)), V((1, 0.25, 0)), 1.0, 'low')
 grip(T(5.3), 'L', 'flat'); grip(T(5.3), 'R', 'flat'); grip(T(7.0), 'L', 'flat'); grip(T(7.0), 'R', 'flat')
 # 7.4-11.9 leaning over the bench on both palms, watching the array
 bench_L(T(7.45)); bench_L(T(12.0))
