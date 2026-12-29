@@ -64,7 +64,23 @@ def mcu_shot(a, b, yaw_deg, d0=1.55, d1=1.38, up=0.10, drop=0.17, lens=60, fs=4.
     return fn
 write_shot(371, 420, mcu_shot(371, 420, 28), 'MCU A 60mm (a suburban house)')
 write_shot(1521, 1582, mcu_shot(1521, 1582, -26), 'MCU B 60mm (decades ago)')
-write_shot(1583, 1665, mcu_shot(1583, 1665, 22, d0=1.50, d1=1.40), 'MCU C 60mm (then he notices)')
+def clear_path(fn, a, b, step=2, rad=0.30):
+    """True when no geometry sits within rad of the camera and nothing but MAIN blocks the view of his eye."""
+    DIRS = [Vector(v) for v in [(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]]
+    mine = {o.name for o in OB if o.parent == arm or o.name.startswith('Suit_')} | {arm.name}
+    for f in list(range(a, b + 1, step)) + [b]:
+        v = fn(f); c = Vector(v[0:3]); e = eye(f); dg = bpy.context.evaluated_depsgraph_get()
+        if any(sc.ray_cast(dg, c, d, distance=rad)[0] for d in DIRS): return False
+        hit, loc, n, i, ob, m = sc.ray_cast(dg, c, (e - c).normalized(), distance=(e - c).length)
+        if hit and ob.name not in mine: return False
+    return True
+for yaw in (22, 34, -20, -32, 10, 46, -44):
+    fnC = mcu_shot(1583, 1665, yaw, d0=1.50, d1=1.40)
+    if clear_path(fnC, 1583, 1665): print('SHOT C yaw', yaw, 'clear'); break
+    print('SHOT C yaw', yaw, 'blocked')
+else:
+    raise SystemExit('no clear yaw for shot C')
+write_shot(1583, 1665, fnC, 'MCU C 60mm (then he notices)')
 
 # ------------------------------------------------------------------ 2 long-lens over MAIN's shoulder onto the island
 def island_target(f):
@@ -72,15 +88,21 @@ def island_target(f):
     return loc + fwd * v[8] if v[8] > 20 else loc + fwd * (loc.length)
 ISL = Vector((0.0, 0.0, 4.6))
 for _f in (2300, 2360, 2440): print("ISLCHK", _f, tuple(round(x, 1) for x in island_target(_f)), round(OLD[_f][8], 1))
-def ots_isl(a, b, back=2.3, side=0.24, up=0.16, l0=72, l1=82, fs=11.0):
+def ots_isl(a, b, b0=1.0, b1=2.1, ang=0.17, up=0.12, l0=50, l1=62, fs=8.0):
+    """over MAIN's shoulder from inside the window: starts tight on his helmet + shoulder (frame never empty
+    while the island is still dust), pulls back as the island and house form. The camera sits off his shoulder
+    at a constant angle (side = ang * distance) and aims halfway between his helmet and the island, so the helmet
+    holds the left of frame and the island the right, never overlapping."""
     def fn(f):
         e = eye(f); g = (ISL - e).normalized(); r = g.cross(Z).normalized()
-        s = ease((f - a) / max(1, b - a))
-        loc = e - g * (back - 0.25 * s) + r * side + Z * up
-        return vals(loc, ISL, l0 + (l1 - l0) * s, fs, focus=(ISL - loc).length)
+        s = ease((f - a) / max(1, b - a)); bk = b0 + (b1 - b0) * s
+        loc = e - g * bk + r * (ang * bk) + Z * up
+        hpt = e - Z * 0.10; ipt = ISL + Z * 0.6
+        d = ((hpt - loc).normalized() + (ipt - loc).normalized()).normalized()
+        return vals(loc, loc + d * 10, l0 + (l1 - l0) * s, fs, focus=(ISL - loc).length)
     return fn
 write_shot(2285, 2370, ots_isl(2285, 2370), 'OTS island (station disappear / in its place)')
-write_shot(2421, 2465, ots_isl(2421, 2465, back=2.1, l0=80, l1=88), 'OTS island (slowly materializes)')
+write_shot(2421, 2465, ots_isl(2421, 2465, b0=1.7, b1=2.0, l0=58, l1=62), 'OTS island (slowly materializes)')
 
 # ------------------------------------------------------------------ 3 ending: step in, hands meet, push to her face
 F0 = 2970
