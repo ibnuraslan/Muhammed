@@ -306,8 +306,8 @@ K = [
  (23.35, V((0.30, -1.25, 1.50)), V((0.10, 0.10, 1.10)), 32, 11),               # detour front-right, clear of MAIN
  (23.80, PROPS3 + V((-0.02, -0.68, 0.22)), PROPS3, 30, 11),  # chip + 3D eye / ear / hand, crossed on each word
  (25.50, PROPS3 + V((-0.04, -0.60, 0.20)), PROPS3, 30, 11),
- (26.10, (BS + CHIP) / 2 + V((0.28, -0.58, 0.14)), (BS + CHIP) / 2 + V((-0.04, 0, 0)), 30, 11),   # from front-right, clear of MAIN  # dish beside the brain model; brain outlined red + crossed on "never"
- (27.55, (BS + CHIP) / 2 + V((0.24, -0.50, 0.12)), (BS + CHIP) / 2 + V((-0.04, 0, 0)), 30, 11),
+ (26.10, (BS + CHIP) / 2 + V((0.18, -0.62, 0.14)), (BS + CHIP) / 2 + V((-0.07, 0, 0)), 23, 11),   # from front-right, clear of MAIN; brain fully in frame  # dish beside the brain model; brain outlined red + crossed on "never"
+ (27.55, (BS + CHIP) / 2 + V((0.15, -0.56, 0.12)), (BS + CHIP) / 2 + V((-0.07, 0, 0)), 23, 11),
  (28.10, V((0.30, -1.55, 1.52)), V((-0.55, -0.15, 1.42)), 32, 8),              # MAIN: head shake + open-palm "never" gesture
  (29.20, V((0.25, -1.42, 1.50)), V((-0.55, -0.15, 1.40)), 32, 8),
  (29.65, V((0.95, -0.95, 1.35)), TUBES, 40, 11),                               # aim on the tube rack early
