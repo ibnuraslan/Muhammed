@@ -23,3 +23,6 @@ Branch `claude/wtf-012-v201` (v201 and v202 kept untouched). Nothing has been se
 - 23:15 UTC: story-order fix: the eye/ear/hand models were visible on the bench from 5.1 s (a big eyeball passed the lens at ~5.6 s),
   before the VO names them. They now grow up out of the bench at 23.30-23.62 s as the camera arrives (hidden before). Re-packed;
   frames from f301 re-render (f1-299 kept).
+- 01:56 UTC Dec 29: main pass done; watched it at ~7 fps contact pages. Two more fixes (re-packed): the brain beat re-aimed (the brain was
+  half cut at the left edge; now brain + chip dish both in frame), and MAIN's "never" sweep moved to the LEFT hand at chest height
+  (the right-hand sweep went out of frame). Limb check on that range: 0. Frames 1533-1771 + the 30 gap frames (241-299) re-render.
