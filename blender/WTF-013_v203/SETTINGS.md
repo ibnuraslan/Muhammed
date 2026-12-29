@@ -10,15 +10,16 @@
 | Samples | 64, adaptive (threshold 0.03), OpenImageDenoise |
 | Light paths | max 6, diffuse 3, glossy 3, transmission 6, transparent 12; caustics off |
 | Motion blur | on, shutter 0.3 (camera keyed every frame as quaternions) |
-| Depth of field | off (everything sharp, client rule: no blur) |
-| Colour | AgX, look "Punchy", exposure +0.5, display S-curve (0.25→0.185, 0.75→0.855) for the style gate |
+| Depth of field | keyed per shot: macro inserts 55 mm f/40 (focus keyed per frame); MAIN shots 50–60 mm f/5.6 |
+| Colour | AgX, look "Punchy", exposure +0.5, display S-curve (0.25→0.10, 0.75→0.95) for the style gate |
 | Output | PNG 8-bit RGB → `//render/WTF013_####.png` |
-| Camera | `FilmCam` (one camera; hard jumps are 2-frame whips) |
+| Camera | `FilmCam` (one camera, 11 shots joined by hard cuts: CONSTANT keys at each shot end) |
 
 ## Audio and captions (not inside the render)
 The VO strip is in the sequencer for sync. The finished mix (VO + 41 CC0 SFX cues on visible actions, peak −6.9 dBFS, no room tone)
-is `scripts/mix_sfx.py`; captions (client fixed style, 34 chunks) + the end card (aqua lower-third panel with the DA KRAS FILMS logo
-and the CC0 credit lines, over the moving last 2 s, f1585–1700): `scripts/captions.py`; composite with `scripts/assemble_segments.sh`.
+is `scripts/mix_sfx.py`; captions (client fixed style) + ONE small credit line (fontsize 0.008×H, white 55 %, soft shadow,
+~60 px above the bottom, last 2 s only; text in `scripts/credit_line.txt`): `scripts/captions.py`; composite with
+`scripts/assemble_segments.sh`.
 
-## Logo (DA KRAS FILMS)
-On the end-card panel (lower third), 26.40–28.33 s (≈1.9 s), MAIN's face moving above it.
+## No logo, no end card
+Client rule Dec 28: no logo card, end card, white box or title. The film ends on MAIN with the camera moving.
