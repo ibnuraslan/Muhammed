@@ -69,7 +69,7 @@ hand crops at full resolution, and a frame-by-frame watch of the assembled previ
 - Ending as v204: no end card, one small CC-BY line over the last 2 s of the bow (the camera pushes in on MAIN).
 
 ## v205 files
-- `MimePolice_v205_60fps.blend.part_aa/ab/ac` (+ `.sha256`): the packed render file, 187.8 MB, md5 f14774cf345176cc997fbd2784b464d4.
+- `MimePolice_v205_60fps.blend.part_aa/ab` (+ `.sha256`): the packed render file, 187.8 MB, md5 f14774cf345176cc997fbd2784b464d4.
   Rejoin: `cat MimePolice_v205_60fps.blend.part_* > MimePolice_v205_60fps.blend`.
 - `MimePolice_v205_final_540x960_30fps.mp4`: the final video (12 spp from the packed file, 45.0 s, peak -6.5 dBFS),
   watched at 4 fps against MASTER_CHECKLIST plus every frame of the re-rendered ranges.
