@@ -308,3 +308,21 @@ Source: FIC-003_v206 (untouched). Patch: scripts/patch_review_v207.py.
 - Test frames checked (390, 1550, 1620, 1660, 2300, 2365, 2440, 2700, 2800, 2975, 3040, 3090, 3143).
 - Re-render of changed frames only (369–423, 1519–1667, 2283–2373, 2419–2467, 2569–3143; 462 frames), other frames
   reused from the v206 render (identical scene there). Started 10:21 UTC.
+
+## v207 — 2026-12-29 13:05 UTC — RENDERED, WATCHED, CHECKED (NOT client-approved)
+- Watching the first render's contact sheets caught a fault: shot C (1583–1607) had the camera inside the ceiling lamp
+  (flat beige / black frames). The patch now picks shot C's angle automatically with a clearance ray-cast (yaw −20°,
+  clear on every frame); a near-camera geometry check over all re-shot frames now reports 0 hits.
+- The island over-the-shoulder shot was reframed: the camera starts tight on MAIN's helmet + backpack (50 mm, 1.0 m) and
+  pulls back (62 mm, 2.1 m) as the island forms; it aims between his helmet and the island so they never overlap. The
+  window head above him stays in frame as foreground architecture.
+- Re-rendered 1581–1667, 2283–2373 and 2419–2467 again; watched every contact-sheet frame of all re-shot ranges
+  (371–423, 1519–1667, 2283–2467, 2565–3143).
+- Assembled preview (540x960, 30 fps, 52.40 s) and 2K (1440x2560, 73.2 MB). Watched the full preview at 4 fps
+  (210 frames) against MASTER_CHECKLIST: story order matches the VO; 60 mm natural close-ups; no empty or blocked
+  frames; the ending moves (push in, MAIN steps in, hands meet); the mother has grey hair and older clothes; MAIN's hair dark;
+  credit line only over the last 2 s, no logo.
+- style_check PASS 5/5; audio true peak −7.0 dBFS; 4 kHz highpass mean −43.4 dB; the package opens with
+  --factory-startup (1080x1920, 60 fps, frames 1–3144, Cycles, 0 external images; 92.66 MB).
+- Deliverables: FIC-003_v207_60fps.blend, _preview.mp4, _2K.mp4, _VO.mp3.
+  **NOT client-approved; nothing sent to the client; no paid renders.**
