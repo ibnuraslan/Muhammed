@@ -221,3 +221,6 @@
 
 # v206
 - 10:30 UTC Dec 29 — director final review (4 points) fixed, stills checked per shot. Package md5 8054d3bbe77060dc6ad32c51ab45000b; 329 frames re-rendering (ETA ≈ 11:45 UTC).
+- 11:43 UTC — re-render done (1350/1350 frames, no locks left). Final 540 and 2K assembled (45.0 s, peak -6.5 dBFS, 2K 81.4 MB).
+  Watched at 4 fps against the checklist plus every rendered frame of f477–736, f781–1115 and f1501–1562: pass.
+- 11:50 UTC — **v206 DELIVERED**: package (2 parts + sha256; rejoined md5 8054d3bbe77060dc6ad32c51ab45000b verified), final 540 video, 2K; FINAL_PACKAGES -> v206.

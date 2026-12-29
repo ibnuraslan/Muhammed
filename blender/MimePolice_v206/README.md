@@ -6,9 +6,9 @@ Director plan (passed its audit): `blender/director/plans/MimePolice_v203_PLAN.m
 ## Files
 | File | What |
 |---|---|
-| `MimePolice_v203_60fps.blend.part_aa` + `.part_ab` | The packed render file, split for git (<100 MB a file). Rebuild with `cat`, check with `.sha256`, see SETTINGS.md |
-| `MimePolice_v206_final_540x960_30fps.mp4` | **The final video** (watched frame by frame): rendered from the packed .blend, every 2nd frame, 12 spp + OIDN (batch-3 final spec), VO + SFX mix (peak −6.5 dBFS) + fixed-style captions, 2 s CC-BY end card; 47.0 s |
-| `MimePolice_v206_2K_1440x2560.mp4` | 2K cut (82.7 MB, 45.0 s): the final frames upscaled (Lanczos + light unsharp), captions rebuilt at 1440 px, same mix and end card |
+| `MimePolice_v206_60fps.blend.part_aa` + `.part_ab` | The packed render file, split for git (<100 MB a file). Rebuild with `cat`, check with `.sha256`, see SETTINGS.md |
+| `MimePolice_v206_final_540x960_30fps.mp4` | **The final video** (watched frame by frame): rendered from the packed .blend, every 2nd frame, 12 spp + OIDN (batch-3 final spec), VO + SFX mix (peak −6.5 dBFS) + fixed-style captions, one small CC-BY line over the last 2 s (no end card); 45.0 s |
+| `MimePolice_v206_2K_1440x2560.mp4` | 2K cut (81.4 MB, 45.0 s, CRF 19): the final frames upscaled (Lanczos + light unsharp), captions rebuilt at 1440 px, same mix and credit line |
 | `SETTINGS.md` | Render settings, frame range, reassembly, measured render time |
 | `CREDITS.md` | Cast rigs, set models, HDRI, fonts, every SFX (CC0 / CC-BY) |
 | `STATUS.md` | Hourly build log (measured s/frame, ETA, faults found and fixed) |
@@ -68,12 +68,8 @@ hand crops at full resolution, and a frame-by-frame watch of the assembled previ
   seat set-up as the taxi driver: body_prop_cross 0 at f1560/1580/1600). The beetle's cabin was too small for any adult.
 - Ending as v204: no end card, one small CC-BY line over the last 2 s of the bow (the camera pushes in on MAIN).
 
-## v205 files
-- `MimePolice_v206_60fps.blend.part_aa/ab` (+ `.sha256`): the packed render file, 187.8 MB, md5 f14774cf345176cc997fbd2784b464d4.
-  Rejoin: `cat MimePolice_v206_60fps.blend.part_* > MimePolice_v206_60fps.blend`.
-- `MimePolice_v206_final_540x960_30fps.mp4`: the final video (12 spp from the packed file, 45.0 s, peak -6.5 dBFS),
-  watched at 4 fps against MASTER_CHECKLIST plus every frame of the re-rendered ranges.
-- `MimePolice_v206_2K_1440x2560.mp4`: 2K cut (83.2 MB).
+## v205 files (in blender/MimePolice_v205)
+- Package md5 f14774cf345176cc997fbd2784b464d4; final 540 video and 2K cut (83.2 MB).
 
 ## v206 changes (director final review of v205)
 - "almost 2,000 traffic officers": no flying-caps cloud. The cop and a second officer walk off down the street past a
@@ -85,3 +81,10 @@ hand crops at full resolution, and a frame-by-frame watch of the assembled previ
   "he hired mimes".
 - 17.0–18.2 s: his head stays up and the camera sits at eye level: his face is visible throughout.
 - Re-rendered only f477–736, f780–1115, f1501–1562; everything else is identical to v205.
+
+## v206 files
+- `MimePolice_v206_60fps.blend.part_aa/ab` (+ `.sha256`): the packed render file, 187.8 MB, md5 8054d3bbe77060dc6ad32c51ab45000b
+  (rejoined parts verified against it). Rejoin: `cat MimePolice_v206_60fps.blend.part_* > MimePolice_v206_60fps.blend`.
+- `MimePolice_v206_final_540x960_30fps.mp4`: the final video (12 spp from the packed file, 45.0 s, peak -6.5 dBFS),
+  watched at 4 fps against MASTER_CHECKLIST, plus every rendered frame of the three re-rendered ranges.
+- `MimePolice_v206_2K_1440x2560.mp4`: 2K cut (81.4 MB, 45.0 s).
