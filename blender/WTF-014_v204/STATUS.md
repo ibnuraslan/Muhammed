@@ -16,3 +16,9 @@
 | 9 | Tray close-up without a character | Tray-only stretch now ~1.2 s before MAIN's reverse two-shot (f745-815) |
 | checklist | Close-ups 50-65 mm; MAIN's hair near-black | FACE close-ups at 55 mm; hair base colour mixed to near-black (low sheen) |
 - Render: 1085 preview frames, 2 workers x 2 threads, ETA ~00:10 UTC.
+
+## 00:25 UTC, Dec 29: v204 PREVIEW DONE AND WATCHED
+- All 1085 preview frames rendered here and watched on contact pages; the final MP4 watched at 4 fps.
+- End framing fixed during the render (MAIN's head was cropped at f2125+; f2065-2169 re-rendered).
+- style_check PASS 5/5; peak -6.0 dB; 4 kHz highpass mean -42.2 dB; limb check 0 hits. Known items in README.md.
+- Status for FINAL_PACKAGES.md: ON HOLD pending the director's review (not edited from this session).
