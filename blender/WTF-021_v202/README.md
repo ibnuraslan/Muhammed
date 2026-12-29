@@ -19,3 +19,19 @@ Source version: WTF-021_v201 (untouched). Changes are listed point by point in S
 | 7 | Rings as highlights | Waves subtle, only on the waves lines; no pulse rings; highlights = neon outline of the subject's own silhouette |
 | 8 | Static ending | Push-in on MAIN with the bead drifting; credit = one small line (0.008×H, 55 % white) over the last 2 s |
 
+## Checks (on the delivered preview / packed file)
+| Check | Result |
+|---|---|
+| Watched every one of the 1035 preview frames of the final cut (16 caption pages) + every range during the build | done; faults fixed by targeted re-renders (STATUS.md) |
+| style_check.py | PASS 5/5 |
+| Grade (1035 frames) | mean luma 105.3, p2 18.1, clip 0 %, colourfulness 67.5 |
+| Audio | peak −7.0 dBFS, 4 kHz high-pass mean −43.1 dB, SFX only on visible actions |
+| Packed file, factory startup | no libraries, nothing missing; camera, 1080×1920, 60 fps, frames 1–2070, VO + SFX strips |
+| Credit | one line, 0.008×H, white 55 %, soft shadow, ~60 px from the bottom, last 2 s only; no end card, no logo |
+
+## Known limits (honest list for the director)
+1. Ruler crane 21.8–22.9 s: MAIN is at the frame edge/off screen for ~1 s (the ruler + bead at 40 cm is the beat; camera moving).
+2. Two fast whips (≈13.6 s and ≈15.3 s) have 1–2 transitional preview frames where his head is outside the frame.
+3. The hero macro over the transducers runs ≈1.4 s (9.4–10.8 s), camera gliding throughout.
+4. The beam is a stylised device (40 kHz is invisible and inaudible).
+5. Hair: near-black now, but the rig's sculpted hair still reads slightly sculpted in full-res close-ups.

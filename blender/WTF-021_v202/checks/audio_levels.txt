@@ -1,0 +1,4 @@
+[Parsed_volumedetect_0 @ 0x559dd666df00] mean_volume: -26.3 dB
+[Parsed_volumedetect_0 @ 0x559dd666df00] max_volume: -7.0 dB
+4 kHz highpass:
+[Parsed_volumedetect_1 @ 0x5624c02ed780] mean_volume: -43.1 dB
