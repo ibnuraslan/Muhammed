@@ -64,12 +64,13 @@ ck(25.1, (0.90, -0.74, 1.44), V((0.50, -0.02, 1.08)), 28, 8)
 ck(25.9, (0.80, -0.78, 1.46), mix(V((AX, AY, 1.00)), HEAD(25.9), 0.30), 28, 10)
 ck(26.8, (0.76, -0.76, 1.48), mix(V((AX, AY, 1.00)), HEAD(26.8), 0.30), 29, 10)
 # 14 (27.3-30.4 "... travel around the obstruction"): the rings widen around the block edges and close again above it
-ck(27.7, (0.82, -0.52, 1.40), V((AX, AY, 1.02)), 36, 11)
-ck(28.7, (0.76, -0.74, 1.46), mix(V((AX, AY, 1.00)), HEAD(28.7), 0.28), 30, 10)
+ck(27.7, (0.80, -0.76, 1.44), mix(V((AX, AY, 1.00)), HEAD(27.7), 0.30), 30, 10)
+ck(28.7, (0.76, -0.74, 1.46), mix(V((AX, AY, 1.00)), HEAD(28.7), 0.30), 30, 10)
 ck(29.7, (0.72, -0.76, 1.44), mix(V((AX, AY, 1.02)), HEAD(29.7), 0.30), 30, 10)
-# 15 (30.45-32.5 "and reform the beam on the other side"): the node discs relight, the bead snaps up; relief, fist pump
-ck(30.6, (0.68, -0.92, 1.36), TWO(30.6, 0.45), 29, 8)
-ck(31.6, (0.66, -0.96, 1.40), TWO(31.6, 0.50), 28, 8)
-# 16 ending (32.0-34.5): push in on MAIN while the bead keeps drifting over the array (credit line over the last 2 s)
-ck(32.5, (0.66, -0.94, 1.42), TWO(32.5, 0.50), 29, 8)
-ck(34.5, (0.62, -0.74, 1.42), TWO(34.5, 0.50), 36, 8)
+# 15 (30.45-32.5 "and reform the beam on the other side"): front-right three-quarter: the bead (right, over the array,
+# the beam re-lit) and MAIN (left) in one frame; relief and fist pump
+ck(30.6, (1.10, -0.80, 1.40), mix(B(30.6), HEAD(30.6), 0.45), 30, 9)
+ck(31.6, (1.06, -0.76, 1.40), mix(B(31.6), HEAD(31.6), 0.45), 31, 9)
+# 16 ending (32.0-34.5): push in on MAIN with the drifting bead kept in frame (credit line over the last 2 s)
+ck(32.5, (1.04, -0.74, 1.40), mix(B(32.5), HEAD(32.5), 0.45), 31, 9)
+ck(34.5, (0.86, -0.58, 1.40), mix(B(34.5), HEAD(34.5), 0.50), 34, 8)
