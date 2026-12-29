@@ -30,7 +30,7 @@ ck(6.2, (0.62, -0.66, 1.30), mix(B(6.2), HEAD(6.2), 0.30), 32, 9)
 ck(6.9, (0.66, -0.70, 1.34), mix(B(6.9), HEAD(6.9), 0.35), 31, 9)
 # 5 (7.25-9.5 "They did this by combining sound waves"): his face at 50 mm, then crane to the array as the waves rise
 ck(7.6, (0.78, -0.40, 1.52), HEAD(7.6) + V((0, 0, -0.04)), 50, 5.6)
-ck(8.5, (0.86, -0.58, 1.40), ARRC + V((-0.04, 0.03, 0.14)), 32, 9)
+ck(8.5, (0.98, -0.34, 1.50), ARRC + V((-0.02, 0.0, 0.12)), 32, 9)
 ck(9.2, (0.82, -0.40, 1.30), ARRC + V((0, 0, 0.04)), 32, 11)
 # 6 (9.5-11.9 "hundreds of tiny ultrasonic speakers"): steep macro glide over the cans (f/16), then the whole array (outline)
 ck(9.8, (AX + 0.13, AY - 0.16, GRID_Z + 0.24), ARRC + V((0.0, 0.0, 0.0)), 30, 16)
