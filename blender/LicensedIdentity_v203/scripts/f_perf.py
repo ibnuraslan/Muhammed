@@ -668,7 +668,7 @@ arms_down(LEAD, 3950); LEAD.handL('R', 3944, (0.30, -0.22, 1.15), (0.3, 0, 1), (
 PR.set_state(PADS, 1, 0); PR.set_state(PADS, 4045, 1); PR.set_state(PADS, 4140, 0)
 LEAD.body(3947, 6, 6, 0, 0); LEAD.body(4045, 2, -2, 0, 0); LEAD.body(4090, 8, 4, 6, 2); LEAD.body(4120, 4, 0, -6, 0)
 fseq(LEAD, 3906, 4140, 'fear', 15); LEAD.fb(4045, 'annoyed_s', 4); LEAD.fb(4070, 'angry_s', 5); LEAD.fb(4100, 'surprise_peak', 5)
-GD1.stance(3906, OO.x - 1.00, OO.y - 1.25, 0.0, -60)   # v202: off LEAD's path to the pad (his cap cut into LEAD's head f3913); GD1.legs(3906, 'stand'); arms_down(GD1, 3906); GD1.handL('R', 3906, (0.30, -0.24, 1.10), (0.3, 0, 1), (0, 1, 0), 1.0, 'out')
+GD1.stance(3906, OO.x - 1.00, OO.y - 1.25, 0.0, -60); GD1.legs(3906, 'stand'); arms_down(GD1, 3906); GD1.handL('R', 3906, (0.30, -0.24, 1.10), (0.3, 0, 1), (0, 1, 0), 1.0, 'out')   # v202: off LEAD's path to the pad (his cap cut into LEAD's head f3913)
 GD2.stance(3906, OO.x - 1.55, OO.y - 0.95, 0.0, -20)
 # v202: back on their v201 marks at the cut to the pad close-up (f3951), so later shots are unchanged
 GD1.stance(3950, OO.x - 1.00, OO.y - 1.25, 0.0, -60); GD1.stance(3951, OO.x - 0.30, OO.y - 1.30, 0.0, -60)
@@ -943,7 +943,7 @@ PR.set_state(EMS2, 1, 0); PR.set_state(EMS2, 5094, 1)
 EMS = EMS2
 # v203 director audit: the verdicts show on a PHYSICAL scanner screen beside the elevator door, above the thumb pad
 DOORS = PR.screen_multi('DoorScreen', 0.24, 0.072, 0.0, [U('door_idle.png'), U('door_notrecognized.png'), U('door_verified.png')], C_PROP, 2.6)
-DOORS.location = OL(PADX, Y0o + 0.135, 1.62)   # in front of the wall slats; DOORS.rotation_euler = (math.radians(90), 0, math.radians(180))
+DOORS.location = OL(PADX, Y0o + 0.135, 1.62); DOORS.rotation_euler = (math.radians(90), 0, math.radians(180))   # in front of the wall slats
 _db = OB.new('DoorScreenBezel', bpy.data.meshes.new('DoorScreenBezel')); C_PROP.objects.link(_db)
 import bmesh as _bm; _b = _bm.new(); _bm.ops.create_cube(_b, size=1.0); _b.to_mesh(_db.data); _b.free()
 _db.scale = (0.27, 0.03, 0.10); _db.location = OL(PADX, Y0o + 0.118, 1.62); _db.data.materials.append(mat_basic('DoorBezelM', '#0E0F12', rough=0.35, metal=0.4))
