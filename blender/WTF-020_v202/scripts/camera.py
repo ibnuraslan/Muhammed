@@ -41,7 +41,7 @@ ck(13, 1300, lambda: face(1290) + V((0.82, -0.22, -0.02)), lambda: face(1290) + 
 CPw = CP + V((0, 0, 0.35))
 ck(14, 1301, CPw + V((0.45, -1.85, 0.10)), CPw + V((0, 0, -0.02)), 36); ck(14, 1360, CPw + V((-0.30, -1.55, 0.28)), CPw + V((0, 0, 0.04)), 36)
 # S9 deck: MAIN leans in over the sponge (low across the table)
-ck(9, 1361, (TFX + 1.20, 0.50, 1.42), (TFX - 0.12, -0.02, 1.40), 32); ck(9, 1525, (TFX + 0.92, 0.38, 1.38), (TFX - 0.05, -0.02, 1.36), 34)
+ck(9, 1361, (TFX + 1.25, -0.62, 1.40), (TFX - 0.10, 0.02, 1.36), 32); ck(9, 1525, (TFX + 0.98, -0.46, 1.36), (TFX - 0.04, 0.02, 1.32), 35)
 # S10 macro: the three stolon tails, slow 40 deg orbit
 sp = sum((s[0].location for s in STOL), V()) / 3
 r0 = STOL[0][0]; sc.frame_set(1); ang0 = r0.rotation_euler.z
