@@ -162,26 +162,26 @@ for hip, fem, tib, sd, k in front:
     for f, a in ((430, 0), (438, 22), (446, 6), (454, 22), (462, 0), (988, 0), (995, 26), (1001, 4), (1008, 26), (1014, 4), (1021, 26), (1028, 0)):
         hip.rotation_euler = (0, math.radians(a) * sd * -1, math.radians(-a * 0.8)); hip.keyframe_insert('rotation_euler', frame=f)
 
-# ================================================================== MOTH: flies in (f1180-1231), hits the web, stuck and fluttering
+# ================================================================== MOTH: flies in (f1212-1252, on "whatever insects"), hits the web, stuck and fluttering
 MOTH_POS = V((0.018, -0.0035, -0.0215))
 MOTH.location = MOTH_POS + V((0.10, -0.16, 0.05)); MOTH.rotation_euler = (0, math.radians(-90), math.radians(30))
-MOTH.keyframe_insert('location', frame=1176); MOTH.keyframe_insert('rotation_euler', frame=1176)
-MOTH.location = MOTH_POS + V((0.04, -0.07, 0.03)); MOTH.keyframe_insert('location', frame=1206)
+MOTH.keyframe_insert('location', frame=1212); MOTH.keyframe_insert('rotation_euler', frame=1212)
+MOTH.location = MOTH_POS + V((0.04, -0.07, 0.03)); MOTH.keyframe_insert('location', frame=1236)
 MOTH.location = MOTH_POS; MOTH.rotation_euler = (0, math.radians(-90), 0)
-MOTH.keyframe_insert('location', frame=1231); MOTH.keyframe_insert('rotation_euler', frame=1231)
+MOTH.keyframe_insert('location', frame=1252); MOTH.keyframe_insert('rotation_euler', frame=1252)
 for ob in [MOTH] + list(MOTH.children_recursive):
-    if ob.type == 'MESH': show_ranges(ob, [(1176, FEND)])
+    if ob.type == 'MESH': show_ranges(ob, [(1212, FEND)])
 for piv, sd in MOTH_W:
-    for f in range(1176, FEND + 1, 3):
-        if f < 1231: a = 55 * math.sin((f - 1176) * 1.05)
-        else: a = 24 * math.exp(-(f - 1231) / 90) * math.sin((f - 1231) * 0.9) + 8 * math.sin(f * 0.13)
+    for f in range(1212, FEND + 1, 3):
+        if f < 1252: a = 55 * math.sin((f - 1212) * 1.05)
+        else: a = 24 * math.exp(-(f - 1252) / 90) * math.sin((f - 1252) * 0.9) + 8 * math.sin(f * 0.13)
         piv.rotation_euler = (math.radians(a) * sd, 0, 0); piv.keyframe_insert('rotation_euler', frame=f)
 # web bounce on impact (the whole web + everything on it)
-WEBROOT.keyframe_insert('location', frame=1230)
-for f in range(1231, 1300, 3):
-    WEBROOT.location = W0 + V((0, 0.006 * math.exp(-(f - 1231) / 18) * math.cos((f - 1231) * 0.42), 0.0015 * math.exp(-(f - 1231) / 18) * math.sin((f - 1231) * 0.42)))
+WEBROOT.keyframe_insert('location', frame=1251)
+for f in range(1252, 1321, 3):
+    WEBROOT.location = W0 + V((0, 0.006 * math.exp(-(f - 1252) / 18) * math.cos((f - 1252) * 0.42), 0.0015 * math.exp(-(f - 1252) / 18) * math.sin((f - 1252) * 0.42)))
     WEBROOT.keyframe_insert('location', frame=f)
-WEBROOT.location = W0; WEBROOT.keyframe_insert('location', frame=1303)
+WEBROOT.location = W0; WEBROOT.keyframe_insert('location', frame=1324)
 
 # ================================================================== CATERPILLAR B (rival) and the aftermath
 path_keys(B['root'], [(1, 0.150, -0.058, 180), (1300, 0.150, -0.058, 180), (1420, 0.0435, -0.0500, 180), (1479, 0.0435, -0.0500, 180),

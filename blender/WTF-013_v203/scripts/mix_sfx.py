@@ -30,7 +30,7 @@ C += [(806, 'cloth', -31)]
 # spider inspects the case: steps, three taps, steps away
 C += [(921, 'chew', -29, 0, 0.5), (920, 'tick', -27, 0, 0.9), (962, 'tick', -27, 0, 0.9)] + [(f, 'tick', -26, 0, 0.18) for f in (995, 1008, 1021)] + [(1038, 'tick', -28, 0, 0.9), (1092, 'cloth', -31), (1168, 'chew', -29, 0, 0.5)]
 # the moth flies in and hits the web (bounce), flutters; A crawls over and bites
-C += [(1178, 'flutter', -23, 0, 1.0), (1186, 'buzz', -29, 0, 0.8), (1231, 'twang', -21, 0, 0.6), (1240, 'flutter', -30, 0.4, 1.2)]
+C += [(1214, 'flutter', -23, 0, 1.0), (1222, 'buzz', -29, 0, 0.8), (1252, 'twang', -21, 0, 0.6), (1260, 'flutter', -30, 0.4, 1.2)]
 C += [(1246, 'tick', -30, 0, 0.8), (1303, 'nibble', -25)]
 # B crawls in; lunge, scuffle, parts fall, chewing
 C += [(1320, 'tick', -29, 0, 0.9), (1382, 'tick', -29, 0, 0.6), (1488, 'nibble', -23), (1492, 'chew', -25), (1515, 'chew', -26), (1531, 'tick', -30, 0, 0.3), (1540, 'nibble', -25)]
