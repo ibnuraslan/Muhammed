@@ -83,7 +83,7 @@ ck('15', 1877, HOUSE + V((-4.0, -15.0, 1.3)), HOUSE + V((0, 0, 3.2)), 30); ck('1
 # S16: the family looks from the photo to each other in shock; camera keeps moving to the end
 face_cam('16a', 1961, MRIG, 4, 1.55, 55, side=0.10); face_cam('16a', 2040, MRIG, -4, 1.45, 50, side=0.25)
 ck('16b', 2041, (1.05, 1.15, 1.45), daughters_mid(2041, -0.10), 30); ck('16b', 2130, (0.55, 0.45, 1.50), (0.0, 2.4, 1.40), 24)   # pull back from the daughters to the whole family + photo
-ck('16b', FEND, (-0.40, -0.25, 1.48), (-0.05, 2.3, 1.38), 21)
+ck('16b', FEND, (0.20, -0.60, 1.50), (0.20, 2.3, 1.38), 18)      # whole family (MAIN .. coral daughter) + photo
 
 def key_camera():
     CAM.rotation_mode = 'QUATERNION'; cd = CAM.data; cd.sensor_fit = 'AUTO'; cd.sensor_width = 36; cd.clip_start = 0.02; cd.clip_end = 400
