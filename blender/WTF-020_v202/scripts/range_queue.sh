@@ -1,7 +1,7 @@
 #!/bin/bash
 # Render the remaining split ranges here, one after another, skipping a range whose segment a helper already pushed.
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-for R in "1489 1980" "993 1487" "497 991"; do
+for R in "497 991" "993 1487" "1489 1980"; do
   set -- $R
   if gh api "repos/ibnuraslan/muhammed/contents/blender/WTF-020_v202/segments/seg_$1_$2.mkv?ref=claude/wtf-020-v201" --jq .size >/dev/null 2>&1; then
     echo "SKIP $1-$2 (helper pushed it)"; continue; fi
