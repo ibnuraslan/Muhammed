@@ -34,3 +34,6 @@ monitor → cross-section of MAIN's own body: the scope enters the mouth, runs d
 - Full-res test frame of the changed cross-section (f425, scope entering MAIN's mouth): clean, 676 s on 2 threads here
   (`review/check/full_0425.jpg`). The v201 test frames cover the unchanged parts.
 - Preview `review/WTF-006_v204_preview_540.mp4` and 2K `review/WTF-006_v204_2K_1440.mp4` (40 MB): changed ranges watched frame by frame.
+
+## Final grade (v204)
+Assemble the rendered frames with `scripts/assemble_segments.sh`: it applies eq saturation 1.15 / contrast 1.08 (style gate) before the captions.

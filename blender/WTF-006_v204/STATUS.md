@@ -19,4 +19,6 @@ Re-render: only the affected preview frames (482): f1–261 and f1229–1327/f14
   one small credit line over the last 2 s. Also fixed while watching: the "instead of cutting him open" wide showed the cut torso
   without his head for ~1.5 s → it now frames the whole cross-section figure with MAIN's face (f753–904 re-rendered); the longest stretch
   without a face is now ~2 s.
-- Audio peak −6.4 dBFS. Style gate PASS. Packed `WTF-006_v204_60fps.blend` 91.3 MB.
+- Audio peak −6.4 dBFS. Style gate: the ungraded preview scored 3/5 (mean saturation 0.286 < 0.3: the cutaways and the whole-figure wide
+  add greyer frames) → `scripts/assemble_segments.sh` now applies a light grade (eq saturation 1.15, contrast 1.08) before the captions:
+  **PASS 4/5** (saturation 0.343). Apply the same grade when assembling the farm render (the script does it). Packed `WTF-006_v204_60fps.blend` 91.3 MB.
