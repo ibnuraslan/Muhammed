@@ -312,7 +312,7 @@ K = [
  (29.20, V((0.25, -1.42, 1.50)), V((-0.55, -0.15, 1.40)), 32, 8),
  (29.65, V((0.95, -0.95, 1.35)), TUBES, 40, 11),                               # aim on the tube rack early
  (30.10, TUBES + V((-0.10, -0.40, 0.10)), TUBES, 45, 11),                      # grown from blood: DONOR 001
- (31.20, V((1.00, -0.85, 1.30)), TUBES, 42, 11),                               # pull back from the rack (CEO enters right)
+ (31.20, V((1.12, -0.60, 1.25)), TUBES + V((0.06, 0, 0)), 38, 11),            # ease back from the rack, rack stays large (CEO enters right)
  (31.55, V((0.95, -1.35, 1.42)), (TUBES + OHEAD) / 2 + V((0, 0, 0.02)), 32, 8),  # rack + CEO share the frame
  (32.20, OHEAD + V((-0.48, -1.28, -0.16)), OHEAD + V((-0.16, -0.05, -0.20)), 35, 8),  # the company's own CEO holds up his tube
  (34.20, OHEAD + V((-0.52, -1.02, -0.13)), OHEAD + V((-0.26, -0.05, -0.17)), 36, 8),

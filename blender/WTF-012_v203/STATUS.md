@@ -26,3 +26,13 @@ Branch `claude/wtf-012-v201` (v201 and v202 kept untouched). Nothing has been se
 - 01:56 UTC Dec 29: main pass done; watched it at ~7 fps contact pages. Two more fixes (re-packed): the brain beat re-aimed (the brain was
   half cut at the left edge; now brain + chip dish both in frame), and MAIN's "never" sweep moved to the LEFT hand at chest height
   (the right-hand sweep went out of frame). Limb check on that range: 0. Frames 1533-1771 + the 30 gap frames (241-299) re-render.
+
+## 02:40 UTC Dec 29: v203 preview assembled and watched
+- Full preview watched at 4 fps against MASTER_CHECKLIST (plus contact pages of every rendered range while rendering). Last fix: the
+  30.9-31.2 s pull-back kept the tube rack small in a mostly bare-wall frame -> the rack now stays large until the CEO enters (31.45 s).
+- `WTF-012_v203_preview.mp4` (540x960, 36.6 s), `WTF-012_v203_2K.mp4`, `WTF-012_v203_mix.wav` (peak -7.2 dB in the preview,
+  4 kHz high-pass mean -44.3 dB), `segments/seg_*.mkv` (lossless, 4 parts). Style gate **PASS 4/5**. Credit: one small line over the
+  last 2 s (34.6-36.6), no end card. Limb checks 0 / 0.
+- Known, accepted: the chip macro at 2.6-5.1 s is ~2.5 s without a character, but the chip IS the narrated beat ("living human brain
+  cells on a computer chip") and the camera keeps pushing; it was not flagged in either director review.
+- ON HOLD until the director approves. Nothing sent to the client.
