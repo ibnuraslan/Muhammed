@@ -13,3 +13,8 @@ Audio remixed with the new cut cues: peak -6.74 dB.
 
 ## 10:58 UTC (hourly)
 - 1269/1413 preview frames valid (~3.4 frames/min). ETA ~12:00 UTC.
+
+## 11:58 UTC: v207 complete, pushed (director review pending)
+- All 275 re-rendered preview frames watched; 4 fps checklist pass on 34-47 s (the rest is the v206 pass, unchanged). Blank scan 0.
+- Package 94.1 MB, md5 93fdebe0e81f21da4efdd37d2c828b1d; vs preview RMSE 1.9-4.3 %. 2K 86.3 MB. Audio peak -6.76 dB.
+- The director session could not be messaged from here (platform refusal); this log is the report. Nothing sent to the client.

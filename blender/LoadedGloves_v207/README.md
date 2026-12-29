@@ -1,7 +1,20 @@
-# LoadedGloves_v206: C33 "They Removed The Padding From His Boxing Gloves" (director full audit + client rules Dec 28)
+# LoadedGloves_v207: C33 "They Removed The Padding From His Boxing Gloves" (director final-review fixes of v206)
 
-**Status: built; every re-rendered frame watched + the full preview at 4 fps (MASTER_CHECKLIST). NOT client-approved. Director review first.**
-Nothing has been sent to the client. v201-v205 are kept untouched.
+**Status: built; every re-rendered frame watched + 4 fps checklist pass. NOT client-approved. Director review first.**
+Nothing has been sent to the client. v201-v206 are kept untouched.
+
+## What changed from v206 (director final review: FAIL, 3 points)
+1. 37.75-45 s: glove inserts are 1 s or less, cut with faces (trainer twice with his face visible, SECOND, MAIN); the
+   cross-section glove stands on the officials' table in the arena (lamp, fans behind), not on the aqua backdrop.
+2. Ending: a clear push-in (2.15 m to 1.3 m) rising to MAIN's face; MAIN looks down at his son, then lifts his head, jaw tight.
+3. 1-2 s: neutral face fill on SECOND's fight close-up (no orange skin).
+Re-rendered: f61-121, f2267-2374, f2447-2825 only.
+
+## Files
+- `LoadedGloves_v207_60fps.blend` (1080x1920, 60 fps, frames 1-2825; 94.1 MB; md5 93fdebe0e81f21da4efdd37d2c828b1d).
+- `LoadedGloves_v207_preview.mp4` (540x960 30 fps, 47.1 s), `LoadedGloves_v207_2K.mp4` (1440x2560, 86.3 MB).
+- Package vs preview (factory startup, 4 frames): RMSE 1.9-4.3 % (4.3 % = smoother glove leather from the resized textures).
+- Audio peak -6.76 dB.
 
 ## What changed (director full audit, 10 points; client rules: no rings, story order, no end card)
 1. MAIN's close-ups are medium close-ups at 50-65 mm (were 30-46 mm at 0.3-0.5 m).
