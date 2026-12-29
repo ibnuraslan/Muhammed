@@ -10,8 +10,9 @@ wd = bpy.data.worlds.new('Sky'); sc.world = wd; wd.use_nodes = True
 N = wd.node_tree.nodes; L = wd.node_tree.links; bg = N['Background']
 tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sep.inputs[0])
 ramp = N.new('ShaderNodeValToRGB'); L.new(sep.outputs['Z'], ramp.inputs[0])
-ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (*srgb('#A6EAF2'), 1)
-ramp.color_ramp.elements[1].position = 0.55; ramp.color_ramp.elements[1].color = (*srgb('#2FBBD8'), 1)
+ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (*srgb('#6FDCE3'), 1)   # view dir Z: 0 = horizon
+ramp.color_ramp.elements[1].position = 0.55; ramp.color_ramp.elements[1].color = (*srgb('#0FA6D4'), 1)
+eh = ramp.color_ramp.elements.new(0.10); eh.color = (*srgb('#2CD3D9'), 1)   # checklist aqua: #2CD3D9 edges, #B8D8E0 glow, no clouds
 L.new(ramp.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 1.15
 sun_d = bpy.data.lights.new('Sun', 'SUN'); sun_d.energy = 4.2; sun_d.color = srgb('#FFF1DA'); sun_d.angle = math.radians(2.5)
 SUN = bpy.data.objects.new('Sun', sun_d); C_SET.objects.link(SUN)
@@ -185,5 +186,5 @@ def hedge(name, center, size, rz=0.0):
     tx = bpy.data.textures.new(name + '_n', 'CLOUDS'); tx.noise_scale = 0.22; tx.noise_depth = 3
     d = o.modifiers.new('Disp', 'DISPLACE'); d.texture = tx; d.strength = 0.12; d.texture_coords = 'GLOBAL'
     o.data.materials.append(M_HEDGE); bpy.ops.object.shade_smooth(); return o
-hedge('HedgeBack', (-0.9, 1.55, 1.05), (3.6, 0.7, 2.1))
-hedge('HedgeSide', (-1.75, 0.25, 1.05), (0.7, 2.4, 2.1))
+hedge('HedgeBack', (-0.9, 1.55, 0.62), (3.6, 0.7, 1.25))
+hedge('HedgeSide', (-1.75, 0.25, 0.62), (0.7, 2.4, 1.25))
