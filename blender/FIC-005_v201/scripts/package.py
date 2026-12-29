@@ -9,7 +9,7 @@ os.makedirs(TMP, exist_ok=True)
 sc = bpy.context.scene; r = sc.render
 # ---- final settings (SETTINGS.md mirrors these)
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100
-r.fps = 60; sc.frame_start = 1; sc.frame_end = 3570
+r.fps = 60; sc.frame_start = 1; sc.frame_end = 3138   # retimed VO length (52.3 s)
 r.engine = 'CYCLES'; sc.cycles.device = 'CPU'
 sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.04
 sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -33,10 +33,10 @@ for me in [m for m in bpy.data.meshes if m.name.startswith('bark_debris') and le
     n0 = len(me.polygons); me.clear_geometry(); 
     import bmesh; bm = bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); bpy.data.meshes.remove(new)
     bpy.data.objects.remove(tmp); print('decimated', me.name, n0, '->', len(me.polygons))
-# ---- SLIM: drop never-rendered source copies (support-rig source, WOMAN source; the visitors are baked meshes) and the
+# ---- SLIM: drop never-rendered source copies (support-rig source; WOMAN is an animated actor now and is KEPT; the visitors are baked meshes) and the
 # runners' face shape keys (background, never in a face shot)
 for o in list(bpy.data.objects):
-    if o.name.startswith(('Sup_', 'Woman_')) and o.type in ('MESH', 'ARMATURE', 'EMPTY'):
+    if o.name.startswith('Sup_') and o.type in ('MESH', 'ARMATURE', 'EMPTY'):
         bpy.data.objects.remove(o, do_unlink=True)
 for o in bpy.data.objects:
     if o.type == 'MESH' and o.name.startswith(('Run1_', 'Run2_', 'Med2_')) and o.data.shape_keys:
@@ -58,7 +58,7 @@ for o in bpy.data.objects:
     if o.type != 'MESH' or o.data in done: continue
     me = o.data; nv = len(me.vertices)
     if o.name.startswith('Visitor') and nv > 20000: decimate_mesh(me, 0.33); done.add(me)
-    elif not any(o.name.startswith(p_) for p_ in ('Main_', 'Older_', 'Second_', 'Run1_', 'Run2_', 'Med2_')) and nv > 120000 and not me.shape_keys:
+    elif not any(o.name.startswith(p_) for p_ in ('Main_', 'Older_', 'Second_', 'Woman_', 'Run1_', 'Run2_', 'Med2_')) and nv > 120000 and not me.shape_keys:
         decimate_mesh(me, 120000 / nv); done.add(me)
 # lossless: drop shape keys that are never animated above 0 (and not the Basis / corrective keys)
 from hlib import iter_fcurves

@@ -28,12 +28,13 @@ for k, c in enumerate(chunks):
 os.makedirs(OUT, exist_ok=True)
 json.dump(caps, open(os.path.join(OUT, "captions.json"), "w"), indent=0)
 
+YTOP = {"exhibit acquired": 0.17}   # drawn high: in its shot the label itself reads EXHIBIT ACQUIRED in the lower third
 def draw(W, H, txt, path):
     k = H / 960.0
     font = ImageFont.truetype(FP, round(H * 0.034))
     tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
     x0, y0, x1, y1 = tmp.textbbox((0, 0), txt, font=font)
-    x = (W - (x1 - x0)) / 2 - x0; y = H * 0.765 - y0          # text top at H*0.765, centred
+    x = (W - (x1 - x0)) / 2 - x0; y = H * YTOP.get(txt, 0.765) - y0          # text top at H*0.765 (or YTOP), centred
     sw = max(1, round(1 * k))
     mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).text((x, y), txt, font=font, fill=255, stroke_width=sw, stroke_fill=255)
     sh = Image.new("L", (W, H), 0); sh.paste(mask, (round(1 * k), round(3 * k)))

@@ -1,7 +1,7 @@
 # FIC-005 v201 credits
 
 ## Characters
-Da Kras cast (own Tripo-built rigs): MAIN (Leo, the employee), OLDER (curator), SECOND (paramedic, recoloured), WOMAN (visitors).
+Da Kras cast (own Tripo-built rigs): MAIN (Leo, the employee), OLDER (curator), SECOND (paramedic, recoloured), WOMAN (animated visitor).
 
 ## Poly Haven (CC0, polyhaven.com)
 - entrance_hall | Entrance Hall | Sergej Majboroda | CC0 polyhaven.com
@@ -72,4 +72,4 @@ Da Kras cast (own Tripo-built rigs): MAIN (Leo, the employee), OLDER (curator), 
 
 No CC-BY assets are used, so no credit line is burned into the video.
 
-Fonts: Montserrat ExtraBold (SIL OFL). Logo: DA KRAS FILMS (own).
+Fonts: Montserrat ExtraBold (SIL OFL). No logo; the banner text "MUSEUM OF TOMORROW" is a fictional name (own).

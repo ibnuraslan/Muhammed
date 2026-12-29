@@ -15,7 +15,7 @@ Vertical 1080×1920, 60 fps, Cycles, one camera (hard-cut joins), synced to the 
 ## Story and cast
 MAIN (Leo, the museum employee, the lead, on screen ~70%; his staff tee is stitched "LEO", so the exhibit shirt and his own shirt
 match); OLDER = the curator (planted at "Nobody knows", returns at the end); SECOND (recoloured green) + a MAIN copy = paramedics;
-WOMAN/SECOND/MAIN copies = baked visitors. Logo: DA KRAS FILMS banners in the hall, sharp at about f60–260 (first wide).
+WOMAN = an animated visitor (opening, phone/newspaper/trophy reactions, "Nobody knows"); SECOND/MAIN copies = baked visitors. No logo, no end card: the hall banners read the fictional "MUSEUM OF TOMORROW"; one small CC0 credit line sits over the last 2 s of the preview/2K only.
 
 ## Checks
 - Style gate `style_check.py` on the preview: **PASS 5/5**. Director rules: one highlight only (end label), no credit line, audio peak -6 dBFS with SFX under the VO, aqua cloudless sky.

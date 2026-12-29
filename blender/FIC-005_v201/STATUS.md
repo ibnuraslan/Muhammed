@@ -148,3 +148,14 @@ helper R2 done (seg_787_1569.mkv, 392 frames, Git LFS; eye check f931/f1163/f127
 - STORY ORDER: Leo first appears on "One employee notices" (the visitor carries the opening and "Nobody knows"); the curator first
   appears when the VO names him. Sky: checklist aqua.
 - Rendering 1207 changed frames (~3 h); 192 dark-hair frames from the earlier pass reused.
+
+## 00:40 UTC, Dec 29: build 28, final package, full 4 fps watch-through done
+- All 1207 audit frames rendered, plus the newspaper beat re-rendered from build 27 (insert reads "WAR DECLARED", reaction shows her face).
+- Watched the full preview at 4 fps (209 frames, 6 contact pages). One fault found and fixed: the EXHIBIT ACQUIRED shot ended with a fast
+  pan away past the frosted case (~0.25 s flash) before the curator. That key now stays on the label, so it is a clean cut to the curator (34 frames re-rendered).
+- The "exhibit acquired" caption is drawn high (H×0.17), so it no longer covers the label's own EXHIBIT ACQUIRED text.
+- package.py fixes: (1) the scene end frame was forced to 3570 (pre-retime length). It is now 3138, so a farm job no longer renders ~7 s past the VO.
+  The build 14 .blend pushed earlier had this fault. (2) WOMAN is an animated actor now, so her objects are kept (the slim pass used to delete Woman_*).
+- Checks: style gate PASS 5/5; audio peak -6.3 dBFS; phone rim glows only on "a phone from 2041"; banners read MUSEUM OF TOMORROW; one small
+  credit line over the last 2 s; package opens with --factory-startup, frames 1–3138, all images packed, WOMAN renders (f541 test).
+- Deliverables pushed: FIC-005_v201_preview.mp4, FIC-005_v201_2K.mp4, FIC-005_v201_60fps.blend (216.9 MB, LFS). Nothing sent to the client.
