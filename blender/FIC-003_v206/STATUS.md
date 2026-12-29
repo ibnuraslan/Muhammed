@@ -283,3 +283,15 @@ Director's times were read off the v203 preview (they run 1–3 s early); mapped
   Fixed in the same package (scripts/patch_hair_v206b.py, scripts/patch_insertC_v206b.py): hair sheen 0.04, specular
   0.30, multiply (0.11, 0.095, 0.085) — dark brown, strands visible; 671–710 re-framed: MAIN in profile in the lower left,
   the floating house above him, 24 mm. Old frames discarded; full re-render restarted 20:35 UTC (ETA ~06:30 UTC Dec 29).
+
+## v206 — 2026-12-29 02:45 UTC — RENDERED, WATCHED, CHECKED (NOT client-approved)
+- Local CPU render of all 4 ranges done (02:32 UTC). Watched every contact-sheet frame of ranges 1–4 (step 2):
+  dark brown hair everywhere; 671–710 over-shoulder shows MAIN in profile with the house beyond; 'worse' shot,
+  window over-shoulder (station + mailbox + lawn), build + sparkles, MAIN profile, 60 mm insert and the doorway
+  ending all read correctly.
+- Assembled preview (540x960 30 fps, 52.40 s, VO+SFX+captions) and 2K (1440x2560, 73.0 MB). Watched the full
+  preview at 4 fps (210 frames, all), per director: captions sync, credit line only over the last 2 s, no logo.
+- style_check PASS 5/5; audio true peak −7.0 dBFS; package opens with --factory-startup (1080x1920, 60 fps,
+  frames 1–3144, Cycles, 0 external images; 92.66 MB).
+- Deliverables in this folder: FIC-003_v206_60fps.blend, _preview.mp4, _2K.mp4, _VO.mp3.
+  **NOT client-approved; nothing sent to the client; no paid renders.**
