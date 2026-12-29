@@ -8,7 +8,7 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"; O=$(readlink -f $1); F=$O/frames; rm -
 V2=$HERE/../WTF-009_v202/segments
 ORDER2="jpg_1_157 jpg_158_197 jpg_199_219 jpg_221_249 jpg_251_336 jpg_337_493 jpg_387_493 jpg_701_776 jpg_867_1018 jpg_1511_1761 jpg_1511_1699 jpg_1763_2014"
 for n in $ORDER2; do t=$V2/$n.tar; if [ -f $t ]; then tar -xf $t -C $F; else echo "NO v202 $n"; fi; done
-ORDER3="jpg_387_493 jpg_701_776 jpg_1200_1290 jpg_1401_1460 jpg_1511_1761 jpg_1763_2014"
+ORDER3="jpg_387_493 jpg_701_776 jpg_1201_1290 jpg_1401_1460 jpg_1511_1761 jpg_1763_2014"
 for n in $ORDER3; do t=$HERE/segments/$n.tar; if [ -f $t ]; then tar -xf $t -C $F; else echo "NO v203 $n"; fi; done
 X=$(mktemp -d)
 dec() { # seg start first last
