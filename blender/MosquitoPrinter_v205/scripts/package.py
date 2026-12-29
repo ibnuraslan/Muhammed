@@ -60,7 +60,7 @@ for im in list(bpy.data.images):
     name = os.path.basename(im.filepath) or im.name
     is_hdr = name.lower().endswith('.hdr')
     nl = name.lower()
-    has_alpha = ('leaves' in nl and 'diff' in nl) or 'logo' in nl or 'opacity' in nl or 'alpha' in nl
+    has_alpha = ('leaves' in nl and 'diff' in nl) or 'logo' in nl or 'opacity' in nl or 'alpha' in nl or 'credit' in nl   # v205: credit layer keeps its alpha
     if has_alpha and im.size[0] > 1024 and 'leaves' in nl:
         im.scale(1024, 1024); im.file_format = 'PNG'
         p = os.path.join(TMP, os.path.splitext(name)[0] + '_1k.png'); im.save(filepath=p)     # Image.save keeps alpha
