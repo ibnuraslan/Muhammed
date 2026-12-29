@@ -1434,6 +1434,8 @@ ck(4661, WT + V((-3.0, -1.5, 1.1)), face(4661), 30)
 # ---- B11 low on MAIN looking up (north), whip up to Earth, the yard refills, orbit the new heap, push to the counter
 ck(4700, WT + V((-1.6, 2.2, 0.9)), face(4700, 1.7), 28)
 _de2 = (SKYE - WT).normalized(); _dh2 = V((_de2.x, _de2.y, 0)).normalized()
+ck(4718, WT + V((-1.5, 2.1, 0.95)), face(4718, 1.7), 28)   # v207: hold on MAIN, then CUT to MAIN + Earth (no whip through empty sky)
+ck(4719, WT - _dh2 * 6.6 + V((0, 0, 1.2)), WT + V((0, 0, 1.5)) + _de2 * 6.6, 40, jump=True)
 ck(4744, WT - _dh2 * 7.0 + V((0, 0, 1.2)), WT + V((0, 0, 1.5)) + _de2 * 7.0, 40)   # v203: MAIN + Earth (long lens), no empty sky
 NHC = EY + V((0.0, 150.0, 0.0))
 ck(J_TO_EARTH3, W(J_TO_EARTH3, -2.0, -0.6, 1.7), W(J_TO_EARTH3, 5.0, 0.3, 1.4), 24, jump=True)   # v204: close over his shoulder, the heap beyond
