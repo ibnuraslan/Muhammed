@@ -9,7 +9,7 @@
 ## Models (CC-BY: credit in the video description)
 | Asset | Creator | Licence | URL |
 |---|---|---|---|
-| Piper PA-18 (ski-plane, repainted plain + ski gear added) | helijah | CC BY 4.0 | https://sketchfab.com/3d-models/413e3f81b0db4e0ebba0f27490732770 |
+| Piper PA-18 (ski-plane, its own texture recoloured olive drab without markings + ski gear added) | helijah | CC BY 4.0 | https://sketchfab.com/3d-models/413e3f81b0db4e0ebba0f27490732770 |
 | Landmine | AdamKozakGrafika | CC BY 4.0 | https://sketchfab.com/3d-models/374bb13b716844ecba21a33e30ba1af5 |
 | Old Soviet Backpack (rucksack) | TwilightFox | CC BY 4.0 | https://sketchfab.com/3d-models/bb89dfa7ec13478e85645497dfeafdcd |
 (downloaded via the Objaverse mirror, allenai/objaverse on Hugging Face)
