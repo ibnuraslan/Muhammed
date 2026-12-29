@@ -11,3 +11,12 @@ Branch `claude/wtf-006-v201`. Nothing has been sent to the client. No paid rende
 Everything from v203 stays (no logos, no end card, one small credit line over the last 2 s, near-black hair, own-outline glows).
 Re-render: only the affected preview frames (482): f1–261 and f1229–1327/f1441–1499 (scanner rings in view), f335–491 and f1099–1215
 (stage head/eye + portal stills), f599–691 and f939–1019 (cutaways), f819–895 (dashes).
+
+## Dec 29: v204 done
+- All changed frames rendered; preview `review/WTF-006_v204_preview_540.mp4` and 2K `review/WTF-006_v204_2K_1440.mp4`.
+- Watched the full preview at 4 fps against MASTER_CHECKLIST: no rings or circles anywhere (scanner light rings gone), iris + pupil on
+  the cross-section close-up, cutaways to OLDER watching the scope view at 10.0 s and 15.75 s, no dash marks, no logos, no end card,
+  one small credit line over the last 2 s. Also fixed while watching: the "instead of cutting him open" wide showed the cut torso
+  without his head for ~1.5 s → it now frames the whole cross-section figure with MAIN's face (f753–904 re-rendered); the longest stretch
+  without a face is now ~2 s.
+- Audio peak −6.4 dBFS. Style gate PASS. Packed `WTF-006_v204_60fps.blend` 91.3 MB.
