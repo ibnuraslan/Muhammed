@@ -258,3 +258,30 @@ written (brief instruction). The client should confirm the title, or send the in
 - Farm overlay command in RENDER_READY tested on a 1080×1920 stand-in render (credit only in the last 2 s).
 - Checklist notes: the in-world DA KRAS FILMS yard sign and ship livery are kept (set dressing, not a title card); flag
   for the director if the rule covers those too. MAIN's hair reads dark brown, not near-black, in the red-wall shots.
+
+## 00:35 UTC Dec 29: director full audit + Dec 28 highlight/story-order rules → v207 (internal; nothing sent to the client)
+- Inputs: the director's full audit (fix everything in one version), the Dec 28 rules (no logo or end card; highlights =
+  the subject's own outline glowing only while the VO names it, no rings; nothing shown before the VO introduces it) and
+  `blender/briefs/MASTER_CHECKLIST.md`.
+- Fixes (details in README "v207 changes"):
+  - Story order: no shovel before "a shovel" (it pops into his hand at s205), MAIN holds it while the area is marked,
+    digging starts on "now start digging" (s512). The diggers follow the same order.
+  - Flat HUD titles removed. The numbers live on the in-world yard board (0→300 TRILLION, +375 BILLION) and the dial.
+  - DA KRAS FILMS yard sign and ship logos removed. No end card; ends on MAIN shovelling with the CC-BY line over 2 s.
+  - Moon: black sky with stars and Earth; regolith on the wall top; MAIN in a white spacesuit (gloves, boots, chest pack,
+    backpack, bubble helmet, face visible) on every Moon shot, tee/chinos only on Earth.
+  - Reframed tiny/empty shots (over-the-shoulder slump, wall close-ups, pad look-back, closer wall top); static
+    stretches (0:44.5–0:52, 1:24.5–1:27.75, 1:31.25–1:32.25) broken into ≤2 s beats with gestures and camera moves.
+  - Found in the watch: a whip through ~0.4 s of empty black sky at 1:08.4 → now a hard cut to MAIN + Earth;
+    output frames 4091–4149 re-rendered.
+- Renders (local CPU, standing approval): full 30 fps re-render 19:44–23:58 UTC, then the 1:08.4 range.
+- **Watched the full v207 preview start to finish at 4 fps** (contact pages 0–100.6 s) plus the fixed range at 8 fps:
+  no flat titles, no logos, no rings, MAIN present in every shot longer than 1.5 s, credit line only in the last 2 s.
+- `ESC-004_v207_preview.mp4`: 540×960 30 fps, 100.6 s, 43.6 MB. `ESC-004_v207_2K.mp4`: 1440×2560, 62.4 MB (≤95 MB).
+  Audio peak −7.3 dBFS.
+- Package check (factory startup): frames 1–6037, 60 fps, 1080×1920, Cycles, 0 libraries, 0 unpacked images, VO packed
+  (`ESC-004_v207_VO.mp3`), camera FilmCam, 49.6 MB. Camera spike scan: none.
+- Known/accepted: FRAMECHECK flags script 130–229 (the slide along the diggers, MAIN far; unchanged camera). The
+  Earth–Moon diagram at 0:41 keeps its thin orbit line (a diagram line, not a highlight ring); flag if the rule covers it.
+  Brief note: MAIN wears the spacesuit on the Moon per the audit; the brief's mustard tee/chinos are kept on Earth.
+- Render segments are not pushed (repo near its GitHub size quota).

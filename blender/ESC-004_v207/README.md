@@ -20,6 +20,7 @@ v202 patch renders, watched by this session. NOT client-approved. Nothing has be
    "300 trillion left" (closer, two beats), 1:31 (push-in, points down at the fill, head shake).
 6. Highlights: the film has no ring/circle highlights (the round shapes are his helmet bubble and collar).
 7. SFX: shovel cues start at "now start digging"; a pop when the shovels appear; ticks only for the board counter.
+8. 1:08.4: the whip pan up to Earth passed through ~0.4 s of empty black sky; now a hard cut from MAIN to MAIN + Earth.
 
 ## v206 changes (client rule, Dec 28: no logo card, no end card, ever)
 1. The 2 s DA KRAS FILMS end card is gone. The film ends on the final action shot (MAIN shovelling at the next pile,
