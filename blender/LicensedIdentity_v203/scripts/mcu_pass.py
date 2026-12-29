@@ -21,16 +21,29 @@ def faces():
         e = r.matrix_world @ r.pose.bones[P_ + 'Head'].matrix @ EYE_REL
         if e.z > -5: out.append(e)
     return out
+def faces_r():
+    out = []
+    for r in RIGS:
+        e = r.matrix_world @ r.pose.bones[P_ + 'Head'].matrix @ EYE_REL
+        if e.z > -5: out.append((e, r))
+    return out
 def cam_state():
     M = cam.matrix_world; loc = M.translation.copy(); fwd = (M.to_3x3() @ V((0, 0, -1))).normalized()
     return loc, loc + fwd * cd.dof.focus_distance, cd.lens
 SKIP = ('Main_', 'Dbl_', 'G1_', 'G2_', 'Sup', 'X_', 'Extra_')
-def clear(o, d, dist):
+def _owner(ob):
+    while ob is not None and ob.type != 'ARMATURE': ob = ob.parent
+    return ob
+def clear(o, d, dist, rig=None):
+    # the subject's own body is skipped; OTHER people are obstacles (a friend's head filled the frame, f1121-1160)
     dg = bpy.context.evaluated_depsgraph_get(); p = o.copy(); left = dist
     while left > 0:
         hit, loc, _, _, ob, _ = sc.ray_cast(dg, p, d, distance=left)
         if not hit: return dist
-        if ob.hide_render or not ob.visible_camera or ob.name.startswith(SKIP) or (ob.parent and ob.parent.type == 'ARMATURE'):
+        own = _owner(ob)
+        if own is not None and rig is not None and own is not rig and not ob.hide_render:
+            return max(0.0, (loc - o).length - 0.12)
+        if ob.hide_render or not ob.visible_camera or ob.name.startswith(('Extra_',)) or own is not None or (rig is None and ob.name.startswith(SKIP)):
             st = (loc - p).length + 0.01; p = p + d * st; left -= st; continue
         return max(0.0, (loc - o).length - 0.12)
     return dist
@@ -56,21 +69,21 @@ for (f0, f1) in bounds:
     base = {}
     for f in range(f0, f1 + 1):
         sc.frame_set(f); loc, tgt, lens = cam_state(); fc = faces()
-        eye = min(fc, key=lambda e: (e - tgt).length) if fc else tgt
+        fr_ = faces_r(); er = min(fr_, key=lambda t: (t[0] - tgt).length) if fr_ else (tgt, None); eye, rig_ = er
         tg = V((eye.x, eye.y, eye.z - 0.12)); dv = loc - tg
         if dv.length < 1e-4: dv = V((0, -1, 0))
         dv.z = max(min(dv.z, 0.35 * dv.length), -0.25 * dv.length); dv.normalize()
-        base[f] = (tg, dv)
+        base[f] = (tg, dv, rig_)
     best = None
     for ang in (0, 30, -30, 60, -60, 90, -90):
         R = Matrix.Rotation(math.radians(ang), 3, 'Z'); mf = needF
         for f in list(range(f0, f1 + 1, 3)) + [f1]:
-            sc.frame_set(f); tg, dv = base[f]; mf = min(mf, clear(tg, (R @ dv).normalized(), needF))
+            sc.frame_set(f); tg, dv, rg = base[f]; mf = min(mf, clear(tg, (R @ dv).normalized(), needF, rg))
             if mf < needF * 0.97: break
         if best is None or mf > best[1]: best = (ang, mf)
         if mf >= needF * 0.97: break
     ang, minfree = best; R = Matrix.Rotation(math.radians(ang), 3, 'Z')
-    plan = {f: (tg, (R @ dv).normalized()) for f, (tg, dv) in base.items()}
+    plan = {f: (tg, (R @ dv).normalized()) for f, (tg, dv, rg) in base.items()}
     prev = None
     for f, (tg, dv) in plan.items():
         loc = tg + dv * needF; e = (tg - loc).to_track_quat('-Z', 'Y').to_euler()
